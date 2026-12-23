@@ -43,7 +43,7 @@ const tally = () => [plural(owned(0), "word"), plural(owned(1), "phrase"), plura
 /* sound: ready-made clips, played one after another through one player so an iPhone keeps allowing it */
 let VO = null, EARS = {}; const player = new Audio(); player.preload = "auto"; let turn = 0;
 const clip = (t, r) => { const v = VO && (VO[r]?.[t] || ["y", "d", "m", "p"].map(k => VO[k]?.[t]).find(Boolean)); return v && "data:audio/mpeg;base64," + v; };
-fetch("voice.json").then(r => r.json()).then(v => { VO = v; for (const [t, a] of Object.entries(v.ear)) EARS[t] = a.map(EAR.open); if (["seat", "brief"].includes(view)) hear(); }).catch(() => {});
+new Promise((ok, no) => document.head.append(Object.assign(document.createElement("script"), { src: "voice.js", onload: () => ok(window.VOICE), onerror: no }))).then(v => { VO = v; for (const [t, a] of Object.entries(v.ear)) EARS[t] = a.map(EAR.open); if (["seat", "brief"].includes(view)) hear(); }).catch(() => {});
 async function speak(t, r = "y", slow) {
   const me = ++turn; for (const x of [].concat(t)) {
     const u = clip(x, r); if (me != turn) return; if (!u) { await wait(500 + x.length * 45); continue; }
