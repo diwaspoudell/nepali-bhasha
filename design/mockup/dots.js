@@ -8,7 +8,7 @@ const tor = (p, c, R, r) => { const x = Math.hypot(p[0] - c[0], p[1] - c[1]) - R
 const smin = (a, b, k) => { const h = Math.max(k - Math.abs(a - b), 0) / k; return Math.min(a, b) - h * h * k / 4; };
 const SCENES = {
   table: { eye: [0, 3.700, -3.900], at: [0, .12, .12], f: 2.650, light: [-.75, .85, -.35], floor: .34, d: p => Math.min(cup(p, [-.86, 0, -.62], .34, .5, .05), tor(p, [-1.28, .26, -.62], .17, .045), box(p, [.62, .1, -.62], [.5, .09, .36], .28), cyl(p, [-.78, 0, .82], .2, .8), smin(cyl(p, [-.78, .8, .82], .075, .38), cyl(p, [-.78, .66, .82], .19, .15), .2), cup(p, [.62, 0, .74], .58, .1, .07)) },
-  thali: { eye: [0, 4.200, -1.900], at: [0, 0, .02], f: 2.100, light: [-.8, .7, .1], floor: .14, d: p => Math.min(cup(p, [0, 0, 0], 1.3, .1, .07), cup(p, [-.52, .07, .52], .33, .24, .05), cup(p, [.22, .07, .78], .33, .24, .05), cup(p, [.8, .07, .2], .33, .24, .05), ell(p, [-.12, .03, -.42], [.6, .34, .5])) },
+  thali: { eye: [0, 2.100, -4.200], at: [0, .5, 0], f: 2.350, light: [-.85, .6, -.35], floor: .16, d: p => Math.min(Math.max(ell(p, [0, 1.060, 0], [1.080, 1.060, 1.080]), p[1] - 1.020, -ell(p, [0, 1.080, 0], [1, .98, 1])), cyl(p, [0, 0, 0], .46, .12), ell(p, [.05, .82, .05], [.82, .36, .8])) },
   glass: { eye: [0, 1.900, -4], at: [0, .72, 0], f: 2.400, light: [-.8, .5, -.4], floor: .2, d: p => Math.min(cup(p, [0, .06, 0], .46, 1.250, .05), cyl(p, [0, 0, 0], .78, .05), cyl(p, [0, .12, 0], .4, .9)) },
   mound: { eye: [0, 2.300, -4.200], at: [0, .42, 0], f: 2.200, light: [-.8, .6, -.2], floor: .16, d: p => Math.min(cup(p, [0, 0, 0], 1.3, .1, .07), ell(p, [0, .05, 0], [.95, .85, .9])) }
 };
@@ -42,10 +42,10 @@ function bust(x, y) {
 const ART = {
   taxi: (x, y) => Math.min(1, glow(x, y, -.5, .5, .46) * 1.250 + glow(x, y, .5, .5, .46) * 1.250 + Math.max(0, .5 - Math.abs(y - 1.050 - x * x * .05) * 1.600) * (y > .78 ? 1 : 0)),
   night: (x, y) => Math.min(1, glow(x, y, -.46, -.02, .42) * 1.300 + glow(x, y, .46, -.02, .42) * 1.300),
-  dinner: (x, y) => TR.thali.shade(x * .98, -(y - .52)), tea: (x, y) => TR.glass.shade(x, -(y - .42)), third: (x, y) => TR.mound.shade(x, -(y - .5)),
+  dinner: (x, y) => TR.thali.shade(x, -(y - .46)), tea: (x, y) => TR.glass.shade(x, -(y - .42)), third: (x, y) => TR.mound.shade(x, -(y - .5)),
   intro: (x, y) => { const a = Math.hypot(x + .32, y - .52), b = Math.hypot(x - .32, y - .52); return a < .54 && b < .54 ? 1 : a < .54 ? .25 + .5 * (.54 - x - .32) * .6 : b < .54 ? .25 + .5 * (.54 + x - .32) * .6 : 0; },
   clinic: (x, y) => { const r = Math.hypot(x, y - .5); return Math.max(0, .95 - r * 1.050) * (.55 + .45 * Math.cos(r * 21)); },
-  table: (x, y) => TR.table.shade(x, -y), bust
+  table: (x, y) => TR.table.shade(x, -(y + .2)), bust
 };
 function dots(cv, art, cell) {
   const r = cv.getBoundingClientRect(), k = Math.min(2, devicePixelRatio || 1), W = r.width, H = r.height, x = cv.getContext("2d"); if (!W || !x) return;
