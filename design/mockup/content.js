@@ -73,10 +73,10 @@ const DINNER = {
   cool: l("फेरि आउनुस् है।", "pheri āunus hai.", "Do come again.")
 };
 const LENS = [
-  { ...l("कप", "kap", "cup"), p: [-.62, .3, -.7], f: l("कप टेबलमा छ।", "kap ṭebalmā chha.", "The cup is on the table.") },
-  { ...l("किताब", "kitāb", "book"), p: [.62, .2, -.35], f: l("यो मेरो किताब हो।", "yo mero kitāb ho.", "This is my book.") },
-  { ...l("बोतल", "botal", "bottle"), p: [-.52, .7, .95], f: l("बोतल खाली छ।", "botal khālī chha.", "The bottle is empty.") },
-  { ...l("थाल", "thāl", "plate"), p: [.72, .08, .95], f: l("थाल सफा छ।", "thāl saphā chha.", "The plate is clean.") }
+  { ...l("कप", "kap", "cup"), p: [-.86, .45, -.62], f: l("कप टेबलमा छ।", "kap ṭebalmā chha.", "The cup is on the table.") },
+  { ...l("किताब", "kitāb", "book"), p: [.62, .2, -.62], f: l("यो मेरो किताब हो।", "yo mero kitāb ho.", "This is my book.") },
+  { ...l("बोतल", "botal", "bottle"), p: [-.78, .8, .82], f: l("बोतल खाली छ।", "botal khālī chha.", "The bottle is empty.") },
+  { ...l("थाल", "thāl", "plate"), p: [.62, .1, .74], f: l("थाल सफा छ।", "thāl saphā chha.", "The plate is clean.") }
 ];
 const FILM = ["नमस्कार।", "मेरो नाम … हो।", "म लन्डनमा बस्छु।", "तपाईंलाई भेटेर खुसी लाग्यो।"];
 const BOOK = [
