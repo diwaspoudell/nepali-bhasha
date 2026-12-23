@@ -42,7 +42,7 @@ final class Hunt {
 
     init() {
         // things most rooms have come first
-        let indoors: Set<String> = ["cup", "bottle", "glass", "plate", "spoon", "chair", "table", "book", "pen", "door", "window", "light", "clock-or-watch", "bag", "shoe", "glasses", "key", "phone", "bed"]
+        let indoors: Set<String> = ["cup", "bottle", "glass", "plate", "spoon", "chair", "table", "book", "pen", "door", "window", "light", "clock-or-watch", "bag", "shoe", "glasses", "phone", "bed"]
         var q = Course.shared.things.filter { indoors.contains($0.id) }.shuffled()
         want = q.removeFirst(); queue = q
     }

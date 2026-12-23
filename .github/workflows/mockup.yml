@@ -1,0 +1,19 @@
+name: Mockup
+on:
+  push:
+    paths: [design/mockup/**, ci/mockup.mjs, .github/workflows/mockup.yml]
+permissions:
+  contents: read
+jobs:
+  look:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          npm i --no-save puppeteer-core@24 > /dev/null 2>&1
+          (cd design/mockup && python3 -m http.server 8123 > /dev/null 2>&1 &); sleep 1
+          node ci/mockup.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: mockup-pictures, path: pictures, retention-days: 7 }

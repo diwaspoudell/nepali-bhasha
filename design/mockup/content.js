@@ -443,7 +443,7 @@ const NOTES = {
  "check": "Runs on the phone with no internet. Questions come from a checked list, so the check itself can't invent bad Nepali.",
  "ridge": "Built from your answers. Known things are skipped and the lesson plan changes to match.",
  "trail": "Altitude is the score. It rises when you use a word in a conversation, not when you tap through a lesson.",
- "lesson": "Lessons use checked sentences only. iOS 27 lists a Nepali voice, and the speaker buttons here try to use the one on your device.",
+ "lesson": "Lessons use checked sentences only. iOS 26 gives apps no Nepali voice, and I'm still checking iOS 27. A person reading the lines in would sound best.",
  "say": "Apple doesn't offer Nepali speech recognition, so scoring your voice needs an online service. This mockup doesn't listen. The result is an example.",
  "talk": "Apple's on-device AI doesn't list Nepali, so Didi needs an online AI model. The three suggested replies are scripted. If you type your own, a live AI answers and can make mistakes.",
  "win": "Shows what held and what to bring back. Missed words return the next day.",
@@ -465,7 +465,7 @@ const HELP = [
 ];
 Object.assign(NOTES, {
  "practice": "Four ways to practise away from the trail. The word hunt, hand signs and letters work with no internet.",
- "hunt": "The camera recognises the object on the phone and looks up its Nepali name in a checked list. On an iPhone with Apple Intelligence, a second look helps when the first is unsure. Pictures stay on the phone.",
+ "hunt": "The camera recognises common objects on the phone and looks up its Nepali name in a checked list. On an iPhone with Apple Intelligence, a second look helps when the first is unsure. Pictures stay on the phone.",
  "hands": "The front camera counts your fingers and sees your palms meet. It runs on the phone, on any recent iPhone.",
  "write": "Try it with your finger. The app compares your strokes with the letter's shape and taps back when you get it.",
  "diary": "You film yourself saying one line at each stop. The clips stay on the phone, and you can play your first beside your latest.",

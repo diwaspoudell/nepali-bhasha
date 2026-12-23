@@ -863,7 +863,8 @@
    "en": "hat",
    "sees": [
     "hat",
-    "cap"
+    "sunhat",
+    "baseball_hat"
    ]
   },
   {
@@ -883,15 +884,6 @@
    "en": "umbrella",
    "sees": [
     "umbrella"
-   ]
-  },
-  {
-   "id": "key",
-   "ne": "साँचो",
-   "ro": "sā̃cho",
-   "en": "key",
-   "sees": [
-    "key"
    ]
   },
   {
@@ -962,7 +954,7 @@
    "ro": "suntalā",
    "en": "orange",
    "sees": [
-    "orange",
+    "oranges",
     "citrus_fruit"
    ]
   },
@@ -1039,7 +1031,7 @@
    "ro": "ghar",
    "en": "house",
    "sees": [
-    "house"
+    "house_single"
    ]
   },
   {
