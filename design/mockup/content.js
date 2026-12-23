@@ -20,58 +20,78 @@ const SEAT = [
 ];
 const LOST = l("बुझिनँ, माफ गर्नुस्।", "bujhinã, māph garnus.", "Sorry, I didn't understand.");
 
-/* the lines to have ready: what you want to say, the line, and its words */
-const BRIEF = {
-  taxi: [
-    { say: "Ask how much he charges", easy: 1, ...l("कति लिनुहुन्छ?", "kati linuhunchha?", ""), w: [["कति", "how much"], ["लिनुहुन्छ", "you take, politely"]] },
-    { say: "Tell him it's a bit expensive", ...l("अलि महँगो भयो दाइ।", "ali mahãgo bhayo dāi.", ""), w: [["अलि", "a little"], ["महँगो", "expensive"], ["भयो", "became"], ["दाइ", "older brother. It keeps the bargaining friendly."]] },
-    { say: "Ask him to settle for 500", ...l("पाँच सयमा मिलाउनुस् न।", "pā̃ch sayamā milāunus na.", ""), w: [["पाँच", "five"], ["सयमा", "at hundred"], ["मिलाउनुस्", "settle, politely"], ["न", "a soft “come on”"]] },
-    { say: "Walk away without being rude", ...l("भैगो, अर्को ट्याक्सी हेर्छु।", "bhaigo, arko ṭyāksī herchhu.", ""), w: [["भैगो", "never mind"], ["अर्को", "another"], ["ट्याक्सी", "taxi"], ["हेर्छु", "I'll look"]] }
-  ],
-  dinner: [
-    { say: "Greet her and ask how she is", ...l("नमस्ते आमा। तपाईंलाई कस्तो छ?", "namaste āmā. tapāīlāī kasto chha?", ""), w: [["आमा", "mother"], ["तपाईंलाई", "to you, with respect"], ["कस्तो छ", "how is it"]] },
-    { say: "Tell her you're still learning", ...l("अझै सिक्दै छु।", "ajhai sikdai chhu.", ""), w: [["अझै", "still"], ["सिक्दै छु", "I'm learning"]] },
-    { say: "Say it's delicious, but you've had enough", ...l("मिठो छ आमा, तर पुग्यो।", "miṭho chha āmā, tara pugyo.", ""), w: [["मिठो", "delicious"], ["तर", "but"], ["पुग्यो", "it's enough"]] }
-  ]
+/* Everything a learner can own, smallest first: words, then the phrase they make, then the whole sentence.
+   need: what must be steady before this one appears. New lessons are new entries here, so they join after what someone already knows. */
+const it = (sit, fam, lv, ne, ro, en, say, need, w, note) => ({ sit, fam, lv, ne, ro, en, say, need, w, note });
+const ITEMS = {
+  kati: it("taxi", "ask", 0, "कति?", "kati?", "how much?", "Ask how much", [], 0, "The one word you need tonight."),
+  mahango: it("taxi", "soft", 0, "महँगो", "mahãgo", "expensive", "Say it's expensive, in one word", [], 0, "He knows. Say it anyway."),
+  dai: it("taxi", "name", 0, "दाइ", "dāi", "older brother", "Call him “brother”", [], 0, "For any man a little older than you. It keeps the bargaining friendly."),
+  pmahango: it("taxi", "soft", 1, "महँगो भयो दाइ।", "mahãgo bhayo dāi.", "that's expensive, brother", "Tell him it's expensive, and call him brother", ["mahango", "dai"], [["महँगो", "expensive"], ["भयो", "it became"], ["दाइ", "older brother"]]),
+  five: it("taxi", "offer", 0, "पाँच सय।", "pā̃ch say.", "five hundred", "Say five hundred", ["kati"], 0, "पाँच is five, सय is hundred."),
+  fares: { sit: "taxi", fam: "ear", lv: 1, ne: "छ सय", ro: "chha say", en: "fares by ear", say: "Catch the fare by ear", need: ["five"], fares: [500, 600, 800, 400, 700] },
+  bhaigo: it("taxi", "walk", 0, "भैगो।", "bhaigo.", "never mind", "Say never mind, and turn away", ["mahango"], 0, "Your strongest move. It only works once."),
+  lkati: it("taxi", "ask", 2, "कति लिनुहुन्छ?", "kati linuhunchha?", "how much do you charge?", "Ask politely how much he charges", ["kati", "pmahango"], [["कति", "how much"], ["लिनुहुन्छ", "you take, politely"]]),
+  lmahango: it("taxi", "soft", 2, "अलि महँगो भयो दाइ।", "ali mahãgo bhayo dāi.", "that's a bit expensive, brother", "Tell him it's a bit expensive", ["pmahango"], [["अलि", "a little"], ["महँगो भयो", "it became expensive"], ["दाइ", "older brother"]]),
+  loffer: it("taxi", "offer", 2, "पाँच सयमा मिलाउनुस् न।", "pā̃ch sayamā milāunus na.", "settle for five hundred, come on", "Ask him to settle for 500", ["five", "fares"], [["पाँच सयमा", "at five hundred"], ["मिलाउनुस्", "settle, politely"], ["न", "a soft “come on”"]]),
+  lwalk: it("taxi", "walk", 2, "भैगो, अर्को ट्याक्सी हेर्छु।", "bhaigo, arko ṭyāksī herchhu.", "never mind, I'll look for another taxi", "Say you'll find another taxi", ["bhaigo", "pmahango"], [["भैगो", "never mind"], ["अर्को ट्याक्सी", "another taxi"], ["हेर्छु", "I'll look"]]),
+
+  aama: it("dinner", "name", 0, "आमा", "āmā", "mother", "Call her “mother”", [], 0, "She's your partner's mother, and that's what you call her too."),
+  mitho: it("dinner", "food", 0, "मिठो", "miṭho", "delicious", "Say it's delicious, in one word", [], 0, "Say it early and often."),
+  pugyo: it("dinner", "stop", 0, "पुग्यो", "pugyo", "that's enough", "Say that's enough", [], 0, "Your only defence against more rice."),
+  pmitho: it("dinner", "food", 1, "मिठो छ आमा।", "miṭho chha āmā.", "it's delicious, mother", "Tell her it's delicious", ["mitho", "aama"], [["मिठो", "delicious"], ["छ", "is"], ["आमा", "mother"]]),
+  ppugyo: it("dinner", "stop", 1, "पुग्यो आमा।", "pugyo āmā.", "that's enough, mother", "Tell her you've had enough", ["pugyo", "aama"], [["पुग्यो", "that's enough"], ["आमा", "mother"]]),
+  sanchai: it("dinner", "well", 0, "सन्चै", "sanchai", "well, healthy", "Say you're well, in one word", ["aama"], 0, "What you answer when she asks how you are."),
+  psanchai: it("dinner", "well", 1, "सन्चै छु आमा।", "sanchai chhu āmā.", "I'm well, mother", "Tell her you're well", ["sanchai"], [["सन्चै", "well"], ["छु", "I am"], ["आमा", "mother"]]),
+  lpugyo: it("dinner", "stop", 2, "मिठो छ आमा, तर पुग्यो।", "miṭho chha āmā, tara pugyo.", "it's delicious, mother, but I've had enough", "Say it's delicious, but you've had enough", ["pmitho", "ppugyo"], [["मिठो छ", "it's delicious"], ["तर", "but"], ["पुग्यो", "that's enough"]]),
+  lgreet: it("dinner", "greet", 2, "नमस्ते आमा। तपाईंलाई कस्तो छ?", "namaste āmā. tapāīlāī kasto chha?", "hello, mother, how are you?", "Greet her and ask how she is", ["aama", "psanchai"], [["नमस्ते आमा", "hello, mother"], ["तपाईंलाई", "to you, with respect"], ["कस्तो छ", "how is it"]]),
+  llearn: it("dinner", "learn", 2, "घरमै, अलि अलि। अझै सिक्दै छु।", "gharmai, ali ali. ajhai sikdai chhu.", "at home, a little, I'm still learning", "Tell her you're still learning", ["psanchai"], [["घरमै", "at home"], ["अलि अलि", "a little"], ["अझै सिक्दै छु", "I'm still learning"]])
 };
+/* what each family lets you do, for the growth page */
+const CAN = { ask: "Ask a price", soft: "Push back on a price", offer: "Name your own price", ear: "Catch a fare by ear", walk: "Walk away politely", name: "Address people warmly", food: "Praise the food", stop: "Refuse more rice", well: "Say how you are", greet: "Greet an elder", learn: "Talk about your Nepali" };
+/* words that later situations share with these, so a new one never starts from nothing */
+const SHARES = { intro: [["नमस्कार", 0], ["नाम", 0], ["अलि", "lmahango"], ["सिक्दै छु", "llearn"], ["सन्चै", "sanchai"], ["भेटेर खुसी लाग्यो", 0]], clinic: [["दुख्यो", 0], ["कति", "kati"], ["सन्चै", "sanchai"], ["अलि", "lmahango"], ["टाउको", 0], ["हिजो", 0]], tea: [["चिया", 0], ["मिठो", "mitho"], ["पुग्यो", "pugyo"], ["दाइ", "dai"], ["कति", "kati"], ["चिनी", 0]], third: [["पुग्यो", "pugyo"], ["मिठो छ", "pmitho"], ["तर", "lpugyo"], ["आमा", "aama"], ["पेट", 0]] };
 
 const DG = "०१२३४५६७८९", dev = n => String(n).replace(/\d/g, d => DG[d]);
 const HUND = { 4: ["चार", "chār"], 5: ["पाँच", "pā̃ch"], 6: ["छ", "chha"], 7: ["सात", "sāt"], 8: ["आठ", "āṭh"], 9: ["नौ", "nau"] };
 const say = n => n == 1000 ? ["एक हजार", "ek hajār"] : [0, 1].map(k => HUND[n / 100 | 0][k] + (k ? " say" : " सय") + (n % 100 ? (k ? " pachās" : " पचास") : ""));
+const ASKS = [400, 450, 500, 550, 600, 650, 700, 750, 800, 850, 900, 950, 1000], price = n => l(say(n)[0] + "।", say(n)[1] + ".", n + ".");
+/* the bargain: each move is a line you say. The driver has a lowest fare you can't see, and patience you can. */
 const TAXI = {
-  open: l("कहाँ जाने?", "kahā̃ jāne?", "Where to?"),
-  steps: [
-    [ { id: "ask", ...l("पाटन जाने। कति लिनुहुन्छ?", "pāṭan jāne. kati linuhunchha?", "To Patan. How much do you charge?"), fare: 800, he: n => l(`${say(n)[0]} रुपैयाँ।`, `${say(n)[1]} rupaiyā̃.`, `${n} rupees.`) },
-      { id: "meter", ...l("पाटन। मिटरमा जानुहुन्छ?", "pāṭan. miṭarmā jānuhunchha?", "Patan. Will you go by the meter?"), fare: 800, he: n => l(`मिटर बिग्रेको छ। ${say(n)[0]} दिनुस्।`, `miṭar bigreko chha. ${say(n)[1]} dinus.`, `The meter's broken. Give me ${n}.`) },
-      { id: "eng", ne: "Patan, please. How much?", ro: "", en: "In English", fare: 1000, he: n => l(`${say(n)[0]}।`, `${say(n)[1]}.`, `${n}.`) } ],
-    [ { id: "soft", ...l("अलि महँगो भयो दाइ, पाँच सयमा मिलाउनुस् न।", "ali mahãgo bhayo dāi, pā̃ch sayamā milāunus na.", "That's a bit much. Settle for 500."), cut: 200, he: n => l(`पेट्रोल महँगो छ। ${say(n)[0]}।`, `peṭrol mahãgo chha. ${say(n)[1]}.`, `Petrol's expensive. ${n}.`) },
-      { id: "firm", ...l("धेरै भयो!", "dherai bhayo!", "That's too much!"), cut: 100, he: n => l(`${say(n)[0]}। त्यति त लाग्छ।`, `${say(n)[1]}. tyati ta lāgchha.`, `${n}. It costs that much.`) },
-      { id: "ok", ...l("हुन्छ, जाऊँ।", "hunchha, jāū̃.", "All right, let's go."), end: 1, he: () => l("ल, बस्नुस्।", "la, basnus.", "Right, get in.") } ],
-    [ { id: "stay", ...l("म यहीँ बस्छु दाइ, मलाई भाडा थाहा छ।", "ma yahī̃ baschhu dāi, malāī bhāḍā thāhā chha.", "I live here. I know the fare."), cut: 100, end: 1, he: n => l(`ल ल, ${say(n)[0]}। आउनुस्।`, `la la, ${say(n)[1]}. āunus.`, `All right, all right, ${n}. Come.`) },
-      { id: "walk", ...l("भैगो, अर्को ट्याक्सी हेर्छु।", "bhaigo, arko ṭyāksī herchhu.", "Never mind, I'll find another taxi."), cut: 150, end: 1, he: n => l(`आउनुस्, आउनुस्! ${say(n)[0]}।`, `āunus, āunus! ${say(n)[1]}.`, `Come, come! ${n}.`) },
-      { id: "ok", ...l("ठीक छ, जाऊँ।", "ṭhīk chha, jāū̃.", "Fine, let's go."), end: 1, he: () => l("ल, बस्नुस्।", "la, basnus.", "Right, get in.") },
-      { id: "rude", ...l("तिमी ठग हौ!", "timī ṭhag hau!", "You're a cheat!"), end: 1, lost: 1, he: () => l("त्यसो भए अर्को खोज्नुस्।", "tyaso bhae arko khojnus.", "Then find another one.") } ]
-  ],
-  what: l("के भन्नुभयो?", "ke bhannubhayo?", "What did you say?")
+  ask: [l("कति?", "kati?", "Ask how much"), 0, l("पाटन जाने। कति लिनुहुन्छ?", "pāṭan jāne. kati linuhunchha?", "Ask politely how much to Patan")],
+  soft: [l("महँगो।", "mahãgo.", "Say it's expensive"), l("महँगो भयो दाइ।", "mahãgo bhayo dāi.", "Say it's expensive, brother"), l("अलि महँगो भयो दाइ।", "ali mahãgo bhayo dāi.", "Say it's a bit expensive, brother")],
+  walk: [l("भैगो।", "bhaigo.", "Turn away. Works once."), 0, l("भैगो, अर्को ट्याक्सी हेर्छु।", "bhaigo, arko ṭyāksī herchhu.", "Say you'll find another. Works once.")],
+  deal: l("हुन्छ, जाऊँ।", "hunchha, jāū̃.", "Take it"),
+  offer: [n => l(say(n)[0] + "।", say(n)[1] + ".", `Offer ${n}`), 0, n => l(say(n)[0] + "मा मिलाउनुस् न।", say(n)[1].replace(/ say$/, " sayamā").replace(/ pachās$/, " pachāsmā") + " milāunus na.", `Offer ${n}`)],
+  eng: l("Patan, please. How much?", "", "In English"),
+  open: l("कहाँ जाने?", "kahā̃ jāne?", "Where to?"), soft1: l("पेट्रोल महँगो छ।", "peṭrol mahãgo chha.", "Petrol's expensive."), soft2: l("त्यति त लाग्छ।", "tyati ta lāgchha.", "It costs that much."),
+  no: l("हुँदैन।", "hũdaina.", "Can't be done."), rude: l("हुँदैन, हुँदैन!", "hũdaina, hũdaina!", "No, no!"), back: l("आउनुस्, आउनुस्!", "āunus, āunus!", "Come, come!"), yes: l("ल, बस्नुस्।", "la, basnus.", "Right, get in."),
+  gone: l("त्यसो भए अर्को खोज्नुस्।", "tyaso bhae arko khojnus.", "Then find another one."),
+  mood: ["He's gone.", "He starts the engine.", "He gets behind the wheel.", "He looks at the road.", "He has time."]
 };
+const BUYS = [["चिया", "tea", 50], ["मोमो", "momo", 300], ["सिम", "a SIM card", 500]];
+/* the dinner: v is warmth, r is a helping of rice */
+const RICE = l("भात थपौँ?", "bhāt thapaũ?", "Shall I give you more rice?"), FOOD = l("खाना कस्तो छ?", "khānā kasto chha?", "How's the food?"), MORE = l("अलि थप्नुस् न।", "ali thapnus na.", "Do have a little more."), HELLO = l("नमस्ते। आउनुस्, बस्नुस्।", "namaste. āunus, basnus.", "Hello. Come in, sit down.");
+const OKAY = l("हुन्छ।", "hunchha.", "All right.", { v: 1, r: 1, look: "She fills your bowl." });
 const DINNER = {
-  steps: [
-    { she: l("नमस्ते। आउनुस्, बस्नुस्।", "namaste. āunus, basnus.", "Hello. Come in, sit down."), o: [
-      { id: "well", ...l("नमस्ते आमा। तपाईंलाई कस्तो छ?", "namaste āmā. tapāīlāī kasto chha?", "Hello, mother. How are you?"), v: 2 },
-      { id: "formal", ...l("नमस्कार। तपाईंलाई भेटेर खुसी लाग्यो।", "namaskār. tapāīlāī bheṭera khusī lāgyo.", "Good evening. I'm glad to meet you."), v: 1 },
-      { id: "timi", ...l("नमस्ते। तिमीलाई कस्तो छ?", "namaste. timīlāī kasto chha?", "Hi. How are you?"), v: -2, look: "She pauses, then smiles politely." } ] },
-    { she: l("मलाई सन्चै छ। नेपाली कहाँ सिक्नुभयो?", "malāī sanchai chha. nepālī kahā̃ siknubhayo?", "I'm well. Where did you learn Nepali?"), o: [
-      { id: "home", ...l("घरमै, अलि अलि। अझै सिक्दै छु।", "gharmai, ali ali. ajhai sikdai chhu.", "At home, a little. I'm still learning."), v: 2 },
-      { id: "app", ...l("एपबाट सिकेँ।", "epbāṭa sikẽ.", "From an app."), v: 1 },
-      { id: "boast", ...l("मलाई नेपाली राम्ररी आउँछ।", "malāī nepālī rāmrarī āũchha.", "I speak Nepali well."), v: 0, look: "She raises an eyebrow." } ] },
-    { she: l("राम्रो बोल्नुहुन्छ। अलि भात थप्नुस् न।", "rāmro bolnuhunchha. ali bhāt thapnus na.", "You speak well. Have a little more rice."), o: [
-      { id: "little", ...l("अलिकति मात्रै दिनुस् न।", "alikati mātrai dinus na.", "Just a tiny bit, please."), v: 2 },
-      { id: "enough", ...l("मिठो छ आमा, तर पुग्यो।", "miṭho chha āmā, tara pugyo.", "It's delicious, mother, but I've had enough."), v: 2 },
-      { id: "no", ...l("चाहिँदैन।", "chāhĩdaina.", "I don't need any."), v: -1, look: "She puts the spoon down." } ] }
+  lo: [
+    { she: HELLO, o: [l("नमस्ते आमा।", "namaste āmā.", "Hello, mother.", { v: 2, look: "She smiles." }), l("नमस्ते।", "namaste.", "Hello.", { v: 1 }), l("नमस्ते दाइ।", "namaste dāi.", "Hello, brother.", { v: -1, look: "You've called her brother. She laughs." })] },
+    { she: l("सन्चै हुनुहुन्छ?", "sanchai hunuhunchha?", "Are you well?"), o: [l("सन्चै छु आमा।", "sanchai chhu āmā.", "I'm well, mother.", { v: 2, look: "She nods to your partner." }), l("सन्चै।", "sanchai.", "Well.", { v: 1 }), l("पुग्यो।", "pugyo.", "That's enough.", { v: -1, look: "Enough? You've only just sat down." })] },
+    { she: RICE, o: [l("पुग्यो आमा।", "pugyo āmā.", "That's enough, mother.", { v: 1, look: "She'll ask again. They always do." }), OKAY, l("कति?", "kati?", "How much?", { v: -1, look: "She laughs. It's dinner, not a taxi." })] },
+    { she: FOOD, o: [l("मिठो छ आमा।", "miṭho chha āmā.", "It's delicious, mother.", { v: 2, look: "That was the right word." }), l("ठीक छ।", "ṭhīk chha.", "It's fine.", { v: 0, look: "Fine? She looks at the pot." }), l("महँगो छ।", "mahãgo chha.", "It's expensive.", { v: -1, look: "Your partner coughs." })] },
+    { she: MORE, o: [l("पुग्यो आमा, मिठो छ।", "pugyo āmā, miṭho chha.", "That's enough, mother. It's delicious.", { v: 2, look: "She puts the spoon down, pleased." }), OKAY, l("भैगो।", "bhaigo.", "Never mind.", { v: -1, look: "She takes the pot away." })] }
+  ],
+  hi: [
+    { she: HELLO, o: [l("नमस्ते आमा। तपाईंलाई कस्तो छ?", "namaste āmā. tapāīlāī kasto chha?", "Hello, mother. How are you?", { v: 2, look: "She smiles." }), l("नमस्कार। तपाईंलाई भेटेर खुसी लाग्यो।", "namaskār. tapāīlāī bheṭera khusī lāgyo.", "Good evening. I'm glad to meet you.", { v: 1 }), l("नमस्ते। तिमीलाई कस्तो छ?", "namaste. timīlāī kasto chha?", "Hi. How are you?", { v: -2, look: "तिमी, to her? She pauses." })] },
+    { she: l("मलाई सन्चै छ। नेपाली कहाँ सिक्नुभयो?", "malāī sanchai chha. nepālī kahā̃ siknubhayo?", "I'm well. Where did you learn Nepali?"), o: [l("घरमै, अलि अलि। अझै सिक्दै छु।", "gharmai, ali ali. ajhai sikdai chhu.", "At home, a little. I'm still learning.", { v: 2, look: "She nods to your partner." }), l("एपबाट सिकेँ।", "epbāṭa sikẽ.", "From an app.", { v: 1 }), l("मलाई नेपाली राम्ररी आउँछ।", "malāī nepālī rāmrarī āũchha.", "I speak Nepali well.", { v: 0, look: "She raises an eyebrow." })] },
+    { she: RICE, o: [l("अलिकति मात्रै दिनुस् न।", "alikati mātrai dinus na.", "Just a tiny bit, please.", { v: 2, r: 1, look: "Her idea of tiny isn't yours." }), l("पुग्यो आमा।", "pugyo āmā.", "That's enough, mother.", { v: 1, look: "She'll ask again. They always do." }), l("चाहिँदैन।", "chāhĩdaina.", "I don't need any.", { v: -1, look: "She takes the pot away." })] },
+    { she: FOOD, o: [l("एकदम मिठो छ आमा।", "ekdam miṭho chha āmā.", "It's really delicious, mother.", { v: 2, look: "That was the right word." }), l("ठीक छ।", "ṭhīk chha.", "It's fine.", { v: 0, look: "Fine? She looks at the pot." }), l("अलि नुनिलो छ।", "ali nunilo chha.", "It's a bit salty.", { v: -1, look: "Your partner coughs." })] },
+    { she: MORE, o: [l("मिठो छ आमा, तर पुग्यो।", "miṭho chha āmā, tara pugyo.", "It's delicious, mother, but I've had enough.", { v: 2, look: "She puts the spoon down, pleased." }), OKAY, l("चाहिँदैन।", "chāhĩdaina.", "I don't need any.", { v: -1, look: "She takes the pot away." })] }
   ],
   warm: l("फेरि आऊ है। यो तिम्रै घर हो।", "pheri āū hai. yo timrai ghar ho.", "Come again. This is your home."),
   cool: l("फेरि आउनुस् है।", "pheri āunus hai.", "Do come again.")
 };
+const CREDIT = "The Nepali voices are computer-made with Piper, and no native speaker has checked them or the lines. Your side uses the google voice, trained on OpenSLR 43 (CC BY-SA 4.0). The driver is the chitwan voice (CC0).";
 const LENS = [
   { ...l("कप", "kap", "cup"), p: [-.86, .45, -.62], f: l("कप टेबलमा छ।", "kap ṭebalmā chha.", "The cup is on the table.") },
   { ...l("किताब", "kitāb", "book"), p: [.62, .2, -.62], f: l("यो मेरो किताब हो।", "yo mero kitāb ho.", "This is my book.") },
@@ -90,15 +110,15 @@ const BOOK = [
 ];
 const NOTES = {
   start: "The app opens on tonight's situation, not a menu. There is no account to make first.",
-  seat: "On a real iPhone you answer aloud or tap. The app measures the help you reach for: English letters, the meaning, or getting lost. Nothing is marked right or wrong.",
-  result: "This stays on the phone. It decides whether English letters show under each line and how many lines you see before a scene.",
+  seat: "You answer aloud or tap. The app measures the help you reach for: English letters, the meaning, or getting lost. Nothing is marked right or wrong.",
+  result: "This stays on the phone. It decides whether English letters show under each line, and whether you start from words or whole sentences.",
   home: "One situation an evening. When you've done it, the app says so and names the day it comes back.",
-  brief: "You say each line before you see it, and judge yourself. Audio comes from recorded native speakers, because iOS 26 has no Nepali voice.",
-  taxi: "Apple Intelligence works out in English what you meant and picks one of the written replies, so it never makes up Nepali. The phone taps your hand once, when the fare moves.",
+  brief: "Each step is chosen from your last answers. Quick answers move you from words to sentences. Misses bring a smaller step, and the word returns a little later. The app would use recorded native speakers.",
+  taxi: "His lowest fare changes every time you play. On the iPhone, the phone taps your hand when the fare moves or he loses patience.",
   dinner: "The word she uses for you is the score. तपाईं is for a respected guest, तिमी is for family.",
   after: "One line to repair, then the evening ends. The return day also goes to the widget and Siri.",
   lens: "In this mockup the camera picture is a drawing. In the app it's the live camera. Object recognition runs on the phone and offers only words from the checked list.",
   film: "In this mockup nobody is filmed. In the app you record with the front camera, clips stay on your phone, and your first take plays beside your latest.",
-  book: "Say what you mean in English and Apple Intelligence finds the closest checked line. Here in the mockup, search matches words.",
+  book: "What you own, from word to sentence, and what comes back when. This mockup remembers it in this browser. In the app it stays on your iPhone and in iCloud. For search, Apple Intelligence picks the closest checked line.",
   outside: "A Lock Screen widget with one line to recall, and Siri or the Action button for the moment you need a phrase."
 };

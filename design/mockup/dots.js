@@ -27,6 +27,8 @@ function tracer(s) {
   const spot = p => { const r = V3.sub(p, s.eye), z = V3.dot(r, w); return [V3.dot(r, u) / z * s.f, V3.dot(r, v) / z * s.f]; };
   return { shade, spot };
 }
+const bowl = h => ({ ...SCENES.thali, eye: [0, 2.300, -4.200], d: p => Math.min(Math.max(ell(p, [0, 1.060, 0], [1.080, 1.060, 1.080]), p[1] - 1.020, -ell(p, [0, 1.080, 0], [1, .98, 1])), cyl(p, [0, 0, 0], .46, .12), ell(p, [.02, .8, .05], [.8, h, .78])) });
+Object.assign(SCENES, { rice1: bowl(.2), rice2: bowl(.62), rice3: bowl(1.120) });
 const TR = Object.fromEntries(Object.entries(SCENES).map(([k, s]) => [k, tracer(s)]));
 const glow = (x, y, cx, cy, r) => Math.max(0, 1 - Math.hypot(x - cx, y - cy) / r) ** 1.300;
 // head and shoulders against the light: a silhouette, lit from the left
@@ -39,7 +41,11 @@ function bust(x, y) {
   return .035;
 }
 // what each cover carries under its word: x, y in half widths, y down from the middle
+const lights = p => (x, y, h = 1) => { const r = Math.min(.44, h * .96) * (.24 + .76 * p), k = .5 + p * .85; return p <= 0 ? 0 : Math.min(1, glow(x, y, -.46, 0, r) * k + glow(x, y, .46, 0, r) * k); };
 const ART = {
+  rice1: (x, y) => TR.rice1.shade(x * 1.150, -(y - .06)), rice2: (x, y) => TR.rice2.shade(x * 1.150, -(y - .06)), rice3: (x, y) => TR.rice3.shade(x * 1.150, -(y - .06)),
+  disc: (x, y) => { const r = Math.hypot(x, y); return r > 1 ? 0 : r < .3 ? .0 : .16 + .7 * (r - .3); },
+  window: (x, y, h = 1) => { const a = Math.abs(x / .34) ** 3 + Math.abs(y / (h * .84)) ** 3; if (a > 1.250) return 0; if (a > 1) return .16; const t = y + .1 * Math.sin(x * 5) * .3; return Math.max(.05, t > .1 * h ? .95 - (t - .1 * h) * 1.500 : .08 + .5 * Math.exp((t - .1 * h) * 7)); },
   taxi: (x, y) => Math.min(1, glow(x, y, -.5, .5, .46) * 1.250 + glow(x, y, .5, .5, .46) * 1.250 + Math.max(0, .5 - Math.abs(y - 1.050 - x * x * .05) * 1.600) * (y > .78 ? 1 : 0)),
   night: (x, y, h = 1) => { const r = Math.min(.42, h * .94); return Math.min(1, glow(x, y, -.46, 0, r) * 1.300 + glow(x, y, .46, 0, r) * 1.300); },
   dinner: (x, y) => TR.thali.shade(x, -(y - .46)), tea: (x, y) => TR.glass.shade(x, -(y - .42)), third: (x, y) => TR.mound.shade(x, -(y - .5)),

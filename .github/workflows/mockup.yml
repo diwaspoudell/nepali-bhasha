@@ -1,13 +1,13 @@
 name: Mockup
 on:
   push:
-    paths: [design/mockup/**, ci/mockup.mjs, ci/sheet.sh, .github/workflows/mockup.yml]
+    paths: [design/mockup/**, 'ci/**', .github/workflows/mockup.yml]
 permissions:
   contents: read
 jobs:
   look:
     runs-on: ubuntu-latest
-    timeout-minutes: 7
+    timeout-minutes: 9
     steps:
       - uses: actions/checkout@v4
       - run: |
@@ -16,8 +16,9 @@ jobs:
           node ci/mockup.mjs
       - if: always()
         run: |
-          p() { for v in "$@"; do echo "393-$v"; done; }
-          bash ci/sheet.sh a 6 320 $(p start seat) seat-help seat-back result-play 393-home brief-open brief-end 393-taxi taxi-1 taxi-2 taxi-3
-          bash ci/sheet.sh b 6 320 after-open home-done home-low 393-dinner dinner-end dinner-after 393-lens lens-hit 393-film film-two book-find 393-outside
-          bash ci/sheet.sh c 6 300 360-start 360-seat 360-film 360-home 360-brief 360-taxi 360-dinner 360-after 360-lens 360-book own lens-end 393-book
-          bash ci/sheet.sh d 1 1000 1280-start
+          s() { local n=$1; shift; bash ci/sheet.sh $n 7 300 "$@"; }
+          s a 360-start slow-1-brief-meet slow-1-brief-ear slow-1-brief-ear-open slow-1-brief-recall slow-1-brief-recall-open slow-1-brief-ready slow-1-taxi-where slow-1-taxi-catch slow-1-taxi-move2 slow-1-taxi-end slow-1-after slow-1-done slow-1-book
+          s b quick-1-brief-recall-try quick-1-brief-fares quick-1-brief-ready quick-1-taxi-move2 quick-1-after quick-1-done quick-1-book2 quick-2-home quick-2-brief-ready quick-2-dinner-0 quick-2-dinner-32 quick-2-dinner-end quick-2-after quick-2-book
+          s c slow-2-home slow-2-brief-build0 slow-2-brief-build2 slow-2-brief-recall slow-2-taxi-move2 some-1-seat some-1-result some-2-home mic-on said-kati said-mahango said-hello taxi-saying own
+          s d 360-home 360-brief 360-taxi 360-dinner 360-after 360-book 360-seat 360-lens 360-film 360-outside lens-hit film
+          bash ci/sheet.sh e 1 1000 1280-start
