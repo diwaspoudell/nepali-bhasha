@@ -7,7 +7,11 @@ permissions:
   contents: read
 jobs:
   probe:
-    runs-on: xcode-27
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-26, xcode-27]
+    runs-on: ${{ matrix.os }}
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
@@ -15,7 +19,7 @@ jobs:
           xcodebuild -version; xcrun simctl list runtimes; which xcodegen || true
           mkdir p && cp ci/probe.swift p/main.swift
           SDK=$(xcrun --sdk iphonesimulator --show-sdk-path)
-          xcrun swiftc -sdk "$SDK" -target arm64-apple-ios27.0-simulator p/main.swift -o probe
-          UDID=$(xcrun simctl list devices available -j | python3 -c "import json,sys;d=json.load(sys.stdin)['devices'];print(next(x['udid'] for k in d if 'iOS' in k for x in d[k] if x['name'].startswith('iPhone 18')))")
+          xcrun swiftc -sdk "$SDK" -target arm64-apple-ios26.0-simulator p/main.swift -o probe
+          UDID=$(xcrun simctl list devices available -j | python3 -c "import json,sys;d=json.load(sys.stdin)['devices'];print(next(x['udid'] for k in d if 'iOS' in k for x in d[k] if x['name'].startswith('iPhone')))")
           xcrun simctl boot "$UDID"; xcrun simctl bootstatus "$UDID" >/dev/null
           xcrun simctl spawn "$UDID" "$PWD/probe"

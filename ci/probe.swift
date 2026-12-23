@@ -10,7 +10,7 @@ print("VOICES total \(voices.count); ne: \(voices.filter { $0.language.hasPrefix
 print("VOICE LANGS", Set(voices.map(\.language)).sorted().joined(separator: " "))
 let sf = SFSpeechRecognizer.supportedLocales().map(\.identifier).sorted()
 print("SFSPEECH ne: \(sf.filter { $0.hasPrefix("ne") }) hi: \(sf.filter { $0.hasPrefix("hi") }) all: \(sf.joined(separator: " "))")
-if #available(iOS 26, *) {
+do {
     print("TRANSCRIBER", await SpeechTranscriber.supportedLocales.map(\.identifier).sorted().joined(separator: " "))
     print("DICTATION", await DictationTranscriber.supportedLocales.map(\.identifier).sorted().joined(separator: " "))
     print("FM availability", SystemLanguageModel.default.availability)
