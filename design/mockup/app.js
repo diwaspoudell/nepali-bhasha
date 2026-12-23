@@ -51,6 +51,8 @@ async function speak(t, r = "y", slow) {
     if (me != turn) return; await wait(140);
   } return true;
 }
+// an iPhone only lets a page play sound later if a tap started some first
+addEventListener("pointerup", () => { if (!VO) { player.src = "data:audio/wav;base64," + btoa("RIFF\xb4\0\0\0WAVEfmt \x10\0\0\0\x01\0\x01\0\x40\x1f\0\0\x40\x1f\0\0\x01\0\x08\0data\x90\0\0\0" + "\x80".repeat(144)); player.play().catch(() => {}); } }, { once: true, capture: true });
 const hush = () => { turn++; player.pause(); };
 
 /* speaking: the page works out which line you said, by comparing sounds. Nothing leaves the page. */
@@ -98,7 +100,7 @@ function hear() { // what plays by itself when a screen opens
 }
 function draw() {
   MIC = null; scr.innerHTML = V[view](); $("#jump").innerHTML = jump(); $("#note").innerHTML = `<b>On a real iPhone</b>${mix(NOTES[view])}<b style="margin-top:14px">Sound in this mockup</b>${CREDIT}`;
-  scr.querySelectorAll("canvas[data-art]").forEach(c => dots(c, ART[c.dataset.art], +c.dataset.cell || 0)); after[view]?.(); micUI(); S.at = { L, T }; save();
+  scr.querySelectorAll("canvas[data-art]").forEach(c => dots(c, ART[c.dataset.art], +c.dataset.cell || 0)); after[view]?.(); micUI(); S.at = { L, T, v: view, t: Date.now() }; save();
 }
 
 /* the first conversation: only a starting guess, which the first few steps then check */
@@ -267,7 +269,7 @@ const V = {
   after: () => { const v = verdict(), i = ITEMS[v.id] || ITEMS.kati, all = (T.up || []).map(id => ITEMS[id]).sort((a, b) => b.lv - a.lv), up = all.slice(0, 2), more = all.length - up.length;
     return `<div class="v"><div class="grow"><div class="sc" style="${ink(T.k)};padding:16px 24px 20px"><button class="ic" data-go="home" aria-label="Close" style="margin-left:-12px">${I.x}</button><span class="num" style="${/^[A-Z]/.test(v.big) ? "font-family:var(--ui);font-weight:700;font-size:52px" : T.k == "dinner" ? "font-size:76px;line-height:1.5" : ""}">${v.big}</span><p style="margin-top:2px">${v.sub}</p>${v.buys ? `<p class="sm" style="margin-top:14px;opacity:.8">The ${v.left} you kept buys</p><div class="buys">${v.buys.map(b => `<span class="${b[3] ? "" : "no"}"><b lang="ne">${b[0]}</b><small>${b[1]}</small></span>`).join("")}</div>` : ""}</div>
     <div class="pad" style="padding-top:18px;padding-bottom:16px"><p class="mut sm">One line to keep</p><h2 style="font-size:23px;margin-top:4px">${i.say}. How would you say it?</h2>${A ? `<div class="in" style="margin-top:8px"><p style="font-size:29px;display:flex">${ne(i.ne)}${ear(i.ne)}</p><p class="ro mut">${i.ro}</p><p style="margin-top:8px">${mix(v.why)}</p></div>` : `<button class="txt" data-a="repair" style="margin-left:-8px;color:var(--acc)">Say it, then look</button>`}
-    ${up.length ? `<p class="mut sm" style="margin-top:22px">New tonight, and yours to use</p><div class="new">${up.map(x => `<button data-say="${esc(x.ne)}">${ne(x.ne)}</button>`).join("")}${more ? `<button data-go="book" class="lnk">and ${more} more</button>` : ""}</div>` : ""}</div></div>
+    ${up.length ? `<p class="mut sm" style="margin-top:22px">${more ? `${all.length} new tonight, these among them` : "New tonight, and yours to use"}</p><div class="new">${up.map(x => `<button data-say="${esc(x.ne)}">${ne(x.ne)}</button>`).join("")}</div>` : ""}</div></div>
     <div class="foot"><button class="big" data-go="home">Done for tonight</button><button class="sec" data-a="retry">Try it another way</button></div></div>`; },
   home: () => { const p = plan(), done = tonightDone(), back = S.log.length && !done, c = COVERS[p.k], due = dueNow(), nd = nextDue(), rest = Object.keys(COVERS).filter(k => done || k != p.k);
     const fresh1 = ids((i, id) => i.sit == p.k && !i.fares && !st(id)).slice(0, 9).length, t = S.log.at(-1);
@@ -313,7 +315,7 @@ document.addEventListener("click", e => {
   const ACT = { shut: () => sheet.hidden = true, wipe: () => { hush(); S = blank(); L = T = null; save(); go("start"); }, new: () => { S.lvl = 0; S.ro = true; S.met = 1; L = lesson("taxi"); next(); S.at = { L }; go("brief", 0, 1); }, hro: () => { K.ro = K.usedRo = 1; draw(); }, hen: () => { K.en = 1; draw(); }, lost: () => { K.back = { lost: 1 }; draw(); speak(LOST.ne); }, seatnext: () => seatNext(0), seatend: seatEnd,
     met: () => done(1, 1), part: () => { c.part++; draw(); cue(); if (c.part >= ITEMS[c.id].w.length - 1) speak([ITEMS[c.id].w[c.part][0], ITEMS[c.id].ne], "y", pace() < 0); }, built: () => done(1, st(c.id) > 1 ? 2 : 1), eared: () => done(c.g, c.g == 2 ? 2 : 1), farenext: () => { c.miss = 0; fareGo(); }, show: () => { c.open = 1; draw(); speak(ITEMS[c.id].ne, "y", pace() < 0); },
     again: () => { b.classList.remove("nudge"); if (view == "brief") cue(1); else speak(T.parts.map(p => p.ne), T.k == "taxi" ? "d" : "m"); }, help: () => { T.help = !T.help; draw(); }, repair: () => { A = 1; draw(); const v = ITEMS[verdict().id]; if (v) speak(v.ne); }, retry: () => { const k = T.k; T = null; S.at = null; go(k); },
-    skip: () => { S.skip += nextDue() - today(); S.at = null; T = null; save(); go("home"); }, mic: () => listen(), micstop: () => rec?.(), mictry: () => { S.mic = ""; ms = "idle"; listen(); }, type: () => { T.type = !T.type; draw(); $("#ownin")?.focus(); }, why: () => toast("The Claude app keeps the microphone closed. Open this page in a browser and it can listen."), lensnext: () => { P.done = P.found.length == LENS.length; if (!P.done) P.i++; draw(); if (!P.done) speak(LENS[P.i].ne); }, rec: () => { F++; draw(); } }; ACT[d.a]?.();
+    skip: () => { S.skip += nextDue() - today(); S.at = null; T = null; save(); go("home"); }, mic: () => listen(), micstop: () => rec?.(), mictry: () => { S.mic = ""; ms = "idle"; listen(); }, type: () => { T.type = !T.type; draw(); $("#ownin")?.focus(); }, why: () => toast("This page has no microphone here. The Claude app keeps it closed. A browser can ask you for it."), lensnext: () => { P.done = P.found.length == LENS.length; if (!P.done) P.i++; draw(); if (!P.done) speak(LENS[P.i].ne); }, rec: () => { F++; draw(); } }; ACT[d.a]?.();
 });
 function fareGo() { const c = L.cur; if (c.n > (pace() > 0 ? 1 : 2)) return done(c.got >= c.n ? 2 : c.got ? 1 : 0, 2); fareAsk(); c.miss = 0; draw(); cue(); }
 $("#bInfo").onclick = () => open(`<h2 style="font-size:22px;margin-bottom:8px">On a real iPhone</h2><p>${mix(NOTES[view])}</p><h2 style="font-size:22px;margin:18px 0 8px">Sound in this mockup</h2><p>${CREDIT}</p>`);
@@ -324,6 +326,7 @@ document.addEventListener("keydown", e => { if (e.key == "Escape") sheet.hidden 
 addEventListener("hashchange", () => location.hash.slice(1) != view && go(location.hash.slice(1)));
 window.peek = () => ({ S, L, T, K, pace: pace(), plan: S.log.length || S.met ? plan() : 0 });
 let wide = innerWidth; addEventListener("resize", () => { if (innerWidth == wide) return; wide = innerWidth; clearTimeout(timer); timer = setTimeout(() => { if (!["ownin", "find"].includes(document.activeElement?.id)) draw(); }, 200); });
-go(location.hash.slice(1) || (S.log.length ? "home" : S.at?.L ? "brief" : "start"), 0, 1);
+const left = S.at?.t > Date.now() - 6e5 && ["brief", "taxi", "dinner"].includes(S.at.v) && S.at.v; // allowing the microphone reloads the page: carry on where it was
+go(location.hash.slice(1) || left || (S.log.length ? "home" : S.at?.L ? "brief" : "start"), 0, 1);
 window.claude?.use?.("sample").then(s => { sample = s; if (["taxi", "dinner"].includes(view) && !T.busy && ms == "idle") draw(); }).catch(() => {});
 }

@@ -30,7 +30,7 @@ async function play(kind, seed, size, visits, tag, opt) {
       if (opt?.pics) await shot(p, `${tag}-${v}-done`); await p.evaluate(() => { location.hash = "book"; }); await wait(250); for (const x of await p.evaluate(check)) if (!/scroll/.test(x)) errs.push(`${tag} book: ${x}`); if (opt?.pics) { await shot(p, `${tag}-${v}-book`); await p.evaluate(() => { document.querySelector(".grow").scrollTop = 520; }); await shot(p, `${tag}-${v}-book2`); } await p.evaluate(() => { location.hash = "home"; }); await wait(60);
       if (++v > visits) break; await p.evaluate(() => document.querySelector("[data-a=skip]").click());
       // close the page and come back: what was learned has to survive
-      const keep = await p.evaluate(() => Object.keys(peek().S.mem).length); await p.goto(base + "?again" + v); const now = await p.evaluate(() => [Object.keys(peek().S.mem).length, location.hash]); if (now[0] != keep || now[1] != "#home") errs.push(`${tag} forgot: ${keep} -> ${now}`); await p.evaluate(bot + `;window.step = makeBot("${kind}", ${seed + v})`);
+      const keep = await p.evaluate(() => Object.keys(peek().S.mem).length); await wait(20); await p.goto(base + "?again" + v); const now = await p.evaluate(() => [Object.keys(peek().S.mem).length, location.hash]); if (now[0] != keep || now[1] != "#home") errs.push(`${tag} forgot: ${keep} -> ${now}`); await p.evaluate(bot + `;window.step = makeBot("${kind}", ${seed + v})`);
     }
   }
   console.log(`PLAY ${tag} (${kind}) ` + log.filter(x => /^(==|END|READY|result)/.test(x)).join(" ;; ")); if (soft.size) console.log(`SOFT ${tag}`, [...soft].slice(0, 12).join(", ")); return log;
