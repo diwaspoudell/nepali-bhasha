@@ -59,8 +59,8 @@ const ASKS = [400, 450, 500, 550, 600, 650, 700, 750, 800, 850, 900, 950, 1000],
 /* the bargain: each move is a line you say. The driver has a lowest fare you can't see, and patience you can. */
 const TAXI = {
   ask: [l("कति?", "kati?", "Ask how much"), 0, l("पाटन जाने। कति लिनुहुन्छ?", "pāṭan jāne. kati linuhunchha?", "Ask politely how much to Patan")],
-  soft: [l("महँगो।", "mahãgo.", "Say it's expensive"), l("महँगो भयो दाइ।", "mahãgo bhayo dāi.", "Say it's expensive, brother"), l("अलि महँगो भयो दाइ।", "ali mahãgo bhayo dāi.", "Say it's a bit expensive, brother")],
-  walk: [l("भैगो।", "bhaigo.", "Turn away. Works once."), 0, l("भैगो, अर्को ट्याक्सी हेर्छु।", "bhaigo, arko ṭyāksī herchhu.", "Say you'll find another. Works once.")],
+  soft: [l("महँगो।", "mahãgo.", "Say it's expensive"), l("महँगो भयो दाइ।", "mahãgo bhayo dāi.", "Say it's expensive"), l("अलि महँगो भयो दाइ।", "ali mahãgo bhayo dāi.", "Say it's a bit expensive")],
+  walk: [l("भैगो।", "bhaigo.", "Turn away. Works once."), 0, l("भैगो, अर्को ट्याक्सी हेर्छु।", "bhaigo, arko ṭyāksī herchhu.", "Find another. Works once.")],
   deal: l("हुन्छ, जाऊँ।", "hunchha, jāū̃.", "Take it"),
   offer: [n => l(say(n)[0] + "।", say(n)[1] + ".", `Offer ${n}`), 0, n => l(say(n)[0] + "मा मिलाउनुस् न।", say(n)[1].replace(/ say$/, " sayamā").replace(/ pachās$/, " pachāsmā") + " milāunus na.", `Offer ${n}`)],
   eng: l("Patan, please. How much?", "", "In English"),
