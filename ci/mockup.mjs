@@ -2,14 +2,15 @@
 import puppeteer from "puppeteer-core";
 import fs from "fs";
 fs.mkdirSync("pictures", { recursive: true });
-const b = await puppeteer.launch({ executablePath: "/usr/bin/google-chrome", args: ["--no-sandbox"] }), errs = [];
+const all = [], launch = async () => { const b = await puppeteer.launch({ executablePath: "/usr/bin/google-chrome", args: ["--no-sandbox"], protocolTimeout: 20000 }); all.push(b); return b; }, errs = [];
+setTimeout(() => { console.log("ERRORS stuck", errs); process.exit(1); }, 90000);
 const base = "http://localhost:8123/index.html", wait = t => new Promise(r => setTimeout(r, t));
-const page = async (w, h, dark) => { const p = await b.newPage(); p.on("pageerror", e => errs.push(e.message)); await p.setViewport({ width: w, height: h, deviceScaleFactor: 1, isMobile: w < 600, hasTouch: w < 600 }); if (dark) await p.emulateMediaFeatures([{ name: "prefers-color-scheme", value: "dark" }]); return p; };
+const page = async (w, h, dark) => { const p = await (await launch()).newPage(); p.on("pageerror", e => errs.push(e.message)); await p.setViewport({ width: w, height: h, deviceScaleFactor: 1, isMobile: w < 600, hasTouch: w < 600 }); if (dark) await p.emulateMediaFeatures([{ name: "prefers-color-scheme", value: "dark" }]); return p; };
 const wide = () => [...document.querySelectorAll("#phone *")].filter(e => !e.closest("svg,.map,.cam,.room") && e.getBoundingClientRect().right > innerWidth + 1).map(e => e.className || e.tagName).slice(0, 5);
 const views = "start why check ridge trail lesson talk win practice hunt hands write diary outside words people".split(" ");
 await Promise.all([[393, 750], [360, 600, 1], [1280, 860]].map(async ([w, h, d]) => {
   const p = await page(w, h, d);
-  for (const v of views) { await p.goto(`${base}?${v}#${v}`); await p.evaluate(() => document.fonts.ready); await wait(v == "win" ? 1400 : 250); if (w < 600) { const o = await p.evaluate(wide); if (o.length) errs.push(`${w} ${v} too wide: ${o}`); } if (w != 1280 || ["start", "talk"].includes(v)) await p.screenshot({ path: `pictures/${w}-${v}.jpg`, type: "jpeg", quality: 70 }); }
+  for (const v of views) { console.log(w, v); await p.goto(`${base}?${v}#${v}`); await p.evaluate(() => document.fonts.ready); await wait(v == "win" ? 1400 : 250); if (w < 600) { const o = await p.evaluate(wide); if (o.length) errs.push(`${w} ${v} too wide: ${o}`); } if (w != 1280 || ["start", "talk"].includes(v)) await p.screenshot({ path: `pictures/${w}-${v}.jpg`, type: "jpeg", quality: 70 }); }
 }));
 { // trace: follow the letter's own middle line, then a wrong stroke
   const p = await page(393, 750); await p.goto(base + "?t#write"); await p.evaluate(() => document.fonts.ready); await wait(400);
@@ -24,4 +25,4 @@ await Promise.all([[393, 750], [360, 600, 1], [1280, 860]].map(async ([w, h, d])
   for (let i = 0; i < 4; i++) { await p.click("[data-reply='0']"); await wait(1100); } await p.screenshot({ path: "pictures/talk-end.jpg", type: "jpeg" });
   await p.click(".v [data-go=win]"); await wait(1300); console.log("WIN", await p.$eval("#alt", e => e.textContent));
 }
-console.log("ERRORS", errs); await b.close(); process.exit(errs.length ? 1 : 0);
+console.log("ERRORS", errs); await Promise.all(all.map(b => b.close())); process.exit(errs.length ? 1 : 0);
