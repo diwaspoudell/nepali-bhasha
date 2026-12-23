@@ -42,7 +42,7 @@ struct Course: Codable {
 
     let version: Int, review: Review, reasons: [Reason], check: [Question], letters: Letters, order: Order
     let isWords: [IsWord], dial: Dial, talk: Talk, stops: [Stop], words: [Word], people: [Person]
-    let things: [Thing], numbers: [Number], trace: [Trace], phrases: [Phrase], notes: [Note]
+    let things: [Thing], numbers: [Number], trace: [Trace], phrases: [Phrase], notes: [Note], diary: Line
 
     static let shared: Course = {
         let url = Bundle.main.url(forResource: "course", withExtension: "json")!

@@ -30,6 +30,7 @@ extension Course {
         add(order.ne, order.ro, order.say)
         for l in dial.levels { add(l.ne, l.ro, dial.say) }
         for t in talk.turns { add(t.line.ne, t.line.ro, t.line.en); for r in t.replies { if let a = r.answer { add(a.ne, a.ro, a.en) } } }
+        add(diary.ne, diary.ro, diary.en)
         add(talk.bye.ne, talk.bye.ro, talk.bye.en)
         for p in phrases { add(p.ne, p.ro, p.en) }
         for t in things { add(t.ne, t.ro, t.en) }

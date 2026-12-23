@@ -136,14 +136,14 @@ struct DiaryView: View {
     @State private var clips = Diary.clips()
     @State private var watch = false
     @State private var saved = false
-    private let line = Course.shared.phrases.first { $0.id == "learning" }!
+    private let line = Course.shared.diary
     var body: some View {
         ZStack { if case .unavailable(let why) = cam.state { NoCamera(why: why).ignoresSafeArea() } else { CameraPreview(session: cam.session).ignoresSafeArea().background(Color.ridgePanel) } }
         .overlay(alignment: .top) { HStack { RoundIcon(name: "xmark", label: "Close") { app.cover = nil }; Spacer(); if cam.isFilming { Label("Recording", systemImage: "record.circle").font(.anek(16, .bold)).foregroundStyle(Color.crimson).padding(.horizontal, 18).padding(.vertical, 10).glassEffect(.regular, in: .capsule) } }.padding(.horizontal, 14) }
         .overlay(alignment: .bottom) {
             VStack(alignment: .leading, spacing: 10) {
                 if saved { Text("\(app.course.stops[min(app.progress.stop, 7)].name), saved.").font(.anek(26, .heavy)); Text(clips.count > 1 ? "Play it beside your first one." : "Film the same line at your next stop, and the two play side by side.").font(.anek(17)).foregroundStyle(Color.soft) }
-                else { Text("Read this to the camera").font(.anek(16)).foregroundStyle(Color.soft); NepaliLine(ne: "नमस्ते, \(line.ne)", ro: "Namaste, \(line.ro.prefix(1).lowercased() + line.ro.dropFirst())", size: 30) }
+                else { Text("Read this to the camera").font(.anek(16)).foregroundStyle(Color.soft); NepaliLine(ne: line.ne, ro: line.ro, size: 30) }
                 Button(cam.isFilming ? "Stop" : saved ? "Film it again" : "Film it", action: film).buttonStyle(.big).disabled(cam.state != .running)
                 if !clips.isEmpty, !cam.isFilming { Button(clips.count > 1 ? "Watch first and latest" : "Watch it") { watch = true }.buttonStyle(.quiet) }
             }.foregroundStyle(Color.ink).padding(18).background(Color.ground, in: .rect(cornerRadius: 26)).padding(.horizontal, 14)

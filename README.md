@@ -23,8 +23,8 @@ asks for them. Run the "Nepali support" workflow to ask the iOS runtime itself.
 
 ## The rule about Nepali
 
-Every Nepali line is in `content/course.json`. The code holds none that a learner is graded on, and no AI writes any: it
-may only choose a line that is already there. **No native speaker has checked the lines yet.** Practise, Recording booth
+Every Nepali line is in `content/course.json`. No AI writes any: it may only choose a line that
+is already there. **No native speaker has checked the lines yet.** Practise, Recording booth
 lets one read them in and flag mistakes. Exported recordings go in `App/Resources/Recordings`.
 
 ## Build

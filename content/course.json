@@ -1379,5 +1379,10 @@
    "text": "The vowel sign ि is written before its consonant but said after it: चि is chi.",
    "about": "reading the i sign, letters written before"
   }
- ]
+ ],
+ "diary": {
+  "ne": "नमस्ते, म नेपाली सिक्दै छु।",
+  "ro": "Namaste, ma nepāli sikdai chhu.",
+  "en": "Hello, I'm learning Nepali"
+ }
 }
