@@ -41,7 +41,7 @@ function bust(x, y) {
 // what each cover carries under its word: x, y in half widths, y down from the middle
 const ART = {
   taxi: (x, y) => Math.min(1, glow(x, y, -.5, .5, .46) * 1.250 + glow(x, y, .5, .5, .46) * 1.250 + Math.max(0, .5 - Math.abs(y - 1.050 - x * x * .05) * 1.600) * (y > .78 ? 1 : 0)),
-  night: (x, y) => Math.min(1, glow(x, y, -.46, -.02, .42) * 1.300 + glow(x, y, .46, -.02, .42) * 1.300),
+  night: (x, y, h = 1) => { const r = Math.min(.42, h * .94); return Math.min(1, glow(x, y, -.46, 0, r) * 1.300 + glow(x, y, .46, 0, r) * 1.300); },
   dinner: (x, y) => TR.thali.shade(x, -(y - .46)), tea: (x, y) => TR.glass.shade(x, -(y - .42)), third: (x, y) => TR.mound.shade(x, -(y - .5)),
   intro: (x, y) => { const a = Math.hypot(x + .32, y - .52), b = Math.hypot(x - .32, y - .52); return a < .54 && b < .54 ? 1 : a < .54 ? .25 + .5 * (.54 - x - .32) * .6 : b < .54 ? .25 + .5 * (.54 + x - .32) * .6 : 0; },
   clinic: (x, y) => { const r = Math.hypot(x, y - .5); return Math.max(0, .95 - r * 1.050) * (.55 + .45 * Math.cos(r * 21)); },
@@ -53,7 +53,7 @@ function dots(cv, art, cell) {
   const c = cell || Math.max(1.700, W / 74), a = Math.PI / 4, n = Math.ceil((W + H) / c / 1.400);
   for (let i = -n; i <= n; i++) for (let j = -n; j <= n; j++) {
     const px = W / 2 + (i * Math.cos(a) - j * Math.sin(a)) * c, py = H / 2 + (i * Math.sin(a) + j * Math.cos(a)) * c; if (px < -c || py < -c || px > W + c || py > H + c) continue;
-    const s = Math.max(0, Math.min(1, art((px - W / 2) / (W / 2), (py - H / 2) / (W / 2)))), R = c * .72 * Math.sqrt(s); if (R < c * .09) continue;
+    const s = Math.max(0, Math.min(1, art((px - W / 2) / (W / 2), (py - H / 2) / (W / 2), H / W))), R = c * .72 * Math.sqrt(s); if (R < c * .09) continue;
     x.moveTo(px + R, py); x.arc(px, py, R, 0, 7);
   }
   x.fill();
