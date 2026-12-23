@@ -25,7 +25,7 @@ window.makeBot = (kind, seed = 1) => {
       if (T.phase == "catch") { const g = hit(), o = T.opts.find(x => (x == T.fare) == g); return tap(q(`[data-catch="${o}"]`), `hears ${T.fare}${g ? "" : " as " + o}`); }
       const b = all("[data-act]"), lab = b.map(e => e.textContent), find = re => b.find(e => re.test(e.textContent)); let e;
       if (T.phase == "where") e = kind == "slow" && rnd() < .3 ? b.at(-1) : b[0];
-      else if (T.fare <= T.floor + 50 || T.pat < 2) e = b.at(-1); else if (T.soft < 1) e = b[0]; else e = find(/turn away|look for another|find another/i) || all(".bid button")[kind == "slow" ? 0 : 1] || (T.soft < 2 ? b[0] : b.at(-1));
+      else if (T.fare <= T.floor + 50 || T.pat < 2) e = (q(".deal") || b.at(-1)); else if (T.soft < 1) e = all(".rep[data-act]")[0]; else e = find(/turn away|look for another|find another/i) || all(".bid button")[kind == "slow" ? 0 : 1] || (T.soft < 2 ? all(".rep[data-act]")[0] : q(".deal"));
       return tap(e || b.at(-1), `taxi [${lab.join(" / ")}] -> ${(e || b.at(-1)).textContent}`);
     }
     if (at == "after") { if (q("[data-a=repair]")) return tap(q("[data-a=repair]"), "AFTER " + q(".num").textContent + " " + q(".sc p").textContent); return tap(q(".foot [data-go=home]"), "KEEP " + all(".in p").map(e => e.textContent).join(" · ") + " NEW " + all(".new button").map(e => e.textContent).join(" | ")); }
