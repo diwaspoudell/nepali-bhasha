@@ -1,7 +1,7 @@
 name: Mockup
 on:
   push:
-    paths: [design/mockup/**, ci/mockup.mjs, .github/workflows/mockup.yml]
+    paths: [design/mockup/**, ci/mockup.mjs, ci/sheet.sh, .github/workflows/mockup.yml]
 permissions:
   contents: read
 jobs:
@@ -14,6 +14,9 @@ jobs:
           npm i --no-save puppeteer-core@24 > /dev/null 2>&1
           (cd design/mockup && python3 -m http.server 8123 > /dev/null 2>&1 &); sleep 1
           node ci/mockup.mjs
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with: { name: mockup-pictures, path: pictures, retention-days: 7 }
+      - if: always()
+        run: |
+          p() { for v in "$@"; do echo "393-$v"; done; }
+          bash ci/sheet.sh a 6 300 $(p start why check ridge trail lesson talk win practice hunt hands write)
+          bash ci/sheet.sh b 6 300 $(p diary outside words people) trace talk-end 360-start 360-trail 360-hunt 360-talk 360-outside 360-hands
+          bash ci/sheet.sh c 1 1100 1280-start
