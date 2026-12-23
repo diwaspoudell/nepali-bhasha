@@ -28,7 +28,7 @@ main{display:flex;flex-direction:column;align-items:center;justify-content:cente
 .list{display:grid;gap:10px}
 .ne{font-size:38px;line-height:1.25;font-weight:700;text-wrap:balance}
 /* the typeface sits high in its line, so centred labels are nudged down */
-.big,.plain,.pill,#jump button,.jl button,.tabs button,.tile,.goals span,#strip{padding-top:.22em}.tabs button{padding-top:0}.tabs svg{margin-bottom:3px}.opt span,.tag span,.b,.co{padding-top:.18em}.b,.co{padding-top:13px}.pill{padding-top:11px}.pill b{line-height:1}
+.big,.plain,.pill,#jump button,.jl button,.tabs button,.tile,.goals span,#strip{padding-top:.22em}.big{padding-top:11px}.tabs button{padding-top:0}.tabs svg{margin-bottom:3px}.opt span,.tag span,.b,.co{padding-top:.18em}.b,.co{padding-top:13px}.pill{padding-top:11px}.pill b{line-height:1}
 /* start */
 .start{background:linear-gradient(#2646A8 0,#8E8FD8 52%,#FFC3B0 82%)}.start>svg{position:absolute;left:0;bottom:0;width:100%;display:block}
 .start .hd{position:relative;padding:44px 24px 0;color:#fff}.start h1{font-size:42px}.start .hd p{font-size:18px;margin-top:10px;max-width:19em}
