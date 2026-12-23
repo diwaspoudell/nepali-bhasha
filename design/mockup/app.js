@@ -194,10 +194,11 @@ async function own(text) {
 
 /* what tonight is, given everything so far */
 function plan() {
-  const last = S.log.at(-1); if (!S.done.includes("taxi")) return { k: "taxi" }; if (S.bad == "taxi") return { k: "taxi", why: "Same rank, different driver. This time you know more." };
+  const last = S.log.at(-1); if (!S.done.includes("taxi")) return { k: "taxi" }; const stuck = S.log.length > 2 && S.log.slice(-3).every(x => x.k == last.k); // never the same scene more than three evenings running
+  if (S.bad == "taxi" && !stuck) return { k: "taxi", why: "Same rank, different driver. This time you know more." };
   const shaky = k => last.k == k && S.log.slice(-3).filter(x => x.k == k).length < 3 && { taxi: ["kati", "mahango", "five"], dinner: ["aama", "mitho", "pugyo"] }[k].filter(id => st(id) > 2).length < 2;
   if (shaky("taxi")) return { k: "taxi", why: "The same words again, until they hold. Different driver." };
-  if (!S.done.includes("dinner")) return { k: "dinner" }; if (shaky("dinner")) return { k: "dinner", why: "The same table, until the words hold." }; if (S.bad == "dinner") return { k: "dinner", why: "She's asked you back." };
+  if (!S.done.includes("dinner")) return { k: "dinner" }; if (shaky("dinner")) return { k: "dinner", why: "The same table, until the words hold." }; if (S.bad == "dinner" && !stuck) return { k: "dinner", why: "She's asked you back." };
   return last.k == "taxi" ? { k: "dinner", why: "A second invitation." } : { k: "taxi", why: "After midnight. He starts higher and waits less." };
 }
 const isDue = id => st(id) && !S.mem[id].guess && S.mem[id].due <= today(), dueNow = () => ids((i, id) => !i.fares && isDue(id) && !ids((x, y) => x.need.includes(id) && isDue(y)).length), nextDue = () => Math.max(today() + 1, Math.min(...Object.values(S.mem).map(m => m.due).filter(d => d > today()), today() + 9));
