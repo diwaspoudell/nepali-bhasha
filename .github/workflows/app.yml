@@ -1,0 +1,41 @@
+name: App
+on:
+  push:
+    paths: [App/**, Widget/**, Tests/**, content/**, project.yml, design/mockup/**, ci/**, .github/workflows/app.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: app-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  test:
+    runs-on: macos-26
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Make the project
+        run: |
+          which xcodegen || brew install xcodegen
+          xcodegen generate
+      - name: Build
+        run: |
+          set -o pipefail
+          xcodebuild build-for-testing -project NepaliBhasha.xcodeproj -scheme NepaliBhasha -destination 'generic/platform=iOS Simulator' -derivedDataPath build ARCHS=arm64 CODE_SIGNING_ALLOWED=NO SWIFT_ACTIVE_COMPILATION_CONDITIONS=DEBUG > build.log 2>&1 || { grep -E 'error|warning: unre' build.log | sort -u | head -60; exit 1; }
+          grep -E 'warning:' build.log | grep -v -i metadata | sort -u | head -20 || true
+      - name: Start an iPhone
+        run: |
+          UDID=$(xcrun simctl list devices available -j | python3 -c "import json,sys;d=json.load(sys.stdin)['devices'];print([x['udid'] for k in sorted(d) if 'iOS' in k for x in d[k] if x['name']=='iPhone 17 Pro'][-1])")
+          echo "UDID=$UDID" >> "$GITHUB_ENV"
+          xcrun simctl boot "$UDID"; xcrun simctl bootstatus "$UDID" > /dev/null
+      - name: Tests
+        run: |
+          set -o pipefail
+          xcodebuild test-without-building -project NepaliBhasha.xcodeproj -scheme NepaliBhasha -destination "id=$UDID" -derivedDataPath build ARCHS=arm64 > test.log 2>&1; S=$?
+          grep -E "Test Case.*(passed|failed|skipped)|error:|^MATCH|^AI|Executed" test.log | sort -u | head -90; exit $S
+      - name: Pictures
+        if: always()
+        run: bash ci/pictures.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: pictures, path: pictures, retention-days: 7 }
