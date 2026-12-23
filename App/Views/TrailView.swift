@@ -13,9 +13,9 @@ struct TrailView: View {
                         Image("trail").resizable().frame(width: g.size.width, height: 1700 * k).accessibilityHidden(true)
                         ForEach(app.course.stops.indices, id: \.self) { i in stop(i, cur, k) }
                         Color.clear.frame(width: 1, height: 1).id("cur").offset(y: 0).position(x: 1, y: app.course.stops[cur].y * k)
-                    }.frame(width: g.size.width, height: 1700 * k)
-                }.ignoresSafeArea(edges: .top).background(Color(red: 0.25, green: 0.54, blue: 0.31))
-                .onAppear { r.scrollTo("cur", anchor: UnitPoint(x: 0, y: 0.45)) }.onChange(of: cur) { withAnimation(.smooth(duration: 1.2)) { r.scrollTo("cur", anchor: UnitPoint(x: 0, y: 0.45)) } }
+                    }.frame(width: g.size.width, height: 1700 * k).padding(.bottom, 330)
+                }.ignoresSafeArea(edges: .top).background(Color(red: 0.247, green: 0.541, blue: 0.306))
+                .onAppear { r.scrollTo("cur", anchor: UnitPoint(x: 0, y: 0.4)) }.onChange(of: cur) { withAnimation(.smooth(duration: 1.2)) { r.scrollTo("cur", anchor: UnitPoint(x: 0, y: 0.4)) } }
             }
         }
         .overlay(alignment: .top) {

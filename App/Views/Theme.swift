@@ -100,6 +100,7 @@ struct RoundIcon: View {
 /// The panel that slides up with what was right or what to change.
 struct Feedback: View {
     let good: Bool, title: String; var text = "", button = "Continue"; let next: () -> Void
+    @State private var up = false
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
             Text(title).font(.anek(22, .bold)).foregroundStyle(good ? Color.good : Color.off)
@@ -107,7 +108,7 @@ struct Feedback: View {
             Button(button, action: next).buttonStyle(.big).padding(.top, 2)
         }.padding(.horizontal, 20).padding(.top, 18).padding(.bottom, 14).frame(maxWidth: .infinity, alignment: .leading)
             .background((good ? Color.goodPanel : .offPanel).ignoresSafeArea())
-            .transition(.move(edge: .bottom)).sensoryFeedback(good ? .success : .warning, trigger: title, condition: { _, _ in true })
+            .transition(.move(edge: .bottom)).sensoryFeedback(good ? .success : .warning, trigger: up).onAppear { up = true }
     }
 }
 
