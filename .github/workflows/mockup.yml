@@ -7,7 +7,7 @@ permissions:
 jobs:
   look:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 7
     steps:
       - uses: actions/checkout@v4
       - run: |
@@ -17,6 +17,7 @@ jobs:
       - if: always()
         run: |
           p() { for v in "$@"; do echo "393-$v"; done; }
-          bash ci/sheet.sh a 6 300 $(p start why check ridge trail lesson talk win practice hunt hands write)
-          bash ci/sheet.sh b 6 300 $(p diary outside words people) trace talk-end 360-start 360-trail 360-hunt 360-talk 360-outside 360-hands
-          bash ci/sheet.sh c 1 1100 1280-start
+          bash ci/sheet.sh a 6 320 $(p start seat) seat-help seat-back result-play 393-home brief-open brief-end 393-taxi taxi-1 taxi-2 taxi-3
+          bash ci/sheet.sh b 6 320 after-open home-done 393-dinner dinner-end dinner-after 393-brief 393-lens lens-hit 393-film film-two book-find 393-outside
+          bash ci/sheet.sh c 6 300 360-start 360-seat 360-home 360-brief 360-taxi 360-dinner 360-after 360-lens 360-book own lens-end 393-book
+          bash ci/sheet.sh d 1 1000 1280-start
