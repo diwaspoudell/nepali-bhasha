@@ -156,10 +156,19 @@ struct DiaryView: View {
 private struct SideBySide: View {
     let first: Diary.Clip; let last: Diary.Clip?; let delete: (URL) -> Void
     @State private var asking: Diary.Clip?
+    private var shown: [Diary.Clip] { if let last { [first, last] } else { [first] } }
+    private func clip(_ c: Diary.Clip) -> some View {
+        VStack(alignment: .leading, spacing: 4) {
+            VideoPlayer(player: AVPlayer(url: c.url)).aspectRatio(9 / 16, contentMode: .fit).clipShape(.rect(cornerRadius: 18))
+            Text(Course.shared.stops[min(c.stop, 7)].name).font(.anek(17, .bold))
+            Text(c.date, style: .date).font(.anek(15)).foregroundStyle(Color.soft)
+            Button("Delete", role: .destructive) { asking = c }.font(.anek(15, .semibold))
+        }
+    }
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
             Title(last == nil ? "Your first clip" : "First and latest")
-            HStack(spacing: 10) { ForEach([first] + (last.map { [$0] } ?? [])) { c in VStack(alignment: .leading, spacing: 4) { VideoPlayer(player: AVPlayer(url: c.url)).aspectRatio(9 / 16, contentMode: .fit).clipShape(.rect(cornerRadius: 18)); Text(Course.shared.stops[min(c.stop, 7)].name).font(.anek(17, .bold)); Text(c.date, style: .date).font(.anek(15)).foregroundStyle(Color.soft); Button("Delete", role: .destructive) { asking = c }.font(.anek(15, .semibold)) } } }
+            HStack(spacing: 10) { ForEach(shown) { clip($0) } }
             Spacer()
         }.padding(20).padding(.top, 10).background(Color.ground).foregroundStyle(Color.ink)
         .confirmationDialog("Delete this clip?", isPresented: Binding { asking != nil } set: { if !$0 { asking = nil } }, titleVisibility: .visible) { Button("Delete", role: .destructive) { if let a = asking { delete(a.url) } } }
@@ -178,15 +187,7 @@ struct BoothView: View {
     var body: some View {
         NavigationStack {
             List(lines, id: \.ne) { l in
-                VStack(alignment: .leading, spacing: 8) {
-                    Text(l.ne).font(.anek(22, .bold)); Text("\(l.ro)\(l.en.isEmpty ? "" : " · \(l.en)")").font(.anek(16)).foregroundStyle(Color.soft)
-                    HStack(spacing: 20) {
-                        Button(now == l.ne ? "Stop" : have.contains(Recordings.key(l.ne)) ? "Record again" : "Record", systemImage: now == l.ne ? "stop.circle.fill" : "record.circle") { record(l.ne) }.tint(.crimson).disabled(now != nil && now != l.ne)
-                        if have.contains(Recordings.key(l.ne)) { Button("Play", systemImage: "play.circle") { Voice.shared.say(l.ne) }.tint(.lake) }
-                        Spacer()
-                        Button(flags.contains(l.ne) ? "Flagged" : "Sounds wrong", systemImage: flags.contains(l.ne) ? "flag.fill" : "flag") { if flags.remove(l.ne) == nil { flags.insert(l.ne) }; Recordings.flags = flags }.tint(.off)
-                    }.font(.anek(15, .semibold)).buttonStyle(.borderless)
-                }.padding(.vertical, 4)
+                row(l)
             }
             .navigationTitle("\(have.count) of \(lines.count) recorded").navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -195,6 +196,19 @@ struct BoothView: View {
             }
             .alert("Couldn't record", isPresented: Binding { problem != nil } set: { if !$0 { problem = nil } }) { Button("OK") {} } message: { Text(problem ?? "") }
         }.onDisappear { recorder?.stop() }
+    }
+    private func row(_ l: Course.Line) -> some View {
+        let done = have.contains(Recordings.key(l.ne)), on = now == l.ne, bad = flags.contains(l.ne)
+        return VStack(alignment: .leading, spacing: 8) {
+            Text(l.ne).font(.anek(22, .bold))
+            Text(l.en.isEmpty ? l.ro : "\(l.ro) · \(l.en)").font(.anek(16)).foregroundStyle(Color.soft)
+            HStack(spacing: 20) {
+                Button(on ? "Stop" : done ? "Record again" : "Record", systemImage: on ? "stop.circle.fill" : "record.circle") { record(l.ne) }.tint(Color.crimson).disabled(now != nil && !on)
+                if done { Button("Play", systemImage: "play.circle") { Voice.shared.say(l.ne) }.tint(Color.lake) }
+                Spacer()
+                Button(bad ? "Flagged" : "Sounds wrong", systemImage: bad ? "flag.fill" : "flag") { if bad { flags.remove(l.ne) } else { flags.insert(l.ne) }; Recordings.flags = flags }.tint(Color.off)
+            }.font(.anek(15, .semibold)).buttonStyle(.borderless)
+        }.padding(.vertical, 4)
     }
     private func record(_ ne: String) {
         if now == ne { recorder?.stop(); now = nil; have = Recordings.all(); return }

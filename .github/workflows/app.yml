@@ -11,7 +11,7 @@ concurrency:
 jobs:
   test:
     runs-on: macos-26
-    timeout-minutes: 40
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - name: Make the project
@@ -36,6 +36,8 @@ jobs:
       - name: Pictures
         if: always()
         run: bash ci/pictures.sh
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with: { name: pictures, path: pictures, retention-days: 7 }
+      - if: always()
+        run: |
+          bash ci/sheet.sh a 7 290 welcome reason check ridge trail practice words people talk hunt hands write diary help
+          bash ci/sheet.sh b 8 270 lesson0 lesson1 lesson2 lesson3 lesson4 dark-check dark-trail dark-talk
+          bash ci/sheet.sh c 8 250 web-start web-check web-trail web-lesson web-talk web-hunt web-hands web-write

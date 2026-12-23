@@ -1,5 +1,24 @@
 import SwiftUI
 
+extension ShapeStyle where Self == Color {
+    static var crimson: Color { Color("Crimson") }
+    static var crimsonDeep: Color { Color("CrimsonDeep") }
+    static var lake: Color { Color("Lake") }
+    static var onLake: Color { Color("OnLake") }
+    static var ink: Color { Color("Ink") }
+    static var soft: Color { Color("Soft") }
+    static var ground: Color { Color("Ground") }
+    static var panel: Color { Color("Panel") }
+    static var rule: Color { Color("Rule") }
+    static var good: Color { Color("Good") }
+    static var goodPanel: Color { Color("GoodPanel") }
+    static var off: Color { Color("Off") }
+    static var offPanel: Color { Color("OffPanel") }
+    static var ridgePanel: Color { Color("RidgePanel") }
+    static var peakLight: Color { Color("PeakLight") }
+    static var peakDark: Color { Color("PeakDark") }
+}
+
 extension Font {
     /// Anek Devanagari carries both scripts, so Nepali and English sit on one line without clashing.
     static func anek(_ size: CGFloat, _ weight: Weight = .medium, relativeTo style: TextStyle = .body) -> Font {
