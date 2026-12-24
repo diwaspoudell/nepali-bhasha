@@ -1,0 +1,1157 @@
+{
+ "items": [
+  {
+   "id": "kati",
+   "scene": "taxi",
+   "family": "ask",
+   "level": 0,
+   "ne": "कति?",
+   "ro": "kati?",
+   "en": "how much?",
+   "ask": "Ask how much",
+   "need": [],
+   "note": "The one word you need tonight.",
+   "sounds": [
+    [
+     "क",
+     "ka"
+    ],
+    [
+     "ति",
+     "ti"
+    ]
+   ]
+  },
+  {
+   "id": "mahango",
+   "scene": "taxi",
+   "family": "soft",
+   "level": 0,
+   "ne": "महँगो",
+   "ro": "mahãgo",
+   "en": "expensive",
+   "ask": "Say it's expensive, in one word",
+   "need": [],
+   "note": "He knows. Say it anyway.",
+   "sounds": [
+    [
+     "म",
+     "ma"
+    ],
+    [
+     "हँ",
+     "hã"
+    ],
+    [
+     "गो",
+     "go"
+    ]
+   ]
+  },
+  {
+   "id": "dai",
+   "scene": "taxi",
+   "family": "name",
+   "level": 0,
+   "ne": "दाइ",
+   "ro": "dāi",
+   "en": "older brother",
+   "ask": "Call him “brother”",
+   "need": [],
+   "note": "For any man a little older than you. It keeps the bargaining friendly.",
+   "sounds": [
+    [
+     "दा",
+     "dā"
+    ],
+    [
+     "इ",
+     "i"
+    ]
+   ]
+  },
+  {
+   "id": "pmahango",
+   "scene": "taxi",
+   "family": "soft",
+   "level": 1,
+   "ne": "महँगो भयो दाइ।",
+   "ro": "mahãgo bhayo dāi.",
+   "en": "that's expensive, brother",
+   "ask": "Tell him it's expensive, and call him brother",
+   "need": [
+    "mahango",
+    "dai"
+   ],
+   "pieces": [
+    [
+     "महँगो",
+     "expensive"
+    ],
+    [
+     "भयो",
+     "it became"
+    ],
+    [
+     "दाइ",
+     "older brother"
+    ]
+   ]
+  },
+  {
+   "id": "five",
+   "scene": "taxi",
+   "family": "offer",
+   "level": 0,
+   "ne": "पाँच सय।",
+   "ro": "pā̃ch say.",
+   "en": "five hundred",
+   "ask": "Say five hundred",
+   "need": [
+    "kati"
+   ],
+   "note": "पाँच is five, सय is hundred.",
+   "sounds": [
+    [
+     "पाँच",
+     "pā̃ch"
+    ],
+    [
+     "सय",
+     "say"
+    ]
+   ]
+  },
+  {
+   "id": "fares",
+   "scene": "taxi",
+   "family": "ear",
+   "level": 1,
+   "ne": "छ सय",
+   "ro": "chha say",
+   "en": "fares by ear",
+   "ask": "Catch the fare by ear",
+   "need": [
+    "five"
+   ],
+   "fares": [
+    500,
+    600,
+    800,
+    400,
+    700
+   ]
+  },
+  {
+   "id": "bhaigo",
+   "scene": "taxi",
+   "family": "walk",
+   "level": 0,
+   "ne": "भैगो।",
+   "ro": "bhaigo.",
+   "en": "never mind",
+   "ask": "Say never mind, and turn away",
+   "need": [
+    "mahango"
+   ],
+   "note": "Your strongest move. It only works once.",
+   "sounds": [
+    [
+     "भै",
+     "bhai"
+    ],
+    [
+     "गो",
+     "go"
+    ]
+   ]
+  },
+  {
+   "id": "huncha",
+   "scene": "taxi",
+   "family": "yes",
+   "level": 0,
+   "ne": "हुन्छ।",
+   "ro": "hunchha",
+   "en": "okay, agreed",
+   "ask": "Agree",
+   "need": [],
+   "note": "It settles a fare, and it gets you more rice.",
+   "sounds": [
+    [
+     "हुन्",
+     "hun"
+    ],
+    [
+     "छ",
+     "chha"
+    ]
+   ]
+  },
+  {
+   "id": "lkati",
+   "scene": "taxi",
+   "family": "ask",
+   "level": 2,
+   "ne": "कति लिनुहुन्छ?",
+   "ro": "kati linuhunchha?",
+   "en": "how much do you charge?",
+   "ask": "Ask politely how much he charges",
+   "need": [
+    "kati",
+    "pmahango"
+   ],
+   "pieces": [
+    [
+     "कति",
+     "how much"
+    ],
+    [
+     "लिनुहुन्छ",
+     "you take, politely"
+    ]
+   ]
+  },
+  {
+   "id": "lmahango",
+   "scene": "taxi",
+   "family": "soft",
+   "level": 2,
+   "ne": "अलि महँगो भयो दाइ।",
+   "ro": "ali mahãgo bhayo dāi.",
+   "en": "that's a bit expensive, brother",
+   "ask": "Tell him it's a bit expensive",
+   "need": [
+    "pmahango"
+   ],
+   "pieces": [
+    [
+     "अलि",
+     "a little"
+    ],
+    [
+     "महँगो भयो",
+     "it became expensive"
+    ],
+    [
+     "दाइ",
+     "older brother"
+    ]
+   ]
+  },
+  {
+   "id": "loffer",
+   "scene": "taxi",
+   "family": "offer",
+   "level": 2,
+   "ne": "पाँच सयमा मिलाउनुस् न।",
+   "ro": "pā̃ch sayamā milāunus na.",
+   "en": "settle for five hundred, come on",
+   "ask": "Ask him to settle for 500",
+   "need": [
+    "five",
+    "fares"
+   ],
+   "pieces": [
+    [
+     "पाँच सयमा",
+     "at five hundred"
+    ],
+    [
+     "मिलाउनुस्",
+     "settle, politely"
+    ],
+    [
+     "न",
+     "a soft “come on”"
+    ]
+   ]
+  },
+  {
+   "id": "lwalk",
+   "scene": "taxi",
+   "family": "walk",
+   "level": 2,
+   "ne": "भैगो, अर्को ट्याक्सी हेर्छु।",
+   "ro": "bhaigo, arko ṭyāksī herchhu.",
+   "en": "never mind, I'll look for another taxi",
+   "ask": "Say you'll find another taxi",
+   "need": [
+    "bhaigo",
+    "pmahango"
+   ],
+   "pieces": [
+    [
+     "भैगो",
+     "never mind"
+    ],
+    [
+     "अर्को ट्याक्सी",
+     "another taxi"
+    ],
+    [
+     "हेर्छु",
+     "I'll look"
+    ]
+   ]
+  },
+  {
+   "id": "aama",
+   "scene": "dinner",
+   "family": "name",
+   "level": 0,
+   "ne": "आमा",
+   "ro": "āmā",
+   "en": "mother",
+   "ask": "Call her “mother”",
+   "need": [],
+   "note": "She's your partner's mother, and that's what you call her too.",
+   "sounds": [
+    [
+     "आ",
+     "ā"
+    ],
+    [
+     "मा",
+     "mā"
+    ]
+   ]
+  },
+  {
+   "id": "mitho",
+   "scene": "dinner",
+   "family": "food",
+   "level": 0,
+   "ne": "मिठो",
+   "ro": "miṭho",
+   "en": "delicious",
+   "ask": "Say it's delicious, in one word",
+   "need": [],
+   "note": "Say it early and often.",
+   "sounds": [
+    [
+     "मि",
+     "mi"
+    ],
+    [
+     "ठो",
+     "ṭho"
+    ]
+   ]
+  },
+  {
+   "id": "pugyo",
+   "scene": "dinner",
+   "family": "stop",
+   "level": 0,
+   "ne": "पुग्यो",
+   "ro": "pugyo",
+   "en": "that's enough",
+   "ask": "Say that's enough",
+   "need": [],
+   "note": "Your only defence against more rice.",
+   "sounds": [
+    [
+     "पु",
+     "pu"
+    ],
+    [
+     "ग्यो",
+     "gyo"
+    ]
+   ]
+  },
+  {
+   "id": "pmitho",
+   "scene": "dinner",
+   "family": "food",
+   "level": 1,
+   "ne": "मिठो छ आमा।",
+   "ro": "miṭho chha āmā.",
+   "en": "it's delicious, mother",
+   "ask": "Tell her it's delicious",
+   "need": [
+    "mitho",
+    "aama"
+   ],
+   "pieces": [
+    [
+     "मिठो",
+     "delicious"
+    ],
+    [
+     "छ",
+     "is"
+    ],
+    [
+     "आमा",
+     "mother"
+    ]
+   ]
+  },
+  {
+   "id": "ppugyo",
+   "scene": "dinner",
+   "family": "stop",
+   "level": 1,
+   "ne": "पुग्यो आमा।",
+   "ro": "pugyo āmā.",
+   "en": "that's enough, mother",
+   "ask": "Tell her you've had enough",
+   "need": [
+    "pugyo",
+    "aama"
+   ],
+   "pieces": [
+    [
+     "पुग्यो",
+     "that's enough"
+    ],
+    [
+     "आमा",
+     "mother"
+    ]
+   ]
+  },
+  {
+   "id": "sanchai",
+   "scene": "dinner",
+   "family": "well",
+   "level": 0,
+   "ne": "सन्चै",
+   "ro": "sanchai",
+   "en": "well, healthy",
+   "ask": "Say you're well, in one word",
+   "need": [
+    "aama"
+   ],
+   "note": "What you answer when she asks how you are.",
+   "sounds": [
+    [
+     "सन्",
+     "san"
+    ],
+    [
+     "चै",
+     "chai"
+    ]
+   ]
+  },
+  {
+   "id": "psanchai",
+   "scene": "dinner",
+   "family": "well",
+   "level": 1,
+   "ne": "सन्चै छु आमा।",
+   "ro": "sanchai chhu āmā.",
+   "en": "I'm well, mother",
+   "ask": "Tell her you're well",
+   "need": [
+    "sanchai"
+   ],
+   "pieces": [
+    [
+     "सन्चै",
+     "well"
+    ],
+    [
+     "छु",
+     "I am"
+    ],
+    [
+     "आमा",
+     "mother"
+    ]
+   ]
+  },
+  {
+   "id": "lpugyo",
+   "scene": "dinner",
+   "family": "stop",
+   "level": 2,
+   "ne": "मिठो छ आमा, तर पुग्यो।",
+   "ro": "miṭho chha āmā, tara pugyo.",
+   "en": "it's delicious, mother, but I've had enough",
+   "ask": "Say it's delicious, but you've had enough",
+   "need": [
+    "pmitho",
+    "ppugyo"
+   ],
+   "pieces": [
+    [
+     "मिठो छ",
+     "it's delicious"
+    ],
+    [
+     "तर",
+     "but"
+    ],
+    [
+     "पुग्यो",
+     "that's enough"
+    ]
+   ]
+  },
+  {
+   "id": "lgreet",
+   "scene": "dinner",
+   "family": "greet",
+   "level": 2,
+   "ne": "नमस्ते आमा। तपाईंलाई कस्तो छ?",
+   "ro": "namaste āmā. tapāīlāī kasto chha?",
+   "en": "hello, mother, how are you?",
+   "ask": "Greet her and ask how she is",
+   "need": [
+    "aama",
+    "psanchai"
+   ],
+   "pieces": [
+    [
+     "नमस्ते आमा",
+     "hello, mother"
+    ],
+    [
+     "तपाईंलाई",
+     "to you, with respect"
+    ],
+    [
+     "कस्तो छ",
+     "how is it"
+    ]
+   ]
+  },
+  {
+   "id": "llearn",
+   "scene": "dinner",
+   "family": "learn",
+   "level": 2,
+   "ne": "घरमै, अलि अलि। अझै सिक्दै छु।",
+   "ro": "gharmai, ali ali. ajhai sikdai chhu.",
+   "en": "at home, a little, I'm still learning",
+   "ask": "Tell her you're still learning",
+   "need": [
+    "psanchai"
+   ],
+   "pieces": [
+    [
+     "घरमै",
+     "at home"
+    ],
+    [
+     "अलि अलि",
+     "a little"
+    ],
+    [
+     "अझै सिक्दै छु",
+     "I'm still learning"
+    ]
+   ]
+  }
+ ],
+ "covers": [
+  {
+   "id": "taxi",
+   "word": "कति?",
+   "ro": "kati?",
+   "title": "A taxi to Patan",
+   "line": "He'll ask for too much. Get him down.",
+   "paper": "#AE1730",
+   "ink": "#FFF",
+   "playable": true
+  },
+  {
+   "id": "dinner",
+   "word": "आमा",
+   "ro": "āmā",
+   "title": "Dinner with your partner's parents",
+   "line": "She decides how close you are.",
+   "paper": "#0E4A3F",
+   "ink": "#C9EBD8",
+   "playable": true
+  },
+  {
+   "id": "intro",
+   "word": "नमस्कार",
+   "ro": "namaskār",
+   "title": "A formal introduction",
+   "line": "First day at a new office.",
+   "paper": "#25359E",
+   "ink": "#F7BDCB",
+   "playable": false
+  },
+  {
+   "id": "clinic",
+   "word": "दुख्यो",
+   "ro": "dukhyo",
+   "title": "At the clinic",
+   "line": "Say where it hurts, and since when.",
+   "paper": "#E6E8EC",
+   "ink": "#A3142D",
+   "playable": false
+  },
+  {
+   "id": "tea",
+   "word": "चिया",
+   "ro": "chiyā",
+   "title": "Tea with a neighbour",
+   "line": "An hour of small talk.",
+   "paper": "#D88A17",
+   "ink": "#2B1405",
+   "playable": false
+  },
+  {
+   "id": "third",
+   "word": "पुग्यो",
+   "ro": "pugyo",
+   "title": "Refusing a third helping",
+   "line": "Harder than it sounds.",
+   "paper": "#3B1F45",
+   "ink": "#F2A78F",
+   "playable": false
+  }
+ ],
+ "seat": [
+  {
+   "asked": {
+    "ne": "नमस्ते। यो सिट तपाईंको हो?",
+    "ro": "namaste. yo siṭ tapāīko ho?",
+    "en": "Hello. Is this seat yours?"
+   },
+   "answer": {
+    "ne": "हो, मेरो हो।",
+    "ro": "ho, mero ho.",
+    "en": "Yes, it's mine."
+   },
+   "other": {
+    "ne": "मेरो नाम हो।",
+    "ro": "mero nām ho.",
+    "en": "It's my name."
+   }
+  },
+  {
+   "asked": {
+    "ne": "कहाँबाट आउनुभएको?",
+    "ro": "kahā̃bāṭa āunubhaeko?",
+    "en": "Where have you come from?"
+   },
+   "answer": {
+    "ne": "म लन्डनबाट आएको।",
+    "ro": "ma lanḍanbāṭa āeko.",
+    "en": "I've come from London."
+   },
+   "other": {
+    "ne": "म लन्डन जान्छु।",
+    "ro": "ma lanḍan jānchhu.",
+    "en": "I'm going to London."
+   }
+  },
+  {
+   "asked": {
+    "ne": "नेपालमा कति दिन बस्नुहुन्छ?",
+    "ro": "nepālmā kati din basnuhunchha?",
+    "en": "How many days are you staying in Nepal?"
+   },
+   "answer": {
+    "ne": "दुई हप्ता बस्छु।",
+    "ro": "duī haptā baschhu.",
+    "en": "I'm staying two weeks."
+   },
+   "other": {
+    "ne": "दुई जना छौँ।",
+    "ro": "duī janā chhaũ.",
+    "en": "There are two of us."
+   }
+  },
+  {
+   "asked": {
+    "ne": "नेपाली कहाँ सिक्नुभयो?",
+    "ro": "nepālī kahā̃ siknubhayo?",
+    "en": "Where did you learn Nepali?"
+   },
+   "answer": {
+    "ne": "घरमा सिकेँ, अलि अलि।",
+    "ro": "gharmā sikẽ, ali ali.",
+    "en": "I learned at home, a little."
+   },
+   "other": {
+    "ne": "घरमा सिक।",
+    "ro": "gharmā sika.",
+    "en": "Learn at home."
+   }
+  },
+  {
+   "asked": {
+    "ne": "कसैले लिन आउँछ कि आफैँ जाने?",
+    "ro": "kasaile lina āũchha ki āphaĩ jāne?",
+    "en": "Is someone picking you up, or are you making your own way?"
+   },
+   "answer": {
+    "ne": "आफैँ जान्छु, ट्याक्सीमा।",
+    "ro": "āphaĩ jānchhu, ṭyāksīmā.",
+    "en": "I'll make my own way, by taxi."
+   },
+   "other": {
+    "ne": "म लिन आउँछु।",
+    "ro": "ma lina āũchhu.",
+    "en": "I'm coming to pick someone up."
+   }
+  }
+ ],
+ "can": {
+  "ask": "Ask a price",
+  "soft": "Push back on a price",
+  "offer": "Name your own price",
+  "ear": "Catch a fare by ear",
+  "walk": "Walk away politely",
+  "yes": "Agree",
+  "name": "Address people warmly",
+  "food": "Praise the food",
+  "stop": "Refuse more rice",
+  "well": "Say how you are",
+  "greet": "Greet an elder",
+  "learn": "Talk about your Nepali"
+ },
+ "want": {
+  "ask": "Ask how much",
+  "soft": "Tell him it's too much",
+  "name": "Call him brother",
+  "offer": "Name your price",
+  "walk": "Turn and walk away",
+  "yes": "Agree and get in",
+  "greet": "Greet her",
+  "well": "Say you're well",
+  "stop": "Say you've had enough",
+  "more": "Say yes to more",
+  "food": "Praise the food",
+  "learn": "Say you're still learning"
+ },
+ "shares": {
+  "intro": [
+   [
+    "नमस्कार",
+    0
+   ],
+   [
+    "नाम",
+    0
+   ],
+   [
+    "अलि",
+    "lmahango"
+   ],
+   [
+    "सिक्दै छु",
+    "llearn"
+   ],
+   [
+    "सन्चै",
+    "sanchai"
+   ],
+   [
+    "भेटेर खुसी लाग्यो",
+    0
+   ]
+  ],
+  "clinic": [
+   [
+    "हुन्छ",
+    "huncha"
+   ],
+   [
+    "दुख्यो",
+    0
+   ],
+   [
+    "कति",
+    "kati"
+   ],
+   [
+    "सन्चै",
+    "sanchai"
+   ],
+   [
+    "अलि",
+    "lmahango"
+   ],
+   [
+    "टाउको",
+    0
+   ],
+   [
+    "हिजो",
+    0
+   ]
+  ],
+  "tea": [
+   [
+    "चिया",
+    0
+   ],
+   [
+    "मिठो",
+    "mitho"
+   ],
+   [
+    "पुग्यो",
+    "pugyo"
+   ],
+   [
+    "दाइ",
+    "dai"
+   ],
+   [
+    "कति",
+    "kati"
+   ],
+   [
+    "चिनी",
+    0
+   ]
+  ],
+  "third": [
+   [
+    "पुग्यो",
+    "pugyo"
+   ],
+   [
+    "मिठो छ",
+    "pmitho"
+   ],
+   [
+    "तर",
+    "lpugyo"
+   ],
+   [
+    "आमा",
+    "aama"
+   ],
+   [
+    "पेट",
+    0
+   ]
+  ]
+ },
+ "hundreds": {
+  "4": [
+   "चार",
+   "chār"
+  ],
+  "5": [
+   "पाँच",
+   "pā̃ch"
+  ],
+  "6": [
+   "छ",
+   "chha"
+  ],
+  "7": [
+   "सात",
+   "sāt"
+  ],
+  "8": [
+   "आठ",
+   "āṭh"
+  ],
+  "9": [
+   "नौ",
+   "nau"
+  ]
+ },
+ "moods": [
+  "He's gone.",
+  "He starts the engine.",
+  "He gets behind the wheel.",
+  "He looks at the road.",
+  "He has time."
+ ],
+ "buys": [
+  {
+   "ne": "चिया",
+   "en": "tea",
+   "price": 50
+  },
+  {
+   "ne": "मोमो",
+   "en": "momo",
+   "price": 300
+  },
+  {
+   "ne": "सिम",
+   "en": "a SIM card",
+   "price": 500
+  }
+ ],
+ "lines": {
+  "what": {
+   "ne": "के भन्नुभयो?",
+   "ro": "ke bhannubhayo?",
+   "en": "What did you say?"
+  },
+  "tell": {
+   "ne": "ल, भन्नुस्।",
+   "ro": "la, bhannus.",
+   "en": "All right, tell me."
+  },
+  "here": {
+   "ne": "पाटन आइपुग्यो।",
+   "ro": "pāṭan āipugyo.",
+   "en": "Here's Patan."
+  },
+  "well": {
+   "ne": "सन्चै हुनुहुन्छ?",
+   "ro": "sanchai hunuhunchha?",
+   "en": "Are you well?"
+  },
+  "where": {
+   "ne": "मलाई सन्चै छ। नेपाली कहाँ सिक्नुभयो?",
+   "ro": "malāī sanchai chha. nepālī kahā̃ siknubhayo?",
+   "en": "I'm well. Where did you learn Nepali?"
+  },
+  "where2": {
+   "ne": "नेपाली कहाँ सिक्नुभयो?",
+   "ro": "nepālī kahā̃ siknubhayo?",
+   "en": "Where did you learn Nepali?"
+  },
+  "tasty": {
+   "ne": "मिठो छ?",
+   "ro": "miṭho chha?",
+   "en": "Is it good?"
+  },
+  "paid": {
+   "ne": "ट्याक्सीलाई कति दिनुभयो?",
+   "ro": "ṭyāksīlāī kati dinubhayo?",
+   "en": "How much did you give the taxi?"
+  },
+  "dear": {
+   "ne": "ए, महँगो!",
+   "ro": "e, mahãgo!",
+   "en": "Oh, expensive!"
+  },
+  "fair": {
+   "ne": "ठीकै छ।",
+   "ro": "ṭhīkai chha.",
+   "en": "That's about right."
+  },
+  "rice": {
+   "ne": "भात थपौँ?",
+   "ro": "bhāt thapaũ?",
+   "en": "Shall I give you more rice?"
+  },
+  "food": {
+   "ne": "खाना कस्तो छ?",
+   "ro": "khānā kasto chha?",
+   "en": "How's the food?"
+  },
+  "more": {
+   "ne": "अलि थप्नुस् न।",
+   "ro": "ali thapnus na.",
+   "en": "Do have a little more."
+  },
+  "hello": {
+   "ne": "नमस्ते। आउनुस्, बस्नुस्।",
+   "ro": "namaste. āunus, basnus.",
+   "en": "Hello. Come in, sit down."
+  },
+  "warm": {
+   "ne": "फेरि आऊ है। यो तिम्रै घर हो।",
+   "ro": "pheri āū hai. yo timrai ghar ho.",
+   "en": "Come again. This is your home."
+  },
+  "cool": {
+   "ne": "फेरि आउनुस् है।",
+   "ro": "pheri āunus hai.",
+   "en": "Do come again."
+  },
+  "lost": {
+   "ne": "बुझिनँ, माफ गर्नुस्।",
+   "ro": "bujhinã, māph garnus.",
+   "en": "Sorry, I didn't understand."
+  },
+  "taxi.open": {
+   "ne": "कहाँ जाने?",
+   "ro": "kahā̃ jāne?",
+   "en": "Where to?"
+  },
+  "taxi.soft1": {
+   "ne": "पेट्रोल महँगो छ।",
+   "ro": "peṭrol mahãgo chha.",
+   "en": "Petrol's expensive."
+  },
+  "taxi.soft2": {
+   "ne": "त्यति त लाग्छ।",
+   "ro": "tyati ta lāgchha.",
+   "en": "It costs that much."
+  },
+  "taxi.no": {
+   "ne": "हुँदैन।",
+   "ro": "hũdaina.",
+   "en": "Can't be done."
+  },
+  "taxi.rude": {
+   "ne": "हुँदैन, हुँदैन!",
+   "ro": "hũdaina, hũdaina!",
+   "en": "No, no!"
+  },
+  "taxi.back": {
+   "ne": "आउनुस्, आउनुस्!",
+   "ro": "āunus, āunus!",
+   "en": "Come, come!"
+  },
+  "taxi.yes": {
+   "ne": "ल, बस्नुस्।",
+   "ro": "la, basnus.",
+   "en": "Right, get in."
+  },
+  "taxi.gone": {
+   "ne": "त्यसो भए अर्को खोज्नुस्।",
+   "ro": "tyaso bhae arko khojnus.",
+   "en": "Then find another one."
+  }
+ },
+ "things": [
+  {
+   "ne": "कप",
+   "ro": "kap",
+   "en": "cup",
+   "sentence": {
+    "ne": "कप टेबलमा छ।",
+    "ro": "kap ṭebalmā chha.",
+    "en": "The cup is on the table."
+   }
+  },
+  {
+   "ne": "किताब",
+   "ro": "kitāb",
+   "en": "book",
+   "sentence": {
+    "ne": "यो मेरो किताब हो।",
+    "ro": "yo mero kitāb ho.",
+    "en": "This is my book."
+   }
+  },
+  {
+   "ne": "बोतल",
+   "ro": "botal",
+   "en": "bottle",
+   "sentence": {
+    "ne": "बोतल खाली छ।",
+    "ro": "botal khālī chha.",
+    "en": "The bottle is empty."
+   }
+  },
+  {
+   "ne": "थाल",
+   "ro": "thāl",
+   "en": "plate",
+   "sentence": {
+    "ne": "थाल सफा छ।",
+    "ro": "thāl saphā chha.",
+    "en": "The plate is clean."
+   }
+  }
+ ],
+ "film": [
+  "नमस्कार।",
+  "मेरो नाम … हो।",
+  "म लन्डनमा बस्छु।",
+  "तपाईंलाई भेटेर खुसी लाग्यो।"
+ ],
+ "phrasebook": [
+  {
+   "ne": "अलि महँगो भयो दाइ।",
+   "ro": "ali mahãgo bhayo dāi.",
+   "en": "That's a bit expensive.",
+   "keys": [
+    "expensive",
+    "much",
+    "price",
+    "costly",
+    "bargain",
+    "cheaper",
+    "pay",
+    "shop"
+   ]
+  },
+  {
+   "ne": "कति लिनुहुन्छ?",
+   "ro": "kati linuhunchha?",
+   "en": "How much do you charge?",
+   "keys": [
+    "how",
+    "much",
+    "price",
+    "cost",
+    "charge",
+    "fare"
+   ]
+  },
+  {
+   "ne": "बुझिनँ, माफ गर्नुस्।",
+   "ro": "bujhinã, māph garnus.",
+   "en": "Sorry, I didn't understand.",
+   "keys": [
+    "sorry",
+    "lost",
+    "confused",
+    "understand",
+    "repeat",
+    "again"
+   ]
+  },
+  {
+   "ne": "बिस्तारै बोल्नुस् न।",
+   "ro": "bistārai bolnus na.",
+   "en": "Please speak slowly.",
+   "keys": [
+    "slow",
+    "slower",
+    "slowly",
+    "fast",
+    "speak"
+   ]
+  },
+  {
+   "ne": "मिठो छ आमा, तर पुग्यो।",
+   "ro": "miṭho chha āmā, tara pugyo.",
+   "en": "It's delicious, but I've had enough.",
+   "keys": [
+    "full",
+    "enough",
+    "food",
+    "stop",
+    "eat",
+    "no",
+    "more",
+    "delicious",
+    "tasty",
+    "rice"
+   ]
+  },
+  {
+   "ne": "शौचालय कहाँ छ?",
+   "ro": "shauchālaya kahā̃ chha?",
+   "en": "Where's the toilet?",
+   "keys": [
+    "toilet",
+    "bathroom",
+    "loo",
+    "restroom",
+    "wash"
+   ]
+  },
+  {
+   "ne": "यहाँ रोक्नुस्।",
+   "ro": "yahā̃ roknus.",
+   "en": "Stop here.",
+   "keys": [
+    "stop",
+    "here",
+    "taxi",
+    "get",
+    "out",
+    "drop"
+   ]
+  }
+ ],
+ "credit": "The Nepali voices are computer-made with Piper, and no native speaker has checked them or the lines. Your side uses the google voice, trained on OpenSLR 43 (CC BY-SA 4.0). The driver is the chitwan voice (CC0)."
+}

@@ -1,0 +1,125 @@
+import Foundation
+import Testing
+@testable import NepaliCore
+
+func fixture(_ name: String) throws -> Data { try Data(contentsOf: Bundle.module.url(forResource: "Fixtures/" + name, withExtension: nil)!) }
+
+@Suite struct ContentTests {
+    let c = Content.shared
+    @Test func everyLineIsWholeAndHasAVoice() {
+        #expect(Set(c.items.map(\.id)).count == c.items.count)
+        for i in c.items {
+            #expect(!i.ne.isEmpty && !i.ro.isEmpty && !i.en.isEmpty && !i.ask.isEmpty)
+            for n in i.need { #expect(c.items.firstIndex { $0.id == n }! < c.items.firstIndex { $0.id == i.id }!, "\(i.id) needs \(n), which comes later") }
+            if i.isListening { continue }
+            #expect(c.can[i.family] != nil, "\(i.id)")
+            #expect(Voices.shared.clip(i.ne) != nil, "no voice for \(i.ne)")
+            #expect((Voices.shared.shapes[i.ne]?.count ?? 0) >= 5, "nothing to compare \(i.ne) with")
+            if i.level == .word { #expect(i.sounds!.map { $0[0] }.joined() == Item.split(i.ne).joined(), "\(i.id) isn't built from its sounds") }
+            else { #expect(i.pieces!.flatMap { Item.split($0[0]) } == Item.split(i.ne), "\(i.id) isn't made of its pieces") }
+        }
+    }
+    @Test func faresAreSpelledAndSpoken() {
+        #expect(c.fare(900).ne == "नौ सय।"); #expect(c.fare(850).ro == "āṭh say pachās."); #expect(1000.nepali == "१०००")
+        for n in stride(from: 400, through: 1000, by: 50) { #expect(Voices.shared.clip(c.fare(n).ne, .driver) != nil, "\(n)") }
+        for (k, l) in c.lines { #expect(Voices.shared.clip(l.ne) != nil, "\(k)") }
+    }
+}
+
+/// Twelve invented learners over fourteen evenings, first played by the mockup's own code.
+@Suite struct RuleTests {
+    struct File: Decodable {
+        struct Expect: Decodable { var s: String?, due: Due?, pace: Int?, leap: Int?, pick: [String]?, may: String?, plan: String?, owned: [Int]?, open: Int?, next: Int? }
+        enum Due: Decodable { case days(Int), items([String])
+            init(from d: Decoder) throws { let c = try d.singleValueContainer(); if let n = try? c.decode(Int.self) { self = .days(n) } else { self = .items(try c.decode([String].self)) } } }
+        struct Step: Decodable { var op: String, id: String?, g: Int?, n: Int?, k: String?, good: Bool?, expect: Expect? }
+        var ids: [String], families: [String], traces: [[Step]]
+    }
+
+    @Test func givesTheSameAnswersAsTheMockup() throws {
+        let f = try JSONDecoder().decode(File.self, from: fixture("rules.json")), c = Content.shared
+        #expect(f.ids == c.items.map(\.id))
+        var steps = 0
+        for (t, trace) in f.traces.enumerated() {
+            var me = Learner(), today = 20000, tonight: Tonight? = nil
+            for (i, s) in trace.enumerated() {
+                let at: Comment = "learner \(t), step \(i): \(s.op) \(s.id ?? "") \(s.g ?? -1)", e = s.expect; steps += 1
+                switch s.op {
+                case "guess": me.begin(at: s.n!, today: today)
+                case "evening": try #require(me.plan().scene == e!.plan!, at); tonight = Tonight()
+                case "answer":
+                    me.answer(c[s.id!]!, Answer(rawValue: s.g!)!, today: today, tonight: &tonight!)
+                    try #require(f.ids.map { String(me.strength($0)) }.joined() == e!.s!, at)
+                    if case .days(let n) = e!.due! { try #require(me.memory[s.id!]!.due - today == n, at) }
+                    try #require(me.pace.rawValue == e!.pace!, at); try #require(me.newSentences == e!.leap!, at)
+                    try #require(c.items.map { me.mayMeet($0, tonight: tonight) ? "1" : "0" }.joined() == e!.may!, at)
+                    try #require(f.families.map { me.pick($0, tonight: tonight)?.id ?? "" } == e!.pick!, at)
+                case "end":
+                    me.finish(s.k!, good: s.good!, tonight: tonight!, today: today); tonight = nil
+                    try #require(Item.Level.allCases.map { me.owned($0) } == e!.owned!, at); try #require(me.open() == e!.open!, at)
+                    try #require(me.nextDue(after: today) - today == e!.next!, at)
+                default:
+                    today += s.n!
+                    if case .items(let l) = e!.due! { try #require(me.due(today: today).map(\.id) == l, at) }
+                }
+                if i % 25 == 0 { me = try JSONDecoder().decode(Learner.self, from: JSONEncoder().encode(me)) } // closing and opening the app changes nothing
+            }
+        }
+        #expect(steps > 1500)
+    }
+
+    @Test func anUpdateKeepsEverythingAndAddsAfterIt() throws {
+        var me = Learner(), night = Tonight(); let c = Content.shared
+        for id in ["kati", "mahango", "dai"] { me.answer(c[id]!, .easy, today: 100, tonight: &night); me.answer(c[id]!, .easy, today: 100, tonight: &night) }
+        me.finish("taxi", good: true, tonight: night, today: 100)
+        var bigger = c
+        bigger.items.insert(Item(id: "bista", scene: "taxi", family: "slow", level: .word, ne: "बिस्तारै", ro: "bistārai", en: "slowly", ask: "Ask them to slow down", need: ["kati"]), at: 0)
+        #expect(["kati", "mahango", "dai"].allSatisfy { me.strength($0) == 3 })
+        #expect(me.pick("slow", tonight: Tonight(), in: bigger)?.id == "bista")
+        #expect(me.owned(.word, in: bigger) == me.owned(.word))
+        let old = #"{"memory":{"kati":{"strength":4,"misses":0,"times":5,"due":120,"from":3,"guessed":false}},"gone":true}"#
+        #expect(try JSONDecoder().decode(Learner.self, from: Data(old.utf8)).strength("kati") == 4)
+    }
+
+    @Test func twoPhonesKeepTheBestOfBoth() {
+        var a = Learner(), night = Tonight(); let c = Content.shared
+        a.answer(c["kati"]!, .easy, today: 10, tonight: &night); var b = a
+        a.answer(c["kati"]!, .easy, today: 11, tonight: &night); a.finish("taxi", good: true, tonight: night, today: 11)
+        b.answer(c["aama"]!, .easy, today: 12, tonight: &night); b.finish("dinner", good: true, tonight: night, today: 12)
+        for m in [a.merged(with: b), b.merged(with: a)] { #expect(m.strength("kati") == a.strength("kati")); #expect(m.strength("aama") == 1); #expect(Set(m.played) == ["taxi", "dinner"]) }
+    }
+}
+
+@Suite struct EarTests {
+    struct File: Decodable {
+        enum Cell: Decodable { case line(String), number(Double)
+            init(from d: Decoder) throws { let c = try d.singleValueContainer(); if let n = try? c.decode(Double.self) { self = .number(n) } else { self = .line(try c.decode(String.self)) } } }
+        struct Case: Decodable { var file: String, line: String, count: Int, first: [Double], middle: [Double], rank: [[Cell]] }
+        var lines: [String], cases: [Case]
+    }
+    func sound(_ name: String) throws -> [Float] { try fixture(name).withUnsafeBytes { b in (0..<b.count / 2).map { Float(Int16(littleEndian: b.loadUnaligned(fromByteOffset: $0 * 2, as: Int16.self))) / 32768 } } }
+
+    @Test func hearsWhatTheMockupHears() throws {
+        let f = try JSONDecoder().decode(File.self, from: fixture("speech.json")), voices = Voices.shared.shapes.filter { f.lines.contains($0.key) }
+        for c in f.cases {
+            let g = try #require(Ear.shape(of: sound(c.file)))
+            #expect(g.count == c.count)
+            #expect(zip(g[0], c.first).allSatisfy { abs($0 - $1) < 0.01 }); #expect(zip(g[g.count / 2], c.middle).allSatisfy { abs($0 - $1) < 0.01 })
+            for (m, r) in zip(Ear.rank(g, against: voices), c.rank) { if case .line(let l) = r[0], case .number(let d) = r[1] { #expect(m.line == l); #expect(abs(m.distance - d) < 0.01) } }
+        }
+    }
+    @Test func acceptsTheLineAndTurnsDownOthers() throws {
+        let f = try JSONDecoder().decode(File.self, from: fixture("speech.json")), v = Voices.shared.shapes
+        for c in f.cases {
+            let g = try Ear.shape(of: sound(c.file))
+            #expect(Ear.judge(g, wanted: c.line, against: v) == .right)
+            for o in f.cases where o.line != c.line { #expect(Ear.judge(g, wanted: o.line, against: v) != .right, "\(c.line) taken for \(o.line)") }
+        }
+        #expect(Ear.shape(of: [Float](repeating: 0, count: 16000)) == nil)
+        #expect(Ear.judge(nil, wanted: "कति?", against: v) == .nothing)
+    }
+    @Test func shapesSurvivePacking() throws {
+        let g = try #require(Ear.shape(of: sound("heard-0.pcm"))), back = Ear.open(Ear.pack(g))
+        #expect(back.count == g.count && zip(g.joined(), back.joined()).allSatisfy { abs($0 - $1) < 0.02 })
+    }
+}

@@ -4,3 +4,5 @@ DerivedData/
 .DS_Store
 App/Info.plist
 Widget/Info.plist
+.build/
+pictures/
