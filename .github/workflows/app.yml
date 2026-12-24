@@ -4,6 +4,8 @@ on:
     branches: [ios-app]
     paths: [App/**, Widget/**, Shared/**, Tests/**, Core/Sources/**, project.yml, ci/pictures.sh, ci/sheets.py, ci/archive.sh, ci/xcodegen.sh, .github/workflows/app.yml]
   workflow_dispatch:
+    inputs:
+      play: { description: 'Which pictures, as a list', default: '["taxi", "dinner", "pages", "small", "motion"]' }
 permissions:
   contents: read
 concurrency:
@@ -14,7 +16,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        play: [taxi, dinner, pages, small, motion]
+        play: ${{ fromJSON(inputs.play || '["taxi", "dinner", "pages", "small", "motion"]') }}
     runs-on: macos-26-intel # these start at once, the newer Macs are often full
     timeout-minutes: 58
     steps:
