@@ -190,7 +190,7 @@ private struct MakingView: View {
                 if play.aloud(p.line.ne) != nil { Button { play.hear(m) } label: { Label("Hear it", systemImage: "speaker.wave.2") } }
                 Spacer()
                 if play.ears.state != .off, p.canBeSpoken { Button { m.isBuilding.toggle(); play.prefersBuilding = m.isBuilding } label: { if m.isBuilding { Label("Say it instead", systemImage: "mic") } else { Text("Build it instead") } } }
-            }.font(.callout).frame(minHeight: 44).opacity(0.92)
+            }.font(.callout).minimumScaleFactor(0.7).frame(minHeight: 44).opacity(0.92)
         }
     }
     private var tiles: some View {

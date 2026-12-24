@@ -33,3 +33,4 @@ case ${PLAY:-taxi} in
   small) small;;
   motion) moving "$UDID" motion-dinner dinner 62; moving "$UDID" motion-taxi taxi 62; play "$UDID" dinner-picked BOT=quick SCENE=dinner NAMES=another;;
 esac
+sleep 3 # the last lines of the log get lost without it
