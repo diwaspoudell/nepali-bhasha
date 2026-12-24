@@ -6,7 +6,10 @@ import SwiftUI
 struct PhraseEntity: AppEntity {
     static let typeDisplayRepresentation: TypeDisplayRepresentation = "Phrase"
     static let defaultQuery = PhraseQuery()
-    let id: String, ne: String, ro: String, en: String
+    let id: String
+    let ne: String
+    let ro: String
+    let en: String
     init(_ p: PhrasebookLine) { id = p.ne; ne = p.ne; ro = p.ro; en = p.en.trimmingCharacters(in: .punctuationCharacters) }
     var displayRepresentation: DisplayRepresentation { DisplayRepresentation(title: "\(en)", subtitle: "\(ne)") }
 }
