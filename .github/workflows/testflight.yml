@@ -31,7 +31,9 @@ jobs:
           TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
         run: |
           set -euo pipefail; umask 077
-          for n in KEY_ID ISSUER_ID KEY TEAM_ID; do [ -n "${!n}" ] || { echo "::error::A secret is missing. See docs/TESTFLIGHT.md."; exit 1; }; done
+          M=""; [ -n "$KEY_ID" ] || M="$M ASC_KEY_ID"; [ -n "$ISSUER_ID" ] || M="$M ASC_ISSUER_ID"; [ -n "$KEY" ] || M="$M ASC_KEY_P8"; [ -n "$TEAM_ID" ] || M="$M APPLE_TEAM_ID"
+          [ -z "$M" ] || { echo "::error::Missing in the environment testflight:$M. See docs/TESTFLIGHT.md."; exit 1; }
+          grep -q 'BEGIN PRIVATE KEY' <<< "$KEY" || { echo "::error::ASC_KEY_P8 isn't the whole .p8 file, with its first and last line."; exit 1; }
           T=$(mktemp -d); trap 'rm -rf "$T"' EXIT
           printf '%s\n' "$KEY" > "$T/key.p8"; unset KEY
           cat > "$T/options.plist" <<P
