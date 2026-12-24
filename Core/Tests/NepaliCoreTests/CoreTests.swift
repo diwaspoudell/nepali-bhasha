@@ -134,6 +134,9 @@ func fixture(_ name: String) throws -> Data { try Data(contentsOf: Bundle.module
     @Test func knowsWhenYouHaveFinished() {
         func stop(_ level: (Double) -> Double) -> Double { var e = Endpoint(), t = 0.0; while t < 20 { t += 0.05; if e.add(level(t), seconds: 0.05) { break } }; return t }
         let word = stop { $0 > 0.5 && $0 < 1.1 ? 0.2 : 0.003 }
-        #expect(word > 1.7 && word < 2.1); #expect(abs(stop { _ in 0.003 } - 4) < 0.2); #expect(abs(stop { _ in 0.2 } - 7) < 0.2)
+        #expect(word > 1.7 && word < 2.1)
+        let atOnce = stop { $0 < 1.4 ? ($0.truncatingRemainder(dividingBy: 0.3) < 0.1 ? 0.08 : 0.2) : 0.003 }
+        #expect(atOnce > 2 && atOnce < 2.5, "cut off someone who started at once")
+        #expect(abs(stop { _ in 0.003 } - 4) < 0.2); #expect(abs(stop { _ in 0.2 } - 7) < 0.2)
     }
 }

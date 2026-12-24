@@ -5,12 +5,13 @@ public struct Endpoint: Sendable {
     private var peak = 0.0, quiet = 0.0, heard = 0.0, room = 1.0
     public init() {}
 
+    /// Someone who starts at once has no quiet room to measure, so the room never counts for more than half the loudest sound.
     /// Give it the loudness of the next stretch and how long it lasted. True when it's time to stop.
     public mutating func add(_ level: Double, seconds: Double) -> Bool {
         heard += seconds
         if heard < 0.3 { room = min(room, level) }
         peak = max(peak, level)
-        quiet = level > max(0.012, room * 2.5, peak * 0.16) ? 0 : quiet + seconds
+        quiet = level > max(0.012, min(room * 2.5, peak * 0.5), peak * 0.16) ? 0 : quiet + seconds
         return (peak > 0.02 && quiet > 0.8 && heard > 0.9) || heard > 7 || (peak < 0.02 && heard > 4)
     }
 }

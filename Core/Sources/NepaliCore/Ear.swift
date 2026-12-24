@@ -9,11 +9,17 @@ public enum Ear {
 
     static let edges: [Double] = {
         func mel(_ f: Double) -> Double { 1127 * log(1 + f / 700) }
-        return (0..<(bands + 2)).map { 700 * (exp((mel(90) + (mel(7000) - mel(90)) * Double($0) / Double(bands + 1)) / 1127) - 1) * Double(size) / rate }
+        let low = mel(90), step = (mel(7000) - low) / Double(bands + 1)
+        return (0..<(bands + 2)).map { (i: Int) -> Double in
+            let hz = 700 * (exp((low + step * Double(i)) / 1127) - 1)
+            return hz * Double(size) / rate
+        }
     }()
-    static let window: [Double] = (0..<size).map { 0.54 - 0.46 * cos(2 * .pi * Double($0) / Double(size - 1)) }
-    static let cosines: [[Double]] = (0..<count).map { k in (0..<bands).map { cos(.pi * Double(k) * (Double($0) + 0.5) / Double(bands)) } }
-    static let lift: [Double] = (0..<count).map { (1 + 11 * sin(.pi * Double($0) / 22)) / 20 }
+    static let window: [Double] = (0..<size).map { (i: Int) -> Double in 0.54 - 0.46 * cos(2 * Double.pi * Double(i) / Double(size - 1)) }
+    static let cosines: [[Double]] = (0..<count).map { (k: Int) -> [Double] in
+        (0..<bands).map { (m: Int) -> Double in cos(Double.pi * Double(k) * (Double(m) + 0.5) / Double(bands)) }
+    }
+    static let lift: [Double] = (0..<count).map { (k: Int) -> Double in (1 + 11 * sin(Double.pi * Double(k) / 22)) / 20 }
 
     static func fft(_ re: inout [Double], _ im: inout [Double]) {
         var j = 0
@@ -48,13 +54,21 @@ public enum Ear {
                 re[i] = (v - 0.97 * before) * window[i]; e += v * v
             }
             fft(&re, &im)
-            let logs: [Double] = (0..<bands).map { m in
+            let logs: [Double] = (0..<bands).map { (m: Int) -> Double in
                 let a = edges[m], b = edges[m + 1], c = edges[m + 2]
                 var v = 1e-7, i = Int(a.rounded(.up))
-                while Double(i) < c { let p = re[i] * re[i] + im[i] * im[i]; v += p * (Double(i) < b ? (Double(i) - a) / (b - a) : (c - Double(i)) / (c - b)); i += 1 }
+                while Double(i) < c {
+                    let p = re[i] * re[i] + im[i] * im[i], x = Double(i)
+                    let share = x < b ? (x - a) / (b - a) : (c - x) / (c - b)
+                    v += p * share; i += 1
+                }
                 return log(v)
             }
-            frames.append((0..<count).map { k in zip(logs, cosines[k]).reduce(0) { $0 + $1.0 * $1.1 } * lift[k] })
+            frames.append((0..<count).map { (k: Int) -> Double in
+                var v = 0.0
+                for m in 0..<bands { v += logs[m] * cosines[k][m] }
+                return v * lift[k]
+            })
             energy.append((e / Double(size)).squareRoot())
             s += hop
         }
@@ -69,8 +83,9 @@ public enum Ear {
         var g = Array(frames[a...b])
         for i in g.indices { g[i][0] *= 0.35 }
         for k in 0..<count {
-            let mean = g.reduce(0) { $0 + $1[k] } / Double(g.count)
-            let spread = (g.reduce(0) { $0 + ($1[k] - mean) * ($1[k] - mean) } / Double(g.count)).squareRoot(), d = (spread == 0 ? 1 : spread) * 0.5 + 1
+            let column = g.map { $0[k] }, n = Double(column.count), mean = column.reduce(0, +) / n
+            let spread = (column.map { ($0 - mean) * ($0 - mean) }.reduce(0, +) / n).squareRoot()
+            let d = (spread == 0 ? 1 : spread) * 0.5 + 1
             for i in g.indices { g[i][k] = (g[i][k] - mean) / d }
         }
         return g
@@ -80,7 +95,7 @@ public enum Ear {
     static func slope(_ g: Shape) -> Shape {
         g.indices.map { i in
             let a = g[max(0, i - 2)], b = g[min(g.count - 1, i + 2)]
-            return g[i] + (0..<count).map { (b[$0] - a[$0]) * 0.8 }
+            return g[i] + (0..<count).map { (k: Int) -> Double in (b[k] - a[k]) * 0.8 }
         }
     }
 
@@ -136,7 +151,9 @@ public enum Ear {
 
     public static func open(_ packed: Data) -> Shape {
         let b = [UInt8](packed)
-        return stride(from: 0, to: b.count - b.count % count, by: count).map { i in (0..<count).map { (Double(b[i + $0]) - 128) / 32 } }
+        return stride(from: 0, to: b.count - b.count % count, by: count).map { (i: Int) -> [Double] in
+            (0..<count).map { (k: Int) -> Double in (Double(b[i + k]) - 128) / 32 }
+        }
     }
-    public static func pack(_ g: Shape) -> Data { Data(g.joined().map { UInt8(max(0, min(255, ($0 * 32 + 128).rounded()))) }) }
+    public static func pack(_ g: Shape) -> Data { Data(g.joined().map { (v: Double) -> UInt8 in UInt8(max(0, min(255, (v * 32 + 128).rounded()))) }) }
 }
