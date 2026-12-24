@@ -27,8 +27,9 @@ A yes covers the one thing it was given for. "Build the app" is not a yes to Tes
   happens. Never show a finished Nepali line as a button to tap.
 - **It keeps up with the learner**: slower after misses, faster after easy answers, words return when they'd fade.
 - **An update never resets anyone.** New lessons are new entries beside the old ones.
-- **Nepali is written by hand and checked.** No AI output reaches the learner as Nepali. A model may only pick from the
-  fixed list. Mark lines as unchecked until a native speaker has gone through them.
+- **Nepali comes only from the fixed list** in `design/mockup/content.js`. The running app never makes any up: a model may
+  only pick from the list. The lines were drafted with an AI, so call them unchecked until a native speaker has gone
+  through them.
 - **Private by default.** Speech, camera and clips stay on the phone.
 - **People in pictures are computer-made**, never real, and the credits say so. No readable text in pictures.
 - English speakers first. Hindi speakers later.

@@ -16,8 +16,8 @@ SwiftUI, iOS 26 and up.
 
 ## Rules
 
-- **Nepali:** every line is written by hand in `design/mockup/content.js`. No AI writes any: Apple's on-device model may
-  only pick a line that is already there. No native speaker has checked the lines or the voices yet.
+- **Nepali:** every line is fixed in `design/mockup/content.js`. They were drafted with an AI while building, and the
+  running app writes none: Apple's on-device model may only pick a line that is already there. No native speaker has checked the lines or the voices yet.
 - **Speech:** Apple has no Nepali speech recognition. The app compares the sound with stored voices saying each line, on
   the phone. Nothing is sent anywhere. So far it has only been tried with computer-made voices.
 - **Growth:** new lessons are new entries, so an update adds to what a learner knows and never resets it.

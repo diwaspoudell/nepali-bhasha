@@ -56,7 +56,7 @@ The taxi and dinner as native screens. The owner has approved building them with
 
 ## Not checked
 
-- No native speaker has checked the lines, the romanisation or the voices, or whether the clothes, streets and faces look
+- The lines were drafted with an AI. No native speaker has checked them, the romanisation or the voices, or whether the clothes, streets and faces look
   right for Nepal.
 - Never run on a real iPhone. The listening has only heard computer-made voices.
 - Loud rooms: in a quiet room no wrong line was accepted in 544 tries, with loud talk nearby 72 were. Try the iPhone's
