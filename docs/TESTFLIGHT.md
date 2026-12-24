@@ -16,7 +16,7 @@ starts it by hand. Builds are marked "TestFlight Internal Only", so they can't r
 4. Any agreement that's waiting under Business. Apple blocks new apps until it's signed.
 5. A new app: platform iOS, a name, primary language, the bundle ID from step 2, and a SKU of your choice, such as
    `nepalibhasha`. A name can be taken already, and it can change later.
-6. An API key: Users and Access > Integrations > App Store Connect API > Team Keys, role **Admin**. Apple's cloud signing
+6. An API key with the role Admin. If you already have one, use it. Otherwise: Users and Access > Integrations > App Store Connect API > Team Keys, role **Admin**. Apple's cloud signing
    refuses lesser roles. An Admin key can change the whole account, so keep the file safe and revoke the key when it's no
    longer needed. It can be downloaded only once.
 7. In the app's TestFlight tab: an internal group with yourself in it. Then install the TestFlight app on the iPhone.

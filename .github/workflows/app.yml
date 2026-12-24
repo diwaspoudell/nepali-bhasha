@@ -14,8 +14,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [macos-26, macos-15, macos-15-intel, macos-26-intel]
-    runs-on: ${{ matrix.os }}
+        play: [taxi, dinner, small, motion]
+    runs-on: macos-26-intel # these start at once, the newer Macs are often full
     timeout-minutes: 58
     steps:
       - uses: actions/checkout@v4
@@ -35,12 +35,14 @@ jobs:
           echo "UDID=$UDID" >> "$GITHUB_ENV"
           xcrun simctl boot "$UDID"; xcrun simctl bootstatus "$UDID" > /dev/null
       - name: Tests
+        if: matrix.play == 'taxi'
         run: |
           set -o pipefail
           xcodebuild test-without-building -project NepaliBhasha.xcodeproj -scheme NepaliBhasha -destination "id=$UDID" -derivedDataPath build ARCHS=$(uname -m) > test.log 2>&1; S=$?
           grep -aE "✘|✔|Test run with|error:|Fatal" test.log | sort -u | head -90; exit $S
       - name: Pictures
         if: ${{ !cancelled() && env.UDID }}
+        env: { PLAY: "${{ matrix.play }}" }
         timeout-minutes: 32
         run: bash ci/pictures.sh "$(find build -name NepaliBhasha.app -path '*simulator*' | head -1)"
   release: # the build that TestFlight would get, made without an account and thrown away

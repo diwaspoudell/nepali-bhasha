@@ -80,6 +80,7 @@ recording of mummy/aunty/didī or a typed name yet. The father is asked and stor
 
 ## Waiting on the owner
 
-- TestFlight. `docs/TESTFLIGHT.md` lists what they must supply. The workflow is ready and has never been run. Don't start it.
+- TestFlight. `docs/TESTFLIGHT.md` lists what they must supply. The workflow is ready and has never been run. The owner has said yes to
+  TestFlight for themselves alone. It may go up once every screen has been checked, the family words are in, and their setup is done.
 - Any online speech or AI service. None is used.
 - Someone from Nepal to go through the lines.
