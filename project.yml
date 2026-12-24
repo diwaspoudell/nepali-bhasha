@@ -1,4 +1,5 @@
-# Xcode project for Nepali Bhasha. Run `xcodegen generate` in this folder to make it.
+# Xcode project for Nepali Teacher. NepaliBhasha is its working name, kept in the code, the bundle IDs and the App Group.
+# Run `xcodegen generate` in this folder to make it.
 name: NepaliBhasha
 options:
   bundleIdPrefix: com.diwaspoudel
@@ -23,7 +24,7 @@ targets:
     info:
       path: App/Info.plist
       properties:
-        CFBundleDisplayName: Nepali Bhasha
+        CFBundleDisplayName: Nepali Teacher
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         ITSAppUsesNonExemptEncryption: false
@@ -46,7 +47,7 @@ targets:
     info:
       path: Widget/Info.plist
       properties:
-        CFBundleDisplayName: Nepali Bhasha
+        CFBundleDisplayName: Nepali Teacher
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         UIAppFonts: [TiroDevanagariHindi-Regular.ttf]

@@ -19,7 +19,7 @@ final class Camera: NSObject {
     func start(film: Bool, onFrame: (@Sendable (CVPixelBuffer) -> Void)? = nil) async {
         guard state != .running else { return }
         guard let d = AVCaptureDevice.default(.builtInWideAngleCamera, for: .video, position: film ? .front : .back) else { state = .unavailable("There's no camera here."); return }
-        guard await AVCaptureDevice.requestAccess(for: .video) else { state = .unavailable("Turn on the camera for Nepali Bhasha in Settings."); return }
+        guard await AVCaptureDevice.requestAccess(for: .video) else { state = .unavailable("Turn on the camera for Nepali Teacher in Settings."); return }
         guard let i = try? AVCaptureDeviceInput(device: d) else { state = .unavailable("The camera can't start right now."); return }
         let mic = film ? await AVCaptureDevice.requestAccess(for: .audio) : false
         session.beginConfiguration()

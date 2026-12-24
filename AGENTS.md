@@ -1,4 +1,7 @@
-# Working on Nepali Bhasha
+# Working on Nepali Teacher
+
+The app is called **Nepali Teacher** wherever people see it. `NepaliBhasha` and `nepalibhasha` stay in the code, the bundle
+IDs, the App Group and the repo's name: they're registered with Apple, so never change them.
 
 For every agent, whichever tool it runs in.
 

@@ -4,9 +4,12 @@ Last updated: 24 December 2026. Rules and plan: `AGENTS.md`.
 
 ## What this is
 
-An iPhone app that teaches adults Nepali by putting them in situations: bargaining for a taxi at night in Kathmandu,
+**Nepali Teacher**, an iPhone app that teaches adults Nepali by putting them in situations: bargaining for a taxi at night in Kathmandu,
 dinner with a partner's or a friend's family. A word turns up when it's needed, the learner says it or builds it from its sounds, and
 the person in front of them reacts. It remembers what holds and what fades. SwiftUI, iOS 26 and up.
+
+The owner chose the name on 24 December. `NepaliBhasha` and `nepalibhasha` remain in the code, the bundle IDs, the App Group
+and the repo, and must not change. The name people see is `CFBundleDisplayName` in `project.yml`, for the app and the widget.
 
 ## Where it stands
 

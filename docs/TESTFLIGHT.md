@@ -14,8 +14,9 @@ starts it by hand. Builds are marked "TestFlight Internal Only", so they can't r
 **In App Store Connect**
 
 4. Any agreement that's waiting under Business. Apple blocks new apps until it's signed.
-5. A new app: platform iOS, a name, primary language, the bundle ID from step 2, and a SKU of your choice, such as
-   `nepalibhasha`. A name can be taken already, and it can change later.
+5. A new app: platform iOS, the name `Nepali Teacher`, primary language, the bundle ID from step 2, and a SKU of your
+   choice, such as `nepalibhasha`. If Apple says the name is taken, add a word to it there. The name under the icon comes
+   from the app itself and stays Nepali Teacher.
 6. An API key with the role Admin. If you already have one, use it. Otherwise: Users and Access > Integrations > App Store Connect API > Team Keys, role **Admin**. Apple's cloud signing
    refuses lesser roles. An Admin key can change the whole account, so keep the file safe and revoke the key when it's no
    longer needed. It can be downloaded only once.

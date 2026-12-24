@@ -2,7 +2,7 @@ import AppIntents
 import NepaliCore
 import SwiftUI
 
-/// "How do I say stop here in Nepali Bhasha?" Answers come only from the fixed list.
+/// "How do I say stop here in Nepali Teacher?" Answers come only from the fixed list.
 struct PhraseEntity: AppEntity {
     static let typeDisplayRepresentation: TypeDisplayRepresentation = "Phrase"
     static let defaultQuery = PhraseQuery()

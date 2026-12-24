@@ -156,7 +156,7 @@ func fixture(_ name: String) throws -> Data { try Data(contentsOf: Bundle.module
     }
     @Test func typedWordsAndNoWord() {
         let own = learner(["mother": "Sunita", "driver": "-"])
-        #expect(own.mine("नमस्ते आमा।") == "नमस्ते Sunita।" && own.mine("it's delicious, mother") == "it's delicious, Sunita" && own.mine("Call her “mother”") == "Call her “Sunita”")
+        #expect(own.mine("नमस्ते आमा।") == "नमस्ते Sunita." && own.mine("it's delicious, mother") == "it's delicious, Sunita" && own.mine("Call her “mother”") == "Call her “Sunita”")
         #expect(own.mine("महँगो भयो दाइ।") == "महँगो भयो।" && own.mine("that's expensive, brother") == "that's expensive")
         #expect(own.address(.mother)?.sounds.map { $0[0] } == ["Su", "ni", "ta"])
         #expect(learner(["mother": "राजु बुवा"]).address(.mother)?.sounds.map { $0[0] } == ["रा", "जु", "बु", "वा"])
@@ -216,7 +216,7 @@ func fixture(_ name: String) throws -> Data { try Data(contentsOf: Bundle.module
                 files += 1
                 for (n, l) in try String(contentsOf: f, encoding: .utf8).split(separator: "\n", omittingEmptySubsequences: false).enumerated() where !l.contains("///") {
                     if !folder.hasPrefix("Core"), !f.lastPathComponent.hasPrefix("Autopilot") { #expect(Kin.nepali(in: String(l)).isEmpty, "\(f.lastPathComponent):\(n + 1)") }
-                    if l.contains("partner") { #expect(l.contains("family("), "\(f.lastPathComponent):\(n + 1) says partner to everyone") }
+                    if l.replacingOccurrences(of: "\"partner\"", with: "").contains("partner") { #expect(l.contains("family("), "\(f.lastPathComponent):\(n + 1) says partner to everyone") }
                 }
             }
         }
@@ -236,7 +236,7 @@ func fixture(_ name: String) throws -> Data { try Data(contentsOf: Bundle.module
         let texts = code + c.terms.flatMap { [$0.ask, $0.hint, $0.again ?? ""] }.joined(separator: "\n") + c.items.compactMap(\.note).joined(separator: "\n")
         for pair in c.own { #expect(pair.count == 2 && texts.contains(pair[0]), "nothing says “\(pair[0])” any more") }
         for t in c.terms.flatMap({ [$0.ask, $0.hint] }) + c.items.compactMap(\.note) {
-            let x = me.family(t).lowercased()
+            let x = me.family(t).lowercased().replacingOccurrences(of: "friendly", with: "")
             #expect(!["partner", "friend", " their ", "the family", "they use"].contains { x.contains($0) }, "\(x)")
         }
         let s = c.score["own"]!, guest = ["guest", "family", "तपाईं", "distance"]

@@ -1,7 +1,7 @@
-# nepali-bhasha
+# Nepali Teacher
 
 An iPhone app that teaches adults Nepali by putting them in situations: getting a fair taxi fare, dinner with a
-partner's mother. Each word turns up at the moment it's needed, and what the learner says decides what happens.
+partner's family. Each word turns up at the moment it's needed, and what the learner says decides what happens.
 SwiftUI, iOS 26 and up.
 
 **Picking this up?** Read `HANDOFF.md` for where it stands and `AGENTS.md` for the rules and the plan.
