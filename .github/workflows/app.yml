@@ -40,6 +40,6 @@ jobs:
           xcodebuild test-without-building -project NepaliBhasha.xcodeproj -scheme NepaliBhasha -destination "id=$UDID" -derivedDataPath build ARCHS=$(uname -m) > test.log 2>&1; S=$?
           grep -aE "✘|✔|Test run with|error:|Fatal" test.log | sort -u | head -90; exit $S
       - name: Pictures
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && env.UDID }}
         timeout-minutes: 32
         run: bash ci/pictures.sh "$(find build -name NepaliBhasha.app -path '*simulator*' | head -1)"
