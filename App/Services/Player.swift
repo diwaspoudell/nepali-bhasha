@@ -26,7 +26,7 @@ final class Player {
         stop(); let me = turn
         guard let u = Voices.shared.clip(line, role), let c = clips[u] ?? load(u) else { return false }
         clips[u] = c; speed = voicePitch * (slowly ? 0.74 : 1); pitch.rate = Float(voicePitch); pace.rate = slowly ? 0.74 : 1
-        if start() { voice.scheduleBuffer(c.sound, at: nil, options: .interrupts); voice.play() }
+        if start() { voice.scheduleBuffer(c.sound, at: nil, options: .interrupts, completionHandler: nil); voice.play() }
         now = c; began = CACurrentMediaTime()
         let length = isSilent ? 0.35 : c.seconds / speed + 0.06
         while CACurrentMediaTime() - began < length, turn == me, !Task.isCancelled { try? await Task.sleep(for: .milliseconds(30)) }
