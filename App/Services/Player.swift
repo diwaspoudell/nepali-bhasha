@@ -60,6 +60,9 @@ final class Player {
     func pauseForListening() { stop(); isListening = true; engine.pause() }
     func resume() { isListening = false; if place != nil, start() { room.play() } }
 
+    /// Back from the background or a phone call: the room starts again.
+    func wake() { if !isListening, place != nil, !engine.isRunning { resume() } }
+
     private func start() -> Bool {
         guard !isListening else { return false }
         if engine.isRunning { return true }

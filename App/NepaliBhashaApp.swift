@@ -11,6 +11,7 @@ struct NepaliBhashaApp: App {
 struct Root: View {
     private enum Screen { case arrival, scene(Night), after(Night), home }
     @Environment(Store.self) private var store
+    @Environment(\.scenePhase) private var phase
     @State private var screen: Screen?
     @State private var tab = "situations"
 
@@ -31,6 +32,7 @@ struct Root: View {
                 }.preferredColorScheme(.dark).transition(.opacity)
             }
         }
+        .onChange(of: phase) { _, p in if p == .active { Player.shared.wake() } }
         .task { if screen == nil { screen = store.learner.isNew && store.learner.evenings.isEmpty ? .arrival : .home; Autopilot.start(store, go: go) } }
     }
     private func show(_ s: Screen) { store.updateWidget(); withAnimation(.easeInOut(duration: 0.35)) { screen = s } }

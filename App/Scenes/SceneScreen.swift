@@ -4,6 +4,7 @@ import SwiftUI
 /// A scene: someone in front of you, what they just said, and one thing to do.
 struct SceneScreen: View {
     let night: Night, leave: () -> Void
+    @Environment(\.scenePhase) private var phase
     private var play: Play { night.play }
 
     var body: some View {
@@ -27,6 +28,7 @@ struct SceneScreen: View {
             }
         }
         .foregroundStyle(Color.cream).tint(Color.cream).preferredColorScheme(.dark).statusBarHidden()
+        .onChange(of: phase) { _, p in if p == .background { play.ears.stop() } }
     }
 }
 
