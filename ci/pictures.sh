@@ -1,6 +1,7 @@
 # Lets the app play itself on simulators and prints contact sheets as base64 into the log.
 # ci/pictures.sh <path to the app>
-APP=$1; cd "$(dirname "$0")/.."; mkdir -p pictures; python3 -m venv .venv > /dev/null && .venv/bin/pip -q install pillow
+[ -d "$1" ] || { echo "no app"; exit 0; }
+APP=$(cd "$1" && pwd); cd "$(dirname "$0")/.."; mkdir -p pictures; python3 -m venv .venv > /dev/null && .venv/bin/pip -q install pillow
 RUNTIME=$(xcrun simctl list runtimes -j | python3 -c "import json,sys;print([r['identifier'] for r in json.load(sys.stdin)['runtimes'] if r['isAvailable'] and 'iOS-26' in r['identifier']][-1])")
 play() { # name, phone type, then settings for the app
   local N=$1 T=$2 D=$PWD/pictures/$1; shift 2; mkdir -p "$D"; local U; U=$(xcrun simctl create "nb-$N" "$T" "$RUNTIME") || return
