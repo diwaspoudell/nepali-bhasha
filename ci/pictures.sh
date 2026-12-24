@@ -18,6 +18,12 @@ play() { # phone, name, then settings for the app
 RUNTIME=$(xcrun simctl list runtimes -j | python3 -c "import json,sys;print([r['identifier'] for r in json.load(sys.stdin)['runtimes'] if r['isAvailable'] and 'iOS-26' in r['identifier']][-1])")
 small() { local U; U=$(xcrun simctl create small "iPhone SE (3rd generation)" "$RUNTIME") || return; sim 60 boot "$U"; sim 300 bootstatus "$U" > /dev/null; say "small phone ready"; play "$U" slow BOT=slow SCENE=taxi; }
 sim 20 status_bar "$UDID" override --time 21:41
-play "$UDID" taxi BOT=quick SCENE=taxi HOME_FIRST=1; play "$UDID" dinner BOT=some SCENE=dinner; sim 20 ui "$UDID" content_size accessibility-large
+play "$UDID" taxi BOT=quick SCENE=taxi HOME_FIRST=1; play "$UDID" dinner BOT=some SCENE=dinner; # motion: the first minute of a dinner at its real pace, filmed
+moving() { local U=$1 N=$2 D=$PWD/pictures/$2; mkdir -p "$D"; sim 40 uninstall "$U" $ID; sim 90 install "$U" "$APP"
+  xcrun simctl io "$U" recordVideo --force "pictures/$N.mov" > /dev/null 2>&1 & local V=$!; sleep 3
+  SIMCTL_CHILD_BOT=some SIMCTL_CHILD_LIVE=1 SIMCTL_CHILD_SCENE=$3 perl -e 'alarm 60; exec @ARGV' xcrun simctl launch "$U" $ID; sleep 32; kill -INT $V; wait $V
+  swift ci/frames.swift "pictures/$N.mov" "$D" "$4" 4 20 || say "$N: no frames"; .venv/bin/python ci/sheets.py "$D"; }
+moving "$UDID" motion-dinner dinner 14; moving "$UDID" motion-taxi taxi 12
+sim 20 ui "$UDID" content_size accessibility-large
 play "$UDID" seat BOT=some SCENE=seat MOST=8
 xcrun simctl shutdown "$UDID"; [ -n "$QUICK" ] || small

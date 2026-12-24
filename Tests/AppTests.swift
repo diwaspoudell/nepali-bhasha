@@ -70,4 +70,10 @@ import Testing
         a.change { me in for id in ["kati", "mahango"] { me.answer(c[id]!, .easy, today: 100, tonight: &night) } }
         let g = Store.glance(a.learner); #expect(g.asks.count == 2 && Set((100...101).compactMap { g.ask(on: $0)?.ne }).count == 2)
     }
+    @Test func aMouthOpensWhileALineIsSaid() async throws {
+        let p = Player.shared, line = "नमस्ते। आउनुस्, बस्नुस्।"; try #require(Voices.shared.clip(line, .mother) != nil)
+        var widest: Float = 0; let say = Task { await p.say(line, as: .mother) }
+        for _ in 0..<40 { try await Task.sleep(for: .milliseconds(40)); widest = max(widest, p.mouth) }
+        #expect(await say.value && widest > 0.5); try await Task.sleep(for: .milliseconds(200)); #expect(p.mouth == 0)
+    }
 }
