@@ -106,7 +106,7 @@ final class Dice { var s: Int; init(_ s: Int) { self.s = s }; func roll() -> Dou
                 bot.steps = []
                 let before = me
                 if d.roll() < 0.5 { let t = Taxi(learner: me, today: day, stage: bot, random: d.roll); bot.fare = { t.fare }; try await t.play(); me = t.learner }
-                else { let t = Dinner(learner: me, today: day, stage: bot, random: d.roll); try await t.play(); me = t.learner; #expect(Kin.nepali(in: t.verdict).isSubset(of: Set(Person.allCases.compactMap { me.address($0)?.ne }))) }
+                else { let t = Dinner(learner: me, today: day, stage: bot, random: d.roll); try await t.play(); me = t.learner; #expect(Kin.nepali(in: t.verdict).isSubset(of: Set(Person.allCases.flatMap { Array(Kin.nepali(in: me.address($0)?.ne ?? "")) }))) }
                 func words(_ key: String, _ value: String) -> Set<String> {
                     guard let p = Person.allCases.first(where: { key.hasPrefix($0.rawValue) }) else { return [] }
                     var x = Learner(); x.setTerm(p.rawValue, value); return Kin.nepali(in: x.address(p)?.ne ?? "")
