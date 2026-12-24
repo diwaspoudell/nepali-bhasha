@@ -6,13 +6,14 @@ import SwiftUI
 @MainActor final class FilmStock {
     static let shared = FilmStock()
     let device: MTLDevice, queue: MTLCommandQueue, pipeline: MTLRenderPipelineState
+    private let loader: MTKTextureLoader
     private var pictures: [String: Picture] = [:], order: [String] = [], loading: [String: Task<Picture?, Never>] = [:]
 
     private init?() {
         guard let d = MTLCreateSystemDefaultDevice(), let q = d.makeCommandQueue(), let l = d.makeDefaultLibrary() else { return nil }
         let p = MTLRenderPipelineDescriptor(); p.vertexFunction = l.makeFunction(name: "filmCorner"); p.fragmentFunction = l.makeFunction(name: "film"); p.colorAttachments[0].pixelFormat = .bgra8Unorm
         guard let s = try? d.makeRenderPipelineState(descriptor: p) else { return nil }
-        device = d; queue = q; pipeline = s
+        device = d; queue = q; pipeline = s; loader = MTKTextureLoader(device: d)
     }
 
     func ready(_ n: String) -> Picture? { pictures[n] }
@@ -20,10 +21,12 @@ import SwiftUI
         if let p = pictures[n] { return p }
         if let t = loading[n] { return await t.value }
         guard let i = Picture.all[n], let u = Bundle.main.url(forResource: n, withExtension: "jpg") else { return nil }
-        let d = device
-        let t = Task.detached(priority: .userInitiated) { () -> Picture? in
-            guard let x = try? MTKTextureLoader(device: d).newTexture(URL: u, options: [.SRGB: false, .origin: MTKTextureLoader.Origin.topLeft, .textureStorageMode: NSNumber(value: MTLStorageMode.private.rawValue)]) else { return nil }
-            return Picture(info: i, texture: x)
+        let loader = loader, how: [MTKTextureLoader.Option: Any] = [.SRGB: false, .origin: MTKTextureLoader.Origin.topLeft, .textureStorageMode: NSNumber(value: MTLStorageMode.private.rawValue)]
+        // never the version that waits: it holds one of the few threads that async code shares, and with only one of them the app stood still
+        let t = Task { @MainActor () -> Picture? in
+            await withCheckedContinuation { (c: CheckedContinuation<Picture?, Never>) in
+                loader.newTexture(URL: u, options: how) { @Sendable x, _ in c.resume(returning: x.map { Picture(info: i, texture: $0) }) }
+            }
         }
         loading[n] = t; let p = await t.value; loading[n] = nil
         if let p { pictures[n] = p; order.append(n); while order.count > 16 { pictures[order.removeFirst()] = nil } }
