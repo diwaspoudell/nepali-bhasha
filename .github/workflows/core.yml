@@ -13,4 +13,6 @@ jobs:
     timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
-      - run: cd Core && swift --version 2>&1 | head -2 && swift test 2>&1 | grep -vE "^\[|Compiling|Build complete|Copying" | tail -70; exit ${PIPESTATUS[0]}
+      - run: |
+          cd Core; swift --version 2>&1 | head -1; swift test > test.log 2>&1; S=$?
+          grep -aE "error:|Fatal|✘|✔|Test run|^ *[wg]|Core/(Sources|Tests).*swift:[0-9]+" test.log | grep -av "^\[" | cut -c1-400 | awk '!seen[$0]++' | head -90; exit $S
