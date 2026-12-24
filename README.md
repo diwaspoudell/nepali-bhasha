@@ -1,31 +1,23 @@
 # nepali-bhasha
 
-An iPhone app that teaches adults Nepali by getting them into conversations. SwiftUI, iOS 26 and up.
+An iPhone app that teaches adults Nepali by putting them in situations: getting a fair taxi fare, dinner with a
+partner's mother. Each word turns up at the moment it's needed, and what the learner says decides what happens.
+SwiftUI, iOS 26 and up.
 
-You answer six questions that adapt to you, see what you know drawn as a mountain ridge, then climb from
-Kathmandu to Everest Base Camp. Each stop is a short lesson and a conversation. Altitude is the score.
+| Folder | What it is |
+| --- | --- |
+| `Core` | A Swift package with everything the app knows and decides: the lines, the learner's memory and pacing, the voices, speech matching. No screens, tested in seconds with `swift test`. |
+| `App` | The iPhone app around it. The taxi, dinner and other scenes aren't built yet. |
+| `design/mockup` | The mockup that the app follows. `ci/mockup.mjs` plays it in Chrome as several kinds of learner. |
+| `tools/export.mjs` | Copies the lines, voices and test cases from the mockup into `Core`. Run it after changing the mockup. |
 
-## What runs where
+## Rules
 
-| Part | Uses | On the phone? |
-| --- | --- | --- |
-| Level check, lessons, tea stall talk | `content/course.json` | Yes |
-| Say it in English | Apple's on-device model picks a line by its id; Apple's English word matching on other iPhones | Yes |
-| Word hunt | ARKit, Vision image labels, and a second look by Apple's model on iOS 27 | Yes |
-| Hand signs | Vision hand pose | Yes |
-| Write a letter | Your strokes compared with the letter's shape | Yes |
-| Say it out loud | Loudness and length beside a recording. It doesn't judge single sounds | Yes |
-| Video diary | AVFoundation, clips stay in the app's folder | Yes |
-| Siri, Action button, Visual Intelligence, widget | App Intents, WidgetKit | Yes |
-
-Apple has no Nepali speech recognition, text recognition, translation or language model support, so the app never
-asks for them. Run the "Nepali support" workflow to ask the iOS runtime itself.
-
-## The rule about Nepali
-
-Every Nepali line is in `content/course.json`. No AI writes any: it may only choose a line that
-is already there. **No native speaker has checked the lines yet.** Practise, Recording booth
-lets one read them in and flag mistakes. Exported recordings go in `App/Resources/Recordings`.
+- **Nepali:** every line is written by hand in `design/mockup/content.js`. No AI writes any: Apple's on-device model may
+  only pick a line that is already there. No native speaker has checked the lines or the voices yet.
+- **Speech:** Apple has no Nepali speech recognition. The app compares the sound with stored voices saying each line, on
+  the phone. Nothing is sent anywhere. So far it has only been tried with computer-made voices.
+- **Growth:** new lessons are new entries, so an update adds to what a learner knows and never resets it.
 
 ## Build
 
@@ -33,7 +25,7 @@ lets one read them in and flag mistakes. Exported recordings go in `App/Resource
     xcodegen generate
     open NepaliBhasha.xcodeproj
 
-With Xcode 26, take `IOS27_SDK` out of `project.yml`. Camera screens need a real iPhone.
+## Voices
 
-`design/mockup` is the tappable mockup; `node design/export-art.mjs` turns its drawings into the app's images.
-Font: Anek Devanagari, SIL Open Font License.
+Made with Piper. The learner, mother and passenger use the Nepali google voice, trained on OpenSLR 43 (CC BY-SA 4.0).
+The driver uses the chitwan voice (CC0).

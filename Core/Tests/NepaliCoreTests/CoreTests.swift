@@ -122,4 +122,10 @@ func fixture(_ name: String) throws -> Data { try Data(contentsOf: Bundle.module
         let g = try #require(Ear.shape(of: sound("heard-0.pcm"))), back = Ear.open(Ear.pack(g))
         #expect(back.count == g.count && zip(g.joined(), back.joined()).allSatisfy { abs($0 - $1) < 0.02 })
     }
+    /// A short word, then silence: it stops soon after. Silence alone: it gives up. Noise all through: it stops at seven seconds.
+    @Test func knowsWhenYouHaveFinished() {
+        func stop(_ level: (Double) -> Double) -> Double { var e = Endpoint(), t = 0.0; while t < 20 { t += 0.05; if e.add(level(t), seconds: 0.05) { break } }; return t }
+        let word = stop { $0 > 0.5 && $0 < 1.1 ? 0.2 : 0.003 }
+        #expect(word > 1.7 && word < 2.1); #expect(abs(stop { _ in 0.003 } - 4) < 0.2); #expect(abs(stop { _ in 0.2 } - 7) < 0.2)
+    }
 }
