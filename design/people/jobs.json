@@ -1,0 +1,333 @@
+[
+ {
+  "out": "pictures/a1.jpg",
+  "seed": 11,
+  "w": 672,
+  "h": 800,
+  "prompt": "A Nepali taxi driver, about 45, weathered light brown face with high cheekbones, a trimmed moustache and kind tired eyes, wearing a tall patterned Dhaka topi cap in dull red, orange and black weave, a dark grey wool waistcoat over a shirt and a knitted scarf, standing on a wet narrow street in the old town of Kathmandu at night, light drizzle, brick houses with carved wooden windows and a few warm lamps far out of focus. behind him on the left his small old white hatchback taxi, front view, headlights on, an unlit plain yellow roof light. He looks straight at the camera, calm, waiting. Framed from the waist up, his head in the upper right third, the taxi filling the left. Cinematic film still, 50mm lens, natural skin texture, documentary realism, muted warm and dark tones, fine film grain, soft directional light on the face, no flash. No readable text, no logos."
+ },
+ {
+  "out": "pictures/b1.jpg",
+  "seed": 12,
+  "w": 672,
+  "h": 800,
+  "prompt": "A Nepali taxi driver, about 28, slim face with high cheekbones, clean shaven with light stubble, short black hair, wearing a faded navy puffer jacket over a hoodie, standing on a wet narrow street in the old town of Kathmandu at night, light drizzle, brick houses with carved wooden windows and a few warm lamps far out of focus. behind him on the left his small old white hatchback taxi, front view, headlights on, an unlit plain yellow roof light. He looks straight at the camera, alert, a little impatient. Framed from the waist up, his head in the upper right third, the taxi filling the left. Cinematic film still, 50mm lens, natural skin texture, documentary realism, muted warm and dark tones, fine film grain, soft directional light on the face, no flash. No readable text, no logos."
+ },
+ {
+  "out": "pictures/c1.jpg",
+  "seed": 13,
+  "w": 672,
+  "h": 800,
+  "prompt": "A Nepali taxi driver, about 63, deeply lined Himalayan face, grey hair and a short grey beard, thin wire glasses, wearing a brown wool beanie and a thick old checked wool jacket, standing on a wet narrow street in the old town of Kathmandu at night, light drizzle, brick houses with carved wooden windows and a few warm lamps far out of focus. behind him on the left his small old white hatchback taxi, front view, headlights on, an unlit plain yellow roof light. He looks straight at the camera, patient and dry. Framed from the waist up, his head in the upper right third, the taxi filling the left. Cinematic film still, 50mm lens, natural skin texture, documentary realism, muted warm and dark tones, fine film grain, soft directional light on the face, no flash. No readable text, no logos."
+ },
+ {
+  "out": "pictures/k1.jpg",
+  "seed": 17,
+  "w": 672,
+  "h": 800,
+  "prompt": "A Nepali mother, about 58, warm lined face with high cheekbones, black hair with grey strands parted in the middle and tied back, a small red tika on her forehead, a tiny gold stud in her nose, wearing a deep green cotton sari blouse and a soft red wool shawl over one shoulder, sits on the far side of a low wooden table facing the camera in a modest family kitchen in Patan at night. On the table in front of her a round brass plate with a mound of white rice, a small bowl of lentils and greens, steam rising. One warm hanging lamp above, steel pots and jars on wooden shelves behind her out of focus. She looks at the camera with quiet attention. Framed from the table up, her head slightly right of centre in the upper half. She is alone, nobody else is in the picture, nothing in the foreground but the plate and the table. Cinematic film still, 50mm lens, natural skin texture, documentary realism, muted warm and dark tones, fine film grain, soft directional light on the face, no flash. No readable text, no logos."
+ },
+ {
+  "out": "pictures/a-open.jpg",
+  "refs": [
+   "pictures/a1.jpg"
+  ],
+  "seed": 21,
+  "w": 672,
+  "h": 800,
+  "prompt": "Keep the same person, face, clothes, place, light, camera and framing as the reference photo. He gives a small welcoming smile and holds out one open hand toward his taxi, inviting you in."
+ },
+ {
+  "out": "pictures/a-away.jpg",
+  "refs": [
+   "pictures/a1.jpg"
+  ],
+  "seed": 21,
+  "w": 672,
+  "h": 800,
+  "prompt": "Keep the same person, face, clothes, place, light, camera and framing as the reference photo. He has lost interest: arms folded, his head turned in profile to look down the road to the left, jaw set."
+ },
+ {
+  "out": "pictures/a-shrug.jpg",
+  "refs": [
+   "pictures/a1.jpg"
+  ],
+  "seed": 21,
+  "w": 672,
+  "h": 800,
+  "prompt": "Keep the same person, face, clothes, place, light, camera and framing as the reference photo. He gives a small shrug, his head tilted and eyebrows lifted, one open hand held low in front of him with the palm up, as if to say that's how it is."
+ },
+ {
+  "out": "pictures/a-lean.jpg",
+  "refs": [
+   "pictures/a1.jpg"
+  ],
+  "seed": 81,
+  "w": 672,
+  "h": 800,
+  "prompt": "Keep the same person, face, hair, clothes, street, taxi, light, camera and framing as the reference photo. He tips his head toward the camera to hear better, eyebrows raised, curious and patient, lips closed, eyes open and looking into the camera. His hands are down. He is friendly, not angry."
+ },
+ {
+  "out": "pictures/a-call.jpg",
+  "refs": [
+   "pictures/a1.jpg"
+  ],
+  "seed": 21,
+  "w": 672,
+  "h": 800,
+  "prompt": "Keep the same person, face, clothes, place, light, camera and framing as the reference photo. He raises one hand to the height of his shoulder and waves the viewer back toward him, lips slightly parted, an easy half smile."
+ },
+ {
+  "out": "pictures/a-door.jpg",
+  "refs": [
+   "pictures/a1.jpg"
+  ],
+  "seed": 21,
+  "w": 672,
+  "h": 800,
+  "prompt": "Keep the same person, face, clothes, place, light, camera and framing as the reference photo. He has turned his back on the camera and is walking away toward his taxi, seen from behind, his head down. The taxi stays exactly as it is, all its doors closed."
+ },
+ {
+  "out": "pictures/b-open.jpg",
+  "refs": [
+   "pictures/b1.jpg"
+  ],
+  "seed": 21,
+  "w": 672,
+  "h": 800,
+  "prompt": "Keep the same person, face, clothes, place, light, camera and framing as the reference photo. He gives a small welcoming smile and holds out one open hand toward his taxi, inviting you in."
+ },
+ {
+  "out": "pictures/b-away.jpg",
+  "refs": [
+   "pictures/b1.jpg"
+  ],
+  "seed": 21,
+  "w": 672,
+  "h": 800,
+  "prompt": "Keep the same person, face, clothes, place, light, camera and framing as the reference photo. He has lost interest: arms folded, his head turned in profile to look down the road to the left, jaw set."
+ },
+ {
+  "out": "pictures/b-shrug.jpg",
+  "refs": [
+   "pictures/b1.jpg"
+  ],
+  "seed": 29,
+  "w": 672,
+  "h": 800,
+  "prompt": "Keep the same person, face, clothes, place, light, camera and framing as the reference photo. He gives a small shrug, his head tilted and eyebrows lifted, one open hand held low in front of him with the palm up, as if to say that's how it is. His eyes are open, looking at the camera."
+ },
+ {
+  "out": "pictures/b-lean.jpg",
+  "refs": [
+   "pictures/b1.jpg"
+  ],
+  "seed": 81,
+  "w": 672,
+  "h": 800,
+  "prompt": "Keep the same person, face, hair, clothes, street, taxi, light, camera and framing as the reference photo. He tips his head toward the camera to hear better, eyebrows raised, curious and patient, lips closed, eyes open and looking into the camera. His hands are down. He is friendly, not angry."
+ },
+ {
+  "out": "pictures/b-call.jpg",
+  "refs": [
+   "pictures/b1.jpg"
+  ],
+  "seed": 21,
+  "w": 672,
+  "h": 800,
+  "prompt": "Keep the same person, face, clothes, place, light, camera and framing as the reference photo. He raises one hand to the height of his shoulder and waves the viewer back toward him, lips slightly parted, an easy half smile."
+ },
+ {
+  "out": "pictures/b-door.jpg",
+  "refs": [
+   "pictures/b1.jpg"
+  ],
+  "seed": 21,
+  "w": 672,
+  "h": 800,
+  "prompt": "Keep the same person, face, clothes, place, light, camera and framing as the reference photo. He has turned his back on the camera and is walking away toward his taxi, seen from behind, his head down. The taxi stays exactly as it is, all its doors closed."
+ },
+ {
+  "out": "pictures/c-open.jpg",
+  "refs": [
+   "pictures/c1.jpg"
+  ],
+  "seed": 21,
+  "w": 672,
+  "h": 800,
+  "prompt": "Keep the same person, face, clothes, place, light, camera and framing as the reference photo. He gives a small welcoming smile and holds out one open hand toward his taxi, inviting you in."
+ },
+ {
+  "out": "pictures/c-away.jpg",
+  "refs": [
+   "pictures/c1.jpg"
+  ],
+  "seed": 21,
+  "w": 672,
+  "h": 800,
+  "prompt": "Keep the same person, face, clothes, place, light, camera and framing as the reference photo. He has lost interest: arms folded, his head turned in profile to look down the road to the left, jaw set."
+ },
+ {
+  "out": "pictures/c-shrug.jpg",
+  "refs": [
+   "pictures/c1.jpg"
+  ],
+  "seed": 21,
+  "w": 672,
+  "h": 800,
+  "prompt": "Keep the same person, face, clothes, place, light, camera and framing as the reference photo. He gives a small shrug, his head tilted and eyebrows lifted, one open hand held low in front of him with the palm up, as if to say that's how it is."
+ },
+ {
+  "out": "pictures/c-lean.jpg",
+  "refs": [
+   "pictures/c1.jpg"
+  ],
+  "seed": 21,
+  "w": 672,
+  "h": 800,
+  "prompt": "Keep the same person, face, clothes, place, light, camera and framing as the reference photo. He has come a little closer to the camera and tilts his head to one side, eyebrows drawn together and eyes narrowed, as if he did not catch what was said. His arms are down."
+ },
+ {
+  "out": "pictures/c-call.jpg",
+  "refs": [
+   "pictures/c1.jpg"
+  ],
+  "seed": 21,
+  "w": 672,
+  "h": 800,
+  "prompt": "Keep the same person, face, clothes, place, light, camera and framing as the reference photo. He raises one hand to the height of his shoulder and waves the viewer back toward him, lips slightly parted, an easy half smile."
+ },
+ {
+  "out": "pictures/c-door.jpg",
+  "refs": [
+   "pictures/c1.jpg"
+  ],
+  "seed": 21,
+  "w": 672,
+  "h": 800,
+  "prompt": "Keep the same person, face, clothes, place, light, camera and framing as the reference photo. He has turned his back on the camera and is walking away toward his taxi, seen from behind, his head down. The taxi stays exactly as it is, all its doors closed."
+ },
+ {
+  "out": "pictures/k-ask.jpg",
+  "refs": [
+   "pictures/k1.jpg"
+  ],
+  "seed": 33,
+  "w": 672,
+  "h": 800,
+  "prompt": "Keep the same person, face, clothes, place, light, camera and framing as the reference photo. She tilts her head a little, her face friendly and curious, eyebrows slightly raised, lips closed with a hint of a smile, eyes open and looking into the camera, waiting for an answer."
+ },
+ {
+  "out": "pictures/k-glad.jpg",
+  "refs": [
+   "pictures/k1.jpg"
+  ],
+  "seed": 38,
+  "w": 672,
+  "h": 800,
+  "prompt": "Keep the same person, face, clothes, place, light, camera, framing, plate and food as the reference photo. Only her face changes: a warm, pleased smile with her lips closed, cheeks lifted, eyes open and kind, looking into the camera. Her arms and hands stay behind the table exactly as they are, and nothing covers the food."
+ },
+ {
+  "out": "pictures/k-serve.jpg",
+  "refs": [
+   "pictures/k1.jpg"
+  ],
+  "seed": 35,
+  "w": 672,
+  "h": 800,
+  "prompt": "Keep the same person, face, clothes, place, light, camera and framing as the reference photo. She holds a steel ladle of steaming white rice level above the plate, offering more, with a gentle insistent smile, lips closed, eyes open and looking into the camera."
+ },
+ {
+  "out": "pictures/k-lean.jpg",
+  "refs": [
+   "pictures/k1.jpg"
+  ],
+  "seed": 61,
+  "w": 672,
+  "h": 800,
+  "prompt": "Keep the same person, face, forehead mark, clothes, place, light, camera, framing, plate and food as the reference photo. Only her head moves: tilted to one side, listening closely, a soft half smile, eyes slightly narrowed and looking into the camera, lips closed. A calm, patient look."
+ },
+ {
+  "out": "pictures/house.jpg",
+  "seed": 31,
+  "w": 672,
+  "h": 800,
+  "prompt": "An old Newari brick house on a quiet lane in Patan at night, carved wooden windows, one upstairs window glowing warm, a stone path leading to a low wooden door, a pale moon and the dark line of hills behind. Cinematic film still, documentary realism, muted dark tones, fine film grain. No readable text, no logos."
+ },
+ {
+  "out": "pictures/ride.jpg",
+  "seed": 31,
+  "w": 672,
+  "h": 800,
+  "prompt": "Seen from the back seat of an old taxi driving through Kathmandu at night: the dark silhouette of the driver's head and shoulders on the right, an orange marigold garland hanging from the mirror, wet windscreen with soft round lights of the city out of focus, warm red and amber. Cinematic film still, documentary realism, muted dark tones, fine film grain. No readable text, no logos."
+ },
+ {
+  "out": "pictures/sky.jpg",
+  "refs": [
+   "pictures/sky.jpg"
+  ],
+  "seed": 62,
+  "w": 672,
+  "h": 800,
+  "prompt": "Remove the person on the right side completely, leaving only the dark blue seat behind. The woman in the mustard cardigan is alone and a little closer to the camera, her face softly and clearly lit, looking into the lens with a friendly smile. Keep the window, the pink mountains, her clothes, the light and the film look."
+ },
+ {
+  "out": "pictures/arrive.jpg",
+  "seed": 31,
+  "w": 672,
+  "h": 1120,
+  "prompt": "A wet street outside Kathmandu airport at night. A Nepali taxi driver, about 45, in a tall patterned Dhaka topi cap, dark waistcoat and scarf stands small beside his old white hatchback taxi with its headlights on, looking toward the camera from ten metres away. Mist, a few warm lamps, dark sky filling the upper half. Cinematic film still, documentary realism, muted dark tones, fine film grain. No readable text, no logos."
+ },
+ {
+  "out": "pictures/intro.jpg",
+  "seed": 57,
+  "w": 672,
+  "h": 800,
+  "prompt": "A Nepali office worker in a grey suit and a patterned Dhaka topi cap stands in a bright modest office in Kathmandu and greets the viewer, his own two palms pressed together in front of his chest, a slight bow of the head, a calm smile. Morning light from a window at the left. Cinematic film still, documentary realism, muted dark tones, fine film grain. No readable text, no logos."
+ },
+ {
+  "out": "pictures/clinic.jpg",
+  "seed": 31,
+  "w": 672,
+  "h": 800,
+  "prompt": "A quiet clinic waiting room in Nepal, an empty wooden bench under a window, a doctor's white coat on a hook, pale green walls, cool daylight. Cinematic film still, documentary realism, muted dark tones, fine film grain. No readable text, no logos."
+ },
+ {
+  "out": "pictures/tea.jpg",
+  "seed": 31,
+  "w": 672,
+  "h": 800,
+  "prompt": "Two small glasses of milky Nepali tea steaming on a weathered wooden table on a rooftop in Kathmandu, low golden morning sun, hills behind out of focus. Cinematic film still, documentary realism, muted dark tones, fine film grain. No readable text, no logos."
+ },
+ {
+  "out": "pictures/third.jpg",
+  "seed": 31,
+  "w": 672,
+  "h": 800,
+  "prompt": "Close view of a brass plate still full of rice and lentils on a wooden table, a guest's hand held flat over the plate to refuse more, a ladle of rice hovering above, warm lamplight. Cinematic film still, documentary realism, muted dark tones, fine film grain. No readable text, no logos."
+ },
+ {
+  "out": "pictures/table.jpg",
+  "seed": 31,
+  "w": 672,
+  "h": 1120,
+  "prompt": "View from a phone camera onto a wooden cafe table at an angle: in the upper left a tall green glass water bottle, in the upper right a white ceramic plate that is empty, in the lower left a white cup of tea, in the lower right a closed blue cloth-bound book. Soft window light, plain wood. Cinematic film still, documentary realism, muted dark tones, fine film grain. No readable text, no logos."
+ },
+ {
+  "out": "pictures/self.jpg",
+  "seed": 31,
+  "w": 672,
+  "h": 1120,
+  "prompt": "Selfie video frame of a man in his thirties at home in the evening, plain dark green sweater, looking into the phone camera, about to speak, soft lamp light, blurred living room behind. Cinematic film still, documentary realism, muted dark tones, fine film grain. No readable text, no logos."
+ },
+ {
+  "out": "pictures/k-rest.jpg",
+  "refs": [
+   "pictures/k1.jpg"
+  ],
+  "seed": 71,
+  "w": 672,
+  "h": 800,
+  "prompt": "Keep the same person, face, forehead mark, clothes, place, light, camera, framing, plate and food as the reference photo. Only her face softens: relaxed and kind, the faintest smile with lips closed, eyes open, looking into the camera."
+ }
+]

@@ -1,0 +1,71 @@
+# Handoff
+
+Last updated: 24 December 2026. Rules and plan: `AGENTS.md`.
+
+## What this is
+
+An iPhone app that teaches adults Nepali by putting them in situations: bargaining for a taxi at night in Kathmandu,
+dinner with a partner's mother. A word turns up when it's needed, the learner says it or builds it from its sounds, and
+the person in front of them reacts. It remembers what holds and what fades. SwiftUI, iOS 26 and up.
+
+## Where it stands
+
+| Part | State |
+| --- | --- |
+| `design/mockup` | Finished and approved as the look to build. Both scenes play through in a browser, with voices, a microphone, and realistic people who talk and blink |
+| `Core` | Finished for the two scenes and the first conversation: lines, memory, pacing, speech matching, scene rules. 12 tests pass |
+| `App` | Opens on a plain page, Your Nepali. Written: saving, player, microphone, camera, naming things, Siri. **No scene screens yet** |
+| `design/people` | The pictures and how to make more |
+
+Branches: `ios-app` has everything. `main` has only the README and these notes. `core-check` is a leftover copy.
+
+## In progress
+
+The taxi and dinner as native screens. The owner has approved building them with the people from the mockup.
+
+- `Core/Scene.swift` has the protocol `Stage`. The screen implements it, and `Taxi`, `Dinner` and `Seat` drive it:
+  `says`, `make`, `pick`, `choose`, `tap`, `pose`, `changed`, `pause`. To leave a scene, cancel its task.
+- The moving picture is `design/mockup/film.js` (WebGL). The app needs the same thing in Metal: a print in two inks that
+  turns into the photo, a crossfade between poses, slight depth, breathing, blinking, a mouth that follows the voice's
+  loudness, rain and steam. Each picture carries a strip below it with the mouth, eyes and depth map.
+- Layout, texts and timing: `design/mockup/app.js` and `style.css`.
+
+## Build and test
+
+- **Core**, any system with Swift 6: `cd Core && swift test`.
+- **App**, a Mac with Xcode 26: `brew install xcodegen && xcodegen generate`, then build the scheme NepaliBhasha.
+- **Mockup**: serve `design/mockup` and open `index.html`. `node ci/mockup.mjs quick 6 2 393 750 q` lets a pretend learner
+  play it in Chrome (`npm i --no-save puppeteer-core@24`, path in `CHROME`). `tools/look` has two scripts for looking at
+  one person up close and at real-time motion.
+- **After changing lines or rules in the mockup**: `node tools/export.mjs`. It copies lines, voices and test cases into
+  `Core`. It finds code in `app.js` by marker comments, so keep those.
+- **GitHub Actions**: `Core` and `Mockup` run in a minute or two. `App` needs a Mac runner, and those are often full: a
+  job that waits 15 minutes is dropped. Run it again. It tries macos-26 and macos-15, and one is enough. Its log holds a
+  screenshot as base64 between `SHEET-BEGIN` and `SHEET-END`.
+- The Mac compiler is stricter than Linux: split long sums, and Siri's phrases need one plain `let` per line.
+
+## Decided so far
+
+- English speakers first, Hindi later. Adults only: an earlier, more playful design was dropped as childish.
+- No flashcards, scores or streaks. Scenes teach, and a lost fare or a second helping of rice is the feedback.
+- Realistic people instead of drawn ones.
+- Apple's on-device model picks lines from the list for "how do I say". It doesn't support Nepali, so it writes none.
+- Nepali voices are made in advance with Piper and shipped in the app. iOS 26 has no Nepali voice and no Nepali speech
+  recognition, so speech is compared with stored shapes of each line, on the phone.
+- A driver is called दाइ whatever his age. One driver looks young.
+
+## Not checked
+
+- No native speaker has checked the lines, the romanisation or the voices, or whether the clothes, streets and faces look
+  right for Nepal.
+- Never run on a real iPhone. The listening has only heard computer-made voices.
+- Loud rooms: in a quiet room no wrong line was accepted in 544 tries, with loud talk nearby 72 were. Try the iPhone's
+  voice processing before trusting it.
+- Whether iOS 27 gives apps a Nepali voice (`ci/probe.swift`, workflow Probe): no Mac with iOS 27 has been free yet.
+- The dinner moves from तपाईं to तिमी as she warms to you. Ask a native speaker whether a mother-in-law would.
+
+## Waiting on the owner
+
+- TestFlight.
+- Any online speech or AI service. None is used.
+- Someone from Nepal to go through the lines.

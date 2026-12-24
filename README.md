@@ -4,11 +4,14 @@ An iPhone app that teaches adults Nepali by putting them in situations: getting 
 partner's mother. Each word turns up at the moment it's needed, and what the learner says decides what happens.
 SwiftUI, iOS 26 and up.
 
+**Picking this up?** Read `HANDOFF.md` for where it stands and `AGENTS.md` for the rules and the plan.
+
 | Folder | What it is |
 | --- | --- |
 | `Core` | A Swift package with everything the app knows and decides: the lines, the learner's memory and pacing, the voices, speech matching. No screens, tested in seconds with `swift test`. |
-| `App` | The iPhone app around it. The taxi, dinner and other scenes aren't built yet. |
+| `App` | The iPhone app around it. The taxi, dinner and other scenes are being built. |
 | `design/mockup` | The mockup that the app follows. `ci/mockup.mjs` plays it in Chrome as several kinds of learner. |
+| `design/people` | The computer-made people and places, and how to make more. |
 | `tools/export.mjs` | Copies the lines, voices and test cases from the mockup into `Core`. Run it after changing the mockup. |
 
 ## Rules
