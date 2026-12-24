@@ -61,7 +61,11 @@ public enum Pose: String, Sendable { case wait, open, away, shrug, lean, call, d
 
     func says(_ lines: Line..., pose: Pose? = nil, hidingLast: Bool = false) async throws { try await stage.says(lines, pose, hidingLast: hidingLast) }
 
-    struct Result { var answer: Answer, instead: Item?, isNew = false, level: Item.Level? }
+    struct Result {
+        var answer: Answer, isNew = false
+        var instead: Item? = nil
+        var level: Item.Level? = nil
+    }
 
     /// Teaches the line at its first meeting, asks for it from memory after that.
     func line(_ i: Item, hint h: String = "", cue: String? = nil, as other: Line? = nil, tiles: [[String]]? = nil, lead: String? = nil, offer: Bool = false) async throws -> Result {
