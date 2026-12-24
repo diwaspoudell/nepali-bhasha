@@ -3,7 +3,8 @@ import Foundation
 /// One line to say, or to build from its sounds.
 public struct Prompt: Sendable {
     /// Nil for a line that isn't an item, like telling her what the taxi cost.
-    public var item: Item?, line: Line, cue: String
+    public var item: Item? = nil
+    public var line: Line, cue: String
     /// The first meeting: the line is shown and heard before it's asked for.
     public var isNew = false
     public var hint = "", note: String?
