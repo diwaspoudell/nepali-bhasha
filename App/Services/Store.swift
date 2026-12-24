@@ -1,6 +1,7 @@
 import Foundation
 import NepaliCore
 import Observation
+import WidgetKit
 
 /// Keeps what the learner knows in one file on this iPhone. An update of the app never resets it.
 @MainActor @Observable
@@ -32,4 +33,10 @@ final class Store {
         try? FileManager.default.createDirectory(at: file.deletingLastPathComponent(), withIntermediateDirectories: true)
         do { try JSONEncoder().encode(Saved(learner: learner, voice: voice, heard: hearings, found: found)).write(to: file, options: .atomic) } catch { print("not saved: \(error)") }
     }
+    /// What the widget may ask for: lines that have held at least once.
+    static func glance(_ l: Learner, _ c: Content = .shared) -> Glance {
+        Glance(asks: c.items.filter { !$0.isListening && l.strength($0.id) > 0 }.map { Glance.Ask(cue: $0.ask, ne: $0.ne, ro: $0.ro, due: l.memory[$0.id]?.due ?? 0) }.sorted { ($0.due, $0.ne) < ($1.due, $1.ne) })
+    }
+    /// Tells the widget, once an evening is over.
+    func updateWidget() { let g = Self.glance(learner); if g != Glance.read() { g.write(); WidgetCenter.shared.reloadAllTimelines() } }
 }

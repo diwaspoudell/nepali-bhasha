@@ -17,8 +17,9 @@ targets:
   NepaliBhasha:
     type: application
     platform: iOS
-    sources: [App]
-    dependencies: [{ package: NepaliCore }]
+    sources: [App, Shared]
+    dependencies: [{ package: NepaliCore }, { target: NepaliWidgets }]
+    entitlements: { path: App/App.entitlements, properties: { com.apple.security.application-groups: [group.com.diwaspoudel.nepalibhasha] } }
     info:
       path: App/Info.plist
       properties:
@@ -37,6 +38,22 @@ targets:
         PRODUCT_BUNDLE_IDENTIFIER: com.diwaspoudel.nepalibhasha
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+  NepaliWidgets:
+    type: app-extension
+    platform: iOS
+    sources: [Widget, Shared, { path: App/Resources/Fonts }]
+    entitlements: { path: Widget/Widget.entitlements, properties: { com.apple.security.application-groups: [group.com.diwaspoudel.nepalibhasha] } }
+    info:
+      path: Widget/Info.plist
+      properties:
+        CFBundleDisplayName: Nepali Bhasha
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        UIAppFonts: [TiroDevanagariHindi-Regular.ttf]
+        NSExtension: { NSExtensionPointIdentifier: com.apple.widgetkit-extension }
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.diwaspoudel.nepalibhasha.widgets
   NepaliBhashaTests:
     type: bundle.unit-test
     platform: iOS

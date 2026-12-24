@@ -64,4 +64,10 @@ import Testing
         while let n = m.next { m.used.append(try #require(m.order.firstIndex { $0[0] == n[0] })) }
         #expect(m.answer == .easy); m.misses = 1; #expect(m.answer == .helped); m.misses = 2; #expect(m.answer == .missed)
     }
+    @Test func theWidgetAsksOnlyForLinesYouHaveMet() throws {
+        let f = URL.temporaryDirectory.appending(path: "\(UUID()).json"), c = Content.shared, a = Store(file: f); var night = Tonight("taxi")
+        #expect(Store.glance(a.learner).ask(on: 100) == nil)
+        a.change { me in for id in ["kati", "mahango"] { me.answer(c[id]!, .easy, today: 100, tonight: &night) } }
+        let g = Store.glance(a.learner); #expect(g.asks.count == 2 && Set((100...101).compactMap { g.ask(on: $0)?.ne }).count == 2)
+    }
 }

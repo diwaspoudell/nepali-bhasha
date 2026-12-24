@@ -6,3 +6,5 @@ App/Info.plist
 Widget/Info.plist
 .build/
 pictures/
+App/App.entitlements
+Widget/Widget.entitlements

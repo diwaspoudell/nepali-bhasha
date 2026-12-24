@@ -32,7 +32,7 @@ struct Root: View {
         }
         .task { if screen == nil { screen = store.learner.isNew && store.learner.evenings.isEmpty ? .arrival : .home; Autopilot.start(store, go: go) } }
     }
-    private func show(_ s: Screen) { withAnimation(.easeInOut(duration: 0.35)) { screen = s } }
+    private func show(_ s: Screen) { store.updateWidget(); withAnimation(.easeInOut(duration: 0.35)) { screen = s } }
     private func go(_ scene: String) {
         if scene == "home" { return show(.home) }
         let n = Night(scene, store: store); show(.scene(n)); Autopilot.play(n)
