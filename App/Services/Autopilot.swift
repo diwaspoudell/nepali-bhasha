@@ -13,7 +13,8 @@ import SwiftUI
         guard kind != nil else { return }
         go = g; Player.shared.isSilent = env["LIVE"] == nil
         Task {
-            await photo("open"); if env["HOME_FIRST"] != nil { go("home"); await rest(1.5); await photo("home") }
+            await photo("open")
+            if env["SCENE"] == "pages" { return await pages(store) }
             go(env["SCENE"] ?? "taxi")
         }
     }
@@ -29,8 +30,24 @@ import SwiftUI
                 act(n)
             }
             guard n.scene != "seat" else { return }
-            await rest(1.6); await photo("after"); go("home"); await rest(1.2); await photo("home"); for t in ["yours", "lens", "rehearse"] { go(t); await rest(1.5); await photo(t) }; try? Data().write(to: folder.appending(path: "finished"))
+            await rest(1.6); await photo("after"); await tour()
         }
+    }
+    /// The pages between evenings, for someone who has been at it for a few days.
+    private static func pages(_ store: Store) async {
+        let c = Content.shared, day = Learner.day()
+        store.change { me in
+            for (k, v) in ["host": "partner", "mother": "mami", "father": "Ramesh Ji", "driver": "dai"] { me.change(v, for: k) }
+            var night = Tonight("taxi")
+            for id in ["kati", "mahango", "dai", "pmahango", "five", "bhaigo", "aama", "mitho", "pugyo", "pmitho"] { for _ in 0..<2 { me.answer(c[id]!, .easy, today: day - 1, tonight: &night) } }
+            me.finish("taxi", good: true, tonight: night, today: day - 1)
+        }
+        await tour()
+    }
+    private static func tour() async {
+        go("home"); await rest(2); await photo("home")
+        for t in ["yours", "lens", "rehearse"] { go(t); await rest(2); await photo(t) }
+        go("home"); await rest(1.5); await photo("home"); try? Data().write(to: folder.appending(path: "finished"))
     }
     private static func name(_ p: Play) -> String {
         switch p.panel {

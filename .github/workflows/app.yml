@@ -14,7 +14,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        play: [taxi, dinner, small, motion]
+        play: [taxi, dinner, pages, small, motion]
     runs-on: macos-26-intel # these start at once, the newer Macs are often full
     timeout-minutes: 58
     steps:

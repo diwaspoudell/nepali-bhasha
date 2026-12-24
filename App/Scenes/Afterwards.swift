@@ -18,7 +18,7 @@ struct Afterwards: View {
                         result.shadow(color: .black, radius: 7).padding(.bottom, 28)
                         Text("You said \(night.said.count) \(night.said.count == 1 ? "thing" : "things") in Nepali tonight").font(.title3.weight(.bold)).padding(.bottom, 4).accessibilityAddTraits(.isHeader)
                         ForEach(night.said, id: \.ne) { s in
-                            Button { Task { await Player.shared.say(s.ne) } } label: {
+                            Button { Task { if let l = store.learner.aloud(s.ne) { await Player.shared.say(l) } } } label: {
                                 HStack(alignment: .firstTextBaseline, spacing: 12) { Text(s.ne).font(.nepali(21, relativeTo: .body)).multilineTextAlignment(.leading); Spacer(minLength: 0); Text(how(s.how)).font(.subheadline).opacity(0.8) }.frame(minHeight: 46).contentShape(.rect)
                             }.buttonStyle(.plain).overlay(alignment: .bottom) { Color.cream.opacity(0.24).frame(height: 0.5) }
                         }

@@ -11,7 +11,9 @@ vertex Corner filmCorner(uint i [[vertex_id]]) { float2 p[3] = { float2(-1, -1),
 
 constexpr sampler smooth(coord::normalized, address::clamp_to_edge, filter::linear);
 static float hash(float2 p) { p = fract(p * float2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
-static float cloud(float2 p) { float2 i = floor(p), f = fract(p); f = f * f * (3 - 2 * f); return mix(mix(hash(i), hash(i + float2(1, 0)), f.x), mix(hash(i + float2(0, 1)), hash(i + 1), f.x), f.y); }
+// whole numbers, because neighbouring squares have to agree on a corner exactly or the steam shows its grid
+static float corner(int2 i) { uint n = uint(i.x) * 374761393u + uint(i.y) * 668265263u; n = (n ^ (n >> 13)) * 1274126177u; return float((n ^ (n >> 16)) & 0xffffu) / 65535.0; }
+static float cloud(float2 p) { float2 f = fract(p); int2 i = int2(floor(p)); f = f * f * (3 - 2 * f); return mix(mix(corner(i), corner(i + int2(1, 0)), f.x), mix(corner(i + int2(0, 1)), corner(i + 1), f.x), f.y); }
 static float depthAt(texture2d<float> t, float2 u, Sheet s) { return s.depth.z <= 0 ? 0.5 : t.sample(smooth, (s.depth.xy + clamp(u, 0.01, 0.99) * s.depth.zw) * s.size.xy).r; }
 static float3 part(texture2d<float> t, float3 c, float2 u, Sheet s, float4 box, float4 at, float amount) {
     if (amount <= 0 || box.z <= 0) return c;

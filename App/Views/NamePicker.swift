@@ -7,6 +7,7 @@ struct NamePicker: View {
     var now: String?
     var short = false
     let use: (String) -> Void
+    @Environment(\.dynamicTypeSize) private var type
     @State private var typed = ""
     private var own: String { typed.trimmingCharacters(in: .whitespacesAndNewlines) }
 
@@ -27,8 +28,12 @@ struct NamePicker: View {
             }
         }
     }
+    /// Three to a row, or two with very large text.
     private var words: some View {
-        TileRows { ForEach(question.options) { o in word(o) } }
+        let n = type.isAccessibilitySize ? 2 : 3, all = question.options, starts = Array(stride(from: 0, to: all.count, by: n))
+        return VStack(spacing: 8) {
+            ForEach(starts, id: \.self) { s in HStack(spacing: 8) { ForEach(all[s..<min(s + n, all.count)]) { o in word(o) } } }
+        }
     }
     private func word(_ o: Naming) -> some View {
         let isNow = o.id == now

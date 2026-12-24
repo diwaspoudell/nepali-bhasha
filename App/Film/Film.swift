@@ -30,6 +30,26 @@ import SwiftUI
         return p
     }
     func prepare(_ names: [String]) { Task { for n in names { await load(n) } } }
+
+    /// A picture printed in two inks, as a still image: a cover. Covers scroll and sit under the tab bar, so they aren't live views.
+    func printed(_ n: String, _ inks: Inks, dot: Float, width: Int, height: Int, scale: Float) async -> UIImage? {
+        guard width > 0, height > 0, let p = await load(n), let work = queue.makeCommandBuffer() else { return nil }
+        let d = MTLTextureDescriptor.texture2DDescriptor(pixelFormat: .bgra8Unorm, width: width, height: height, mipmapped: false); d.usage = .renderTarget; d.storageMode = .shared
+        guard let t = device.makeTexture(descriptor: d) else { return nil }
+        let pass = MTLRenderPassDescriptor(); pass.colorAttachments[0].texture = t; pass.colorAttachments[0].loadAction = .clear; pass.colorAttachments[0].storeAction = .store
+        guard let e = work.makeRenderCommandEncoder(descriptor: pass) else { return nil }
+        var k = Look(); k.a = Sheet(p.info, width: Float(width), height: Float(height), zoom: 1); k.b = k.a
+        k.mix = .zero; k.screen = [Float(width), Float(height), 0, dot * scale]; k.paper = rgb(inks.paper, 1); k.ink = rgb(inks.ink); k.tone = rgb(0x1A1416)
+        e.setRenderPipelineState(pipeline); e.setFragmentBytes(&k, length: MemoryLayout<Look>.stride, index: 0)
+        e.setFragmentTexture(p.texture, index: 0); e.setFragmentTexture(p.texture, index: 1); e.drawPrimitives(type: .triangle, vertexStart: 0, vertexCount: 3); e.endEncoding()
+        await withCheckedContinuation { (c: CheckedContinuation<Void, Never>) in work.addCompletedHandler { @Sendable _ in c.resume() }; work.commit() }
+        var bytes = [UInt8](repeating: 0, count: width * height * 4)
+        t.getBytes(&bytes, bytesPerRow: width * 4, from: MTLRegionMake2D(0, 0, width, height), mipmapLevel: 0)
+        guard let data = CGDataProvider(data: Data(bytes) as CFData) else { return nil }
+        let info = CGBitmapInfo(rawValue: CGImageAlphaInfo.noneSkipFirst.rawValue | CGBitmapInfo.byteOrder32Little.rawValue)
+        return CGImage(width: width, height: height, bitsPerComponent: 8, bitsPerPixel: 32, bytesPerRow: width * 4, space: CGColorSpace(name: CGColorSpace.sRGB)!, bitmapInfo: info, provider: data, decode: nil, shouldInterpolate: true, intent: .defaultIntent)
+            .map { UIImage(cgImage: $0, scale: CGFloat(scale), orientation: .up) }
+    }
 }
 
 private struct Sheet { var fit = SIMD4<Float>(0, 0, 1, 1), size = SIMD4<Float>(1, 1, 1, 1), mouth = SIMD4<Float>.zero, mouthAt = SIMD4<Float>.zero, eyes = SIMD4<Float>.zero, eyesAt = SIMD4<Float>.zero, depth = SIMD4<Float>.zero }
@@ -57,8 +77,6 @@ private func rgb(_ h: UInt32, _ w: Float = 1) -> SIMD4<Float> { [Float(h >> 16 &
     /// Cuts to a place. The picture arrives as print and turns real.
     func cut(to p: Place, _ how: Pose? = nil, gone g: Bool = false) { place = p; gone = g; show(how ?? p.resting, fresh: true); FilmStock.shared?.prepare(p.pictures) }
     func turn(_ how: Pose, gone g: Bool = false) { gone = g; show(how, fresh: false) }
-    /// A picture that stays as printed in two inks: a cover.
-    func cover(_ name: String, _ i: Inks, dot d: Float) { isStill = true; dot = d; inks = i; wanted = name; Task { if await FilmStock.shared?.load(name) != nil, wanted == name { current = name; before = name; print = 0; redraw() } } }
     func photo(_ name: String) { isStill = true; wanted = name; Task { if await FilmStock.shared?.load(name) != nil, wanted == name { current = name; before = name; print = 1; redraw() } } }
 
     private func show(_ how: Pose, fresh: Bool) {
@@ -117,13 +135,21 @@ struct FilmView: UIViewRepresentable {
 /// A cover: one situation, one word, two inks.
 struct CoverView: View {
     let cover: Cover, size: CGFloat, tall: CGFloat, corner: CGFloat
-    @State private var reel = Reel()
+    @State private var picture: UIImage?
+    @State private var room = CGSize.zero
+    private var inks: Inks { Inks.covers[cover.id] ?? .street }
     var body: some View {
-        FilmView(reel: reel).frame(height: tall)
+        Color(hex: inks.paper).frame(maxWidth: .infinity).frame(height: tall)
+            .overlay { if let picture { Image(uiImage: picture).resizable().transition(.opacity) } }
             .overlay(LinearGradient(stops: [.init(color: .clear, location: 0.45), .init(color: Color(hex: 0x0C0508).opacity(0.86), location: 0.9)], startPoint: .top, endPoint: .bottom))
             .overlay(alignment: .bottom) { Text(cover.word).font(.nepali(size * (cover.word.utf16.count > 6 ? 0.72 : 1))).foregroundStyle(Color.cream).lineLimit(1).minimumScaleFactor(0.6).padding(.horizontal, 8).padding(.bottom, size * 0.08) }
             .clipShape(.rect(cornerRadius: corner))
-            .onAppear { reel.cover(["taxi": "a-open", "dinner": "k-glad"][cover.id] ?? "c-" + cover.id, Inks.covers[cover.id] ?? .street, dot: size > 70 ? 3.2 : 2.3) }
+            .onGeometryChange(for: CGSize.self) { $0.size } action: { room = $0 }
+            .task(id: room) {
+                let n = ["taxi": "a-open", "dinner": "k-glad"][cover.id] ?? "c-" + cover.id
+                let p = await FilmStock.shared?.printed(n, inks, dot: size > 70 ? 3.2 : 2.3, width: Int(room.width * 2), height: Int(room.height * 2), scale: 2)
+                if let p, !Task.isCancelled { withAnimation(.easeOut(duration: 0.3)) { picture = p } }
+            }
             .accessibilityHidden(true)
     }
 }
