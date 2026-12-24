@@ -58,7 +58,7 @@
    "en": "older brother",
    "ask": "Call him “brother”",
    "need": [],
-   "note": "For any man a little older than you. It keeps the bargaining friendly.",
+   "note": "What you call a driver, even one your own age. It keeps the bargaining friendly.",
    "sounds": [
     [
      "दा",
@@ -1153,5 +1153,5 @@
    ]
   }
  ],
- "credit": "The Nepali voices are computer-made with Piper, and no native speaker has checked them or the lines. Your side uses the google voice, trained on OpenSLR 43 (CC BY-SA 4.0). The driver is the chitwan voice (CC0)."
+ "credit": "The Nepali voices are computer-made with Piper, and no native speaker has checked them or the lines. Your side uses the google voice, trained on OpenSLR 43 (CC BY-SA 4.0). The driver is the chitwan voice (CC0). The people and places in the pictures are computer-made too, with FLUX.2 klein. Nobody in them is real."
 }

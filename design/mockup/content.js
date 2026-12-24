@@ -27,7 +27,7 @@ const SYL = { kati: "क ka ति ti", mahango: "म ma हँ hã गो go", 
 const ITEMS = {
   kati: it("taxi", "ask", 0, "कति?", "kati?", "how much?", "Ask how much", [], 0, "The one word you need tonight."),
   mahango: it("taxi", "soft", 0, "महँगो", "mahãgo", "expensive", "Say it's expensive, in one word", [], 0, "He knows. Say it anyway."),
-  dai: it("taxi", "name", 0, "दाइ", "dāi", "older brother", "Call him “brother”", [], 0, "For any man a little older than you. It keeps the bargaining friendly."),
+  dai: it("taxi", "name", 0, "दाइ", "dāi", "older brother", "Call him “brother”", [], 0, "What you call a driver, even one your own age. It keeps the bargaining friendly."),
   pmahango: it("taxi", "soft", 1, "महँगो भयो दाइ।", "mahãgo bhayo dāi.", "that's expensive, brother", "Tell him it's expensive, and call him brother", ["mahango", "dai"], [["महँगो", "expensive"], ["भयो", "it became"], ["दाइ", "older brother"]]),
   five: it("taxi", "offer", 0, "पाँच सय।", "pā̃ch say.", "five hundred", "Say five hundred", ["kati"], 0, "पाँच is five, सय is hundred."),
   fares: { sit: "taxi", fam: "ear", lv: 1, ne: "छ सय", ro: "chha say", en: "fares by ear", say: "Catch the fare by ear", need: ["five"], fares: [500, 600, 800, 400, 700] },
@@ -98,12 +98,12 @@ const DINNER = {
   warm: l("फेरि आऊ है। यो तिम्रै घर हो।", "pheri āū hai. yo timrai ghar ho.", "Come again. This is your home."),
   cool: l("फेरि आउनुस् है।", "pheri āunus hai.", "Do come again.")
 };
-const CREDIT = "The Nepali voices are computer-made with Piper, and no native speaker has checked them or the lines. Your side uses the google voice, trained on OpenSLR 43 (CC BY-SA 4.0). The driver is the chitwan voice (CC0).";
+const CREDIT = "The Nepali voices are computer-made with Piper, and no native speaker has checked them or the lines. Your side uses the google voice, trained on OpenSLR 43 (CC BY-SA 4.0). The driver is the chitwan voice (CC0). The people and places in the pictures are computer-made too, with FLUX.2 klein. Nobody in them is real.";
 const LENS = [
-  { ...l("कप", "kap", "cup"), p: [-.86, .45, -.62], f: l("कप टेबलमा छ।", "kap ṭebalmā chha.", "The cup is on the table.") },
-  { ...l("किताब", "kitāb", "book"), p: [.62, .2, -.62], f: l("यो मेरो किताब हो।", "yo mero kitāb ho.", "This is my book.") },
-  { ...l("बोतल", "botal", "bottle"), p: [-.78, .8, .82], f: l("बोतल खाली छ।", "botal khālī chha.", "The bottle is empty.") },
-  { ...l("थाल", "thāl", "plate"), p: [.62, .1, .74], f: l("थाल सफा छ।", "thāl saphā chha.", "The plate is clean.") }
+  { ...l("कप", "kap", "cup"), p: [-.86, .45, -.62], at: [.19, .64], f: l("कप टेबलमा छ।", "kap ṭebalmā chha.", "The cup is on the table.") },
+  { ...l("किताब", "kitāb", "book"), p: [.62, .2, -.62], at: [.8, .73], f: l("यो मेरो किताब हो।", "yo mero kitāb ho.", "This is my book.") },
+  { ...l("बोतल", "botal", "bottle"), p: [-.78, .8, .82], at: [.21, .3], f: l("बोतल खाली छ।", "botal khālī chha.", "The bottle is empty.") },
+  { ...l("थाल", "thāl", "plate"), p: [.62, .1, .74], at: [.735, .41], f: l("थाल सफा छ।", "thāl saphā chha.", "The plate is clean.") }
 ];
 const FILM = ["नमस्कार।", "मेरो नाम … हो।", "म लन्डनमा बस्छु।", "तपाईंलाई भेटेर खुसी लाग्यो।"];
 const BOOK = [

@@ -166,10 +166,10 @@ main{height:100%;display:flex;flex-direction:column}
 .aid{display:flex;justify-content:space-between;gap:12px;margin-top:6px}.aid button{min-height:44px;display:flex;align-items:center;gap:6px;font-size:16px;opacity:.92}.aid svg{width:20px;height:20px}
 .act .big.white{background:#FFF3E6;color:#16050B}.act .talk{background:#FFF3E6;color:#16050B;box-shadow:none;min-height:56px;border-radius:28px}.act .talk.live{background:transparent;color:inherit;box-shadow:inset 0 0 0 1.500px currentColor}
 .rows{display:flex;flex-direction:column}.want{display:flex;justify-content:space-between;align-items:center;min-height:50px;font-size:19px;font-weight:600;border-top:.5px solid rgba(255,255,255,.28);width:100%}.want small{font-size:14px;font-weight:400;opacity:.8}.q{font-size:18px;font-weight:600;margin-bottom:10px}
-.act.start .pic{height:100%;-webkit-mask:none;mask:none}.act.start .low{max-height:none;min-height:0;padding-top:110px;gap:10px;background:linear-gradient(transparent,#16050B 34%)}.act.start h1{font-size:32px}.act.start .sm{text-align:center;opacity:.8}
+.act.start .pic{height:64%}.act.start .low{max-height:none;min-height:0;padding-top:70px;gap:10px;background:linear-gradient(transparent,#16050B 88px)}.act.start h1{font-size:32px}.act.start .sm{text-align:center;opacity:.8}
 .act.after .pic{height:56%}.act.after .grow{position:relative;z-index:1;padding:min(23vh,190px) 22px 20px}.res{text-shadow:0 0 14px #000,0 0 6px #000;margin-bottom:26px}.res .fare{font-size:72px}.act.after h2{font-size:20px;margin-bottom:6px}.act.after .own1{border-color:rgba(255,255,255,.24)}.act.after .own1 .sm{opacity:.8}.act.after .foot{position:relative;z-index:1;padding-top:8px}
 .act .buys{margin-top:12px}.act .own input{color:inherit}
-@media (max-height:680px){.capr p{font-size:23px}.act .pic{height:56%}.hint{font-size:15px;margin-bottom:4px}.tile{min-height:52px}.tile b{font-size:22px}.want{min-height:44px;font-size:17px}.fare{font-size:42px}.cue b{font-size:19px}.line{font-size:clamp(24px,calc(60px - var(--n,4)*2px),42px)!important}.act.start h1{font-size:27px}}
+@media (max-height:680px){.act.start .pic{height:58%}.capr p{font-size:23px}.act .pic{height:56%}.hint{font-size:15px;margin-bottom:4px}.tile{min-height:52px}.tile b{font-size:22px}.want{min-height:44px;font-size:17px}.fare{font-size:42px}.cue b{font-size:19px}.line{font-size:clamp(24px,calc(60px - var(--n,4)*2px),42px)!important}.act.start h1{font-size:27px}}
 #hud .sm{max-width:8.500em}
 .act:not(.start) .low:before{content:"";position:absolute;inset:-46px 0 0;z-index:-1;background:linear-gradient(transparent,color-mix(in srgb,#16050B 78%,transparent) 26%,#16050B 52%)}.act.dinner .low:before{background:linear-gradient(transparent,color-mix(in srgb,#04191A 78%,transparent) 26%,#04191A 52%)}.act.seat .low:before{background:linear-gradient(transparent,color-mix(in srgb,#0B1030 78%,transparent) 26%,#0B1030 52%)}
 .tiles.syl{display:grid;grid-template-columns:repeat(var(--c),1fr)}.tiles.syl .tile{min-width:0;padding-inline:2px}.tiles:not(.syl) .tile{max-width:49%}
@@ -184,3 +184,9 @@ main{height:100%;display:flex;flex-direction:column}
 @media (max-height:640px){.act .low{max-height:80%}.hint{line-height:1.25}.act:not(.start):not(.after) .talk,.act:not(.start):not(.after) .big{min-height:48px;margin-top:4px}}
 .fare[hidden]{display:none}.fare[hidden]+.sm{padding-top:9px}#hud .sm{max-width:10.500em}
 .act.after .pic:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 22%,rgba(22,5,11,.8) 46%,#16050B 72%)}.act.after.dinner .pic:after{background:linear-gradient(transparent 22%,rgba(4,25,26,.8) 46%,#04191A 72%)}
+/* pictures of people: the word sits on the lower edge of a cover, never over a face */
+.cov{background:#120A0E;color:#FFF3E6}.cov:after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(transparent,rgba(12,5,8,.86) 78%)}.cov>b{top:auto!important;bottom:2px;z-index:1}.tonight>b{bottom:6px}
+.act.dinner #hud .sm{max-width:8.500em}
+.lens>canvas{height:70%;-webkit-mask:linear-gradient(#000 74%,transparent);mask:linear-gradient(#000 74%,transparent)}
+.act.dinner .fare{font-size:33px}
+@media (max-height:680px){.act.dinner .fare{font-size:26px;gap:8px}.act.dinner #hud .sm{max-width:7em;font-size:13px}}

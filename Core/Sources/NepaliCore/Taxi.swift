@@ -94,7 +94,8 @@ import Foundation
     private func name(after before: Line? = nil) async throws {
         phase = .catching; stage.changed()
         let isFirst = strength("fares") == 0 && catches == 0; catches += 1
-        if let before { try await says(before, content.fare(fare), pose: .call, hidingLast: true) } else { try await says(content.fare(fare), pose: .call, hidingLast: true) }
+        let pose: Pose = before == nil ? .open : before == l("taxi.back") ? .call : .shrug
+        if let before { try await says(before, content.fare(fare), pose: pose, hidingLast: true) } else { try await says(content.fare(fare), pose: pose, hidingLast: true) }
         let near = shuffled([-200, -100, -50, 50, 100].map { fare + $0 }.filter { $0 >= 350 && $0 <= 1000 }).prefix(isFirst || learner.pace == .slow ? 1 : 2)
         let options = shuffled([fare] + near)
         let n = try await stage.pick("What did he say?", options, hint: hint(isFirst ? "Listen for the fare. The speaker plays it again." : "")), ok = options[n] == fare
