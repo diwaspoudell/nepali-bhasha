@@ -16,6 +16,8 @@ struct Situations: View {
         NavigationStack {
             GeometryReader { g in ScrollView {
                 VStack(alignment: .leading, spacing: 0) {
+                    // a title of our own, because the bar cuts it off with large text
+                    Text(title).font(.largeTitle.weight(.bold)).padding(.horizontal, 20).padding(.top, 34).padding(.bottom, 8).accessibilityAddTraits(.isHeader)
                     Text(opening).foregroundStyle(isDone ? .primary : .secondary).padding(.horizontal, 20)
                     if isDone {
                         Text("The next ones are due back \(When.day(me.nextDue(after: today), today: today)).").foregroundStyle(.secondary).padding(.horizontal, 20).padding(.top, 6)
@@ -32,7 +34,7 @@ struct Situations: View {
                     Text(content.credit).font(.footnote).foregroundStyle(.secondary).padding(20)
                 }
             } }
-            .background(Color("Night")).navigationTitle(isDone ? "Enough for tonight" : me.evenings.isEmpty ? "Tonight" : When.name(today, today: today) + " evening")
+            .background(Color("Night")).toolbar(.hidden, for: .navigationBar)
         }
     }
     @ViewBuilder private func book(_ x: Cover) -> some View {
@@ -57,6 +59,7 @@ struct Situations: View {
         case .change: taxi ? "After midnight. They start higher and wait less." : "A second invitation."
         }
     }
+    private var title: String { isDone ? "Enough for tonight" : me.evenings.isEmpty ? "Tonight" : When.name(today, today: today) + " evening" }
     private var opening: String {
         if isDone, let e = me.evenings.last {
             let open = me.open(), can = me.tally
