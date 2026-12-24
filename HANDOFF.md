@@ -33,7 +33,10 @@ The taxi and dinner as native screens. The owner has approved building them with
 
 Next: compile, look at every screen, then Siri and a widget. The simulator has no camera, so Lens and Rehearse need an iPhone.
 
-Term-of-address check (owner, 24 December, built): nothing is assumed. Before the taxi, the app asks what the
+**Being reworked right now (24 December, 21:00 UTC), please leave `terms`, `AddressTerm` and the mockup's `TERM_*` alone:** हजुर आमा
+means grandmother, so it can't be an option for a mother; every option gets its own recording; words move into content.js.
+
+Term-of-address check (owner, 24 December, first version): nothing is assumed. Before the taxi, the app asks what the
 learner calls a driver (dāi, didī, uncle, aunty, no term, or their own words); before knocking at dinner it asks what
 their partner calls their mother and their father (āmā/mummy/aunty/hajur āmā, bābā/daddy/uncle/hajur bābā, or typed).
 Answers live in `Learner.terms` (mockup `S.terms`), are editable in Your Nepali, and every line, cue, tile, cover,
