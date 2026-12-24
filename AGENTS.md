@@ -23,6 +23,10 @@ A yes covers the one thing it was given for. "Build the app" is not a yes to Tes
 - **For adults.** No cartoons, points, streaks, confetti or cheering. Calm, exact, a little dry.
 - **Teach a word at the moment it's needed**, inside a scene. No flashcards and no briefing pages. Word, then phrase, then
   sentence. The same word is needed again later with less help.
+- **Never assume what the learner calls someone.** Before a scene first needs a term of address — a partner's mother,
+  father, anyone — ask what they actually call that person: a few likely options to pick from, plus type-your-own.
+  Not every partner calls their mother āmā. Use the answer everywhere after, and run the same check for every
+  similar term instead of hardcoding one family's words.
 - **The learner never marks their own answer.** They say the line or build it from its sounds, and that decides what
   happens. Never show a finished Nepali line as a button to tap.
 - **It keeps up with the learner**: slower after misses, faster after easy answers, words return when they'd fade.

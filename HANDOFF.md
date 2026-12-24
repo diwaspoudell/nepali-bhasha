@@ -33,6 +33,12 @@ The taxi and dinner as native screens. The owner has approved building them with
 
 Next: compile, look at every screen, then Siri and a widget. The simulator has no camera, so Lens and Rehearse need an iPhone.
 
+Term-of-address check (owner, 24 December, not built yet): before the dinner first needs it, ask what the learner's
+partner calls their mother — likely options to pick from, plus type-your-own — instead of assuming āmā, and do the
+same for every similar term (a father when he appears, and so on). Today āmā is hardcoded in the dinner items and
+lines in `design/mockup/content.js`, in `Core`'s `Dinner` greeting, and in the pre-made voices and speech shapes for
+those lines, so a different answer needs line variants or term-free lines. Decide that before building the question.
+
 ## Build and test
 
 - **Core**, any system with Swift 6: `cd Core && swift test`.
