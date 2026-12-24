@@ -104,7 +104,8 @@ for a driver (when a line first needs one).
 
 ## Waiting on the owner
 
-- TestFlight. `docs/TESTFLIGHT.md` lists what they must supply. The workflow is ready and has never been run. The owner has said yes to
-  TestFlight for themselves alone. It may go up once every screen has been checked, and their setup is done.
+- TestFlight. The owner has said yes for themselves alone, and on 24 December that their setup is in. The workflow
+  **TestFlight** has to be started on `ios-app` by the owner's account, and the owner then approves the run on GitHub. If a
+  secret is missing, the run names it. Later builds: check every screen first (workflow App), then start it again.
 - Any online speech or AI service. None is used.
 - Someone from Nepal to go through the lines.
