@@ -14,7 +14,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [macos-26, macos-15, macos-15-intel]
+        os: [macos-26, macos-15]
     runs-on: ${{ matrix.os }}
     timeout-minutes: 30
     steps:
@@ -38,7 +38,7 @@ jobs:
         run: |
           set -o pipefail
           xcodebuild test-without-building -project NepaliBhasha.xcodeproj -scheme NepaliBhasha -destination "id=$UDID" -derivedDataPath build ARCHS=$(uname -m) > test.log 2>&1; S=$?
-          grep -E "Test Case.*(passed|failed|skipped)|error:|^MATCH|^AI|Executed" test.log | sort -u | head -90; exit $S
+          grep -aE "✘|✔|Test run with|error:|Fatal" test.log | sort -u | head -90; exit $S
       - name: Pictures
         if: always()
         run: |

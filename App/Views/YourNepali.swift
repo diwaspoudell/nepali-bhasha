@@ -18,8 +18,8 @@ struct YourNepali: View {
                     Section(content.can[f] ?? f) {
                         ForEach(content.items.filter { $0.family == f && !$0.isListening }) { i in
                             Button { Task { await Player.shared.say(i.ne) } } label: {
-                                LabeledContent { Text(state(i)).font(.subheadline) } label: { Text(i.ne).font(.title3).foregroundStyle(store.learner.strength(i.id) > 0 ? .primary : .tertiary) }
-                            }.accessibilityLabel("\(i.en). \(state(i))")
+                                LabeledContent { Text(state(i)).font(.subheadline) } label: { Text(i.ne).font(.title3).foregroundStyle(store.learner.strength(i.id) > 0 ? .primary : .secondary) }
+                            }.buttonStyle(.plain).accessibilityLabel("\(i.en). \(state(i))")
                         }
                     }
                 }
