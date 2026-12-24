@@ -58,6 +58,7 @@ public struct PhrasebookLine: Codable, Hashable, Sendable {
 public struct Content: Codable, Sendable {
     public var items: [Item], covers: [Cover], seat: [SeatQuestion], can: [String: String], want: [String: String]
     public var hundreds: [String: [String]], moods: [String], buys: [Purchase], lines: [String: Line]
+    public var terms: [Asking]
     public var things: [Thing], film: [String], phrasebook: [PhrasebookLine], credit: String
 
     public static let shared: Content = {

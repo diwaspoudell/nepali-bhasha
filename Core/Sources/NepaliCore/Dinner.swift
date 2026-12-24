@@ -1,6 +1,6 @@
 import Foundation
 
-/// Dinner with your partner's mother. One word won't stop the rice. A phrase might, and a sentence does it warmly.
+/// Dinner with a partner's or a friend's family. One word won't stop the rice. A phrase might, and a sentence does it warmly.
 @MainActor public final class Dinner: SceneRun {
     enum Beat { case greet, well, rice, food, paid, tasty }
     public private(set) var warmth = 0, helpings = 1, look = "What she calls you: guest, or family", isOver = false, isFamily = false
@@ -17,9 +17,8 @@ import Foundation
     private func warm(_ n: Int, _ text: String) { warmth += n; look = text; stage.changed() }
 
     public func eat() async throws {
-        try await askTerm("mother", "What does your partner call their mother?", hint: "Families differ, so the app asks instead of guessing. Pick one, or type your own.")
-        try await askTerm("father", "And what do they call their father?", hint: "Asked now so no scene ever has to guess. You can change either later in Your Nepali.")
-        try await stage.tap("Knock", hint: "Dinner is nearly ready inside.")
+        for q in [content.host, content.asking(.mother), content.asking(.father)] { try await ask(q) }
+        try await stage.tap("Knock", hint: learner.family("Your partner's mother has been cooking since four."))
         let paid = learner.evenings.last { $0.scene == "taxi" && $0.fare > 0 }?.fare, slow = learner.pace == .slow
         let plan: [Beat] = [.greet, .well, .rice, .food] + (paid != nil && !slow ? [.paid] : []) + [.rice] + (slow ? [] : [.tasty]) + [.rice]
         stage.pose(.rest); stage.changed()
@@ -29,16 +28,16 @@ import Foundation
             case .greet:
                 try await says(l("hello")); stage.pose(.ask)
                 let i = pick("greet") ?? content["aama"]!, short = i.id == "aama"
-                let r = try await line(i, hint: short && strength("aama") == 0 ? "Say hello and one more word." : "", cue: short ? "Greet her as “mother”" : nil, as: short ? Line(ne: "नमस्ते आमा।", ro: "namaste āmā.", en: "hello, mother") : nil, lead: short ? "नमस्ते" : nil)
+                let r = try await line(i, hint: short && strength("aama") == 0 ? greeting : "", cue: short ? "Greet her as “mother”" : nil, as: short ? Line(ne: "नमस्ते आमा।", ro: "namaste āmā.", en: "hello, mother") : nil, lead: short ? "नमस्ते" : nil)
                 most += 2; stage.pose(.glad); asked = (r.level ?? .word) > .word; instead = r.instead != nil
-                warm(asked ? 3 : 2, asked ? "You asked after her. She likes that." : "She smiles. You're allowed to call her that.")
+                warm(asked ? 3 : 2, asked ? "You asked after her. She likes that." : "She smiles and waves you in.")
             case .well:
                 let learn = asked ? pick("learn") : nil
                 guard let i = learn ?? pick("well") else { continue }
                 try await says(l(learn != nil ? "where" : "well")); stage.pose(.ask)
                 let r = try await line(i, hint: strength(i.id) == 0 && learn == nil ? "She's asking after you." : ""), long = (r.level ?? .word) > .word
                 most += 2; stage.pose(.glad); instead = r.instead != nil
-                warm(long ? 2 : 1, learn != nil ? "Modest. She nods to your partner." : long ? "She nods to your partner." : "She hears you.")
+                warm(long ? 2 : 1, learn != nil ? "Modest. She nods across the table." : long ? "She nods across the table." : "She hears you.")
             case .food, .tasty:
                 guard let i = pick("food") else { continue }
                 try await says(l(beat == .food ? "food" : "tasty")); stage.pose(.ask)
@@ -62,6 +61,12 @@ import Foundation
         stage.pose(isFamily ? .glad : .rest); stage.changed(); try await says(l(isFamily ? "warm" : "cool"))
     }
 
+    private var greeting: String {
+        let her = learner.address(.mother, in: content)
+        if her?.kind == .typed { return "Say hello and one more word. The voice leaves out \(her!.ne), so that part is yours." }
+        return her?.isUnsure == true ? learner.family("You'll practise with आमा for now. Ask your partner what she likes to be called.") : "Say hello and one more word."
+    }
+
     private func rice() async throws {
         offers += 1; try await says(l(offers < 2 ? "rice" : "more")); stage.pose(.serve)
         let stop = pick("stop"), yes = strength("huncha") > 0
@@ -82,6 +87,9 @@ import Foundation
     private func fill() async throws { stage.pose(.serve); try await stage.pause(1.1); helpings = min(4, helpings + 1); stage.changed(); try await stage.pause(1.2) }
 
     public func walkHome() async throws {
+        if learner.terms["father"] != Asking.nobody, strength("aama") > 0, let i = content["buba"], !(strength("buba") > 2 && learner.memory["buba"]!.due > today) {
+            _ = try await line(i, hint: strength("buba") > 0 ? "He's at the door as you leave." : learner.family("Your partner's father sees you to the door. Say namaste to him too."), cue: "Say goodbye to the father", as: Line(ne: "नमस्ते बुबा।", ro: "namaste bubā.", en: "goodbye, father"), lead: "नमस्ते")
+        }
         try await repair("On the walk home. ")
         learner.finish("dinner", good: isFamily, tonight: tonight, misses: said.filter { $0.how == .missed }.count, today: today, in: content); save(learner)
     }
@@ -89,6 +97,6 @@ import Foundation
     public var verdict: String {
         (isFamily ? "She stopped treating you as a guest. " : "She was kind, and kept her distance. ")
             + (helpings > 3 ? "You can hardly stand up." : helpings > 1 ? "You left full." : "And you escaped the second helping.")
-            + (isFamily ? "" : " Longer lines are warmer. “\(learner.terms["mother"] ?? "Mother")” at the end of a sentence does a lot.")
+            + (isFamily ? "" : " Longer lines are warmer. “\(learner.address(.mother, in: content)?.ne ?? "आमा")” at the end of a sentence does a lot.")
     }
 }

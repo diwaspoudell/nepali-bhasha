@@ -2,7 +2,7 @@
 const l = (ne, ro, en, x) => ({ ne, ro, en, ...x });
 const COVERS = {
   taxi: { w: "कति?", ro: "kati?", t: "A taxi to Patan", s: "He'll ask for too much. Get him down.", g: "#AE1730", i: "#FFF", go: "taxi" },
-  dinner: { w: "आमा", ro: "āmā", t: "Dinner with your partner's mother", s: "She decides how close you are.", g: "#0E4A3F", i: "#C9EBD8", go: "dinner" },
+  dinner: { w: "मिठो", ro: "miṭho", t: "Dinner with the family", s: "The mother decides how close you are.", g: "#0E4A3F", i: "#C9EBD8", go: "dinner" },
   intro: { w: "नमस्कार", ro: "namaskār", t: "A formal introduction", s: "First day at a new office.", g: "#25359E", i: "#F7BDCB" },
   clinic: { w: "दुख्यो", ro: "dukhyo", t: "At the clinic", s: "Say where it hurts, and since when.", g: "#E6E8EC", i: "#A3142D" },
   tea: { w: "चिया", ro: "chiyā", t: "Tea with a neighbour", s: "An hour of small talk.", g: "#D88A17", i: "#2B1405" },
@@ -23,11 +23,11 @@ const LOST = l("बुझिनँ, माफ गर्नुस्।", "bujhin
 /* Everything a learner can own, smallest first: words, then the phrase they make, then the whole sentence.
    need: what must be steady before this one appears. New lessons are new entries here, so they join after what someone already knows. */
 const it = (sit, fam, lv, ne, ro, en, say, need, w, note) => ({ sit, fam, lv, ne, ro, en, say, need, w, note });
-const SYL = { kati: "क ka ति ti", mahango: "म ma हँ hã गो go", dai: "दा dā इ i", five: "पाँच pā̃ch सय say", bhaigo: "भै bhai गो go", huncha: "हुन् hun छ chha", aama: "आ ā मा mā", mitho: "मि mi ठो ṭho", pugyo: "पु pu ग्यो gyo", sanchai: "सन् san चै chai" };
+const SYL = { kati: "क ka ति ti", mahango: "म ma हँ hã गो go", dai: "दा dā इ i", five: "पाँच pā̃ch सय say", bhaigo: "भै bhai गो go", huncha: "हुन् hun छ chha", aama: "आ ā मा mā", buba: "बु bu बा bā", mitho: "मि mi ठो ṭho", pugyo: "पु pu ग्यो gyo", sanchai: "सन् san चै chai" };
 const ITEMS = {
   kati: it("taxi", "ask", 0, "कति?", "kati?", "how much?", "Ask how much", [], 0, "The one word you need tonight."),
   mahango: it("taxi", "soft", 0, "महँगो", "mahãgo", "expensive", "Say it's expensive, in one word", [], 0, "He knows. Say it anyway."),
-  dai: it("taxi", "name", 0, "दाइ", "dāi", "older brother", "Call him “brother”", [], 0, "A warm way to address him, if that is what you would call him. It keeps the bargaining friendly."),
+  dai: it("taxi", "name", 0, "दाइ", "dāi", "older brother", "Call him “brother”", [], 0, "A family word for someone you don't know. It keeps the bargaining friendly."),
   pmahango: it("taxi", "soft", 1, "महँगो भयो दाइ।", "mahãgo bhayo dāi.", "that's expensive, brother", "Tell him it's expensive, and call him brother", ["mahango", "dai"], [["महँगो", "expensive"], ["भयो", "it became"], ["दाइ", "older brother"]]),
   five: it("taxi", "offer", 0, "पाँच सय।", "pā̃ch say.", "five hundred", "Say five hundred", ["kati"], 0, "पाँच is five, सय is hundred."),
   fares: { sit: "taxi", fam: "ear", lv: 1, ne: "छ सय", ro: "chha say", en: "fares by ear", say: "Catch the fare by ear", need: ["five"], fares: [500, 600, 800, 400, 700] },
@@ -38,7 +38,7 @@ const ITEMS = {
   loffer: it("taxi", "offer", 2, "पाँच सयमा मिलाउनुस् न।", "pā̃ch sayamā milāunus na.", "settle for five hundred, come on", "Ask him to settle for 500", ["five", "fares"], [["पाँच सयमा", "at five hundred"], ["मिलाउनुस्", "settle, politely"], ["न", "a soft “come on”"]]),
   lwalk: it("taxi", "walk", 2, "भैगो, अर्को ट्याक्सी हेर्छु।", "bhaigo, arko ṭyāksī herchhu.", "never mind, I'll look for another taxi", "Say you'll find another taxi", ["bhaigo", "pmahango"], [["भैगो", "never mind"], ["अर्को ट्याक्सी", "another taxi"], ["हेर्छु", "I'll look"]]),
 
-  aama: it("dinner", "name", 0, "आमा", "āmā", "mother", "Call her “mother”", [], 0, "What you call her — the app asks, because families differ."),
+  aama: it("dinner", "name", 0, "आमा", "āmā", "mother", "Call her “mother”", [], 0, "The word the family uses. Ask if you should say it too."),
   mitho: it("dinner", "food", 0, "मिठो", "miṭho", "delicious", "Say it's delicious, in one word", [], 0, "Say it early and often."),
   pugyo: it("dinner", "stop", 0, "पुग्यो", "pugyo", "that's enough", "Say that's enough", [], 0, "Your only defence against more rice."),
   pmitho: it("dinner", "food", 1, "मिठो छ आमा।", "miṭho chha āmā.", "it's delicious, mother", "Tell her it's delicious", ["mitho", "aama"], [["मिठो", "delicious"], ["छ", "is"], ["आमा", "mother"]]),
@@ -47,10 +47,23 @@ const ITEMS = {
   psanchai: it("dinner", "well", 1, "सन्चै छु आमा।", "sanchai chhu āmā.", "I'm well, mother", "Tell her you're well", ["sanchai"], [["सन्चै", "well"], ["छु", "I am"], ["आमा", "mother"]]),
   lpugyo: it("dinner", "stop", 2, "मिठो छ आमा, तर पुग्यो।", "miṭho chha āmā, tara pugyo.", "it's delicious, mother, but I've had enough", "Say it's delicious, but you've had enough", ["pmitho", "ppugyo"], [["मिठो छ आमा", "it's delicious, mother"], ["तर", "but"], ["पुग्यो", "that's enough"]]),
   lgreet: it("dinner", "greet", 2, "नमस्ते आमा। तपाईंलाई कस्तो छ?", "namaste āmā. tapāīlāī kasto chha?", "hello, mother, how are you?", "Greet her and ask how she is", ["aama", "psanchai"], [["नमस्ते आमा", "hello, mother"], ["तपाईंलाई", "to you, with respect"], ["कस्तो छ", "how is it"]]),
-  llearn: it("dinner", "learn", 2, "घरमै, अलि अलि। अझै सिक्दै छु।", "gharmai, ali ali. ajhai sikdai chhu.", "at home, a little, I'm still learning", "Tell her you're still learning", ["psanchai"], [["घरमै", "at home"], ["अलि अलि", "a little"], ["अझै सिक्दै छु", "I'm still learning"]])
+  llearn: it("dinner", "learn", 2, "घरमै, अलि अलि। अझै सिक्दै छु।", "gharmai, ali ali. ajhai sikdai chhu.", "at home, a little, I'm still learning", "Tell her you're still learning", ["psanchai"], [["घरमै", "at home"], ["अलि अलि", "a little"], ["अझै सिक्दै छु", "I'm still learning"]]),
+  buba: it("dinner", "elder", 0, "बुबा", "bubā", "father", "Call him “father”", ["aama"], 0, "The word the family uses for him.")
 };
+/* What people call each other. It's asked and never assumed, because families differ. The lines above are written with the first word of each list. */
+const TERMS = {
+  mother: { ask: "What does your partner call their mother?", hint: "Families differ, so pick the word they use or type it. You can change it later.", skip: "Not sure yet", type: 1, opts: [
+    { id: "aama", ne: "आमा", ro: "āmā", s: "आ ā मा mā", also: "aama aamaa ama āmā" }, { id: "mami", ne: "ममी", ro: "mamī", s: "म ma मी mī", also: "mummy mommy mammy mamy mami मम्मी" }, { id: "muma", ne: "मुमा", ro: "mumā", s: "मु mu मा mā", also: "muma mumaa mumma" },
+    { id: "maa", ne: "माँ", ro: "mā̃", s: "माँ mā̃", also: "maa ma" }, { id: "maai", ne: "माई", ro: "māī", s: "मा mā ई ī", also: "maai mai maaee माइ" }] },
+  father: { ask: "And their father?", hint: "He's home tonight too.", skip: "Not sure yet", none: "He won't be there", type: 1, opts: [
+    { id: "buba", ne: "बुबा", ro: "bubā", s: "बु bu बा bā", also: "buba bubaa buwa bua बुवा" }, { id: "baa", ne: "बा", ro: "bā", s: "बा bā", also: "ba baa" }, { id: "daddy", ne: "ड्याडी", ro: "ḍyāḍī", s: "ड्या ḍyā डी ḍī", also: "daddy dady dyadi dad डेडी ड्याड" },
+    { id: "baaba", ne: "बाबा", ro: "bābā", s: "बा bā बा bā", also: "baba baaba" }, { id: "baabuji", ne: "बाबुजी", ro: "bābujī", s: "बा bā बु bu जी jī", also: "babuji baabuji babujee" }] },
+  driver: { ask: "What will you call him?", hint: "A family word warms a stranger up. Which one depends on his age and yours.", none: "No word", type: 1, opts: [
+    { id: "dai", ne: "दाइ", ro: "dāi", en: "older brother", s: "दा dā इ i", also: "dai daai daju" }, { id: "bhai", ne: "भाइ", ro: "bhāi", en: "younger brother", s: "भा bhā इ i", also: "bhai bhaai" }] }
+};
+const HOSTS = { ask: "Whose parents are you visiting?", hint: "Dinner is nearly ready inside.", opts: [{ id: "partner", en: "My partner's" }, { id: "friend", en: "A friend's" }] };
 /* what each family lets you do, for the growth page */
-const CAN = { ask: "Ask a price", soft: "Push back on a price", offer: "Name your own price", ear: "Catch a fare by ear", walk: "Walk away politely", yes: "Agree", name: "Address people warmly", food: "Praise the food", stop: "Refuse more rice", well: "Say how you are", greet: "Greet an elder", learn: "Talk about your Nepali" };
+const CAN = { ask: "Ask a price", soft: "Push back on a price", offer: "Name your own price", ear: "Catch a fare by ear", walk: "Walk away politely", yes: "Agree", name: "Address people warmly", elder: "Greet both parents", food: "Praise the food", stop: "Refuse more rice", well: "Say how you are", greet: "Greet an elder", learn: "Talk about your Nepali" };
 /* words that later situations share with these, so a new one never starts from nothing */
 const SHARES = { intro: [["नमस्कार", 0], ["नाम", 0], ["अलि", "lmahango"], ["सिक्दै छु", "llearn"], ["सन्चै", "sanchai"], ["भेटेर खुसी लाग्यो", 0]], clinic: [["हुन्छ", "huncha"], ["दुख्यो", 0], ["कति", "kati"], ["सन्चै", "sanchai"], ["अलि", "lmahango"], ["टाउको", 0], ["हिजो", 0]], tea: [["चिया", 0], ["मिठो", "mitho"], ["पुग्यो", "pugyo"], ["दाइ", "dai"], ["कति", "kati"], ["चिनी", 0]], third: [["पुग्यो", "pugyo"], ["मिठो छ", "pmitho"], ["तर", "lpugyo"], ["आमा", "aama"], ["पेट", 0]] };
 
@@ -105,13 +118,13 @@ const LENS = [
   { ...l("बोतल", "botal", "bottle"), p: [-.78, .8, .82], at: [.21, .3], f: l("बोतल खाली छ।", "botal khālī chha.", "The bottle is empty.") },
   { ...l("थाल", "thāl", "plate"), p: [.62, .1, .74], at: [.735, .41], f: l("थाल सफा छ।", "thāl saphā chha.", "The plate is clean.") }
 ];
-const FILM = ["नमस्कार।", "मेरो नाम … हो।", "म लन्डनमा बस्छु।", "तपाईंलाई भेटेर खुसी लाग्यो।"];
+const FILM = ["नमस्कार।", "मेरो नाम … हो।", "म … मा बस्छु।", "तपाईंलाई भेटेर खुसी लाग्यो।"];
 const BOOK = [
-  { ...l("अलि महँगो भयो दाइ।", "ali mahãgo bhayo dāi.", "That's a bit expensive."), k: "expensive much price costly bargain cheaper pay shop", d: "Friday" },
+  { ...l("अलि महँगो भयो।", "ali mahãgo bhayo.", "That's a bit expensive."), k: "expensive much price costly bargain cheaper pay shop", d: "Friday" },
   { ...l("कति लिनुहुन्छ?", "kati linuhunchha?", "How much do you charge?"), k: "how much price cost charge fare", d: "Friday" },
   { ...l(LOST.ne, LOST.ro, LOST.en), k: "sorry lost confused understand repeat again", d: "Friday" },
   { ...l("बिस्तारै बोल्नुस् न।", "bistārai bolnus na.", "Please speak slowly."), k: "slow slower slowly fast speak", d: "Next week" },
-  { ...l("मिठो छ आमा, तर पुग्यो।", "miṭho chha āmā, tara pugyo.", "It's delicious, but I've had enough."), k: "full enough food stop eat no more delicious tasty rice", d: "Next week" },
+  { ...l("मिठो छ, तर पुग्यो।", "miṭho chha, tara pugyo.", "It's delicious, but I've had enough."), k: "full enough food stop eat no more delicious tasty rice", d: "Next week" },
   { ...l("शौचालय कहाँ छ?", "shauchālaya kahā̃ chha?", "Where's the toilet?"), k: "toilet bathroom loo restroom wash", d: "Holding" },
   { ...l("यहाँ रोक्नुस्।", "yahā̃ roknus.", "Stop here."), k: "stop here taxi get out drop", d: "Holding" }
 ];

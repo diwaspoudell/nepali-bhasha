@@ -19,6 +19,9 @@ public struct Voices: Sendable {
         } catch { fatalError("voices.json can't be read: \(error)") }
     }
 
+    /// A recorded line in any of the four voices.
+    public func has(_ line: String) -> Bool { clips.values.contains { $0[line] != nil } }
+
     /// The recording of a line in someone's voice, or in any voice that has it.
     public func clip(_ line: String, _ role: Role = .you) -> URL? {
         let name = clips[role.rawValue]?[line] ?? Role.allCases.lazy.compactMap { clips[$0.rawValue]?[line] }.first

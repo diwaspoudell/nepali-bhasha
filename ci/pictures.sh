@@ -25,7 +25,7 @@ moving() { local U=$1 N=$2 D=$PWD/pictures/$2; mkdir -p "$D"; sim 40 uninstall "
 sim 20 status_bar "$UDID" override --time 21:41
 case ${PLAY:-taxi} in
   taxi) play "$UDID" taxi BOT=quick SCENE=taxi HOME_FIRST=1;;
-  dinner) play "$UDID" dinner BOT=some SCENE=dinner; sim 20 ui "$UDID" content_size accessibility-large; play "$UDID" seat BOT=some SCENE=seat MOST=8;;
+  dinner) play "$UDID" dinner-own BOT=some SCENE=dinner NAMES=own; sim 20 ui "$UDID" content_size accessibility-large; play "$UDID" seat BOT=some SCENE=seat MOST=8;;
   small) small;;
-  motion) moving "$UDID" motion-dinner dinner 14; moving "$UDID" motion-taxi taxi 12;;
+  motion) play "$UDID" dinner-picked BOT=quick SCENE=dinner NAMES=another; moving "$UDID" motion-dinner dinner 14; moving "$UDID" motion-taxi taxi 12;;
 esac

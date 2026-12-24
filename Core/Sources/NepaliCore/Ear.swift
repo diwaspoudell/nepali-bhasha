@@ -136,14 +136,14 @@ public enum Ear {
         case nothing
     }
 
-    /// Was it the line asked for? Anything far from every line, or far too long or short, counts as not heard.
-    public static func judge(_ g: Shape?, wanted: String, against voices: [String: [Shape]]) -> Heard {
+    /// Was it the line asked for? Strictly means it has to be the nearest, for lines compared with many voices. Anything far from every line, or far too long or short, counts as not heard.
+    public static func judge(_ g: Shape?, wanted: String, against voices: [String: [Shape]], strictly: Bool = false) -> Heard {
         guard let g, voices[wanted]?.isEmpty == false else { return .nothing }
         let r = rank(g, against: voices), best = r[0]
         let lengths = voices[best.line]!.map(\.count).sorted(), long = Double(g.count) / Double(lengths[lengths.count / 2])
         guard best.distance <= 6.3, long >= 0.4, long <= 2 else { return .nothing }
         let mine = r.first { $0.line == wanted }!
-        if best.line == wanted || mine.distance / best.distance < 1.05 { return .right }
+        if best.line == wanted || (!strictly && mine.distance / best.distance < 1.05) { return .right }
         return .other(best.line, clearly: mine.distance / best.distance > 1.12)
     }
 

@@ -8,17 +8,19 @@ final class Camera: NSObject {
     enum State: Equatable { case off, running, unavailable(String) }
     private(set) var state = State.off
     private(set) var isFilming = false
-    let session = AVCaptureSession()
-    @ObservationIgnored private let movie = AVCaptureMovieFileOutput()
-    @ObservationIgnored private let frames = AVCaptureVideoDataOutput()
+    // made only when the camera starts: SwiftUI builds a Camera each time a page is drawn, and a session is slow to make
+    @ObservationIgnored private(set) lazy var session = AVCaptureSession()
+    @ObservationIgnored private lazy var movie = AVCaptureMovieFileOutput()
+    @ObservationIgnored private lazy var frames = AVCaptureVideoDataOutput()
     @ObservationIgnored private let queue = DispatchQueue(label: "camera")
     @ObservationIgnored private var tap: FrameTap?
     @ObservationIgnored private var saved: ((URL?) -> Void)?
 
     func start(film: Bool, onFrame: (@Sendable (CVPixelBuffer) -> Void)? = nil) async {
         guard state != .running else { return }
+        guard let d = AVCaptureDevice.default(.builtInWideAngleCamera, for: .video, position: film ? .front : .back) else { state = .unavailable("There's no camera here."); return }
         guard await AVCaptureDevice.requestAccess(for: .video) else { state = .unavailable("Turn on the camera for Nepali Bhasha in Settings."); return }
-        guard let d = AVCaptureDevice.default(.builtInWideAngleCamera, for: .video, position: film ? .front : .back), let i = try? AVCaptureDeviceInput(device: d) else { state = .unavailable("There's no camera here."); return }
+        guard let i = try? AVCaptureDeviceInput(device: d) else { state = .unavailable("The camera can't start right now."); return }
         let mic = film ? await AVCaptureDevice.requestAccess(for: .audio) : false
         session.beginConfiguration()
         session.sessionPreset = film ? .high : .vga640x480
@@ -31,12 +33,12 @@ final class Camera: NSObject {
             frames.setSampleBufferDelegate(t, queue: queue)
             if session.canAddOutput(frames) { session.addOutput(frames) }
         }
-        for c in [movie.connection(with: .video), frames.connection(with: .video)].compactMap({ $0 }) where c.isVideoRotationAngleSupported(90) { c.videoRotationAngle = 90 }
+        for c in [film ? movie.connection(with: .video) : nil, onFrame != nil ? frames.connection(with: .video) : nil].compactMap({ $0 }) where c.isVideoRotationAngleSupported(90) { c.videoRotationAngle = 90 }
         session.commitConfiguration()
         nonisolated(unsafe) let s = session; queue.async { s.startRunning() }
         state = .running
     }
-    func stop() { nonisolated(unsafe) let s = session; queue.async { s.stopRunning() }; state = .off }
+    func stop() { guard state == .running else { return }; nonisolated(unsafe) let s = session; queue.async { s.stopRunning() }; state = .off }
 
     func film(to url: URL, done: @escaping (URL?) -> Void) {
         guard state == .running, !isFilming else { return }

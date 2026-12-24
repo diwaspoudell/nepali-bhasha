@@ -13,63 +13,11 @@ public struct Prompt: Sendable {
     public var tiles: [[String]] = [], lead: String?
     /// Lines the learner might say instead. Saying one of them is a move of its own.
     public var others: [Item] = []
-    /// The stored line speech is compared with, when the shown line carries the learner's own term of address.
-    public var spokenAs: String?
-    /// The stored line to play aloud, when the shown line has no recording of its own.
-    public var voiceAs: String?
-}
-
-/// A term of address the learner chose. The course is written with āmā and dāi; nobody is assumed to say either.
-public struct AddressTerm: Sendable, Equatable {
-    public var display: String, ne: String, ro: String
-    public static let options: [String: [String]] = [
-        "mother": ["Āmā", "Mummy", "Aunty", "Hajur Āmā"],
-        "father": ["Bābā", "Daddy", "Uncle", "Hajur Bābā"],
-        "driver": ["Dāi", "Didī", "Uncle", "Aunty", "No term"],
-    ]
-    private static let written: [String: (String, String)] = [
-        "Āmā": ("आमा", "āmā"), "Mummy": ("ममी", "mummy"), "Aunty": ("आन्टी", "aunty"), "Hajur Āmā": ("हजुर आमा", "hajur āmā"),
-        "Bābā": ("बुबा", "bābā"), "Daddy": ("ड्याडी", "daddy"), "Uncle": ("अङ्कल", "uncle"), "Hajur Bābā": ("हजुर बुबा", "hajur bābā"),
-        "Dāi": ("दाइ", "dāi"), "Didī": ("दिदी", "didī"), "No term": ("", ""),
-    ]
-    public init(_ display: String) {
-        self.display = display
-        let w = Self.written[display]; ne = w?.0 ?? display; ro = w?.1 ?? display.lowercased()
-    }
-    /// True when this is the term the course lines were written and recorded with.
-    public func isWritten(for key: String) -> Bool { display == (key == "mother" ? "Āmā" : key == "driver" ? "Dāi" : "Bābā") }
-    /// The same text with this term in place of the written one. English glosses follow too.
-    public func adapt(_ text: String, for key: String) -> String {
-        if isWritten(for: key) { return text }
-        var t = text
-        if ne.isEmpty { // no term at all: the line stands on its own politeness
-            for (a, b) in [(" दाइ।", "।"), (" दाइ,", ","), (" dāi.", "."), (" dāi,", ","), (", brother", ""), (" brother", ""), ("Call him “brother”", "Address him warmly"), ("call him brother", "address him warmly"),
-                           (" आमा।", "।"), (" आमा,", ","), (" āmā.", "."), (" āmā,", ","), (", mother", ""), (" mother", "")] { t = t.replacingOccurrences(of: a, with: b) }
-            return t
-        }
-        let pairs: [(String, String)] = key == "mother"
-            ? [("आमा", ne), ("āmā", ro), ("“mother”", "“\(display)”"), (", mother", ", \(display)"), (" mother", " \(display)"), ("Mother", display)]
-            : [("दाइ", ne), ("dāi", ro), ("older brother", display), ("“brother”", "“\(display)”"), (", brother", ", \(display)"), (" brother", " \(display)")]
-        for (a, b) in pairs { t = t.replacingOccurrences(of: a, with: b) }
-        return t
-    }
-    public func adapt(_ line: Line, for key: String) -> Line {
-        Line(ne: adapt(line.ne, for: key), ro: adapt(line.ro, for: key), en: adapt(line.en, for: key))
-    }
-    /// An item as this learner says it, for lists outside the scenes.
-    public func adapt(_ item: Item, for key: String) -> Item {
-        var i = item; i.ne = adapt(i.ne, for: key); i.ro = adapt(i.ro, for: key); i.en = adapt(i.en, for: key); i.ask = adapt(i.ask, for: key)
-        return i
-    }
-}
-
-public extension Learner {
-    /// An item with the learner's own term of address in it, once they have chosen one.
-    func said(_ item: Item) -> Item {
-        let key = item.scene == "dinner" ? "mother" : item.scene == "taxi" ? "driver" : nil
-        guard let key, let have = terms[key] else { return item }
-        return AddressTerm(have).adapt(item, for: key)
-    }
+    /// The stored lines speech is compared with, when they aren't just the one on screen. Empty when there's nothing to compare with, so it's built.
+    public var heard: [String]?
+    public var canBeSpoken: Bool { heard?.isEmpty != true }
+    /// The learner's own word is in the line, so several families' recordings stand in for it.
+    public var hasOwnWord: Bool { (heard?.count ?? 1) > 1 }
 }
 public struct Said: Sendable {
     public var answer: Answer, instead: Item?
@@ -87,8 +35,8 @@ public enum Pose: String, Sendable { case wait, open, away, shrug, lean, call, d
     func pick(_ question: String, _ options: [Int], hint: String) async throws -> Int
     func pick(_ question: String, _ options: [String], hint: String) async throws -> Int
     func choose(_ options: [Choice]) async throws -> Int
-    /// Ask what the learner calls someone: likely options to pick from, or their own words typed in.
-    func term(_ question: String, options: [String], hint: String) async throws -> String
+    /// What someone is called, or whose family it is. Gives back an option's id, the learner's own word, "?" or "-".
+    func ask(_ q: Asking) async throws -> String
     func tap(_ label: String, hint: String) async throws
     func pose(_ p: Pose)
     /// Something on the scene's own display changed: the fare, how he stands, what she calls you.
@@ -120,17 +68,12 @@ public enum Pose: String, Sendable { case wait, open, away, shrug, lean, call, d
 
     func says(_ lines: Line..., pose: Pose? = nil, hidingLast: Bool = false) async throws { try await stage.says(lines, pose, hidingLast: hidingLast) }
 
-    /// The term for one person, asked once and remembered. Nothing is assumed before this runs.
-    @discardableResult func askTerm(_ key: String, _ question: String, hint: String) async throws -> AddressTerm {
-        if let have = learner.terms[key] { return AddressTerm(have) }
-        let answer = try await stage.term(question, options: AddressTerm.options[key] ?? [], hint: hint)
-        learner.setTerm(key, answer); save(learner)
-        return AddressTerm(answer)
-    }
-    func term(forScene scene: String) -> (key: String, term: AddressTerm)? {
-        let key = scene == "dinner" ? "mother" : scene == "taxi" ? "driver" : nil
-        guard let key, let have = learner.terms[key] else { return nil }
-        return (key, AddressTerm(have))
+    /// Asked once and remembered. Whoever wasn't sure is asked again the next evening.
+    func ask(_ q: Asking) async throws {
+        if let have = learner.terms[q.key], have != Asking.unsure { return }
+        var x = q; x.ask = learner.family(q.ask)
+        let answer = try await stage.ask(x)
+        learner.setTerm(q.key, answer); save(learner)
     }
 
     struct Result {
@@ -142,16 +85,14 @@ public enum Pose: String, Sendable { case wait, open, away, shrug, lean, call, d
     /// Teaches the line at its first meeting, asks for it from memory after that.
     func line(_ i: Item, hint h: String = "", cue: String? = nil, as other: Line? = nil, tiles: [[String]]? = nil, lead: String? = nil, offer: Bool = false) async throws -> Result {
         let first = strength(i.id) == 0
-        let others = content.items.filter { $0.id != i.id && !$0.isListening && $0.scene == i.scene && strength($0.id) > 0 && Voices.shared.shapes[$0.ne] != nil }
-        var shown = other ?? i.line, ask = cue ?? i.ask, note = i.note, pieces = Array(newPieces(i).dropFirst(offer ? 1 : 0)), build = tiles ?? i.tiles, spoken: String?, voice: String?
-        if let (key, term) = term(forScene: i.scene), !term.isWritten(for: key) {
-            spoken = shown.ne; voice = term.adapt(shown, for: key).ne == shown.ne ? nil : AddressTerm("No term").adapt(shown.ne, for: key)
-            shown = term.adapt(shown, for: key); ask = term.adapt(ask, for: key); note = note.map { term.adapt($0, for: key) }
-            pieces = pieces.map { [term.adapt($0[0], for: key), term.adapt($0.count > 1 ? $0[1] : "", for: key)] }
-            build = (i.id == "aama" || i.id == "dai") && tiles == nil ? [[term.ne, term.ro]] : build.map { [term.adapt($0[0], for: key), term.adapt($0.count > 1 ? $0[1] : "", for: key)] }
-            if i.id == "aama" || i.id == "dai" { shown.en = "what you call \(key == "mother" ? "her" : "him")"; note = "Your word for \(key == "mother" ? "her" : "him"), the one you chose." }
-        }
-        let p = Prompt(item: i, line: shown, cue: ask, isNew: first, hint: hint(h), note: note, newPieces: pieces, tiles: build, lead: lead, others: others, spokenAs: spoken, voiceAs: voice)
+        let written = other ?? i.line, driver = content.asking(.driver)
+        if written.ne.contains(driver.usual.ne) { try await ask(driver) }
+        let me = learner, word = me.address(taughtBy: i, in: content), own = word?.kind == .typed && other == nil
+        let others = content.items.filter { $0.id != i.id && !$0.isListening && $0.scene == i.scene && strength($0.id) > 0 && !me.heard(as: $0.ne, in: content).isEmpty }.map { me.said($0, in: content) }
+        let mine = me.said(i, in: content), build = tiles ?? word?.sounds ?? (i.level == .word && i.sounds != nil ? i.sounds! : Item.words(mine.ne, mine.ro))
+        let p = Prompt(item: i, line: me.mine(written, in: content), cue: me.mine(cue ?? i.ask, in: content), isNew: first,
+                       hint: hint(own ? (h.isEmpty ? "" : h + " ") + "There's no recording of your own word, so build it." : h), note: i.note,
+                       newPieces: newPieces(i).dropFirst(offer ? 1 : 0).map { $0.map { me.mine($0, in: content) } }, tiles: build, lead: lead, others: others, heard: own ? [] : me.heard(as: written.ne, in: content))
         let r = try await stage.make(p)
         if r.instead != nil { return Result(answer: r.answer, instead: r.instead) }
         learner.answer(i, r.answer, today: today, tonight: &tonight, in: content)
@@ -169,7 +110,7 @@ public enum Pose: String, Sendable { case wait, open, away, shrug, lean, call, d
         var order: [String] = [], latest: [String: Answer?] = [:]
         for s in said { if let i = s.item, strength(i.id) > 0 { if latest[i.id] == nil { order.append(i.id) }; latest.updateValue(s.how, forKey: i.id) } }
         let can = order.count > 1 ? order.filter { $0 != last } : order
-        let usable = can.filter { !($0 == "dai" && learner.terms["driver"] == "No term") }
+        let usable = can.filter { !($0 == "dai" && learner.terms["driver"] == Asking.nobody) }
         func pickFirst(_ a: Answer?) -> String? { usable.first { latest[$0]! == a } }
         guard let id = pickFirst(.missed) ?? pickFirst(.helped) ?? pickFirst(nil) ?? usable.first, let i = content[id] else { return }
         let why = switch latest[id]! { case nil: "One you met tonight, once more"; case .missed: "This one slipped tonight"; default: "One line to keep" }

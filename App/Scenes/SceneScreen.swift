@@ -5,6 +5,7 @@ import SwiftUI
 struct SceneScreen: View {
     let night: Night, leave: () -> Void
     @Environment(\.scenePhase) private var phase
+    @Environment(\.dynamicTypeSize) private var type
     private var play: Play { night.play }
 
     var body: some View {
@@ -24,7 +25,7 @@ struct SceneScreen: View {
                     }.padding(.horizontal, 8).shadow(color: .black, radius: 7).shadow(color: .black, radius: 3)
                     Spacer(minLength: 0)
                 }
-                Bottom(play: play, short: short).frame(maxHeight: g.size.height * (short ? 0.76 : 0.68), alignment: .bottom)
+                Bottom(play: play, short: short).frame(maxHeight: g.size.height * (type.isAccessibilitySize ? 0.84 : short ? 0.76 : 0.68), alignment: .bottom)
             }
         }
         .foregroundStyle(Color.cream).tint(Color.cream).preferredColorScheme(.dark).statusBarHidden()
@@ -98,7 +99,6 @@ private struct CaptionView: View {
 
 private struct PanelView: View {
     let play: Play, short: Bool
-    @State private var typed = ""
     var body: some View {
         switch play.panel {
         case .none: Color.clear.frame(height: short ? 90 : 150)
@@ -114,29 +114,9 @@ private struct PanelView: View {
             }
         case .words(let q, let o, let h): VStack(alignment: .leading, spacing: 8) { hint(h); Text(q).font(.headline); rows(o.map { Choice($0) }) }
         case .choose(let o): rows(o)
-        case .term(let q, let o, let h):
-            VStack(alignment: .leading, spacing: 8) {
-                hint(h); Text(q).font(.headline).fixedSize(horizontal: false, vertical: true)
-                VStack(spacing: 0) {
-                    ForEach(o.indices, id: \.self) { i in
-                        Button { play.settle(o[i]) } label: {
-                            HStack { Text(o[i]).font(.body.weight(.semibold)); Spacer(minLength: 12) }.frame(minHeight: short ? 42 : 48).contentShape(.rect)
-                        }.overlay(alignment: .top) { Color.cream.opacity(0.28).frame(height: 0.5) }
-                    }
-                }
-                HStack(spacing: 10) {
-                    TextField("Or type your own", text: $typed).textFieldStyle(.plain).submitLabel(.done)
-                        .onSubmit { useTyped() }
-                        .padding(.horizontal, 12).frame(minHeight: 44).background(.white.opacity(0.13), in: .rect(cornerRadius: 12))
-                    Button("Use this") { useTyped() }.font(.body.weight(.semibold)).disabled(typed.trimmingCharacters(in: .whitespaces).isEmpty)
-                }
-            }
+        case .asking(let q): NamePicker(question: q, short: short) { play.settle($0) }.id(q.key)
         case .make(let m): MakingView(play: play, m: m, short: short).id(m.id)
         }
-    }
-    private func useTyped() {
-        let t = typed.trimmingCharacters(in: .whitespaces)
-        if !t.isEmpty { typed = ""; play.settle(t) }
     }
     @ViewBuilder private func hint(_ h: String) -> some View { if !h.isEmpty { Text(h.mixed(nepali: 18)).font(.callout).opacity(0.92).fixedSize(horizontal: false, vertical: true) } }
     private func rows(_ o: [Choice]) -> some View {
@@ -153,6 +133,7 @@ private struct PanelView: View {
 /// Say it, or build it from its sounds.
 private struct MakingView: View {
     let play: Play, m: Making, short: Bool
+    @Environment(\.dynamicTypeSize) private var type
     private var p: Prompt { m.prompt }
     private var live: Bool { play.ears.state == .listening }
 
@@ -191,7 +172,7 @@ private struct MakingView: View {
             let words = switch t { case .unheard: "I didn't catch that. Once more?"; case .wrongTile: "Not that one."; case .other(let o): o.map { "That sounded like “\($0)”." } ?? "Not quite. Listen once more and try again." }
             HStack { Text(words); if let i = m.instead { Button("That's what I meant") { play.meant(i, m) }.underline() } }.font(.subheadline).fixedSize(horizontal: false, vertical: true)
         } else if p.isNew, m.isShown, !m.isDone, !p.newPieces.isEmpty {
-            TileRows(gap: 14) { ForEach(p.newPieces, id: \.self) { w in Button { Task { await Player.shared.say(w[0], slowly: true) } } label: { HStack(alignment: .firstTextBaseline, spacing: 6) { Text(w[0]).font(.nepali(19, relativeTo: .body)); Text(w[1]).font(.footnote).opacity(0.85) }.frame(minHeight: 34) } } }
+            TileRows(gap: 14) { ForEach(p.newPieces, id: \.self) { w in Button { Task { if let l = play.aloud(w[0]) { await Player.shared.say(l, slowly: true) } } } label: { HStack(alignment: .firstTextBaseline, spacing: 6) { Text(w[0]).font(.nepali(19, relativeTo: .body)); Text(w[1]).font(.footnote).opacity(0.85) }.frame(minHeight: 34) } } }
         } else if p.isNew, m.isShown, !m.isDone, let n = p.note, !(short && !p.hint.isEmpty) { Text(n.mixed(nepali: 17)).font(.subheadline).opacity(0.92).fixedSize(horizontal: false, vertical: true) }
         else { Text(" ").font(.subheadline).accessibilityHidden(true) }
     }
@@ -201,14 +182,14 @@ private struct MakingView: View {
             if !m.isBuilding {
                 Button { live ? play.ears.stop() : play.listen(m) } label: { if live { Text("Listening") } else if play.ears.state == .thinking { Text("One moment") } else { Label("Say it", systemImage: "mic.fill") } }.buttonStyle(BigButton(quiet: live))
             } else if m.isShown, p.isNew { Button("Now you") { m.isShown = false }.buttonStyle(BigButton()) }
-            else if m.isSyllables {
+            else if m.isSyllables, !type.isAccessibilitySize {
                 let c = m.order.count > 5 ? (m.order.count + 1) / 2 : m.order.count
                 LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 8), count: c), spacing: 8) { tiles }
             } else { TileRows { tiles } }
             HStack {
-                Button { play.hear(m) } label: { Label("Hear it", systemImage: "speaker.wave.2") }
+                if play.aloud(p.line.ne) != nil { Button { play.hear(m) } label: { Label("Hear it", systemImage: "speaker.wave.2") } }
                 Spacer()
-                if play.ears.state != .off { Button { m.isBuilding.toggle(); play.prefersBuilding = m.isBuilding } label: { if m.isBuilding { Label("Say it instead", systemImage: "mic") } else { Text("Build it instead") } } }
+                if play.ears.state != .off, p.canBeSpoken { Button { m.isBuilding.toggle(); play.prefersBuilding = m.isBuilding } label: { if m.isBuilding { Label("Say it instead", systemImage: "mic") } else { Text("Build it instead") } } }
             }.font(.callout).frame(minHeight: 44).opacity(0.92)
         }
     }

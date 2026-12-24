@@ -13,7 +13,7 @@ final class Microphone {
     @ObservationIgnored private var finish: CheckedContinuation<[Float], Never>?
 
     /// Nil when there is no microphone to use, so the line is built from its sounds instead.
-    func hear(_ wanted: String, own: [String: [Data]] = [:]) async -> (heard: Ear.Heard, shape: Ear.Shape?)? {
+    func hear(_ p: Prompt, _ me: Learner, own: [String: [Data]] = [:]) async -> (heard: Ear.Heard, shape: Ear.Shape?)? {
         guard state != .listening, await AVAudioApplication.requestRecordPermission() else { state = .off; return nil }
         do {
             let s = AVAudioSession.sharedInstance()
@@ -26,7 +26,7 @@ final class Microphone {
         let sound = await withCheckedContinuation { finish = $0 }
         state = .thinking
         let r = await Task.detached(priority: .userInitiated) { () -> (Ear.Heard, Ear.Shape?) in
-            let g = Ear.shape(of: sound); return (Ear.judge(g, wanted: wanted, against: Voices.shared.candidates(for: wanted, own: own)), g)
+            let g = Ear.shape(of: sound); return (Ear.judge(g, wanted: p.line.ne, against: Voices.shared.candidates(for: p, me, own: own), strictly: p.hasOwnWord), g)
         }.value
         state = .idle
         return (heard: r.0, shape: r.1)

@@ -143,23 +143,59 @@ func fixture(_ name: String) throws -> Data { try Data(contentsOf: Bundle.module
 }
 
 @Suite struct TermTests {
-    @Test func nothingIsAssumedAndTheChosenTermIsUsed() {
-        #expect(Learner().terms.isEmpty)
-        let mummy = AddressTerm("Mummy")
-        #expect(mummy.adapt("मिठो छ आमा।", for: "mother") == "मिठो छ ममी।")
-        #expect(mummy.adapt("it's delicious, mother", for: "mother") == "it's delicious, Mummy")
-        #expect(mummy.adapt("Call her “mother”", for: "mother") == "Call her “Mummy”")
-        #expect(AddressTerm("Āmā").adapt("मिठो छ आमा।", for: "mother") == "मिठो छ आमा।")
-        #expect(AddressTerm("Didī").adapt("महँगो भयो दाइ।", for: "driver") == "महँगो भयो दिदी।")
-        #expect(AddressTerm("No term").adapt("महँगो भयो दाइ।", for: "driver") == "महँगो भयो।")
-        #expect(AddressTerm("No term").adapt("that's expensive, brother", for: "driver") == "that's expensive")
-        #expect(AddressTerm("Sunita").adapt("नमस्ते आमा।", for: "mother") == "नमस्ते Sunita।")
+    let c = Content.shared, v = Voices.shared
+    func learner(_ words: [String: String]) -> Learner { var me = Learner(); for (k, w) in words { me.setTerm(k, w) }; return me }
+
+    @Test func nothingIsAssumedAndTheChosenWordIsUsed() {
+        #expect(Learner().terms.isEmpty && Learner().address(.mother) == nil)
+        let me = learner(["mother": "mami", "father": "baabuji", "driver": "bhai"])
+        #expect(me.mine("मिठो छ आमा।") == "मिठो छ ममी।" && me.mine("नमस्ते बुबा।") == "नमस्ते बाबुजी।" && me.mine("महँगो भयो दाइ।") == "महँगो भयो भाइ।")
+        #expect(me.mine("namaste āmā.") == "namaste mamī.")
+        #expect(me.said(c["dai"]!).en == "younger brother")
     }
-    @Test func termsSurviveASaveAndAnOldSave() throws {
-        var me = Learner(); me.setTerm("mother", "Mummy"); me.setTerm("father", "Daddy")
+    @Test func typedWordsAndNoWord() {
+        let own = learner(["mother": "Sunita", "driver": "-"])
+        #expect(own.mine("नमस्ते आमा।") == "नमस्ते Sunita।" && own.mine("it's delicious, mother") == "it's delicious, Sunita" && own.mine("Call her “mother”") == "Call her “Sunita”")
+        #expect(own.mine("महँगो भयो दाइ।") == "महँगो भयो।" && own.mine("that's expensive, brother") == "that's expensive")
+        #expect(own.address(.mother)?.sounds.map { $0[0] } == ["Su", "ni", "ta"])
+        #expect(learner(["mother": "राजु बुवा"]).address(.mother)?.sounds.map { $0[0] } == ["रा", "जु", "बु", "वा"])
+        #expect(learner(["mother": "श्रीमती"]).address(.mother)?.sounds.map { $0[0] } == ["श्री", "म", "ती"])
+    }
+    @Test func usualSpellingsFindTheRecordedWord() {
+        let q = c.asking(.mother), f = c.asking(.father)
+        #expect(q.value(typed: " Mummy ") == "mami" && q.value(typed: "aama") == "aama" && q.value(typed: "माइ") == "maai" && q.value(typed: "Sanu  Maa") == "Sanu Maa")
+        #expect(f.value(typed: "Daddy") == "daddy" && f.value(typed: "buwa") == "buba")
+    }
+    /// Every word on offer has a recording in every line it can appear in, and something to compare speech with.
+    @Test func everyWordOnOfferHasItsVoices() {
+        for p in Person.allCases { for o in c.asking(p).options {
+            let me = learner([p.rawValue: o.id])
+            for i in c.items where !i.isListening {
+                #expect(me.aloud(me.mine(i.ne)) != nil, "\(me.mine(i.ne))")
+                #expect(me.heard(as: i.ne).count == (v.shapes[i.ne] == nil ? 0 : 1), "\(me.mine(i.ne))")
+                for w in i.pieces ?? [] { #expect(me.aloud(me.mine(w[0])) != nil, "\(me.mine(w[0]))") }
+            }
+            for l in ["नमस्ते आमा।", "नमस्ते बुबा।"] { #expect(me.aloud(me.mine(l)) == me.mine(l) && me.heard(as: l) == [me.mine(l)]) }
+        } }
+    }
+    /// The voice never says another family's word: it leaves a typed one out, or stays silent.
+    @Test func neverPlaysTheWrongWord() {
+        let me = learner(["mother": "Sunita", "father": "राजु बुवा", "driver": "Ramesh"])
+        #expect(me.aloud("मिठो छ Sunita।") == "मिठो छ।" && me.aloud("नमस्ते राजु बुवा।") == "नमस्ते।" && me.aloud("Sunita") == nil)
+        for i in c.items where !i.isListening {
+            guard let l = me.aloud(me.mine(i.ne)) else { continue }
+            for p in Person.allCases { #expect(!l.contains(c.asking(p).usual.ne), "\(l)") }
+        }
+        #expect(me.heard(as: "मिठो छ आमा।").count == c.asking(.mother).options.count + 1)
+    }
+    @Test func aFriendsFamilyIsNotAPartners() {
+        #expect(learner(["host": "friend"]).family("What does your partner call their mother?") == "What does your friend call their mother?")
+        #expect(learner(["host": "partner"]).family("your partner") == "your partner")
+    }
+    @Test func wordsSurviveASaveAndAnOldSave() throws {
+        let me = learner(["mother": "mami", "father": "?"])
         let back = try JSONDecoder().decode(Learner.self, from: JSONEncoder().encode(me))
-        #expect(back.terms == ["mother": "Mummy", "father": "Daddy"])
-        let old = try JSONDecoder().decode(Learner.self, from: Data("{}".utf8))
-        #expect(old.terms.isEmpty)
+        #expect(back.terms == me.terms && back.address(.father)?.isUnsure == true)
+        #expect(try JSONDecoder().decode(Learner.self, from: Data("{}".utf8)).terms.isEmpty)
     }
 }

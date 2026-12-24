@@ -58,7 +58,7 @@
    "en": "older brother",
    "ask": "Call him “brother”",
    "need": [],
-   "note": "A warm way to address him, if that is what you would call him. It keeps the bargaining friendly.",
+   "note": "A family word for someone you don't know. It keeps the bargaining friendly.",
    "sounds": [
     [
      "दा",
@@ -305,7 +305,7 @@
    "en": "mother",
    "ask": "Call her “mother”",
    "need": [],
-   "note": "What you call her — the app asks, because families differ.",
+   "note": "The word the family uses. Ask if you should say it too.",
    "sounds": [
     [
      "आ",
@@ -546,6 +546,30 @@
      "I'm still learning"
     ]
    ]
+  },
+  {
+   "id": "buba",
+   "scene": "dinner",
+   "family": "elder",
+   "level": 0,
+   "ne": "बुबा",
+   "ro": "bubā",
+   "en": "father",
+   "ask": "Call him “father”",
+   "need": [
+    "aama"
+   ],
+   "note": "The word the family uses for him.",
+   "sounds": [
+    [
+     "बु",
+     "bu"
+    ],
+    [
+     "बा",
+     "bā"
+    ]
+   ]
   }
  ],
  "covers": [
@@ -561,10 +585,10 @@
   },
   {
    "id": "dinner",
-   "word": "आमा",
-   "ro": "āmā",
-   "title": "Dinner with your partner's mother",
-   "line": "She decides how close you are.",
+   "word": "मिठो",
+   "ro": "miṭho",
+   "title": "Dinner with the family",
+   "line": "The mother decides how close you are.",
    "paper": "#0E4A3F",
    "ink": "#C9EBD8",
    "playable": true
@@ -705,6 +729,7 @@
   "walk": "Walk away politely",
   "yes": "Agree",
   "name": "Address people warmly",
+  "elder": "Greet both parents",
   "food": "Praise the food",
   "stop": "Refuse more rice",
   "well": "Say how you are",
@@ -1008,6 +1033,310 @@
    "en": "Then find another one."
   }
  },
+ "terms": [
+  {
+   "key": "host",
+   "ask": "Whose parents are you visiting?",
+   "hint": "Dinner is nearly ready inside.",
+   "canType": false,
+   "options": [
+    {
+     "id": "partner",
+     "ne": "",
+     "ro": "",
+     "en": "My partner's",
+     "sounds": [],
+     "also": []
+    },
+    {
+     "id": "friend",
+     "ne": "",
+     "ro": "",
+     "en": "A friend's",
+     "sounds": [],
+     "also": []
+    }
+   ]
+  },
+  {
+   "key": "mother",
+   "ask": "What does your partner call their mother?",
+   "hint": "Families differ, so pick the word they use or type it. You can change it later.",
+   "skip": "Not sure yet",
+   "canType": true,
+   "item": "aama",
+   "english": "mother",
+   "options": [
+    {
+     "id": "aama",
+     "ne": "आमा",
+     "ro": "āmā",
+     "sounds": [
+      [
+       "आ",
+       "ā"
+      ],
+      [
+       "मा",
+       "mā"
+      ]
+     ],
+     "also": [
+      "aama",
+      "aamaa",
+      "ama",
+      "āmā"
+     ]
+    },
+    {
+     "id": "mami",
+     "ne": "ममी",
+     "ro": "mamī",
+     "sounds": [
+      [
+       "म",
+       "ma"
+      ],
+      [
+       "मी",
+       "mī"
+      ]
+     ],
+     "also": [
+      "mummy",
+      "mommy",
+      "mammy",
+      "mamy",
+      "mami",
+      "मम्मी"
+     ]
+    },
+    {
+     "id": "muma",
+     "ne": "मुमा",
+     "ro": "mumā",
+     "sounds": [
+      [
+       "मु",
+       "mu"
+      ],
+      [
+       "मा",
+       "mā"
+      ]
+     ],
+     "also": [
+      "muma",
+      "mumaa",
+      "mumma"
+     ]
+    },
+    {
+     "id": "maa",
+     "ne": "माँ",
+     "ro": "mā̃",
+     "sounds": [
+      [
+       "माँ",
+       "mā̃"
+      ]
+     ],
+     "also": [
+      "maa",
+      "ma"
+     ]
+    },
+    {
+     "id": "maai",
+     "ne": "माई",
+     "ro": "māī",
+     "sounds": [
+      [
+       "मा",
+       "mā"
+      ],
+      [
+       "ई",
+       "ī"
+      ]
+     ],
+     "also": [
+      "maai",
+      "mai",
+      "maaee",
+      "माइ"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "father",
+   "ask": "And their father?",
+   "hint": "He's home tonight too.",
+   "skip": "Not sure yet",
+   "none": "He won't be there",
+   "canType": true,
+   "item": "buba",
+   "english": "father",
+   "options": [
+    {
+     "id": "buba",
+     "ne": "बुबा",
+     "ro": "bubā",
+     "sounds": [
+      [
+       "बु",
+       "bu"
+      ],
+      [
+       "बा",
+       "bā"
+      ]
+     ],
+     "also": [
+      "buba",
+      "bubaa",
+      "buwa",
+      "bua",
+      "बुवा"
+     ]
+    },
+    {
+     "id": "baa",
+     "ne": "बा",
+     "ro": "bā",
+     "sounds": [
+      [
+       "बा",
+       "bā"
+      ]
+     ],
+     "also": [
+      "ba",
+      "baa"
+     ]
+    },
+    {
+     "id": "daddy",
+     "ne": "ड्याडी",
+     "ro": "ḍyāḍī",
+     "sounds": [
+      [
+       "ड्या",
+       "ḍyā"
+      ],
+      [
+       "डी",
+       "ḍī"
+      ]
+     ],
+     "also": [
+      "daddy",
+      "dady",
+      "dyadi",
+      "dad",
+      "डेडी",
+      "ड्याड"
+     ]
+    },
+    {
+     "id": "baaba",
+     "ne": "बाबा",
+     "ro": "bābā",
+     "sounds": [
+      [
+       "बा",
+       "bā"
+      ],
+      [
+       "बा",
+       "bā"
+      ]
+     ],
+     "also": [
+      "baba",
+      "baaba"
+     ]
+    },
+    {
+     "id": "baabuji",
+     "ne": "बाबुजी",
+     "ro": "bābujī",
+     "sounds": [
+      [
+       "बा",
+       "bā"
+      ],
+      [
+       "बु",
+       "bu"
+      ],
+      [
+       "जी",
+       "jī"
+      ]
+     ],
+     "also": [
+      "babuji",
+      "baabuji",
+      "babujee"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "driver",
+   "ask": "What will you call him?",
+   "hint": "A family word warms a stranger up. Which one depends on his age and yours.",
+   "none": "No word",
+   "canType": true,
+   "item": "dai",
+   "english": "brother",
+   "options": [
+    {
+     "id": "dai",
+     "ne": "दाइ",
+     "ro": "dāi",
+     "en": "older brother",
+     "sounds": [
+      [
+       "दा",
+       "dā"
+      ],
+      [
+       "इ",
+       "i"
+      ]
+     ],
+     "also": [
+      "dai",
+      "daai",
+      "daju"
+     ]
+    },
+    {
+     "id": "bhai",
+     "ne": "भाइ",
+     "ro": "bhāi",
+     "en": "younger brother",
+     "sounds": [
+      [
+       "भा",
+       "bhā"
+      ],
+      [
+       "इ",
+       "i"
+      ]
+     ],
+     "also": [
+      "bhai",
+      "bhaai"
+     ]
+    }
+   ]
+  }
+ ],
  "things": [
   {
    "ne": "कप",
@@ -1053,13 +1382,13 @@
  "film": [
   "नमस्कार।",
   "मेरो नाम … हो।",
-  "म लन्डनमा बस्छु।",
+  "म … मा बस्छु।",
   "तपाईंलाई भेटेर खुसी लाग्यो।"
  ],
  "phrasebook": [
   {
-   "ne": "अलि महँगो भयो दाइ।",
-   "ro": "ali mahãgo bhayo dāi.",
+   "ne": "अलि महँगो भयो।",
+   "ro": "ali mahãgo bhayo.",
    "en": "That's a bit expensive.",
    "keys": [
     "expensive",
@@ -1111,8 +1440,8 @@
    ]
   },
   {
-   "ne": "मिठो छ आमा, तर पुग्यो।",
-   "ro": "miṭho chha āmā, tara pugyo.",
+   "ne": "मिठो छ, तर पुग्यो।",
+   "ro": "miṭho chha, tara pugyo.",
    "en": "It's delicious, but I've had enough.",
    "keys": [
     "full",

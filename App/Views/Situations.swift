@@ -12,7 +12,7 @@ struct Situations: View {
 
     var body: some View {
         let next = me.plan()
-        let c = cover(content.covers.first { $0.id == next.scene }!)
+        let c = content.covers.first { $0.id == next.scene }!
         NavigationStack {
             GeometryReader { g in ScrollView {
                 VStack(alignment: .leading, spacing: 0) {
@@ -35,13 +35,7 @@ struct Situations: View {
             .background(Color("Night")).navigationTitle(isDone ? "Enough for tonight" : me.evenings.isEmpty ? "Tonight" : When.name(today, today: today) + " evening")
         }
     }
-    private func cover(_ raw: Cover) -> Cover { // the dinner cover word is the learner's word for her
-        var x = raw
-        if x.id == "dinner", let have = me.terms["mother"] { x.word = AddressTerm(have).ne; x.ro = AddressTerm(have).ro }
-        return x
-    }
-    @ViewBuilder private func book(_ raw: Cover) -> some View {
-        let x = cover(raw)
+    @ViewBuilder private func book(_ x: Cover) -> some View {
         let label = VStack(alignment: .leading, spacing: 2) {
             CoverView(cover: x, size: 50, tall: 212, corner: 8)
             Text(x.title).font(.callout.weight(.semibold)).padding(.top, 8); Text(share(x)).font(.subheadline).foregroundStyle(.secondary)

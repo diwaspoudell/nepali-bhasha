@@ -28,7 +28,11 @@ final class Dice { var s: Int; init(_ s: Int) { self.s = s }; func roll() -> Dou
     }
     func choose(_ o: [Choice]) -> Int { let i = any(o.count); steps.append(["choose", o.map { $0.label + "/" + $0.note }.joined(separator: "|"), "\(i)"]); return i }
     func tap(_ label: String, hint: String) { steps.append(["tap", label, hint]) }
-    func term(_ q: String, options: [String], hint: String) -> String { steps.append(["term", q, options.joined(separator: "|"), hint, options[0]]); return options[0] }
+    /// Picks, isn't sure, has no word for them, or types a word of their own.
+    func ask(_ q: Asking) -> String {
+        let all = q.options.map(\.id) + (q.skip == nil ? [] : ["?"]) + (q.none == nil ? [] : ["-"]) + (q.canType ? ["Sanu Maa", "राजु बुवा"] : []), v = all[any(all.count)]
+        steps.append(["term", q.key, q.ask, q.options.map(\.id).joined(separator: "|"), v]); return v
+    }
     func pose(_ p: Pose) {}
     func changed() {}
     func pause(_ seconds: Double) {}

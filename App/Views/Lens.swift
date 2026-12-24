@@ -57,12 +57,11 @@ struct Lens: View {
         VStack(spacing: 0) { Text(s.ne).font(.nepali(26)); Text(s.en).font(.footnote).opacity(0.85) }.padding(.horizontal, 18).padding(.vertical, 8).background(.black.opacity(0.5), in: .rect(cornerRadius: 16)).accessibilityElement(children: .combine)
     }
     private func start() async {
-        nonisolated(unsafe) let hunt = hunt // only ever touched through its MainActor methods
-        let gate = gate
+        let hunt = hunt, gate = gate
         await camera.start(film: false) { frame in
             guard gate.enter() else { return }
-            nonisolated(unsafe) let f = frame
-            Task { let s = await Spotter.name(f); gate.leave(); await hunt.saw(s) }
+            let f = Frame(picture: frame)
+            Task { let s = await Spotter.name(f.picture); gate.leave(); await hunt.saw(s) }
         }
     }
 }
@@ -91,6 +90,9 @@ struct Lens: View {
     }
     var sentence: Line? { Content.shared.things.first { $0.ne == target.ne }?.sentence }
 }
+
+/// One camera picture on its way to being named. Nothing else holds on to it.
+private struct Frame: @unchecked Sendable { let picture: CVPixelBuffer }
 
 /// Lets one frame through at a time.
 private final class Gate: Sendable {

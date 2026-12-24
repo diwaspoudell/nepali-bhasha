@@ -17,12 +17,17 @@ public struct Endpoint: Sendable {
 }
 
 public extension Voices {
-    /// The lines a recording is compared with: the one asked for and others of about its length, plus how this learner said them before.
-    func candidates(for wanted: String, in c: Content = .shared, own: [String: [Data]] = [:]) -> [String: [Ear.Shape]] {
+    /// The lines a recording is compared with: the one asked for and others of about its length, each with this learner's words in it, plus how they said them before.
+    func candidates(for p: Prompt, _ me: Learner, in c: Content = .shared, own: [String: [Data]] = [:]) -> [String: [Ear.Shape]] {
         var out: [String: [Ear.Shape]] = [:]
-        for l in [wanted] + c.items.filter({ !$0.isListening && abs($0.ne.utf16.count - wanted.utf16.count) < 12 }).map(\.ne) {
-            if let s = shapes[l] { out[l] = s + (own[l] ?? []).map(Ear.open) }
+        func add(_ shown: String, _ stored: [String]) {
+            let s = stored.flatMap { shapes[$0] ?? [] }
+            if out[shown] == nil, !s.isEmpty { out[shown] = s + (own[shown] ?? []).map(Ear.open) }
         }
+        add(p.line.ne, p.heard ?? [p.line.ne])
+        for i in c.items where !i.isListening && (abs(i.ne.utf16.count - p.line.ne.utf16.count) < 12 || p.others.contains { $0.id == i.id }) { add(me.mine(i.ne, in: c), me.heard(as: i.ne, in: c, voices: self)) }
         return out
     }
+    /// The same for a line as the course writes it.
+    func candidates(for line: String) -> [String: [Ear.Shape]] { candidates(for: Prompt(line: Line(ne: line, ro: "", en: ""), cue: ""), Learner()) }
 }

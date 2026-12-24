@@ -7,8 +7,7 @@ struct YourNepali: View {
     @State private var asked = ""
     @State private var found: PhrasebookLine?
     @State private var looked = false
-    @State private var editing: String?
-    @State private var typed = ""
+    @State private var editing: Asking?
     private var today: Int { Learner.day() }
     private let content = Content.shared
 
@@ -16,48 +15,41 @@ struct YourNepali: View {
         NavigationStack {
             List {
                 Section { Text(summary) }.listRowBackground(Color.clear)
-                Section("What you call people") {
-                    termRow("mother", "Your partner's mother")
-                    termRow("father", "Your partner's father")
-                    termRow("driver", "A taxi driver")
-                }
+                Section("What people are called") { ForEach(Person.allCases, id: \.self) { person($0) } }
                 ForEach(families, id: \.self) { f in
-                    Section(content.can[f] ?? f) {
-                        ForEach(content.items.filter { $0.family == f && !$0.isListening }) { raw in
-                            let i = store.learner.said(raw)
-                            Button { Task { await Player.shared.say(i.ne == raw.ne ? i.ne : AddressTerm("No term").adapt(raw.ne, for: raw.scene == "dinner" ? "mother" : "driver")) } } label: {
-                                LabeledContent { Text(state(raw)).font(.subheadline) } label: { Text(i.ne).font(.title3).foregroundStyle(store.learner.strength(raw.id) > 0 ? .primary : .secondary) }
-                            }.buttonStyle(.plain).accessibilityLabel("\(i.en). \(state(raw))")
-                        }
-                    }
+                    Section(content.can[f] ?? f) { ForEach(content.items.filter { $0.family == f && !$0.isListening }) { row($0) } }
                 }
                 Section("Need a line now?") {
-                    TextField("Say what you mean in English", text: $asked).submitLabel(.search).onSubmit { Task { found = await Finder().line(for: asked); looked = true; if let found { await Player.shared.say(found.ne) } } }
-                    if let found { let shown = shownLine(found); VStack(alignment: .leading) { Text(shown.ne).font(.title2); Text(shown.ro).foregroundStyle(.secondary); Text(shown.en).font(.subheadline).foregroundStyle(.secondary) } }
+                    TextField("Say what you mean in English", text: $asked).submitLabel(.search).onSubmit { Task { found = await Finder().line(for: asked); looked = true; if let found, let l = store.learner.aloud(store.learner.mine(found.ne)) { await Player.shared.say(l) } } }
+                    if let found { let shown = store.learner.mine(found.line); VStack(alignment: .leading) { Text(shown.ne).font(.title2); Text(shown.ro).foregroundStyle(.secondary); Text(shown.en).font(.subheadline).foregroundStyle(.secondary) } }
                     else if looked { Text("No line for that yet.").foregroundStyle(.secondary) }
                 }
             }
             .scrollContentBackground(.hidden).background(Color("Night")).navigationTitle("Your Nepali")
-            .alert("What do you call them?", isPresented: Binding(get: { editing != nil }, set: { if !$0 { editing = nil } })) {
-                TextField("Your own words", text: $typed)
-                Button("Save") { if let key = editing, !typed.trimmingCharacters(in: .whitespaces).isEmpty { store.change { $0.setTerm(key, typed.trimmingCharacters(in: .whitespaces)) } }; editing = nil }
-                Button("Cancel", role: .cancel) { editing = nil }
+            .sheet(item: $editing) { q in
+                ScrollView { NamePicker(question: q, now: store.learner.terms[q.key]) { v in store.change { $0.setTerm(q.key, v) }; editing = nil }.padding(22) }
+                    .foregroundStyle(Color.cream).presentationDetents([.medium, .large]).presentationBackground(Color("Night"))
             }
         }
     }
-    /// A phrasebook line with the learner's own terms in it.
-    private func termRow(_ key: String, _ label: String) -> some View {
-        Menu {
-            ForEach(AddressTerm.options[key] ?? [], id: \.self) { o in Button(o) { store.change { $0.setTerm(key, o) } } }
-            Button("Type my own…") { typed = ""; editing = key }
-        } label: {
-            LabeledContent(label) { Text(store.learner.terms[key] ?? "Not asked yet").foregroundStyle(.secondary) }
-        }
+    /// One person and the word for them. A tap asks again.
+    private func person(_ p: Person) -> some View {
+        var q = content.asking(p); q.ask = store.learner.family(q.ask)
+        let name = switch p { case .mother: "Your partner's mother"; case .father: "Your partner's father"; case .driver: "A taxi driver" }
+        return Button { editing = q } label: {
+            LabeledContent { Text(word(p)).foregroundStyle(.secondary) } label: { Text(store.learner.family(name)) }.contentShape(.rect)
+        }.buttonStyle(.plain).accessibilityHint("Change the word")
     }
-    private func shownLine(_ l: PhrasebookLine) -> Line {
-        var out = l.line
-        for key in ["mother", "driver"] where store.learner.terms[key] != nil { out = AddressTerm(store.learner.terms[key]!).adapt(out, for: key) }
-        return out
+    private func word(_ p: Person) -> String {
+        guard let a = store.learner.address(p) else { return "You'll be asked" }
+        if a.isUnsure { return "Not sure yet" }
+        return a.kind == .nobody ? (p == .father ? "Not there" : "No word") : a.ne
+    }
+    private func row(_ i: Item) -> some View {
+        let me = store.learner, mine = me.said(i), s = state(i), has = me.strength(i.id) > 0
+        return Button { Task { if let l = me.aloud(mine.ne) { await Player.shared.say(l) } } } label: {
+            LabeledContent { Text(s).font(.subheadline) } label: { Text(mine.ne).font(.title3).foregroundStyle(has ? .primary : .secondary) }
+        }.buttonStyle(.plain).accessibilityLabel("\(mine.en). \(s)")
     }
     private var families: [String] { content.items.map(\.family).reduce(into: []) { if !$0.contains($1), content.can[$1] != nil, $1 != "ear" { $0.append($1) } } }
     private var summary: String {
