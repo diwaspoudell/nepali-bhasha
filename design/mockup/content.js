@@ -23,6 +23,7 @@ const LOST = l("बुझिनँ, माफ गर्नुस्।", "bujhin
 /* Everything a learner can own, smallest first: words, then the phrase they make, then the whole sentence.
    need: what must be steady before this one appears. New lessons are new entries here, so they join after what someone already knows. */
 const it = (sit, fam, lv, ne, ro, en, say, need, w, note) => ({ sit, fam, lv, ne, ro, en, say, need, w, note });
+const SYL = { kati: "क ka ति ti", mahango: "म ma हँ hã गो go", dai: "दा dā इ i", five: "पाँच pā̃ch सय say", bhaigo: "भै bhai गो go", huncha: "हुन् hun छ chha", aama: "आ ā मा mā", mitho: "मि mi ठो ṭho", pugyo: "पु pu ग्यो gyo", sanchai: "सन् san चै chai" };
 const ITEMS = {
   kati: it("taxi", "ask", 0, "कति?", "kati?", "how much?", "Ask how much", [], 0, "The one word you need tonight."),
   mahango: it("taxi", "soft", 0, "महँगो", "mahãgo", "expensive", "Say it's expensive, in one word", [], 0, "He knows. Say it anyway."),
@@ -31,6 +32,7 @@ const ITEMS = {
   five: it("taxi", "offer", 0, "पाँच सय।", "pā̃ch say.", "five hundred", "Say five hundred", ["kati"], 0, "पाँच is five, सय is hundred."),
   fares: { sit: "taxi", fam: "ear", lv: 1, ne: "छ सय", ro: "chha say", en: "fares by ear", say: "Catch the fare by ear", need: ["five"], fares: [500, 600, 800, 400, 700] },
   bhaigo: it("taxi", "walk", 0, "भैगो।", "bhaigo.", "never mind", "Say never mind, and turn away", ["mahango"], 0, "Your strongest move. It only works once."),
+  huncha: it("taxi", "yes", 0, "हुन्छ।", "hunchha", "okay, agreed", "Agree", [], 0, "It settles a fare, and it gets you more rice."),
   lkati: it("taxi", "ask", 2, "कति लिनुहुन्छ?", "kati linuhunchha?", "how much do you charge?", "Ask politely how much he charges", ["kati", "pmahango"], [["कति", "how much"], ["लिनुहुन्छ", "you take, politely"]]),
   lmahango: it("taxi", "soft", 2, "अलि महँगो भयो दाइ।", "ali mahãgo bhayo dāi.", "that's a bit expensive, brother", "Tell him it's a bit expensive", ["pmahango"], [["अलि", "a little"], ["महँगो भयो", "it became expensive"], ["दाइ", "older brother"]]),
   loffer: it("taxi", "offer", 2, "पाँच सयमा मिलाउनुस् न।", "pā̃ch sayamā milāunus na.", "settle for five hundred, come on", "Ask him to settle for 500", ["five", "fares"], [["पाँच सयमा", "at five hundred"], ["मिलाउनुस्", "settle, politely"], ["न", "a soft “come on”"]]),
@@ -48,9 +50,9 @@ const ITEMS = {
   llearn: it("dinner", "learn", 2, "घरमै, अलि अलि। अझै सिक्दै छु।", "gharmai, ali ali. ajhai sikdai chhu.", "at home, a little, I'm still learning", "Tell her you're still learning", ["psanchai"], [["घरमै", "at home"], ["अलि अलि", "a little"], ["अझै सिक्दै छु", "I'm still learning"]])
 };
 /* what each family lets you do, for the growth page */
-const CAN = { ask: "Ask a price", soft: "Push back on a price", offer: "Name your own price", ear: "Catch a fare by ear", walk: "Walk away politely", name: "Address people warmly", food: "Praise the food", stop: "Refuse more rice", well: "Say how you are", greet: "Greet an elder", learn: "Talk about your Nepali" };
+const CAN = { ask: "Ask a price", soft: "Push back on a price", offer: "Name your own price", ear: "Catch a fare by ear", walk: "Walk away politely", yes: "Agree", name: "Address people warmly", food: "Praise the food", stop: "Refuse more rice", well: "Say how you are", greet: "Greet an elder", learn: "Talk about your Nepali" };
 /* words that later situations share with these, so a new one never starts from nothing */
-const SHARES = { intro: [["नमस्कार", 0], ["नाम", 0], ["अलि", "lmahango"], ["सिक्दै छु", "llearn"], ["सन्चै", "sanchai"], ["भेटेर खुसी लाग्यो", 0]], clinic: [["दुख्यो", 0], ["कति", "kati"], ["सन्चै", "sanchai"], ["अलि", "lmahango"], ["टाउको", 0], ["हिजो", 0]], tea: [["चिया", 0], ["मिठो", "mitho"], ["पुग्यो", "pugyo"], ["दाइ", "dai"], ["कति", "kati"], ["चिनी", 0]], third: [["पुग्यो", "pugyo"], ["मिठो छ", "pmitho"], ["तर", "lpugyo"], ["आमा", "aama"], ["पेट", 0]] };
+const SHARES = { intro: [["नमस्कार", 0], ["नाम", 0], ["अलि", "lmahango"], ["सिक्दै छु", "llearn"], ["सन्चै", "sanchai"], ["भेटेर खुसी लाग्यो", 0]], clinic: [["हुन्छ", "huncha"], ["दुख्यो", 0], ["कति", "kati"], ["सन्चै", "sanchai"], ["अलि", "lmahango"], ["टाउको", 0], ["हिजो", 0]], tea: [["चिया", 0], ["मिठो", "mitho"], ["पुग्यो", "pugyo"], ["दाइ", "dai"], ["कति", "kati"], ["चिनी", 0]], third: [["पुग्यो", "pugyo"], ["मिठो छ", "pmitho"], ["तर", "lpugyo"], ["आमा", "aama"], ["पेट", 0]] };
 
 const DG = "०१२३४५६७८९", dev = n => String(n).replace(/\d/g, d => DG[d]);
 const HUND = { 4: ["चार", "chār"], 5: ["पाँच", "pā̃ch"], 6: ["छ", "chha"], 7: ["सात", "sāt"], 8: ["आठ", "āṭh"], 9: ["नौ", "nau"] };
@@ -70,6 +72,11 @@ const TAXI = {
   mood: ["He's gone.", "He starts the engine.", "He gets behind the wheel.", "He looks at the road.", "He has time."]
 };
 const BUYS = [["चिया", "tea", 50], ["मोमो", "momo", 300], ["सिम", "a SIM card", 500]];
+/* what people say when they didn't follow you, and other small replies */
+const WHAT = l("के भन्नुभयो?", "ke bhannubhayo?", "What did you say?"), TELL = l("ल, भन्नुस्।", "la, bhannus.", "All right, tell me."), HERE = l("पाटन आइपुग्यो।", "pāṭan āipugyo.", "Here's Patan."), WELL = l("सन्चै हुनुहुन्छ?", "sanchai hunuhunchha?", "Are you well?");
+const WHERE = l("मलाई सन्चै छ। नेपाली कहाँ सिक्नुभयो?", "malāī sanchai chha. nepālī kahā̃ siknubhayo?", "I'm well. Where did you learn Nepali?"), WHERE2 = l("नेपाली कहाँ सिक्नुभयो?", "nepālī kahā̃ siknubhayo?", "Where did you learn Nepali?"), TASTY = l("मिठो छ?", "miṭho chha?", "Is it good?"), PAID = l("ट्याक्सीलाई कति दिनुभयो?", "ṭyāksīlāī kati dinubhayo?", "How much did you give the taxi?"), DEAR = l("ए, महँगो!", "e, mahãgo!", "Oh, expensive!"), FAIR = l("ठीकै छ।", "ṭhīkai chha.", "That's about right.");
+/* what you want to do, in English. The Nepali is yours to find. */
+const WANT = { ask: "Ask how much", soft: "Tell him it's too much", name: "Call him brother", offer: "Name your price", walk: "Turn and walk away", yes: "Agree and get in", greet: "Greet her", well: "Say you're well", stop: "Say you've had enough", more: "Say yes to more", food: "Praise the food", learn: "Say you're still learning" };
 /* the dinner: v is warmth, r is a helping of rice */
 const RICE = l("भात थपौँ?", "bhāt thapaũ?", "Shall I give you more rice?"), FOOD = l("खाना कस्तो छ?", "khānā kasto chha?", "How's the food?"), MORE = l("अलि थप्नुस् न।", "ali thapnus na.", "Do have a little more."), HELLO = l("नमस्ते। आउनुस्, बस्नुस्।", "namaste. āunus, basnus.", "Hello. Come in, sit down.");
 const OKAY = l("हुन्छ।", "hunchha.", "All right.", { v: 1, r: 1, look: "She fills your bowl." });
@@ -110,12 +117,10 @@ const BOOK = [
 ];
 const NOTES = {
   start: "The app opens on tonight's situation, not a menu. There is no account to make first.",
-  seat: "You answer aloud or tap. The app measures the help you reach for: English letters, the meaning, or getting lost. Nothing is marked right or wrong.",
-  result: "This stays on the phone. It decides whether English letters show under each line, and whether you start from words or whole sentences.",
+  seat: "You hear a question, show what you understood, then answer it. The app only uses this as a first guess and corrects it from your next few answers.",
   home: "One situation an evening. When you've done it, the app says so and names the day it comes back.",
-  brief: "Each step is chosen from your last answers. Quick answers move you from words to sentences. Misses bring a smaller step, and the word returns a little later. The app would use recorded native speakers.",
-  taxi: "His lowest fare changes every time you play. On the iPhone, the phone taps your hand when the fare moves or he loses patience.",
-  dinner: "The word she uses for you is the score. तपाईं is for a respected guest, तिमी is for family.",
+  taxi: "Nothing is taught before the scene. A word turns up when you need it, and you need it again a minute later with less help. His lowest fare changes every time. On the iPhone, the phone taps your hand when he loses patience.",
+  dinner: "The word she uses for you is the score. तपाईं is for a respected guest, तिमी is for family. One word won't stop the rice. A whole sentence might.",
   after: "One line to repair, then the evening ends. The return day also goes to the widget and Siri.",
   lens: "In this mockup the camera picture is a drawing. In the app it's the live camera. Object recognition runs on the phone and offers only words from the checked list.",
   film: "In this mockup nobody is filmed. In the app you record with the front camera, clips stay on your phone, and your first take plays beside your latest.",
