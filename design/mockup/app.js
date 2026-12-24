@@ -181,7 +181,7 @@ async function taxi(A) {
       T.used.push("ask"); T.first = T.fare = (r.lv ? 800 : 900) + (T.hard ? 100 : 0) - 50 * (T.drv == 1); T.top ||= T.first; await A(price_(A)); continue; }
     if (T.pat < 1) { await A(gone(A)); continue; }
     // what makes sense now, and which of it you can say
-    T.turns++; const can = { soft: T.soft < 4 && pick("soft"), name: !T.named && T.soft && pick("name") == "dai" && "dai", offer: T.soft && pick("offer"), walk: !T.walked && T.soft && pick("walk"), yes: st("huncha") || T.soft ? "huncha" : null }, own = ["soft", "offer", "walk"].filter(f => can[f] && st(can[f]) > 1), novice = own.length < 2 && !S.log.length;
+    T.turns++; const can = { soft: T.soft < 4 && pick("soft"), name: !T.named && T.soft && pick("name") == "dai" && "dai", offer: T.soft && pick("offer"), walk: !T.walked && T.soft && pick("walk"), yes: st("huncha") || T.soft || !pick("soft") ? "huncha" : null }, own = ["soft", "offer", "walk"].filter(f => can[f] && st(can[f]) > 1), novice = own.length < 2 && !S.log.length;
     let f, hint = "";
     if (novice) { // the first evening: one move at a time, and the same words come round again with the next driver
       const quick = pace() > 0, enough = T.turns > (quick ? 9 : T.drv < 2 ? 2 + T.drv * 2 : 7); if (enough && T.drv < 2 && !quick && T.lastF != "walk") { await A(taken(A)); continue; }

@@ -50,7 +50,7 @@ import Foundation
                 can[.offer] = pick("offer")
                 if !walked { can[.walk] = pick("walk") }
             }
-            if strength("huncha") > 0 || soft > 0 { can[.yes] = content["huncha"] }
+            if strength("huncha") > 0 || soft > 0 || can[.soft] == nil { can[.yes] = content["huncha"] }
             let novice = [Move.soft, .offer, .walk].filter { strength(can[$0]?.id) > 1 }.count < 2 && learner.evenings.isEmpty
             if novice {
                 guard let wanted = coached(can) else { try await taken(); continue }
