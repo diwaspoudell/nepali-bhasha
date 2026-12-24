@@ -182,3 +182,5 @@ main{height:100%;display:flex;flex-direction:column}
 :root{--bg:#120A0E;--ink:#FAF1EA;--mut:#B3A5A9;--line:rgba(255,240,230,.17);--fill:#24171C;--acc:#F0788A;--btn:#C2263F;--glass:rgba(38,25,30,.8);color-scheme:dark}
 @media (max-height:680px){.fare.word{font-size:31px;gap:10px}.act.after .grow{padding-top:15vh}.res .fare{font-size:56px}.act.after .buys{margin-top:6px}}
 @media (max-height:640px){.act .low{max-height:80%}.hint{line-height:1.25}.act:not(.start):not(.after) .talk,.act:not(.start):not(.after) .big{min-height:48px;margin-top:4px}}
+.fare[hidden]{display:none}.fare[hidden]+.sm{padding-top:9px}#hud .sm{max-width:10.500em}
+.act.after .pic:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 22%,rgba(22,5,11,.8) 46%,#16050B 72%)}.act.after.dinner .pic:after{background:linear-gradient(transparent 22%,rgba(4,25,26,.8) 46%,#04191A 72%)}

@@ -45,7 +45,7 @@ const ITEMS = {
   ppugyo: it("dinner", "stop", 1, "पुग्यो आमा।", "pugyo āmā.", "that's enough, mother", "Tell her you've had enough", ["pugyo", "aama"], [["पुग्यो", "that's enough"], ["आमा", "mother"]]),
   sanchai: it("dinner", "well", 0, "सन्चै", "sanchai", "well, healthy", "Say you're well, in one word", ["aama"], 0, "What you answer when she asks how you are."),
   psanchai: it("dinner", "well", 1, "सन्चै छु आमा।", "sanchai chhu āmā.", "I'm well, mother", "Tell her you're well", ["sanchai"], [["सन्चै", "well"], ["छु", "I am"], ["आमा", "mother"]]),
-  lpugyo: it("dinner", "stop", 2, "मिठो छ आमा, तर पुग्यो।", "miṭho chha āmā, tara pugyo.", "it's delicious, mother, but I've had enough", "Say it's delicious, but you've had enough", ["pmitho", "ppugyo"], [["मिठो छ", "it's delicious"], ["तर", "but"], ["पुग्यो", "that's enough"]]),
+  lpugyo: it("dinner", "stop", 2, "मिठो छ आमा, तर पुग्यो।", "miṭho chha āmā, tara pugyo.", "it's delicious, mother, but I've had enough", "Say it's delicious, but you've had enough", ["pmitho", "ppugyo"], [["मिठो छ आमा", "it's delicious, mother"], ["तर", "but"], ["पुग्यो", "that's enough"]]),
   lgreet: it("dinner", "greet", 2, "नमस्ते आमा। तपाईंलाई कस्तो छ?", "namaste āmā. tapāīlāī kasto chha?", "hello, mother, how are you?", "Greet her and ask how she is", ["aama", "psanchai"], [["नमस्ते आमा", "hello, mother"], ["तपाईंलाई", "to you, with respect"], ["कस्तो छ", "how is it"]]),
   llearn: it("dinner", "learn", 2, "घरमै, अलि अलि। अझै सिक्दै छु।", "gharmai, ali ali. ajhai sikdai chhu.", "at home, a little, I'm still learning", "Tell her you're still learning", ["psanchai"], [["घरमै", "at home"], ["अलि अलि", "a little"], ["अझै सिक्दै छु", "I'm still learning"]])
 };

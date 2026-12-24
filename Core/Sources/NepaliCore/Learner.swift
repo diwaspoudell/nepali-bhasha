@@ -193,7 +193,7 @@ public struct Learner: Codable, Sendable {
     public func due(today: Int, in c: Content = .shared) -> [Item] {
         c.items.filter { i in !i.isListening && isDue(i.id, today) && !c.items.contains { $0.need.contains(i.id) && isDue($0.id, today) } }
     }
-    public func nextDue(after today: Int) -> Int { max(today + 1, memory.values.map(\.due).filter { $0 > today }.min() ?? today + 9) }
+    public func nextDue(after today: Int) -> Int { max(today + 1, min(today + 9, memory.values.map(\.due).filter { $0 > today }.min() ?? .max)) }
 
     /// Two phones, one person: keep whichever copy of each item was used last.
     public func merged(with other: Learner) -> Learner {

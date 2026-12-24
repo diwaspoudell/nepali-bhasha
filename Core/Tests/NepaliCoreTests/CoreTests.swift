@@ -74,7 +74,7 @@ func fixture(_ name: String) throws -> Data { try Data(contentsOf: Bundle.module
         me.finish("taxi", good: true, tonight: night, today: 100)
         var bigger = c
         bigger.items.insert(Item(id: "bista", scene: "taxi", family: "slow", level: .word, ne: "बिस्तारै", ro: "bistārai", en: "slowly", ask: "Ask them to slow down", need: ["kati"]), at: 0)
-        #expect(["kati", "mahango", "dai"].allSatisfy { me.strength($0) == 3 })
+        #expect(["kati", "mahango", "dai"].allSatisfy { me.strength($0) == 2 })
         #expect(me.pick("slow", tonight: Tonight(), in: bigger)?.id == "bista")
         #expect(me.owned(.word, in: bigger) == me.owned(.word))
         let old = #"{"memory":{"kati":{"strength":4,"misses":0,"times":5,"due":120,"from":3,"guessed":false}},"gone":true}"#

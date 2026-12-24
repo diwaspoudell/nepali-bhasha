@@ -164,7 +164,7 @@ async function line(id, o = {}) {
 const r50 = n => Math.round(n / 50) * 50;
 function newTaxi() { const hard = S.log.some(x => x.k == "taxi" && x.good); return { k: "taxi", hard, drv: 0, said: [], met: [], slip: {}, used: [], catches: 0, new0: Object.fromEntries(Object.keys(ITEMS).map(id => [id, st(id)])), ...rank(hard) }; }
 const rank = hard => ({ pat: hard ? 3 : 4, floor: 400 + 50 * rnd(4) + (hard ? 50 : 0), fare: 0, first: 0, soft: 0, walked: 0, named: 0, turns: 0, phase: "where" });
-const hud = () => { const e = $("#hud"); if (!e || !T) return; if (T.k == "taxi") e.innerHTML = `<div class="fare ${T.lost ? "off" : ""}">${T.fare && T.phase != "catch" ? `<small>रु</small>${dev(T.fare)}` : ""}</div><p class="sm">${T.end ? "" : T.fare && T.phase != "catch" ? TAXI.mood[Math.max(0, Math.min(4, T.pat))] : `Taxi ${T.drv + 1} of 3`}</p>`;
+const hud = () => { const e = $("#hud"); if (!e || !T) return; if (T.k == "taxi") e.innerHTML = `<div class="fare ${T.lost ? "off" : ""}" ${T.fare && T.phase != "catch" ? "" : "hidden"}>${T.fare && T.phase != "catch" ? `<small>रु</small>${dev(T.fare)}` : ""}</div><p class="sm">${T.end ? "" : T.fare && T.phase != "catch" ? TAXI.mood[Math.max(0, Math.min(4, T.pat))] : `Taxi ${T.drv + 1} of 3`}</p>`;
   else { const p = Math.max(0, Math.min(1, T.warm / Math.max(6, T.max * .65))); e.innerHTML = `<div class="fare word" lang="ne"><i style="opacity:${T.fam ? .3 : 1 - p * .5}">तपाईं</i><i style="opacity:${T.fam ? 1 : .16 + p * .6}">तिमी</i></div><p class="sm">${T.look ? mix(T.look) : "What she calls you: guest, or family"}</p>`; } };
 const mood = () => T.pat < 2 ? "door" : T.pat < 3 ? "away" : T.pat < 4 ? "wait" : "open";
 async function price_(A, before) { // he names a fare, and you have to catch it
@@ -188,7 +188,7 @@ async function taxi(A) {
       const fresh1 = !T.lastNew && ["name", "offer", "walk"].find(x => can[x] && !st(can[x])), again = ["offer", "walk"].find(x => can[x] && st(can[x]) && T.lastF != x);
       f = !T.soft ? "soft" : T.fare <= T.floor || T.pat < 2 || enough ? "yes" : fresh1 && (T.drv || quick || T.soft > 1) ? fresh1 : can.soft && T.soft < 3 && T.lastF != "soft" ? "soft" : again || (can.soft && T.soft < 3 ? "soft" : ["name", "offer", "walk"].find(x => can[x] && !st(can[x])) || "yes");
       T.lastNew = !!can[f] && !st(can[f]); T.lastF = f; hint = { soft: T.soft ? "He moved. Push again." : `${T.fare} is about double. Tell him.`, name: "He's stiffening. This one word warms him up.", offer: "Stop answering him. Name a price yourself.", walk: "Turn away and see what he does.", yes: T.fare < T.first ? `${T.fare}, down from ${T.first}. You can live with that.` : "It's late. Take it." }[f];
-    } else { const rows = ["soft", "name", "offer", "walk", "yes"].filter(x => can[x]).map(x => ({ f: x, label: x == "yes" ? `Get in for ${T.fare}` : WANT[x], note: !st(can[x]) ? "new" : x == "walk" ? "works once" : "" })); const c = await A(choose(rows)); f = c.f; }
+    } else { const rows = ["soft", "name", "offer", "walk", "yes"].filter(x => can[x]).map(x => ({ f: x, label: x == "yes" ? `Get in for ${T.fare}` : WANT[x], note: x == "yes" ? "" : !st(can[x]) ? "new" : x == "walk" ? "works once" : "" })); const c = await A(choose(rows)); f = c.f; }
     await A(move(A, f, can[f], hint));
   }
 }
@@ -255,7 +255,7 @@ async function ending(A) {
     if (weak) { const id = weak[0]; await A(line(id, { hint: `${taxi ? "Lights go by. " : "On the walk home. "}${weak[2] == 3 ? "One you met tonight, once more" : weak[2] ? "One line to keep" : "This one slipped tonight"}.` })); } T.fixed = 1; }
   if (taxi) { cap(HERE); await A(speak(HERE.ne, "d", { pitch: [1, .92, 1.070][T.drv] })); await A(wait(500)); } finish(); go("after");
 }
-const verdict = () => T.k == "taxi" ? { big: `<small>रु</small>${dev(T.fare)}`, sub: T.lost ? "All three drivers left without you, so you paid the counter's fixed fare." : `${T.top > T.fare ? `Down from ${T.top}.` : "The first price he named."} His lowest was ${T.floor}.`, left: 1000 - T.fare, tip: T.lost ? "Watch how he stands. When he turns to the door, take the fare or lose it." : T.fare > T.floor + 50 ? "He had room to go lower." : "He had nothing more to give." }
+const verdict = () => T.k == "taxi" ? { big: `<small>रु</small>${dev(T.fare)}`, sub: T.lost ? "All three drivers left without you, so you paid the counter's fixed fare." : `${T.top > T.fare ? `Down from ${T.top}.` : "The first price he named."} His lowest was ${T.floor}.`, left: 1000 - T.fare, tip: T.lost ? "Watch how he stands. When he turns to the door, take the fare or lose it." : T.fare > T.floor + 50 ? "He had room to go lower." : T.fare > T.floor ? "That was close." : "He had nothing more to give." }
   : { big: `<span lang="ne">${T.fam ? "तिमी" : "तपाईं"}</span>`, sub: `${T.fam ? "She stopped treating you as a guest." : "She was kind, and kept her distance."} ${T.rice > 3 ? "You can hardly stand up." : T.rice > 1 ? "You left full." : "And you escaped the second helping."}`, tip: T.fam ? "" : "Longer lines are warmer. “Mother” at the end of a sentence does a lot." };
 
 function plan() {
