@@ -68,9 +68,12 @@ struct Lens: View {
 
 /// What to look for, and what the camera sees. A thing counts once two looks in a row agree.
 @MainActor @Observable final class Hunt {
-    private(set) var target = Sight.all[0], other: Sight?, isFound = false
+    private(set) var target = Sight.all[0]
+    private(set) var other: Sight?
+    private(set) var isFound = false
     var isTold = false
-    @ObservationIgnored private var last: Sight?, blanks = 0
+    @ObservationIgnored private var last: Sight?
+    @ObservationIgnored private var blanks = 0
 
     func begin(knowing found: Set<String>) { if found.contains(target.ne) { next(knowing: found) } }
     /// The next thing not found yet, in the list's order, and round again once all are found.

@@ -5,8 +5,10 @@ import SwiftUI
 @MainActor @Observable final class Night: Identifiable {
     enum Run { case taxi(Taxi), dinner(Dinner), seat }
     let run: Run, play: Play
-    private(set) var isHeadingHome = false, isOver = false
-    @ObservationIgnored private let store: Store, before: Set<String>
+    private(set) var isHeadingHome = false
+    private(set) var isOver = false
+    @ObservationIgnored private let store: Store
+    @ObservationIgnored private let before: Set<String>
     @ObservationIgnored private var work: Task<Void, Never>?
 
     init(_ scene: String, store: Store) {

@@ -5,10 +5,16 @@ import SwiftUI
 @MainActor @Observable final class Making: Identifiable {
     enum Trouble: Equatable { case unheard, wrongTile, other(String?) }
     let prompt: Prompt, order: [[String]]
-    var used: [Int] = [], misses = 0, helped = false, trouble: Trouble?, instead: Item?
+    var used: [Int] = []
+    var misses = 0
+    var helped = false
+    var trouble: Trouble?
+    var instead: Item?
     /// The finished line is on screen: at a first meeting, and after misses.
     var isShown: Bool
-    var isBuilding: Bool, isBusy = false, isDone = false
+    var isBuilding: Bool
+    var isBusy = false
+    var isDone = false
 
     init(_ p: Prompt, pace: Pace, known: [Item], building: Bool) {
         prompt = p; isShown = p.isNew; isBuilding = building
@@ -33,7 +39,8 @@ import SwiftUI
 @MainActor @Observable final class Play: Stage {
     enum Panel { case none, tap(String, hint: String), numbers(String, [Int], hint: String), words(String, [String], hint: String), choose([Choice]), make(Making) }
     struct Caption: Equatable { var lines: [Line], hidesLast = false, isKnown = false, isOpen = false }
-    private(set) var panel = Panel.none, caption: Caption?
+    private(set) var panel = Panel.none
+    private(set) var caption: Caption?
     /// Goes up whenever the scene's own numbers changed, so the display above reads them again.
     private(set) var beat = 0
     let reel = Reel(), ears = Microphone()
@@ -41,7 +48,9 @@ import SwiftUI
     @ObservationIgnored private let store: Store
     @ObservationIgnored var whereNow: () -> Place = { .sky }
     @ObservationIgnored var voicePitch: () -> Double = { 1 }
-    @ObservationIgnored private var answer: ((Any) -> Void)?, fail: (() -> Void)?, resting = Pose.wait
+    @ObservationIgnored private var answer: ((Any) -> Void)?
+    @ObservationIgnored private var fail: (() -> Void)?
+    @ObservationIgnored private var resting = Pose.wait
     @ObservationIgnored var onKnock: () -> Void = {}
     /// Set when speaking isn't possible or not wanted, for the rest of the evening.
     var prefersBuilding = false
