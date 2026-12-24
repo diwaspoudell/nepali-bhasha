@@ -1,6 +1,7 @@
 name: Mockup
 on:
   push:
+    branches: [ios-app]
     paths: [design/mockup/**, 'ci/**', .github/workflows/mockup.yml]
 permissions:
   contents: read
