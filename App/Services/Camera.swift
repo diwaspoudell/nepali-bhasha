@@ -33,10 +33,10 @@ final class Camera: NSObject {
         }
         for c in [movie.connection(with: .video), frames.connection(with: .video)].compactMap({ $0 }) where c.isVideoRotationAngleSupported(90) { c.videoRotationAngle = 90 }
         session.commitConfiguration()
-        let s = session; queue.async { s.startRunning() }
+        nonisolated(unsafe) let s = session; queue.async { s.startRunning() }
         state = .running
     }
-    func stop() { let s = session; queue.async { s.stopRunning() }; state = .off }
+    func stop() { nonisolated(unsafe) let s = session; queue.async { s.stopRunning() }; state = .off }
 
     func film(to url: URL, done: @escaping (URL?) -> Void) {
         guard state == .running, !isFilming else { return }

@@ -6,7 +6,8 @@ import Vision
 /// with a word in the checked list are shown.
 enum Spotter {
     static func name(_ frame: CVPixelBuffer) async -> Sight? {
-        guard let found = try? await ClassifyImageRequest().perform(on: frame, orientation: .right) else { return nil }
+        nonisolated(unsafe) let f = frame
+        guard let found = try? await ClassifyImageRequest().perform(on: f, orientation: .right) else { return nil }
         return Sight.named(found.map { (id: $0.identifier, confidence: $0.confidence) })
     }
 }

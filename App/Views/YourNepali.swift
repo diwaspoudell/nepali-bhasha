@@ -4,7 +4,9 @@ import SwiftUI
 /// What you own, from word to sentence, and when it comes back.
 struct YourNepali: View {
     @Environment(Store.self) private var store
-    @State private var asked = "", found: PhrasebookLine?, looked = false
+    @State private var asked = ""
+    @State private var found: PhrasebookLine?
+    @State private var looked = false
     private var today: Int { Learner.day() }
     private let content = Content.shared
 
