@@ -57,7 +57,8 @@ struct Lens: View {
         VStack(spacing: 0) { Text(s.ne).font(.nepali(26)); Text(s.en).font(.footnote).opacity(0.85) }.padding(.horizontal, 18).padding(.vertical, 8).background(.black.opacity(0.5), in: .rect(cornerRadius: 16)).accessibilityElement(children: .combine)
     }
     private func start() async {
-        let hunt = hunt, gate = gate
+        nonisolated(unsafe) let hunt = hunt // only ever touched through its MainActor methods
+        let gate = gate
         await camera.start(film: false) { frame in
             guard gate.enter() else { return }
             nonisolated(unsafe) let f = frame
