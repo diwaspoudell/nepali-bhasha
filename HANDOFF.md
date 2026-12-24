@@ -14,7 +14,7 @@ the person in front of them reacts. It remembers what holds and what fades. Swif
 | --- | --- |
 | `design/mockup` | Finished and approved as the look to build. Both scenes play through in a browser, with voices, a microphone, and realistic people who talk and blink |
 | `Core` | Finished for the two scenes and the first conversation: lines, memory, pacing, speech matching, scene rules. 19 tests pass |
-| `App` | Written: arrival, taxi, dinner, first conversation, how it went, situations, Your Nepali, with moving people in Metal and sound made in code. They run on two simulators and look like the mockup. The end of the taxi evening has not been seen yet. The camera hunt (`Lens`) and the filmed rehearsal (`Rehearse`) are tabs too. Siri and a widget are written, never tried |
+| `App` | Written: arrival, taxi, dinner, first conversation, how it went, Situations, Your Nepali, camera hunt (`Lens`), filmed rehearsal (`Rehearse`), Siri and a widget. Whole evenings play on simulators, on a large and a small phone and with large text. The release version builds. Camera, microphone, Siri and the widget have never been tried on an iPhone |
 | `design/people` | The pictures and how to make more |
 
 Branches: `ios-app` has everything. `main` has only the README and these notes. `core-check` is a leftover copy.
@@ -65,6 +65,8 @@ for a driver (when a line first needs one).
 - **GitHub Actions**: `Core` and `Mockup` run in a minute or two. `App` needs a Mac runner, and those are often full: a
   job that waits 15 minutes is dropped. Run it again. It tries macos-26 and macos-15, and one is enough. Its log holds
   contact sheets as base64 between `SHEET-BEGIN` and `SHEET-END`.
+- `PLAY=pages` in `ci/pictures.sh` photographs the pages between evenings, for someone who has used the app for a few days.
+- Only one moving picture (`FilmView`) at a time: several live Metal views on one page hung the app. Covers are still images.
 - The Mac compiler is stricter than Linux: split long sums, and Siri's phrases need one plain `let` per line.
 
 ## Decided so far
