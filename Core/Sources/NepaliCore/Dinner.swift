@@ -63,8 +63,8 @@ import Foundation
 
     private var greeting: String {
         let her = learner.address(.mother, in: content)
-        if her?.kind == .typed { return "Say hello and one more word. The voice leaves out \(her!.ne), so that part is yours." }
-        return her?.isUnsure == true ? learner.family("You'll practise with आमा for now. Ask your partner what she likes to be called.") : "Say hello and one more word."
+        if her?.kind == .typed { return "The voice leaves out \(her!.ne), so that part is yours." }
+        return her?.isUnsure == true ? learner.family("Practise with आमा for now, and ask your partner which word to use.") : "Say hello and one more word."
     }
 
     private func rice() async throws {

@@ -29,7 +29,6 @@ import Foundation
     public func play() async throws { try await bargain(); try await ride() }
 
     public func bargain() async throws {
-        try await askTerm("driver", "What do you call a taxi driver?", hint: "A family word, a polite one, or none at all — the app won't guess. Pick one, or type your own.")
         while !isOver {
             if phase == .asking {
                 fare = 0; stage.pose(.wait); stage.changed(); try await stage.pause(0.7)
