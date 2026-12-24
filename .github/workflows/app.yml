@@ -1,7 +1,7 @@
 name: App
 on:
   push:
-    paths: [App/**, Widget/**, Tests/**, content/**, project.yml, ci/pictures.sh, .github/workflows/app.yml]
+    paths: [App/**, Tests/**, Core/Sources/**, project.yml, .github/workflows/app.yml]
   workflow_dispatch:
 permissions:
   contents: read
@@ -13,7 +13,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [macos-26, macos-15]
+        os: [macos-26]
     runs-on: ${{ matrix.os }}
     timeout-minutes: 30
     steps:
@@ -26,7 +26,7 @@ jobs:
       - name: Build
         run: |
           set -o pipefail
-          xcodebuild build-for-testing -project NepaliBhasha.xcodeproj -scheme NepaliBhasha -destination 'generic/platform=iOS Simulator' -derivedDataPath build ARCHS=arm64 CODE_SIGNING_ALLOWED=NO SWIFT_ACTIVE_COMPILATION_CONDITIONS=DEBUG > build.log 2>&1 || { grep -E 'error|warning: unre' build.log | sort -u | head -60; exit 1; }
+          xcodebuild build-for-testing -project NepaliBhasha.xcodeproj -scheme NepaliBhasha -destination 'generic/platform=iOS Simulator' -derivedDataPath build ARCHS=arm64 CODE_SIGNING_ALLOWED=NO > build.log 2>&1 || { grep -E 'error|warning: unre' build.log | sort -u | head -60; exit 1; }
           grep -E 'warning:' build.log | grep -v -i metadata | sort -u | head -20 || true
       - name: Start an iPhone
         run: |
@@ -40,9 +40,7 @@ jobs:
           grep -E "Test Case.*(passed|failed|skipped)|error:|^MATCH|^AI|Executed" test.log | sort -u | head -90; exit $S
       - name: Pictures
         if: always()
-        run: bash ci/pictures.sh
-      - if: always()
         run: |
-          bash ci/sheet.sh a 7 290 welcome reason check ridge trail practice words people talk hunt hands write diary help
-          bash ci/sheet.sh b 8 270 lesson0 lesson1 lesson2 lesson3 lesson4 dark-check dark-trail dark-talk
-          bash ci/sheet.sh c 8 250 web-start web-check web-trail web-lesson web-talk web-hunt web-hands web-write
+          APP=$(find build -name NepaliBhasha.app -path '*simulator*' | head -1); xcrun simctl install "$UDID" "$APP"; xcrun simctl launch "$UDID" com.diwaspoudel.nepalibhasha; sleep 6
+          xcrun simctl io "$UDID" screenshot --type=jpeg shot.jpg > /dev/null 2>&1; sips -Z 900 shot.jpg > /dev/null
+          echo SHEET-BEGIN a; base64 -i shot.jpg | fold -w 180 | sed 's/^/B64 /'; echo SHEET-END

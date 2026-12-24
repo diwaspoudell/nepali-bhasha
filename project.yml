@@ -4,24 +4,21 @@ options:
   bundleIdPrefix: com.diwaspoudel
   deploymentTarget: { iOS: "26.0" }
   createIntermediateGroups: true
+packages:
+  NepaliCore: { path: Core }
 settings:
   base:
-    SWIFT_VERSION: "5.0"
+    SWIFT_VERSION: "6.0"
     MARKETING_VERSION: "0.1"
     CURRENT_PROJECT_VERSION: "1"
     CODE_SIGN_STYLE: Automatic
-    ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS: NO
     TARGETED_DEVICE_FAMILY: "1"
-    # On with Xcode 27. The CI build that uses Xcode 26 turns it off.
-    SWIFT_ACTIVE_COMPILATION_CONDITIONS: $(inherited) IOS27_SDK
 targets:
   NepaliBhasha:
     type: application
     platform: iOS
-    sources:
-      - path: App
-      - path: content/course.json
-        buildPhase: resources
+    sources: [App]
+    dependencies: [{ package: NepaliCore }]
     info:
       path: App/Info.plist
       properties:
@@ -29,46 +26,21 @@ targets:
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         ITSAppUsesNonExemptEncryption: false
-        UILaunchScreen: { UIColorName: LaunchBlue }
+        UILaunchScreen: { UIColorName: Night }
+        UIUserInterfaceStyle: Dark
         UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
-        UIAppFonts: [AnekDevanagari.ttf]
-        NSCameraUsageDescription: The camera names things around you in Nepali, reads hand signs and films your diary. Pictures and clips stay on this iPhone.
-        NSMicrophoneUsageDescription: Used to record you saying Nepali lines and to hear what you say in English. Recordings stay on this iPhone.
-        NSSpeechRecognitionUsageDescription: Turns what you say in English into words, on this iPhone, so the app can find the Nepali line for it.
+        NSMicrophoneUsageDescription: Hears you say a Nepali line, on this iPhone, to work out which line it was.
+        NSCameraUsageDescription: Names things around you in Nepali and films your rehearsals. Pictures and clips stay on this iPhone.
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.diwaspoudel.nepalibhasha
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
-    dependencies:
-      - target: NepaliBhashaWidget
-        embed: true
-  NepaliBhashaWidget:
-    type: app-extension
-    platform: iOS
-    sources:
-      - path: Widget
-      - path: App/Model/Course.swift
-      - path: content/course.json
-        buildPhase: resources
-    info:
-      path: Widget/Info.plist
-      properties:
-        CFBundleDisplayName: Nepali Bhasha
-        CFBundleShortVersionString: $(MARKETING_VERSION)
-        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
-        NSExtension: { NSExtensionPointIdentifier: com.apple.widgetkit-extension }
-    settings:
-      base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.diwaspoudel.nepalibhasha.widget
-        SKIP_INSTALL: YES
   NepaliBhashaTests:
     type: bundle.unit-test
     platform: iOS
     sources: [Tests]
-    dependencies: [{ target: NepaliBhasha }]
-    settings:
-      base:
-        GENERATE_INFOPLIST_FILE: YES
+    dependencies: [{ target: NepaliBhasha }, { package: NepaliCore }]
+    settings: { base: { GENERATE_INFOPLIST_FILE: YES } }
 schemes:
   NepaliBhasha:
     build: { targets: { NepaliBhasha: all, NepaliBhashaTests: [test] } }
