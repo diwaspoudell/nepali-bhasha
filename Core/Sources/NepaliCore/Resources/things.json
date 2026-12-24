@@ -1,0 +1,323 @@
+[
+ {
+  "ne": "कप",
+  "ro": "kap",
+  "en": "cup",
+  "sees": [
+   "cup",
+   "mug",
+   "teacup"
+  ]
+ },
+ {
+  "ne": "बोतल",
+  "ro": "botal",
+  "en": "bottle",
+  "sees": [
+   "bottle",
+   "water_bottle",
+   "wine_bottle"
+  ]
+ },
+ {
+  "ne": "गिलास",
+  "ro": "gilās",
+  "en": "glass",
+  "sees": [
+   "drinking_glass",
+   "glass",
+   "wine_glass"
+  ]
+ },
+ {
+  "ne": "थाल",
+  "ro": "thāl",
+  "en": "plate",
+  "sees": [
+   "plate",
+   "platter"
+  ]
+ },
+ {
+  "ne": "चम्चा",
+  "ro": "chamchā",
+  "en": "spoon",
+  "sees": [
+   "spoon",
+   "utensil"
+  ]
+ },
+ {
+  "ne": "कुर्सी",
+  "ro": "kursi",
+  "en": "chair",
+  "sees": [
+   "chair",
+   "armchair",
+   "folding_chair",
+   "chair_other"
+  ]
+ },
+ {
+  "ne": "टेबल",
+  "ro": "ṭebal",
+  "en": "table",
+  "sees": [
+   "table",
+   "desk"
+  ]
+ },
+ {
+  "ne": "किताब",
+  "ro": "kitāb",
+  "en": "book",
+  "sees": [
+   "book",
+   "books"
+  ]
+ },
+ {
+  "ne": "कलम",
+  "ro": "kalam",
+  "en": "pen",
+  "sees": [
+   "pen",
+   "writing_utensil"
+  ]
+ },
+ {
+  "ne": "ढोका",
+  "ro": "ḍhokā",
+  "en": "door",
+  "sees": [
+   "door"
+  ]
+ },
+ {
+  "ne": "झ्याल",
+  "ro": "jhyāl",
+  "en": "window",
+  "sees": [
+   "window"
+  ]
+ },
+ {
+  "ne": "बत्ती",
+  "ro": "batti",
+  "en": "light",
+  "sees": [
+   "lamp",
+   "light_bulb",
+   "table_lamp"
+  ]
+ },
+ {
+  "ne": "घडी",
+  "ro": "ghaḍi",
+  "en": "clock or watch",
+  "sees": [
+   "clock",
+   "watch",
+   "wall_clock"
+  ]
+ },
+ {
+  "ne": "झोला",
+  "ro": "jholā",
+  "en": "bag",
+  "sees": [
+   "bag",
+   "backpack",
+   "handbag"
+  ]
+ },
+ {
+  "ne": "जुत्ता",
+  "ro": "juttā",
+  "en": "shoe",
+  "sees": [
+   "shoes",
+   "sneaker",
+   "footwear",
+   "boot"
+  ]
+ },
+ {
+  "ne": "टोपी",
+  "ro": "ṭopi",
+  "en": "hat",
+  "sees": [
+   "hat",
+   "sunhat",
+   "baseball_hat"
+  ]
+ },
+ {
+  "ne": "चश्मा",
+  "ro": "chasmā",
+  "en": "glasses",
+  "sees": [
+   "eyeglasses",
+   "sunglasses"
+  ]
+ },
+ {
+  "ne": "छाता",
+  "ro": "chhātā",
+  "en": "umbrella",
+  "sees": [
+   "umbrella"
+  ]
+ },
+ {
+  "ne": "मोबाइल",
+  "ro": "mobāil",
+  "en": "phone",
+  "sees": [
+   "phone",
+   "cellphone",
+   "smartphone"
+  ]
+ },
+ {
+  "ne": "खाट",
+  "ro": "khāṭ",
+  "en": "bed",
+  "sees": [
+   "bed",
+   "bedding"
+  ]
+ },
+ {
+  "ne": "रुख",
+  "ro": "rukh",
+  "en": "tree",
+  "sees": [
+   "tree",
+   "palm_tree",
+   "maple_tree"
+  ]
+ },
+ {
+  "ne": "फूल",
+  "ro": "phul",
+  "en": "flower",
+  "sees": [
+   "flower",
+   "rose",
+   "daisy",
+   "sunflower"
+  ]
+ },
+ {
+  "ne": "स्याउ",
+  "ro": "syāu",
+  "en": "apple",
+  "sees": [
+   "apple"
+  ]
+ },
+ {
+  "ne": "केरा",
+  "ro": "kerā",
+  "en": "banana",
+  "sees": [
+   "banana"
+  ]
+ },
+ {
+  "ne": "सुन्तला",
+  "ro": "suntalā",
+  "en": "orange",
+  "sees": [
+   "oranges",
+   "citrus_fruit"
+  ]
+ },
+ {
+  "ne": "गोलभेँडा",
+  "ro": "golbhẽḍā",
+  "en": "tomato",
+  "sees": [
+   "tomato"
+  ]
+ },
+ {
+  "ne": "आलु",
+  "ro": "ālu",
+  "en": "potato",
+  "sees": [
+   "potato"
+  ]
+ },
+ {
+  "ne": "पाउरोटी",
+  "ro": "pāuroṭi",
+  "en": "bread",
+  "sees": [
+   "bread",
+   "bread_loaf"
+  ]
+ },
+ {
+  "ne": "कुकुर",
+  "ro": "kukur",
+  "en": "dog",
+  "sees": [
+   "dog"
+  ]
+ },
+ {
+  "ne": "बिरालो",
+  "ro": "birālo",
+  "en": "cat",
+  "sees": [
+   "cat"
+  ]
+ },
+ {
+  "ne": "गाडी",
+  "ro": "gāḍi",
+  "en": "car",
+  "sees": [
+   "car",
+   "automobile",
+   "sedan",
+   "suv"
+  ]
+ },
+ {
+  "ne": "साइकल",
+  "ro": "sāikal",
+  "en": "bicycle",
+  "sees": [
+   "bicycle"
+  ]
+ },
+ {
+  "ne": "घर",
+  "ro": "ghar",
+  "en": "house",
+  "sees": [
+   "house_single"
+  ]
+ },
+ {
+  "ne": "पहाड",
+  "ro": "pahāḍ",
+  "en": "hill, mountain",
+  "sees": [
+   "mountain",
+   "hill"
+  ]
+ },
+ {
+  "ne": "बादल",
+  "ro": "bādal",
+  "en": "cloud",
+  "sees": [
+   "cloudy",
+   "cumulus_cloud"
+  ]
+ }
+]

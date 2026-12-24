@@ -2,7 +2,7 @@ import AVFoundation
 import Observation
 import SwiftUI
 
-/// The front camera for hand signs and the video diary.
+/// The back camera for naming things, the front one for filming a rehearsal.
 @MainActor @Observable
 final class Camera: NSObject {
     enum State: Equatable { case off, running, unavailable(String) }
@@ -18,7 +18,7 @@ final class Camera: NSObject {
     func start(film: Bool, onFrame: (@Sendable (CVPixelBuffer) -> Void)? = nil) async {
         guard state != .running else { return }
         guard await AVCaptureDevice.requestAccess(for: .video) else { state = .unavailable("Turn on the camera for Nepali Bhasha in Settings."); return }
-        guard let d = AVCaptureDevice.default(.builtInWideAngleCamera, for: .video, position: .front), let i = try? AVCaptureDeviceInput(device: d) else { state = .unavailable("There's no front camera here."); return }
+        guard let d = AVCaptureDevice.default(.builtInWideAngleCamera, for: .video, position: film ? .front : .back), let i = try? AVCaptureDeviceInput(device: d) else { state = .unavailable("There's no camera here."); return }
         let mic = film ? await AVCaptureDevice.requestAccess(for: .audio) : false
         session.beginConfiguration()
         session.sessionPreset = film ? .high : .vga640x480
@@ -69,18 +69,18 @@ struct CameraPreview: UIViewRepresentable {
     func updateUIView(_ v: V, context: Context) {}
 }
 
-/// Diary clips: one file per stop and take, kept in the app's own folder.
-enum Diary {
-    struct Clip: Identifiable, Equatable { let url: URL; let stop: Int; let date: Date; var id: URL { url } }
-    static let folder = URL.documentsDirectory.appending(path: "diary", directoryHint: .isDirectory)
-    static func newFile(stop: Int, now: Date = .now) -> URL {
-        try? FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
-        return folder.appending(path: "\(stop)-\(Int(now.timeIntervalSince1970)).mov")
+/// Rehearsal clips: one file per situation and take, kept in the app's own folder.
+enum Rehearsals {
+    struct Clip: Identifiable, Equatable { let url: URL, scene: String, date: Date; var id: URL { url } }
+    static let folder = URL.documentsDirectory.appending(path: "rehearsals", directoryHint: .isDirectory)
+    static func newFile(_ scene: String, now: Date = .now, in f: URL = folder) -> URL {
+        try? FileManager.default.createDirectory(at: f, withIntermediateDirectories: true)
+        return f.appending(path: "\(scene)-\(Int(now.timeIntervalSince1970)).mov")
     }
     static func parse(_ u: URL) -> Clip? {
         let p = u.deletingPathExtension().lastPathComponent.split(separator: "-")
-        guard p.count == 2, let s = Int(p[0]), let t = Double(p[1]) else { return nil }
-        return Clip(url: u, stop: s, date: Date(timeIntervalSince1970: t))
+        guard p.count == 2, let t = Double(p[1]) else { return nil }
+        return Clip(url: u, scene: String(p[0]), date: Date(timeIntervalSince1970: t))
     }
     static func clips(in f: URL = folder) -> [Clip] {
         ((try? FileManager.default.contentsOfDirectory(at: f, includingPropertiesForKeys: nil)) ?? []).compactMap(parse).sorted { $0.date < $1.date }

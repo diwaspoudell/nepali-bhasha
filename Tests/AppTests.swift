@@ -34,4 +34,9 @@ import Testing
         for (q, en) in [("how much does it cost", "How much do you charge?"), ("could you speak more slowly", "Please speak slowly."), ("stop here", "Stop here."), ("where is the bathroom", "Where's the toilet?"), ("I'm full", "It's delicious, but I've had enough.")] { #expect(f.closest(q)?.en == en, "\(q)") }
         #expect(f.closest("purple monkeys orbit saturn") == nil)
     }
+    @Test func rehearsalsStayInOrder() throws {
+        let f = URL.temporaryDirectory.appending(path: UUID().uuidString)
+        for t in [300, 100, 200] { try Data().write(to: Rehearsals.newFile("intro", now: Date(timeIntervalSince1970: Double(t)), in: f)) }
+        #expect(Rehearsals.clips(in: f).map(\.date.timeIntervalSince1970) == [100, 200, 300] && Rehearsals.clips(in: f)[0].scene == "intro")
+    }
 }
