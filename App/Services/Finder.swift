@@ -2,7 +2,7 @@ import FoundationModels
 import NaturalLanguage
 import NepaliCore
 
-/// Finds the checked Nepali line for something you'd say in English.
+/// Finds a Nepali line from the fixed list for something you'd say in English.
 /// Apple's on-device model doesn't cover Nepali, so it only ever picks an English meaning from a
 /// fixed list. It can't write Nepali into the app.
 struct Finder: Sendable {

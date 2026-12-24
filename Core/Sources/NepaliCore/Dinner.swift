@@ -17,7 +17,9 @@ import Foundation
     private func warm(_ n: Int, _ text: String) { warmth += n; look = text; stage.changed() }
 
     public func eat() async throws {
-        try await stage.tap("Knock", hint: "Your partner's mother has been cooking since four.")
+        try await askTerm("mother", "What does your partner call their mother?", hint: "Families differ, so the app asks instead of guessing. Pick one, or type your own.")
+        try await askTerm("father", "And what do they call their father?", hint: "Asked now so no scene ever has to guess. You can change either later in Your Nepali.")
+        try await stage.tap("Knock", hint: "Dinner is nearly ready inside.")
         let paid = learner.evenings.last { $0.scene == "taxi" && $0.fare > 0 }?.fare, slow = learner.pace == .slow
         let plan: [Beat] = [.greet, .well, .rice, .food] + (paid != nil && !slow ? [.paid] : []) + [.rice] + (slow ? [] : [.tasty]) + [.rice]
         stage.pose(.rest); stage.changed()
@@ -87,6 +89,6 @@ import Foundation
     public var verdict: String {
         (isFamily ? "She stopped treating you as a guest. " : "She was kind, and kept her distance. ")
             + (helpings > 3 ? "You can hardly stand up." : helpings > 1 ? "You left full." : "And you escaped the second helping.")
-            + (isFamily ? "" : " Longer lines are warmer. “Mother” at the end of a sentence does a lot.")
+            + (isFamily ? "" : " Longer lines are warmer. “\(learner.terms["mother"] ?? "Mother")” at the end of a sentence does a lot.")
     }
 }

@@ -98,6 +98,7 @@ private struct CaptionView: View {
 
 private struct PanelView: View {
     let play: Play, short: Bool
+    @State private var typed = ""
     var body: some View {
         switch play.panel {
         case .none: Color.clear.frame(height: short ? 90 : 150)
@@ -113,8 +114,29 @@ private struct PanelView: View {
             }
         case .words(let q, let o, let h): VStack(alignment: .leading, spacing: 8) { hint(h); Text(q).font(.headline); rows(o.map { Choice($0) }) }
         case .choose(let o): rows(o)
+        case .term(let q, let o, let h):
+            VStack(alignment: .leading, spacing: 8) {
+                hint(h); Text(q).font(.headline).fixedSize(horizontal: false, vertical: true)
+                VStack(spacing: 0) {
+                    ForEach(o.indices, id: \.self) { i in
+                        Button { play.settle(o[i]) } label: {
+                            HStack { Text(o[i]).font(.body.weight(.semibold)); Spacer(minLength: 12) }.frame(minHeight: short ? 42 : 48).contentShape(.rect)
+                        }.overlay(alignment: .top) { Color.cream.opacity(0.28).frame(height: 0.5) }
+                    }
+                }
+                HStack(spacing: 10) {
+                    TextField("Or type your own", text: $typed).textFieldStyle(.plain).submitLabel(.done)
+                        .onSubmit { useTyped() }
+                        .padding(.horizontal, 12).frame(minHeight: 44).background(.white.opacity(0.13), in: .rect(cornerRadius: 12))
+                    Button("Use this") { useTyped() }.font(.body.weight(.semibold)).disabled(typed.trimmingCharacters(in: .whitespaces).isEmpty)
+                }
+            }
         case .make(let m): MakingView(play: play, m: m, short: short).id(m.id)
         }
+    }
+    private func useTyped() {
+        let t = typed.trimmingCharacters(in: .whitespaces)
+        if !t.isEmpty { typed = ""; play.settle(t) }
     }
     @ViewBuilder private func hint(_ h: String) -> some View { if !h.isEmpty { Text(h.mixed(nepali: 18)).font(.callout).opacity(0.92).fixedSize(horizontal: false, vertical: true) } }
     private func rows(_ o: [Choice]) -> some View {

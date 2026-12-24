@@ -42,12 +42,14 @@ public struct Learner: Codable, Sendable {
     /// 0 to 5, from the first conversation.
     public private(set) var start = 0
     public var showsRoman = true
+    /// What this learner calls people: "mother", "father", "driver". Asked, never assumed; absent until asked.
+    public private(set) var terms: [String: String] = [:]
 
     /// Days until an item returns, by strength.
     static let gaps = [0, 1, 1, 2, 4, 9, 21, 45]
     public init() {}
 
-    enum Key: String, CodingKey { case memory, recent, evenings, played, toRepeat, start, showsRoman }
+    enum Key: String, CodingKey { case memory, recent, evenings, played, toRepeat, start, showsRoman, terms }
     /// Anything missing from an older save gets its starting value.
     public init(from d: Decoder) throws {
         let c = try d.container(keyedBy: Key.self)
@@ -58,12 +60,13 @@ public struct Learner: Codable, Sendable {
         toRepeat = try c.decodeIfPresent(String.self, forKey: .toRepeat)
         start = try c.decodeIfPresent(Int.self, forKey: .start) ?? 0
         showsRoman = try c.decodeIfPresent(Bool.self, forKey: .showsRoman) ?? true
+        terms = try c.decodeIfPresent([String: String].self, forKey: .terms) ?? [:]
     }
     public func encode(to e: Encoder) throws {
         var c = e.container(keyedBy: Key.self)
         try c.encode(memory, forKey: .memory); try c.encode(recent, forKey: .recent); try c.encode(evenings, forKey: .evenings)
         try c.encode(played, forKey: .played); try c.encodeIfPresent(toRepeat, forKey: .toRepeat)
-        try c.encode(start, forKey: .start); try c.encode(showsRoman, forKey: .showsRoman)
+        try c.encode(start, forKey: .start); try c.encode(showsRoman, forKey: .showsRoman); try c.encode(terms, forKey: .terms)
     }
 
     public static func day(of date: Date = .now, in zone: TimeZone = .current) -> Int {
@@ -71,6 +74,7 @@ public struct Learner: Codable, Sendable {
     }
 
     public var isNew: Bool { memory.isEmpty }
+    public mutating func setTerm(_ key: String, _ value: String) { terms[key] = value }
     public func strength(_ id: String) -> Int { memory[id]?.strength ?? 0 }
 
     // MARK: answers
@@ -210,6 +214,7 @@ public struct Learner: Codable, Sendable {
             out.memory[id] = m
         }
         for s in played + other.played where !out.played.contains(s) { out.played.append(s) }
+        for (k, v) in (newer.evenings == evenings ? other : self).terms where out.terms[k] == nil { out.terms[k] = v }
         return out
     }
 }

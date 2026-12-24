@@ -35,7 +35,7 @@ final class Store {
     }
     /// What the widget may ask for: lines that have held at least once.
     static func glance(_ l: Learner, _ c: Content = .shared) -> Glance {
-        Glance(asks: c.items.filter { !$0.isListening && l.strength($0.id) > 0 }.map { Glance.Ask(cue: $0.ask, ne: $0.ne, ro: $0.ro, due: l.memory[$0.id]?.due ?? 0) }.sorted { ($0.due, $0.ne) < ($1.due, $1.ne) })
+        Glance(asks: c.items.filter { !$0.isListening && l.strength($0.id) > 0 }.map { let i = l.said($0); return Glance.Ask(cue: i.ask, ne: i.ne, ro: i.ro, due: l.memory[$0.id]?.due ?? 0) }.sorted { ($0.due, $0.ne) < ($1.due, $1.ne) })
     }
     /// Tells the widget, once an evening is over.
     func updateWidget() { let g = Self.glance(learner); if g != Glance.read() { g.write(); WidgetCenter.shared.reloadAllTimelines() } }

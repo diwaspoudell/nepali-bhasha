@@ -2,7 +2,7 @@
 const l = (ne, ro, en, x) => ({ ne, ro, en, ...x });
 const COVERS = {
   taxi: { w: "कति?", ro: "kati?", t: "A taxi to Patan", s: "He'll ask for too much. Get him down.", g: "#AE1730", i: "#FFF", go: "taxi" },
-  dinner: { w: "आमा", ro: "āmā", t: "Dinner with your partner's parents", s: "She decides how close you are.", g: "#0E4A3F", i: "#C9EBD8", go: "dinner" },
+  dinner: { w: "आमा", ro: "āmā", t: "Dinner with your partner's mother", s: "She decides how close you are.", g: "#0E4A3F", i: "#C9EBD8", go: "dinner" },
   intro: { w: "नमस्कार", ro: "namaskār", t: "A formal introduction", s: "First day at a new office.", g: "#25359E", i: "#F7BDCB" },
   clinic: { w: "दुख्यो", ro: "dukhyo", t: "At the clinic", s: "Say where it hurts, and since when.", g: "#E6E8EC", i: "#A3142D" },
   tea: { w: "चिया", ro: "chiyā", t: "Tea with a neighbour", s: "An hour of small talk.", g: "#D88A17", i: "#2B1405" },
@@ -27,7 +27,7 @@ const SYL = { kati: "क ka ति ti", mahango: "म ma हँ hã गो go", 
 const ITEMS = {
   kati: it("taxi", "ask", 0, "कति?", "kati?", "how much?", "Ask how much", [], 0, "The one word you need tonight."),
   mahango: it("taxi", "soft", 0, "महँगो", "mahãgo", "expensive", "Say it's expensive, in one word", [], 0, "He knows. Say it anyway."),
-  dai: it("taxi", "name", 0, "दाइ", "dāi", "older brother", "Call him “brother”", [], 0, "What you call a driver, even one your own age. It keeps the bargaining friendly."),
+  dai: it("taxi", "name", 0, "दाइ", "dāi", "older brother", "Call him “brother”", [], 0, "A warm way to address him, if that is what you would call him. It keeps the bargaining friendly."),
   pmahango: it("taxi", "soft", 1, "महँगो भयो दाइ।", "mahãgo bhayo dāi.", "that's expensive, brother", "Tell him it's expensive, and call him brother", ["mahango", "dai"], [["महँगो", "expensive"], ["भयो", "it became"], ["दाइ", "older brother"]]),
   five: it("taxi", "offer", 0, "पाँच सय।", "pā̃ch say.", "five hundred", "Say five hundred", ["kati"], 0, "पाँच is five, सय is hundred."),
   fares: { sit: "taxi", fam: "ear", lv: 1, ne: "छ सय", ro: "chha say", en: "fares by ear", say: "Catch the fare by ear", need: ["five"], fares: [500, 600, 800, 400, 700] },
@@ -38,7 +38,7 @@ const ITEMS = {
   loffer: it("taxi", "offer", 2, "पाँच सयमा मिलाउनुस् न।", "pā̃ch sayamā milāunus na.", "settle for five hundred, come on", "Ask him to settle for 500", ["five", "fares"], [["पाँच सयमा", "at five hundred"], ["मिलाउनुस्", "settle, politely"], ["न", "a soft “come on”"]]),
   lwalk: it("taxi", "walk", 2, "भैगो, अर्को ट्याक्सी हेर्छु।", "bhaigo, arko ṭyāksī herchhu.", "never mind, I'll look for another taxi", "Say you'll find another taxi", ["bhaigo", "pmahango"], [["भैगो", "never mind"], ["अर्को ट्याक्सी", "another taxi"], ["हेर्छु", "I'll look"]]),
 
-  aama: it("dinner", "name", 0, "आमा", "āmā", "mother", "Call her “mother”", [], 0, "She's your partner's mother, and that's what you call her too."),
+  aama: it("dinner", "name", 0, "आमा", "āmā", "mother", "Call her “mother”", [], 0, "What you call her — the app asks, because families differ."),
   mitho: it("dinner", "food", 0, "मिठो", "miṭho", "delicious", "Say it's delicious, in one word", [], 0, "Say it early and often."),
   pugyo: it("dinner", "stop", 0, "पुग्यो", "pugyo", "that's enough", "Say that's enough", [], 0, "Your only defence against more rice."),
   pmitho: it("dinner", "food", 1, "मिठो छ आमा।", "miṭho chha āmā.", "it's delicious, mother", "Tell her it's delicious", ["mitho", "aama"], [["मिठो", "delicious"], ["छ", "is"], ["आमा", "mother"]]),
@@ -122,8 +122,8 @@ const NOTES = {
   taxi: "Nothing is taught before the scene. A word turns up when you need it, and you need it again a minute later with less help. His lowest fare changes every time. On the iPhone, the phone taps your hand when he loses patience.",
   dinner: "The word she uses for you is the score. तपाईं is for a respected guest, तिमी is for family. One word won't stop the rice. A whole sentence might.",
   after: "One line to repair, then the evening ends. The return day also goes to the widget and Siri.",
-  lens: "In this mockup the camera picture is a drawing. In the app it's the live camera. Object recognition runs on the phone and offers only words from the checked list.",
+  lens: "In this mockup the camera picture is a drawing. In the app it's the live camera. Object recognition runs on the phone and offers only words from the fixed list.",
   film: "In this mockup nobody is filmed. In the app you record with the front camera, clips stay on your phone, and your first take plays beside your latest.",
-  book: "What you own, from word to sentence, and what comes back when. This mockup remembers it in this browser. In the app it stays on your iPhone and in iCloud. For search, Apple Intelligence picks the closest checked line.",
+  book: "What you own, from word to sentence, and what comes back when. This mockup remembers it in this browser. In the app it stays on your iPhone. For search, Apple Intelligence picks the closest line from the list.",
   outside: "A Lock Screen widget with one line to recall, and Siri or the Action button for the moment you need a phrase."
 };

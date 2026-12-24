@@ -29,6 +29,7 @@ import Foundation
     public func play() async throws { try await bargain(); try await ride() }
 
     public func bargain() async throws {
+        try await askTerm("driver", "What do you call a taxi driver?", hint: "A family word, a polite one, or none at all — the app won't guess. Pick one, or type your own.")
         while !isOver {
             if phase == .asking {
                 fare = 0; stage.pose(.wait); stage.changed(); try await stage.pause(0.7)
@@ -46,7 +47,7 @@ import Foundation
             var can: [Move: Item] = [:]
             if self.soft < 4 { can[.soft] = pick("soft") }
             if soft > 0 {
-                if !named { can[.name] = pick("name") }
+                if !named, learner.terms["driver"] != "No term" { can[.name] = pick("name") }
                 can[.offer] = pick("offer")
                 if !walked { can[.walk] = pick("walk") }
             }
@@ -66,7 +67,7 @@ import Foundation
             } else {
                 let rows = Move.allCases.filter { can[$0] != nil }
                 let n = rows.count < 2 ? 0 : try await stage.choose(rows.map { m in
-                    m == .yes ? Choice("Get in for \(fare)") : Choice(content.want[m.rawValue]!, strength(can[m]!.id) == 0 ? "new" : m == .walk ? "works once" : "")
+                    m == .yes ? Choice("Get in for \(fare)") : Choice(term(forScene: "taxi")?.term.adapt(content.want[m.rawValue]!, for: "driver") ?? content.want[m.rawValue]!, strength(can[m]!.id) == 0 ? "new" : m == .walk ? "works once" : "")
                 })
                 try await move(rows[n], can[rows[n]]!, "")
             }

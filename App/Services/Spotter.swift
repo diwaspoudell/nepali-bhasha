@@ -3,7 +3,7 @@ import NepaliCore
 import Vision
 
 /// Names what the camera is pointed at. Vision labels the picture on the iPhone, and only labels
-/// with a word in the checked list are shown.
+/// with a word in the fixed list are shown.
 enum Spotter {
     static func name(_ frame: CVPixelBuffer) async -> Sight? {
         nonisolated(unsafe) let f = frame

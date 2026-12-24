@@ -35,7 +35,7 @@ import SwiftUI
     private static func name(_ p: Play) -> String {
         switch p.panel {
         case .none: ""
-        case .tap: "tap"; case .numbers: "numbers"; case .words: "words"; case .choose: "choose"
+        case .tap: "tap"; case .numbers: "numbers"; case .words: "words"; case .choose: "choose"; case .term: "term"
         case .make(let m): m.isDone || m.isBusy ? "" : "make" + (m.isShown ? "-shown" : "") + (m.isBuilding ? "-build" : "-speak") + (m.trouble == nil ? "" : "-trouble")
         }
     }
@@ -46,6 +46,7 @@ import SwiftUI
         case .tap: p.settle(0)
         case .numbers(_, let o, _): if case .taxi(let t) = n.run, let i = o.firstIndex(of: t.fare) { p.settle(right ? i : (i + 1) % o.count) } else { p.settle(o.count / 2) }
         case .words(_, let o, _): let i = Content.shared.seat.first { $0.asked == p.caption?.lines.first }.flatMap { q in o.firstIndex(of: q.asked.en) } ?? 0; p.settle(i)
+        case .term(_, let o, _): p.settle(o.first ?? "")
         case .choose(let o): if case .taxi(let t) = n.run, t.patience < 2 || t.fare <= t.floor + 50 { p.settle(o.count - 1) } else { p.settle(number % max(1, o.count - 1)) }
         case .make(let m):
             if !m.isBuilding { m.isBuilding = true; p.prefersBuilding = true }

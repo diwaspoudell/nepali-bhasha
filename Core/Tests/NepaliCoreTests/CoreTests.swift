@@ -141,3 +141,25 @@ func fixture(_ name: String) throws -> Data { try Data(contentsOf: Bundle.module
         #expect(abs(stop { _ in 0.003 } - 4) < 0.2); #expect(abs(stop { _ in 0.2 } - 7) < 0.2)
     }
 }
+
+@Suite struct TermTests {
+    @Test func nothingIsAssumedAndTheChosenTermIsUsed() {
+        #expect(Learner().terms.isEmpty)
+        let mummy = AddressTerm("Mummy")
+        #expect(mummy.adapt("मिठो छ आमा।", for: "mother") == "मिठो छ ममी।")
+        #expect(mummy.adapt("it's delicious, mother", for: "mother") == "it's delicious, Mummy")
+        #expect(mummy.adapt("Call her “mother”", for: "mother") == "Call her “Mummy”")
+        #expect(AddressTerm("Āmā").adapt("मिठो छ आमा।", for: "mother") == "मिठो छ आमा।")
+        #expect(AddressTerm("Didī").adapt("महँगो भयो दाइ।", for: "driver") == "महँगो भयो दिदी।")
+        #expect(AddressTerm("No term").adapt("महँगो भयो दाइ।", for: "driver") == "महँगो भयो।")
+        #expect(AddressTerm("No term").adapt("that's expensive, brother", for: "driver") == "that's expensive")
+        #expect(AddressTerm("Sunita").adapt("नमस्ते आमा।", for: "mother") == "नमस्ते Sunita।")
+    }
+    @Test func termsSurviveASaveAndAnOldSave() throws {
+        var me = Learner(); me.setTerm("mother", "Mummy"); me.setTerm("father", "Daddy")
+        let back = try JSONDecoder().decode(Learner.self, from: JSONEncoder().encode(me))
+        #expect(back.terms == ["mother": "Mummy", "father": "Daddy"])
+        let old = try JSONDecoder().decode(Learner.self, from: Data("{}".utf8))
+        #expect(old.terms.isEmpty)
+    }
+}

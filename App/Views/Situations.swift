@@ -11,7 +11,9 @@ struct Situations: View {
     private var isDone: Bool { me.evenings.last?.day == today }
 
     var body: some View {
-        let next = me.plan(), c = content.covers.first { $0.id == next.scene }!
+        let next = me.plan()
+        var c = content.covers.first { $0.id == next.scene }!
+        if c.id == "dinner", let have = me.terms["mother"] { c.word = AddressTerm(have).ne; c.ro = AddressTerm(have).ro }
         NavigationStack {
             GeometryReader { g in ScrollView {
                 VStack(alignment: .leading, spacing: 0) {
@@ -34,7 +36,9 @@ struct Situations: View {
             .background(Color("Night")).navigationTitle(isDone ? "Enough for tonight" : me.evenings.isEmpty ? "Tonight" : When.name(today, today: today) + " evening")
         }
     }
-    @ViewBuilder private func book(_ x: Cover) -> some View {
+    @ViewBuilder private func book(_ raw: Cover) -> some View {
+        var x = raw
+        if x.id == "dinner", let have = me.terms["mother"] { x.word = AddressTerm(have).ne; x.ro = AddressTerm(have).ro }
         let label = VStack(alignment: .leading, spacing: 2) {
             CoverView(cover: x, size: 50, tall: 212, corner: 8)
             Text(x.title).font(.callout.weight(.semibold)).padding(.top, 8); Text(share(x)).font(.subheadline).foregroundStyle(.secondary)

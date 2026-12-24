@@ -3,13 +3,14 @@ const $ = s => document.querySelector(s), scr = $("#screen"), sheet = $("#sheet"
 const esc = t => String(t ?? "").replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 const I = Object.fromEntries(Object.entries({ back: "M15 5l-7 7 7 7", x: "M6 6l12 12M18 6L6 18", say: "M4 9.500v5h3.500L12 18V6L7.500 9.500H4zM15.500 9.500a3.500 3.500 0 010 5M18 7a7 7 0 010 10", go: "M12 19V6M6.500 11.500L12 6l5.500 5.500", find: "M11 5a6 6 0 100 12 6 6 0 000-12zM15.500 15.500L20 20", mic: "M12 4a2.500 2.500 0 00-2.500 2.500v5a2.500 2.500 0 005 0v-5A2.500 2.500 0 0012 4zM6 11.500a6 6 0 0012 0M12 17.500V21",
   sit: "M5 4h9a4 4 0 014 4v12H8a3 3 0 01-3-3zM9 9h5", lens: "M4 9V6a2 2 0 012-2h3M15 4h3a2 2 0 012 2v3M20 15v3a2 2 0 01-2 2h-3M9 20H6a2 2 0 01-2-2v-3M12 9a3 3 0 100 6 3 3 0 000-6z", keys: "M3 7h18v11H3zM7 11h.01M11 11h.01M15 11h.01M8 14.500h8", film: "M4 7h11v10H4zM15 11l5-3v8l-5-3", book: "M5 19V9M11 19V5M17 19v-7" }).map(([k, d]) => [k, `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`]));
-const VIEWS = { start: "Arrival", seat: "First conversation", home: "Situations", taxi: "A taxi to Patan", dinner: "Dinner with parents", after: "Afterwards", book: "Your Nepali", lens: "Lens (camera)", film: "Rehearse (video)", outside: "Lock Screen and Siri" };
+const VIEWS = { start: "Arrival", seat: "First conversation", home: "Situations", taxi: "A taxi to Patan", dinner: "Dinner with your partner's mother", after: "Afterwards", book: "Your Nepali", lens: "Lens (camera)", film: "Rehearse (video)", outside: "Lock Screen and Siri" };
 let view = "start", T, P, F, sample = null, timer, q = "";
 const FAST = () => window.FAST, wait = t => new Promise(r => setTimeout(r, FAST() ? 1 : t)), rnd = n => Math.random() * n | 0;
 const shuffle = a => a.map(v => [Math.random(), v]).sort((a, b) => a[0] - b[0]).map(v => v[1]);
 const ne = (t, c = "") => `<span lang="ne" class="${c}">${esc(t)}</span>`, ear = (t, r = "y") => `<button class="ic" data-say="${esc(t)}" data-as="${r}" aria-label="Listen">${I.say}</button>`;
 const mix = t => t.replace(/[ऀ-ॿ]+/g, x => ne(x)), ink = k => `--g:${COVERS[k].g};--i:${COVERS[k].i}`;
-const cover = (k, c) => `<span class="cov ${c}" style="${ink(k)}"><canvas data-cov="${k}"></canvas><b lang="ne" ${COVERS[k].w.length > 6 ? 'style="font-size:calc(var(--fs)*.72)"' : ""}>${COVERS[k].w}</b></span>`;
+const coverWord = k => k == "dinner" && termOf("mother") ? termOf("mother").ne : COVERS[k].w;
+const cover = (k, c) => `<span class="cov ${c}" style="${ink(k)}"><canvas data-cov="${k}"></canvas><b lang="ne" ${coverWord(k).length > 6 ? 'style="font-size:calc(var(--fs)*.72)"' : ""}>${esc(coverWord(k))}</b></span>`;
 const toast = t => { const e = $("#toast"); e.textContent = t; e.classList.add("on"); clearTimeout(timer); timer = setTimeout(() => e.classList.remove("on"), 3200); };
 const jump = () => Object.entries(VIEWS).map(([k, v]) => `<button data-go="${k}" ${k == view ? 'aria-current="page"' : ""}>${v}</button>`).join("") + '<button data-a="wipe">Start again as a new learner</button>';
 const open = h => { sheet.innerHTML = `<div role="dialog" aria-modal="true">${h}<button class="sec" data-a="shut" style="margin-top:14px">Close</button></div>`; sheet.hidden = false; sheet.querySelector("button").focus({ preventScroll: true }); };
@@ -17,8 +18,8 @@ const tabs = v => `<nav class="tabs" aria-label="Main">${[["home", "Situations",
 const plural = (n, w) => `${n} ${w}${n == 1 ? "" : "s"}`, list = a => a.length < 2 ? a.join("") : a.slice(0, -1).join(", ") + " and " + a.at(-1), strip = t => t.replace(/[।?,!.]/g, "");
 
 /* ---- what this learner knows. Kept in this browser, so the next visit starts from it. ---- */
-const KEY = "nepali-bhasha-6", real = () => Math.floor((Date.now() - new Date().getTimezoneOffset() * 6e4) / 864e5), blank = () => ({ mem: {}, day0: real(), skip: 0, hist: [], log: [], done: [], bad: "", lvl: 0, ro: true, own: {}, heard: {} });
-let S; try { S = { ...blank(), ...JSON.parse(localStorage.getItem(KEY) || localStorage.getItem("nepali-bhasha-5") || "{}") }; } catch { S = blank(); }
+const KEY = "nepali-bhasha-6", real = () => Math.floor((Date.now() - new Date().getTimezoneOffset() * 6e4) / 864e5), blank = () => ({ mem: {}, day0: real(), skip: 0, hist: [], log: [], done: [], bad: "", lvl: 0, ro: true, own: {}, heard: {}, terms: {} });
+let S; try { S = { ...blank(), ...JSON.parse(localStorage.getItem(KEY) || localStorage.getItem("nepali-bhasha-5") || "{}") }; } catch { S = blank(); } S.terms ||= {};
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch {} };
 const today = () => real() + S.skip, dayName = d => new Date(d * 864e5).toLocaleDateString("en-US", { weekday: "long", timeZone: "UTC" });
 const when = d => d <= today() ? "today" : d == today() + 1 ? "tomorrow" : d < today() + 7 ? "on " + dayName(d) : `in ${Math.round((d - today()) / 7)} week${d - today() < 11 ? "" : "s"}`;
@@ -116,10 +117,10 @@ async function listen() {
 }
 // what was heard, against every line that could be said now
 function heardIt(G) {
-  const u = U; if (u?.m != "make" || u.done) return; const refs = {}; for (const t of new Set([u.t.ne, ...u.alts.map(a => a.ne), ...ids(i => !i.fares && Math.abs(i.ne.length - u.t.ne.length) < 12).map(x => ITEMS[x].ne)])) if (EARS[t]) refs[t] = EARS[t].concat((S.own[t] || []).map(EAR.open)); ms = "idle";
-  if (!G || !refs[u.t.ne]) return missed("none"); const R = EAR.rank(G, refs), i = R.findIndex(x => x[0] == u.t.ne);
+  const u = U; if (u?.m != "make" || u.done) return; const wanted = u.t.spokenAs || u.t.ne, refs = {}; for (const t of new Set([wanted, ...u.alts.map(a => a.ne), ...ids(i => !i.fares && Math.abs(i.ne.length - wanted.length) < 12).map(x => ITEMS[x].ne)])) if (EARS[t]) refs[t] = EARS[t].concat((S.own[t] || []).map(EAR.open)); ms = "idle";
+  if (!G || !refs[wanted]) return missed("none"); const R = EAR.rank(G, refs), i = R.findIndex(x => x[0] == wanted);
   const len = refs[R[0][0]].map(x => x.length).sort((a, b) => a - b), long = G.length / len[len.length >> 1]; if (R[0][1] > 6.300 || long > 2 || long < .4) return missed("none"); // far off, or far too long or short to be any of these
-  if (!i || R[i][1] / R[0][1] < 1.050) { S.own[u.t.ne] = (S.own[u.t.ne] || []).concat([EAR.pack(G)]).slice(-2); S.mic = "on"; save(); u.spoke = 1; return finishLine(); }
+  if (!i || R[i][1] / R[0][1] < 1.050) { S.own[wanted] = (S.own[wanted] || []).concat([EAR.pack(G)]).slice(-2); S.mic = "on"; save(); u.spoke = 1; return finishLine(); }
   const o = u.alts.find(a => a.ne == R[0][0]); u.as = R[i][1] / R[0][1] > 1.120 ? o : null; u.heard = o; missed("other");
 }
 
@@ -127,16 +128,36 @@ function heardIt(G) {
 let U = null, run = 0; const STOP = {}, who = () => T?.k == "taxi" ? "d" : T?.k == "dinner" ? "m" : "p";
 const tilesOf = id => { const i = ITEMS[id]; if (!i.lv && SYL[id]) { const a = SYL[id].split(" "); return a.flatMap((x, k) => k % 2 ? [] : [[x, a[k + 1]]]); } return wordsOf(i.ne, i.ro); };
 const wordsOf = (n, r) => { const a = strip(n).split(/\s+/).filter(Boolean), b = strip(r).split(/\s+/).filter(Boolean); return a.map((x, i) => [x, b[i] || ""]); };
+/* terms of address: asked, never assumed. The course is written with āmā and dāi; nobody is assumed to say either. */
+const TERM_OPTS = { mother: ["Āmā", "Mummy", "Aunty", "Hajur Āmā"], father: ["Bābā", "Daddy", "Uncle", "Hajur Bābā"], driver: ["Dāi", "Didī", "Uncle", "Aunty", "No term"] };
+const TERM_WRITTEN = { "Āmā": ["आमा", "āmā"], "Mummy": ["ममी", "mummy"], "Aunty": ["आन्टी", "aunty"], "Hajur Āmā": ["हजुर आमा", "hajur āmā"], "Bābā": ["बुबा", "bābā"], "Daddy": ["ड्याडी", "daddy"], "Uncle": ["अङ्कल", "uncle"], "Hajur Bābā": ["हजुर बुबा", "hajur bābā"], "Dāi": ["दाइ", "dāi"], "Didī": ["दिदी", "didī"], "No term": ["", ""] };
+const termOf = key => { const d = S.terms?.[key]; return d == null ? null : { display: d, ne: (TERM_WRITTEN[d] || [d])[0], ro: (TERM_WRITTEN[d] || [d, d.toLowerCase()])[1] }; };
+const termIsWritten = (key, t) => t && t.display == (key == "mother" ? "Āmā" : key == "driver" ? "Dāi" : "Bābā");
+function adaptTerm(text, key, t = termOf(key)) {
+  if (!t || termIsWritten(key, t) || text == null) return text;
+  let x = String(text);
+  if (!t.ne) { for (const [a, b] of [[" दाइ।", "।"], [" दाइ,", ","], [" dāi.", "."], [" dāi,", ","], [", brother", ""], [" brother", ""], ["Call him “brother”", "Address him warmly"], ["call him brother", "address him warmly"], [" आमा।", "।"], [" आमा,", ","], [" āmā.", "."], [" āmā,", ","], [", mother", ""], [" mother", ""]]) x = x.split(a).join(b); return x; }
+  const pairs = key == "mother" ? [["आमा", t.ne], ["āmā", t.ro], ["“mother”", `“${t.display}”`], [", mother", `, ${t.display}`], [" mother", ` ${t.display}`], ["Mother", t.display]]
+    : [["दाइ", t.ne], ["dāi", t.ro], ["older brother", t.display], ["“brother”", `“${t.display}”`], [", brother", `, ${t.display}`], [" brother", ` ${t.display}`]];
+  for (const [a, b] of pairs) x = x.split(a).join(b);
+  return x;
+}
 function decoys(t, n) { const have = new Set(t.tiles.map(x => x[0])), pool = t.pool || (t.id && !ITEMS[t.id].lv ? Object.keys(SYL).filter(x => x != t.id && st(x)).concat(Object.keys(SYL).filter(x => x != t.id)).flatMap(tilesOf) : ids((i, x) => !i.fares && i.lv && x != t.id && st(x)).concat(ids((i, x) => !i.fares && x != t.id && ITEMS[t.id]?.sit == i.sit)).flatMap(x => wordsOf(ITEMS[x].ne, ITEMS[x].ro))); const o = []; for (const x of shuffle(pool.slice(0, 14))) if (!have.has(x[0]) && o.length < n) { have.add(x[0]); o.push(x); } return o; }
 // say or build one line. Gives back how it went: 2 straight away, 1 with help, 0 after several misses
 function make(t, o = {}) {
-  return new Promise(res => { const p = pace(); U = { m: "make", t, ...o, alts: o.alts || [], n: t.lead ? 0 : 0, tries: 0, help: 0, res, build: micOff() || S.pref == "build", show: !!o.first, order: shuffle([...t.tiles, ...decoys(t, o.first ? 1 : p < 0 ? 1 : p ? 3 : 2)]), used: [] }; ms = "idle"; ui(); if (o.first) speak([...(t.bits?.length > 1 ? t.bits.map(w => w[0]) : []), t.ne], "y", { slow: 1 }); });
+  return new Promise(res => { const p = pace(); U = { m: "make", t, ...o, alts: o.alts || [], n: t.lead ? 0 : 0, tries: 0, help: 0, res, build: micOff() || S.pref == "build", show: !!o.first, order: shuffle([...t.tiles, ...decoys(t, o.first ? 1 : p < 0 ? 1 : p ? 3 : 2)]), used: [] }; ms = "idle"; ui(); if (o.first) speak([...(t.bits?.length > 1 ? t.bits.map(w => w[0]) : []), t.voiceAs || t.ne], "y", { slow: 1 }); });
 }
 async function missed(how) {
-  const u = U; u.tries++; u.how = how; ui(); if (u.tries % 2) return; const back = Pic.goal; u.busy = 1; ui(); Pic.pose("lean"); cap(WHAT); await speak(WHAT.ne, who(), voice()); if (U != u) return; u.busy = 0; u.used = []; u.n = 0; u.show = 1; u.build ||= u.tries > 3; Pic.pose(T?.mood || (T?.k == "dinner" ? "rest" : "wait")); ui(); await speak(u.t.ne, "y", { slow: 1 }); if (U != u) return; await wait(700); if (U == u && !u.first) { u.show = 0; ui(); }
+  const u = U; u.tries++; u.how = how; ui(); if (u.tries % 2) return; const back = Pic.goal; u.busy = 1; ui(); Pic.pose("lean"); cap(WHAT); await speak(WHAT.ne, who(), voice()); if (U != u) return; u.busy = 0; u.used = []; u.n = 0; u.show = 1; u.build ||= u.tries > 3; Pic.pose(T?.mood || (T?.k == "dinner" ? "rest" : "wait")); ui(); await speak(u.t.voiceAs || u.t.ne, "y", { slow: 1 }); if (U != u) return; await wait(700); if (U == u && !u.first) { u.show = 0; ui(); }
 }
-async function finishLine() { const u = U; if (u.done) return; u.done = 1; u.show = 1; u.how = ""; ui(); fx(660, .12, .06, "sine"); if (!u.spoke) await speak(u.t.ne, "y"); else await wait(450); if (U == u) { U = { m: "wait" }; ui(); u.res({ g: !u.tries && !u.help ? 2 : u.tries < 2 ? 1 : 0, spoke: u.spoke }); } }
+async function finishLine() { const u = U; if (u.done) return; u.done = 1; u.show = 1; u.how = ""; ui(); fx(660, .12, .06, "sine"); if (!u.spoke) await speak(u.t.voiceAs || u.t.ne, "y"); else await wait(450); if (U == u) { U = { m: "wait" }; ui(); u.res({ g: !u.tries && !u.help ? 2 : u.tries < 2 ? 1 : 0, spoke: u.spoke }); } }
 const choose = (rows, o = {}) => rows.length < 2 && !o.always ? Promise.resolve(rows[0]) : new Promise(res => { U = { m: "choose", rows, ...o, res }; ui(); });
+/* ask what the learner calls someone, once: options to pick from, or their own words typed in */
+async function askTerm(key, q, hint) {
+  if (S.terms[key] != null) return termOf(key);
+  const answer = await new Promise(res => { U = { m: "term", q, opts: TERM_OPTS[key], hint, res }; ui(); });
+  S.terms[key] = answer; save(); return termOf(key);
+}
 const tap = (label, o = {}) => new Promise(res => { U = { m: "tap", label, ...o, res }; ui(); });
 const pickOne = (q, opts, o = {}) => new Promise(res => { U = { m: "pick", q, opts, ...o, res }; ui(); });
 const settle = v => { const u = U; U = { m: "wait" }; ui(); u.res(v); };
@@ -149,6 +170,7 @@ function ui() {
   const e = $("#ui"); if (!e) return; const u = U || { m: "wait" }; e.className = "panel " + u.m; if (u.m == "wait") { e.innerHTML = ""; return; } if (T?.msg && u.m != "wait") { u.hint = T.msg + " " + (u.hint || ""); T.msg = ""; } const hint = u.hint ? `<p class="hint">${mix(u.hint)}</p>` : "";
   if (u.m == "tap") e.innerHTML = `${hint}<button class="big white" data-a="tap">${u.label}</button>${u.alt ? `<button class="sec" data-a="alt">${u.alt}</button>` : ""}`;
   if (u.m == "pick") e.innerHTML = `${hint}<p class="q">${u.q}</p><div class="${u.nums ? "nums" : "rows"}">${u.opts.map((x, i) => u.nums ? `<button data-opt="${i}">${dev(x)}<small>${x}</small></button>` : `<button class="want" data-opt="${i}">${esc(x)}</button>`).join("")}</div>`;
+  if (u.m == "term") e.innerHTML = `${hint}<p class="q">${esc(u.q)}</p><div class="rows">${u.opts.map((x, i) => `<button class="want" data-opt="${i}">${esc(x)}</button>`).join("")}</div><form class="own" id="termform"><input id="termin" autocomplete="off" maxlength="40" aria-label="Or type your own" placeholder="Or type your own"><button class="ic" aria-label="Use this">${I.go}</button></form>`;
   if (u.m == "choose") e.innerHTML = `${hint}<div class="rows">${u.rows.map((r, i) => `<button class="want" data-opt="${i}"><span>${r.label}</span>${r.note ? `<small>${r.note}</small>` : ""}</button>`).join("")}</div>${sample ? (u.type ? `<form class="own" id="own"><input id="ownin" autocomplete="off" maxlength="160" aria-label="Say it your own way" placeholder="Your own words, any language"><button class="ic" aria-label="Send">${I.go}</button></form>` : `<button class="sec sm" data-a="type">Something else</button>`) : ""}`;
   if (u.m == "make") {
     const t = u.t, on = ms == "on", think = ms == "think", got = u.used.map(i => u.order[i]), line = u.show || u.done ? `<p lang="ne" class="line ${u.done ? "set" : ""}" style="--n:${strip(t.ne).length}">${esc(t.ne)}</p>${S.ro || u.first ? `<p class="ro">${esc(t.ro)}</p>` : ""}` : u.build ? `<p lang="ne" class="line" style="--n:${strip(t.ne).length}">${t.lead ? `<span class="led">${t.lead} </span>` : ""}${got.map(x => `<span class="drop">${x[0]}</span>`).join(t.join ?? (t.id && !ITEMS[t.id].lv ? "" : " "))}<i class="car"></i></p>` : '<p class="line"></p>';
@@ -165,7 +187,15 @@ let lvl = 0; function wave(v) { lvl = v; const c = $("#wave"); if (!c) return; c
 const newBits = i => (i.w || []).filter(w => !Object.keys(ITEMS).some(x => st(x) && ITEMS[x] != i && strip(w[0]).split(" ").every(y => strip(ITEMS[x].ne).split(" ").includes(y)))); // the pieces of a line this learner hasn't met
 async function line(id, o = {}) {
   const i = ITEMS[id], first = !st(id), t = { id, ne: o.ne || i.ne, ro: o.ro || i.ro, en: o.en || i.en, cue: o.cue || i.say, note: i.note, bits: i.w ? newBits(i).slice(o.offer ? 1 : 0) : null, tiles: o.tiles || tilesOf(id), lead: o.lead };
-  const alts = ids((x, y) => y != id && !x.fares && x.sit == i.sit && st(y)).map(y => ({ id: y, ne: ITEMS[y].ne, label: ITEMS[y].en, fam: ITEMS[y].fam })).filter(a => EARS[a.ne]);
+  const key = i.sit == "dinner" ? "mother" : i.sit == "taxi" ? "driver" : null, term = key && termOf(key);
+  if (term && !termIsWritten(key, term)) {
+    t.spokenAs = t.ne; t.voiceAs = adaptTerm(t.ne, key, { display: "No term", ne: "", ro: "" });
+    t.ne = adaptTerm(t.ne, key); t.ro = adaptTerm(t.ro, key); t.en = adaptTerm(t.en, key); t.cue = adaptTerm(t.cue, key); t.note = adaptTerm(t.note, key);
+    if (t.bits) t.bits = t.bits.map(w => [adaptTerm(w[0], key), adaptTerm(w[1], key)]);
+    t.tiles = (id == "aama" || id == "dai") && !o.tiles ? [[term.ne, term.ro]] : t.tiles.map(w => [adaptTerm(w[0], key), adaptTerm(w[1], key)]);
+    if (id == "aama" || id == "dai") { t.en = `what you call ${key == "mother" ? "her" : "him"}`; t.note = `Your word for ${key == "mother" ? "her" : "him"}, the one you chose.`; }
+  }
+  const alts = ids((x, y) => y != id && !x.fares && x.sit == i.sit && st(y)).map(y => ({ id: y, ne: ITEMS[y].ne, label: adaptTerm(ITEMS[y].en, key), fam: ITEMS[y].fam })).filter(a => EARS[a.ne]);
   const r = await make(t, { first, hint: o.hint, alts }); if (r.as) return r; if (first) { grade(id, 1, 1, 0); meet(id); } else { grade(id, r.g, r.g == 2 ? (st(id) < 2 ? 2 : 3) : 2); if (r.g) delete T?.slip[id]; else if (T) T.slip[id] = 1; }
   if (T) { T.said.push([id, t.ne, first ? 3 : r.g]); T.last = id; } return { ...r, first, lv: i.lv };
 }
@@ -185,20 +215,21 @@ async function price_(A, before) { // he names a fare, and you have to catch it
 }
 const lower = n => { const was = T.fare; T.fare = Math.max(T.floor, Math.min(T.fare, r50(n))); return T.fare < was; };
 async function taxi(A) {
+  await A(askTerm("driver", "What do you call a taxi driver?", "A family word, a polite one, or none at all — the app won't guess. Pick one, or type your own."));
   while (!T.end) {
     if (T.phase == "where") { T.fare = 0; Pic.to("street", { pose: "wait", who: T.drv, gone: 0 }, 1); hud(); cap(null); U = { m: "wait" }; ui(); await A(wait(700)); await A(says(TAXI.open, "open"));
       const id = pick("ask") || "kati", firstEver = !st("kati"), r = await A(line(id, { hint: firstEver ? "You have 1,000 rupees. You need one word." : T.drv ? "A new driver. Start again." : "" })); if (r.as) { await A(says(WHAT, "lean")); continue; }
       T.used.push("ask"); T.first = T.fare = (r.lv ? 800 : 900) + (T.hard ? 100 : 0) - 50 * (T.drv == 1); T.top ||= T.first; await A(price_(A)); continue; }
     if (T.pat < 1) { await A(gone(A)); continue; }
     // what makes sense now, and which of it you can say
-    T.turns++; const can = { soft: T.soft < 4 && pick("soft"), name: !T.named && T.soft && pick("name") == "dai" && "dai", offer: T.soft && pick("offer"), walk: !T.walked && T.soft && pick("walk"), yes: st("huncha") || T.soft || !pick("soft") ? "huncha" : null }, own = ["soft", "offer", "walk"].filter(f => can[f] && st(can[f]) > 1), novice = own.length < 2 && !S.log.length;
+    T.turns++; const can = { soft: T.soft < 4 && pick("soft"), name: !T.named && T.soft && S.terms.driver != "No term" && pick("name") == "dai" && "dai", offer: T.soft && pick("offer"), walk: !T.walked && T.soft && pick("walk"), yes: st("huncha") || T.soft || !pick("soft") ? "huncha" : null }, own = ["soft", "offer", "walk"].filter(f => can[f] && st(can[f]) > 1), novice = own.length < 2 && !S.log.length;
     let f, hint = "";
     if (novice) { // the first evening: one move at a time, and the same words come round again with the next driver
       const quick = pace() > 0, enough = T.turns > (quick ? 9 : T.drv < 2 ? 2 + T.drv * 2 : 7); if (enough && T.drv < 2 && !quick && T.lastF != "walk") { await A(taken(A)); continue; }
       const fresh1 = !T.lastNew && ["name", "offer", "walk"].find(x => can[x] && !st(can[x])), again = ["offer", "walk"].find(x => can[x] && st(can[x]) && T.lastF != x);
       f = !T.soft ? "soft" : T.fare <= T.floor || T.pat < 2 || enough ? "yes" : fresh1 && (T.drv || quick || T.soft > 1) ? fresh1 : can.soft && T.soft < 3 && T.lastF != "soft" ? "soft" : again || (can.soft && T.soft < 3 ? "soft" : ["name", "offer", "walk"].find(x => can[x] && !st(can[x])) || "yes");
       T.lastNew = !!can[f] && !st(can[f]); T.lastF = f; hint = { soft: T.soft ? "He moved. Push again." : `${T.fare} is about double. Tell him.`, name: "He's stiffening. This one word warms him up.", offer: "Stop answering him. Name a price yourself.", walk: "Turn away and see what he does.", yes: T.fare < T.first ? `${T.fare}, down from ${T.first}. You can live with that.` : "It's late. Take it." }[f];
-    } else { const rows = ["soft", "name", "offer", "walk", "yes"].filter(x => can[x]).map(x => ({ f: x, label: x == "yes" ? `Get in for ${T.fare}` : WANT[x], note: x == "yes" ? "" : !st(can[x]) ? "new" : x == "walk" ? "works once" : "" })); const c = await A(choose(rows)); f = c.f; }
+    } else { const rows = ["soft", "name", "offer", "walk", "yes"].filter(x => can[x]).map(x => ({ f: x, label: x == "yes" ? `Get in for ${T.fare}` : adaptTerm(WANT[x], "driver"), note: x == "yes" ? "" : !st(can[x]) ? "new" : x == "walk" ? "works once" : "" })); const c = await A(choose(rows)); f = c.f; }
     await A(move(A, f, can[f], hint));
   }
 }
@@ -221,7 +252,10 @@ function next_() { const n = T.drv + 1; Object.assign(T, rank(T.hard), { drv: n 
 /* ---- the dinner: one word won't stop the rice ---- */
 const newDinner = () => ({ k: "dinner", i: 0, warm: 0, max: 0, rice: 1, said: [], met: [], slip: {}, look: "", new0: Object.fromEntries(Object.keys(ITEMS).map(id => [id, st(id)])), plan: null });
 async function dinner(A) {
-  if (!T.i && !T.in) { Pic.to("house", {}, 1); cap(null); hud(); await A(wait(500)); await A(tap("Knock", { hint: "Your partner's mother has been cooking since four." })); T.in = 1; fx(170, .09, .2); await A(wait(260)); fx(160, .09, .2); await A(wait(500)); ambience("kitchen"); }
+  if (!T.i && !T.in) { Pic.to("house", {}, 1); cap(null); hud(); await A(wait(500));
+    await A(askTerm("mother", "What does your partner call their mother?", "Families differ, so the app asks instead of guessing. Pick one, or type your own."));
+    await A(askTerm("father", "And what do they call their father?", "Asked now so no scene ever has to guess. You can change either later in Your Nepali."));
+    await A(tap("Knock", { hint: "Dinner is nearly ready inside." })); T.in = 1; fx(170, .09, .2); await A(wait(260)); fx(160, .09, .2); await A(wait(500)); ambience("kitchen"); }
   const ride = S.log.findLast?.(x => x.k == "taxi" && x.fare)?.fare, slow = pace() < 0, sit = p => Pic.to("kitchen", { pose: p });
   T.plan ||= ["greet", "well", "rice", "food", ...(ride && !slow ? ["paid"] : []), "rice", ...(slow ? [] : ["tasty"]), "rice"];
   const warm = (n, look) => { T.warm += n; T.look = look; hud(); };
@@ -246,9 +280,9 @@ async function dinner(A) {
 async function seat(A) {
   const K = { best: 0, miss: 0 }; T = null; let i = 0, n = 0; Pic.to("sky", {}, 1); await A(wait(500));
   while (i < 5 && n < 4 && K.miss < 2) { const q = SEAT[i]; n++; await A(says(q.q, null, 0)); S.heard[q.q.ne] = 0; cap({ ...q.q, en: "" });
-    const opts = shuffle([q.q.en, ...shuffle(SEAT.filter(x => x != q).map(x => x.q.en)).slice(0, 2), "I'm not sure"]).sort((a, b) => (a == "I'm not sure") - (b == "I'm not sure")), a = await A(pickOne("What are they asking?", opts, { hint: n < 2 ? "The passenger beside you starts to talk." : "" })); cap(q.q);
+    const opts = shuffle([q.q.en, ...shuffle(SEAT.filter(x => x != q).map(x => x.q.en)).slice(0, 2), "I'm not sure"]).sort((a, b) => (a == "I'm not sure") - (b == "I'm not sure")), a = await A(pickOne("What are they asking?", opts, { hint: n < 2 ? "The passenger beside you starts to talk. The answers are practice lines, not facts about you." : "" })); cap(q.q);
     if (a != q.q.en) { K.miss++; i = Math.max(0, i - 1) == i ? 5 : i ? i - 1 : 5; if (i < 5 && K.best > i) i = 5; continue; }
-    const r = await A(make({ ne: q.a.ne, ro: q.a.ro, en: q.a.en, cue: `Answer: “${q.a.en}”`, tiles: wordsOf(q.a.ne, q.a.ro), pool: SEAT.flatMap(x => wordsOf(x.b.ne, x.b.ro)) }, { hint: "" })); if (r.g) K.best = i + 1; else K.miss++; i += r.g > 1 ? 2 : 1; if (i == 5 && K.best < 5) i = 4 + (n > 3); }
+    const r = await A(make({ ne: q.a.ne, ro: q.a.ro, en: q.a.en, cue: `Say it back: “${q.a.en}”`, tiles: wordsOf(q.a.ne, q.a.ro), pool: SEAT.flatMap(x => wordsOf(x.b.ne, x.b.ro)) }, { hint: "" })); if (r.g) K.best = i + 1; else K.miss++; i += r.g > 1 ? 2 : 1; if (i == 5 && K.best < 5) i = 4 + (n > 3); }
   S.lvl = K.best; S.ro = K.best < 4; S.met = 1; if (fresh() && S.lvl > 1) for (const id of ids(x => x.lv < (S.lvl > 3 ? 2 : 1) && !x.fares)) S.mem[id] = { s: 2, miss: 0, n: 0, due: today(), guess: 1 }; save();
   cap(null); await A(tap("Walk out to the taxis", { hint: S.lvl > 3 ? "You can hold a conversation. Tonight starts with whole phrases, and longer ones come fast if they hold." : S.lvl > 1 ? "You can answer simple questions. Tonight starts with words you may know, and skips ahead when they hold." : S.lvl ? "You can handle a greeting. Tonight starts with single words." : "That was a lot. Tonight starts with one word." })); go("taxi");
 }
@@ -265,7 +299,7 @@ async function ending(A) {
   if (taxi) { cap(HERE); await A(speak(HERE.ne, "d", { pitch: [1, .92, 1.070][T.drv] })); await A(wait(500)); } finish(); go("after");
 }
 const verdict = () => T.k == "taxi" ? { big: `<small>रु</small>${dev(T.fare)}`, sub: T.lost ? "All three drivers left without you, so you paid the counter's fixed fare." : `${T.top > T.fare ? `Down from ${T.top}.` : "The first price he named."} His lowest was ${T.floor}.`, left: 1000 - T.fare, tip: T.lost ? "Watch how he stands. When he turns to the door, take the fare or lose it." : T.fare > T.floor + 50 ? "He had room to go lower." : T.fare > T.floor ? "That was close." : "He had nothing more to give." }
-  : { big: `<span lang="ne">${T.fam ? "तिमी" : "तपाईं"}</span>`, sub: `${T.fam ? "She stopped treating you as a guest." : "She was kind, and kept her distance."} ${T.rice > 3 ? "You can hardly stand up." : T.rice > 1 ? "You left full." : "And you escaped the second helping."}`, tip: T.fam ? "" : "Longer lines are warmer. “Mother” at the end of a sentence does a lot." };
+  : { big: `<span lang="ne">${T.fam ? "तिमी" : "तपाईं"}</span>`, sub: `${T.fam ? "She stopped treating you as a guest." : "She was kind, and kept her distance."} ${T.rice > 3 ? "You can hardly stand up." : T.rice > 1 ? "You left full." : "And you escaped the second helping."}`, tip: T.fam ? "" : `Longer lines are warmer. “${S.terms.mother || "Mother"}” at the end of a sentence does a lot.` };
 
 function plan() {
   const last = S.log.at(-1); if (!S.done.includes("taxi")) return { k: "taxi" }; const stuck = S.log.length > 2 && S.log.slice(-3).every(x => x.k == last.k); // never the same scene more than three evenings running
@@ -301,7 +335,8 @@ const V = {
     const visits = S.log.slice(-6).map(v => `<div class="vis"><span class="mut sm">${v.d == today() ? "Today" : dayName(v.d)}</span><div class="bar">${[v.words, v.phrases, v.sentences].map((x, i) => `<i class="b${i}" style="flex:${x}"></i>`).join("")}<i style="flex:${Math.max(0, 22 - v.words - v.phrases - v.sentences)};background:none"></i></div><span class="sm">${v.words} · ${v.phrases} · ${v.sentences}</span></div>`).join("");
     return `<div class="v"><div class="grow under"><h1 class="lt">Your Nepali</h1><div class="pad"><p class="${any ? "" : "mut"}">${any ? `You can say ${tally().length ? list(tally()) : "nothing steadily yet"}${dueNow().length ? `. ${plural(dueNow().length, "line")} ${dueNow().length == 1 ? "is" : "are"} due back today` : ""}.` : "Nothing here yet. After your first evening, this shows what you can say and what's about to slip."}</p>
     ${S.log.length ? `<div style="margin-top:16px">${visits}<p class="mut sm" style="margin-top:4px">Words, phrases and sentences you could use after each evening</p></div>` : ""}
-    ${fams.map(f => { const a = ids(i => i.fam == f && !i.fares); if (f == "ear") return `<div class="fam"><h3>${CAN.ear}</h3><p class="mut sm">${st("fares") > 1 ? "You catch most fares. " : ""}${state("fares")}</p></div>`; return `<div class="fam"><h3>${CAN[f]}</h3>${a.map(id => `<button class="own1 ${st(id) > 1 ? "" : st(id) ? "sh" : "nx"}" ${st(id) ? `data-say="${esc(ITEMS[id].ne)}"` : "disabled"}>${ne(ITEMS[id].ne)}<span class="mut sm">${st(id) ? state(id) : "Next step"}</span></button>`).join("")}</div>`; }).join("")}
+    <div class="fam"><h3>What you call people</h3>${[["mother", "Your partner's mother"], ["father", "Your partner's father"], ["driver", "A taxi driver"]].map(([k, label]) => `<button class="own1" data-term="${k}"><span>${label}</span><span class="sm">${esc(S.terms[k] || "Not asked yet")}${S.terms[k] ? " · tap to change" : ""}</span></button>`).join("")}</div>
+    ${fams.map(f => { const a = ids(i => i.fam == f && !i.fares); if (f == "ear") return `<div class="fam"><h3>${CAN.ear}</h3><p class="mut sm">${st("fares") > 1 ? "You catch most fares. " : ""}${state("fares")}</p></div>`; return `<div class="fam"><h3>${CAN[f]}</h3>${a.map(id => { const key = ITEMS[id].sit == "dinner" ? "mother" : "driver", shown = adaptTerm(ITEMS[id].ne, key); return `<button class="own1 ${st(id) > 1 ? "" : st(id) ? "sh" : "nx"}" ${st(id) ? `data-say="${esc(shown == ITEMS[id].ne ? shown : adaptTerm(ITEMS[id].ne, key, { display: "No term", ne: "", ro: "" }))}"` : "disabled"}>${ne(shown)}<span class="mut sm">${st(id) ? state(id) : "Next step"}</span></button>`; }).join("")}</div>`; }).join("")}
     <h3 style="font-size:20px;margin-top:34px">Need a line now?</h3></div><label class="search">${I.find}<input id="find" autocomplete="off" value="${esc(q)}" placeholder="Say what you mean in English" aria-label="Say what you mean in English"></label><div class="pad" id="hits">${q ? hits(find(q)) : ""}</div>
     ${S.log.length ? `<div class="pad" style="margin-top:26px"><h3 style="font-size:20px">${TRAIL[S.done.length][0]}, ${TRAIL[S.done.length][1].toLocaleString("en-US")} m</h3><p class="mut sm">Each situation you can handle takes you one stop up the trail.</p>${trail()}</div>` : ""}</div>${tabs("book")}</div>`; },
   lens: () => { const w = LENS[P.i], ok = P.found.includes(P.i);
@@ -312,7 +347,7 @@ const V = {
   outside: () => `<div class="v lock"><p style="margin-top:44px;font-weight:600">Wednesday, 23 December</p><p class="clock">9:41</p><div class="wid"><p style="opacity:.76;font-size:14px">Say it before you tap</p><p style="font-weight:600">Ask him to settle for 500</p><div style="border-top:3px solid #fff;margin-top:12px;height:12px"></div></div><div class="siri"><p style="font-size:15px;color:#6A686D">“How do I tell him it's too expensive?”</p><p style="font-size:25px;margin-top:4px">${ne("अलि महँगो भयो दाइ।")}</p><p class="ro" style="color:#6A686D">ali mahãgo bhayo dāi</p></div><button class="txt" data-go="home" style="margin-bottom:14px">Back to the app</button></div>`
 };
 const find = t => { const w = t.toLowerCase().match(/[a-z]+/g) || []; return BOOK.map(b => [w.filter(x => x.length > 2 && (b.k + " " + b.en.toLowerCase()).split(/\W+/).some(y => y == x || (x.length > 3 && y.startsWith(x)))).length, b]).filter(x => x[0]).sort((a, b) => b[0] - a[0]).slice(0, 3).map(x => x[1]); };
-const hits = a => a.length ? a.map(b => `<div class="row"><div>${ne(b.ne)}<span class="mut sm" style="display:block">${esc(b.ro)}<br>${esc(b.en)}</span></div>${ear(b.ne)}</div>`).join("") : `<p class="mut" style="padding-top:8px">No checked line for that yet. Try “stop here” or “speak slower”.</p>`;
+const hits = a => a.length ? a.map(b => { const shown = { ne: adaptTerm(adaptTerm(b.ne, "mother"), "driver"), ro: adaptTerm(adaptTerm(b.ro, "mother"), "driver"), en: adaptTerm(adaptTerm(b.en, "mother"), "driver") }; return `<div class="row"><div>${ne(shown.ne)}<span class="mut sm" style="display:block">${esc(shown.ro)}<br>${esc(shown.en)}</span></div>${ear(shown.ne == b.ne ? b.ne : adaptTerm(adaptTerm(b.ne, "mother", { display: "No term", ne: "", ro: "" }), "driver", { display: "No term", ne: "", ro: "" }))}</div>`; }).join("") : `<p class="mut" style="padding-top:8px">No line for that yet. Try “stop here” or “speak slower”.</p>`;
 
 const lensAfter = () => { const r = $(".lens canvas").getBoundingClientRect(), [fx, fy, fw, fh] = Pic.fit(r.width, r.height), at = LENS.map(o => [(o.at[0] - fx) / fw * r.width, (o.at[1] - fy) / fh * r.height]); $("#spots").innerHTML = LENS.map((o, i) => `<button class="hot" data-hot="${i}" aria-label="Object ${i + 1}" style="left:${at[i][0]}px;top:${at[i][1]}px"></button>${P.found.includes(i) ? `<div class="lab ${P.i == i ? "in" : ""}" style="left:${Math.max(70, Math.min(r.width - 70, at[i][0]))}px;top:${at[i][1]}px">${ne(o.ne)}</div>` : ""}`).join(""); };
 const canvas = document.createElement("canvas"); canvas.id = "pic"; canvas.setAttribute("aria-hidden", "true");
@@ -336,6 +371,7 @@ async function own(text) { const u = U; if (u?.m != "choose") return; $("#ownin"
 
 document.addEventListener("click", e => {
   if (e.target == sheet) return sheet.hidden = true; const b = e.target.closest("button"); if (!b) return; const d = b.dataset, u = U;
+  if (d.term) { delete S.terms[d.term]; save(); toast("You'll be asked again next time it matters."); return draw(); }
   if (d.go) return go(d.go); if (d.say) { b.classList.remove("nudge"); return speak(d.say, d.as || "y"); } if (d.soon) return toast(`“${COVERS[d.soon].t}” isn't playable in this mockup yet. The taxi and the dinner are.`);
   if (d.opt && u?.res) return settle(u.m == "choose" ? u.rows[d.opt] : u.opts[d.opt]);
   if (d.tile && u?.m == "make" && !u.done && !u.busy) { const i = +d.tile, x = u.order[i], want = u.t.tiles[u.used.length]; if (x[0] == want[0]) { u.used.push(i); u.how = ""; fx(300 + u.used.length * 70, .08, .09); if (u.used.length == u.t.tiles.length) return finishLine(); ui(); } else { fx(150, .12, .08); missed("tile"); } return; }
@@ -346,7 +382,7 @@ document.addEventListener("click", e => {
 });
 $("#bInfo").onclick = () => open(`<h2 style="font-size:22px;margin-bottom:8px">On a real iPhone</h2><p>${mix(NOTES[view] || NOTES.after)}</p><h2 style="font-size:22px;margin:18px 0 8px">Voices and pictures</h2><p>${CREDIT}</p>`);
 $("#bJump").onclick = () => open(`<div class="j">${jump()}</div>`);
-document.addEventListener("submit", e => { e.preventDefault(); const t = $("#ownin")?.value.trim(); if (t) own(t); });
+document.addEventListener("submit", e => { e.preventDefault(); if (e.target.id == "termform") { const t = $("#termin")?.value.trim(); if (t) settle(t); return; } const t = $("#ownin")?.value.trim(); if (t) own(t); });
 document.addEventListener("input", e => { if (e.target.id == "find") { q = e.target.value.trim(); $("#hits").innerHTML = q ? hits(find(q)) : ""; } });
 document.addEventListener("keydown", e => { if (e.key == "Escape") sheet.hidden = true; });
 document.addEventListener("visibilitychange", () => { if (document.hidden) { hush(); ac?.suspend(); } else ac?.resume(); });

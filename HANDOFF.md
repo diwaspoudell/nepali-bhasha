@@ -33,11 +33,14 @@ The taxi and dinner as native screens. The owner has approved building them with
 
 Next: compile, look at every screen, then Siri and a widget. The simulator has no camera, so Lens and Rehearse need an iPhone.
 
-Term-of-address check (owner, 24 December, not built yet): before the dinner first needs it, ask what the learner's
-partner calls their mother — likely options to pick from, plus type-your-own — instead of assuming āmā, and do the
-same for every similar term (a father when he appears, and so on). Today āmā is hardcoded in the dinner items and
-lines in `design/mockup/content.js`, in `Core`'s `Dinner` greeting, and in the pre-made voices and speech shapes for
-those lines, so a different answer needs line variants or term-free lines. Decide that before building the question.
+Term-of-address check (owner, 24 December, built): nothing is assumed. Before the taxi, the app asks what the
+learner calls a driver (dāi, didī, uncle, aunty, no term, or their own words); before knocking at dinner it asks what
+their partner calls their mother and their father (āmā/mummy/aunty/hajur āmā, bābā/daddy/uncle/hajur bābā, or typed).
+Answers live in `Learner.terms` (mockup `S.terms`), are editable in Your Nepali, and every line, cue, tile, cover,
+widget line and phrasebook line is adapted to them in both the mockup and `Core`. "No term" drops the word and the
+name move. The course lines are still written and recorded with āmā/dāi: with another term the shown line carries
+the learner's word, speech is compared with the stored line, and the voice plays the term-free line — there is no
+recording of mummy/aunty/didī or a typed name yet. The father is asked and stored, but no scene uses him yet.
 
 ## Build and test
 
@@ -61,7 +64,7 @@ those lines, so a different answer needs line variants or term-free lines. Decid
 - Apple's on-device model picks lines from the list for "how do I say". It doesn't support Nepali, so it writes none.
 - Nepali voices are made in advance with Piper and shipped in the app. iOS 26 has no Nepali voice and no Nepali speech
   recognition, so speech is compared with stored shapes of each line, on the phone.
-- A driver is called दाइ whatever his age. One driver looks young.
+- A driver is called whatever the learner says they call a driver. The pictures still show one young driver.
 
 ## Not checked
 
@@ -72,6 +75,8 @@ those lines, so a different answer needs line variants or term-free lines. Decid
   voice processing before trusting it.
 - Whether iOS 27 gives apps a Nepali voice (`ci/probe.swift`, workflow Probe): no Mac with iOS 27 has been free yet.
 - The dinner moves from तपाईं to तिमी as she warms to you. Ask a native speaker whether a mother-in-law would.
+- Whether speech matching still accepts a line said with mummy/aunty/didī/a typed name in place of āmā/dāi, and
+  whether the term-free voice line sounds right under the shown line. Both need a real voice and a real iPhone.
 
 ## Waiting on the owner
 

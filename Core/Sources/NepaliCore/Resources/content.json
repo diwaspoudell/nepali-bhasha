@@ -58,7 +58,7 @@
    "en": "older brother",
    "ask": "Call him “brother”",
    "need": [],
-   "note": "What you call a driver, even one your own age. It keeps the bargaining friendly.",
+   "note": "A warm way to address him, if that is what you would call him. It keeps the bargaining friendly.",
    "sounds": [
     [
      "दा",
@@ -305,7 +305,7 @@
    "en": "mother",
    "ask": "Call her “mother”",
    "need": [],
-   "note": "She's your partner's mother, and that's what you call her too.",
+   "note": "What you call her — the app asks, because families differ.",
    "sounds": [
     [
      "आ",
@@ -563,7 +563,7 @@
    "id": "dinner",
    "word": "आमा",
    "ro": "āmā",
-   "title": "Dinner with your partner's parents",
+   "title": "Dinner with your partner's mother",
    "line": "She decides how close you are.",
    "paper": "#0E4A3F",
    "ink": "#C9EBD8",

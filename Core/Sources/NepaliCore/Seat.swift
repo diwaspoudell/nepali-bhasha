@@ -16,13 +16,13 @@ import Foundation
             try await stage.says([q.asked], nil, hidingLast: false)
             let others = shuffled(content.seat.filter { $0 != q }.map(\.asked.en)).prefix(2)
             let options = shuffled([q.asked.en] + others + [unsure]).filter { $0 != unsure } + [unsure]
-            let a = try await stage.pick("What are they asking?", options, hint: n < 2 ? "The passenger beside you starts to talk." : "")
+            let a = try await stage.pick("What are they asking?", options, hint: n < 2 ? "The passenger beside you starts to talk. The answers are practice lines, not facts about you." : "")
             guard options[a] == q.asked.en else {
                 misses += 1; i = i == 0 ? 5 : i - 1
                 if i < 5, best > i { i = 5 }
                 continue
             }
-            let r = try await stage.make(Prompt(line: q.answer, cue: "Answer: “\(q.answer.en)”", tiles: Item.words(q.answer.ne, q.answer.ro)))
+            let r = try await stage.make(Prompt(line: q.answer, cue: "Say it back: “\(q.answer.en)”", tiles: Item.words(q.answer.ne, q.answer.ro)))
             if r.answer != .missed { best = i + 1 } else { misses += 1 }
             i += r.answer == .easy ? 2 : 1
             if i == 5, best < 5 { i = 4 + (n > 3 ? 1 : 0) }

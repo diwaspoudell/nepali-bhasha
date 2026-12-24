@@ -9,6 +9,9 @@ window.makeBot = (kind, seed = 1) => {
     if (view == "home") { if (q("[data-a=skip]")) return "HOME DONE | " + q(".grow").textContent.replace(/\s+/g, " ").slice(0, 200); const b = q(".grow > [data-go]"); return tap(b, "HOME " + q(".lt").textContent + " | " + (q("p.pad")?.textContent || "") + " -> " + b.dataset.go); }
     if (view == "after") return tap(q(".foot button"), "AFTER " + q(".res").textContent + " | " + all(".own1").map(e => e.textContent).join(" · "));
     if (!U || U.m == "wait") return "";
+    if (U.m == "term") { // quick says the written word, slow picks another, some types their own
+      if (kind == "some") { const input = q("#termin"); input.value = /mother/.test(U.q) ? "Sunita" : /father/.test(U.q) ? "Ramesh" : "Driver Ji"; q("#termform").requestSubmit(); return `${n}${U.q} typed ${input.value}`; }
+      const i = kind == "slow" ? 1 : 0; return tap(all("[data-opt]")[i], `${n}${U.q} ${U.opts[i]}`); }
     if (U.m == "tap") return tap(q("[data-a=tap]"), "- " + (U.hint || "") + " [" + U.label + "]");
     if (U.m == "pick") { const right = U.nums && T?.phase == "catch" ? U.opts.indexOf(T.fare) : U.nums ? rnd() * U.opts.length | 0 : U.opts.indexOf(SEATQ()), g = U.nums && T?.phase != "catch" ? 1 : hit(), i = g ? right : (right + 1) % U.opts.length; return tap(all("[data-opt]")[i], `${n}${U.q} ${U.opts[i]}${g ? "" : " WRONG"}`); }
     if (U.m == "choose") { const f = U.rows.map(x => x.f); let k = T.k == "dinner" ? "stop" : T.fare <= T.floor + 50 || T.pat < 2 ? "yes" : f.includes("name") && T.pat < 3 ? "name" : T.soft < 1 ? "soft" : f.includes("walk") ? "walk" : f.includes("offer") && T.used.filter(x => x == "offer").length < 2 ? "offer" : f.includes("soft") && T.pat > 2 ? "soft" : "yes"; if (!f.includes(k)) k = f.at(-1); return tap(all("[data-opt]")[f.indexOf(k)], `${n}choose [${U.rows.map(x => x.label + (x.note ? "*" : "")).join(" / ")}] ${k}`); }

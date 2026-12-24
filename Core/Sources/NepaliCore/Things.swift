@@ -13,7 +13,7 @@ public struct Sight: Codable, Hashable, Sendable, Identifiable {
         catch { fatalError("things.json can't be read: \(error)") }
     }()
 
-    /// The checked word for the surest label that has one. Unsure labels name nothing.
+    /// The fixed-list word for the surest label that has one. Unsure labels name nothing.
     public static func named(_ labels: [(id: String, confidence: Float)], in all: [Sight] = Sight.all) -> Sight? {
         labels.filter { $0.confidence > 0.3 }.sorted { $0.confidence > $1.confidence }.lazy
             .compactMap { l in all.first { $0.sees.contains(l.id.lowercased().replacingOccurrences(of: " ", with: "_")) } }.first
