@@ -12,6 +12,7 @@ struct Root: View {
     private enum Screen { case arrival, scene(Night), after(Night), home }
     @Environment(Store.self) private var store
     @State private var screen: Screen?
+    @State private var tab = "situations"
 
     var body: some View {
         ZStack {
@@ -22,11 +23,11 @@ struct Root: View {
             case .scene(let n): SceneScreen(night: n) { n.leave(); show(store.learner.evenings.isEmpty && store.learner.isNew ? .arrival : .home) }.id(n.id).transition(.opacity)
             case .after(let n): Afterwards(night: n) { Player.shared.setting(nil); show(.home) }.transition(.opacity)
             case .home:
-                TabView {
-                    Tab("Situations", systemImage: "book.closed") { Situations(play: go) }
-                    Tab("Your Nepali", systemImage: "chart.bar") { YourNepali() }
-                    Tab("Lens", systemImage: "camera.viewfinder") { Lens() }
-                    Tab("Rehearse", systemImage: "video") { Rehearse() }
+                TabView(selection: $tab) {
+                    Tab("Situations", systemImage: "book.closed", value: "situations") { Situations(play: go) }
+                    Tab("Your Nepali", systemImage: "chart.bar", value: "yours") { YourNepali() }
+                    Tab("Lens", systemImage: "camera.viewfinder", value: "lens") { Lens() }
+                    Tab("Rehearse", systemImage: "video", value: "rehearse") { Rehearse() }
                 }.preferredColorScheme(.dark).transition(.opacity)
             }
         }
@@ -35,6 +36,7 @@ struct Root: View {
     private func show(_ s: Screen) { store.updateWidget(); withAnimation(.easeInOut(duration: 0.35)) { screen = s } }
     private func go(_ scene: String) {
         if scene == "home" { return show(.home) }
+        if ["yours", "lens", "rehearse"].contains(scene) { tab = scene; return show(.home) }
         let n = Night(scene, store: store); show(.scene(n)); Autopilot.play(n)
         n.start { scene == "seat" ? go("taxi") : show(.after(n)) }
     }

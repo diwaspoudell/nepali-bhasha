@@ -16,7 +16,7 @@ jobs:
       matrix:
         os: [macos-26, macos-15]
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 40
+    timeout-minutes: 58
     steps:
       - uses: actions/checkout@v4
       - name: Make the project
@@ -41,4 +41,5 @@ jobs:
           grep -aE "✘|✔|Test run with|error:|Fatal" test.log | sort -u | head -90; exit $S
       - name: Pictures
         if: ${{ !cancelled() }}
+        timeout-minutes: 32
         run: bash ci/pictures.sh "$(find build -name NepaliBhasha.app -path '*simulator*' | head -1)"

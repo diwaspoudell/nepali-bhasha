@@ -20,7 +20,7 @@ import SwiftUI
         if let p = pictures[n] { return p }
         if let t = loading[n] { return await t.value }
         guard let i = Picture.all[n], let u = Bundle.main.url(forResource: n, withExtension: "jpg") else { return nil }
-        nonisolated(unsafe) let d = device
+        let d = device
         let t = Task.detached(priority: .userInitiated) { () -> Picture? in
             guard let x = try? MTKTextureLoader(device: d).newTexture(URL: u, options: [.SRGB: false, .origin: MTKTextureLoader.Origin.topLeft, .textureStorageMode: NSNumber(value: MTLStorageMode.private.rawValue)]) else { return nil }
             return Picture(info: i, texture: x)

@@ -148,8 +148,8 @@ private struct MakingView: View {
         VStack(alignment: .leading, spacing: 0) {
             ZStack(alignment: Alignment(horizontal: .leading, vertical: .headline)) {
                 HangingLine(level: live ? play.ears.level : 0)
-                Text(written).font(.nepali(size)).alignmentGuide(.headline) { d in d[.firstTextBaseline] - Headline.rise * scaled }.fixedSize(horizontal: false, vertical: true).accessibilityLabel(m.isShown || m.isDone ? p.line.ne : "Your line")
-            }
+                Text(written).font(.nepali(size)).alignmentGuide(.headline) { [rise = Headline.rise * scaled] d in d[.firstTextBaseline] - rise }.fixedSize(horizontal: false, vertical: true).accessibilityLabel(m.isShown || m.isDone ? p.line.ne : "Your line")
+            }.padding(.top, size * (short ? 0.1 : 0.17)) // the strokes above the line need room below the English
             if m.isShown || m.isDone, play.showsRoman || p.isNew { Text(p.line.ro).font(.callout).opacity(0.8) }
         }
     }

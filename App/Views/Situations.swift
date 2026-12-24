@@ -13,7 +13,7 @@ struct Situations: View {
     var body: some View {
         let next = me.plan(), c = content.covers.first { $0.id == next.scene }!
         NavigationStack {
-            ScrollView {
+            GeometryReader { g in ScrollView {
                 VStack(alignment: .leading, spacing: 0) {
                     Text(opening).foregroundStyle(isDone ? .primary : .secondary).padding(.horizontal, 20)
                     if isDone {
@@ -21,7 +21,7 @@ struct Situations: View {
                         Button("One more evening") { play(next.scene) }.buttonStyle(BigButton(quiet: true)).padding(20)
                     } else {
                         Button { play(c.id) } label: {
-                            VStack(alignment: .leading, spacing: 2) { CoverView(cover: c, size: 104, tall: 400, corner: 16); Text(c.title).font(.title2.weight(.bold)).padding(.top, 12); Text(reason(next.reason) ?? c.line).foregroundStyle(.secondary) }.contentShape(.rect)
+                            VStack(alignment: .leading, spacing: 2) { CoverView(cover: c, size: 104, tall: min(400, max(240, g.size.height * 0.62)), corner: 16); Text(c.title).font(.title2.weight(.bold)).padding(.top, 12); Text(reason(next.reason) ?? c.line).foregroundStyle(.secondary) }.contentShape(.rect)
                         }.buttonStyle(.plain).padding(.horizontal, 20).padding(.top, 14).accessibilityElement(children: .combine).accessibilityIdentifier("tonight")
                     }
                     Text(isDone ? "What's ahead" : "After that").font(.title3.weight(.bold)).padding(.horizontal, 20).padding(.top, 28).accessibilityAddTraits(.isHeader)
@@ -30,7 +30,7 @@ struct Situations: View {
                     }.scrollIndicators(.hidden)
                     Text(content.credit).font(.footnote).foregroundStyle(.secondary).padding(20)
                 }
-            }
+            } }
             .background(Color("Night")).navigationTitle(isDone ? "Enough for tonight" : me.evenings.isEmpty ? "Tonight" : When.name(today, today: today) + " evening")
         }
     }

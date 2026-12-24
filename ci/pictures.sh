@@ -2,18 +2,22 @@
 # UDID=<a running simulator> ci/pictures.sh <path to the app>    QUICK=1 leaves out the small phone
 [ -d "$1" ] || { echo "no app"; exit 0; }
 APP=$(cd "$1" && pwd); cd "$(dirname "$0")/.."; mkdir -p pictures; python3 -m venv .venv > /dev/null && .venv/bin/pip -q install pillow
-ID=com.diwaspoudel.nepalibhasha
+ID=com.diwaspoudel.nepalibhasha; ZERO=$SECONDS
+sim() { perl -e 'alarm shift; exec @ARGV' "$1" xcrun simctl "${@:2}"; } # gives up after some seconds
+say() { echo "[$((SECONDS - ZERO))] $*"; }
 play() { # phone, name, then settings for the app
   local U=$1 N=$2 D=$PWD/pictures/$2; shift 2; mkdir -p "$D"; local FROM=$SECONDS
-  xcrun simctl uninstall "$U" $ID; xcrun simctl install "$U" "$APP"
-  env $(printf 'SIMCTL_CHILD_%s ' "$@") SIMCTL_CHILD_SHOTS="$D" xcrun simctl launch "$U" $ID > /dev/null
-  local END=$((SECONDS + ${LONG:-170})); while [ $SECONDS -lt $END ] && [ ! -e "$D/finished" ]; do
-    for W in "$D"/want-*; do [ -e "$W" ] || continue; xcrun simctl io "$U" screenshot --type=jpeg "$D/$(basename "$W" | cut -c6-).jpg" > /dev/null 2>&1; rm -f "$W"; done; sleep 0.1
+  say "$N: installing"; sim 40 uninstall "$U" $ID; sim 90 install "$U" "$APP" || say "$N: not installed"
+  env $(printf 'SIMCTL_CHILD_%s ' "$@") SIMCTL_CHILD_SHOTS="$D" perl -e 'alarm 60; exec @ARGV' xcrun simctl launch "$U" $ID || say "$N: not launched"; say "$N: playing"
+  local END=$((SECONDS + ${LONG:-400})); while [ $SECONDS -lt $END ] && [ ! -e "$D/finished" ]; do
+    for W in "$D"/want-*; do [ -e "$W" ] || continue; sim 15 io "$U" screenshot --type=jpeg "$D/$(basename "$W" | cut -c6-).jpg" > /dev/null 2>&1 || say "$N: no picture of $W"; rm -f "$W"; done; sleep 0.1
   done
   [ -e "$D/finished" ] && echo "PLAYED $N in $((SECONDS - FROM))" || { echo "NOT FINISHED $N"; ls -t ~/Library/Logs/DiagnosticReports/NepaliBhasha* 2>/dev/null | head -1 | xargs head -c 3000; }
   local OUT; OUT=$(.venv/bin/python ci/sheets.py "$D"); until mkdir pictures/lock 2> /dev/null; do sleep 1; done; echo "$OUT"; rmdir pictures/lock
 }
 RUNTIME=$(xcrun simctl list runtimes -j | python3 -c "import json,sys;print([r['identifier'] for r in json.load(sys.stdin)['runtimes'] if r['isAvailable'] and 'iOS-26' in r['identifier']][-1])")
-small() { local U; U=$(xcrun simctl create small "iPhone SE (3rd generation)" "$RUNTIME") || return; xcrun simctl boot "$U"; xcrun simctl bootstatus "$U" > /dev/null; play "$U" slow BOT=slow SCENE=taxi; }
-xcrun simctl status_bar "$UDID" override --time 21:41
-{ play "$UDID" taxi BOT=quick SCENE=taxi HOME_FIRST=1; play "$UDID" dinner BOT=some SCENE=dinner; play "$UDID" seat BOT=some SCENE=seat MOST=14; } & [ -n "$QUICK" ] || small & wait
+small() { local U; U=$(xcrun simctl create small "iPhone SE (3rd generation)" "$RUNTIME") || return; sim 60 boot "$U"; sim 300 bootstatus "$U" > /dev/null; say "small phone ready"; play "$U" slow BOT=slow SCENE=taxi; }
+sim 20 status_bar "$UDID" override --time 21:41
+play "$UDID" taxi BOT=quick SCENE=taxi HOME_FIRST=1; play "$UDID" dinner BOT=some SCENE=dinner; sim 20 ui "$UDID" content_size accessibility-large
+play "$UDID" seat BOT=some SCENE=seat MOST=8
+xcrun simctl shutdown "$UDID"; [ -n "$QUICK" ] || small

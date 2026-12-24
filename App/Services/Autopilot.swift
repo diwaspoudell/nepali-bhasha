@@ -7,7 +7,7 @@ import SwiftUI
 @MainActor enum Autopilot {
     private static let env = ProcessInfo.processInfo.environment
     private static var kind: String? { env["BOT"] }
-    private static var number = 0, slips = 0, go: (String) -> Void = { _ in }
+    private static var number = 0, slips = 0, times: [String: Int] = [:], go: (String) -> Void = { _ in }
 
     static func start(_ store: Store, go g: @escaping (String) -> Void) {
         guard kind != nil else { return }
@@ -22,14 +22,14 @@ import SwiftUI
         n.play.isFast = env["LIVE"] == nil
         Task {
             var last = ""; let began = Date.now
-            while !n.isOver, Date.now.timeIntervalSince(began) < 150 {
+            while !n.isOver, Date.now.timeIntervalSince(began) < 900 {
                 await rest(0.12); let now = name(n.play)
                 guard !now.isEmpty else { last = ""; continue }
                 if now != last { last = now; await rest(0.45); if name(n.play) == now { await photo(n.scene + "-" + now) } }
                 act(n)
             }
             guard n.scene != "seat" else { return }
-            await rest(1.6); await photo("after"); go("home"); await rest(1.2); await photo("home"); try? Data().write(to: folder.appending(path: "finished"))
+            await rest(1.6); await photo("after"); go("home"); await rest(1.2); await photo("home"); for t in ["yours", "lens", "rehearse"] { go(t); await rest(1.5); await photo(t) }; try? Data().write(to: folder.appending(path: "finished"))
         }
     }
     private static func name(_ p: Play) -> String {
@@ -56,9 +56,10 @@ import SwiftUI
     }
     private static var folder: URL { URL(filePath: env["SHOTS"] ?? NSTemporaryDirectory(), directoryHint: .isDirectory) }
     private static func photo(_ s: String) async {
-        guard env["SHOTS"] != nil, number < Int(env["MOST"] ?? "30")! || s == "after" || s == "home" else { return }
+        times[s, default: 0] += 1 // each kind of screen a few times is enough
+        guard env["SHOTS"] != nil, times[s]! < 4, number < Int(env["MOST"] ?? "30")! || ["after", "home", "yours", "lens", "rehearse"].contains(s) else { return }
         number += 1; let f = folder.appending(path: "want-\(String(format: "%02d", number))-\(s)"); try? Data().write(to: f)
-        for _ in 0..<80 where FileManager.default.fileExists(atPath: f.path) { await rest(0.1) }
+        for _ in 0..<600 where FileManager.default.fileExists(atPath: f.path) { await rest(0.1) }
     }
     private static func rest(_ s: Double) async { try? await Task.sleep(for: .seconds(s)) }
 }
