@@ -16,10 +16,10 @@ import SwiftUI
         switch scene {
         case "taxi":
             let p = Play(.driver, store: store), t = Taxi(learner: store.learner, today: today, stage: p)
-            p.whereNow = { .street(driver: t.driver) }; p.voicePitch = { [1, 0.92, 1.07][min(2, t.driver)] }; t.save = store.keep; run = .taxi(t); play = p
+            p.whereNow = { .street(driver: t.driver) }; p.voicePitch = { [1, 0.92, 1.07][min(2, t.driver)] }; t.save = { store.keep($0) }; run = .taxi(t); play = p
         case "dinner":
             let p = Play(.mother, store: store), d = Dinner(learner: store.learner, today: today, stage: p)
-            p.whereNow = { .house }; d.save = store.keep; run = .dinner(d); play = p
+            p.whereNow = { .house }; d.save = { store.keep($0) }; run = .dinner(d); play = p
         default: run = .seat; play = Play(.passenger, store: store)
         }
     }
