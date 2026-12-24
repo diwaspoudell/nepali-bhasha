@@ -32,10 +32,12 @@ function grade(id, g, floor = 0, asked = 1) { // g: 2 came easily, 1 needed help
   else if (g == 1) m.s = Math.max(m.s, Math.min(2, floor)); else { m.s = Math.max(1, m.s - (m.s > 3 ? 2 : 1)); m.miss++; }
   m.due = today() + (g ? GAP[m.s] : 1); delete m.guess;
   if (g == 2 && ITEMS[id].need) for (const x of ITEMS[id].need) if (st(x)) S.mem[x].due = Math.max(S.mem[x].due, m.due); // saying the sentence was practice for its words too
-  if (asked) S.hist = S.hist.concat(g).slice(-14); save();
+  if (asked) S.hist = S.hist.concat(g).slice(-20); save();
 }
-// how it's going: two misses in four slows it down until three go well; three easy ones speed it up until the next miss
-const pace = () => { let p = 0; S.hist.forEach((g, i) => { const h = S.hist.slice(Math.max(0, i - 3), i + 1), l = h.slice(-3); if (h.filter(x => !x).length > 1 && !(p < 0 && l.every(x => x))) p = -1; else if (p < 0 ? l.length > 2 && l.every(x => x) : !g) p = 0; else if (l.length > 2 && l.every(x => x == 2)) p = 1; }); return p; };
+// how it's going: two misses in four slows it down until three go well. Three easy ones in a row speed it up, but only four or six do after recent misses.
+const pace = () => { let p = 0; S.hist.forEach((g, i) => { const back = (n, a = S.hist.slice(Math.max(0, i - n + 1), i + 1)) => a.length < n ? [0] : a, l = S.hist.slice(Math.max(0, i - 3), i + 1), bad = S.hist.slice(Math.max(0, i - 11), i + 1).filter(x => !x).length, ok = back(3).every(x => x); if (l.filter(x => !x).length > 1 && !(p < 0 && ok)) p = -1; else if (p < 0 ? ok : !g) p = 0; else if (back(bad > 2 ? 6 : bad ? 4 : 3).every(x => x == 2)) p = 1; }); return p; };
+// whole sentences wait for proof: none while a third of recent answers miss, one an evening while some do
+const leap = () => { const bad = S.hist.filter(x => !x).length / Math.max(8, S.hist.length); return bad > .3 ? 0 : bad > .12 ? 1 : bad ? 3 : 9; };
 const ver = fam => { if (fresh()) return ids(i => i.fam == fam && i.lv == 1).length ? 1 : 0; let b = -1; for (const min of [2, 1]) { ids((i, id) => i.fam == fam && st(id) >= min).forEach(id => b = Math.max(b, ITEMS[id].lv)); if (b > -1) return b; } return b; };
 const itemFor = (fam, lv) => ids(i => i.fam == fam && i.lv == lv)[0], owned = lv => ids((i, id) => i.lv == lv && !i.fares && st(id) > 1 && !S.mem[id].guess).length;
 const tally = () => [plural(owned(0), "word"), plural(owned(1), "phrase"), plural(owned(2), "sentence")].filter(x => x[0] != "0");
@@ -114,14 +116,14 @@ function seatNext(clean) {
 function seatEnd() { S.lvl = K.best; S.ro = !!K.usedRo || !K.best; S.met = 1; if (fresh() && S.lvl > 1) for (const id of ids(i => i.lv < (S.lvl > 3 ? 2 : 1) && !i.fares)) S.mem[id] = { s: 2, miss: 0, n: 0, due: today(), guess: 1 }; go("result"); }
 
 /* the lesson: every step is picked from the answers so far */
-function lesson(sit) { const before = pace(); return { sit, n: 0, seen: {}, back: {}, met: [], park: {}, miss: {}, pace: before, start: { ...Object.fromEntries(Object.keys(ITEMS).map(id => [id, st(id)])) }, trail: [] }; }
+function lesson(sit) { const before = pace(); return { sit, n: 0, seen: {}, back: {}, park: {}, leaps: 0, miss: {}, pace: before, start: { ...Object.fromEntries(Object.keys(ITEMS).map(id => [id, st(id)])) }, trail: [] }; }
 function pick() {
   const p = pace(), n = L.n, mine = ids(i => i.sit == L.sit), seen = id => id in L.seen, due = id => st(id) && !seen(id) && S.mem[id].due <= today();
   const lv = (a, b) => ITEMS[b].lv - ITEMS[a].lv, back = Object.keys(L.back).filter(id => L.back[id] <= n); if (back.length) return [back[0], 1];
   if (n >= (L.bad > 4 ? 18 : L.bad > 2 ? 22 : 28)) return null;
   const review = [...mine.filter(due).sort(lv), ...ids((i, id) => i.sit != L.sit && due(id) && !S.mem[id].guess).sort(lv).slice(0, 3)]; if (review.length) return [review[0], 0];
   const open = mine.filter(id => seen(id) && st(id) < 3 && !(id in L.back) && !L.park[id] && !(ITEMS[id].fares && st(id) > 1)), ready = open.filter(id => n - L.seen[id] > (p > 0 ? 0 : 1));
-  const free = mine.filter(id => !st(id) && !seen(id) && ITEMS[id].need.every(x => st(x) >= (ITEMS[id].lv == 2 ? 3 : 2)) && (ITEMS[id].lv < 2 || p > 0 || (S.log.length && p == 0)));
+  const free = mine.filter(id => !st(id) && !seen(id) && ITEMS[id].need.every(x => st(x) >= (ITEMS[id].lv == 2 ? 3 : 2)) && (ITEMS[id].lv < 2 || ((p > 0 || (S.log.length && p == 0)) && L.leaps < leap())));
   if (free.length && open.length < (p < 0 ? 1 : p > 0 ? 4 : 3) && (p >= 0 || !open.length)) return [free.sort((a, b) => ITEMS[a].lv - ITEMS[b].lv)[0], 0];
   if (ready.length) return [ready[0], 0]; if (open.length) return [open[0], 0]; const later = Object.keys(L.back)[0]; return later ? [later, 1] : null;
 }
@@ -129,8 +131,9 @@ function next() {
   const c = pick(), p = pace(); L.note = p != L.pace && L.n - (L.told ?? -9) > 5 ? (p > 0 ? "That's coming easily. Longer lines now." : p < 0 ? "Smaller steps for a bit." : L.pace < 0 ? "Steadier now." : "") : ""; if (L.note) L.told = L.n; L.pace = p;
   if (!c) { L.cur = null; L.done = 1; return; }
   const [id, again] = c, i = ITEMS[id], s = st(id); let k; delete L.back[id];
-  if (i.fares) k = "fares"; else if (again) k = i.lv ? "build" : "meet"; else if (!s) k = i.lv ? (p < 0 ? "build" : "recall") : "meet"; else if (s == 1) k = p > 0 ? "recall" : "ear"; else k = p < 0 && s < 3 && L.trail.at(-1)?.[0] != "ear" ? "ear" : "recall";
-  L.n++; L.seen[id] = L.n; L.trail.push([k, id]); L.cur = { id, k, again, first: !s, t: Date.now(), re: 0, open: 0, part: 0, got: 0, tries: 0 };
+  if (i.fares) k = "fares"; else if (again) k = i.lv ? "build" : "meet"; else if (!s) k = i.lv ? (p < 0 || newBits(i).length > 1 ? "build" : "recall") : "meet"; // only ask for a line cold when at most one piece of it is new
+  else if (s == 1) k = p > 0 ? "recall" : "ear"; else k = p < 0 && s < 3 && L.trail.at(-1)?.[0] != "ear" ? "ear" : "recall";
+  L.n++; L.seen[id] = L.n; if (!s && i.lv == 2) L.leaps++; L.trail.push([k, id]); L.cur = { id, k, again, first: !s, t: Date.now(), re: 0, open: 0, part: 0, got: 0, tries: 0 };
   if (k == "ear") { const pool = ids((x, y) => y != id && !x.fares && x.lv == i.lv), known = pool.filter(st); L.cur.o = shuffle([id, ...shuffle(known.length > 1 ? known : pool).slice(0, p < 0 ? 1 : 2)]); }
   if (k == "fares") fareAsk();
 }
@@ -218,7 +221,7 @@ const STEP = {
   build: (c, i) => { const n = i.w.length, all = c.part >= n - 1; return [`<p class="mut">${c.again ? "Let's take it apart" : "Put it together"}</p><h2 class="mean" style="margin-top:4px">${i.say}</h2><div class="bld">${i.w.map((w, x) => x > c.part ? '<span class="gap"></span>' : `<button data-say="${esc(w[0])}"><b lang="ne">${w[0]}</b><span class="mut sm">${w[1]}</span></button>`).join("")}</div>${all ? `<div class="in">${big(i.ne, "sml")}<p class="ro mut">${i.ro}</p></div>` : ""}`, all ? `${mic(spoken().includes(i.ne) ? spoken() : [i.ne], () => { L.cur.said = 1; draw(); }, i.ne)}${c.said ? '<p class="ok">That\'s it.</p>' : ""}<button class="big white" data-a="built">Next</button>` : `<button class="big white" data-a="part">Next piece</button>`]; },
   ear: (c, i) => [`<p class="mut">What does it mean?</p><button class="disc" data-a="again" aria-label="Play it again"><canvas data-art="disc"></canvas>${I.say}</button>${c.show ? `<div class="in">${big(i.ne, "sml")}<p class="ro mut">${i.ro}</p><p>${i.en}</p></div>` : ""}`, c.show ? `<p class="ok">${c.right ? "You heard it right." : `It means “${i.en}”. It'll come back in a moment.`}</p><button class="big white" data-a="eared">Next</button>` : c.o.map(id => `<button class="rep" data-ear="${id}"><span class="opt">${ITEMS[id].en}</span></button>`).join("")],
   fares: (c, i) => [`<p class="mut">Now by ear. Which fare does he say?</p><button class="disc" data-a="again" aria-label="Play it again"><canvas data-art="disc"></canvas>${I.say}</button>${c.miss ? `<div class="in"><p>He said ${ne(price(c.f).ne)}</p><p class="ro mut">${price(c.f).ro} That's ${c.f}.</p></div>` : ""}`, c.miss ? `<button class="big white" data-a="farenext">Next fare</button>` : `<div class="nums">${c.o.map(n => `<button data-fare="${n}">${dev(n)}<small>${n}</small></button>`).join("")}</div>`],
-  recall: (c, i) => [`<p class="mut">${c.first ? newBits(i).length ? "You know the rest. Try the whole line." : "You have the pieces. Try it." : S.log.length && !(c.id in L.met) && st(c.id) ? "From last time" : "From memory"}</p><h2 class="mean" style="font-size:32px;margin-top:4px">${i.say}</h2>${c.first && !c.open && newBits(i).length ? `<div class="gl nb">${newBits(i).map(w => `<button data-say="${esc(w[0])}">${ne(w[0])}</button><span class="mut">${w[1]}</span>`).join("")}</div>` : ""}<div class="hang">${c.open ? `<div class="in"><div style="display:flex;align-items:flex-start">${big(i.ne, "sml")}${ear(i.ne)}</div><p class="ro mut">${i.ro}</p>${i.w ? `<div class="gl">${i.w.map(w => `${ne(w[0])}<span class="mut">${w[1]}</span>`).join("")}</div>` : ""}</div>` : ""}</div>`,
+  recall: (c, i) => [`<p class="mut">${c.first ? newBits(i).length ? "You know the rest. Try the whole line." : "You have the pieces. Try it." : S.mem[c.id]?.on < today() ? "From last time" : "From memory"}</p><h2 class="mean" style="font-size:32px;margin-top:4px">${i.say}</h2>${c.first && !c.open && newBits(i).length ? `<div class="gl nb">${newBits(i).map(w => `<button data-say="${esc(w[0])}">${ne(w[0])}</button><span class="mut">${w[1]}</span>`).join("")}</div>` : ""}<div class="hang">${c.open ? `<div class="in"><div style="display:flex;align-items:flex-start">${big(i.ne, "sml")}${ear(i.ne)}</div><p class="ro mut">${i.ro}</p>${i.w ? `<div class="gl">${i.w.map(w => `${ne(w[0])}<span class="mut">${w[1]}</span>`).join("")}</div>` : ""}</div>` : ""}</div>`,
     c.open ? c.said ? `<p class="ok">That's the line.</p><button class="big white" data-g="2">Next</button>` : `<div class="two"><button class="big ghost" data-g="0">Not yet</button><button class="big white" data-g="${c.re ? 1 : 2}">I had it</button></div>` : `${mic(spoken(), () => { L.cur.said = L.cur.open = 1; draw(); speak(i.ne); }, i.ne)}<button class="big white" data-a="show">Show me</button>`]
 };
 const stake = () => { const taxi = T.k == "taxi", p = Math.min(1, Math.max(0, T.warm / 6)), show = T.phase == "catch" ? "" : T.fare;
@@ -240,14 +243,15 @@ function scene() {
 }
 /* afterwards: what happened, one thing to repair, and what you own now */
 function verdict() {
+  const known = (...fams) => { for (const f of fams) for (const lv of [2, 1, 0]) { const id = itemFor(f, lv); if (id && st(id) > 1) return id; } for (const f of fams) for (const lv of [0, 1, 2]) { const id = itemFor(f, lv); if (id && st(id)) return id; } }; // only ever a line they've been taught
   if (T.k == "taxi") {
-    const u = T.used, has = x => u.includes(x), f = x => itemFor(x, Math.max(0, ver(x))), left = 1000 - T.fare;
-    if (T.lost) return { big: "No taxi", sub: `He drove off. His lowest was ${T.floor}.`, id: f("walk") || f("soft"), why: "Every push costs patience. Watch the headlights: when they're nearly out, take the fare or lose it." };
-    const base = { big: `रु ${dev(T.fare)}`, sub: `${T.first > T.fare ? `Down from ${T.first}.` : "The first price he named."} His lowest was ${T.floor}.`, buys: BUYS.map(b => [...b, left >= b[2] + 50]), left, best: T.best };
-    return { ...base, ...(has("eng") ? { id: f("ask") || "kati", why: "English tells him you've just landed, so he opens at 1,000. One word of Nepali starts lower." } : T.first == T.fare ? { id: f("soft"), why: "He expects you to push back. This is the friendly way to start." } : T.fare > T.floor + 50 && !T.walked ? { id: f("walk"), why: "He had room to go lower. Turning away is what finds it." } : { id: f("soft"), why: "The longer the line, the further he moves. A word is worth 50, a phrase 100, a sentence 150." }) };
+    const u = T.used, has = x => u.includes(x), left = 1000 - T.fare, walk = known("walk"), push = known("soft", "offer", "ask") || "kati";
+    if (T.lost) return { big: "No taxi", sub: `He drove off. His lowest was ${T.floor}.`, id: push, why: "Every push costs patience. Watch the headlights: when they're nearly out, take the fare or lose it." };
+    const base = { big: `रु ${dev(T.fare)}`, sub: `${T.first > T.fare ? `Down from ${T.first}.` : "The first price he named."} His lowest was ${T.floor}.`, buys: BUYS.map(b => [...b, left >= b[2] + 50]), left };
+    return { ...base, ...(has("eng") ? { id: known("ask") || "kati", why: "English tells him you've just landed, so he opens at 1,000. One word of Nepali starts lower." } : T.first == T.fare ? { id: push, why: "He expects you to push back. This is the friendly way to start." } : T.fare > T.floor + 50 && !T.walked && walk ? { id: walk, why: "He had room to go lower. Turning away is what finds it." } : T.fare > T.floor + 50 ? { id: push, why: "He had room to go lower. Push once more next time, while the headlights are still bright." } : { id: push, why: "The longer the line, the further he moves. A word is worth 50, a phrase 100, a sentence 150." }) };
   }
-  const bad = Object.entries(T.did || {}).find(x => !x[1])?.[0];
-  return { big: T.fam ? "तिमी" : "तपाईं", sub: `${T.fam ? "She stopped treating you as a guest." : "She was kind, and kept her distance."} ${T.rice > 2 ? "You can hardly stand up." : T.rice > 1 ? "You left comfortably full." : "And you escaped the second helping."}`, id: bad || (ver("stop") > -1 ? itemFor("stop", ver("stop")) : "pugyo"), why: bad ? "This one slipped tonight, so it comes back first." : "Praise first, then refuse. It's the order that keeps the peace." };
+  const bad = Object.entries(T.did || {}).find(x => !x[1])?.[0], keep = bad || known("stop", "food", "well") || (st("aama") ? "aama" : "pugyo");
+  return { big: T.fam ? "तिमी" : "तपाईं", sub: `${T.fam ? "She stopped treating you as a guest." : "She was kind, and kept her distance."} ${T.rice > 2 ? "You can hardly stand up." : T.rice > 1 ? "You left comfortably full." : "And you escaped the second helping."}`, id: keep, why: bad ? "This one slipped tonight, so it comes back first." : ITEMS[keep].fam != "stop" ? "Say it early and often. She'll hear that you're trying." : st("lpugyo") > 1 || st("pmitho") > 1 ? "Praise first, then refuse. It's the order that keeps the peace." : "Say it before the spoon reaches your bowl." };
 }
 const V = {
   start: () => `<div class="v sc" style="${ink("taxi")}"><p lang="ne" class="huge">कति?</p><div style="flex:1;min-height:0;position:relative"><canvas data-art="night" style="position:absolute;inset:0;width:100%;height:100%"></canvas></div><div style="padding:0 24px 10px"><h1 style="font-size:32px">You land in Kathmandu tonight.</h1><p style="margin-top:8px;max-width:21em">A taxi driver is waiting, and he'll ask for too much. How much Nepali do you have?</p></div><div class="foot"><button class="big white" data-a="new">None yet</button><button class="big ghost" data-go="seat">Some</button><p class="sm" style="text-align:center;opacity:.8;padding-top:6px">Turn your sound on. The voices are computer-made.</p></div></div>`,
