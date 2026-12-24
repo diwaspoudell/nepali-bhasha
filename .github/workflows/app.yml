@@ -52,4 +52,3 @@ jobs:
       - run: |
           sudo xcode-select -s "$(ls -d /Applications/Xcode_26*.app | grep -v -i beta | sort -V | tail -1)"
           set -o pipefail; bash ci/archive.sh "$RUNNER_TEMP/app.xcarchive" 1 | tee said || { echo "::error::$(paste -sd '~' said | head -c 6000)"; exit 1; }
-          xcodebuild -help | grep -A2 -E "testFlightInternalTestingOnly|app-store-connect" | head -20
