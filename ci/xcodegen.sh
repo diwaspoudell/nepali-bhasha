@@ -1,0 +1,7 @@
+# Puts xcodegen on this Mac and makes the project. Homebrew builds it from source on Intel Macs, which takes ten minutes.
+T="${RUNNER_TEMP:-$(mktemp -d)}"
+if ! command -v xcodegen > /dev/null; then
+  curl -fsSL -o "$T/xcodegen.zip" https://github.com/yonaskolb/XcodeGen/releases/latest/download/xcodegen.zip && unzip -qo "$T/xcodegen.zip" -d "$T" && PATH="$T/xcodegen/bin:$PATH"
+  command -v xcodegen > /dev/null || brew install xcodegen
+fi
+xcodegen --version && xcodegen generate

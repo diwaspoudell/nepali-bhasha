@@ -2,7 +2,7 @@ name: App
 on:
   push:
     branches: [ios-app]
-    paths: [App/**, Widget/**, Shared/**, Tests/**, Core/Sources/**, project.yml, ci/pictures.sh, ci/sheets.py, ci/archive.sh, .github/workflows/app.yml]
+    paths: [App/**, Widget/**, Shared/**, Tests/**, Core/Sources/**, project.yml, ci/pictures.sh, ci/sheets.py, ci/archive.sh, ci/xcodegen.sh, .github/workflows/app.yml]
   workflow_dispatch:
 permissions:
   contents: read
@@ -22,8 +22,7 @@ jobs:
       - name: Make the project
         run: |
           sudo xcode-select -s "$(ls -d /Applications/Xcode_26*.app | grep -v -i beta | sort -V | tail -1)"; xcodebuild -version
-          which xcodegen || brew install xcodegen
-          xcodegen generate
+          bash ci/xcodegen.sh
       - name: Build
         run: |
           set -o pipefail
