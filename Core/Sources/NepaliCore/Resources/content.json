@@ -1476,7 +1476,7 @@
   "own": {
    "low": "English",
    "high": "नेपाली",
-   "what": "What she speaks with you: English, or Nepali",
+   "what": "What she speaks with you",
    "close": "She keeps to Nepali with you.",
    "far": "She slips into English to help you.",
    "closeEnd": "She kept to Nepali with you.",

@@ -69,7 +69,7 @@ const OWN = [["What does your partner call their mother?", "What do you call you
 /* what the evening is about: with others, whether she calls you guest or family. At home, whether she stays in Nepali */
 const SCORE = {
   guest: { low: "तपाईं", high: "तिमी", what: "What she calls you: guest, or family", close: "She calls you family.", far: "She calls you a guest, for now.", closeEnd: "She stopped treating you as a guest.", farEnd: "She was kind, and kept her distance.", tip: "Longer lines are warmer." },
-  own: { low: "English", high: "नेपाली", what: "What she speaks with you: English, or Nepali", close: "She keeps to Nepali with you.", far: "She slips into English to help you.", closeEnd: "She kept to Nepali with you.", farEnd: "She slipped into English now and then, to help you.", tip: "Longer lines keep her in Nepali." }
+  own: { low: "English", high: "नेपाली", what: "What she speaks with you", close: "She keeps to Nepali with you.", far: "She slips into English to help you.", closeEnd: "She kept to Nepali with you.", farEnd: "She slipped into English now and then, to help you.", tip: "Longer lines keep her in Nepali." }
 };
 /* what each family lets you do, for the growth page */
 const CAN = { ask: "Ask a price", soft: "Push back on a price", offer: "Name your own price", ear: "Catch a fare by ear", walk: "Walk away politely", yes: "Agree", name: "Address people warmly", elder: "Greet both parents", food: "Praise the food", stop: "Refuse more rice", well: "Say how you are", greet: "Greet an elder", learn: "Talk about your Nepali" };
