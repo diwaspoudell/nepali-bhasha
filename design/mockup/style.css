@@ -181,3 +181,4 @@ main{height:100%;display:flex;flex-direction:column}
 /* one night-time look from the first screen to the last */
 :root{--bg:#120A0E;--ink:#FAF1EA;--mut:#B3A5A9;--line:rgba(255,240,230,.17);--fill:#24171C;--acc:#F0788A;--btn:#C2263F;--glass:rgba(38,25,30,.8);color-scheme:dark}
 @media (max-height:680px){.fare.word{font-size:31px;gap:10px}.act.after .grow{padding-top:15vh}.res .fare{font-size:56px}.act.after .buys{margin-top:6px}}
+@media (max-height:640px){.act .low{max-height:80%}.hint{line-height:1.25}.act:not(.start):not(.after) .talk,.act:not(.start):not(.after) .big{min-height:48px;margin-top:4px}}
