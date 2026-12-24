@@ -1,0 +1,51 @@
+# Uploads a build to TestFlight, for the owner's own testers only. It runs when the owner starts it by hand and at no other
+# time: there is no push, schedule or pull request trigger, so nobody else's code or fork can reach the keys. They sit in the
+# environment "testflight", and only the last step can see them. It uses no actions written by others. Read docs/TESTFLIGHT.md.
+name: TestFlight
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: testflight
+jobs:
+  upload:
+    if: github.repository == 'diwaspoudell/nepali-bhasha' && github.ref == 'refs/heads/ios-app' && github.actor == github.repository_owner && github.triggering_actor == github.repository_owner
+    runs-on: macos-26
+    environment: testflight
+    timeout-minutes: 45
+    steps:
+      - name: Get exactly this commit
+        run: |
+          git init -q . && git remote add origin "https://github.com/$GITHUB_REPOSITORY"
+          git fetch -q --depth 1 origin "$GITHUB_SHA" && git checkout -q FETCH_HEAD && git log -1 --format='%h %s'
+      - name: Build it, without any keys
+        run: |
+          sudo xcode-select -s "$(ls -d /Applications/Xcode_26*.app | grep -v -i beta | sort -V | tail -1)"
+          bash ci/archive.sh "$RUNNER_TEMP/app.xcarchive" "$GITHUB_RUN_NUMBER"
+      - name: Sign and upload
+        env:
+          KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          KEY: ${{ secrets.ASC_KEY_P8 }}
+          TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+        run: |
+          set -euo pipefail; umask 077
+          for n in KEY_ID ISSUER_ID KEY TEAM_ID; do [ -n "${!n}" ] || { echo "::error::A secret is missing. See docs/TESTFLIGHT.md."; exit 1; }; done
+          T=$(mktemp -d); trap 'rm -rf "$T"' EXIT
+          printf '%s\n' "$KEY" > "$T/key.p8"; unset KEY
+          cat > "$T/options.plist" <<P
+          <?xml version="1.0" encoding="UTF-8"?>
+          <plist version="1.0"><dict>
+          <key>method</key><string>app-store-connect</string>
+          <key>destination</key><string>upload</string>
+          <key>signingStyle</key><string>automatic</string>
+          <key>teamID</key><string>$TEAM_ID</string>
+          <key>testFlightInternalTestingOnly</key><true/>
+          <key>manageAppVersionAndBuildNumber</key><false/>
+          </dict></plist>
+          P
+          xcodebuild -exportArchive -archivePath "$RUNNER_TEMP/app.xcarchive" -exportPath "$T/out" -exportOptionsPlist "$T/options.plist" \
+            -allowProvisioningUpdates -authenticationKeyPath "$T/key.p8" -authenticationKeyID "$KEY_ID" -authenticationKeyIssuerID "$ISSUER_ID" > "$T/log" 2>&1 \
+            || { grep -iE 'error' "$T/log" | sort -u | head -20; exit 1; }
+          echo "Uploaded build $GITHUB_RUN_NUMBER. Apple takes a few minutes to process it."

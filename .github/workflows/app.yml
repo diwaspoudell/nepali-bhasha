@@ -2,7 +2,7 @@ name: App
 on:
   push:
     branches: [ios-app]
-    paths: [App/**, Widget/**, Shared/**, Tests/**, Core/Sources/**, project.yml, ci/pictures.sh, ci/sheets.py, .github/workflows/app.yml]
+    paths: [App/**, Widget/**, Shared/**, Tests/**, Core/Sources/**, project.yml, ci/pictures.sh, ci/sheets.py, ci/archive.sh, .github/workflows/app.yml]
   workflow_dispatch:
 permissions:
   contents: read
@@ -43,3 +43,12 @@ jobs:
         if: ${{ !cancelled() && env.UDID }}
         timeout-minutes: 32
         run: bash ci/pictures.sh "$(find build -name NepaliBhasha.app -path '*simulator*' | head -1)"
+  release: # the build that TestFlight would get, made without an account and thrown away
+    runs-on: macos-26-intel
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          sudo xcode-select -s "$(ls -d /Applications/Xcode_26*.app | grep -v -i beta | sort -V | tail -1)"
+          set -o pipefail; bash ci/archive.sh "$RUNNER_TEMP/app.xcarchive" 1 | tee said || { echo "::error::$(paste -sd '~' said | head -c 6000)"; exit 1; }
+          xcodebuild -help | grep -A2 -E "testFlightInternalTestingOnly|app-store-connect" | head -20

@@ -69,6 +69,6 @@ Next: compile, look at every screen, then Siri and a widget. The simulator has n
 
 ## Waiting on the owner
 
-- TestFlight.
+- TestFlight. `docs/TESTFLIGHT.md` lists what they must supply. The workflow is ready and has never been run. Don't start it.
 - Any online speech or AI service. None is used.
 - Someone from Nepal to go through the lines.
