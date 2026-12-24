@@ -84,7 +84,8 @@ private func rgb(_ h: UInt32, _ w: Float = 1) -> SIMD4<Float> { [Float(h >> 16 &
         let e = 1 - exp(-d * 3); zoom += (goalZoom - zoom) * e; light += (goalLight - light) * e * 0.7
         let t = now - began; if t > blinkAt + 0.17 { blinkAt = t + .random(in: 1.8...5.6) }
         lid = t > blinkAt ? Float(sin(min(1, (t - blinkAt) / 0.17) * .pi)) : 0
-        mouth += (speaking() - mouth) * min(1, d * 24)
+        // wide open, she looks alarmed when she asks something
+        mouth += (speaking() * (current == "k-ask" ? 0.6 : 1) - mouth) * min(1, d * 24)
     }
     func mtkView(_ view: MTKView, drawableSizeWillChange size: CGSize) { redraw() }
     func draw(in view: MTKView) {
