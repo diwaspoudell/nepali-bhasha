@@ -37,20 +37,23 @@ import SwiftUI
     /// A picture printed in two inks, as a still image: a cover. Covers scroll and sit under the tab bar, so they aren't live views.
     func printed(_ n: String, _ inks: Inks, dot: Float, width: Int, height: Int, scale: Float) async -> UIImage? {
         guard width > 0, height > 0, let p = await load(n), let work = queue.makeCommandBuffer() else { return nil }
-        let d = MTLTextureDescriptor.texture2DDescriptor(pixelFormat: .bgra8Unorm, width: width, height: height, mipmapped: false); d.usage = .renderTarget; d.storageMode = .shared
-        guard let t = device.makeTexture(descriptor: d) else { return nil }
+        let d = MTLTextureDescriptor.texture2DDescriptor(pixelFormat: .bgra8Unorm, width: width, height: height, mipmapped: false); d.usage = .renderTarget; d.storageMode = .private
+        // drawn on the GPU's side and copied out, since not every simulator can share a texture
+        let row = (width * 4 + 255) / 256 * 256
+        guard let t = device.makeTexture(descriptor: d), let out = device.makeBuffer(length: row * height, options: .storageModeShared) else { return nil }
         let pass = MTLRenderPassDescriptor(); pass.colorAttachments[0].texture = t; pass.colorAttachments[0].loadAction = .clear; pass.colorAttachments[0].storeAction = .store
         guard let e = work.makeRenderCommandEncoder(descriptor: pass) else { return nil }
         var k = Look(); k.a = Sheet(p.info, width: Float(width), height: Float(height), zoom: 1); k.b = k.a
         k.mix = .zero; k.screen = [Float(width), Float(height), 0, dot * scale]; k.paper = rgb(inks.paper, 1); k.ink = rgb(inks.ink); k.tone = rgb(0x1A1416)
         e.setRenderPipelineState(pipeline); e.setFragmentBytes(&k, length: MemoryLayout<Look>.stride, index: 0)
         e.setFragmentTexture(p.texture, index: 0); e.setFragmentTexture(p.texture, index: 1); e.drawPrimitives(type: .triangle, vertexStart: 0, vertexCount: 3); e.endEncoding()
+        guard let copy = work.makeBlitCommandEncoder() else { return nil }
+        copy.copy(from: t, sourceSlice: 0, sourceLevel: 0, sourceOrigin: MTLOrigin(x: 0, y: 0, z: 0), sourceSize: MTLSize(width: width, height: height, depth: 1), to: out, destinationOffset: 0, destinationBytesPerRow: row, destinationBytesPerImage: row * height)
+        copy.endEncoding()
         await withCheckedContinuation { (c: CheckedContinuation<Void, Never>) in work.addCompletedHandler { @Sendable _ in c.resume() }; work.commit() }
-        var bytes = [UInt8](repeating: 0, count: width * height * 4)
-        t.getBytes(&bytes, bytesPerRow: width * 4, from: MTLRegionMake2D(0, 0, width, height), mipmapLevel: 0)
-        guard let data = CGDataProvider(data: Data(bytes) as CFData) else { return nil }
+        guard let data = CGDataProvider(data: Data(bytes: out.contents(), count: row * height) as CFData) else { return nil }
         let info = CGBitmapInfo(rawValue: CGImageAlphaInfo.noneSkipFirst.rawValue | CGBitmapInfo.byteOrder32Little.rawValue)
-        return CGImage(width: width, height: height, bitsPerComponent: 8, bitsPerPixel: 32, bytesPerRow: width * 4, space: CGColorSpace(name: CGColorSpace.sRGB)!, bitmapInfo: info, provider: data, decode: nil, shouldInterpolate: true, intent: .defaultIntent)
+        return CGImage(width: width, height: height, bitsPerComponent: 8, bitsPerPixel: 32, bytesPerRow: row, space: CGColorSpace(name: CGColorSpace.sRGB)!, bitmapInfo: info, provider: data, decode: nil, shouldInterpolate: true, intent: .defaultIntent)
             .map { UIImage(cgImage: $0, scale: CGFloat(scale), orientation: .up) }
     }
 }

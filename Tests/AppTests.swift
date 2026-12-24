@@ -53,6 +53,7 @@ import Testing
             for (w, h) in [(402, 542), (375, 390), (440, 600)] as [(Float, Float)] { let f = Picture.fit(i, width: w, height: h, zoom: 1.09); #expect(f.x >= 0 && f.y >= 0 && f.x + f.z <= 1.0001 && f.y + f.w <= 1.0001, "\(n)") }
         }
         let stock = try #require(FilmStock.shared); #expect(await stock.load("a-wait") != nil)
+        let cover = try #require(await stock.printed("k-glad", .house, dot: 3, width: 300, height: 401, scale: 2)); #expect(cover.size == CGSize(width: 150, height: 200.5))
     }
     @Test func everyPoseHasAPicture() {
         for p in [Place.arrive, .sky, .street(driver: 0), .street(driver: 1), .street(driver: 2), .ride, .house, .kitchen] { for n in p.pictures { #expect(Picture.all[n] != nil, "\(n)") } }
