@@ -2,7 +2,7 @@ name: App
 on:
   push:
     branches: [ios-app]
-    paths: [App/**, Widget/**, Shared/**, Tests/**, Core/Sources/**, project.yml, ci/pictures.sh, .github/workflows/app.yml]
+    paths: [App/**, Widget/**, Shared/**, Tests/**, Core/Sources/**, project.yml, ci/pictures.sh, ci/sheets.py, .github/workflows/app.yml]
   workflow_dispatch:
 permissions:
   contents: read

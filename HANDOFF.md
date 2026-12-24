@@ -14,7 +14,7 @@ the person in front of them reacts. It remembers what holds and what fades. Swif
 | --- | --- |
 | `design/mockup` | Finished and approved as the look to build. Both scenes play through in a browser, with voices, a microphone, and realistic people who talk and blink |
 | `Core` | Finished for the two scenes and the first conversation: lines, memory, pacing, speech matching, scene rules. 12 tests pass |
-| `App` | Written: arrival, taxi, dinner, first conversation, how it went, situations, Your Nepali, with moving people in Metal and sound made in code. The scene screens are new and not yet looked at on a simulator. The camera hunt (`Lens`) and the filmed rehearsal (`Rehearse`) are tabs too. Siri is written, never tried |
+| `App` | Written: arrival, taxi, dinner, first conversation, how it went, situations, Your Nepali, with moving people in Metal and sound made in code. They build and their tests pass. Nobody has looked at the scene screens on a simulator yet. The camera hunt (`Lens`) and the filmed rehearsal (`Rehearse`) are tabs too. Siri is written, never tried |
 | `design/people` | The pictures and how to make more |
 
 Branches: `ios-app` has everything. `main` has only the README and these notes. `core-check` is a leftover copy.
