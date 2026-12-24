@@ -36,6 +36,7 @@ jobs:
           grep -q 'BEGIN PRIVATE KEY' <<< "$KEY" || { echo "::error::ASC_KEY_P8 isn't the whole .p8 file, with its first and last line."; exit 1; }
           T=$(mktemp -d); trap 'rm -rf "$T"' EXIT
           printf '%s\n' "$KEY" > "$T/key.p8"; unset KEY
+          KEY_FILE="$T/key.p8" python3 ci/appstore.py check
           cat > "$T/options.plist" <<P
           <?xml version="1.0" encoding="UTF-8"?>
           <plist version="1.0"><dict>
@@ -49,5 +50,6 @@ jobs:
           P
           xcodebuild -exportArchive -archivePath "$RUNNER_TEMP/app.xcarchive" -exportPath "$T/out" -exportOptionsPlist "$T/options.plist" \
             -allowProvisioningUpdates -authenticationKeyPath "$T/key.p8" -authenticationKeyID "$KEY_ID" -authenticationKeyIssuerID "$ISSUER_ID" > "$T/log" 2>&1 \
-            || { grep -iE 'error' "$T/log" | sort -u | head -20; exit 1; }
+            || { grep -iE 'error' "$T/log" | sort -u | head -20; grep -rhiE 'errorCode|"detail"|NSLocalizedDescription' "$(sed -n 's/.*bundle at path "\(.*\)".*/\1/p' "$T/log" | head -1)" 2> /dev/null | cut -c1-300 | sort -u | head -12; exit 1; }
           echo "Uploaded build $GITHUB_RUN_NUMBER. Apple takes a few minutes to process it."
+          KEY_FILE="$T/key.p8" python3 ci/appstore.py wait "$GITHUB_RUN_NUMBER"

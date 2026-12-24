@@ -34,6 +34,9 @@ starts it by hand. Builds are marked "TestFlight Internal Only", so they can't r
 | `ASC_KEY_P8` | everything inside the downloaded .p8 file |
 | `APPLE_TEAM_ID` | the team ID, under Membership details |
 
+The run first asks App Store Connect whether the key works and the app and both App IDs are there, and names what's missing.
+After the upload it waits until Apple has processed the build.
+
 Never put any of these in a file, an issue or a chat.
 
 ## Uploading
