@@ -68,7 +68,8 @@ public extension Asking {
         }
         swap(usual.ne, a.ne); swap(usual.ro, a.ro)
         if let en = a.en { swap("older brother", en) }
-        if a.kind == .typed { swap(", \(e)", ", \(a.ne)"); swap("“\(e)”", "“\(a.ne)”"); swap("him \(e)", "him \(a.ne)") }
+        // "brother" in the English becomes "uncle", or the learner's own word
+        if let g = a.kind == .typed ? a.ne : a.en?.split(separator: " ").last.map(String.init) { swap(", \(e)", ", \(g)"); swap("“\(e)”", "“\(g)”"); swap("him \(e)", "him \(g)") }
         return x
     }
 }

@@ -52,6 +52,7 @@ public enum Pose: String, Sendable { case wait, open, away, shrug, lean, call, d
     /// Item (or nil), the line, and how it went. Nil means it was new.
     public internal(set) var said: [(item: Item?, ne: String, how: Answer?)] = []
     unowned let stage: Stage
+    private var asked: Set<String> = []
     var random: () -> Double, last: String?, message = ""
     /// Called after every answer, so nothing is lost if the app closes.
     public var save: (Learner) -> Void = { _ in }
@@ -70,7 +71,8 @@ public enum Pose: String, Sendable { case wait, open, away, shrug, lean, call, d
 
     /// Asked once and remembered. Whoever wasn't sure is asked again the next evening.
     func ask(_ q: Asking) async throws {
-        if let have = learner.terms[q.key], have != Asking.unsure { return }
+        if let have = learner.terms[q.key], have != Asking.unsure || asked.contains(q.key) { return }
+        asked.insert(q.key)
         var x = q; x.ask = learner.family(q.ask)
         let answer = try await stage.ask(x)
         learner.setTerm(q.key, answer); save(learner)

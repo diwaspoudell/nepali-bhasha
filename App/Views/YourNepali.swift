@@ -15,7 +15,7 @@ struct YourNepali: View {
         NavigationStack {
             List {
                 Section { Text(summary) }.listRowBackground(Color.clear)
-                Section("What people are called") { ForEach(Person.allCases, id: \.self) { person($0) } }
+                Section("What people are called") { host; ForEach(Person.allCases, id: \.self) { person($0) } }
                 ForEach(families, id: \.self) { f in
                     Section(content.can[f] ?? f) { ForEach(content.items.filter { $0.family == f && !$0.isListening }) { row($0) } }
                 }
@@ -32,12 +32,18 @@ struct YourNepali: View {
             }
         }
     }
+    private var host: some View {
+        let q = content.host, v = store.learner.terms[q.key]
+        return Button { editing = q } label: {
+            LabeledContent { Text(q.options.first { $0.id == v }?.en ?? "You'll be asked").foregroundStyle(.secondary) } label: { Text("Whose family you visit") }.contentShape(.rect)
+        }.buttonStyle(.plain).accessibilityHint("Change it")
+    }
     /// One person and the word for them. A tap asks again.
     private func person(_ p: Person) -> some View {
         var q = content.asking(p); q.ask = store.learner.family(q.ask)
-        let name = switch p { case .mother: "Your partner's mother"; case .father: "Your partner's father"; case .driver: "A taxi driver" }
+        let name = store.learner.family(p == .driver ? "A taxi driver" : "Your partner's \(p.rawValue)")
         return Button { editing = q } label: {
-            LabeledContent { Text(word(p)).foregroundStyle(.secondary) } label: { Text(store.learner.family(name)) }.contentShape(.rect)
+            LabeledContent { Text(word(p)).foregroundStyle(.secondary) } label: { Text(name) }.contentShape(.rect)
         }.buttonStyle(.plain).accessibilityHint("Change the word")
     }
     private func word(_ p: Person) -> String {

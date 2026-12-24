@@ -9,6 +9,8 @@ final class Dice { var s: Int; init(_ s: Int) { self.s = s }; func roll() -> Dou
 @MainActor final class Bot: Stage {
     let mind: Dice, skill: Double
     var steps: [[String]] = [], fare: () -> Int = { 0 }
+    /// Always types a word of its own.
+    var types = false
     init(_ mind: Dice, skill: Double) { self.mind = mind; self.skill = skill }
     func any(_ n: Int) -> Int { Int(mind.roll() * Double(n)) }
     func says(_ lines: [Line], _ pose: Pose?, hidingLast: Bool) { steps.append(["says"] + lines.map(\.ne)) }
@@ -30,7 +32,7 @@ final class Dice { var s: Int; init(_ s: Int) { self.s = s }; func roll() -> Dou
     func tap(_ label: String, hint: String) { steps.append(["tap", label, hint]) }
     /// Picks, isn't sure, has no word for them, or types a word of their own.
     func ask(_ q: Asking) -> String {
-        let all = q.options.map(\.id) + (q.skip == nil ? [] : ["?"]) + (q.none == nil ? [] : ["-"]) + (q.canType ? ["Sanu Maa", "राजु बुवा"] : []), v = all[any(all.count)]
+        let all = q.options.map(\.id) + (q.skip == nil ? [] : ["?"]) + (q.none == nil ? [] : ["-"]) + (q.canType ? ["Sanu Maa", "राजु बुवा"] : []), v = types && q.canType ? "Sanu Maa" : all[any(all.count)]
         steps.append(["term", q.key, q.ask, q.options.map(\.id).joined(separator: "|"), v]); return v
     }
     func pose(_ p: Pose) {}
@@ -90,6 +92,29 @@ final class Dice { var s: Int; init(_ s: Int) { self.s = s }; func roll() -> Dou
                 #expect(bot.steps.count < 120)
                 for s in bot.steps where s[0] == "make" && !s[1].isEmpty { if s[4] == "0" { #expect(known.contains(s[1]), "asked for \(s[1]) before teaching it") } else { known.insert(s[1]) } }
                 day += Int(d.roll() * 12) + 1
+            }
+        }
+    }
+
+    /// No word for anyone before it was asked, and afterwards only this learner's own. This also covers lines that the scenes write themselves.
+    @Test func usesNoWordForSomeoneBeforeAsking() async throws {
+        for seed in 1...40 {
+            let d = Dice(seed * 6007), bot = Bot(Dice(seed * 15485863 % 2147483647), skill: 0.9); bot.types = seed % 2 == 0
+            var me = Learner(), day = 100
+            if seed % 3 == 0 { me.begin(at: 4, today: day) }
+            for _ in 0..<5 {
+                bot.steps = []
+                let before = me
+                if d.roll() < 0.5 { let t = Taxi(learner: me, today: day, stage: bot, random: d.roll); bot.fare = { t.fare }; try await t.play(); me = t.learner }
+                else { let t = Dinner(learner: me, today: day, stage: bot, random: d.roll); try await t.play(); me = t.learner; #expect(Kin.nepali(in: t.verdict).isSubset(of: Set(Person.allCases.compactMap { me.address($0)?.ne }))) }
+                var asked = Set(Person.allCases.filter { before.terms[$0.rawValue] != nil }.map(\.rawValue))
+                for s in bot.steps {
+                    if s[0] == "term" { asked.insert(s[1]); continue }
+                    let mine = Set(Person.allCases.filter { asked.contains($0.rawValue) }.compactMap { me.address($0)?.ne }.flatMap { Array(Kin.nepali(in: $0)) })
+                    let shown = s[0] == "make" ? s[2] + " " + s[3] + " " + s[5] + " " + s[6] : s.dropFirst().joined(separator: " ")
+                    #expect(Kin.nepali(in: shown).isSubset(of: mine), "\(s)")
+                }
+                day += 2
             }
         }
     }

@@ -739,7 +739,7 @@
  "want": {
   "ask": "Ask how much",
   "soft": "Tell him it's too much",
-  "name": "Call him brother",
+  "name": "Call him by a family word",
   "offer": "Name your price",
   "walk": "Turn and walk away",
   "yes": "Agree and get in",
@@ -821,7 +821,7 @@
     "pugyo"
    ],
    [
-    "दाइ",
+    "",
     "dai"
    ],
    [
@@ -847,7 +847,7 @@
     "lpugyo"
    ],
    [
-    "आमा",
+    "",
     "aama"
    ],
    [
@@ -1288,6 +1288,7 @@
    "key": "driver",
    "ask": "What will you call him?",
    "hint": "A family word warms a stranger up. Which one depends on his age and yours.",
+   "skip": "Not sure yet",
    "none": "No word",
    "canType": true,
    "item": "dai",
@@ -1332,6 +1333,27 @@
      "also": [
       "bhai",
       "bhaai"
+     ]
+    },
+    {
+     "id": "ankal",
+     "ne": "अङ्कल",
+     "ro": "aṅkal",
+     "en": "uncle",
+     "sounds": [
+      [
+       "अङ्",
+       "aṅ"
+      ],
+      [
+       "कल",
+       "kal"
+      ]
+     ],
+     "also": [
+      "uncle",
+      "ankal",
+      "अंकल"
      ]
     }
    ]

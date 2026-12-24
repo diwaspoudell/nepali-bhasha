@@ -23,8 +23,12 @@ A yes covers the one thing it was given for. "Build the app" is not a yes to Tes
 - **For adults.** No cartoons, points, streaks, confetti or cheering. Calm, exact, a little dry.
 - **Teach a word at the moment it's needed**, inside a scene. No flashcards and no briefing pages. Word, then phrase, then
   sentence. The same word is needed again later with less help.
-- **Never assume what the learner calls someone**, or whose family it is. Ask when a line first needs it: likely words to
-  pick, one of their own, and "not sure yet". Use the answer everywhere, and never play a recording with another word.
+- **Never assume what the learner calls someone**, or whose family it is. This holds for every relative and every form of
+  address, in every lesson, screen, widget and Siri answer, now and later. A lesson that needs a word for someone in the
+  learner's life gets a question in `TERMS` (`design/mockup/content.js`) with likely words, one of their own and "not sure
+  yet", asked when a line first needs it. Use the answer everywhere, and never play a recording with another word. Words
+  for strangers, like दाइ for a driver, are taught with others that fit another age or gender. Tests fail on a fixed word;
+  add new words for relatives to `Kin` in `CoreTests.swift`, and never take one out to get a test to pass.
 - **The learner never marks their own answer.** They say the line or build it from its sounds, and that decides what
   happens. Never show a finished Nepali line as a button to tap.
 - **It keeps up with the learner**: slower after misses, faster after easy answers, words return when they'd fade.

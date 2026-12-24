@@ -152,6 +152,7 @@ func fixture(_ name: String) throws -> Data { try Data(contentsOf: Bundle.module
         #expect(me.mine("मिठो छ आमा।") == "मिठो छ ममी।" && me.mine("नमस्ते बुबा।") == "नमस्ते बाबुजी।" && me.mine("महँगो भयो दाइ।") == "महँगो भयो भाइ।")
         #expect(me.mine("namaste āmā.") == "namaste mamī.")
         #expect(me.said(c["dai"]!).en == "younger brother")
+        #expect(learner(["driver": "ankal"]).mine("that's expensive, brother") == "that's expensive, uncle")
     }
     @Test func typedWordsAndNoWord() {
         let own = learner(["mother": "Sunita", "driver": "-"])
@@ -188,6 +189,39 @@ func fixture(_ name: String) throws -> Data { try Data(contentsOf: Bundle.module
         }
         #expect(me.heard(as: "मिठो छ आमा।").count == c.asking(.mother).options.count + 1)
     }
+    /// For every lesson there is and every later one. A relative's word may stand in an item only as a word that gets asked,
+    /// so a new "aunt" or "brother-in-law" needs a question in TERMS first. Anywhere else there can't be one at all.
+    @Test func noLessonHasAFixedWordForSomeone() throws {
+        let asked = Set(c.terms.filter { $0.item != nil }.map(\.usual.ne)), me = learner(["mother": "Xx", "father": "Yy", "driver": "Zz", "host": "friend"])
+        for i in c.items {
+            let texts = [i.ne] + (i.pieces ?? []).map { $0[0] }
+            for t in texts {
+                #expect(Kin.nepali(in: t).isSubset(of: asked), "\(i.id): \(t) has a word nobody asked about")
+                #expect(Kin.nepali(in: me.mine(t)).isEmpty, "\(i.id): \(me.mine(t)) still has it")
+            }
+            if !asked.contains(i.ne) { for t in [i.ask, i.en] { #expect(Kin.english(in: me.mine(t)).isEmpty, "\(i.id): \(me.mine(t))") } }
+        }
+        var rest = c.lines.values.map(\.ne) + c.seat.flatMap { [$0.asked.ne, $0.answer.ne, $0.other.ne] } + c.film + c.phrasebook.map(\.ne) + c.covers.map(\.word)
+        rest += c.things.flatMap { [$0.ne, $0.sentence.ne] } + Sight.all.map(\.ne) + c.buys.map(\.ne)
+        for t in rest { #expect(Kin.nepali(in: t).isEmpty, "\(t)") }
+        for t in c.phrasebook.map(\.en) + c.seat.flatMap({ [$0.asked.en, $0.answer.en] }) + c.covers.flatMap({ [$0.title, $0.line] }) + Array(c.want.values) { #expect(Kin.english(in: t).subtracting(["mother"]).isEmpty, "\(t)") }
+    }
+    /// The app's own texts too: no relative's word in Nepali, and "partner" only where it can turn into "friend".
+    @Test func noScreenHasAFixedWordForSomeone() throws {
+        let root = URL(filePath: #filePath).deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
+        var files = 0
+        for folder in ["App", "Widget", "Shared", "Core/Sources"] {
+            let all = FileManager.default.enumerator(at: root.appending(path: folder), includingPropertiesForKeys: nil)?.compactMap { $0 as? URL } ?? []
+            for f in all where f.pathExtension == "swift" {
+                files += 1
+                for (n, l) in try String(contentsOf: f, encoding: .utf8).split(separator: "\n", omittingEmptySubsequences: false).enumerated() where !l.contains("///") {
+                    if !folder.hasPrefix("Core"), !f.lastPathComponent.hasPrefix("Autopilot") { #expect(Kin.nepali(in: String(l)).isEmpty, "\(f.lastPathComponent):\(n + 1)") }
+                    if l.contains("partner") { #expect(l.contains("family("), "\(f.lastPathComponent):\(n + 1) says partner to everyone") }
+                }
+            }
+        }
+        #expect(files > 20)
+    }
     @Test func aFriendsFamilyIsNotAPartners() {
         #expect(learner(["host": "friend"]).family("What does your partner call their mother?") == "What does your friend call their mother?")
         #expect(learner(["host": "partner"]).family("your partner") == "your partner")
@@ -198,4 +232,14 @@ func fixture(_ name: String) throws -> Data { try Data(contentsOf: Bundle.module
         #expect(back.terms == me.terms && back.address(.father)?.isUnsure == true)
         #expect(try JSONDecoder().decode(Learner.self, from: Data("{}".utf8)).terms.isEmpty)
     }
+}
+
+/// Words for relatives and other forms of address, to catch one that a lesson takes for granted.
+enum Kin {
+    static let words: Set<String> = Set("आमा बुबा बुवा बा बाबा बाबु बाबुजी ममी मुमा माँ माई ड्याडी दाइ दाजु भाइ दिदी बहिनी काका काकी मामा माइजू फुपू फुपाजु ठूलोबुबा ठूलीआमा सानिमा सानोबुबा अङ्कल अंकल आन्टी छोरा छोरी श्रीमान श्रीमती लोग्ने स्वास्नी ससुरा सासु सम्धी सम्धिनी भाउजू देवर नन्द जेठान ज्वाइँ बुहारी भतिजा भतिजी भान्जा भान्जी नाति नातिनी हजुरआमा हजुरबुबा सर मिस म्याडम".split(separator: " ").map(String.init))
+    static let glosses: Set<String> = ["mother", "father", "mom", "mum", "dad", "brother", "sister", "uncle", "aunt", "auntie", "son", "daughter", "husband", "wife", "partner", "sir", "madam", "grandmother", "grandfather", "cousin"]
+    static func nepali(in t: String) -> Set<String> {
+        words.intersection(t.unicodeScalars.split { !((0x0900...0x0963).contains($0.value) || (0x0970...0x097F).contains($0.value)) }.map { String(Substring($0)) })
+    }
+    static func english(in t: String) -> Set<String> { glosses.intersection(t.lowercased().split { !$0.isLetter }.map(String.init)) }
 }
