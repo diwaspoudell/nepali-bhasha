@@ -17,14 +17,9 @@ struct YourNepali: View {
             List {
                 Section { Text(summary) }.listRowBackground(Color.clear)
                 Section("What you call people") {
-                    ForEach([("mother", "Your partner's mother"), ("father", "Your partner's father"), ("driver", "A taxi driver")], id: \.0) { key, label in
-                        Menu {
-                            ForEach(AddressTerm.options[key] ?? [], id: \.self) { o in Button(o) { store.change { $0.setTerm(key, o) } } }
-                            Button("Type my own…") { typed = ""; editing = key }
-                        } label: {
-                            LabeledContent(label) { Text(store.learner.terms[key] ?? "Not asked yet").foregroundStyle(.secondary) }
-                        }
-                    }
+                    termRow("mother", "Your partner's mother")
+                    termRow("father", "Your partner's father")
+                    termRow("driver", "A taxi driver")
                 }
                 ForEach(families, id: \.self) { f in
                     Section(content.can[f] ?? f) {
@@ -51,6 +46,14 @@ struct YourNepali: View {
         }
     }
     /// A phrasebook line with the learner's own terms in it.
+    private func termRow(_ key: String, _ label: String) -> some View {
+        Menu {
+            ForEach(AddressTerm.options[key] ?? [], id: \.self) { o in Button(o) { store.change { $0.setTerm(key, o) } } }
+            Button("Type my own…") { typed = ""; editing = key }
+        } label: {
+            LabeledContent(label) { Text(store.learner.terms[key] ?? "Not asked yet").foregroundStyle(.secondary) }
+        }
+    }
     private func shownLine(_ l: PhrasebookLine) -> Line {
         var out = l.line
         for key in ["mother", "driver"] where store.learner.terms[key] != nil { out = AddressTerm(store.learner.terms[key]!).adapt(out, for: key) }
