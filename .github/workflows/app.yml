@@ -2,7 +2,7 @@ name: App
 on:
   push:
     branches: [ios-app]
-    paths: [App/**, Tests/**, Core/Sources/**, project.yml, .github/workflows/app.yml]
+    paths: [App/**, Tests/**, Core/Sources/**, project.yml, ci/pictures.sh, .github/workflows/app.yml]
   workflow_dispatch:
 permissions:
   contents: read
@@ -16,7 +16,7 @@ jobs:
       matrix:
         os: [macos-26, macos-15]
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 30
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
       - name: Make the project
@@ -41,7 +41,4 @@ jobs:
           grep -aE "✘|✔|Test run with|error:|Fatal" test.log | sort -u | head -90; exit $S
       - name: Pictures
         if: always()
-        run: |
-          APP=$(find build -name NepaliBhasha.app -path '*simulator*' | head -1); xcrun simctl install "$UDID" "$APP"; xcrun simctl launch "$UDID" com.diwaspoudel.nepalibhasha; sleep 6
-          xcrun simctl io "$UDID" screenshot --type=jpeg shot.jpg > /dev/null 2>&1; sips -Z 900 shot.jpg > /dev/null
-          echo SHEET-BEGIN a; base64 -i shot.jpg | fold -w 180 | sed 's/^/B64 /'; echo SHEET-END
+        run: bash ci/pictures.sh "$(find build -name NepaliBhasha.app -path '*simulator*' | head -1)"

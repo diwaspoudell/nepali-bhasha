@@ -28,7 +28,7 @@ import Foundation
 
     public func play() async throws { try await bargain(); try await ride() }
 
-    func bargain() async throws {
+    public func bargain() async throws {
         while !isOver {
             if phase == .asking {
                 fare = 0; stage.pose(.wait); stage.changed(); try await stage.pause(0.7)
@@ -157,7 +157,7 @@ import Foundation
         else { try await stage.tap("Try the next taxi", hint: hint(driver > 0 ? "One driver left." : "He's gone. Two left.")); driver += 1; newDriver() }
     }
 
-    func ride() async throws {
+    public func ride() async throws {
         try await repair("Lights go by. "); try await says(l("here"))
         learner.finish("taxi", good: isGood, fare: fare, tonight: tonight, misses: said.filter { $0.how == .missed }.count, today: today, in: content); save(learner)
     }

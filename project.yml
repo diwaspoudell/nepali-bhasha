@@ -29,6 +29,7 @@ targets:
         UILaunchScreen: { UIColorName: Night }
         UIUserInterfaceStyle: Dark
         UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        UIAppFonts: [TiroDevanagariHindi-Regular.ttf]
         NSMicrophoneUsageDescription: Hears you say a Nepali line, on this iPhone, to work out which line it was.
         NSCameraUsageDescription: Names things around you in Nepali and films your rehearsals. Pictures and clips stay on this iPhone.
     settings:

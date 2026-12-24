@@ -34,8 +34,8 @@ struct YourNepali: View {
     }
     private var families: [String] { content.items.map(\.family).reduce(into: []) { if !$0.contains($1), content.can[$1] != nil, $1 != "ear" { $0.append($1) } } }
     private var summary: String {
-        let parts = zip(Item.Level.allCases, ["word", "phrase", "sentence"]).compactMap { l, n in let k = store.learner.owned(l); return k == 0 ? nil : "\(k) \(n)\(k == 1 ? "" : "s")" }
-        return parts.isEmpty ? "Nothing yet. That changes tonight." : "You can say \(parts.formatted(.list(type: .and)))."
+        let t = store.learner.tally
+        return t.isEmpty ? "Nothing yet. That changes tonight." : "You can say \(t)."
     }
     private func state(_ i: Item) -> String {
         guard let m = store.learner.memory[i.id] else { return i.level == .word ? "" : "Next step" }

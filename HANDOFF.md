@@ -14,7 +14,7 @@ the person in front of them reacts. It remembers what holds and what fades. Swif
 | --- | --- |
 | `design/mockup` | Finished and approved as the look to build. Both scenes play through in a browser, with voices, a microphone, and realistic people who talk and blink |
 | `Core` | Finished for the two scenes and the first conversation: lines, memory, pacing, speech matching, scene rules. 12 tests pass |
-| `App` | Opens on a plain page, Your Nepali. Written: saving, player, microphone, camera, naming things, Siri. **No scene screens yet** |
+| `App` | Written: arrival, taxi, dinner, first conversation, how it went, situations, Your Nepali, with moving people in Metal and sound made in code. The scene screens are new and not yet looked at on a simulator. Also written, not on screen yet: camera, naming things, Siri |
 | `design/people` | The pictures and how to make more |
 
 Branches: `ios-app` has everything. `main` has only the README and these notes. `core-check` is a leftover copy.
@@ -23,12 +23,15 @@ Branches: `ios-app` has everything. `main` has only the README and these notes. 
 
 The taxi and dinner as native screens. The owner has approved building them with the people from the mockup.
 
-- `Core/Scene.swift` has the protocol `Stage`. The screen implements it, and `Taxi`, `Dinner` and `Seat` drive it:
-  `says`, `make`, `pick`, `choose`, `tap`, `pose`, `changed`, `pause`. To leave a scene, cancel its task.
-- The moving picture is `design/mockup/film.js` (WebGL). The app needs the same thing in Metal: a print in two inks that
-  turns into the photo, a crossfade between poses, slight depth, breathing, blinking, a mouth that follows the voice's
-  loudness, rain and steam. Each picture carries a strip below it with the mouth, eyes and depth map.
-- Layout, texts and timing: `design/mockup/app.js` and `style.css`.
+- `App/Scenes/Play.swift` is the `Stage` that `Taxi`, `Dinner` and `Seat` in `Core` drive. `Night.swift` runs one evening.
+  To leave a scene, cancel its task. `SceneScreen.swift` draws it. `NepaliBhashaApp.swift` decides which screen shows.
+- `App/Film` is the moving picture, the Metal twin of `design/mockup/film.js`: a print in two inks turns into a photo,
+  poses crossfade, eyes blink, the mouth follows the voice. Change both together.
+- `node tools/pictures.mjs` copies the pictures from the mockup into `App/Resources/Film`.
+- `App/Services/Autopilot.swift` (debug builds only) plays the app by itself, and `ci/pictures.sh` photographs it.
+- Texts, layout and timing follow `design/mockup/app.js` and `style.css`.
+
+Next: compile, look at every screen, then the camera page, rehearsal video, Siri and a widget.
 
 ## Build and test
 
@@ -40,8 +43,8 @@ The taxi and dinner as native screens. The owner has approved building them with
 - **After changing lines or rules in the mockup**: `node tools/export.mjs`. It copies lines, voices and test cases into
   `Core`. It finds code in `app.js` by marker comments, so keep those.
 - **GitHub Actions**: `Core` and `Mockup` run in a minute or two. `App` needs a Mac runner, and those are often full: a
-  job that waits 15 minutes is dropped. Run it again. It tries macos-26 and macos-15, and one is enough. Its log holds a
-  screenshot as base64 between `SHEET-BEGIN` and `SHEET-END`.
+  job that waits 15 minutes is dropped. Run it again. It tries macos-26 and macos-15, and one is enough. Its log holds
+  contact sheets as base64 between `SHEET-BEGIN` and `SHEET-END`.
 - The Mac compiler is stricter than Linux: split long sums, and Siri's phrases need one plain `let` per line.
 
 ## Decided so far

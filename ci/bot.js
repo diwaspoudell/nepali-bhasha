@@ -14,7 +14,7 @@ window.makeBot = (kind, seed = 1) => {
     if (U.m == "choose") { const f = U.rows.map(x => x.f); let k = T.k == "dinner" ? "stop" : T.fare <= T.floor + 50 || T.pat < 2 ? "yes" : f.includes("name") && T.pat < 3 ? "name" : T.soft < 1 ? "soft" : f.includes("walk") ? "walk" : f.includes("offer") && T.used.filter(x => x == "offer").length < 2 ? "offer" : f.includes("soft") && T.pat > 2 ? "soft" : "yes"; if (!f.includes(k)) k = f.at(-1); return tap(all("[data-opt]")[f.indexOf(k)], `${n}choose [${U.rows.map(x => x.label + (x.note ? "*" : "")).join(" / ")}] ${k}`); }
     if (U.m == "make") {
       if (U.done || U.busy) return ""; if (!U.build) return tap(q("[data-a=usebuild]"), "build instead"); if (q("[data-a=hide]")) return tap(q("[data-a=hide]"), `${n}NEW ${U.t.ne} “${U.t.en}” ${U.hint || ""}`);
-      const at = U.used.length + (U.t.lead ? 1 : 0), want = U.t.tiles[at][0], i = U.order.findIndex((x, j) => x[0] == want && !U.used.includes(j)); if (i < 0) throw Error("no tile " + want + " for " + U.t.ne);
+      const at = U.used.length, want = U.t.tiles[at][0], i = U.order.findIndex((x, j) => x[0] == want && !U.used.includes(j)); if (i < 0) throw Error("no tile " + want + " for " + U.t.ne);
       if (!U.used.length && plan != U) { plan = U; slip = hit() ? 0 : 1 + (rnd() < .5); } if (slip > 0 && U.tries < 3) { slip--; const w = U.order.findIndex((x, j) => x[0] != want && !U.used.includes(j)); if (w >= 0) return tap(q(`[data-tile="${w}"]`), `${n}${U.t.cue || U.t.ne}: slips`); }
       return tap(q(`[data-tile="${i}"]`), at + 1 == U.t.tiles.length ? `${n}${U.t.id || "-"} ${U.t.cue || ""}: ${U.t.ne} (${U.tries} misses)` : "");
     } return "";

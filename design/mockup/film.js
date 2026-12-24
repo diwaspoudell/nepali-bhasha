@@ -14,7 +14,7 @@ const Film = (() => {
     vec2 u=f.xy+p*f.zw; float z=depth(T,u,s,d); // near things move more, so the picture has room in it
     vec2 sway=vec2(sin(t*.31)*.0052+sin(t*.83)*.0014,cos(t*.27)*.0032); u+=sway*(z-.45); float body=smoothstep(.45,.8,z); u.y+=body*.0021*sin(t*1.45)*(1.-u.y)*fx.w; u.x+=body*.0016*sin(t*.61+1.)*fx.w; u=clamp(u,.002,.998);
     vec3 c=texture2D(T,u*s.zw*s.xy).rgb; c=part(T,c,u,s,e,q,lid); return part(T,c,u,s,m,o,mouth); }
-  float rain(vec2 p,float s,float v){p.x+=p.y*.06;vec2 g=vec2(p.x*s,p.y*s*.09+t*v);vec2 i=floor(g);float r=hash(i);vec2 f=fract(g);return step(.90,r)*smoothstep(.09,.0,abs(f.x-.2-.6*fract(r*17.)))*smoothstep(0.,.3,f.y)*smoothstep(1.,.55,f.y);}
+  float rain(vec2 p,float s,float v){p.x+=p.y*.06;vec2 g=vec2(p.x*s,p.y*s*.09-t*v);vec2 i=floor(g);float r=hash(i);vec2 f=fract(g);return step(.90,r)*smoothstep(.09,.0,abs(f.x-.2-.6*fract(r*17.)))*smoothstep(0.,.3,f.y)*smoothstep(1.,.55,f.y);}
   void main(){ vec2 p=vec2(v.x,1.-v.y);
     vec3 c=look(A,p,fa,sa,ma,oa,ea,qa,da,k.y*(1.-k.x),k.z); if(k.x>0.)c=mix(c,look(B,p,fb,sb,mb,ob,eb,qb,db,k.y*k.x,k.z),k.x);
     float asp=R.x/R.y; vec2 w=vec2(p.x*asp,p.y);

@@ -16,7 +16,7 @@ import Foundation
 
     private func warm(_ n: Int, _ text: String) { warmth += n; look = text; stage.changed() }
 
-    func eat() async throws {
+    public func eat() async throws {
         try await stage.tap("Knock", hint: "Your partner's mother has been cooking since four.")
         let paid = learner.evenings.last { $0.scene == "taxi" && $0.fare > 0 }?.fare, slow = learner.pace == .slow
         let plan: [Beat] = [.greet, .well, .rice, .food] + (paid != nil && !slow ? [.paid] : []) + [.rice] + (slow ? [] : [.tasty]) + [.rice]
@@ -79,7 +79,7 @@ import Foundation
     }
     private func fill() async throws { stage.pose(.serve); try await stage.pause(1.1); helpings = min(4, helpings + 1); stage.changed(); try await stage.pause(1.2) }
 
-    func walkHome() async throws {
+    public func walkHome() async throws {
         try await repair("On the walk home. ")
         learner.finish("dinner", good: isFamily, tonight: tonight, misses: said.filter { $0.how == .missed }.count, today: today, in: content); save(learner)
     }

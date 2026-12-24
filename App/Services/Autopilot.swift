@@ -1,0 +1,67 @@
+import NepaliCore
+import SwiftUI
+
+#if DEBUG
+/// Plays the app by itself so that every screen can be photographed. Set BOT to quick, some or slow, SCENE to where it
+/// starts, and SHOTS to a folder on the Mac. It asks for a picture by writing a file there, and waits until it's gone.
+@MainActor enum Autopilot {
+    private static let env = ProcessInfo.processInfo.environment
+    private static var kind: String? { env["BOT"] }
+    private static var number = 0, slips = 0, go: (String) -> Void = { _ in }
+
+    static func start(_ store: Store, go g: @escaping (String) -> Void) {
+        guard kind != nil else { return }
+        go = g; Player.shared.isSilent = env["LIVE"] == nil
+        Task {
+            await photo("open"); if env["HOME_FIRST"] != nil { go("home"); await rest(1.5); await photo("home") }
+            go(env["SCENE"] ?? "taxi")
+        }
+    }
+    static func play(_ n: Night) {
+        guard kind != nil else { return }
+        n.play.isFast = env["LIVE"] == nil
+        Task {
+            var last = ""; let began = Date.now
+            while !n.isOver, Date.now.timeIntervalSince(began) < 150 {
+                await rest(0.12); let now = name(n.play)
+                guard !now.isEmpty else { last = ""; continue }
+                if now != last { last = now; await rest(0.45); if name(n.play) == now { await photo(n.scene + "-" + now) } }
+                act(n)
+            }
+            guard n.scene != "seat" else { return }
+            await rest(1.6); await photo("after"); go("home"); await rest(1.2); await photo("home"); try? Data().write(to: folder.appending(path: "finished"))
+        }
+    }
+    private static func name(_ p: Play) -> String {
+        switch p.panel {
+        case .none: ""
+        case .tap: "tap"; case .numbers: "numbers"; case .words: "words"; case .choose: "choose"
+        case .make(let m): m.isDone || m.isBusy ? "" : "make" + (m.isShown ? "-shown" : "") + (m.isBuilding ? "-build" : "-speak") + (m.trouble == nil ? "" : "-trouble")
+        }
+    }
+    private static func act(_ n: Night) {
+        let p = n.play; slips += 1; let right = kind == "quick" || (kind == "slow" ? slips % 2 == 0 : slips % 5 != 0)
+        switch p.panel {
+        case .none: break
+        case .tap: p.settle(0)
+        case .numbers(_, let o, _): if case .taxi(let t) = n.run, let i = o.firstIndex(of: t.fare) { p.settle(right ? i : (i + 1) % o.count) } else { p.settle(o.count / 2) }
+        case .words(_, let o, _): let i = Content.shared.seat.first { $0.asked == p.caption?.lines.first }.flatMap { q in o.firstIndex(of: q.asked.en) } ?? 0; p.settle(i)
+        case .choose(let o): if case .taxi(let t) = n.run, t.patience < 2 || t.fare <= t.floor + 50 { p.settle(o.count - 1) } else { p.settle(number % max(1, o.count - 1)) }
+        case .make(let m):
+            if !m.isBuilding { m.isBuilding = true; p.prefersBuilding = true }
+            else if m.isShown, m.prompt.isNew { m.isShown = false }
+            else if m.used.isEmpty, !right, m.misses < 3, let w = m.order.indices.first(where: { m.order[$0][0] != m.next?[0] }) { p.place(w, m) }
+            else if let next = m.next, let i = m.order.indices.first(where: { m.order[$0][0] == next[0] && !m.used.contains($0) }) { p.place(i, m) }
+        }
+    }
+    private static var folder: URL { URL(filePath: env["SHOTS"] ?? NSTemporaryDirectory(), directoryHint: .isDirectory) }
+    private static func photo(_ s: String) async {
+        guard env["SHOTS"] != nil, number < Int(env["MOST"] ?? "30")! || s == "after" || s == "home" else { return }
+        number += 1; let f = folder.appending(path: "want-\(String(format: "%02d", number))-\(s)"); try? Data().write(to: f)
+        for _ in 0..<80 where FileManager.default.fileExists(atPath: f.path) { await rest(0.1) }
+    }
+    private static func rest(_ s: Double) async { try? await Task.sleep(for: .seconds(s)) }
+}
+#else
+@MainActor enum Autopilot { static func start(_: Store, go: (String) -> Void) {}; static func play(_: Night) {} }
+#endif
