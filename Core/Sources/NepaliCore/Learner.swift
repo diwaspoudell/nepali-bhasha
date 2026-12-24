@@ -25,8 +25,8 @@ public struct Evening: Codable, Hashable, Sendable {
 
 /// What has happened so far in the scene being played.
 public struct Tonight: Hashable, Sendable {
-    public var met: [String] = [], slipped: Set<String> = []
-    public init() {}
+    public var scene: String, met: [String] = [], slipped: Set<String> = []
+    public init(_ scene: String) { self.scene = scene }
 }
 
 /// Everything the app remembers about one person, and every decision that follows from it.
@@ -86,6 +86,12 @@ public struct Learner: Codable, Sendable {
         }
     }
 
+    /// A fare caught by ear, or not. The first one only shows how it goes.
+    mutating func listened(_ right: Bool, first: Bool, today: Int, in c: Content) {
+        guard let i = c.items.first(where: \.isListening) else { return }
+        if first { grade(i, .helped, floor: 1, asked: false, today: today, in: c) } else { grade(i, right ? .easy : .missed, floor: right ? 2 : 0, asked: true, today: today, in: c) }
+    }
+
     /// `floor` is how strong the answer alone shows the item to be.
     mutating func grade(_ item: Item, _ a: Answer, floor: Int, asked: Bool, today: Int, in c: Content) {
         var m = memory[item.id] ?? Memory(metOn: today)
@@ -141,7 +147,7 @@ public struct Learner: Codable, Sendable {
 
     /// Which version of a line to ask for: the longest that holds, the next one up when it's time, a smaller one after a miss.
     public func pick(_ family: String, tonight: Tonight?, in c: Content = .shared) -> Item? {
-        let all = c.items.filter { $0.family == family && !$0.isListening }.sorted { $0.level < $1.level }
+        let all = c.items.filter { $0.family == family && !$0.isListening && (tonight == nil || $0.scene == tonight!.scene) }.sorted { $0.level < $1.level }
         let have = all.filter { strength($0.id) > 0 }, up = all.first { strength($0.id) == 0 }
         guard let top = have.last else { return up.flatMap { mayMeet($0, tonight: tonight, in: c) ? $0 : nil } }
         if tonight?.slipped.contains(top.id) == true, have.count > 1 { return have[have.count - 2] }

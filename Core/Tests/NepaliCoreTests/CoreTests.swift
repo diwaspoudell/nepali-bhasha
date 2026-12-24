@@ -54,7 +54,7 @@ func fixture(_ name: String) throws -> Data { try Data(contentsOf: Bundle.module
                 let at: Comment = "learner \(t), step \(i): \(s.op) \(s.id ?? "") \(s.g ?? -1)", e = s.expect; steps += 1
                 switch s.op {
                 case "guess": me.begin(at: s.n!, today: today)
-                case "evening": try #require(me.plan().scene == e!.plan!, at); tonight = Tonight()
+                case "evening": try #require(me.plan().scene == e!.plan!, at); tonight = Tonight(e!.plan!)
                 case "answer":
                     me.answer(c[s.id!]!, Answer(rawValue: s.g!)!, today: today, tonight: &tonight!)
                     try #require(f.ids.map { String(me.strength($0)) }.joined() == e!.s!, at)
@@ -77,20 +77,20 @@ func fixture(_ name: String) throws -> Data { try Data(contentsOf: Bundle.module
     }
 
     @Test func anUpdateKeepsEverythingAndAddsAfterIt() throws {
-        var me = Learner(), night = Tonight(); let c = Content.shared
+        var me = Learner(), night = Tonight("taxi"); let c = Content.shared
         for id in ["kati", "mahango", "dai"] { me.answer(c[id]!, .easy, today: 100, tonight: &night); me.answer(c[id]!, .easy, today: 100, tonight: &night) }
         me.finish("taxi", good: true, tonight: night, today: 100)
         var bigger = c
         bigger.items.insert(Item(id: "bista", scene: "taxi", family: "slow", level: .word, ne: "बिस्तारै", ro: "bistārai", en: "slowly", ask: "Ask them to slow down", need: ["kati"]), at: 0)
         #expect(["kati", "mahango", "dai"].allSatisfy { me.strength($0) == 2 })
-        #expect(me.pick("slow", tonight: Tonight(), in: bigger)?.id == "bista")
+        #expect(me.pick("slow", tonight: Tonight("taxi"), in: bigger)?.id == "bista")
         #expect(me.owned(.word, in: bigger) == me.owned(.word))
         let old = #"{"memory":{"kati":{"strength":4,"misses":0,"times":5,"due":120,"from":3,"guessed":false}},"gone":true}"#
         #expect(try JSONDecoder().decode(Learner.self, from: Data(old.utf8)).strength("kati") == 4)
     }
 
     @Test func twoPhonesKeepTheBestOfBoth() {
-        var a = Learner(), night = Tonight(); let c = Content.shared
+        var a = Learner(), night = Tonight("taxi"); let c = Content.shared
         a.answer(c["kati"]!, .easy, today: 10, tonight: &night); var b = a
         a.answer(c["kati"]!, .easy, today: 11, tonight: &night); a.finish("taxi", good: true, tonight: night, today: 11)
         b.answer(c["aama"]!, .easy, today: 12, tonight: &night); b.finish("dinner", good: true, tonight: night, today: 12)

@@ -1,0 +1,91 @@
+import Foundation
+import Testing
+@testable import NepaliCore
+
+/// The same small random numbers as tools/export.mjs, so both sides roll the same dice.
+final class Dice { var s: Int; init(_ s: Int) { self.s = s }; func roll() -> Double { s = s * 48271 % 2147483647; return Double(s) / 2147483647 } }
+
+/// Plays a scene the way the invented learners in tools/export.mjs do, and writes down everything that happens.
+@MainActor final class Bot: Stage {
+    let mind: Dice, skill: Double
+    var steps: [[String]] = [], fare: () -> Int = { 0 }
+    init(_ mind: Dice, skill: Double) { self.mind = mind; self.skill = skill }
+    func any(_ n: Int) -> Int { Int(mind.roll() * Double(n)) }
+    func says(_ lines: [Line], _ pose: Pose?, hidingLast: Bool) { steps.append(["says"] + lines.map(\.ne)) }
+    func make(_ p: Prompt) -> Said {
+        let r = mind.roll(), g: Answer = p.isNew ? .helped : r < skill ? .easy : r < skill + (1 - skill) / 2 ? .helped : .missed
+        let other = !p.others.isEmpty && !p.isNew && mind.roll() < 0.07 ? p.others[any(p.others.count)] : nil
+        steps.append(["make", p.item?.id ?? "", p.line.ne, p.cue, p.isNew ? "1" : "0", p.hint, p.newPieces.map { $0[0] }.joined(separator: "|"), p.tiles.map { $0[0] }.joined(separator: "|"), p.lead ?? "", p.others.map(\.id).joined(separator: ","), "\(g.rawValue)", other?.id ?? ""])
+        return Said(g, instead: other)
+    }
+    func pick(_ q: String, _ o: [Int], hint: String) -> Int {
+        let i = q == "How much will you pay?" ? any(o.count) : mind.roll() < skill + 0.1 ? o.firstIndex(of: fare())! : any(o.count)
+        steps.append(["pick", q, o.map(String.init).joined(separator: "|"), hint, "\(i)"]); return i
+    }
+    func pick(_ q: String, _ o: [String], hint: String) -> Int {
+        let asked = Content.shared.seat.first { $0.asked.ne == steps.last![1] }!.asked.en, i = mind.roll() < skill + 0.1 ? o.firstIndex(of: asked)! : any(o.count)
+        steps.append(["pick", q, o.joined(separator: "|"), hint, "\(i)"]); return i
+    }
+    func choose(_ o: [Choice]) -> Int { let i = any(o.count); steps.append(["choose", o.map { $0.label + "/" + $0.note }.joined(separator: "|"), "\(i)"]); return i }
+    func tap(_ label: String, hint: String) { steps.append(["tap", label, hint]) }
+    func pose(_ p: Pose) {}
+    func changed() {}
+    func pause(_ seconds: Double) {}
+}
+
+@MainActor @Suite struct SceneTests {
+    struct Play: Decodable {
+        struct Cell: Decodable { var s: String; init(from d: Decoder) throws { let c = try d.singleValueContainer(); s = try (try? c.decode(Int.self)).map(String.init) ?? c.decode(String.self) } }
+        struct Night: Decodable { var scene: String, steps: [[Cell]], state: String, day: Int?, end: [Int]?, level: Int? }
+        var seed: Int, evenings: [Night]
+    }
+
+    /// Sixteen invented learners, up to seven evenings each: every line, question, choice and price has to come in the same order.
+    @Test func playsOutLikeTheMockup() async throws {
+        let c = Content.shared, plays = try JSONDecoder().decode([Play].self, from: fixture("scenes.json"))
+        for p in plays {
+            let n = p.seed / 104729, inside = Dice(p.seed), bot = Bot(Dice(n * 7919), skill: [0.95, 0.55, 0.8, 0.25][n % 4])
+            var me = Learner()
+            for (v, e) in p.evenings.enumerated() {
+                bot.steps = []
+                var end: [Int] = []
+                switch e.scene {
+                case "seat":
+                    let level = try await Seat(stage: bot, random: inside.roll).play()
+                    #expect(level == e.level); me.begin(at: level, today: 20000)
+                case "taxi":
+                    #expect(me.plan().scene == "taxi")
+                    let t = Taxi(learner: me, today: e.day!, stage: bot, random: inside.roll); bot.fare = { t.fare }
+                    try await t.play(); me = t.learner; end = [t.fare, t.floor, t.driver, t.lost ? 1 : 0]
+                    #expect(!t.verdict.isEmpty)
+                default:
+                    #expect(me.plan().scene == "dinner")
+                    let d = Dinner(learner: me, today: e.day!, stage: bot, random: inside.roll)
+                    try await d.play(); me = d.learner; end = [d.warmth, d.helpings, d.isFamily ? 1 : 0]
+                }
+                for (i, s) in e.steps.enumerated() {
+                    let want = s.map(\.s), got = i < bot.steps.count ? bot.steps[i] : []
+                    if want != got { Issue.record("learner \(n), evening \(v) (\(e.scene)), step \(i)\n wanted \(want)\n got    \(got)"); return }
+                }
+                try #require(bot.steps.count == e.steps.count); if let w = e.end { try #require(end == w) }
+                try #require(c.items.map { String(me.strength($0.id)) }.joined() == e.state)
+            }
+        }
+    }
+
+    /// Whatever someone answers, a scene has to end, never crash, and never ask from memory for a line nobody taught.
+    @Test func neverGetsStuck() async throws {
+        for seed in 1...150 {
+            let d = Dice(seed * 7907), bot = Bot(Dice(seed * 15485863 % 2147483647), skill: [0.0, 0.2, 0.5, 0.9, 1][seed % 5]); var me = Learner(), day = 100
+            if seed % 3 == 0 { me.begin(at: seed % 6, today: day) }
+            for _ in 0..<8 {
+                bot.steps = []; var known = Set(Content.shared.items.map(\.id).filter { me.strength($0) > 0 })
+                if d.roll() < 0.5 { let t = Taxi(learner: me, today: day, stage: bot, random: d.roll); bot.fare = { t.fare }; try await t.play(); me = t.learner; #expect(t.fare >= 400 && t.fare <= 1000 && (t.lost || t.fare >= t.floor)) }
+                else { let t = Dinner(learner: me, today: day, stage: bot, random: d.roll); try await t.play(); me = t.learner; #expect((1...4).contains(t.helpings)) }
+                #expect(bot.steps.count < 120)
+                for s in bot.steps where s[0] == "make" && !s[1].isEmpty { if s[4] == "0" { #expect(known.contains(s[1]), "asked for \(s[1]) before teaching it") } else { known.insert(s[1]) } }
+                day += Int(d.roll() * 12) + 1
+            }
+        }
+    }
+}

@@ -6,7 +6,7 @@ import Testing
 @MainActor @Suite struct AppTests {
     @Test func remembersAcrossLaunches() throws {
         let f = URL.temporaryDirectory.appending(path: "\(UUID()).json"), c = Content.shared
-        var night = Tonight(); let a = Store(file: f)
+        var night = Tonight("taxi"); let a = Store(file: f)
         a.change { me in for id in ["kati", "mahango"] { me.answer(c[id]!, .easy, today: 100, tonight: &night) }; me.finish("taxi", good: true, tonight: night, today: 100) }
         a.remember([[Double](repeating: 0.5, count: 13)], saying: "कति?")
         let b = Store(file: f)

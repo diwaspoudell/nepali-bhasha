@@ -43,8 +43,8 @@ const met = () => T?.met || [], mayMeet = id => { const i = ITEMS[id], p = pace(
   return i.need.filter(x => x != "fares").every(x => st(x) >= (i.lv == 2 ? 3 : i.lv ? 2 : 1) - (i.lv && p > 0)) && shaky < (p < 0 ? 1 : p ? 5 : 3) && met().length < (p < 0 ? 4 : p ? 11 : 6) && (i.lv < 2 || ((p > 0 || (S.log.length && p == 0)) && met().filter(x => ITEMS[x].lv == 2).length < leap())); };
 // which version of a line to ask for: the longest one that holds, the next one up when it's time, a smaller one after a miss
 function pick(fam) {
-  const L = ids(i => i.fam == fam && !i.fares).sort((a, b) => ITEMS[a].lv - ITEMS[b].lv), have = L.filter(st), top = have.at(-1), up = L.find(id => !st(id));
-  if (!top) return mayMeet(up) ? up : null; if (T?.slip[top] && have.length > 1) return have.at(-2);
+  const L = ids(i => i.fam == fam && !i.fares && (!T?.k || i.sit == T.k)).sort((a, b) => ITEMS[a].lv - ITEMS[b].lv), have = L.filter(st), top = have.at(-1), up = L.find(id => !st(id));
+  if (!top) return up && mayMeet(up) ? up : null; if (T?.slip[top] && have.length > 1) return have.at(-2);
   return up && ITEMS[up].lv > ITEMS[top].lv && st(top) > 1 && mayMeet(up) && (pace() > 0 || !T?.met.includes(top)) ? up : top;
 }
 const meet = id => { if (T) { T.met.push(id); } };
@@ -177,14 +177,14 @@ const lower = n => { const was = T.fare; T.fare = Math.max(T.floor, Math.min(T.f
 async function taxi(A) {
   while (!T.end) {
     if (T.phase == "where") { T.fare = 0; Pic.to("street", { pose: "wait", who: T.drv, u: { car: [-.75, 2.200, 1, 1] } }, 1); hud(); cap(null); U = { m: "wait" }; ui(); await A(wait(700)); await A(says(TAXI.open, "open"));
-      const id = pick("ask"), firstEver = !st("kati"), r = await A(line(id, { hint: firstEver ? "You have 1,000 rupees. You need one word." : T.drv ? "A new driver. Start again." : "" })); if (r.as) { await A(says(WHAT, "lean")); continue; }
+      const id = pick("ask") || "kati", firstEver = !st("kati"), r = await A(line(id, { hint: firstEver ? "You have 1,000 rupees. You need one word." : T.drv ? "A new driver. Start again." : "" })); if (r.as) { await A(says(WHAT, "lean")); continue; }
       T.used.push("ask"); T.first = T.fare = (r.lv ? 800 : 900) + (T.hard ? 100 : 0) - 50 * (T.drv == 1); T.top ||= T.first; await A(price_(A)); continue; }
     if (T.pat < 1) { await A(gone(A)); continue; }
     // what makes sense now, and which of it you can say
     T.turns++; const can = { soft: T.soft < 4 && pick("soft"), name: !T.named && T.soft && pick("name") == "dai" && "dai", offer: T.soft && pick("offer"), walk: !T.walked && T.soft && pick("walk"), yes: st("huncha") || T.soft ? "huncha" : null }, own = ["soft", "offer", "walk"].filter(f => can[f] && st(can[f]) > 1), novice = own.length < 2 && !S.log.length;
     let f, hint = "";
     if (novice) { // the first evening: one move at a time, and the same words come round again with the next driver
-      const quick = pace() > 0, enough = T.turns > (quick ? 9 : T.drv < 2 ? 2 + T.drv * 2 : 7); if (enough && T.drv < 2 && !quick) { await A(taken(A)); continue; }
+      const quick = pace() > 0, enough = T.turns > (quick ? 9 : T.drv < 2 ? 2 + T.drv * 2 : 7); if (enough && T.drv < 2 && !quick && T.lastF != "walk") { await A(taken(A)); continue; }
       const fresh1 = !T.lastNew && ["name", "offer", "walk"].find(x => can[x] && !st(can[x])), again = ["offer", "walk"].find(x => can[x] && st(can[x]) && T.lastF != x);
       f = !T.soft ? "soft" : T.fare <= T.floor || T.pat < 2 || enough ? "yes" : fresh1 && (T.drv || quick || T.soft > 1) ? fresh1 : can.soft && T.soft < 3 && T.lastF != "soft" ? "soft" : again || (can.soft && T.soft < 3 ? "soft" : ["name", "offer", "walk"].find(x => can[x] && !st(can[x])) || "yes");
       T.lastNew = !!can[f] && !st(can[f]); T.lastF = f; hint = { soft: T.soft ? "He moved. Push again." : `${T.fare} is about double. Tell him.`, name: "He's stiffening. This one word warms him up.", offer: "Stop answering him. Name a price yourself.", walk: "Turn away and see what he does.", yes: T.fare < T.first ? `${T.fare}, down from ${T.first}. You can live with that.` : "It's late. Take it." }[f];
@@ -194,7 +194,7 @@ async function taxi(A) {
 }
 async function move(A, f, id, hint) {
   let o = { hint }, bid = 0; T.used.push(f);
-  if (f == "offer") { const opts = st("five") ? [...new Set([.52, .66, .82].map(k => Math.max(400, r50(T.fare * k))))].filter(n => n < T.fare) : [500]; bid = opts.length > 1 ? await A(pickOne("How much will you pay?", opts, { nums: 1, hint })) : opts[0] || T.floor; const x = TAXI.offer[ITEMS[id].lv ? 2 : 0](bid); o = { ...o, ne: x.ne, ro: x.ro, cue: ITEMS[id].lv ? `Ask him to settle for ${bid}` : `Say ${bid}`, tiles: wordsOf(x.ne, x.ro), en: ITEMS[id].lv ? `settle for ${bid}, come on` : String(bid), offer: 1 }; }
+  if (f == "offer") { const opts = st("five") ? [...new Set([.52, .66, .82].map(k => Math.max(400, r50(T.fare * k))))].filter(n => n < T.fare) : [500]; bid = opts.length > 1 ? await A(pickOne("How much will you pay?", opts, { nums: 1, hint })) : opts[0] || T.floor; if (opts.length > 1) o.hint = ""; const x = TAXI.offer[ITEMS[id].lv ? 2 : 0](bid); o = { ...o, ne: x.ne, ro: x.ro, cue: ITEMS[id].lv ? `Ask him to settle for ${bid}` : `Say ${bid}`, tiles: wordsOf(x.ne, x.ro), en: ITEMS[id].lv ? `settle for ${bid}, come on` : String(bid), offer: 1 }; }
   if (f == "yes") o.cue = "Agree";
   let r = await A(line(id, o)); if (r.as) { f = r.as.fam; id = r.as.id; if (!["soft", "name", "walk", "yes"].includes(f)) { await A(says(WHAT, "lean")); return; } r = { g: 1, lv: ITEMS[id].lv }; } const lv = r.lv;
   if (f == "soft") { T.soft++; if (T.soft > 1) T.pat--; const ok = T.soft < 4 && lower(T.fare - ([50, 100, 150][lv] / (T.soft > 2 ? 2 : 1))); T.best = Math.max(T.best || 0, lv); Pic.pose("shrug"); if (ok) await A(price_(A, [TAXI.soft1])); else await A(says(TAXI.soft2, mood())); }

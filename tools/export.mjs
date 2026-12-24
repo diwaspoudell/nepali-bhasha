@@ -27,7 +27,7 @@ for (let seed = 1; seed <= 12; seed++) {
   let s = seed * 7919; const r = () => (s = (s * 48271) % 2147483647) / 2147483647, skill = [.95, .55, .8, .3][seed % 4], steps = []; rules.reset(); const S = rules.S();
   if (seed > 8) { const lvl = seed % 2 ? 3 : 4; for (const id of ids) if (C.ITEMS[id].lv < (lvl > 3 ? 2 : 1) && !C.ITEMS[id].fares) S.mem[id] = { s: 2, miss: 0, n: 0, due: 20000, guess: 1 }; steps.push({ op: "guess", n: lvl }); }
   for (let v = 0; v < 14; v++) {
-    const k = rules.plan().k; rules.T({ met: [], slip: {} }); steps.push({ op: "evening", expect: { plan: k } }); let miss = 0;
+    const k = rules.plan().k; rules.T({ k, met: [], slip: {} }); steps.push({ op: "evening", expect: { plan: k } }); let miss = 0;
     for (let i = 0; i < 9; i++) {
       const can = fams.map(f => rules.pick(f)).filter(id => id && C.ITEMS[id].sit == k); if (!can.length) break; const id = can[r() * can.length | 0], first = !rules.st(id), T = rules.T(), g = first ? 1 : r() < skill ? 2 : r() < .5 ? 1 : 0;
       if (first) { rules.grade(id, 1, 1, 0); rules.meet(id); } else { rules.grade(id, g, g == 2 ? (rules.st(id) < 2 ? 2 : 3) : 2); if (g) delete T.slip[id]; else { T.slip[id] = 1; miss++; } }
@@ -39,6 +39,26 @@ for (let seed = 1; seed <= 12; seed++) {
   traces.push(steps);
 }
 fs.writeFileSync(X + "rules.json", JSON.stringify({ ids, families: fams, traces }));
+
+// the scenes, played by the mockup's own code with invented learners: every line, question and choice in order
+const scenes = new Function("C", "EARS", "Math", "log", `const { ITEMS, SEAT, SYL, HUND, TAXI, WHAT, TELL, HERE, WELL, WHERE, WHERE2, TASTY, PAID, DEAR, FAIR, WANT, RICE, FOOD, MORE, HELLO, DINNER, say } = C, l = (ne, ro, en) => ({ ne, ro, en }), price = n => l(say(n)[0] + "।", say(n)[1] + ".", n + "."), localStorage = { getItem: () => null, setItem() {} };
+  let T = null, U, C2, bot; const plural = (n, w) => n + " " + w + (n == 1 ? "" : "s"), wait = async () => {}, speak = async () => {}, no = () => {}, fx = no, ui = no, cap = no, dev = String, mix = String, ambience = no, voice = no, go = no, $ = () => ({}), Pic = { pose: no, to: no }, Stage = { MA: { rest: { look: [0, 0, 0] } } }, A = p => p, esc = t => t, rnd = n => Math.random() * n | 0;
+  const shuffle = a => a.map(v => [Math.random(), v]).sort((a, b) => a[0] - b[0]).map(v => v[1]), strip = t => t.replace(/[।?,!.]/g, "");
+  const said = h => { h = (T?.msg ? T.msg + " " : "") + (h || ""); if (T) T.msg = ""; return h; };
+  const says = async p => { log(["says", ...[].concat(p).map(x => x.ne)]); }, pickOne = async (q, o, x = {}) => { const i = bot.pick(q, o, T); log(["pick", q, o.join("|"), said(x.hint), i]); return o[i]; }, choose = async (rows, o = {}) => { if (rows.length < 2 && !o.always) return rows[0]; const i = bot.choose(rows); log(["choose", rows.map(r => r.label + "/" + r.note).join("|"), i]); return rows[i]; }, tap = async (t, o = {}) => { log(["tap", t, said(o.hint)]); };
+  const make = async (t, o = {}) => { const r = bot.make(t, o); log(["make", t.id || "", t.ne, t.cue || "", o.first ? 1 : 0, said(o.hint), (t.bits || []).map(b => b[0]).join("|"), t.tiles.map(x => x[0]).join("|"), t.lead || "", (o.alts || []).map(a => a.id).join(","), r.g, r.as?.id || ""]); return r; };
+  ` + cut("const KEY", "/* ---- sound").replace(/real = \(\) => .*?, blank/, "real = () => 20000, blank") + cut("const tilesOf", "function decoys") + cut("const newBits", "/* ---- the taxi rank") + cut("const r50", "/* ---- the evening ends") + cut("function finish()", "const verdict") + cut("function plan()", "const tonightDone") + `
+  return { S: () => S, plan, today, nextDue, async seat(b) { bot = b; await seat(A); }, async play(k, b) { bot = b; T = k == "taxi" ? newTaxi() : newDinner(); if (k == "taxi") await taxi(A); else await dinner(A); await ending(A); return k == "taxi" ? [T.fare, T.floor, T.drv, T.lost ? 1 : 0] : [T.warm, T.rice, T.fam ? 1 : 0]; }, state: () => Object.keys(ITEMS).map(id => st(id)).join("") };`);
+const lcg = seed => { let s = seed; return () => (s = (s * 48271) % 2147483647) / 2147483647; }, plays = [];
+for (let seed = 1; seed <= 16; seed++) {
+  const inside = lcg(seed * 104729), mind = lcg(seed * 7919), skill = [.95, .55, .8, .25][seed % 4], out = []; let steps = [];
+  const M = Object.create(Math); M.random = inside; const G = scenes(C, V.ear, M, x => steps.push(x));
+  const bot = { make(t, o) { const r = mind(), g = o.first ? 1 : r < skill ? 2 : r < skill + (1 - skill) / 2 ? 1 : 0, as = o.alts?.length && !o.first && mind() < .07 ? o.alts[mind() * o.alts.length | 0] : null; return { g, as }; }, pick(q, o, T) { if (q == "How much will you pay?") return mind() * o.length | 0; const right = q == "What did he say?" ? o.indexOf(T.fare) : o.indexOf(C.SEAT.find(s => steps.at(-1).includes(s.q.ne)).q.en); return mind() < skill + .1 ? right : mind() * o.length | 0; }, choose: r => mind() * r.length | 0 };
+  if (seed > 10) { await G.seat(bot); out.push({ scene: "seat", steps, level: G.S().lvl, state: G.state() }); }
+  for (let v = 0; v < 7; v++) { steps = []; const k = G.plan().k, end = await G.play(k, bot); out.push({ scene: k, day: G.today(), steps, end, state: G.state() }); G.S().skip += G.nextDue() - G.today(); }
+  plays.push({ seed: seed * 104729, evenings: out });
+}
+fs.writeFileSync(X + "scenes.json", JSON.stringify(plays)); console.log("scenes", plays.flatMap(p => p.evenings).length, "steps", plays.flatMap(p => p.evenings).reduce((a, e) => a + e.steps.length, 0), "family", plays.flatMap(p => p.evenings).filter(e => e.scene == "dinner" && e.end[2]).length, "lost", plays.flatMap(p => p.evenings).filter(e => e.scene == "taxi" && e.end[3]).length);
 
 // speech: a few recordings, the frames made from them, and which line they are nearest to
 try {
