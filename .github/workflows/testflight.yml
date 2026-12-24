@@ -11,7 +11,7 @@ concurrency:
 jobs:
   upload:
     if: github.repository == 'diwaspoudell/nepali-bhasha' && github.ref == 'refs/heads/ios-app' && github.actor == github.repository_owner && github.triggering_actor == github.repository_owner
-    runs-on: macos-26
+    runs-on: macos-26-intel # the Macs that build the same archive in the App workflow; the newer ones are often full
     environment: testflight
     timeout-minutes: 45
     steps:
