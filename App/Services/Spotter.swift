@@ -7,7 +7,7 @@ import Vision
 enum Spotter {
     static func name(_ frame: CVPixelBuffer) async -> Sight? {
         nonisolated(unsafe) let f = frame
-        guard let found = try? await ClassifyImageRequest().perform(on: f, orientation: .right) else { return nil }
+        guard let found = try? await ClassifyImageRequest().perform(on: f, orientation: .up) else { return nil }
         return Sight.named(found.map { (id: $0.identifier, confidence: $0.confidence) })
     }
 }

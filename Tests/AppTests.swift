@@ -1,5 +1,5 @@
 import AVFoundation
-import NepaliCore
+@testable import NepaliCore
 import Testing
 @testable import NepaliBhasha
 
@@ -38,5 +38,30 @@ import Testing
         let f = URL.temporaryDirectory.appending(path: UUID().uuidString)
         for t in [300, 100, 200] { try Data().write(to: Rehearsals.newFile("intro", now: Date(timeIntervalSince1970: Double(t)), in: f)) }
         #expect(Rehearsals.clips(in: f).map(\.date.timeIntervalSince1970) == [100, 200, 300] && Rehearsals.clips(in: f)[0].scene == "intro")
+    }
+    @Test func theHuntWantsTwoLooksThatAgree() {
+        let h = Hunt(), cup = h.target, all = Sight.all
+        h.saw(cup); #expect(!h.isFound); h.saw(all[4]); h.saw(cup); #expect(!h.isFound); h.saw(cup); #expect(h.isFound)
+        h.next(knowing: [cup.ne, all[1].ne]); #expect(h.target == all[2] && !h.isFound)
+        h.saw(all[1]); h.saw(all[1]); #expect(h.other == all[1])
+        h.next(knowing: Set(all.map(\.ne))); #expect(h.target == all[3])
+    }
+    @Test func everyPictureOpensAndFits() async throws {
+        #expect(Picture.all.count >= 30)
+        for (n, i) in Picture.all {
+            #expect(Bundle.main.url(forResource: n, withExtension: "jpg") != nil, "\(n)")
+            for (w, h) in [(402, 542), (375, 390), (440, 600)] as [(Float, Float)] { let f = Picture.fit(i, width: w, height: h, zoom: 1.09); #expect(f.x >= 0 && f.y >= 0 && f.x + f.z <= 1.0001 && f.y + f.w <= 1.0001, "\(n)") }
+        }
+        let stock = try #require(FilmStock.shared); #expect(await stock.load("a-wait") != nil)
+    }
+    @Test func everyPoseHasAPicture() {
+        for p in [Place.arrive, .sky, .street(driver: 0), .street(driver: 1), .street(driver: 2), .ride, .house, .kitchen] { for n in p.pictures { #expect(Picture.all[n] != nil, "\(n)") } }
+    }
+    @Test func aLineIsBuiltFromItsTiles() throws {
+        let i = try #require(Content.shared["mahango"]), p = Prompt(item: i, line: i.line, cue: i.ask, isNew: false, hint: "", note: nil, newPieces: [], tiles: i.tiles, lead: nil, others: [])
+        let m = Making(p, pace: .steady, known: Content.shared.items.filter { $0.level == .word }, building: true)
+        #expect(m.order.count == i.tiles.count + 2 && Set(m.order.map { $0[0] }).count == m.order.count)
+        while let n = m.next { m.used.append(try #require(m.order.firstIndex { $0[0] == n[0] })) }
+        #expect(m.answer == .easy); m.misses = 1; #expect(m.answer == .helped); m.misses = 2; #expect(m.answer == .missed)
     }
 }

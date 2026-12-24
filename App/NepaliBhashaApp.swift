@@ -25,6 +25,8 @@ struct Root: View {
                 TabView {
                     Tab("Situations", systemImage: "book.closed") { Situations(play: go) }
                     Tab("Your Nepali", systemImage: "chart.bar") { YourNepali() }
+                    Tab("Lens", systemImage: "camera.viewfinder") { Lens() }
+                    Tab("Rehearse", systemImage: "video") { Rehearse() }
                 }.preferredColorScheme(.dark).transition(.opacity)
             }
         }

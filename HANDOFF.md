@@ -14,7 +14,7 @@ the person in front of them reacts. It remembers what holds and what fades. Swif
 | --- | --- |
 | `design/mockup` | Finished and approved as the look to build. Both scenes play through in a browser, with voices, a microphone, and realistic people who talk and blink |
 | `Core` | Finished for the two scenes and the first conversation: lines, memory, pacing, speech matching, scene rules. 12 tests pass |
-| `App` | Written: arrival, taxi, dinner, first conversation, how it went, situations, Your Nepali, with moving people in Metal and sound made in code. The scene screens are new and not yet looked at on a simulator. Also written, not on screen yet: camera, naming things, Siri |
+| `App` | Written: arrival, taxi, dinner, first conversation, how it went, situations, Your Nepali, with moving people in Metal and sound made in code. The scene screens are new and not yet looked at on a simulator. The camera hunt (`Lens`) and the filmed rehearsal (`Rehearse`) are tabs too. Siri is written, never tried |
 | `design/people` | The pictures and how to make more |
 
 Branches: `ios-app` has everything. `main` has only the README and these notes. `core-check` is a leftover copy.
@@ -31,7 +31,7 @@ The taxi and dinner as native screens. The owner has approved building them with
 - `App/Services/Autopilot.swift` (debug builds only) plays the app by itself, and `ci/pictures.sh` photographs it.
 - Texts, layout and timing follow `design/mockup/app.js` and `style.css`.
 
-Next: compile, look at every screen, then the camera page, rehearsal video, Siri and a widget.
+Next: compile, look at every screen, then Siri and a widget. The simulator has no camera, so Lens and Rehearse need an iPhone.
 
 ## Build and test
 
