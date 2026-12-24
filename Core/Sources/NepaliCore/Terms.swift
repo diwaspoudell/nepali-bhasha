@@ -13,6 +13,8 @@ public struct Asking: Codable, Hashable, Sendable, Identifiable {
     public var id: String { key }
     /// "host" for whose family it is, or a person's raw value.
     public var key: String, ask: String, hint: String
+    /// The hint when it's asked again about someone else.
+    public var again: String?
     /// The answer "not sure yet", where practising with the usual word makes sense.
     public var skip: String?
     /// The answer that there's no word to use, or nobody to use it with.
@@ -87,6 +89,11 @@ public extension Learner {
         if v == Asking.nobody { return .nobody }
         if v == Asking.unsure { return Address(q.usual, usual: true, unsure: true) }
         return q.options.first { $0.id == v }.map { Address($0, usual: $0.id == q.usual.id) } ?? Address(typed: v)
+    }
+    /// A word changed by hand. For drivers it holds for all of them.
+    mutating func change(_ word: String, for key: String) {
+        setTerm(key, word)
+        if key == Person.driver.rawValue { for n in 0..<3 { setTerm(key + String(n), word) } }
     }
     /// The word an item is about, once it's known: the item that teaches "mother" teaches this learner's own word.
     func address(taughtBy i: Item, in c: Content = .shared) -> Address? {

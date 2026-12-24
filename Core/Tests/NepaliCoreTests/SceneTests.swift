@@ -33,7 +33,7 @@ final class Dice { var s: Int; init(_ s: Int) { self.s = s }; func roll() -> Dou
     /// Picks, isn't sure, has no word for them, or types a word of their own.
     func ask(_ q: Asking) -> String {
         let all = q.options.map(\.id) + (q.skip == nil ? [] : ["?"]) + (q.none == nil ? [] : ["-"]) + (q.canType ? ["Sanu Maa", "राजु बुवा"] : []), v = types && q.canType ? "Sanu Maa" : all[any(all.count)]
-        steps.append(["term", q.key, q.ask, q.options.map(\.id).joined(separator: "|"), v]); return v
+        steps.append(["term", q.key, q.ask, q.hint, q.options.map(\.id).joined(separator: "|"), v]); return v
     }
     func pose(_ p: Pose) {}
     func changed() {}
@@ -107,10 +107,13 @@ final class Dice { var s: Int; init(_ s: Int) { self.s = s }; func roll() -> Dou
                 let before = me
                 if d.roll() < 0.5 { let t = Taxi(learner: me, today: day, stage: bot, random: d.roll); bot.fare = { t.fare }; try await t.play(); me = t.learner }
                 else { let t = Dinner(learner: me, today: day, stage: bot, random: d.roll); try await t.play(); me = t.learner; #expect(Kin.nepali(in: t.verdict).isSubset(of: Set(Person.allCases.compactMap { me.address($0)?.ne }))) }
-                var asked = Set(Person.allCases.filter { before.terms[$0.rawValue] != nil }.map(\.rawValue))
+                func words(_ key: String, _ value: String) -> Set<String> {
+                    guard let p = Person.allCases.first(where: { key.hasPrefix($0.rawValue) }) else { return [] }
+                    var x = Learner(); x.setTerm(p.rawValue, value); return Kin.nepali(in: x.address(p)?.ne ?? "")
+                }
+                var mine = before.terms.reduce(into: Set<String>()) { $0.formUnion(words($1.key, $1.value)) }
                 for s in bot.steps {
-                    if s[0] == "term" { asked.insert(s[1]); continue }
-                    let mine = Set(Person.allCases.filter { asked.contains($0.rawValue) }.compactMap { me.address($0)?.ne }.flatMap { Array(Kin.nepali(in: $0)) })
+                    if s[0] == "term" { mine.formUnion(words(s[1], s[5])); continue }
                     let shown = s[0] == "make" ? s[2] + " " + s[3] + " " + s[5] + " " + s[6] : s.dropFirst().joined(separator: " ")
                     #expect(Kin.nepali(in: shown).isSubset(of: mine), "\(s)")
                 }

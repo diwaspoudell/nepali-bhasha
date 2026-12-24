@@ -1288,6 +1288,7 @@
    "key": "driver",
    "ask": "What will you call him?",
    "hint": "A family word warms a stranger up. Which one depends on his age and yours.",
+   "again": "Someone new. Which word fits his age?",
    "skip": "Not sure yet",
    "none": "No word",
    "canType": true,

@@ -27,7 +27,7 @@ struct YourNepali: View {
             }
             .scrollContentBackground(.hidden).background(Color("Night")).navigationTitle("Your Nepali")
             .sheet(item: $editing) { q in
-                ScrollView { NamePicker(question: q, now: store.learner.terms[q.key]) { v in store.change { $0.setTerm(q.key, v) }; editing = nil }.padding(22) }
+                ScrollView { NamePicker(question: q, now: store.learner.terms[q.key]) { v in store.change { $0.change(v, for: q.key) }; editing = nil }.padding(22) }
                     .foregroundStyle(Color.cream).presentationDetents([.medium, .large]).presentationBackground(Color("Night"))
             }
         }

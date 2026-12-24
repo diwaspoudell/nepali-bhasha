@@ -26,6 +26,9 @@ import Foundation
     public var moodText: String { content.moods[max(0, min(4, patience))] }
     public var isGood: Bool { !lost && fare <= floor + 100 }
 
+    /// Each driver is someone else, so each gets his own word.
+    override func slot(_ key: String) -> String { key == "driver" ? key + String(driver) : key }
+
     public func play() async throws { try await bargain(); try await ride() }
 
     public func bargain() async throws {
@@ -46,7 +49,7 @@ import Foundation
             var can: [Move: Item] = [:]
             if self.soft < 4 { can[.soft] = pick("soft") }
             if soft > 0 {
-                if !named, learner.terms["driver"] != Asking.nobody { can[.name] = pick("name") }
+                if !named, learner.terms[slot("driver")] != Asking.nobody { can[.name] = pick("name") }
                 can[.offer] = pick("offer")
                 if !walked { can[.walk] = pick("walk") }
             }

@@ -69,13 +69,19 @@ public enum Pose: String, Sendable { case wait, open, away, shrug, lean, call, d
 
     func says(_ lines: Line..., pose: Pose? = nil, hidingLast: Bool = false) async throws { try await stage.says(lines, pose, hidingLast: hidingLast) }
 
+    /// Where an answer is kept, for a question that comes back with someone else.
+    func slot(_ key: String) -> String { key }
     /// Asked once and remembered. Whoever wasn't sure is asked again the next evening.
     func ask(_ q: Asking) async throws {
-        if let have = learner.terms[q.key], have != Asking.unsure || asked.contains(q.key) { return }
-        asked.insert(q.key)
-        var x = q; x.ask = learner.family(q.ask)
-        let answer = try await stage.ask(x)
-        learner.setTerm(q.key, answer); save(learner)
+        let slot = slot(q.key)
+        var answer = learner.terms[slot] ?? Asking.unsure
+        if learner.terms[slot] == nil || (answer == Asking.unsure && !asked.contains(slot)) {
+            asked.insert(slot)
+            var x = q; x.ask = learner.family(q.ask)
+            if let again = q.again, learner.terms[q.key] != nil { x.hint = again }
+            answer = try await stage.ask(x)
+        }
+        learner.setTerm(slot, answer); learner.setTerm(q.key, answer); save(learner)
     }
 
     struct Result {

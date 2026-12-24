@@ -41,6 +41,8 @@ for a driver (when a line first needs one).
 
 - The words are `TERMS` in `design/mockup/content.js`. The export carries them to `Core`, where `Terms.swift` puts the
   learner's word into every line, sound tile and hint. The course itself is written with आमा, बुबा and दाइ.
+- Each of the three drivers gets his own word, because the word depends on his age: `driver0` to `driver2`, and `driver`
+  is the one in front of the learner now.
 - `Learner.terms` keeps an option's id, a typed word as typed, `?` for not sure yet (asked again next time) or `-` for no
   word. Your Nepali changes them later.
 - Every word on offer has its own recordings and shapes for every line. A new one needs them too, and a test checks.
