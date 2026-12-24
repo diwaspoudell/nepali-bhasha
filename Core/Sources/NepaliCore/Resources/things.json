@@ -7,7 +7,8 @@
    "cup",
    "mug",
    "teacup"
-  ]
+  ],
+  "clip": "thing-0"
  },
  {
   "ne": "बोतल",
@@ -17,7 +18,8 @@
    "bottle",
    "water_bottle",
    "wine_bottle"
-  ]
+  ],
+  "clip": "thing-1"
  },
  {
   "ne": "गिलास",
@@ -27,7 +29,8 @@
    "drinking_glass",
    "glass",
    "wine_glass"
-  ]
+  ],
+  "clip": "thing-2"
  },
  {
   "ne": "थाल",
@@ -36,7 +39,8 @@
   "sees": [
    "plate",
    "platter"
-  ]
+  ],
+  "clip": "thing-3"
  },
  {
   "ne": "चम्चा",
@@ -45,7 +49,8 @@
   "sees": [
    "spoon",
    "utensil"
-  ]
+  ],
+  "clip": "thing-4"
  },
  {
   "ne": "कुर्सी",
@@ -56,7 +61,8 @@
    "armchair",
    "folding_chair",
    "chair_other"
-  ]
+  ],
+  "clip": "thing-5"
  },
  {
   "ne": "टेबल",
@@ -65,7 +71,8 @@
   "sees": [
    "table",
    "desk"
-  ]
+  ],
+  "clip": "thing-6"
  },
  {
   "ne": "किताब",
@@ -74,7 +81,8 @@
   "sees": [
    "book",
    "books"
-  ]
+  ],
+  "clip": "thing-7"
  },
  {
   "ne": "कलम",
@@ -83,7 +91,8 @@
   "sees": [
    "pen",
    "writing_utensil"
-  ]
+  ],
+  "clip": "thing-8"
  },
  {
   "ne": "ढोका",
@@ -91,7 +100,8 @@
   "en": "door",
   "sees": [
    "door"
-  ]
+  ],
+  "clip": "thing-9"
  },
  {
   "ne": "झ्याल",
@@ -99,7 +109,8 @@
   "en": "window",
   "sees": [
    "window"
-  ]
+  ],
+  "clip": "thing-10"
  },
  {
   "ne": "बत्ती",
@@ -109,7 +120,8 @@
    "lamp",
    "light_bulb",
    "table_lamp"
-  ]
+  ],
+  "clip": "thing-11"
  },
  {
   "ne": "घडी",
@@ -119,7 +131,8 @@
    "clock",
    "watch",
    "wall_clock"
-  ]
+  ],
+  "clip": "thing-12"
  },
  {
   "ne": "झोला",
@@ -129,7 +142,8 @@
    "bag",
    "backpack",
    "handbag"
-  ]
+  ],
+  "clip": "thing-13"
  },
  {
   "ne": "जुत्ता",
@@ -140,7 +154,8 @@
    "sneaker",
    "footwear",
    "boot"
-  ]
+  ],
+  "clip": "thing-14"
  },
  {
   "ne": "टोपी",
@@ -150,7 +165,8 @@
    "hat",
    "sunhat",
    "baseball_hat"
-  ]
+  ],
+  "clip": "thing-15"
  },
  {
   "ne": "चश्मा",
@@ -159,7 +175,8 @@
   "sees": [
    "eyeglasses",
    "sunglasses"
-  ]
+  ],
+  "clip": "thing-16"
  },
  {
   "ne": "छाता",
@@ -167,7 +184,8 @@
   "en": "umbrella",
   "sees": [
    "umbrella"
-  ]
+  ],
+  "clip": "thing-17"
  },
  {
   "ne": "मोबाइल",
@@ -177,7 +195,8 @@
    "phone",
    "cellphone",
    "smartphone"
-  ]
+  ],
+  "clip": "thing-18"
  },
  {
   "ne": "खाट",
@@ -186,7 +205,8 @@
   "sees": [
    "bed",
    "bedding"
-  ]
+  ],
+  "clip": "thing-19"
  },
  {
   "ne": "रुख",
@@ -196,7 +216,8 @@
    "tree",
    "palm_tree",
    "maple_tree"
-  ]
+  ],
+  "clip": "thing-20"
  },
  {
   "ne": "फूल",
@@ -207,7 +228,8 @@
    "rose",
    "daisy",
    "sunflower"
-  ]
+  ],
+  "clip": "thing-21"
  },
  {
   "ne": "स्याउ",
@@ -215,7 +237,8 @@
   "en": "apple",
   "sees": [
    "apple"
-  ]
+  ],
+  "clip": "thing-22"
  },
  {
   "ne": "केरा",
@@ -223,7 +246,8 @@
   "en": "banana",
   "sees": [
    "banana"
-  ]
+  ],
+  "clip": "thing-23"
  },
  {
   "ne": "सुन्तला",
@@ -232,7 +256,8 @@
   "sees": [
    "oranges",
    "citrus_fruit"
-  ]
+  ],
+  "clip": "thing-24"
  },
  {
   "ne": "गोलभेँडा",
@@ -240,7 +265,8 @@
   "en": "tomato",
   "sees": [
    "tomato"
-  ]
+  ],
+  "clip": "thing-25"
  },
  {
   "ne": "आलु",
@@ -248,7 +274,8 @@
   "en": "potato",
   "sees": [
    "potato"
-  ]
+  ],
+  "clip": "thing-26"
  },
  {
   "ne": "पाउरोटी",
@@ -257,7 +284,8 @@
   "sees": [
    "bread",
    "bread_loaf"
-  ]
+  ],
+  "clip": "thing-27"
  },
  {
   "ne": "कुकुर",
@@ -265,7 +293,8 @@
   "en": "dog",
   "sees": [
    "dog"
-  ]
+  ],
+  "clip": "thing-28"
  },
  {
   "ne": "बिरालो",
@@ -273,7 +302,8 @@
   "en": "cat",
   "sees": [
    "cat"
-  ]
+  ],
+  "clip": "thing-29"
  },
  {
   "ne": "गाडी",
@@ -284,7 +314,8 @@
    "automobile",
    "sedan",
    "suv"
-  ]
+  ],
+  "clip": "thing-30"
  },
  {
   "ne": "साइकल",
@@ -292,7 +323,8 @@
   "en": "bicycle",
   "sees": [
    "bicycle"
-  ]
+  ],
+  "clip": "thing-31"
  },
  {
   "ne": "घर",
@@ -300,7 +332,8 @@
   "en": "house",
   "sees": [
    "house_single"
-  ]
+  ],
+  "clip": "thing-32"
  },
  {
   "ne": "पहाड",
@@ -309,7 +342,8 @@
   "sees": [
    "mountain",
    "hill"
-  ]
+  ],
+  "clip": "thing-33"
  },
  {
   "ne": "बादल",
@@ -318,6 +352,7 @@
   "sees": [
    "cloudy",
    "cumulus_cloud"
-  ]
+  ],
+  "clip": "thing-34"
  }
 ]

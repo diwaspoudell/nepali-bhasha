@@ -31,6 +31,7 @@ func fixture(_ name: String) throws -> Data { try Data(contentsOf: Bundle.module
         #expect(Sight.named([("table", 0.4), ("cup", 0.8), ("tableware", 0.9)])?.en == "cup")
         #expect(Sight.named([("cup", 0.2)]) == nil); #expect(Sight.named([("spaceship", 0.9)]) == nil)
         let labels = Sight.all.flatMap(\.sees); #expect(Set(labels).count == labels.count, "one label, two words")
+        for s in Sight.all { #expect(Voices.shared.clip(s.ne) != nil, "\(s.en)") }
     }
 }
 

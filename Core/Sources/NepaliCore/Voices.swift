@@ -22,6 +22,6 @@ public struct Voices: Sendable {
     /// The recording of a line in someone's voice, or in any voice that has it.
     public func clip(_ line: String, _ role: Role = .you) -> URL? {
         let name = clips[role.rawValue]?[line] ?? Role.allCases.lazy.compactMap { clips[$0.rawValue]?[line] }.first
-        return name.flatMap { Bundle.module.url(forResource: $0, withExtension: nil, subdirectory: "voices") }
+        return name.flatMap { Bundle.module.url(forResource: $0, withExtension: nil, subdirectory: "voices") } ?? Sight.all.first { $0.ne == line }?.sound
     }
 }
