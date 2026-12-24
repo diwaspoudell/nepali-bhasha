@@ -47,12 +47,12 @@ private struct Standing: View {
                     if !t.isOver { Text(named ? t.moodText : "Taxi \(t.driver + 1) of 3").font(.subheadline).padding(.top, named ? 0 : 6) }
                 }
             case .dinner(let d):
-                VStack(alignment: .leading, spacing: 2) {
+                if !d.look.isEmpty { VStack(alignment: .leading, spacing: 2) {
                     HStack(spacing: 14) {
-                        Text("तपाईं").opacity(d.isFamily ? 0.3 : 1 - d.closeness * 0.5); Text("तिमी").opacity(d.isFamily ? 1 : 0.16 + d.closeness * 0.6)
+                        Text(d.score.low).opacity(d.isFamily ? 0.3 : 1 - d.closeness * 0.5); Text(d.score.high).opacity(d.isFamily ? 1 : 0.16 + d.closeness * 0.6)
                     }.font(.nepali(short ? 26 : 33)).animation(.easeInOut(duration: 0.7), value: d.closeness)
                     Text(d.look).font(short ? .footnote : .subheadline).frame(maxWidth: short ? 110 : 142, alignment: .leading).fixedSize(horizontal: false, vertical: true)
-                }.accessibilityElement(children: .combine)
+                }.accessibilityElement(children: .combine) }
             case .seat: EmptyView()
             }
         }

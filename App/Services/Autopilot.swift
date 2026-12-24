@@ -72,10 +72,11 @@ import SwiftUI
             else if let next = m.next, let i = m.order.indices.first(where: { m.order[$0][0] == next[0] && !m.used.contains($0) }) { p.place(i, m) }
         }
     }
-    /// NAMES picks how the family's words are answered: usual, another (a different one from the list), own (typed) or unsure.
+    /// NAMES picks how the family's words are answered: usual, another (a different one from the list), own (typed), unsure, or mine (the learner's own family).
     private static func answer(_ q: Asking) -> String {
         switch env["NAMES"] ?? "usual" {
         case "another": q.options[1].id
+        case "mine": q.key == "host" ? "own" : q.options[2].id
         case "own": q.skip != nil ? q.value(typed: q.key == "father" ? "राजु बुवा" : "Sanu Maa") : q.options[1].id
         case "unsure": q.skip != nil ? Asking.unsure : q.options[0].id
         default: q.options[0].id

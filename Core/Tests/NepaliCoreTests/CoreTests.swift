@@ -226,6 +226,34 @@ func fixture(_ name: String) throws -> Data { try Data(contentsOf: Bundle.module
         #expect(learner(["host": "friend"]).family("What does your partner call their mother?") == "What does your friend call their mother?")
         #expect(learner(["host": "partner"]).family("your partner") == "your partner")
     }
+    /// Learning for your own parents: no partner in the questions, no guest in the evening, and every replacement still finds its text.
+    @Test func yourOwnFamilyIsNobodyElses() throws {
+        let c = Content.shared, me = learner(["host": "own"]), root = URL(filePath: #filePath).deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
+        #expect(c.host.options.map(\.id) == ["partner", "friend", "own"])
+        #expect(me.family(c.asking(.mother).ask) == "What do you call your mother?")
+        #expect(me.family(c.asking(.father).ask) == "And your father?")
+        let code = try ["Dinner", "Scene", "Terms"].map { try String(contentsOf: root.appending(path: "Sources/NepaliCore/\($0).swift"), encoding: .utf8) }.joined()
+        let texts = code + c.terms.flatMap { [$0.ask, $0.hint, $0.again ?? ""] }.joined(separator: "\n") + c.items.compactMap(\.note).joined(separator: "\n")
+        for pair in c.own { #expect(pair.count == 2 && texts.contains(pair[0]), "nothing says “\(pair[0])” any more") }
+        for t in c.terms.flatMap({ [$0.ask, $0.hint] }) + c.items.compactMap(\.note) {
+            let x = me.family(t).lowercased()
+            #expect(!["partner", "friend", " their ", "the family", "they use"].contains { x.contains($0) }, "\(x)")
+        }
+        let s = c.score["own"]!, guest = ["guest", "family", "तपाईं", "distance"]
+        for t in [s.low, s.high, s.what, s.close, s.far, s.closeEnd, s.farEnd, s.tip] { #expect(!guest.contains { t.contains($0) }, "\(t)") }
+        for (k, l) in c.lines where k.hasPrefix("own.") { #expect(c.lines[String(k.dropFirst(4))] != nil && !["हुनुहुन्छ", "नुभयो", "नुस्"].contains { l.ne.contains($0) }, "\(k) speaks to a guest") }
+    }
+    /// Changing whose dinner it is asks for that family's words again.
+    @Test func anotherFamilyIsAskedAgain() {
+        var me = learner(["host": "partner", "mother": "mami", "father": "buba", "driver": "dai"])
+        me.change("partner", for: "host"); #expect(me.terms["mother"] == "mami")
+        me.change("own", for: "host"); #expect(me.terms == ["host": "own", "driver": "dai"])
+    }
+    @Test func aWordInLatinLettersEndsInAFullStop() {
+        let me = learner(["mother": "Sanu Maa"])
+        #expect(me.mine("नमस्ते आमा।") == "नमस्ते Sanu Maa." && me.aloud("नमस्ते Sanu Maa.") == "नमस्ते।")
+        #expect(learner(["mother": "सानु माँ"]).mine("नमस्ते आमा।") == "नमस्ते सानु माँ।")
+    }
     @Test func wordsSurviveASaveAndAnOldSave() throws {
         let me = learner(["mother": "mami", "father": "?"])
         let back = try JSONDecoder().decode(Learner.self, from: JSONEncoder().encode(me))

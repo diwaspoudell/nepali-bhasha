@@ -68,6 +68,8 @@ public extension Asking {
             for c in [", and call him \(e)", ", \(e)"] { swap(c, "") }
             return x
         }
+        // a । after Latin letters reads as an l, so the line ends in a full stop
+        if a.kind == .typed, let last = a.ne.unicodeScalars.last, !(0x0900...0x097F).contains(last.value) { swap(usual.ne + "।", a.ne + ".") }
         swap(usual.ne, a.ne); swap(usual.ro, a.ro)
         if let en = a.en { swap("older brother", en) }
         // "brother" in the English becomes "uncle", or the learner's own word
@@ -90,8 +92,9 @@ public extension Learner {
         if v == Asking.unsure { return Address(q.usual, usual: true, unsure: true) }
         return q.options.first { $0.id == v }.map { Address($0, usual: $0.id == q.usual.id) } ?? Address(typed: v)
     }
-    /// A word changed by hand. For drivers it holds for all of them.
+    /// A word changed by hand. For drivers it holds for all of them. Another family has its own words, so those are asked again.
     mutating func change(_ word: String, for key: String) {
+        if key == "host", word != terms[key] { forgetTerm(Person.mother.rawValue); forgetTerm(Person.father.rawValue) }
         setTerm(key, word)
         if key == Person.driver.rawValue { for n in 0..<3 { setTerm(key + String(n), word) } }
     }
@@ -109,15 +112,21 @@ public extension Learner {
         var x = i; x.ne = mine(i.ne, in: c); x.ro = mine(i.ro, in: c); x.en = mine(i.en, in: c); x.ask = mine(i.ask, in: c)
         return x
     }
-    /// Not everyone who's invited to dinner has a partner in the family.
-    func family(_ text: String) -> String { terms["host"] == "friend" ? text.replacingOccurrences(of: "partner", with: "friend") : text }
+    /// Someone learning for their own parents, who are no strangers and treat nobody as a guest.
+    var isAtHome: Bool { terms["host"] == "own" }
+    /// The app's own words for whoever is cooking: a partner's family, a friend's, or the learner's own.
+    func family(_ text: String, in c: Content = .shared) -> String {
+        if terms["host"] == "friend" { return text.replacingOccurrences(of: "partner", with: "friend") }
+        return isAtHome ? c.own.reduce(text) { $0.replacingOccurrences(of: $1[0], with: $1[1]) } : text
+    }
+    func score(in c: Content = .shared) -> Score { c.score[isAtHome ? "own" : "guest"]! }
 
     /// The recording to play for a line on screen: with the learner's word if there is one, without the word rather than with a wrong one, or none.
     func aloud(_ shown: String, in c: Content = .shared, voices: Voices = .shared) -> String? {
         if voices.has(shown) { return shown }
         let x = Person.allCases.reduce(shown) { t, p in
             guard let a = address(p, in: c), a.kind == .typed else { return t }
-            return t.replacingOccurrences(of: " " + a.ne, with: "", options: .literal)
+            return t.replacingOccurrences(of: " " + a.ne + ".", with: "।", options: .literal).replacingOccurrences(of: " " + a.ne, with: "", options: .literal)
         }
         return voices.has(x) ? x : nil
     }

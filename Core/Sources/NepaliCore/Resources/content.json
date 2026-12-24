@@ -588,7 +588,7 @@
    "word": "मिठो",
    "ro": "miṭho",
    "title": "Dinner with the family",
-   "line": "The mother decides how close you are.",
+   "line": "One word won't stop the rice.",
    "paper": "#0E4A3F",
    "ink": "#C9EBD8",
    "playable": true
@@ -1031,6 +1031,46 @@
    "ne": "त्यसो भए अर्को खोज्नुस्।",
    "ro": "tyaso bhae arko khojnus.",
    "en": "Then find another one."
+  },
+  "own.hello": {
+   "ne": "आऊ, बस।",
+   "ro": "āū, basa.",
+   "en": "Come in, sit down."
+  },
+  "own.well": {
+   "ne": "सन्चै छौ?",
+   "ro": "sanchai chhau?",
+   "en": "Are you well?"
+  },
+  "own.where": {
+   "ne": "मलाई सन्चै छ। यति राम्रो नेपाली कहाँ सिक्यौ?",
+   "ro": "malāī sanchai chha. yati rāmro nepālī kahā̃ sikyau?",
+   "en": "I'm well. Where did you learn such good Nepali?"
+  },
+  "own.paid": {
+   "ne": "ट्याक्सीलाई कति दियौ?",
+   "ro": "ṭyāksīlāī kati diyau?",
+   "en": "How much did you give the taxi?"
+  },
+  "own.more": {
+   "ne": "अलि थप न।",
+   "ro": "ali thapa na.",
+   "en": "Do have a little more."
+  },
+  "own.what": {
+   "ne": "के भन्यौ?",
+   "ro": "ke bhanyau?",
+   "en": "What did you say?"
+  },
+  "own.warm": {
+   "ne": "राम्रो बोल्यौ। फेरि आऊ है।",
+   "ro": "rāmro bolyau. pheri āū hai.",
+   "en": "You spoke well. Come again."
+  },
+  "own.cool": {
+   "ne": "फेरि आऊ है।",
+   "ro": "pheri āū hai.",
+   "en": "Come again."
   }
  },
  "terms": [
@@ -1053,6 +1093,14 @@
      "ne": "",
      "ro": "",
      "en": "A friend's",
+     "sounds": [],
+     "also": []
+    },
+    {
+     "id": "own",
+     "ne": "",
+     "ro": "",
+     "en": "My own",
      "sounds": [],
      "also": []
     }
@@ -1360,6 +1408,82 @@
    ]
   }
  ],
+ "own": [
+  [
+   "What does your partner call their mother?",
+   "What do you call your mother?"
+  ],
+  [
+   "the word they use",
+   "the word you use"
+  ],
+  [
+   "And their father?",
+   "And your father?"
+  ],
+  [
+   "He's home tonight too.",
+   "He'll be home later."
+  ],
+  [
+   "ask your partner which word to use",
+   "ask at home which word to use"
+  ],
+  [
+   "Your partner's father sees you to the door. Say namaste to him too.",
+   "Your father comes home as you step outside. Say namaste to him too."
+  ],
+  [
+   "He's at the door as you leave.",
+   "He comes home as you step outside."
+  ],
+  [
+   "Say goodbye to the father",
+   "Greet your father"
+  ],
+  [
+   "goodbye, father",
+   "hello, father"
+  ],
+  [
+   "On the walk home.",
+   "Later that evening."
+  ],
+  [
+   "The word the family uses. Ask if you should say it too.",
+   "The word you picked for her."
+  ],
+  [
+   "The word the family uses for him.",
+   "The word you picked for him."
+  ],
+  [
+   "Your partner's",
+   "Your"
+  ]
+ ],
+ "score": {
+  "guest": {
+   "low": "तपाईं",
+   "high": "तिमी",
+   "what": "What she calls you: guest, or family",
+   "close": "She calls you family.",
+   "far": "She calls you a guest, for now.",
+   "closeEnd": "She stopped treating you as a guest.",
+   "farEnd": "She was kind, and kept her distance.",
+   "tip": "Longer lines are warmer."
+  },
+  "own": {
+   "low": "English",
+   "high": "नेपाली",
+   "what": "What she speaks with you: English, or Nepali",
+   "close": "She keeps to Nepali with you.",
+   "far": "She slips into English to help you.",
+   "closeEnd": "She kept to Nepali with you.",
+   "farEnd": "She slipped into English now and then, to help you.",
+   "tip": "Longer lines keep her in Nepali."
+  }
+ },
  "things": [
   {
    "ne": "कप",

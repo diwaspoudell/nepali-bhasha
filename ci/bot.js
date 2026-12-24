@@ -10,7 +10,7 @@ window.makeBot = (kind, seed = 1) => {
     if (view == "after") return tap(q(".foot button"), "AFTER " + q(".res").textContent + " | " + all(".own1").map(e => e.textContent).join(" · "));
     if (!U || U.m == "wait") return "";
     if (U.m == "term") { // some types their own word, the others pick: a different one for each seed, and "not sure yet" now and then
-      const b = all("[data-term]"); if (kind == "some" && q("#termin") && U.key != "driver") { const input = q("#termin"); input.value = { mother: "Sanu Maa", father: "राजु बुवा" }[U.key]; q("#termform").requestSubmit(); return `${n}TERM ${U.key} typed ${input.value}`; }
+      const b = all("[data-term]"), host = U.key == "host" && window.HOST && q(`[data-term="${window.HOST}"]`); if (host) { host.click(); return `${n}TERM host ${window.HOST}`; } if (kind == "some" && q("#termin") && U.key != "driver") { const input = q("#termin"); input.value = { mother: "Sanu Maa", father: "राजु बुवा" }[U.key]; q("#termform").requestSubmit(); return `${n}TERM ${U.key} typed ${input.value}`; }
       const e = b[(seed + (kind == "slow" ? 1 : 0)) % b.length]; return tap(e, `${n}TERM ${U.key} ${e.textContent}`); }
     if (U.m == "tap") return tap(q("[data-a=tap]"), "- " + (U.hint || "") + " [" + U.label + "]");
     if (U.m == "pick") { const right = U.nums && T?.phase == "catch" ? U.opts.indexOf(T.fare) : U.nums ? rnd() * U.opts.length | 0 : U.opts.indexOf(SEATQ()), g = U.nums && T?.phase != "catch" ? 1 : hit(), i = g ? right : (right + 1) % U.opts.length; return tap(all("[data-opt]")[i], `${n}${U.q} ${U.opts[i]}${g ? "" : " WRONG"}`); }

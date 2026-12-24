@@ -49,7 +49,7 @@ struct Afterwards: View {
                 }
             }
         case .dinner(let d):
-            VStack(alignment: .leading, spacing: 6) { Text(d.isFamily ? "तिमी" : "तपाईं").font(.nepali(72)).accessibilityLabel(d.isFamily ? "She calls you family" : "She calls you a guest"); Text(d.verdict) }
+            VStack(alignment: .leading, spacing: 6) { Text(d.isFamily ? d.score.high : d.score.low).font(.nepali(72)).minimumScaleFactor(0.6).lineLimit(1).accessibilityLabel(d.isFamily ? d.score.close : d.score.far); Text(d.verdict) }
         case .seat: EmptyView()
         }
     }

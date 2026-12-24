@@ -156,7 +156,7 @@ import SwiftUI
     private func miss(_ m: Making, _ t: Making.Trouble) async {
         m.misses += 1; m.trouble = t
         guard m.misses % 2 == 0 else { return }
-        m.isBusy = true; turn(.lean); let what = Content.shared.lines["what"]!; caption = Caption(lines: [what])
+        m.isBusy = true; turn(.lean); let what = (role == .mother && store.learner.isAtHome ? Content.shared.lines["own.what"] : nil) ?? Content.shared.lines["what"]!; caption = Caption(lines: [what])
         try? await speak(what.ne, slowly: false)
         guard isCurrent(m) else { return }
         m.isBusy = false; m.used = []; m.isShown = true; m.isBuilding = m.isBuilding || m.misses > 3; turn(resting)

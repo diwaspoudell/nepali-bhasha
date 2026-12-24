@@ -24,11 +24,10 @@ struct Rehearse: View {
     private var film: some View {
         ZStack(alignment: .bottom) {
             if camera.state == .running { CameraPreview(session: camera.session).ignoresSafeArea().accessibilityLabel("You, in the front camera") }
-            if case .unavailable(let why) = camera.state { ContentUnavailableView("Rehearse needs your camera", systemImage: "video", description: Text(why)) }
             VStack(alignment: .leading, spacing: 4) {
                 Text(camera.isFilming ? "Recording" : "Introduce yourself to the camera").font(.subheadline).opacity(0.85)
                 ForEach(lines, id: \.self) { l in Text(l).font(.nepali(25)).fixedSize(horizontal: false, vertical: true) }
-                Spacer()
+                if case .unavailable(let why) = camera.state { ContentUnavailableView("Rehearse needs your camera", systemImage: "video", description: Text(why)).padding(.bottom, 100) } else { Spacer() }
             }
             .shadow(color: .black, radius: 6).frame(maxWidth: .infinity, alignment: .leading).padding(.horizontal, 22).padding(.top, 14)
             .background(alignment: .top) { LinearGradient(colors: [.black.opacity(0.7), .black.opacity(0)], startPoint: .top, endPoint: .bottom).frame(height: 300).ignoresSafeArea() }

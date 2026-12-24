@@ -11,6 +11,8 @@ final class Dice { var s: Int; init(_ s: Int) { self.s = s }; func roll() -> Dou
     var steps: [[String]] = [], fare: () -> Int = { 0 }
     /// Always types a word of its own.
     var types = false
+    /// Always eats with this family.
+    var host: String?
     init(_ mind: Dice, skill: Double) { self.mind = mind; self.skill = skill }
     func any(_ n: Int) -> Int { Int(mind.roll() * Double(n)) }
     func says(_ lines: [Line], _ pose: Pose?, hidingLast: Bool) { steps.append(["says"] + lines.map(\.ne)) }
@@ -32,7 +34,7 @@ final class Dice { var s: Int; init(_ s: Int) { self.s = s }; func roll() -> Dou
     func tap(_ label: String, hint: String) { steps.append(["tap", label, hint]) }
     /// Picks, isn't sure, has no word for them, or types a word of their own.
     func ask(_ q: Asking) -> String {
-        let all = q.options.map(\.id) + (q.skip == nil ? [] : ["?"]) + (q.none == nil ? [] : ["-"]) + (q.canType ? ["Sanu Maa", "राजु बुवा"] : []), v = types && q.canType ? "Sanu Maa" : all[any(all.count)]
+        let all = q.options.map(\.id) + (q.skip == nil ? [] : ["?"]) + (q.none == nil ? [] : ["-"]) + (q.canType ? ["Sanu Maa", "राजु बुवा"] : []), v = q.key == "host" && host != nil ? host! : types && q.canType ? "Sanu Maa" : all[any(all.count)]
         steps.append(["term", q.key, q.ask, q.hint, q.options.map(\.id).joined(separator: "|"), v]); return v
     }
     func pose(_ p: Pose) {}
@@ -96,6 +98,24 @@ final class Dice { var s: Int; init(_ s: Int) { self.s = s }; func roll() -> Dou
         }
     }
 
+    /// Dinner with your own mother: nothing on screen or said treats the learner as a guest, or speaks of someone else's family.
+    @Test func yourOwnMotherHasNoGuest() async throws {
+        for seed in 1...40 {
+            let d = Dice(seed * 6007), bot = Bot(Dice(seed * 15485863 % 2147483647), skill: 0.9); bot.host = "own"
+            var me = Learner(), day = 100
+            if seed % 2 == 0 { me.begin(at: 5, today: day) }
+            for n in 0..<4 {
+                bot.steps = []
+                if n == 1 { let t = Taxi(learner: me, today: day, stage: bot, random: d.roll); bot.fare = { t.fare }; try await t.play(); me = t.learner; day += 2; continue }
+                let t = Dinner(learner: me, today: day, stage: bot, random: d.roll); try await t.play(); me = t.learner
+                for x in bot.steps.map({ $0.joined(separator: " ") }) + [t.look, t.verdict] where !x.hasPrefix("term host") {
+                    #expect(!["partner", "friend", "guest", "Ask if you should", "walk home", "goodbye, father", " their "].contains { x.contains($0) }, "\(x)")
+                    if x.hasPrefix("says") { #expect(!["हुनुहुन्छ", "नुभयो", "नुस्"].contains { x.contains($0) }, "\(x)") }
+                }
+                day += 2
+            }
+        }
+    }
     /// No word for anyone before it was asked, and afterwards only this learner's own. This also covers lines that the scenes write themselves.
     @Test func usesNoWordForSomeoneBeforeAsking() async throws {
         for seed in 1...40 {

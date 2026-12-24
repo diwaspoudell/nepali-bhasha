@@ -77,8 +77,8 @@ public enum Pose: String, Sendable { case wait, open, away, shrug, lean, call, d
         var answer = learner.terms[slot] ?? Asking.unsure
         if learner.terms[slot] == nil || (answer == Asking.unsure && !asked.contains(slot)) {
             asked.insert(slot)
-            var x = q; x.ask = learner.family(q.ask)
-            if let again = q.again, learner.terms[q.key] != nil { x.hint = again }
+            var x = q; x.ask = learner.family(q.ask, in: content)
+            x.hint = learner.family(learner.terms[q.key] != nil ? q.again ?? q.hint : q.hint, in: content)
             answer = try await stage.ask(x)
         }
         learner.setTerm(slot, answer); learner.setTerm(q.key, answer); save(learner)
@@ -99,7 +99,7 @@ public enum Pose: String, Sendable { case wait, open, away, shrug, lean, call, d
         let others = content.items.filter { $0.id != i.id && !$0.isListening && $0.scene == i.scene && strength($0.id) > 0 && !me.heard(as: $0.ne, in: content).isEmpty }.map { me.said($0, in: content) }
         let mine = me.said(i, in: content), build = tiles ?? word?.sounds ?? (i.level == .word && i.sounds != nil ? i.sounds! : Item.words(mine.ne, mine.ro))
         let p = Prompt(item: i, line: me.mine(written, in: content), cue: me.mine(cue ?? i.ask, in: content), isNew: first,
-                       hint: hint(own ? (h.isEmpty ? "" : h + " ") + "There's no recording of your own word, so build it." : h), note: i.note,
+                       hint: hint(own ? (h.isEmpty ? "" : h + " ") + "There's no recording of your own word, so build it." : h), note: i.note.map { me.family($0, in: content) },
                        newPieces: newPieces(i).dropFirst(offer ? 1 : 0).map { $0.map { me.mine($0, in: content) } }, tiles: build, lead: lead, others: others, heard: own ? [] : me.heard(as: written.ne, in: content))
         let r = try await stage.make(p)
         if r.instead != nil { return Result(answer: r.answer, instead: r.instead) }

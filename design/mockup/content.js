@@ -2,7 +2,7 @@
 const l = (ne, ro, en, x) => ({ ne, ro, en, ...x });
 const COVERS = {
   taxi: { w: "कति?", ro: "kati?", t: "A taxi to Patan", s: "He'll ask for too much. Get him down.", g: "#AE1730", i: "#FFF", go: "taxi" },
-  dinner: { w: "मिठो", ro: "miṭho", t: "Dinner with the family", s: "The mother decides how close you are.", g: "#0E4A3F", i: "#C9EBD8", go: "dinner" },
+  dinner: { w: "मिठो", ro: "miṭho", t: "Dinner with the family", s: "One word won't stop the rice.", g: "#0E4A3F", i: "#C9EBD8", go: "dinner" },
   intro: { w: "नमस्कार", ro: "namaskār", t: "A formal introduction", s: "First day at a new office.", g: "#25359E", i: "#F7BDCB" },
   clinic: { w: "दुख्यो", ro: "dukhyo", t: "At the clinic", s: "Say where it hurts, and since when.", g: "#E6E8EC", i: "#A3142D" },
   tea: { w: "चिया", ro: "chiyā", t: "Tea with a neighbour", s: "An hour of small talk.", g: "#D88A17", i: "#2B1405" },
@@ -61,7 +61,16 @@ const TERMS = {
   driver: { ask: "What will you call him?", hint: "A family word warms a stranger up. Which one depends on his age and yours.", again: "Someone new. Which word fits his age?", skip: "Not sure yet", none: "No word", type: 1, opts: [
     { id: "dai", ne: "दाइ", ro: "dāi", en: "older brother", s: "दा dā इ i", also: "dai daai daju" }, { id: "bhai", ne: "भाइ", ro: "bhāi", en: "younger brother", s: "भा bhā इ i", also: "bhai bhaai" }, { id: "ankal", ne: "अङ्कल", ro: "aṅkal", en: "uncle", s: "अङ् aṅ कल kal", also: "uncle ankal अंकल" }] }
 };
-const HOSTS = { ask: "Whose parents are you visiting?", hint: "Dinner is nearly ready inside.", opts: [{ id: "partner", en: "My partner's" }, { id: "friend", en: "A friend's" }] };
+const HOSTS = { ask: "Whose parents are you visiting?", hint: "Dinner is nearly ready inside.", opts: [{ id: "partner", en: "My partner's" }, { id: "friend", en: "A friend's" }, { id: "own", en: "My own" }] };
+/* Dinner in your own family: the same evening, but you're no guest, and she speaks to you as to her child. */
+const OWN = [["What does your partner call their mother?", "What do you call your mother?"], ["the word they use", "the word you use"], ["And their father?", "And your father?"], ["He's home tonight too.", "He'll be home later."],
+  ["ask your partner which word to use", "ask at home which word to use"], ["Your partner's father sees you to the door. Say namaste to him too.", "Your father comes home as you step outside. Say namaste to him too."], ["He's at the door as you leave.", "He comes home as you step outside."],
+  ["Say goodbye to the father", "Greet your father"], ["goodbye, father", "hello, father"], ["On the walk home.", "Later that evening."], ["The word the family uses. Ask if you should say it too.", "The word you picked for her."], ["The word the family uses for him.", "The word you picked for him."], ["Your partner's", "Your"]];
+/* what the evening is about: with others, whether she calls you guest or family. At home, whether she stays in Nepali */
+const SCORE = {
+  guest: { low: "तपाईं", high: "तिमी", what: "What she calls you: guest, or family", close: "She calls you family.", far: "She calls you a guest, for now.", closeEnd: "She stopped treating you as a guest.", farEnd: "She was kind, and kept her distance.", tip: "Longer lines are warmer." },
+  own: { low: "English", high: "नेपाली", what: "What she speaks with you: English, or Nepali", close: "She keeps to Nepali with you.", far: "She slips into English to help you.", closeEnd: "She kept to Nepali with you.", farEnd: "She slipped into English now and then, to help you.", tip: "Longer lines keep her in Nepali." }
+};
 /* what each family lets you do, for the growth page */
 const CAN = { ask: "Ask a price", soft: "Push back on a price", offer: "Name your own price", ear: "Catch a fare by ear", walk: "Walk away politely", yes: "Agree", name: "Address people warmly", elder: "Greet both parents", food: "Praise the food", stop: "Refuse more rice", well: "Say how you are", greet: "Greet an elder", learn: "Talk about your Nepali" };
 /* words that later situations share with these, so a new one never starts from nothing */
@@ -91,6 +100,8 @@ const DINNER = {
   warm: l("फेरि आऊ है। यो तिम्रै घर हो।", "pheri āū hai. yo timrai ghar ho.", "Come again. This is your home."),
   cool: l("फेरि आउनुस् है।", "pheri āunus hai.", "Do come again.")
 };
+/* what she says to her own child instead */
+const HOME = { hello: l("आऊ, बस।", "āū, basa.", "Come in, sit down."), well: l("सन्चै छौ?", "sanchai chhau?", "Are you well?"), where: l("मलाई सन्चै छ। यति राम्रो नेपाली कहाँ सिक्यौ?", "malāī sanchai chha. yati rāmro nepālī kahā̃ sikyau?", "I'm well. Where did you learn such good Nepali?"), paid: l("ट्याक्सीलाई कति दियौ?", "ṭyāksīlāī kati diyau?", "How much did you give the taxi?"), more: l("अलि थप न।", "ali thapa na.", "Do have a little more."), what: l("के भन्यौ?", "ke bhanyau?", "What did you say?"), warm: l("राम्रो बोल्यौ। फेरि आऊ है।", "rāmro bolyau. pheri āū hai.", "You spoke well. Come again."), cool: l("फेरि आऊ है।", "pheri āū hai.", "Come again.") };
 const CREDIT = "The Nepali voices are computer-made with Piper, and no native speaker has checked them or the lines. Your side uses the google voice, trained on OpenSLR 43 (CC BY-SA 4.0). The driver is the chitwan voice (CC0). The people and places in the pictures are computer-made too, with FLUX.2 klein. Nobody in them is real.";
 const LENS = [
   { ...l("कप", "kap", "cup"), p: [-.86, .45, -.62], at: [.19, .64], f: l("कप टेबलमा छ।", "kap ṭebalmā chha.", "The cup is on the table.") },
@@ -113,7 +124,7 @@ const NOTES = {
   seat: "You hear a question, show what you understood, then answer it. The app only uses this as a first guess and corrects it from your next few answers.",
   home: "One situation an evening. When you've done it, the app says so and names the day it comes back.",
   taxi: "Nothing is taught before the scene. A word turns up when you need it, and you need it again a minute later with less help. His lowest fare changes every time. On the iPhone, the phone taps your hand when he loses patience.",
-  dinner: "The word she uses for you is the score. तपाईं is for a respected guest, तिमी is for family. One word won't stop the rice. A whole sentence might.",
+  dinner: "The word she uses for you is the score. तपाईं is for a respected guest, तिमी is for family. With your own mother, the score is whether she stays in Nepali. One word won't stop the rice. A whole sentence might.",
   after: "One line to repair, then the evening ends. The return day also goes to the widget and Siri.",
   lens: "In this mockup the camera picture is a drawing. In the app it's the live camera. Object recognition runs on the phone and offers only words from the fixed list.",
   film: "In this mockup nobody is filmed. In the app you record with the front camera, clips stay on your phone, and your first take plays beside your latest.",

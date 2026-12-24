@@ -39,6 +39,12 @@ need an iPhone.
 Asked, never assumed: whose family it is, what they call the mother and the father (before the first knock), and the word
 for a driver (when a line first needs one).
 
+- The family is a partner's, a friend's or the learner's own (`host`: `partner`, `friend`, `own`). The app's texts are
+  written for a partner. `Learner.family()` (`fam` in the mockup) turns them into the others, for `own` with the pairs in
+  `OWN`. A test fails when a pair no longer finds its text, so change both together.
+- At home nobody is a guest. The mother speaks to the learner with तिमी from the start (`HOME`, exported as `own.*`), and
+  the evening's scale isn't तपाईं to तिमी but whether she stays in Nepali or helps in English (`SCORE`).
+- Changing the family later forgets the words for the mother and the father, so they're asked again.
 - The words are `TERMS` in `design/mockup/content.js`. The export carries them to `Core`, where `Terms.swift` puts the
   learner's word into every line, sound tile and hint. The course itself is written with आमा, बुबा and दाइ.
 - Each of the three drivers gets his own word, because the word depends on his age: `driver0` to `driver2`, and `driver`
@@ -66,7 +72,8 @@ for a driver (when a line first needs one).
   job that waits 15 minutes is dropped. Run it again. It tries macos-26 and macos-15, and one is enough. Its log holds
   contact sheets as base64 between `SHEET-BEGIN` and `SHEET-END`.
 - `PLAY=pages` in `ci/pictures.sh` photographs the pages between evenings, for someone who has used the app for a few days.
-- Only one moving picture (`FilmView`) at a time: several live Metal views on one page hung the app. Covers are still images.
+- Load film textures with the callback version of `newTexture`. The one that waits blocks the thread that all async work
+  shares, and the app froze after a scene. Only one moving picture (`FilmView`) at a time all the same; covers are still images.
 - The Mac compiler is stricter than Linux: split long sums, and Siri's phrases need one plain `let` per line.
 
 ## Decided so far
@@ -87,7 +94,8 @@ for a driver (when a line first needs one).
 - Loud rooms: in a quiet room no wrong line was accepted in 544 tries, with loud talk nearby 72 were. Try the iPhone's
   voice processing before trusting it.
 - Whether iOS 27 gives apps a Nepali voice (`ci/probe.swift`, workflow Probe): no Mac with iOS 27 has been free yet.
-- The dinner moves from तपाईं to तिमी as she warms to you. Ask a native speaker whether a partner's mother would, and a friend's.
+- The dinner moves from तपाईं to तिमी as she warms to you. Ask a native speaker whether a partner's mother would, and a friend's,
+  and whether a mother would say `HOME`'s lines to her own grown child.
 - The family words, their spelling and their voices, and whether a visitor should use the family's own word at all.
 - Whether listening still works with a typed word when a real person says it.
 

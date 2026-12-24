@@ -43,6 +43,10 @@ public struct Item: Codable, Hashable, Sendable, Identifiable {
     }
 }
 
+/// What a dinner is about. With others, whether she calls you guest or family. At home, whether she stays in Nepali.
+public struct Score: Codable, Hashable, Sendable {
+    public var low: String, high: String, what: String, close: String, far: String, closeEnd: String, farEnd: String, tip: String
+}
 public struct Cover: Codable, Hashable, Sendable, Identifiable {
     public var id: String, word: String, ro: String, title: String, line: String, paper: String, ink: String, playable: Bool
 }
@@ -59,6 +63,8 @@ public struct Content: Codable, Sendable {
     public var items: [Item], covers: [Cover], seat: [SeatQuestion], can: [String: String], want: [String: String]
     public var hundreds: [String: [String]], moods: [String], buys: [Purchase], lines: [String: Line]
     public var terms: [Asking]
+    /// How the app's own words change for a dinner in the learner's own family: what to find, and what to put there.
+    public var own: [[String]], score: [String: Score]
     public var things: [Thing], film: [String], phrasebook: [PhrasebookLine], credit: String
 
     public static let shared: Content = {

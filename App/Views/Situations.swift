@@ -55,8 +55,8 @@ struct Situations: View {
         case .first: nil
         case .again: "Same rank, different drivers. This time you know more."
         case .holdFirst: taxi ? "The same words again, until they hold. Different drivers." : "The same table, until the words hold."
-        case .invitedBack: "She's asked you back."
-        case .change: taxi ? "After midnight. They start higher and wait less." : "A second invitation."
+        case .invitedBack: "There's another dinner tonight."
+        case .change: taxi ? "After midnight. They start higher and wait less." : "Another dinner, and more to say."
         }
     }
     private var title: String { isDone ? "Enough for tonight" : me.evenings.isEmpty ? "Tonight" : When.name(today, today: today) + " evening" }
@@ -64,7 +64,7 @@ struct Situations: View {
         if isDone, let e = me.evenings.last {
             let open = me.open(), can = me.tally
             return (can.isEmpty ? open > 0 ? "You've met \(open) \(open == 1 ? "line" : "lines"). Next time they start to hold." : "" : "You can say \(can) now\(open > 0 ? ", and you've met \(open) more" : "").")
-                + (e.good ? "" : e.misses > 0 ? " It didn't go your way, so the lines that slipped come back first." : e.scene == "dinner" ? " She'll ask you back, and longer lines will warm her up." : " He could have gone lower. You'll know more next time.")
+                + (e.good ? "" : e.misses > 0 ? " It didn't go your way, so the lines that slipped come back first." : e.scene == "dinner" ? " There'll be another dinner, and longer lines will warm her up." : " He could have gone lower. You'll know more next time.")
         }
         guard !me.evenings.isEmpty else { return "One evening, one situation. It takes a few minutes." }
         let due = me.due(today: today).count, new = content.items.contains { $0.scene == me.plan().scene && !$0.isListening && me.strength($0.id) == 0 }

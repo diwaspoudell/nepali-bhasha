@@ -35,13 +35,13 @@ struct YourNepali: View {
     private var host: some View {
         let q = content.host, v = store.learner.terms[q.key]
         return Button { editing = q } label: {
-            LabeledContent { Text(q.options.first { $0.id == v }?.en ?? "You'll be asked").foregroundStyle(.secondary) } label: { Text("Whose family you visit") }.contentShape(.rect)
+            LabeledContent { Text(q.options.first { $0.id == v }?.en ?? "You'll be asked").foregroundStyle(.secondary) } label: { Text("Whose family you eat with") }.contentShape(.rect)
         }.buttonStyle(.plain).accessibilityHint("Change it")
     }
     /// One person and the word for them. A tap asks again.
     private func person(_ p: Person) -> some View {
         var q = content.asking(p); q.ask = store.learner.family(q.ask)
-        let name = store.learner.family(p == .driver ? "A taxi driver" : "Your partner's \(p.rawValue)")
+        let name = p == .driver ? "A taxi driver" : store.learner.terms["host"] == nil ? "The \(p.rawValue)" : store.learner.family("Your partner's \(p.rawValue)")
         return Button { editing = q } label: {
             LabeledContent { Text(word(p)).foregroundStyle(.secondary) } label: { Text(name) }.contentShape(.rect)
         }.buttonStyle(.plain).accessibilityHint("Change the word")

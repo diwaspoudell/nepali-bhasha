@@ -27,7 +27,7 @@ sim 20 status_bar "$UDID" override --time 21:41
 case ${PLAY:-taxi} in
   taxi) play "$UDID" taxi BOT=quick SCENE=taxi;;
   pages) LONG=300 play "$UDID" pages BOT=quick SCENE=pages; sim 20 ui "$UDID" content_size accessibility-large; LONG=300 play "$UDID" pages-large BOT=quick SCENE=pages; play "$UDID" seat-large BOT=some SCENE=seat MOST=8;;
-  dinner) play "$UDID" dinner-own BOT=some SCENE=dinner NAMES=own; play "$UDID" seat BOT=some SCENE=seat MOST=8;;
+  dinner) play "$UDID" dinner-own BOT=some SCENE=dinner NAMES=own; play "$UDID" dinner-mine BOT=quick SCENE=dinner NAMES=mine; play "$UDID" seat BOT=some SCENE=seat MOST=8;;
   small) small;;
   motion) moving "$UDID" motion-dinner dinner 62; moving "$UDID" motion-taxi taxi 62; play "$UDID" dinner-picked BOT=quick SCENE=dinner NAMES=another;;
 esac

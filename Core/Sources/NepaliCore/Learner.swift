@@ -75,6 +75,7 @@ public struct Learner: Codable, Sendable {
 
     public var isNew: Bool { memory.isEmpty }
     public mutating func setTerm(_ key: String, _ value: String) { terms[key] = value }
+    mutating func forgetTerm(_ key: String) { terms[key] = nil }
     public func strength(_ id: String) -> Int { memory[id]?.strength ?? 0 }
 
     // MARK: answers
