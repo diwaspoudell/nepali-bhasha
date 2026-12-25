@@ -20,8 +20,8 @@ import SwiftUI
     }
     private static func answers(_ m: Moment, _ tries: Int) -> Caught {
         let right = Caught.line(m.names[m.wanted[0]]!, isBuilt: false)
-        if kind == "fluent" { return Meaning.shared.kinds[m.turn]?.last.map { .meant($0, said: "अँ, त्यही त") } ?? right } // whatever kind of answer the course doesn't teach there
-        return switch kind { case "quick": right; case "silent": .nothing; case "slow": m.tip != nil ? (tries % 2 == 0 ? right : .unplaced(said: "यो कुरा राम्रो")) : plays == 1 && m.names[m.wanted[0]] != "namaste" ? .out : tries < 2 ? .other : right; default: m.tip != nil || tries > 1 ? right : .out }
+        if kind == "fluent" { return Meaning.shared.kinds[m.turn]?.last.map { .meant($0, said: "their own words") } ?? right } // whatever kind of answer the course doesn't teach there
+        return switch kind { case "quick": right; case "silent": .nothing; case "slow": m.tip != nil ? (tries % 2 == 0 ? right : .unplaced(said: "other words")) : plays == 1 && m.names[m.wanted[0]] != "namaste" ? .out : tries < 2 ? .other : right; default: m.tip != nil || tries > 1 ? right : .out }
     }
     static func play(_ p: Playing) {
         guard let kind else { return }
