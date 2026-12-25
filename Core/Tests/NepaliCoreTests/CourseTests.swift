@@ -74,7 +74,7 @@ import Testing
     }
     @Test func nothingSaidMeansTheReadyPath() {
         var w = Wish(); while let q = w.next { w.asked.append(q.field); w.take(Reading(), said: "I'm not sure", asked: q.field, today: today) }
-        #expect(w.asked == [.people, .purpose, .wants, .date, .knows]); #expect(w.path(today: today) == Route()); #expect(Route().units == Array(1...12)); #expect(c.label(w.lead) == "an older relative")
+        #expect(w.asked == [.people, .purpose, .wants, .date, .knows]); #expect(w.path(today: today) == Route()); w = Wish(); while let q = w.open { w.asked.append(q.field) }; #expect(w.asked == [.people, .purpose, .wants, .date] && w.how == nil && w.knows == nil); #expect(Route().units == Array(1...12)); #expect(c.label(w.lead) == "an older relative")
     }
     @Test func daysInWords() {
         for (t, d) in ["in july": "2027-07-15", "may": "2027-05-15", "on 3 march": "2027-03-03", "in three weeks": "2027-01-15", "next month": "2027-01-24", "a wedding in december": "2026-12-25", "maybe": nil, "i may go": nil] as [String: String?] {
@@ -92,11 +92,11 @@ import Testing
 @Suite struct FamilyTests {
     let c = Course.shared, today = Talk.today
     @Test func pagesSayOnlyWhatWasSaid() {
-        var w = Wish(); #expect(c.opening(w) == "Everyday family talk, from the first hello."); #expect(c.rows(w).map(\.text) == ["An older relative, until you say who", "Mostly on calls, I assumed", "Everyday family talk", "None", "Starting from nothing, I assumed"])
+        var w = Wish(); #expect(c.opening(w) == "Everyday family talk, from the first hello."); #expect(c.rows(w).map(\.text) == ["An older relative, until you say who", "Everyday family talk", "None"])
         w.purpose = "work"; #expect(!c.opening(w).contains("family") && c.missing(w)!.hasPrefix("Nepali for work isn't ready yet.") && c.rows(w).last?.text == "For work")
         w = Wish(); for x in ["partner's mother", "uncle"] { w.pick(x, in: .people, today: today) }; w.pick("food and cooking", in: .wants, today: today); w.pick("wedding", in: .date, today: today)
         #expect(c.opening(w) == "Made for talking with your partner's mother and your uncle, about food."); #expect(c.missing(w) == nil && c.standIn(w) == nil)
-        #expect(w.date?.on == "2027-02-15" && c.rows(w)[3].text == "A wedding in February 2027"); #expect(w.place(of: "uncle", in: .people) == 2 && w.place(of: "", in: .date) == nil)
+        #expect(w.date?.on == "2027-02-15" && c.rows(w)[2].text == "A wedding in February 2027"); #expect(w.place(of: "uncle", in: .people) == 2 && w.place(of: "", in: .date) == nil)
         let r = w.path(today: today); #expect(r.units == [1, 2, 3, 4, 11, 7, 5, 6, 8, 9, 10, 12]); #expect(c.reason(7, w, r) == "You asked for food" && c.reason(11, w, r) == "Before a wedding" && c.reason(6, w, r) == nil && c.reason(12, w, r) == "Everything together")
         #expect(c.order(w, r) == "Plans and food come first, to be ready for a wedding in February 2027.")
     }

@@ -21,16 +21,17 @@ struct Home: View {
             }
         }
         .foregroundStyle(Color.cream).tint(Color.cream).preferredColorScheme(.dark).background(Color("Night"))
+        .onChange(of: offers.map(\.id)) { skipped = 0 }
         .onChange(of: offer.id, initial: true) { _, id in reel.look(c[id]!.picture(.rest), zoom: 1.06) }
     }
     private func page(_ s: Situation) -> some View {
         VStack(alignment: .leading, spacing: 12) {
-            Text(s.title).font(.largeTitle.weight(.bold)).fixedSize(horizontal: false, vertical: true).accessibilityAddTraits(.isHeader)
+            Text(s.title).font(.largeTitle.weight(.bold)).fixedSize(horizontal: false, vertical: true).accessibilityAddTraits(.isHeader).id(s.id).transition(.comes)
             Text(s.where_).opacity(0.9).fixedSize(horizontal: false, vertical: true)
             Text(store.family.standing.why(offer)).fixedSize(horizontal: false, vertical: true)
             Pace { skipped = 0 }.padding(.top, 2)
             Button("Go in") { play(s) }.buttonStyle(BigButton()).padding(.top, 2)
-            if offers.count > 1 { Button("Somewhere else") { withAnimation { skipped += 1 } }.font(.body.weight(.semibold)).frame(maxWidth: .infinity, minHeight: 44) }
+            if offers.count > 1 { Button("Somewhere else") { skipped += 1 }.font(.body.weight(.semibold)).frame(maxWidth: .infinity, minHeight: 44) }
         }.frame(maxWidth: .infinity, alignment: .leading).padding(.horizontal, 22).padding(.bottom, 12)
     }
 }
@@ -62,7 +63,7 @@ struct Noticed: View {
                 ScrollView {
                     VStack(alignment: .leading, spacing: 18) { Text(store.family.standing.headline()).font(.largeTitle.weight(.bold)).fixedSize(horizontal: false, vertical: true).accessibilityAddTraits(.isHeader); Abilities() }.frame(maxWidth: .infinity, alignment: .leading).padding(.top, 40)
                 }.scrollBounceBehavior(.basedOnSize).defaultScrollAnchor(.bottom, for: .alignment)
-                Text("I go by which line you said. I can't judge your accent.").font(.footnote).opacity(0.85).multilineTextAlignment(.center).padding(.vertical, 10)
+                Text("I go by which line you said. I can't judge your accent.").font(.footnote).opacity(0.85).frame(maxWidth: .infinity, alignment: .leading).padding(.vertical, 12)
                 Button("Go on", action: on).buttonStyle(BigButton())
             }.padding(.horizontal, 22).padding(.bottom, 12)
         }

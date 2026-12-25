@@ -10,6 +10,7 @@ import SwiftUI
     private(set) var isAway = true
     private(set) var isMuted: Bool
     private(set) var isTheirTurn = false
+    @ObservationIgnored private(set) var isOver = false
     /// Why they answer silently although they didn't ask for it.
     private(set) var notice = ""
     private(set) var put: [Int] = []
@@ -38,7 +39,7 @@ import SwiftUI
         work = Task { do { var all = false; if let s { all = try await run.play(s) } else { try await run.visit() }; if !now.isLeft { close(); done(all) } } catch { close() } }
     }
     func leave() { now.isLeft = true; work?.cancel(); fail?(); ears.stop(); close() }
-    private func close() { finding.stop(); Player.shared.stop(); Player.shared.isDiscreet = false }
+    private func close() { isOver = true; finding.stop(); Player.shared.stop(); Player.shared.isDiscreet = false }
     func comeBack() { if panel == .camera, finding.found == nil { finding.look() } }
     /// The app went to the background. The microphone waits until they say that they're back.
     func rest() { finding.stop(); if case .listening = panel { now.isHeld = true; now.isSwitched = true; ears.stop() } }
@@ -47,7 +48,7 @@ import SwiftUI
 
     func look(_ picture: String, zoom: Double) { reel.look(picture, zoom: zoom) }
     func away(_ a: Bool) { isAway = a; isTheirTurn = false }
-    func show(_ p: Page) { withAnimation(.easeOut(duration: 0.3)) { page = p; panel = .none } }
+    func show(_ p: Page) { page = p; panel = .none } // never animated: see `comes`
     func choose(_ p: Page, _ o: [Option]) async throws -> String { try await ask(.choose(o), p) }
     func speak(_ line: String, _ r: Voices.Role, slowly: Bool) async throws {
         try Task.checkCancellation(); let isTheirs = r != .you && r != .passenger; now.isTalking = isTheirs; defer { now.isTalking = false }
@@ -72,9 +73,9 @@ import SwiftUI
                 notice = ""; guard let id = m.reads(put.map { m.tiles[$0][0] }) else { try await pause(0.4); return .other }
                 try await speak(run.sound(of: id), .you, slowly: false); return .line(id, isBuilt: true)
             }
-            if let stand { withAnimation { page = p; panel = .listening(m) }; return await stand(m) }
+            if let stand { page = p; panel = .listening(m); return await stand(m) }
             if now.isHeld || AVAudioApplication.shared.recordPermission != .granted { let a = try await ask(.say(m), p); if a == "out" { return .out }; guard a == "go" else { continue } }
-            now.isHeld = false; withAnimation(.easeOut(duration: 0.3)) { page = p; panel = .listening(m) }
+            now.isHeld = false; page = p; panel = .listening(m)
             Player.shared.pauseForListening(); let r = await ears.hear(m); Player.shared.resume()
             try Task.checkCancellation()
             if now.isOut { return .out }
@@ -104,7 +105,7 @@ import SwiftUI
             var waiting = true
             answer = { v in guard waiting else { return }; waiting = false; c.resume(returning: v) }
             fail = { guard waiting else { return }; waiting = false; c.resume(throwing: CancellationError()) }
-            withAnimation(.easeOut(duration: 0.3)) { page = on; panel = p }
+            page = on; panel = p
         }
     }
 }

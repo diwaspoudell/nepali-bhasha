@@ -58,6 +58,9 @@ public extension Wish {
         Route(first: people.first?.age ?? "adult", how: how ?? "calls", wants: (wants ?? []).compactMap { c.topics[$0] }, weeks: weeks(from: today))
     }
 
+    /// What the app asks next. Whether they talk on calls and how much Nepali they know don't decide anything any more, so nobody is asked:
+    /// the first visit hears what they know.
+    var open: Question? { var w = self; w.how = how ?? "calls"; w.knows = knows ?? "nothing"; return w.next }
     /// What to ask next. Each field gets one chance, and nobody is asked more than five questions.
     var next: Question? {
         guard asked.count < 5 else { return nil }

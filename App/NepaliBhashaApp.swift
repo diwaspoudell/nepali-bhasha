@@ -19,18 +19,18 @@ struct Root: View {
             Color("Night").ignoresSafeArea()
             switch screen {
             case nil: Color.clear
-            case .scene(let p): SceneView(playing: p, leave: store.family.hasVisited ? { p.leave(); home() } : nil).id(p.id).transition(.opacity)
-            case .noticed: Noticed { store.family.wish.asked.isEmpty ? show(.questions) : home() }.transition(.opacity)
-            case .questions: Questions { chooser.think(store.family); home() }.transition(.opacity)
-            case .home(let o): Home(offers: o, play: { play($0) }, you: { show(.you) }).id(o.map(\.id)).transition(.opacity)
-            case .you: You(again: { play(nil) }, done: { chooser.think(store.family); home() }).transition(.opacity)
+            case .scene(let p): SceneView(playing: p, leave: store.family.hasVisited ? { p.leave(); home() } : nil).id(p.id).transition(.comes)
+            case .noticed: Noticed { store.family.wish.asked.isEmpty ? show(.questions) : home() }.transition(.comes)
+            case .questions: Questions { chooser.think(store.family); home() }.transition(.comes)
+            case .home(let o): Home(offers: o, play: { play($0) }, you: { show(.you) }).transition(.comes)
+            case .you: You(again: { play(nil) }, done: { chooser.think(store.family); home() }).transition(.comes)
             case .page(let p): if p == "understood" { Understood() } else { NavigationStack { Trial() } }
             }
         }
         .onChange(of: store.family.standing.speed) { if case .home = screen { home() } }
         .task { if screen == nil { Autopilot.start(store, go: go); if screen == nil { go(store.family.hasVisited ? "home" : "visit") } } }
     }
-    private func show(_ s: Screen) { Player.shared.stop(); withAnimation(.easeInOut(duration: 0.35)) { screen = s } }
+    private func show(_ s: Screen) { Player.shared.stop(); screen = s }
     private func home() { store.updateWidget(); show(.home(chooser.offers(store.family))) }
     /// Nil is the first visit. The scenes after this one are thought about as soon as it's counted.
     private func play(_ s: Situation?) {

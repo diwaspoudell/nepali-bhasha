@@ -41,7 +41,7 @@ struct Questions: View {
         .onAppear { if now == nil { go() } }
         .onChange(of: phase) { _, p in if p == .active { wait = Asker.wait } }
     }
-    private func go() { now = wish.next; if now == nil { done() } }
+    private func go() { now = wish.open; if now == nil { done() } }
     private func chips(_ q: Wish.Question) -> some View {
         VStack(alignment: .leading, spacing: 10) {
             Flow(spacing: 10) {

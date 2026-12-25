@@ -94,7 +94,7 @@ struct FilmView: UIViewRepresentable {
     let reel: Reel
     func makeUIView(context: Context) -> MTKView {
         let v = MTKView(frame: .zero, device: FilmStock.shared?.device)
-        v.colorPixelFormat = .bgra8Unorm; v.preferredFramesPerSecond = 30; v.isUserInteractionEnabled = false; v.isOpaque = true; v.clearColor = MTLClearColor(red: 0.05, green: 0.02, blue: 0.04, alpha: 1)
+        v.colorPixelFormat = .bgra8Unorm; v.preferredFramesPerSecond = Autopilot.isFast ? 8 : 30; v.isUserInteractionEnabled = false; v.isOpaque = true; v.clearColor = MTLClearColor(red: 0.05, green: 0.02, blue: 0.04, alpha: 1)
         v.contentScaleFactor = min(2, context.environment.displayScale); v.autoResizeDrawable = true; v.isAccessibilityElement = false
         reel.attach(v); return v
     }

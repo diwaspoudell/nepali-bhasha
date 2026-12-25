@@ -24,7 +24,7 @@ struct You: View {
                 }
                 part("What you want") {
                     if f.wish.asked.isEmpty { link("Say what you want Nepali for", "A few questions, so that the right scenes come first") { sheet = .wants } }
-                    else { link("What I understood", course.isMade(f.wish) ? course.opening(f.wish) : "Everyday family talk, until you say more") { sheet = .understood }; if f.wish.next != nil { link("Answer the other questions", "They're still open") { sheet = .wants } } }
+                    else { link("What I understood", course.isMade(f.wish) ? course.opening(f.wish) : "Everyday family talk, until you say more") { sheet = .understood }; if f.wish.open != nil { link("Answer the other questions", "They're still open") { sheet = .wants } } }
                 }
                 part("Beside the scenes") {
                     link("Name things around you", "A Nepali word, and the camera to find the thing") { sheet = .lens }

@@ -47,14 +47,12 @@ public extension Course {
 public extension Course {
     struct Row: Identifiable, Equatable, Sendable { public var id: Wish.Field, name: String, text: String }
 
-    /// Every field, and which of them nobody has said yet.
+    /// Every field that has a say in which scene comes next, and which of them nobody has said yet.
     func rows(_ w: Wish) -> [Row] {
-        let how = ["calls": "Mostly on calls", "visits": "Face to face", "both": "On calls and face to face"][w.how ?? "calls"]!, alone = isAlone(w)
+        let alone = isAlone(w)
         var a = [Row(id: .people, name: "You want to talk to", text: !w.people.isEmpty ? Self.joined(w.people.map(label)).capitalisedFirst : alone ? "Nobody yet, so an older relative to practise with" : "An older relative, until you say who"),
-                 Row(id: .how, name: "How", text: how + (w.how == nil ? ", I assumed" : "")),
                  Row(id: .wants, name: "What about", text: w.wants.map { Self.joined($0.map { text(wants, $0) }).capitalisedFirst } ?? "Everyday family talk"),
-                 Row(id: .date, name: "A day to be ready for", text: w.date.map { text($0).capitalisedFirst } ?? "None"),
-                 Row(id: .knows, name: "Your Nepali now", text: text(knows, w.knows ?? "nothing").capitalisedFirst + (w.knows == nil ? ", I assumed" : ""))]
+                 Row(id: .date, name: "A day to be ready for", text: w.date.map { text($0).capitalisedFirst } ?? "None")]
         if w.people.isEmpty, let p = w.purpose { a.append(Row(id: .purpose, name: "Why", text: text(purposes, p).capitalisedFirst)) }
         return a
     }

@@ -17,13 +17,13 @@ struct SceneView: View {
                 // the face makes room when there's much to read
                 FilmView(reel: playing.reel).offset(y: !playing.isAway && low > g.size.height * 0.45 ? -g.size.height * 0.12 : 0).animation(still ? nil : .easeInOut(duration: 0.9), value: low)
                     .overlay { Color.black.opacity(playing.isAway ? 0.42 : 0).animation(.easeInOut(duration: 0.9), value: playing.isAway) }.ignoresSafeArea().accessibilityHidden(true)
-                if playing.panel == .camera { Showing(finding: playing.finding).ignoresSafeArea().transition(.opacity) }
+                if playing.panel == .camera { Showing(finding: playing.finding).ignoresSafeArea().transition(.comes) }
                 VStack {
                     HStack {
                         if let leave { Button(action: leave) { Image(systemName: "xmark").font(.body.weight(.semibold)).frame(width: 44, height: 44).background(.ultraThinMaterial, in: .circle) }.accessibilityLabel("Leave") }
                         Spacer(minLength: 8)
                         if playing.isTheirTurn { Button(playing.isMuted ? "Answering silently" : "I can't talk now") { playing.toggleMute() }.buttonStyle(Pill(isOn: playing.isMuted)).accessibilityAddTraits(playing.isMuted ? .isSelected : []) }
-                    }.frame(minHeight: 44).padding(.horizontal, 14)
+                    }.frame(minHeight: 44).padding(.horizontal, 14).padding(.top, g.safeAreaInsets.top < 20 ? 14 : 0) // an iPhone with a home button has nothing up there that keeps a distance
                     Spacer(minLength: 0)
                 }
                 // the question about a relative always scrolls: it keeps what was tapped and typed, also when the keyboard takes half the screen
@@ -37,6 +37,11 @@ struct SceneView: View {
         .onChange(of: phase) { _, p in if p == .background { playing.rest() } else if p == .active { playing.comeBack() } }
     }
     private func scrolling(_ short: Bool) -> some View { ScrollView { Low(playing: playing, short: short) }.scrollBounceBehavior(.basedOnSize).defaultScrollAnchor(.bottom) }
+}
+
+extension AnyTransition {
+    /// What's new fades in where it belongs, and what's over is gone at once. Nothing slides, so two texts never lie on top of each other.
+    static var comes: AnyTransition { .asymmetric(insertion: .opacity.animation(.easeOut(duration: 0.3)), removal: .identity) }
 }
 
 /// Darker exactly as far up as there's something to read.
@@ -74,12 +79,12 @@ private struct Low: View {
                 VStack(alignment: .leading, spacing: 0) {
                     Text(l.ne).font(.nepali(short ? 28 : 33)).fixedSize(horizontal: false, vertical: true); Text(l.ro).font(.callout).opacity(0.92)
                     if p.isMeant { Text(l.en).font(.callout).opacity(0.92) }
-                }.accessibilityElement(children: .combine)
+                }.accessibilityElement(children: .combine).id(l.ne).transition(.comes)
             }
-            if !p.title.isEmpty { Text(p.title).font(p.theirs == nil ? (short ? .title.weight(.bold) : .largeTitle.weight(.bold)) : .title2.weight(.bold)).fixedSize(horizontal: false, vertical: true).accessibilityAddTraits(.isHeader) }
-            if !p.cue.isEmpty { Text(p.cue.mixed(nepali: 25)).font(.title3.weight(.semibold)).fixedSize(horizontal: false, vertical: true) }
-            if !p.text.isEmpty { Text(p.text.mixed(nepali: 19)).opacity(0.9).fixedSize(horizontal: false, vertical: true) }
-            panel
+            if !p.title.isEmpty { Text(p.title).font(p.theirs == nil ? (short ? .title.weight(.bold) : .largeTitle.weight(.bold)) : .title2.weight(.bold)).fixedSize(horizontal: false, vertical: true).accessibilityAddTraits(.isHeader).id(p.title).transition(.comes) }
+            if !p.cue.isEmpty { Text(p.cue.mixed(nepali: 25)).font(.title3.weight(.semibold)).fixedSize(horizontal: false, vertical: true).id(p.cue).transition(.comes) }
+            if !p.text.isEmpty { Text(p.text.mixed(nepali: 19)).opacity(0.9).fixedSize(horizontal: false, vertical: true).id(p.text).transition(.comes) }
+            panel.transition(.comes)
             if !p.note.isEmpty { note(p.note) }
         }
         .frame(maxWidth: .infinity, alignment: .leading).padding(.horizontal, 22).padding(.bottom, 12)

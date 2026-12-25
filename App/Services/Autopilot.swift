@@ -7,6 +7,8 @@ import SwiftUI
 @MainActor enum Autopilot {
     private static let env = ProcessInfo.processInfo.environment
     private static var kind: String? { env["BOT"] }
+    /// Fewer frames when it plays fast, because a simulator draws every one of them with the processor.
+    static var isFast: Bool { kind != nil && env["LIVE"] == nil }
     private static var number = 0, times: [String: Int] = [:], go: (String) -> Void = { _ in }, plays = 0, seen: Set<String> = []
     private static weak var store: Store?
 
@@ -29,7 +31,7 @@ import SwiftUI
         }
         Task {
             var last = ""; let began = Date.now
-            while Date.now.timeIntervalSince(began) < 240, me == plays {
+            while Date.now.timeIntervalSince(began) < 400, me == plays, !p.isOver {
                 await rest(0.12); let now = "\(p.panel)\(p.page)\(p.put.count)"; guard now != last else { continue }
                 last = now; await rest(0.45)
                 switch p.panel {
@@ -47,15 +49,15 @@ import SwiftUI
                 }
             }
         }
-        Task { await pages(after: me) }
+        Task { await pages(after: me, p) }
     }
     /// Whatever stands between the scenes. It goes on by itself until it has played as many as SCENES says.
-    private static func pages(after me: Int) async {
-        while me == plays, store?.family.hasVisited != true || (store?.family.standing.n ?? 0) < me { await rest(0.3); if times["finished"] != nil { return } }
-        await rest(5) // the last pages of the scene
+    private static func pages(after me: Int, _ p: Playing) async {
+        while me == plays, !p.isOver { await rest(0.2) }
+        await rest(0.8)
         guard me == plays else { return }
         if me == 1 { await photo("noticed"); go("questions"); await rest(2); await photo("questions") }
-        go("home"); await rest(1.6); await photo("home")
+        go("home"); await rest(2.5); await photo("home")
         guard me < Int(env["SCENES"] ?? "3")!, let store else { return await pages() }
         go(store.family.standing.next()[0].id)
     }
@@ -85,5 +87,5 @@ import SwiftUI
     private static func rest(_ s: Double) async { try? await Task.sleep(for: .seconds(s)) }
 }
 #else
-@MainActor enum Autopilot { static func start(_: Store, go: (String) -> Void) {}; static func play(_: Playing) {} }
+@MainActor enum Autopilot { static let isFast = false; static func start(_: Store, go: (String) -> Void) {}; static func play(_: Playing) {} }
 #endif
