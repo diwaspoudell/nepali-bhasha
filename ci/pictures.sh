@@ -16,7 +16,7 @@ play() { # phone, name, then settings for the app
   [ -e "$D/finished" ] && echo "PLAYED $N in $((SECONDS - FROM))" || { echo "NOT FINISHED $N"; ls -t ~/Library/Logs/DiagnosticReports/NepaliBhasha* 2>/dev/null | head -1 | xargs head -c 3000; }
   local OUT; OUT=$(.venv/bin/python ci/sheets.py "$D"); until mkdir pictures/lock 2> /dev/null; do sleep 1; done; echo "$OUT"; rmdir pictures/lock
 }
-RUNTIME=$(xcrun simctl list runtimes -j | python3 -c "import json,sys;print([r['identifier'] for r in json.load(sys.stdin)['runtimes'] if r['isAvailable'] and 'iOS-26' in r['identifier']][-1])")
+RUNTIME=$(xcrun simctl list runtimes -j | python3 -c "import json,sys;print([r['identifier'] for r in json.load(sys.stdin)['runtimes'] if r['isAvailable'] and 'iOS' in r['identifier']][-1])")
 small() { local U; xcrun simctl shutdown "$UDID"; U=$(xcrun simctl create small "iPhone SE (3rd generation)" "$RUNTIME") || return; sim 60 boot "$U"; sim 300 bootstatus "$U" > /dev/null; sleep 25; say "small phone ready"; play "$U" slow BOT=slow SCENE=taxi; home small "$U"; }
 # the home screen after leaving the app, to see its name under the icon
 home() { local D=pictures/home-$1; mkdir -p "$D"; sim 40 launch "$2" com.apple.springboard; sleep 6; sim 40 io "$2" screenshot --type=jpeg "$D/01-icon.jpg" || say "no home screen"; .venv/bin/python ci/sheets.py "$D"; }
