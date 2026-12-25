@@ -130,6 +130,8 @@ for a driver (when a line first needs one).
   one person up close and at real-time motion.
 - **After changing lines or rules in the mockup**: `node tools/export.mjs`. It copies lines, voices and test cases into
   `Core`. It finds code in `app.js` by marker comments, so keep those.
+- **Quick build** (`.github/workflows/quick.yml`) runs at a push to `course-core`: builds the app with Xcode 26 on a Mac that starts at once,
+  runs all tests and prints pictures of the new setup screens. Use it before the slower `App` run.
 - **GitHub Actions**: `Core` and `Mockup` run in a minute or two. `App` needs a Mac runner, and those are often full: a
   job that waits 15 minutes is dropped. Run it again. It tries macos-26 and macos-15, and one is enough. Its log holds
   contact sheets as base64 between `SHEET-BEGIN` and `SHEET-END`.
