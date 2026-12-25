@@ -19,6 +19,8 @@ public struct Situation: Decodable, Sendable, Identifiable, Equatable {
         public var grave: Bool
         /// The learner shows something with the camera.
         public var camera: Bool
+        /// Where Meaning keeps the kinds of answer that make sense here.
+        public var meaning: String { camera ? say[0] : them ?? say[0] }
     }
     public var id: String, title: String, where_: String, who: Who
     /// How much there is to follow, and whether the learner answers (1) or leads (3).
