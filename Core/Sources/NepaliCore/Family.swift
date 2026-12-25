@@ -9,11 +9,19 @@ public struct Family: Codable, Equatable, Sendable {
     public var passed: [Int] = []
     /// What they have said so far, line by line.
     public var practice = Practice()
+    /// Where they stand in the scenes. The first visit has happened once `hasVisited` is true.
+    public var standing = Standing(), hasVisited = false
+    /// Who the people in the scenes are in their own family, by voice. Asked the first time that someone turns up, never assumed.
+    public var kin: [String: Kin] = [:]
+    /// They answer silently, by putting the line together.
+    public var isQuiet = false
     public init() {}
     public init(from d: Decoder) throws {
         let c = try d.container(keyedBy: CodingKeys.self)
         wish = try c.decodeIfPresent(Wish.self, forKey: .wish) ?? Wish(); callword = try c.decodeIfPresent(String.self, forKey: .callword); passed = try c.decodeIfPresent([Int].self, forKey: .passed) ?? []
         practice = try c.decodeIfPresent(Practice.self, forKey: .practice) ?? Practice()
+        standing = try c.decodeIfPresent(Standing.self, forKey: .standing) ?? Standing(); hasVisited = try c.decodeIfPresent(Bool.self, forKey: .hasVisited) ?? false
+        kin = try c.decodeIfPresent([String: Kin].self, forKey: .kin) ?? [:]; isQuiet = try c.decodeIfPresent(Bool.self, forKey: .isQuiet) ?? false
     }
     public func word(in c: Course = .shared) -> Callword? { Callword(callword, for: c.relative(wish.lead?.who)) }
 
@@ -21,6 +29,18 @@ public struct Family: Codable, Equatable, Sendable {
     public mutating func change(_ work: (inout Wish) -> Void) {
         let who = wish.lead; work(&wish); if wish.lead != who { callword = nil }
     }
+}
+
+/// Someone from the scenes, as the learner knows them: which relative, and the word for them. The word is kept like every other: an id, their own text, or "?".
+public struct Kin: Codable, Equatable, Sendable {
+    public var who: String, word: String?
+    public init(who: String, word: String? = nil) { self.who = who; self.word = word }
+    public func callword(in c: Course = .shared) -> Callword? { who == "nobody" ? nil : Callword(word, for: c.relative(who)) }
+}
+public extension Course {
+    /// Who somebody in a scene can be in the learner's family.
+    func elders(they: String) -> [Relative] { let face = they == "he" ? "man" : "woman"; return who.filter { $0.face == face && $0.id != "nobody" } }
+    func asking(_ r: Relative) -> Asking { Asking(key: r.id, ask: r.ask, hint: r.hint, again: nil, skip: "Not sure yet", none: nil, canType: true, options: r.words) }
 }
 
 /// The words on the learner's own pages: what was understood, and the path. Never a word for someone that they didn't choose.

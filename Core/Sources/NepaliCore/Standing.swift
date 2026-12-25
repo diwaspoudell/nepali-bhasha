@@ -158,4 +158,6 @@ public struct Climb: Equatable, Sendable {
         if [.alone, .second, .built].contains(w) { mute = 0 } else if w != .silent, w != .unsure { mute += 1 }
         return Step(stop: lost > 1, listenOnly: mute > 1, ask: still > 1)
     }
+    /// They couldn't follow, and then said it with help: that's one more they didn't say, and it doesn't make up for not following.
+    public mutating func unsaid() { mute += 1 }
 }
