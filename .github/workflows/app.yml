@@ -42,7 +42,7 @@ jobs:
         run: |
           set -o pipefail
           xcodebuild test-without-building -project NepaliBhasha.xcodeproj -scheme NepaliBhasha -destination "id=$UDID" -derivedDataPath build > test.log 2>&1; S=$?
-          grep -aE "✘|✔|Test run with|error:|Fatal" test.log | sort -u | head -90; exit $S
+          grep -aE "✘|✔|Test run with|error:|Fatal|PROBE" test.log | sort -u | head -90; exit $S
       - name: Pictures on iOS 27
         if: ${{ !cancelled() && env.UDID }}
         timeout-minutes: 32

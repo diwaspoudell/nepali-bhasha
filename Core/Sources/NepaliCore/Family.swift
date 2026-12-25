@@ -7,10 +7,13 @@ public struct Family: Codable, Equatable, Sendable {
     public var callword: String?
     /// The calls they have taken without help.
     public var passed: [Int] = []
+    /// What they have said so far, line by line.
+    public var practice = Practice()
     public init() {}
     public init(from d: Decoder) throws {
         let c = try d.container(keyedBy: CodingKeys.self)
         wish = try c.decodeIfPresent(Wish.self, forKey: .wish) ?? Wish(); callword = try c.decodeIfPresent(String.self, forKey: .callword); passed = try c.decodeIfPresent([Int].self, forKey: .passed) ?? []
+        practice = try c.decodeIfPresent(Practice.self, forKey: .practice) ?? Practice()
     }
     public func word(in c: Course = .shared) -> Callword? { Callword(callword, for: c.relative(wish.lead?.who)) }
 

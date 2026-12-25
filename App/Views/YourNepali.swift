@@ -24,6 +24,7 @@ struct YourNepali: View {
                     if let found { let shown = store.learner.mine(found.line); VStack(alignment: .leading) { Text(shown.ne).font(.title2); Text(shown.ro).foregroundStyle(.secondary); Text(shown.en).font(.subheadline).foregroundStyle(.secondary) } }
                     else if looked { Text("No line for that yet.").foregroundStyle(.secondary) }
                 }
+                Section { NavigationLink("Licences") { Licences() } }
             }
             .scrollContentBackground(.hidden).background(Color("Night")).navigationTitle("Your Nepali")
             .sheet(item: $editing) { q in
@@ -68,5 +69,14 @@ struct YourNepali: View {
         if m.strength < 2 { return "Still shaky" }
         if d <= 0 { return "Fading, due today" }
         return d == 1 ? "Back tomorrow" : d < 7 ? "Back on " + Date.now.addingTimeInterval(Double(d) * 86400).formatted(.dateTime.weekday(.wide)) : "Back in \(max(1, Int((Double(d) / 7).rounded()))) weeks"
+    }
+}
+
+/// What the makers of the listening ask everyone to pass on, word for word.
+struct Licences: View {
+    private static let text = Bundle.main.url(forResource: "LICENSES", withExtension: "txt").flatMap { try? String(contentsOf: $0, encoding: .utf8) } ?? ""
+    var body: some View {
+        ScrollView { Text(Self.text).font(.footnote).textSelection(.enabled).frame(maxWidth: .infinity, alignment: .leading).padding(20) }
+            .background(Color("Night")).navigationTitle("Licences").navigationBarTitleDisplayMode(.inline)
     }
 }

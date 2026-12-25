@@ -7,7 +7,7 @@ let package = Package(
     platforms: [.iOS(.v18), .macOS(.v14), .watchOS(.v11)],
     products: [.library(name: "NepaliCore", targets: ["NepaliCore"])],
     targets: [
-        .target(name: "NepaliCore", resources: [.process("Resources/content.json"), .process("Resources/voices.json"), .process("Resources/course.json"), .process("Resources/answers.json"), .process("Resources/things.json"), .copy("Resources/voices"), .copy("Resources/things")]),
+        .target(name: "NepaliCore", resources: [.process("Resources/content.json"), .process("Resources/voices.json"), .process("Resources/course.json"), .process("Resources/answers.json"), .process("Resources/things.json"), .process("Resources/pieces.txt"), .copy("Resources/voices"), .copy("Resources/things")]),
         .testTarget(name: "NepaliCoreTests", dependencies: ["NepaliCore"], resources: [.copy("Fixtures")]),
     ]
 )
