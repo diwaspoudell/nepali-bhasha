@@ -90,12 +90,19 @@ function scan() {
   return { ok: found.length === 0, output: found.join("\n") };
 }
 
+function lines() {
+  const r = run(["tools/lines.mjs", "--check"]);
+  if (r.error) return { ok: false, output: String(r.error.message || r.error) };
+  return { ok: r.status === 0, output: r.output };
+}
+
 const checks = [
   ["setup", testWithLine("design/setup/test.mjs", "0 differ from path.py")],
   ["moments", testWithLine("design/moments/test.mjs", "0 broken rules")],
   ["syntax", syntax],
   ["json", json],
   ["public-repo scan", scan],
+  ["lines", lines],
 ];
 
 let failed = false;
