@@ -11,7 +11,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: testflight
+  group: testflight-${{ inputs.check && 'check' || 'upload' }} # a check only asks Apple, so it needn't wait for an upload
 jobs:
   build: # the version that the App workflow has checked on simulators, made with the same Xcode and without any keys
     if: github.repository == 'diwaspoudell/nepali-bhasha' && github.ref == 'refs/heads/ios-app' && github.actor == github.repository_owner && github.triggering_actor == github.repository_owner && !inputs.check
@@ -32,7 +32,7 @@ jobs:
   upload:
     needs: build
     if: github.repository == 'diwaspoudell/nepali-bhasha' && github.ref == 'refs/heads/ios-app' && github.actor == github.repository_owner && github.triggering_actor == github.repository_owner && !cancelled() && (inputs.check || needs.build.result == 'success')
-    runs-on: xcode-27 # Xcode 26's automatic signing answers 401 to a good key
+    runs-on: ${{ inputs.check && 'ubuntu-latest' || 'xcode-27' }} # a check needs no Mac; Xcode 26's automatic signing answers 401 to a good key
     environment: testflight
     timeout-minutes: 45
     steps:
