@@ -167,6 +167,7 @@ for a driver (when a line first needs one).
 ## Build and test
 
 - **Every check that needs no Mac**: `node tools/check.mjs` (setup and moments tests, syntax, JSON, public-repo scan).
+- **Which lines the listening gets wrong**: `tools/listening/` (the cost in Python, computer voices, the model on them) and `design/listening/` (what came out).
 - **Core**, any system with Swift 6: `cd Core && swift test`.
 - **App**, a Mac with Xcode 27: `bash ci/xcodegen.sh` (it also fetches the listening model), then build the scheme NepaliBhasha.
 - **The short break**: `node tools/call.mjs <folder>` puts the page together, `node ci/call.mjs first 393 750 <folder>` plays it (`first`,
