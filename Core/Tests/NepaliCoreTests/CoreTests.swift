@@ -131,14 +131,17 @@ func fixture(_ name: String) throws -> Data { try Data(contentsOf: Bundle.module
         let g = try #require(Ear.shape(of: sound("heard-0.pcm"))), back = Ear.open(Ear.pack(g))
         #expect(back.count == g.count && zip(g.joined(), back.joined()).allSatisfy { abs($0 - $1) < 0.02 })
     }
-    /// A short word, then silence: it stops soon after. Silence alone: it gives up. Noise all through: it stops at seven seconds.
+    /// A short word, then silence: it stops soon after. Silence alone, or a steady noise: it gives up, and knows that nobody spoke. Talk without end: it stops at fifteen seconds.
     @Test func knowsWhenYouHaveFinished() {
-        func stop(_ level: (Double) -> Double) -> Double { var e = Endpoint(), t = 0.0; while t < 20 { t += 0.05; if e.add(level(t), seconds: 0.05) { break } }; return t }
-        let word = stop { $0 > 0.5 && $0 < 1.1 ? 0.2 : 0.003 }
-        #expect(word > 1.7 && word < 2.1)
-        let atOnce = stop { $0 < 1.4 ? ($0.truncatingRemainder(dividingBy: 0.3) < 0.1 ? 0.08 : 0.2) : 0.003 }
-        #expect(atOnce > 2 && atOnce < 2.5, "cut off someone who started at once")
-        #expect(abs(stop { _ in 0.003 } - 4) < 0.2); #expect(abs(stop { _ in 0.2 } - 7) < 0.2)
+        func stop(_ level: (Double) -> Double) -> (at: Double, voice: Bool) { var e = Endpoint(), t = 0.0; while t < 20 { t += 0.05; if e.add(level(t), seconds: 0.05) { break } }; return (t, e.hasVoice) }
+        func talk(_ t: Double) -> Double { t.truncatingRemainder(dividingBy: 0.3) < 0.1 ? 0.06 : 0.2 }
+        for loud in [1, 0.1, 0.02] { // the same word near the phone, held away, and nearly whispered
+            let word = stop { $0 > 0.5 && $0 < 1.1 ? 0.2 * loud : 0.0003 }; #expect(word.voice && word.at > 2.2 && word.at < 2.7, "\(loud)")
+            let pause = stop { ($0 > 0.5 && $0 < 1.5 || $0 > 2.4 && $0 < 3.4) ? talk($0) * loud : 0.0003 }; #expect(pause.at > 4.5 && pause.at < 5, "a pause for breath at \(loud) isn't the end: \(pause.at)")
+        }
+        let atOnce = stop { $0 < 1.4 ? talk($0) : 0.003 }; #expect(atOnce.voice && atOnce.at > 2.5 && atOnce.at < 3, "cut off someone who started at once: \(atOnce.at)")
+        for still in [0.0002, 0.003, 0.2] { let s = stop { _ in still }; #expect(!s.voice && abs(s.at - 6) < 0.2) }
+        #expect(abs(stop { $0.truncatingRemainder(dividingBy: 2) < 1.2 ? talk($0) : 0.003 }.at - 15) < 0.2)
     }
 }
 

@@ -20,7 +20,7 @@ final class Microphone {
     @ObservationIgnored private var isStopped = false
     @ObservationIgnored private var hasSound = false
 
-    init(silence: Duration = .seconds(3), longest: Duration = .seconds(12), open: @escaping Opener = Microphone.iPhone) { self.silence = silence; self.longest = longest; opener = open }
+    init(silence: Duration = .seconds(3), longest: Duration = .seconds(18), open: @escaping Opener = Microphone.iPhone) { self.silence = silence; self.longest = longest; opener = open }
 
     /// Which line was it? Nil when there is no microphone to use, or no listening model, so the line is put together instead.
     func hear(_ m: Moment) async -> Caught? {
@@ -30,7 +30,7 @@ final class Microphone {
         guard let sound = await listen() else { state = .idle; return nil }
         state = .thinking; defer { state = .idle }
         return await Task.detached(priority: .userInitiated) { () -> Caught? in
-            guard Ear.shape(of: sound) != nil else { return .nothing }
+            guard !sound.isEmpty else { return .nothing }
             return await Listener.shared.trace(of: sound).map { m.caught(Catching.judge($0, wanted: m.wanted[0], among: m.names.keys)) }
         }.value
     }
@@ -108,7 +108,7 @@ private final class EarTap: @unchecked Sendable {
             sound += x
             let l = Double(x.reduce(0) { $0 + $1 * $1 } / Float(x.count)).squareRoot()
             done = end.add(l, seconds: Double(x.count) / Ear.rate)
-            tell(l, done ? sound : nil)
+            tell(l, done ? (end.hasVoice ? sound : []) : nil)
         }
     }
 }
