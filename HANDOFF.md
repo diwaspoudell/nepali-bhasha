@@ -120,9 +120,10 @@ The owner chose on 25 December to try a small model on the iPhone, once the firs
   **TestFlight** has to be started on `ios-app` by the owner's account, and the owner then approves the run on GitHub. The four
   secrets are in and the key works. On 25 December the owner had the
   app entry's bundle ID, the missing App ID and App Groups corrected with their key. Nothing has been uploaded yet.
-  Xcode's automatic signing answers 401 to the key, although it is an Admin key that works everywhere else; other projects
-  report the same. So `ci/sign.py` makes a certificate and two profiles for each upload and removes them afterwards. That,
-  and the internal group it makes, change the owner's Apple account: start a full run only after they say yes to it. The two
-  App IDs also have to be linked to the App Group by hand on developer.apple.com, which no key can do.
+  The automatic signing of Xcode 26 answered 401 to the key each time. The same method is known to work with Xcode 27
+  elsewhere, so the upload now runs on GitHub's `xcode-27` Mac; it hasn't been tried here. If that is refused too, the
+  input `own_certificate` signs with a certificate and two profiles that `ci/sign.py` makes and removes again; for that, the two
+  App IDs have to be linked to the App Group by hand on developer.apple.com. Either way it makes an internal TestFlight group
+  with only the owner in it. Start a full run only after the owner says yes to it.
 - Any online speech or AI service. None is used.
 - Someone from Nepal to go through the lines.

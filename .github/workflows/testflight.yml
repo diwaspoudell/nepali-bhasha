@@ -1,20 +1,38 @@
 # Uploads a build to TestFlight, for the owner's own testers only. It runs when the owner starts it by hand and at no other
 # time: there is no push, schedule or pull request trigger, so nobody else's code or fork can reach the keys. They sit in the
-# environment "testflight", and only the last step can see them. It uses no actions written by others. Read docs/TESTFLIGHT.md.
+# environment "testflight", and only the last step can see them. Its only actions are GitHub's own, to hand the build from one Mac to the other. Read docs/TESTFLIGHT.md.
 name: TestFlight
 on:
   workflow_dispatch:
     inputs:
       check: { description: 'Only check the setup, upload nothing', type: boolean, default: false }
       fix: { description: 'Change the Apple account: add what the check says is missing', type: boolean, default: false }
+      own_certificate: { description: 'If automatic signing is refused: sign with a certificate made for this upload', type: boolean, default: false }
 permissions:
   contents: read
 concurrency:
   group: testflight
 jobs:
+  build: # the version that the App workflow has checked on simulators, made with the same Xcode and without any keys
+    if: github.repository == 'diwaspoudell/nepali-bhasha' && github.ref == 'refs/heads/ios-app' && github.actor == github.repository_owner && github.triggering_actor == github.repository_owner && !inputs.check
+    runs-on: macos-26-intel
+    timeout-minutes: 40
+    steps:
+      - name: Get exactly this commit
+        run: |
+          git init -q . && git remote add origin "https://github.com/$GITHUB_REPOSITORY"
+          git fetch -q --depth 1 origin "$GITHUB_SHA" && git checkout -q FETCH_HEAD && git log -1 --format='%h %s'
+      - name: Build it, without any keys
+        run: |
+          sudo xcode-select -s "$(ls -d /Applications/Xcode_26*.app | grep -v -i beta | sort -V | tail -1)"
+          bash ci/archive.sh "$RUNNER_TEMP/app.xcarchive" "$GITHUB_RUN_NUMBER"
+          ditto -c -k --keepParent "$RUNNER_TEMP/app.xcarchive" "$RUNNER_TEMP/app.zip"
+      - uses: actions/upload-artifact@v4 # holds nothing that isn't in this public repo
+        with: { name: archive, path: "${{ runner.temp }}/app.zip", retention-days: 1 }
   upload:
-    if: github.repository == 'diwaspoudell/nepali-bhasha' && github.ref == 'refs/heads/ios-app' && github.actor == github.repository_owner && github.triggering_actor == github.repository_owner
-    runs-on: macos-26-intel # the Macs that build the same archive in the App workflow; the newer ones are often full
+    needs: build
+    if: github.repository == 'diwaspoudell/nepali-bhasha' && github.ref == 'refs/heads/ios-app' && github.actor == github.repository_owner && github.triggering_actor == github.repository_owner && !cancelled() && (inputs.check || needs.build.result == 'success')
+    runs-on: xcode-27 # Xcode 26's automatic signing answers 401 to a good key
     environment: testflight
     timeout-minutes: 45
     steps:
@@ -22,11 +40,9 @@ jobs:
         run: |
           git init -q . && git remote add origin "https://github.com/$GITHUB_REPOSITORY"
           git fetch -q --depth 1 origin "$GITHUB_SHA" && git checkout -q FETCH_HEAD && git log -1 --format='%h %s'
-      - name: Build it, without any keys
+      - uses: actions/download-artifact@v4
         if: ${{ !inputs.check }}
-        run: |
-          sudo xcode-select -s "$(ls -d /Applications/Xcode_26*.app | grep -v -i beta | sort -V | tail -1)"
-          bash ci/archive.sh "$RUNNER_TEMP/app.xcarchive" "$GITHUB_RUN_NUMBER"
+        with: { name: archive, path: "${{ runner.temp }}" }
       - name: Sign and upload
         env:
           KEY_ID: ${{ secrets.ASC_KEY_ID }}
@@ -35,6 +51,7 @@ jobs:
           TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
           ONLY_CHECK: ${{ inputs.check }}
           FIX: ${{ inputs.fix }}
+          OWN: ${{ inputs.own_certificate }}
         run: |
           set -euo pipefail; umask 077
           M=""; [ -n "$KEY_ID" ] || M="$M ASC_KEY_ID"; [ -n "$ISSUER_ID" ] || M="$M ASC_ISSUER_ID"; [ -n "$KEY" ] || M="$M ASC_KEY_P8"; [ -n "$TEAM_ID" ] || M="$M APPLE_TEAM_ID"
@@ -48,18 +65,31 @@ jobs:
           cmp -s "$T/pasted" "$T/key.p8" || echo "The pasted key had other line breaks than Apple's file; using it tidied."
           [ "$FIX" != true ] || KEY_FILE="$T/key.p8" python3 ci/appstore.py fix
           KEY_FILE="$T/key.p8" python3 ci/appstore.py check; [ "$ONLY_CHECK" != true ] || exit 0
-          # a certificate and two profiles for this upload alone, in a keychain of its own; all of it goes again at the end
-          export KEY_FILE="$T/key.p8" P12_PASSWORD="$(openssl rand -hex 16)"; K="$T/sign.keychain-db"
+          export KEY_FILE="$T/key.p8"
+          sudo xcode-select -s "$(ls -d /Applications/Xcode_27*.app | grep -viE 'beta|candidate' | sort -V | tail -1)"; xcodebuild -version | head -1
+          ditto -x -k "$RUNNER_TEMP/app.zip" "$RUNNER_TEMP"
           python3 ci/sign.py group
-          mkdir -m 700 "$T/s"; trap 'if [ $? = 3 ]; then echo "::warning::Apple is still at it, so the certificate for this upload stays in the account."; else python3 ci/sign.py clean "$T/s" || echo "::warning::The certificate for this upload is still in the account."; fi; security delete-keychain "$K" 2> /dev/null; rm -rf "$T"' EXIT
-          python3 ci/sign.py prepare "$T/s"
-          security create-keychain -p "$P12_PASSWORD" "$K"; security set-keychain-settings "$K"; security unlock-keychain -p "$P12_PASSWORD" "$K"
-          security import "$T/s/sign.p12" -k "$K" -P "$P12_PASSWORD" -T /usr/bin/codesign > /dev/null
-          security set-key-partition-list -S apple-tool:,apple: -s -k "$P12_PASSWORD" "$K" > /dev/null
-          security list-keychains -d user -s "$K" "$HOME/Library/Keychains/login.keychain-db"
-          for D in "$HOME/Library/Developer/Xcode/UserData/Provisioning Profiles" "$HOME/Library/MobileDevice/Provisioning Profiles"; do mkdir -p "$D"; cp "$T"/s/profiles/* "$D/"; done
-          xcodebuild -exportArchive -archivePath "$RUNNER_TEMP/app.xcarchive" -exportPath "$T/out" -exportOptionsPlist "$T/s/options.plist" > "$T/log" 2>&1 || { grep -iE 'error:' "$T/log" | sort -u | head -20; exit 1; }
-          mkdir -p "$T/keys"; cp "$T/key.p8" "$T/keys/AuthKey_$KEY_ID.p8"
-          API_PRIVATE_KEYS_DIR="$T/keys" xcrun altool --upload-app -t ios -f "$T"/out/*.ipa --apiKey "$KEY_ID" --apiIssuer "$ISSUER_ID" > "$T/log" 2>&1 || { grep -iE 'error|detail|reason' "$T/log" | cut -c1-400 | sort -u | head -20; exit 1; }
+          if [ "$OWN" != true ]; then # Xcode makes the profiles and Apple holds the certificate
+            plutil -create xml1 "$T/options.plist"
+            for o in 'method string app-store-connect' 'destination string upload' 'signingStyle string automatic' "teamID string $TEAM_ID" 'testFlightInternalTestingOnly bool YES' 'manageAppVersionAndBuildNumber bool NO'; do
+              read -r k t v <<< "$o"; plutil -insert "$k" "-$t" "$v" "$T/options.plist"
+            done
+            xcodebuild -exportArchive -archivePath "$RUNNER_TEMP/app.xcarchive" -exportPath "$T/out" -exportOptionsPlist "$T/options.plist" \
+              -allowProvisioningUpdates -authenticationKeyPath "$T/key.p8" -authenticationKeyID "$KEY_ID" -authenticationKeyIssuerID "$ISSUER_ID" > "$T/log" 2>&1 \
+              || { grep -iE 'error:' "$T/log" | sort -u | head -20; exit 1; }
+          else
+            # a certificate and two profiles for this upload alone, in a keychain of its own; all of it goes again at the end
+            export P12_PASSWORD="$(openssl rand -hex 16)"; K="$T/sign.keychain-db"
+            mkdir -m 700 "$T/s"; trap 'if [ $? = 3 ]; then echo "::warning::Apple is still at it, so the certificate for this upload stays in the account."; else python3 ci/sign.py clean "$T/s" || echo "::warning::The certificate for this upload is still in the account."; fi; security delete-keychain "$K" 2> /dev/null; rm -rf "$T"' EXIT
+            python3 ci/sign.py prepare "$T/s"
+            security create-keychain -p "$P12_PASSWORD" "$K"; security set-keychain-settings "$K"; security unlock-keychain -p "$P12_PASSWORD" "$K"
+            security import "$T/s/sign.p12" -k "$K" -P "$P12_PASSWORD" -T /usr/bin/codesign > /dev/null
+            security set-key-partition-list -S apple-tool:,apple: -s -k "$P12_PASSWORD" "$K" > /dev/null
+            security list-keychains -d user -s "$K" "$HOME/Library/Keychains/login.keychain-db"
+            for D in "$HOME/Library/Developer/Xcode/UserData/Provisioning Profiles" "$HOME/Library/MobileDevice/Provisioning Profiles"; do mkdir -p "$D"; cp "$T"/s/profiles/* "$D/"; done
+            xcodebuild -exportArchive -archivePath "$RUNNER_TEMP/app.xcarchive" -exportPath "$T/out" -exportOptionsPlist "$T/s/options.plist" > "$T/log" 2>&1 || { grep -iE 'error:' "$T/log" | sort -u | head -20; exit 1; }
+            mkdir -p "$T/keys"; cp "$T/key.p8" "$T/keys/AuthKey_$KEY_ID.p8"
+            API_PRIVATE_KEYS_DIR="$T/keys" xcrun altool --upload-app -t ios -f "$T"/out/*.ipa --apiKey "$KEY_ID" --apiIssuer "$ISSUER_ID" > "$T/log" 2>&1 || { grep -iE 'error|detail|reason' "$T/log" | cut -c1-400 | sort -u | head -20; exit 1; }
+          fi
           echo "Uploaded build $GITHUB_RUN_NUMBER. Apple takes a few minutes to process it."
           python3 ci/appstore.py wait "$GITHUB_RUN_NUMBER"

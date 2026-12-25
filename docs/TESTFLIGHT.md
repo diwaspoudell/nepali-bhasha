@@ -35,7 +35,8 @@ starts it by hand. Builds are marked "TestFlight Internal Only", so they can't r
 | `APPLE_TEAM_ID` | the team ID, under Membership details |
 
 The run first asks App Store Connect whether the key works and the app and both App IDs are there, and names what's missing.
-It signs with a certificate and two profiles made for that one upload, and removes them again.
+Xcode 27 signs it with a certificate that Apple keeps in your account. If Apple refuses that, tick `own_certificate`: it then
+makes a certificate and two profiles for that one upload, and removes them again.
 After the upload it waits until Apple has processed the build.
 
 Never put any of these in a file, an issue or a chat.
@@ -56,7 +57,7 @@ needs none of the steps in App Store Connect.
 - It starts by hand only, on `ios-app` only, by the owner only. Pull requests and forks never start it.
 - The keys belong to the environment, which waits for the owner's approval. Other workflows can't see them.
 - Building happens before the keys are loaded. Only the last step sees them, in a folder that's deleted after it.
-- It uses no actions made by other people, and the app has no outside packages.
+- Its only actions are GitHub's own, to hand the build from one Mac to the other, and the app has no outside packages.
 
 ## What has been tried
 
