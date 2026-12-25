@@ -46,7 +46,7 @@ public final class Meaning: @unchecked Sendable { // NSRegularExpression may be 
         }
         if last != " " { out.append(" ") }
         return String(out).replacing(/न्?[चज](?<v>[\u{948}य])/.matchingSemantics(.unicodeScalar)) { "न्च\($0.output.v)" }
-            .replacing(/ (?<who>हजुर|तपाइ)(?<end>ले|लाइ|को)? (?:न|नै|मि) $/.matchingSemantics(.unicodeScalar)) { " \($0.output.who)\($0.output.end ?? "") नि " }
+            .replacing(/\ (?<who>हजुर|तपाइ)(?<end>ले|लाइ|को)? (?:न|नै|मि) $/.matchingSemantics(.unicodeScalar)) { " \($0.output.who)\($0.output.end ?? "") नि " }
     }
 
     /// Which kind of answer to this turn that is, or nil when it's none that anyone here can place.
