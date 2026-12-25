@@ -1,6 +1,8 @@
-"""Asks App Store Connect, with the owner's key, whether the setup is there, and later whether a build is ready. It only reads.
+"""Asks App Store Connect, with the owner's key, whether the setup is there, and later whether a build is ready. It only reads,
+except for fix, which changes the owner's Apple account: run that only after they said yes to it.
 It never prints a key, an ID or a name, because the log of this repo is public.
   appstore.py check          is there an app, and are both App IDs there with App Groups on?
+  appstore.py fix            adds the App ID for the app, turns App Groups on for both, and gives the app entry its bundle ID
   appstore.py wait <build>   waits until Apple has processed that build
 KEY_ID, ISSUER_ID and KEY_FILE come from the environment."""
 import base64, json, os, subprocess, sys, time, urllib.error, urllib.parse, urllib.request
@@ -18,8 +20,9 @@ def token():
     if p.returncode: stop("The key in ASC_KEY_P8 can't be read. It has to be the whole .p8 file.")
     return t + "." + b64(raw(p.stdout))
 def stop(why): print("::error::" + why); sys.exit(1)
-def get(path, **q):
-    r = urllib.request.Request("https://api.appstoreconnect.apple.com/v1/" + path + "?" + urllib.parse.urlencode(q), headers={"Authorization": "Bearer " + token()})
+def get(path, **q): return ask(path + "?" + urllib.parse.urlencode(q))
+def ask(path, how="GET", data=None):
+    r = urllib.request.Request("https://api.appstoreconnect.apple.com/v1/" + path, method=how, data=data and json.dumps({"data": data}).encode(), headers={"Authorization": "Bearer " + token(), "Content-Type": "application/json"})
     try: return json.load(urllib.request.urlopen(r, timeout=30))
     except urllib.error.HTTPError as e:
         try: why = "; ".join(x.get("title", "") + " " + x.get("detail", "") for x in json.load(e)["errors"])
@@ -45,6 +48,17 @@ def check():
     elif not any(g["attributes"].get("isInternalGroup") for g in get("betaGroups", **{"filter[app]": a, "limit": 50})["data"]): print("::warning::The app has no internal TestFlight group yet, so nobody will be offered the build.")
     if bad: stop("The key works. Missing: " + "; ".join(bad) + ".")
     print("The key works, and the app and both App IDs are there.")
+def fix():
+    ids = {x["attributes"]["identifier"]: x["id"] for x in get("bundleIds", limit=200)["data"]}
+    for b, name in ((APP, "Nepali Teacher"), (APP + ".widgets", "Nepali Teacher widgets")):
+        if b not in ids:
+            ids[b] = ask("bundleIds", "POST", {"type": "bundleIds", "attributes": {"identifier": b, "name": name, "platform": "IOS"}})["data"]["id"]; print(f"Added the App ID {b}")
+        if not any(c["attributes"]["capabilityType"] == "APP_GROUPS" for c in get(f"bundleIds/{ids[b]}/bundleIdCapabilities")["data"]):
+            ask("bundleIdCapabilities", "POST", {"type": "bundleIdCapabilities", "attributes": {"capabilityType": "APP_GROUPS"}, "relationships": {"bundleId": {"data": {"type": "bundleIds", "id": ids[b]}}}}); print(f"Turned App Groups on for {b}")
+    if app(): return
+    wrong = [x["id"] for x in get("apps", limit=200)["data"] if x["attributes"]["bundleId"] == "group." + APP] # the App Group's name was put in as the bundle ID
+    if len(wrong) != 1: stop("There's no app entry to correct.")
+    ask("apps/" + wrong[0], "PATCH", {"type": "apps", "id": wrong[0], "attributes": {"bundleId": APP}}); print(f"The app entry now has the bundle ID {APP}")
 def wait(build):
     a = app(); end = time.time() + 20 * 60; last = ""
     while time.time() < end:
@@ -54,4 +68,4 @@ def wait(build):
         if s in ("FAILED", "INVALID"): stop(f"Apple turned build {build} down: {s}.")
         time.sleep(30)
     print(f"::warning::Apple is still processing build {build}.")
-check() if sys.argv[1] == "check" else wait(sys.argv[2])
+{"check": check, "fix": fix, "wait": wait}[sys.argv[1]](*sys.argv[2:])

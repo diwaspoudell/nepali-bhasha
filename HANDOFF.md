@@ -105,7 +105,9 @@ for a driver (when a line first needs one).
 ## Waiting on the owner
 
 - TestFlight. The owner has said yes for themselves alone, and on 24 December that their setup is in. The workflow
-  **TestFlight** has to be started on `ios-app` by the owner's account, and the owner then approves the run on GitHub. If a
-  secret is missing, the run names it. Later builds: check every screen first (workflow App), then start it again.
+  **TestFlight** has to be started on `ios-app` by the owner's account, and the owner then approves the run on GitHub. The four
+  secrets are in and the key works. On 25 December the setup check found the App Group's name used as the bundle ID of the
+  app entry, no App ID `com.diwaspoudel.nepalibhasha`, and App Groups off for the widget's. Nothing has been uploaded. The
+  workflow's `check` input only looks. Its `fix` input corrects these in the owner's Apple account: use it only after they say yes. Later builds: check every screen first (workflow App), then start it again.
 - Any online speech or AI service. None is used.
 - Someone from Nepal to go through the lines.
