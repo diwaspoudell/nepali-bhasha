@@ -14,7 +14,7 @@ public struct Talk: Decodable, Sendable, Identifiable {
 
     public func answer(to q: Wish.Question) -> String { say[q.isVague ? "vague" : q.field.rawValue] ?? "not sure" }
     /// Plays the whole conversation with whatever reads the answers.
-    public func play(_ read: (String, Wish.Question, Wish) async throws -> Reading) async rethrows -> Wish {
+    public func play(isolation: isolated (any Actor)? = #isolation, _ read: (String, Wish.Question, Wish) async throws -> Reading) async rethrows -> Wish {
         var w = Wish()
         while let q = w.next {
             let said = answer(to: q); w.asked.append(q.field)

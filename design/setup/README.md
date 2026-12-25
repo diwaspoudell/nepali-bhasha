@@ -10,6 +10,7 @@ path. The model never writes Nepali and never invents a lesson. Everything stays
 | The rules that order the path, and what to ask next | `design/mockup/setup.js`: `path`, `next` |
 | A stand-in for the model, because a web page can't use it | `understand` in the same file, a plain word matcher |
 | 49 invented conversations with the right answers | `samples.json`, made by `samples.py` |
+| The same rules in the course's own words | `path.py`, a copy from the course's folder. The test compares both for every set of answers |
 | The test | `node design/setup/test.mjs` |
 
 ## In the app, once the owner agrees to the mockup

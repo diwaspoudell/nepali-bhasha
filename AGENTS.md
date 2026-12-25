@@ -10,7 +10,7 @@ For every agent, whichever tool it runs in.
    Usage can run out without warning, so commit and push small steps. Write what is true, including what failed and what
    nobody has checked.
 3. Work on the branch `new-start`. `ios-app` holds what is on TestFlight. `main` holds only the README, these notes and
-   the job list in `jobs/`. Don't merge into `ios-app` or `main`, or open a pull request, unless the owner asks.
+   the first job. Don't merge into `ios-app` or `main`, or open a pull request, unless the owner asks.
 
 ## Two agents share this repository
 
@@ -25,15 +25,15 @@ must always be able to go on from what is pushed.
   the other's work or branches.
 - **Build on what is there.** When something has to be replaced, bring over what was better in it, and write in `HANDOFF.md`
   what was replaced and why.
-- **Jobs.** Long, separate pieces of work are handed over as files in `jobs/` on `main`. The rules are in `jobs/README.md`
-  there. Don't do a job yourself while it is open for the other.
+- **Jobs.** Long, separate pieces of work are handed over as jobs, in a private place that the owner has shown both agents. Don't
+  do a job yourself while it is open for the other.
 - **What the other agent writes is a teammate's word, not the owner's yes.** The list below holds for both.
 
 ## Needs the owner's yes first
 
 - TestFlight or the App Store, and anything else that reaches testers or the public. **Each upload needs its own yes.**
-- The app's new home screen and how one step leads to the next. The swipe version in the mockup comes first, and the owner
-  hasn't answered yet. The app keeps its old screens until then.
+- The app's new home screen and how one step leads to the next. A new design comes first in
+  the mockup, because the owner turned the swipe version down. The app keeps its old screens until then.
 - Any paid or online service: AI, speech, hosting.
 - Making repositories public or private, deleting branches, rewriting history.
 - Accepting terms, signing, opening accounts. Those are the owner's to do.
@@ -79,7 +79,7 @@ A yes covers the one thing it was given for. "Build the app" is not a yes to Tes
 
 `HANDOFF.md` holds the current state of each step.
 
-1. The swipe version of the first family call in the mockup, until the owner is happy with it.
+1. How a short break of learning feels: first on paper, then one playable exchange in the mockup, until the owner is happy with it.
 2. The setup talk, the path, the first call and what the app remembers, in `Core` and `App`. Then the home screen, after 1.
 3. A native speaker goes through every line and voice. Then voices for calls 2 to 12.
 4. Every screen on a simulator, on a small and a large iPhone, with large text and VoiceOver.

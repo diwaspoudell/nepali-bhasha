@@ -1,5 +1,8 @@
 # Short moments
 
+**The owner turned this version down on 25 December 2026.** The feed isn't built further. The limits per day and what the research says
+stay useful for what comes next.
+
 The app opens on the next short moment, full screen, with a relative and sound. One thing to do in each, a swipe up for the next. Leave at any second.
 
 - `design/mockup/moments.js`: which moment comes next. No screens in it.

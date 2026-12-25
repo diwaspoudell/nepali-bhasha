@@ -8,10 +8,10 @@ Keep this true at every push. Who, what, which branch, the very next step.
 
 | Who | What | Branch | Next step |
 | --- | --- | --- | --- |
-| Claude | The setup questions, read by Apple's model, and a test page for them | `new-start`, tried out on `course-core` | Get `App/Services/Asker.swift` and `App/Views/Trial.swift` to build on a Mac (the `App` workflow on `course-core`). They've never been compiled for iOS. After that: the setup screens and the path in `App` |
-| Claude | The swipe version in the mockup | `new-start` | Finished for now. The owner looks at it |
+| Claude | The setup questions, read by Apple's model, and a test page for them | `new-start`, tried out on `course-core` | Get `App/Services/Asker.swift` and `App/Views/Trial.swift` to build on a Mac (the `App` workflow on `course-core`). They've never been compiled for iOS. The setup screens, the page of what was understood and the path are written too (`App/Views/AboutYou.swift`), and only a test run opens them |
+| Claude | How a short break feels, thought through on paper first. **The owner turned the swipe version down on 25 December**: a video feed with lessons put into it isn't a design for learning | none yet | One page with two or three really different forms, then one playable exchange. Don't polish or port the feed |
 | Amuse | The probe: what Nepali iOS offers | `new-start` | Its `App` run waits for a Mac. Whoever sees the answers writes them under "Probe" below and deletes the test |
-| Amuse | Jobs | `main`, folder `jobs/` | Take the open one |
+| Amuse | Jobs | A branch per job, `amuse/<job>` | Job 001 (`tools/check.mjs`) is reviewed and merged. New jobs come from the owner's private place for both agents, not from this repository |
 
 ## What this is
 
@@ -61,7 +61,8 @@ freezes after the camera features. **The first goal is now everyday conversation
      which are also meant for testing Apple's model later.
    - `node tools/export.mjs` hands the course, its voices and played examples to `Core` (`course.json`). `Course.swift` reads it,
      `Wish.swift` holds the setup rules and the path, and 36 tests pass. No screen uses them yet.
-4. **Short moments.** The owner then asked for learning that is as easy to pick up in a small break as a short-video app. The mockup
+4. **Short moments. Turned down by the owner on 25 December, so don't build on the feed.** What stays: the course, the setup, what is
+   remembered, the voices, the pictures, and at most four tries at a line per day with more help each time. The owner had asked for learning that is as easy to pick up in a small break as a short-video app. The mockup
    now opens on the next moment, and a swipe up brings another. Rules and reasons: `design/moments/README.md`. Screens:
    `design/mockup/family.js`. `node ci/moments.mjs some 375 667 x 0:200,1:40` plays it and takes pictures. **The app's home screen and
    the way one step leads to the next wait until the owner agrees to it.** What holds either way can be built: the setup, the path
