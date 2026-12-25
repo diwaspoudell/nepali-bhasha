@@ -1,0 +1,1846 @@
+{
+ "scenes": [
+  {
+   "id": "namaste",
+   "ne": "नमस्ते।",
+   "ro": "namaste",
+   "kinds": {
+    "nepali-quiet": {
+     "right": 12,
+     "nothing": 0,
+     "other": {},
+     "of": 12
+    },
+    "nepali-loud": {
+     "right": 9,
+     "nothing": 3,
+     "other": {},
+     "of": 12
+    },
+    "english-quiet": {
+     "right": 0,
+     "nothing": 4,
+     "other": {},
+     "of": 4
+    },
+    "english-loud": {
+     "right": 1,
+     "nothing": 3,
+     "other": {},
+     "of": 4
+    }
+   }
+  },
+  {
+   "id": "fine",
+   "ne": "सन्चै छु।",
+   "ro": "sanchai chhu",
+   "kinds": {
+    "nepali-quiet": {
+     "right": 12,
+     "nothing": 0,
+     "other": {},
+     "of": 12
+    },
+    "nepali-loud": {
+     "right": 12,
+     "nothing": 0,
+     "other": {},
+     "of": 12
+    },
+    "english-quiet": {
+     "right": 3,
+     "nothing": 1,
+     "other": {},
+     "of": 4
+    },
+    "english-loud": {
+     "right": 2,
+     "nothing": 2,
+     "other": {},
+     "of": 4
+    }
+   }
+  },
+  {
+   "id": "how",
+   "ne": "सन्चै हुनुहुन्छ?",
+   "ro": "sanchai hunuhunchha?",
+   "kinds": {
+    "nepali-quiet": {
+     "right": 12,
+     "nothing": 0,
+     "other": {},
+     "of": 12
+    },
+    "nepali-loud": {
+     "right": 12,
+     "nothing": 0,
+     "other": {},
+     "of": 12
+    },
+    "english-quiet": {
+     "right": 2,
+     "nothing": 2,
+     "other": {},
+     "of": 4
+    },
+    "english-loud": {
+     "right": 0,
+     "nothing": 4,
+     "other": {},
+     "of": 4
+    }
+   }
+  },
+  {
+   "id": "ate",
+   "ne": "खाएँ।",
+   "ro": "khāẽ",
+   "kinds": {
+    "nepali-quiet": {
+     "right": 10,
+     "nothing": 2,
+     "other": {},
+     "of": 12
+    },
+    "nepali-loud": {
+     "right": 4,
+     "nothing": 7,
+     "other": {
+      "नमस्ते।": 1
+     },
+     "of": 12
+    },
+    "english-quiet": {
+     "right": 2,
+     "nothing": 2,
+     "other": {},
+     "of": 4
+    },
+    "english-loud": {
+     "right": 1,
+     "nothing": 3,
+     "other": {},
+     "of": 4
+    }
+   }
+  },
+  {
+   "id": "busy",
+   "ne": "हजुर, धेरै काम छ।",
+   "ro": "hajur, dherai kām chha",
+   "kinds": {
+    "nepali-quiet": {
+     "right": 12,
+     "nothing": 0,
+     "other": {},
+     "of": 12
+    },
+    "nepali-loud": {
+     "right": 12,
+     "nothing": 0,
+     "other": {},
+     "of": 12
+    },
+    "english-quiet": {
+     "right": 4,
+     "nothing": 0,
+     "other": {},
+     "of": 4
+    },
+    "english-loud": {
+     "right": 3,
+     "nothing": 1,
+     "other": {},
+     "of": 4
+    }
+   }
+  },
+  {
+   "id": "out",
+   "ne": "साथीसँग घुम्न गएँ।",
+   "ro": "sāthīsãga ghumna gaẽ",
+   "kinds": {
+    "nepali-quiet": {
+     "right": 12,
+     "nothing": 0,
+     "other": {},
+     "of": 12
+    },
+    "nepali-loud": {
+     "right": 12,
+     "nothing": 0,
+     "other": {},
+     "of": 12
+    },
+    "english-quiet": {
+     "right": 0,
+     "nothing": 4,
+     "other": {},
+     "of": 4
+    },
+    "english-loud": {
+     "right": 2,
+     "nothing": 2,
+     "other": {},
+     "of": 4
+    }
+   }
+  },
+  {
+   "id": "okay",
+   "ne": "हुन्छ।",
+   "ro": "hunchha",
+   "kinds": {
+    "nepali-quiet": {
+     "right": 12,
+     "nothing": 0,
+     "other": {},
+     "of": 12
+    },
+    "nepali-loud": {
+     "right": 12,
+     "nothing": 0,
+     "other": {},
+     "of": 12
+    },
+    "english-quiet": {
+     "right": 4,
+     "nothing": 0,
+     "other": {},
+     "of": 4
+    },
+    "english-loud": {
+     "right": 3,
+     "nothing": 1,
+     "other": {},
+     "of": 4
+    }
+   }
+  },
+  {
+   "id": "tasty",
+   "ne": "धेरै मिठो छ!",
+   "ro": "dherai miṭho chha!",
+   "kinds": {
+    "nepali-quiet": {
+     "right": 12,
+     "nothing": 0,
+     "other": {},
+     "of": 12
+    },
+    "nepali-loud": {
+     "right": 12,
+     "nothing": 0,
+     "other": {},
+     "of": 12
+    },
+    "english-quiet": {
+     "right": 0,
+     "nothing": 4,
+     "other": {},
+     "of": 4
+    },
+    "english-loud": {
+     "right": 1,
+     "nothing": 2,
+     "other": {
+      "चिया।": 1
+     },
+     "of": 4
+    }
+   }
+  },
+  {
+   "id": "full",
+   "ne": "पुग्यो, पुग्यो।",
+   "ro": "pugyo, pugyo",
+   "kinds": {
+    "nepali-quiet": {
+     "right": 12,
+     "nothing": 0,
+     "other": {},
+     "of": 12
+    },
+    "nepali-loud": {
+     "right": 6,
+     "nothing": 6,
+     "other": {},
+     "of": 12
+    },
+    "english-quiet": {
+     "right": 0,
+     "nothing": 4,
+     "other": {},
+     "of": 4
+    },
+    "english-loud": {
+     "right": 0,
+     "nothing": 4,
+     "other": {},
+     "of": 4
+    }
+   }
+  },
+  {
+   "id": "what",
+   "ne": "ए, के भयो?",
+   "ro": "e, ke bhayo?",
+   "kinds": {
+    "nepali-quiet": {
+     "right": 12,
+     "nothing": 0,
+     "other": {},
+     "of": 12
+    },
+    "nepali-loud": {
+     "right": 12,
+     "nothing": 0,
+     "other": {},
+     "of": 12
+    },
+    "english-quiet": {
+     "right": 4,
+     "nothing": 0,
+     "other": {},
+     "of": 4
+    },
+    "english-loud": {
+     "right": 1,
+     "nothing": 3,
+     "other": {},
+     "of": 4
+    }
+   }
+  },
+  {
+   "id": "med",
+   "ne": "औषधि खानुभयो?",
+   "ro": "auṣadhi khānubhayo?",
+   "kinds": {
+    "nepali-quiet": {
+     "right": 12,
+     "nothing": 0,
+     "other": {},
+     "of": 12
+    },
+    "nepali-loud": {
+     "right": 12,
+     "nothing": 0,
+     "other": {},
+     "of": 12
+    },
+    "english-quiet": {
+     "right": 0,
+     "nothing": 4,
+     "other": {},
+     "of": 4
+    },
+    "english-loud": {
+     "right": 0,
+     "nothing": 4,
+     "other": {},
+     "of": 4
+    }
+   }
+  },
+  {
+   "id": "take",
+   "ne": "औषधि खानुस् है।",
+   "ro": "auṣadhi khānus hai",
+   "kinds": {
+    "nepali-quiet": {
+     "right": 12,
+     "nothing": 0,
+     "other": {},
+     "of": 12
+    },
+    "nepali-loud": {
+     "right": 11,
+     "nothing": 0,
+     "other": {
+      "औषधि खानुभयो?": 1
+     },
+     "of": 12
+    },
+    "english-quiet": {
+     "right": 0,
+     "nothing": 4,
+     "other": {},
+     "of": 4
+    },
+    "english-loud": {
+     "right": 1,
+     "nothing": 2,
+     "other": {
+      "खाएँ।": 1
+     },
+     "of": 4
+    }
+   }
+  },
+  {
+   "id": "hikid",
+   "ne": "हेलो! सन्चै छौ?",
+   "ro": "helo! sanchai chhau?",
+   "kinds": {
+    "nepali-quiet": {
+     "right": 12,
+     "nothing": 0,
+     "other": {},
+     "of": 12
+    },
+    "nepali-loud": {
+     "right": 4,
+     "nothing": 1,
+     "other": {
+      "सन्चै छु।": 7
+     },
+     "of": 12
+    },
+    "english-quiet": {
+     "right": 3,
+     "nothing": 1,
+     "other": {},
+     "of": 4
+    },
+    "english-loud": {
+     "right": 1,
+     "nothing": 3,
+     "other": {},
+     "of": 4
+    }
+   }
+  },
+  {
+   "id": "doing",
+   "ne": "के गर्दै छौ?",
+   "ro": "ke gardai chhau?",
+   "kinds": {
+    "nepali-quiet": {
+     "right": 12,
+     "nothing": 0,
+     "other": {},
+     "of": 12
+    },
+    "nepali-loud": {
+     "right": 12,
+     "nothing": 0,
+     "other": {},
+     "of": 12
+    },
+    "english-quiet": {
+     "right": 2,
+     "nothing": 2,
+     "other": {},
+     "of": 4
+    },
+    "english-loud": {
+     "right": 3,
+     "nothing": 1,
+     "other": {},
+     "of": 4
+    }
+   }
+  },
+  {
+   "id": "playing",
+   "ne": "ए, के खेल्दै छौ?",
+   "ro": "e, ke kheldai chhau?",
+   "kinds": {
+    "nepali-quiet": {
+     "right": 12,
+     "nothing": 0,
+     "other": {},
+     "of": 12
+    },
+    "nepali-loud": {
+     "right": 12,
+     "nothing": 0,
+     "other": {},
+     "of": 12
+    },
+    "english-quiet": {
+     "right": 4,
+     "nothing": 0,
+     "other": {},
+     "of": 4
+    },
+    "english-loud": {
+     "right": 2,
+     "nothing": 1,
+     "other": {
+      "ए, के भयो?": 1
+     },
+     "of": 4
+    }
+   }
+  },
+  {
+   "id": "tea",
+   "ne": "चिया।",
+   "ro": "chiyā",
+   "kinds": {
+    "nepali-quiet": {
+     "right": 10,
+     "nothing": 2,
+     "other": {},
+     "of": 12
+    },
+    "nepali-loud": {
+     "right": 2,
+     "nothing": 10,
+     "other": {},
+     "of": 12
+    },
+    "english-quiet": {
+     "right": 3,
+     "nothing": 1,
+     "other": {},
+     "of": 4
+    },
+    "english-loud": {
+     "right": 2,
+     "nothing": 2,
+     "other": {},
+     "of": 4
+    }
+   }
+  },
+  {
+   "id": "learning",
+   "ne": "सिक्दै छु।",
+   "ro": "sikdai chhu",
+   "kinds": {
+    "nepali-quiet": {
+     "right": 12,
+     "nothing": 0,
+     "other": {},
+     "of": 12
+    },
+    "nepali-loud": {
+     "right": 12,
+     "nothing": 0,
+     "other": {},
+     "of": 12
+    },
+    "english-quiet": {
+     "right": 1,
+     "nothing": 2,
+     "other": {
+      "सन्चै छु।": 1
+     },
+     "of": 4
+    },
+    "english-loud": {
+     "right": 1,
+     "nothing": 2,
+     "other": {
+      "सन्चै छु।": 1
+     },
+     "of": 4
+    }
+   }
+  },
+  {
+   "id": "like",
+   "ne": "मन पर्छ।",
+   "ro": "man parchha",
+   "kinds": {
+    "nepali-quiet": {
+     "right": 12,
+     "nothing": 0,
+     "other": {},
+     "of": 12
+    },
+    "nepali-loud": {
+     "right": 12,
+     "nothing": 0,
+     "other": {},
+     "of": 12
+    },
+    "english-quiet": {
+     "right": 2,
+     "nothing": 2,
+     "other": {},
+     "of": 4
+    },
+    "english-loud": {
+     "right": 3,
+     "nothing": 1,
+     "other": {},
+     "of": 4
+    }
+   }
+  },
+  {
+   "id": "nothot",
+   "ne": "धेरै पिरो मन पर्दैन।",
+   "ro": "dherai piro man pardaina",
+   "kinds": {
+    "nepali-quiet": {
+     "right": 12,
+     "nothing": 0,
+     "other": {},
+     "of": 12
+    },
+    "nepali-loud": {
+     "right": 12,
+     "nothing": 0,
+     "other": {},
+     "of": 12
+    },
+    "english-quiet": {
+     "right": 1,
+     "nothing": 3,
+     "other": {},
+     "of": 4
+    },
+    "english-loud": {
+     "right": 0,
+     "nothing": 4,
+     "other": {},
+     "of": 4
+    }
+   }
+  }
+ ],
+ "scenes_totals": {
+  "nepali-quiet": {
+   "right": 224,
+   "nothing": 4,
+   "other": 0,
+   "of": 228
+  },
+  "nepali-loud": {
+   "right": 192,
+   "nothing": 27,
+   "other": 9,
+   "of": 228
+  },
+  "english-quiet": {
+   "right": 35,
+   "nothing": 40,
+   "other": 1,
+   "of": 76
+  },
+  "english-loud": {
+   "right": 27,
+   "nothing": 45,
+   "other": 4,
+   "of": 76
+  }
+ },
+ "things": [
+  {
+   "id": "thing-0",
+   "ne": "कप",
+   "ro": "kap",
+   "en": "cup",
+   "kinds": {
+    "nepali-quiet": {
+     "right": 6,
+     "nothing": 6,
+     "other": {},
+     "of": 12
+    },
+    "nepali-loud": {
+     "right": 0,
+     "nothing": 12,
+     "other": {},
+     "of": 12
+    },
+    "english-quiet": {
+     "right": 1,
+     "nothing": 3,
+     "other": {},
+     "of": 4
+    },
+    "english-loud": {
+     "right": 0,
+     "nothing": 2,
+     "other": {
+      "थाल": 1,
+      "खाट": 1
+     },
+     "of": 4
+    }
+   }
+  },
+  {
+   "id": "thing-1",
+   "ne": "बोतल",
+   "ro": "botal",
+   "en": "bottle",
+   "kinds": {
+    "nepali-quiet": {
+     "right": 11,
+     "nothing": 1,
+     "other": {},
+     "of": 12
+    },
+    "nepali-loud": {
+     "right": 4,
+     "nothing": 8,
+     "other": {},
+     "of": 12
+    },
+    "english-quiet": {
+     "right": 0,
+     "nothing": 4,
+     "other": {},
+     "of": 4
+    },
+    "english-loud": {
+     "right": 0,
+     "nothing": 4,
+     "other": {},
+     "of": 4
+    }
+   }
+  },
+  {
+   "id": "thing-2",
+   "ne": "गिलास",
+   "ro": "gilās",
+   "en": "glass",
+   "kinds": {
+    "nepali-quiet": {
+     "right": 10,
+     "nothing": 2,
+     "other": {},
+     "of": 12
+    },
+    "nepali-loud": {
+     "right": 1,
+     "nothing": 11,
+     "other": {},
+     "of": 12
+    },
+    "english-quiet": {
+     "right": 0,
+     "nothing": 4,
+     "other": {},
+     "of": 4
+    },
+    "english-loud": {
+     "right": 0,
+     "nothing": 4,
+     "other": {},
+     "of": 4
+    }
+   }
+  },
+  {
+   "id": "thing-3",
+   "ne": "थाल",
+   "ro": "thāl",
+   "en": "plate",
+   "kinds": {
+    "nepali-quiet": {
+     "right": 1,
+     "nothing": 11,
+     "other": {},
+     "of": 12
+    },
+    "nepali-loud": {
+     "right": 0,
+     "nothing": 12,
+     "other": {},
+     "of": 12
+    },
+    "english-quiet": {
+     "right": 0,
+     "nothing": 4,
+     "other": {},
+     "of": 4
+    },
+    "english-loud": {
+     "right": 0,
+     "nothing": 4,
+     "other": {},
+     "of": 4
+    }
+   }
+  },
+  {
+   "id": "thing-4",
+   "ne": "चम्चा",
+   "ro": "chamchā",
+   "en": "spoon",
+   "kinds": {
+    "nepali-quiet": {
+     "right": 7,
+     "nothing": 4,
+     "other": {
+      "छाता": 1
+     },
+     "of": 12
+    },
+    "nepali-loud": {
+     "right": 7,
+     "nothing": 5,
+     "other": {},
+     "of": 12
+    },
+    "english-quiet": {
+     "right": 4,
+     "nothing": 0,
+     "other": {},
+     "of": 4
+    },
+    "english-loud": {
+     "right": 1,
+     "nothing": 3,
+     "other": {},
+     "of": 4
+    }
+   }
+  },
+  {
+   "id": "thing-5",
+   "ne": "कुर्सी",
+   "ro": "kursi",
+   "en": "chair",
+   "kinds": {
+    "nepali-quiet": {
+     "right": 12,
+     "nothing": 0,
+     "other": {},
+     "of": 12
+    },
+    "nepali-loud": {
+     "right": 7,
+     "nothing": 5,
+     "other": {},
+     "of": 12
+    },
+    "english-quiet": {
+     "right": 3,
+     "nothing": 1,
+     "other": {},
+     "of": 4
+    },
+    "english-loud": {
+     "right": 3,
+     "nothing": 1,
+     "other": {},
+     "of": 4
+    }
+   }
+  },
+  {
+   "id": "thing-6",
+   "ne": "टेबल",
+   "ro": "ṭebal",
+   "en": "table",
+   "kinds": {
+    "nepali-quiet": {
+     "right": 12,
+     "nothing": 0,
+     "other": {},
+     "of": 12
+    },
+    "nepali-loud": {
+     "right": 3,
+     "nothing": 9,
+     "other": {},
+     "of": 12
+    },
+    "english-quiet": {
+     "right": 1,
+     "nothing": 3,
+     "other": {},
+     "of": 4
+    },
+    "english-loud": {
+     "right": 0,
+     "nothing": 3,
+     "other": {
+      "छाता": 1
+     },
+     "of": 4
+    }
+   }
+  },
+  {
+   "id": "thing-7",
+   "ne": "किताब",
+   "ro": "kitāb",
+   "en": "book",
+   "kinds": {
+    "nepali-quiet": {
+     "right": 12,
+     "nothing": 0,
+     "other": {},
+     "of": 12
+    },
+    "nepali-loud": {
+     "right": 12,
+     "nothing": 0,
+     "other": {},
+     "of": 12
+    },
+    "english-quiet": {
+     "right": 0,
+     "nothing": 3,
+     "other": {
+      "केरा": 1
+     },
+     "of": 4
+    },
+    "english-loud": {
+     "right": 0,
+     "nothing": 3,
+     "other": {
+      "केरा": 1
+     },
+     "of": 4
+    }
+   }
+  },
+  {
+   "id": "thing-8",
+   "ne": "कलम",
+   "ro": "kalam",
+   "en": "pen",
+   "kinds": {
+    "nepali-quiet": {
+     "right": 12,
+     "nothing": 0,
+     "other": {},
+     "of": 12
+    },
+    "nepali-loud": {
+     "right": 7,
+     "nothing": 5,
+     "other": {},
+     "of": 12
+    },
+    "english-quiet": {
+     "right": 1,
+     "nothing": 2,
+     "other": {
+      "थाल": 1
+     },
+     "of": 4
+    },
+    "english-loud": {
+     "right": 0,
+     "nothing": 3,
+     "other": {
+      "थाल": 1
+     },
+     "of": 4
+    }
+   }
+  },
+  {
+   "id": "thing-9",
+   "ne": "ढोका",
+   "ro": "ḍhokā",
+   "en": "door",
+   "kinds": {
+    "nepali-quiet": {
+     "right": 5,
+     "nothing": 7,
+     "other": {},
+     "of": 12
+    },
+    "nepali-loud": {
+     "right": 4,
+     "nothing": 8,
+     "other": {},
+     "of": 12
+    },
+    "english-quiet": {
+     "right": 0,
+     "nothing": 4,
+     "other": {},
+     "of": 4
+    },
+    "english-loud": {
+     "right": 0,
+     "nothing": 4,
+     "other": {},
+     "of": 4
+    }
+   }
+  },
+  {
+   "id": "thing-10",
+   "ne": "झ्याल",
+   "ro": "jhyāl",
+   "en": "window",
+   "kinds": {
+    "nepali-quiet": {
+     "right": 3,
+     "nothing": 6,
+     "other": {
+      "स्याउ": 3
+     },
+     "of": 12
+    },
+    "nepali-loud": {
+     "right": 0,
+     "nothing": 12,
+     "other": {},
+     "of": 12
+    },
+    "english-quiet": {
+     "right": 0,
+     "nothing": 4,
+     "other": {},
+     "of": 4
+    },
+    "english-loud": {
+     "right": 0,
+     "nothing": 4,
+     "other": {},
+     "of": 4
+    }
+   }
+  },
+  {
+   "id": "thing-11",
+   "ne": "बत्ती",
+   "ro": "batti",
+   "en": "light",
+   "kinds": {
+    "nepali-quiet": {
+     "right": 12,
+     "nothing": 0,
+     "other": {},
+     "of": 12
+    },
+    "nepali-loud": {
+     "right": 9,
+     "nothing": 3,
+     "other": {},
+     "of": 12
+    },
+    "english-quiet": {
+     "right": 0,
+     "nothing": 4,
+     "other": {},
+     "of": 4
+    },
+    "english-loud": {
+     "right": 0,
+     "nothing": 3,
+     "other": {
+      "गाडी": 1
+     },
+     "of": 4
+    }
+   }
+  },
+  {
+   "id": "thing-12",
+   "ne": "घडी",
+   "ro": "ghaḍi",
+   "en": "clock or watch",
+   "kinds": {
+    "nepali-quiet": {
+     "right": 5,
+     "nothing": 7,
+     "other": {},
+     "of": 12
+    },
+    "nepali-loud": {
+     "right": 5,
+     "nothing": 5,
+     "other": {
+      "गाडी": 1,
+      "बोतल": 1
+     },
+     "of": 12
+    },
+    "english-quiet": {
+     "right": 0,
+     "nothing": 3,
+     "other": {
+      "केरा": 1
+     },
+     "of": 4
+    },
+    "english-loud": {
+     "right": 0,
+     "nothing": 3,
+     "other": {
+      "गाडी": 1
+     },
+     "of": 4
+    }
+   }
+  },
+  {
+   "id": "thing-13",
+   "ne": "झोला",
+   "ro": "jholā",
+   "en": "bag",
+   "kinds": {
+    "nepali-quiet": {
+     "right": 0,
+     "nothing": 12,
+     "other": {},
+     "of": 12
+    },
+    "nepali-loud": {
+     "right": 1,
+     "nothing": 10,
+     "other": {
+      "घडी": 1
+     },
+     "of": 12
+    },
+    "english-quiet": {
+     "right": 0,
+     "nothing": 4,
+     "other": {},
+     "of": 4
+    },
+    "english-loud": {
+     "right": 0,
+     "nothing": 3,
+     "other": {
+      "स्याउ": 1
+     },
+     "of": 4
+    }
+   }
+  },
+  {
+   "id": "thing-14",
+   "ne": "जुत्ता",
+   "ro": "juttā",
+   "en": "shoe",
+   "kinds": {
+    "nepali-quiet": {
+     "right": 12,
+     "nothing": 0,
+     "other": {},
+     "of": 12
+    },
+    "nepali-loud": {
+     "right": 5,
+     "nothing": 5,
+     "other": {
+      "कुकुर": 2
+     },
+     "of": 12
+    },
+    "english-quiet": {
+     "right": 0,
+     "nothing": 4,
+     "other": {},
+     "of": 4
+    },
+    "english-loud": {
+     "right": 0,
+     "nothing": 3,
+     "other": {
+      "केरा": 1
+     },
+     "of": 4
+    }
+   }
+  },
+  {
+   "id": "thing-15",
+   "ne": "टोपी",
+   "ro": "ṭopi",
+   "en": "hat",
+   "kinds": {
+    "nepali-quiet": {
+     "right": 2,
+     "nothing": 10,
+     "other": {},
+     "of": 12
+    },
+    "nepali-loud": {
+     "right": 0,
+     "nothing": 12,
+     "other": {},
+     "of": 12
+    },
+    "english-quiet": {
+     "right": 2,
+     "nothing": 2,
+     "other": {},
+     "of": 4
+    },
+    "english-loud": {
+     "right": 1,
+     "nothing": 3,
+     "other": {},
+     "of": 4
+    }
+   }
+  },
+  {
+   "id": "thing-16",
+   "ne": "चश्मा",
+   "ro": "chasmā",
+   "en": "glasses",
+   "kinds": {
+    "nepali-quiet": {
+     "right": 8,
+     "nothing": 4,
+     "other": {},
+     "of": 12
+    },
+    "nepali-loud": {
+     "right": 5,
+     "nothing": 7,
+     "other": {},
+     "of": 12
+    },
+    "english-quiet": {
+     "right": 0,
+     "nothing": 4,
+     "other": {},
+     "of": 4
+    },
+    "english-loud": {
+     "right": 1,
+     "nothing": 3,
+     "other": {},
+     "of": 4
+    }
+   }
+  },
+  {
+   "id": "thing-17",
+   "ne": "छाता",
+   "ro": "chhātā",
+   "en": "umbrella",
+   "kinds": {
+    "nepali-quiet": {
+     "right": 9,
+     "nothing": 3,
+     "other": {},
+     "of": 12
+    },
+    "nepali-loud": {
+     "right": 4,
+     "nothing": 8,
+     "other": {},
+     "of": 12
+    },
+    "english-quiet": {
+     "right": 1,
+     "nothing": 3,
+     "other": {},
+     "of": 4
+    },
+    "english-loud": {
+     "right": 0,
+     "nothing": 4,
+     "other": {},
+     "of": 4
+    }
+   }
+  },
+  {
+   "id": "thing-18",
+   "ne": "मोबाइल",
+   "ro": "mobāil",
+   "en": "phone",
+   "kinds": {
+    "nepali-quiet": {
+     "right": 12,
+     "nothing": 0,
+     "other": {},
+     "of": 12
+    },
+    "nepali-loud": {
+     "right": 8,
+     "nothing": 3,
+     "other": {
+      "किताब": 1
+     },
+     "of": 12
+    },
+    "english-quiet": {
+     "right": 1,
+     "nothing": 3,
+     "other": {},
+     "of": 4
+    },
+    "english-loud": {
+     "right": 0,
+     "nothing": 2,
+     "other": {
+      "केरा": 1,
+      "कप": 1
+     },
+     "of": 4
+    }
+   }
+  },
+  {
+   "id": "thing-19",
+   "ne": "खाट",
+   "ro": "khāṭ",
+   "en": "bed",
+   "kinds": {
+    "nepali-quiet": {
+     "right": 0,
+     "nothing": 8,
+     "other": {
+      "घर": 4
+     },
+     "of": 12
+    },
+    "nepali-loud": {
+     "right": 0,
+     "nothing": 9,
+     "other": {
+      "घर": 2,
+      "थाल": 1
+     },
+     "of": 12
+    },
+    "english-quiet": {
+     "right": 2,
+     "nothing": 2,
+     "other": {},
+     "of": 4
+    },
+    "english-loud": {
+     "right": 0,
+     "nothing": 3,
+     "other": {
+      "घर": 1
+     },
+     "of": 4
+    }
+   }
+  },
+  {
+   "id": "thing-20",
+   "ne": "रुख",
+   "ro": "rukh",
+   "en": "tree",
+   "kinds": {
+    "nepali-quiet": {
+     "right": 11,
+     "nothing": 1,
+     "other": {},
+     "of": 12
+    },
+    "nepali-loud": {
+     "right": 0,
+     "nothing": 11,
+     "other": {
+      "ढोका": 1
+     },
+     "of": 12
+    },
+    "english-quiet": {
+     "right": 2,
+     "nothing": 2,
+     "other": {},
+     "of": 4
+    },
+    "english-loud": {
+     "right": 0,
+     "nothing": 4,
+     "other": {},
+     "of": 4
+    }
+   }
+  },
+  {
+   "id": "thing-21",
+   "ne": "फूल",
+   "ro": "phul",
+   "en": "flower",
+   "kinds": {
+    "nepali-quiet": {
+     "right": 1,
+     "nothing": 11,
+     "other": {},
+     "of": 12
+    },
+    "nepali-loud": {
+     "right": 1,
+     "nothing": 11,
+     "other": {},
+     "of": 12
+    },
+    "english-quiet": {
+     "right": 0,
+     "nothing": 4,
+     "other": {},
+     "of": 4
+    },
+    "english-loud": {
+     "right": 0,
+     "nothing": 4,
+     "other": {},
+     "of": 4
+    }
+   }
+  },
+  {
+   "id": "thing-22",
+   "ne": "स्याउ",
+   "ro": "syāu",
+   "en": "apple",
+   "kinds": {
+    "nepali-quiet": {
+     "right": 3,
+     "nothing": 9,
+     "other": {},
+     "of": 12
+    },
+    "nepali-loud": {
+     "right": 3,
+     "nothing": 9,
+     "other": {},
+     "of": 12
+    },
+    "english-quiet": {
+     "right": 2,
+     "nothing": 1,
+     "other": {
+      "टेबल": 1
+     },
+     "of": 4
+    },
+    "english-loud": {
+     "right": 1,
+     "nothing": 3,
+     "other": {},
+     "of": 4
+    }
+   }
+  },
+  {
+   "id": "thing-23",
+   "ne": "केरा",
+   "ro": "kerā",
+   "en": "banana",
+   "kinds": {
+    "nepali-quiet": {
+     "right": 9,
+     "nothing": 3,
+     "other": {},
+     "of": 12
+    },
+    "nepali-loud": {
+     "right": 4,
+     "nothing": 8,
+     "other": {},
+     "of": 12
+    },
+    "english-quiet": {
+     "right": 3,
+     "nothing": 1,
+     "other": {},
+     "of": 4
+    },
+    "english-loud": {
+     "right": 0,
+     "nothing": 4,
+     "other": {},
+     "of": 4
+    }
+   }
+  },
+  {
+   "id": "thing-24",
+   "ne": "सुन्तला",
+   "ro": "suntalā",
+   "en": "orange",
+   "kinds": {
+    "nepali-quiet": {
+     "right": 12,
+     "nothing": 0,
+     "other": {},
+     "of": 12
+    },
+    "nepali-loud": {
+     "right": 12,
+     "nothing": 0,
+     "other": {},
+     "of": 12
+    },
+    "english-quiet": {
+     "right": 3,
+     "nothing": 1,
+     "other": {},
+     "of": 4
+    },
+    "english-loud": {
+     "right": 2,
+     "nothing": 2,
+     "other": {},
+     "of": 4
+    }
+   }
+  },
+  {
+   "id": "thing-25",
+   "ne": "गोलभेँडा",
+   "ro": "golbhẽḍā",
+   "en": "tomato",
+   "kinds": {
+    "nepali-quiet": {
+     "right": 12,
+     "nothing": 0,
+     "other": {},
+     "of": 12
+    },
+    "nepali-loud": {
+     "right": 7,
+     "nothing": 4,
+     "other": {
+      "केरा": 1
+     },
+     "of": 12
+    },
+    "english-quiet": {
+     "right": 1,
+     "nothing": 3,
+     "other": {},
+     "of": 4
+    },
+    "english-loud": {
+     "right": 0,
+     "nothing": 4,
+     "other": {},
+     "of": 4
+    }
+   }
+  },
+  {
+   "id": "thing-26",
+   "ne": "आलु",
+   "ro": "ālu",
+   "en": "potato",
+   "kinds": {
+    "nepali-quiet": {
+     "right": 11,
+     "nothing": 1,
+     "other": {},
+     "of": 12
+    },
+    "nepali-loud": {
+     "right": 3,
+     "nothing": 9,
+     "other": {},
+     "of": 12
+    },
+    "english-quiet": {
+     "right": 2,
+     "nothing": 2,
+     "other": {},
+     "of": 4
+    },
+    "english-loud": {
+     "right": 0,
+     "nothing": 4,
+     "other": {},
+     "of": 4
+    }
+   }
+  },
+  {
+   "id": "thing-27",
+   "ne": "पाउरोटी",
+   "ro": "pāuroṭi",
+   "en": "bread",
+   "kinds": {
+    "nepali-quiet": {
+     "right": 12,
+     "nothing": 0,
+     "other": {},
+     "of": 12
+    },
+    "nepali-loud": {
+     "right": 9,
+     "nothing": 3,
+     "other": {},
+     "of": 12
+    },
+    "english-quiet": {
+     "right": 0,
+     "nothing": 4,
+     "other": {},
+     "of": 4
+    },
+    "english-loud": {
+     "right": 0,
+     "nothing": 4,
+     "other": {},
+     "of": 4
+    }
+   }
+  },
+  {
+   "id": "thing-28",
+   "ne": "कुकुर",
+   "ro": "kukur",
+   "en": "dog",
+   "kinds": {
+    "nepali-quiet": {
+     "right": 11,
+     "nothing": 1,
+     "other": {},
+     "of": 12
+    },
+    "nepali-loud": {
+     "right": 3,
+     "nothing": 9,
+     "other": {},
+     "of": 12
+    },
+    "english-quiet": {
+     "right": 0,
+     "nothing": 4,
+     "other": {},
+     "of": 4
+    },
+    "english-loud": {
+     "right": 1,
+     "nothing": 3,
+     "other": {},
+     "of": 4
+    }
+   }
+  },
+  {
+   "id": "thing-29",
+   "ne": "बिरालो",
+   "ro": "birālo",
+   "en": "cat",
+   "kinds": {
+    "nepali-quiet": {
+     "right": 12,
+     "nothing": 0,
+     "other": {},
+     "of": 12
+    },
+    "nepali-loud": {
+     "right": 10,
+     "nothing": 2,
+     "other": {},
+     "of": 12
+    },
+    "english-quiet": {
+     "right": 0,
+     "nothing": 4,
+     "other": {},
+     "of": 4
+    },
+    "english-loud": {
+     "right": 0,
+     "nothing": 3,
+     "other": {
+      "घर": 1
+     },
+     "of": 4
+    }
+   }
+  },
+  {
+   "id": "thing-30",
+   "ne": "गाडी",
+   "ro": "gāḍi",
+   "en": "car",
+   "kinds": {
+    "nepali-quiet": {
+     "right": 10,
+     "nothing": 2,
+     "other": {},
+     "of": 12
+    },
+    "nepali-loud": {
+     "right": 7,
+     "nothing": 4,
+     "other": {
+      "घडी": 1
+     },
+     "of": 12
+    },
+    "english-quiet": {
+     "right": 1,
+     "nothing": 3,
+     "other": {},
+     "of": 4
+    },
+    "english-loud": {
+     "right": 1,
+     "nothing": 3,
+     "other": {},
+     "of": 4
+    }
+   }
+  },
+  {
+   "id": "thing-31",
+   "ne": "साइकल",
+   "ro": "sāikal",
+   "en": "bicycle",
+   "kinds": {
+    "nepali-quiet": {
+     "right": 12,
+     "nothing": 0,
+     "other": {},
+     "of": 12
+    },
+    "nepali-loud": {
+     "right": 12,
+     "nothing": 0,
+     "other": {},
+     "of": 12
+    },
+    "english-quiet": {
+     "right": 1,
+     "nothing": 3,
+     "other": {},
+     "of": 4
+    },
+    "english-loud": {
+     "right": 1,
+     "nothing": 3,
+     "other": {},
+     "of": 4
+    }
+   }
+  },
+  {
+   "id": "thing-32",
+   "ne": "घर",
+   "ro": "ghar",
+   "en": "house",
+   "kinds": {
+    "nepali-quiet": {
+     "right": 2,
+     "nothing": 10,
+     "other": {},
+     "of": 12
+    },
+    "nepali-loud": {
+     "right": 4,
+     "nothing": 8,
+     "other": {},
+     "of": 12
+    },
+    "english-quiet": {
+     "right": 2,
+     "nothing": 2,
+     "other": {},
+     "of": 4
+    },
+    "english-loud": {
+     "right": 0,
+     "nothing": 4,
+     "other": {},
+     "of": 4
+    }
+   }
+  },
+  {
+   "id": "thing-33",
+   "ne": "पहाड",
+   "ro": "pahāḍ",
+   "en": "hill, mountain",
+   "kinds": {
+    "nepali-quiet": {
+     "right": 2,
+     "nothing": 6,
+     "other": {
+      "घर": 4
+     },
+     "of": 12
+    },
+    "nepali-loud": {
+     "right": 0,
+     "nothing": 9,
+     "other": {
+      "खाट": 2,
+      "घर": 1
+     },
+     "of": 12
+    },
+    "english-quiet": {
+     "right": 2,
+     "nothing": 2,
+     "other": {},
+     "of": 4
+    },
+    "english-loud": {
+     "right": 1,
+     "nothing": 2,
+     "other": {
+      "खाट": 1
+     },
+     "of": 4
+    }
+   }
+  },
+  {
+   "id": "thing-34",
+   "ne": "बादल",
+   "ro": "bādal",
+   "en": "cloud",
+   "kinds": {
+    "nepali-quiet": {
+     "right": 12,
+     "nothing": 0,
+     "other": {},
+     "of": 12
+    },
+    "nepali-loud": {
+     "right": 3,
+     "nothing": 9,
+     "other": {},
+     "of": 12
+    },
+    "english-quiet": {
+     "right": 0,
+     "nothing": 4,
+     "other": {},
+     "of": 4
+    },
+    "english-loud": {
+     "right": 0,
+     "nothing": 4,
+     "other": {},
+     "of": 4
+    }
+   }
+  }
+ ],
+ "things_totals": {
+  "nepali-quiet": {
+   "right": 283,
+   "nothing": 125,
+   "other": 12,
+   "of": 420
+  },
+  "nepali-loud": {
+   "right": 160,
+   "nothing": 245,
+   "other": 15,
+   "of": 420
+  },
+  "english-quiet": {
+   "right": 35,
+   "nothing": 101,
+   "other": 4,
+   "of": 140
+  },
+  "english-loud": {
+   "right": 13,
+   "nothing": 113,
+   "other": 14,
+   "of": 140
+  }
+ }
+}
