@@ -23,7 +23,7 @@ jobs:
       - name: Build
         run: |
           set -o pipefail
-          xcodebuild build-for-testing -project NepaliBhasha.xcodeproj -scheme NepaliBhasha -destination 'generic/platform=iOS Simulator' -derivedDataPath build ARCHS=x86_64 CODE_SIGNING_ALLOWED=NO > build.log 2>&1 || { grep -E 'error|warning: unre' build.log | grep -v '^    ' | sed 's|.*/nepali-bhasha/||' | sort -u | head -60 | tee errors; echo "::error::$(paste -sd '~' errors | head -c 7000)"; exit 1; }
+          xcodebuild build-for-testing -project NepaliBhasha.xcodeproj -scheme NepaliBhasha -destination 'generic/platform=iOS Simulator' -derivedDataPath build ARCHS=x86_64 CODE_SIGNING_ALLOWED=NO > build.log 2>&1 || { grep -E -A12 'error|Undefined symbols|warning: unre' build.log | grep -vE '^    (cd|export|/)' | sed 's|.*/nepali-bhasha/||' | sort -u | head -60 | tee errors; echo "::error::$(paste -sd '~' errors | head -c 7000)"; exit 1; }
       - name: Tests
         run: |
           UDID=$(xcrun simctl list devices available -j | python3 -c "import json,sys;d=json.load(sys.stdin)['devices'];print([x['udid'] for k in sorted(d) if 'iOS-26' in k for x in d[k] if x['name'].startswith('iPhone 1') and 'Max' not in x['name']][-1])")

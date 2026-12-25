@@ -1,5 +1,7 @@
 # Puts what the listening needs where the app is built from: AI4Bharat's Nepali model, 138 MB and over GitHub's limit for a file, and ONNX
 # Runtime for iPhones, out of Microsoft's own NuGet package, because their Swift package went offline in November 2026.
+# Don't move ONNX Runtime past 1.28.0 without looking: 1.30.0 and 1.32.0 for iPhones hold code that talks to a server, and this app says that
+# speech stays on the phone. The check at the end stops a build that has any.
 # One fixed version of each, and nothing is built with a file that differs from it by a byte.
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -10,9 +12,12 @@ get() { # where to, its hash, from where
 }
 get App/Resources/Listening/nepali.onnx d0ebb2298f49af137296169a9b2e7511e0aae62a780649a941ec7e10d2071513 \
   https://huggingface.co/OpenVoiceOS/ai4bharat-indicconformer-ne-onnx/resolve/5b29dcf7cf27dfc6dbd2e5d2f72583cb9001ddb6/model.int8.onnx
-if [ ! -e Frameworks/onnxruntime.xcframework/Info.plist ]; then
+if [ ! -e Frameworks/1.28.0 ]; then
   T=$(mktemp -d); mkdir -p Frameworks
-  get "$T/ort.zip" a9150bc2992cbbb6722070da9910e1ffa989a8bfc67bdd5bb8e745ca755641db https://api.nuget.org/v3-flatcontainer/microsoft.ml.onnxruntime/1.32.0/microsoft.ml.onnxruntime.1.32.0.nupkg
-  unzip -qo "$T/ort.zip" runtimes/ios/native/onnxruntime.xcframework.zip -d "$T"; unzip -qo "$T/runtimes/ios/native/onnxruntime.xcframework.zip" -d Frameworks
+  get "$T/ort.zip" 769d1d3ea8ab6cd69f737c9dd4d4462aa4ad0ccfa106eaf506efc40d7bead5db https://api.nuget.org/v3-flatcontainer/microsoft.ml.onnxruntime/1.28.0/microsoft.ml.onnxruntime.1.28.0.nupkg
+  unzip -qo "$T/ort.zip" runtimes/ios/native/onnxruntime.xcframework.zip -d "$T"; unzip -qo "$T/runtimes/ios/native/onnxruntime.xcframework.zip" -d Frameworks; touch Frameworks/1.28.0
 fi
+for F in Frameworks/onnxruntime.xcframework/ios-*/onnxruntime.framework/onnxruntime; do
+  ! nm "$F" 2> /dev/null | grep -qE 'NSURLSession|nw_path_monitor|nw_connection' || { echo "::error::this ONNX Runtime can use the network"; exit 1; }
+done
 echo "Listening in place: $(du -h App/Resources/Listening/nepali.onnx | cut -f1) of model, $(du -sh Frameworks | cut -f1) of runtime for every kind of phone and Mac"
