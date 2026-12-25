@@ -10,6 +10,7 @@ Keep this true at every push. Who, what, which branch, the very next step.
 | --- | --- | --- | --- |
 | Claude | The setup questions, read by Apple's model, and a test page for them | `new-start`, tried out on `course-core` | Get `App/Services/Asker.swift` and `App/Views/Trial.swift` to build on a Mac (the `App` workflow on `course-core`). They've never been compiled for iOS. The setup screens, the page of what was understood and the path are written too (`App/Views/AboutYou.swift`), and only a test run opens them |
 | Claude | How a short break feels, thought through on paper first. **The owner turned the swipe version down on 25 December**: a video feed with lessons put into it isn't a design for learning | `new-start` | The page is written: `design/short-break.md`, not agreed yet. Then one playable exchange in the mockup, and how day 2 opens. Don't polish or port the feed |
+| Claude | Listening with AI4Bharat's Nepali model on the phone, and a study plan that uses what it heard. No screens change | `listening-model`, from `course-core` | The listener in `Core` (sound to numbers, then which line), tested against the model's own Python version. Then the model file in the app, then the plan |
 | Amuse | The probe: what Nepali iOS offers | `new-start` | Its `App` run waits for a Mac. Whoever sees the answers writes them under "Probe" below and deletes the test |
 | Amuse | Jobs | A branch per job, `amuse/<job>` | Job 001 (`tools/check.mjs`) is reviewed and merged. New jobs come from the owner's private place for both agents, not from this repository |
 
