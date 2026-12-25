@@ -67,12 +67,12 @@ import Testing
     @Test func aGoodModelEndsAtTheRightPath() throws {
         for t in try talks() {
             var h = Reading(); h.people = t.want.people ?? []; h.how = t.want.how; h.wants = t.want.wants ?? []; h.event = t.want.date?.what; h.knows = t.want.knows; h.purpose = t.want.purpose
-            let (w, n) = play(t, h); #expect(n <= 5, "\(t.n)")
-            #expect(w.people == t.want.people ?? [], "\(t.n) \(t.kind)"); #expect(w.how == t.want.how, "\(t.n) how"); #expect(w.wants ?? [] == t.want.wants ?? [], "\(t.n) wants")
-            #expect(w.knows == t.want.knows, "\(t.n) knows"); #expect(w.purpose == t.want.purpose, "\(t.n) purpose")
-            #expect(w.date?.what == t.want.date?.what, "\(t.n) date \(w.date?.on ?? "")")
-            if let m = t.want.date?.month { #expect(w.date?.on.split(separator: "-")[1] == Substring(String(format: "%02d", m)), "\(t.n) \(w.date?.on ?? "")") }
-            if let k = t.want.date?.weeks { #expect(w.weeks(from: today) == k, "\(t.n)") }
+            let (w, n) = play(t, h), want = t.want.date
+            func same<T: Equatable>(_ what: String, _ a: T, _ b: T) { if a != b { Issue.record("\(t.n) \(t.kind), \(what): \(a) for \(b)") } }
+            #expect(n <= 5)
+            same("people", w.people, t.want.people ?? []); same("how", w.how, t.want.how); same("wants", w.wants ?? [], t.want.wants ?? []); same("knows", w.knows, t.want.knows); same("purpose", w.purpose, t.want.purpose); same("event", w.date?.what, want?.what)
+            if let m = want?.month { same("month", w.date.map { String($0.on.dropFirst(5).prefix(2)) }, String(format: "%02d", m)) }
+            if let k = want?.weeks { same("weeks", w.weeks(from: today), k) }
         }
     }
     @Test func aModelThatMakesThingsUpIsNotBelieved() {
@@ -86,8 +86,8 @@ import Testing
         #expect(w.asked == [.people, .purpose, .wants, .date, .knows]); #expect(w.path(today: today) == Route()); #expect(Route().units == Array(1...12)); #expect(c.label(w.lead) == "an older relative")
     }
     @Test func daysInWords() {
-        for (t, d) in ["in july": "2027-07-15", "may": "2027-05-15", "on 3 march": "2027-03-03", "in three weeks": "2027-01-15", "next month": "2027-01-24", "a wedding in december": "2027-12-15", "maybe": nil, "i may go": nil] as [String: String?] {
-            #expect(Calendars.day(in: t.plain, today: today) == d, "\(t)")
+        for (t, d) in ["in july": "2027-07-15", "may": "2027-05-15", "on 3 march": "2027-03-03", "in three weeks": "2027-01-15", "next month": "2027-01-24", "a wedding in december": "2026-12-25", "maybe": nil, "i may go": nil] as [String: String?] {
+            if Calendars.day(in: t.plain, today: today) != d { Issue.record("\(t): \(Calendars.day(in: t.plain, today: today) ?? "nothing")") }
         }
     }
     @Test func tappingGivesTheSameFields() {

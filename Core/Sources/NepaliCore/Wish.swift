@@ -143,7 +143,7 @@ enum Calendars {
         for (i, m) in months.enumerated() where t.has(m == "may" ? #"\b(?:in|by|this|next|of|early|late|mid|before|until|\d+(?:st|nd|rd|th)?) may\b|\bmay \d"# : "\\b(?:\(m)|\(m.prefix(3)))\\b") {
             let d = t.matches(#"\b\d{1,2}(?=(?:st|nd|rd|th)?\b)"#).first.flatMap { Int($0) }
             let past = i + 1 < now.month! || (i + 1 == now.month! && (d ?? 31) < now.day!)
-            return String(format: "%04d-%02d-%02d", now.year! + (past ? 1 : 0), i + 1, min(28, d.map { max(1, $0) } ?? 15))
+            return String(format: "%04d-%02d-%02d", now.year! + (past ? 1 : 0), i + 1, min(28, d.map { max(1, $0) } ?? (i + 1 == now.month! ? max(15, now.day!) : 15)))
         }
         return t.has(#"\bdashain\b"#) ? "\(now.month! > 10 ? now.year! + 1 : now.year!)-10-10" : nil
     }
