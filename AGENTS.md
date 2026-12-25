@@ -94,8 +94,9 @@ the job's report or into `HANDOFF.md`. "Should work" is not a proof, and what no
 | Before TestFlight | The whole path played on simulators, the privacy file and the licences are right, a list of what is unproven, and then the owner's yes to that upload |
 | After | What the owner reports from the iPhone becomes a piece of work of its own |
 
-GitHub runs three checks by itself: **Check** for every push to every branch, **Core** where the rules or the app changed, and **Quick build** where
-the app changed: it builds the app, runs its tests and takes pictures. A red one is repaired before anything else is built on it. Never by
+GitHub runs four checks by itself: **Check** for every push to every branch, **Core** where the rules or the app changed, and **Quick build** where
+the app changed: it builds the app, runs its tests and takes pictures. **Mockup** plays the
+family call in the browser as five learners. A red one is repaired before anything else is built on it. Never by
 changing the test, unless the test itself was wrong, and then the commit says why.
 
 ## Plan of action

@@ -1,17 +1,27 @@
+# Plays the family call in the mockup as five learners, on a small and a large screen. It fails when one of them never gets to the end or the page has errors.
 name: Mockup
 on:
   push:
-    branches: [ios-app]
-    paths: [design/mockup/**, 'ci/**', .github/workflows/mockup.yml]
+    paths: [design/call/**, ci/call.mjs, tools/call.mjs, .github/workflows/mockup.yml]
+  workflow_dispatch:
 permissions:
   contents: read
+concurrency:
+  group: mockup-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
-  look:
+  play:
+    strategy:
+      fail-fast: false
+      matrix:
+        learner: [first 393 852, lost 375 667, silent 393 852, queue 320 568, "first 430 932 pictures/call aunt+"]
     runs-on: ubuntu-latest
     timeout-minutes: 9
     steps:
       - uses: actions/checkout@v4
       - run: |
           npm i --no-save puppeteer-core@24 > /dev/null 2>&1
-          node ci/mockup.mjs quick 6 4 393 750 q & A=$!; node ci/mockup.mjs slow 8 4 360 600 s & B=$!; node ci/mockup.mjs some 11 4 360 600 m & C=$!; AT=dinner node ci/mockup.mjs slow 2 3 393 750 d & D=$!
-          wait $A && wait $B && wait $C && wait $D
+          CHROME=$(which google-chrome) PUPPETEER=$PWD/node_modules/puppeteer-core/lib/puppeteer/puppeteer-core.js node ci/call.mjs ${{ matrix.learner }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: "pictures ${{ strategy.job-index }}", path: pictures/call/*.png, retention-days: 3 }
