@@ -35,6 +35,65 @@ that are in that set. Most pairs below are a sentence taken for a part of
 itself, which the app's set mostly avoids; asking for a whole call sentence
 among its own parts would not.
 
+## The scene lines and the camera words
+
+The 19 learner lines in `design/scenes/scenes.js`, judged against each
+other as the app listens for all of them at once, in `scenes.json` beside
+this file (`tools/listening/scenes.py`): Nepali voices in quiet right 224
+of 228 (98%), with voices behind 192 of 228 (84%), English voices 35 of 76
+(46%) in quiet and 27 of 76 (36%) behind. No scene line was taken for
+another in quiet. The weak ones are खाएँ। and चिया। (10 of 12 in quiet;
+4 and 2 of 12 with voices behind) and हेलो! सन्चै छौ? (12 of 12 in quiet,
+4 of 12 behind). Six of the 19 weren't in the course set and were recorded
+for this; नमस्ते। and चिया। reused नमस्ते and चिया.
+
+| Line | Romanisation | Nepali quiet | Nepali behind | English quiet | English behind |
+| --- | --- | ---: | ---: | ---: | ---: |
+| नमस्ते। | namaste | 12/12 | 9/12 | 0/4 | 1/4 |
+| सन्चै छु। | sanchai chhu | 12/12 | 12/12 | 3/4 | 2/4 |
+| सन्चै हुनुहुन्छ? | sanchai hunuhunchha? | 12/12 | 12/12 | 2/4 | 0/4 |
+| खाएँ। | khāẽ | 10/12 | 4/12 | 2/4 | 1/4 |
+| हजुर, धेरै काम छ। | hajur, dherai kām chha | 12/12 | 12/12 | 4/4 | 3/4 |
+| साथीसँग घुम्न गएँ। | sāthīsãga ghumna gaẽ | 12/12 | 12/12 | 0/4 | 2/4 |
+| हुन्छ। | hunchha | 12/12 | 12/12 | 4/4 | 3/4 |
+| धेरै मिठो छ! | dherai miṭho chha! | 12/12 | 12/12 | 0/4 | 1/4 |
+| पुग्यो, पुग्यो। | pugyo, pugyo | 12/12 | 6/12 | 0/4 | 0/4 |
+| ए, के भयो? | e, ke bhayo? | 12/12 | 12/12 | 4/4 | 1/4 |
+| औषधि खानुभयो? | auṣadhi khānubhayo? | 12/12 | 12/12 | 0/4 | 0/4 |
+| औषधि खानुस् है। | auṣadhi khānus hai | 12/12 | 11/12 | 0/4 | 1/4 |
+| हेलो! सन्चै छौ? | helo! sanchai chhau? | 12/12 | 4/12 | 3/4 | 1/4 |
+| के गर्दै छौ? | ke gardai chhau? | 12/12 | 12/12 | 2/4 | 3/4 |
+| ए, के खेल्दै छौ? | e, ke kheldai chhau? | 12/12 | 12/12 | 4/4 | 2/4 |
+| चिया। | chiyā | 10/12 | 2/12 | 3/4 | 2/4 |
+| सिक्दै छु। | sikdai chhu | 12/12 | 12/12 | 1/4 | 1/4 |
+| मन पर्छ। | man parchha | 12/12 | 12/12 | 2/4 | 3/4 |
+| धेरै पिरो मन पर्दैन। | dherai piro man pardaina | 12/12 | 12/12 | 1/4 | 0/4 |
+
+The 35 words the camera can name, judged against each other, are much
+weaker — single short words, most of them: Nepali voices in quiet right
+283 of 420 (67%), with voices behind 160 of 420 (38%), English voices 35
+of 140 (25%) and 13 of 140 (9%). Almost all the misses are "nothing", not
+another word (12 of 420 in quiet), so the app would ask again rather than
+teach the wrong word — but for झोला and खाट it would ask for ever with
+these voices. The weakest in quiet:
+
+| Word | Romanisation | Nepali quiet | Nepali behind | English quiet | English behind |
+| --- | --- | ---: | ---: | ---: | ---: |
+| खाट | khāṭ | 0/12 | 0/12 | 2/4 | 0/4 |
+| झोला | jholā | 0/12 | 1/12 | 0/4 | 0/4 |
+| थाल | thāl | 1/12 | 0/12 | 0/4 | 0/4 |
+| फूल | phul | 1/12 | 1/12 | 0/4 | 0/4 |
+| घर | ghar | 2/12 | 4/12 | 2/4 | 0/4 |
+| टोपी | ṭopi | 2/12 | 0/12 | 2/4 | 1/4 |
+| पहाड | pahāḍ | 2/12 | 0/12 | 2/4 | 1/4 |
+| झ्याल | jhyāl | 3/12 | 0/12 | 0/4 | 0/4 |
+| स्याउ | syāu | 3/12 | 3/12 | 2/4 | 1/4 |
+| घडी | ghaḍi | 5/12 | 5/12 | 0/4 | 0/4 |
+| ढोका | ḍhokā | 5/12 | 4/12 | 0/4 | 0/4 |
+| कप | kap | 6/12 | 0/12 | 1/4 | 0/4 |
+| चम्चा | chamchā | 7/12 | 7/12 | 4/4 | 1/4 |
+| चश्मा | chasmā | 8/12 | 5/12 | 0/4 | 1/4 |
+
 ## The 30 lines that go wrong most
 
 Right, of 12 Nepali recordings (six speakers, two speeds) and 4 English
@@ -134,6 +193,7 @@ python3 tools/listening/cost.py          # 5 of 5, 65 of 65 turned down
 python3 tools/listening/voices.py <folder>
 python3 tools/listening/run.py <folder>  # writes results.json here
 python3 tools/listening/run.py <folder> --only 20   # same answers again
+python3 tools/listening/scenes.py <folder>          # scenes.json
 ```
 
 `cost.py` is `Catching.parts`, `cost`, `rank` and `judge` in Python, checked

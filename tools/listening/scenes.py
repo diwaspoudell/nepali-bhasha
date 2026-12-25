@@ -135,7 +135,9 @@ def judge_all(folder, name, lines, recordings, cache):
             else:
                 kinds[kind][answer["answer"]] += 1
         out.append(dict(line, kinds=kinds))
-    return out, {kind: dict(totals[kind]) for kind in KINDS}
+    return out, {kind: {answer: totals[kind][answer]
+                        for answer in ("right", "nothing", "other", "of")}
+                 for kind in KINDS}
 
 
 def main():
