@@ -9,7 +9,7 @@ final class Player {
     private struct Clip { var sound: AVAudioPCMBuffer, loudness: [Float], seconds: Double }
     private let engine = AVAudioEngine(), voice = AVAudioPlayerNode(), pitch = AVAudioUnitVarispeed(), pace = AVAudioUnitTimePitch(), room = AVAudioPlayerNode(), knocks = AVAudioPlayerNode()
     private let format = AVAudioFormat(standardFormatWithSampleRate: 44100, channels: 1)!, low = AVAudioFormat(standardFormatWithSampleRate: Room.rate, channels: 1)!
-    private var clips: [URL: Clip] = [:], turn = 0, now: Clip?, began = 0.0, speed = 1.0, place: Room?, fading: Task<Void, Never>?, ducking: Task<Void, Never>?, isListening = false, isChanging = false
+    private var clips: [URL: Clip] = [:], turn = 0, now: Clip?, began = 0.0, delay = 0.0, speed = 1.0, place: Room?, fading: Task<Void, Never>?, ducking: Task<Void, Never>?, isListening = false, isChanging = false
     /// Tests and pictures don't wait for speech.
     var isSilent = false
 
@@ -35,9 +35,10 @@ final class Player {
         guard let u = Voices.shared.clip(line, role), let c = clips[u] ?? load(u) else { return false }
         clips[u] = c; speed = voicePitch * (slowly ? 0.74 : 1); pitch.rate = Float(voicePitch); pace.rate = slowly ? 0.74 : 1
         if await start(), turn == me { voice.scheduleBuffer(c.sound, at: nil, options: .interrupts, completionHandler: nil); voice.play() }
+        let late = isSilent ? 0 : await Audio.run { AVAudioSession.sharedInstance().outputLatency } // a tenth of a second and more with wireless headphones
         guard turn == me else { return true }
-        now = c; began = CACurrentMediaTime(); level()
-        let length = isSilent ? 0.35 : c.seconds / speed + 0.06
+        now = c; delay = late; began = CACurrentMediaTime(); level()
+        let length = isSilent ? 0.35 : c.seconds / speed + 0.06 + late
         while CACurrentMediaTime() - began < length, turn == me, !Task.isCancelled { try? await Task.sleep(for: .milliseconds(30)) }
         if turn == me { now = nil; level(); if Task.isCancelled { stop() } }
         return true
@@ -51,10 +52,10 @@ final class Player {
         ducking = Task { if now == nil { try? await Task.sleep(for: .milliseconds(350)) }; while !Task.isCancelled, abs(room.volume - goal) > 0.02 { room.volume += (goal - room.volume) * 0.3; try? await Task.sleep(for: .milliseconds(25)) } }
     }
 
-    /// 0 to 1: how open a mouth saying this would be right now.
+    /// 0 to 1: how open a mouth saying this would be right now, when the sound reaches the ear and not when it leaves the app.
     var mouth: Float {
         guard let now, !now.loudness.isEmpty else { return 0 }
-        let i = Int(((CACurrentMediaTime() - began) * speed + 0.03) / 0.02); return now.loudness.indices.contains(i) ? now.loudness[i] : 0
+        let i = Int((max(0, CACurrentMediaTime() - began - delay) * speed + 0.03) / 0.02); return now.loudness.indices.contains(i) ? now.loudness[i] : 0
     }
 
     /// The sound of where you are. Nil fades it out.
