@@ -25,11 +25,11 @@ struct Questions: View {
             if let wait { TurnOn(wait: wait, start: done) } else if let q = now {
                 ScrollView {
                     VStack(alignment: .leading, spacing: 16) {
-                        if let said { Text(said).font(.callout).foregroundStyle(Color.cream.opacity(0.85)).transition(.opacity) }
+                        if let said { Text(said).font(.callout).foregroundStyle(Color.cream.opacity(0.85)) }
                         Text(wish.text(of: q, in: c)).font(.title.weight(.bold)).fixedSize(horizontal: false, vertical: true).accessibilityAddTraits(.isHeader)
                         if isTapping { Choices(field: q.field) } else { chips(q) }
                     }.frame(maxWidth: .infinity, alignment: .leading).padding(.top, 20)
-                }.scrollBounceBehavior(.basedOnSize)
+                }.scrollBounceBehavior(.basedOnSize).id(q.field).transition(.comes)
                 if isTapping {
                     Button("Next") { answer("", q) }.buttonStyle(BigButton())
                 } else { field(q) }
@@ -37,7 +37,6 @@ struct Questions: View {
             }
         }
         .padding(.horizontal, 20).padding(.bottom, 12).foregroundStyle(Color.cream).background(Color("Night"))
-        .animation(.easeOut(duration: 0.25), value: now)
         .onAppear { if now == nil { go() } }
         .onChange(of: phase) { _, p in if p == .active { wait = Asker.wait } }
     }
