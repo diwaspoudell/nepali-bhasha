@@ -46,16 +46,16 @@ import Testing
         #expect(f.standing.kind() == .listener && s.moments.count < 9 && f.standing.next()[0].id == "dinner")
     }
     @Test func silenceIsNeverHeldAgainstAnyoneAndMuteIsOffered() async throws {
-        let s = Player2({ _, _ in .nothing }) { _, o in o.contains { $0.id == "talk" } ? "talk" : nil }
+        let s = Player2({ _, _ in .nothing }) { p, o in o.contains { $0.id == "talk" } ? "talk" : self.fits(p, o) }
         let f = try await run(s) { try await $0.visit() }
-        #expect(f.standing.kind() == .unheard && s.words.contains("Would you rather not talk just now?") && s.labels.count { $0 == "Answer silently" } == 1)
+        #expect(f.standing.kind() == .listener && f.standing.rows().map(\.note) == ["You follow it, and don't say it yet"] && s.words.contains("Would you rather not talk just now?") && s.labels.count { $0 == "Answer silently" } == 1)
         let t = Player2({ m, _ in s.isQuiet ? .nothing : .line(self.want(m), isBuilt: true) }) { _, o in o.contains { $0.id == "quiet" } ? "quiet" : nil }
         let g = try await run(t) { try await $0.visit() }; #expect(g.isQuiet && t.isQuiet && !g.standing.rows().contains { $0.note.hasPrefix("On your own") } && g.standing.rows().contains { $0.note.hasPrefix("Silently") })
     }
     /// Noise all the time: it goes on, and nothing is said about the learner.
     @Test func noiseCountsForNothing() async throws {
-        let s = Player2 { _, _ in .unclear }, f = try await run(s) { try await $0.visit() }
-        #expect(f.standing.kind() == .unheard && s.words.contains("That's on me"))
+        let s = Player2({ _, _ in .unclear }, press: fits), f = try await run(s) { try await $0.visit() }
+        #expect(f.standing.lines.values.allSatisfy { $0.lost == 0 && $0.slips == 0 && $0.said == 0 } && s.words.contains("That's on me"))
     }
     /// Six kinds of people through every scene, twenty times, with nothing on the screen or in the air that isn't theirs or the course's.
     @Test func everySceneCanBePlayedByAnyone() async throws {

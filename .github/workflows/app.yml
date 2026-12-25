@@ -5,7 +5,7 @@ on:
     paths: [App/**, Widget/**, Shared/**, Tests/**, Core/Sources/**, project.yml, ci/pictures.sh, ci/sheets.py, ci/archive.sh, ci/xcodegen.sh, .github/workflows/app.yml]
   workflow_dispatch:
     inputs:
-      play: { description: 'Which pictures, as a list', default: '["taxi", "dinner", "pages", "small", "motion"]' }
+      play: { description: 'Which pictures, as a list', default: '["scenes", "scenes-small", "scenes-large", "motion"]' }
 permissions:
   contents: read
 concurrency:
@@ -46,14 +46,14 @@ jobs:
       - name: Pictures on iOS 27
         if: ${{ !cancelled() && env.UDID }}
         timeout-minutes: 32
-        run: for P in taxi pages; do PLAY=$P bash ci/pictures.sh "$(find build -name NepaliBhasha.app -path '*simulator*' | head -1)"; done
+        run: for P in scenes pages; do PLAY=$P bash ci/pictures.sh "$(find build -name NepaliBhasha.app -path '*simulator*' | head -1)"; done
   play:
     needs: make
     if: ${{ !cancelled() && needs.make.outputs.app == 'success' }}
     strategy:
       fail-fast: false
       matrix:
-        play: ${{ fromJSON(inputs.play || '["taxi", "dinner", "pages", "small", "motion"]') }}
+        play: ${{ fromJSON(inputs.play || '["scenes", "scenes-small", "scenes-large", "motion"]') }}
     runs-on: macos-26-intel # these start at once, the newer Macs are often full
     timeout-minutes: 58
     steps:
