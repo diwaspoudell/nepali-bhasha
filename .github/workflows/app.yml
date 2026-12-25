@@ -17,6 +17,7 @@ jobs:
   make:
     runs-on: xcode-27 # GitHub gives up if none is free within 15 minutes; run it again then
     timeout-minutes: 58
+    outputs: { app: "${{ steps.app.outcome }}" }
     steps:
       - uses: actions/checkout@v4
       - name: Make the project
@@ -29,7 +30,8 @@ jobs:
           xcodebuild build-for-testing -project NepaliBhasha.xcodeproj -scheme NepaliBhasha -destination 'generic/platform=iOS Simulator' -derivedDataPath build ARCHS='arm64 x86_64' ONLY_ACTIVE_ARCH=NO CODE_SIGNING_ALLOWED=NO > build.log 2>&1 || { grep -E 'error|warning: unre' build.log | grep -v '^    ' | sed 's|.*/nepali-bhasha/||' | sort -u | head -60 | tee errors; echo "::error::$(paste -sd '~' errors | head -c 7000)"; exit 1; }
           grep -E 'warning:' build.log | grep -v -i metadata | sort -u | head -20 || true
           A=$(find build -name NepaliBhasha.app -path '*simulator*' | head -1); lipo -archs "$A/NepaliBhasha"; ditto -c -k --keepParent "$A" app.zip
-      - uses: actions/upload-artifact@v4 # holds nothing that isn't in this public repo
+      - id: app
+        uses: actions/upload-artifact@v4 # holds nothing that isn't in this public repo
         with: { name: app, path: app.zip, retention-days: 1 }
       - name: Start an iPhone
         run: |
@@ -47,7 +49,7 @@ jobs:
         run: for P in taxi pages; do PLAY=$P bash ci/pictures.sh "$(find build -name NepaliBhasha.app -path '*simulator*' | head -1)"; done
   play:
     needs: make
-    if: ${{ !cancelled() && needs.make.result != 'skipped' }}
+    if: ${{ !cancelled() && needs.make.outputs.app == 'success' }}
     strategy:
       fail-fast: false
       matrix:
