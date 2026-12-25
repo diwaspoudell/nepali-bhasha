@@ -1,5 +1,5 @@
 # Lets the app play itself on simulators and prints contact sheets as base64 into the log.
-# UDID=<a running simulator> ci/pictures.sh <path to the app>    PLAY=taxi, dinner, pages, small or motion
+# UDID=<a running simulator> ci/pictures.sh <path to the app>    PLAY=taxi, dinner, pages, new, small or motion
 [ -d "$1" ] || { echo "no app"; exit 0; }
 APP=$(cd "$1" && pwd); cd "$(dirname "$0")/.."; mkdir -p pictures; python3 -m venv .venv > /dev/null && .venv/bin/pip -q install pillow
 ID=com.diwaspoudel.nepalibhasha; ZERO=$SECONDS
@@ -31,6 +31,7 @@ sim 20 status_bar "$UDID" override --time 21:41
 case ${PLAY:-taxi} in
   taxi) play "$UDID" taxi BOT=quick SCENE=taxi;;
   pages) LONG=300 play "$UDID" pages BOT=quick SCENE=pages; sim 20 ui "$UDID" content_size accessibility-large; LONG=300 play "$UDID" pages-large BOT=quick SCENE=pages; play "$UDID" seat-large BOT=some SCENE=seat MOST=8;;
+  new) LONG=240 play "$UDID" new BOT=quick SCENE=new; sim 20 ui "$UDID" content_size accessibility-large; LONG=240 play "$UDID" new-large BOT=quick SCENE=new;;
   dinner) play "$UDID" dinner-own BOT=some SCENE=dinner NAMES=own; play "$UDID" dinner-mine BOT=quick SCENE=dinner NAMES=mine; play "$UDID" seat BOT=some SCENE=seat MOST=8;;
   small) sim 150 install "$UDID" "$APP"; sim 60 launch "$UDID" $ID; sleep 12; home large "$UDID"; small;;
   motion) moving "$UDID" motion-dinner dinner 62; moving "$UDID" motion-taxi taxi 62; play "$UDID" dinner-picked BOT=quick SCENE=dinner NAMES=another;;

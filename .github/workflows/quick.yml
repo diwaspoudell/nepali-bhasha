@@ -1,4 +1,5 @@
-# Does the app still build, and do its tests pass? On an older Mac with Xcode 26, because those start at once. No pictures.
+# Does the app still build, and do its tests pass? On an older Mac with Xcode 26, because those start at once. Then pictures
+# of the new start.
 # The real check is the App workflow, with Xcode 27.
 name: Quick build
 on:
@@ -26,6 +27,9 @@ jobs:
       - name: Tests
         run: |
           UDID=$(xcrun simctl list devices available -j | python3 -c "import json,sys;d=json.load(sys.stdin)['devices'];print([x['udid'] for k in sorted(d) if 'iOS-26' in k for x in d[k] if x['name'].startswith('iPhone 1') and 'Max' not in x['name']][-1])")
-          xcrun simctl boot "$UDID"; xcrun simctl bootstatus "$UDID" > /dev/null; S=0
+          echo "UDID=$UDID" >> "$GITHUB_ENV"; xcrun simctl boot "$UDID"; xcrun simctl bootstatus "$UDID" > /dev/null; S=0
           xcodebuild test-without-building -project NepaliBhasha.xcodeproj -scheme NepaliBhasha -destination "id=$UDID" -derivedDataPath build > test.log 2>&1 || S=$?
           grep -aE "✘|✔|Test run with|error:|Fatal|PROBE" test.log | sort -u | cut -c1-6000 | head -90; exit $S
+      - name: Pictures
+        if: ${{ !cancelled() && env.UDID }}
+        run: PLAY=new bash ci/pictures.sh "$(find build -name NepaliBhasha.app -path '*simulator*' | head -1)"
