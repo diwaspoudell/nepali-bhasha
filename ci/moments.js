@@ -1,0 +1,11 @@
+// A pretend learner for the short moments. step() does one thing and says what it did.
+window.makeMomentsBot = (kind = "quick", says = {}, skip = 0) => { let n = 0, last = "", r = 7; const $ = s => document.querySelector(s), rnd = () => (r = r * 48271 % 2147483647) / 2147483647, tap = e => { e.dispatchEvent(new PointerEvent("pointerup", { bubbles: true })); e.click(); }, text = () => ($("#cap")?.innerText + " | " + $("#ui")?.innerText).replace(/\s+/g, " ");
+  return () => { n++; const { U, view, F, S } = peek(), m = peek().moment, right = kind == "quick" ? true : kind == "some" ? n % 5 : n % 2; if (view != "feed") return "AT " + view;
+    if (!U || U.m == "wait" || U.m == "note" || U.busy || U.done) return ""; const id = m.k + (m.id || m.f || (m.i ?? "")) + (m.turn ? "." + m.turn : ""), key = id + S.feed.n; if (key != last) { last = key; if (skip && m.k != "end" && !$(".upnext") && rnd() < skip) { tap($('[data-f="past"]')); return "PAST " + id; } }
+    if (m.k == "end") return "END " + text(); if ($(".upnext")) { const t = `DONE ${id} ${text()}`; tap($(".upnext")); return t; }
+    if (U.m == "html") { const q = $(".cue b").textContent, t = says[q] ?? "I'm not sure"; $("#sayin").value = t; $("#sayform").requestSubmit(); return `ASKED ${q} SAID ${t}`; }
+    if (U.m == "tap" || U.m == "panel") { const t = text(); tap($('[data-a="tap"]')); return "TAP " + t; }
+    if (U.m == "term") { const t = text(); tap($("[data-term]")); return "TERM " + t; }
+    if (U.m == "pick") { const o = U.opts, t = text(), ok = o.findIndex(x => ["Hello", "If the other is well"].includes(x)); tap(document.querySelectorAll("[data-opt]")[right && ok >= 0 ? ok : 0]); return `PICK ${id} ${t}`; }
+    if (U.m == "make") { if (!U.build) { tap($('[data-a="usebuild"]')); return ""; } if (U.show && U.first) { const t = text(); tap($('[data-a="hide"]')); return "NEW " + t; } if (U.show) return ""; const want = U.t.tiles[U.used.length], good = U.order.findIndex((x, i) => x[0] == want[0] && !U.used.includes(i)), bad = U.order.findIndex((x, i) => x[0] != want[0] && !U.used.includes(i)), i = right || bad < 0 || U.tries > 3 ? good : bad, t = U.used.length ? "" : `MAKE ${id} ` + text(); tap($(`[data-tile="${i}"]`)); return t; }
+    return ""; }; };

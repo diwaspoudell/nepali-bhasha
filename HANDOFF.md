@@ -39,16 +39,20 @@ freezes after the camera features. **The first goal is now everyday conversation
    folding iPhone Duo, where the tabs sit down the right side). It also holds clearer voices, how each spoken line sounds, and a
    slow replay. Uploaded as **build 18** after the owner's yes, for the owner alone. Later uploads need a new yes. Small thing left: with very large text and no camera, the title in
    Rehearse is cut off.
-3. **A new course in the mockup**, at the owner's link. No change to the lessons in `App` or `Core` before the owner agrees to it.
-   The taxi moves to a later course.
+3. **The new course goes into the app**, on branch `new-start`. The owner said yes on 25 December to it replacing the old lessons.
+   An upload still needs its own yes. The taxi moves to a later course.
    - `design/mockup/course.js` is made by `node tools/course.mjs <folder>` from the course files (12 calls, researched, not
      checked by a native speaker). Never edit lines in it by hand.
    - `design/mockup/setup.js`: the questions, a word matcher that stands in for Apple's on-device model, and the rules that order
      the path. `node design/setup/test.mjs` tries every set of answers and 49 invented conversations (`design/setup/samples.json`),
      which are also meant for testing Apple's model later.
-   - `design/mockup/family.js`: first open, the questions typed or tapped, what it understood, the path, and the six steps of a call.
-     Only call 1 plays. `node ci/family.mjs some 375 667 x 40` plays it from first open and takes pictures.
-   - Still open: pictures of the relatives on the call, and voices for the new lines, once those lines are final.
+   - `node tools/export.mjs` hands the course, its voices and played examples to `Core` (`course.json`). No Swift reads it yet.
+4. **Short moments.** The owner then asked for learning that is as easy to pick up in a small break as a short-video app. The mockup
+   now opens on the next moment, and a swipe up brings another. Rules and reasons: `design/moments/README.md`. Screens:
+   `design/mockup/family.js`. `node ci/moments.mjs some 375 667 x 0:200,1:40` plays it and takes pictures. **The app's home screen and
+   the way one step leads to the next wait until the owner agrees to it.** What holds either way can be built: the setup, the path
+   rules, the steps of the first call, the voices, the memory.
+   - Still open: Swift for all of this, pictures of more relatives, and voices for calls 2 to 12 once the owner has read their lines.
 
 The small Nepali model (branch `small-model`) waits until the new course is agreed.
 

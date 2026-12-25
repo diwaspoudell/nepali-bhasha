@@ -1,0 +1,21 @@
+# Short moments
+
+The app opens on the next short moment, full screen, with a relative and sound. One thing to do in each, a swipe up for the next. Leave at any second.
+
+- `design/mockup/moments.js`: which moment comes next. No screens in it.
+- `design/mockup/family.js`, from "short moments": the screens, the swipe, the Lock Screen.
+- `node design/moments/test.mjs [-v]`: 405 pretend learners over several days. `-v` prints what five of them meet.
+- `ci/moments.js`: a pretend learner that plays the mockup itself.
+
+The rules
+1. The six steps of a call keep their order, cut into moments.
+2. A new line returns after 2 more moments, after 5, and then on other days.
+3. Swiping past never counts as knowing a line. It comes back.
+4. Nothing is asked for before it was taught.
+5. The call without help comes on a later day, before any review.
+6. A break of ten minutes or a new day: up to three due lines first.
+7. A call that was left goes on at the same turn.
+8. The day ends. No streaks, points, reminders to keep a run going, or guilt.
+9. The setup questions are moments too. Passing them gives the ready path.
+
+Waiting for a yes on the mockup before the app's home screen is built this way.

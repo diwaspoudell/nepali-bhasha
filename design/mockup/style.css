@@ -213,3 +213,12 @@ main{height:100%;display:flex;flex-direction:column}
 .v.talk{min-width:0;width:100%}.v.talk .foot{min-width:0;grid-template-columns:minmax(0,1fr)}.v.talk .foot>*{min-width:0}
 #sheet[data-k] .big{background:#FAF1EA;color:#120A0E}
 .listen button:first-child{flex:1;text-align:left;min-height:50px}.listen{padding-right:0}
+/* ---- short moments: the whole screen is one, and it moves with the finger ---- */
+.feed{touch-action:none;user-select:none;-webkit-user-select:none;will-change:transform}.feed input{user-select:text;-webkit-user-select:text}.feed .pic{height:72%}.where .ic.up{margin:-2px -12px 0 0;opacity:.85}.where{padding-right:20px}
+.upnext{align-self:center;display:grid;justify-items:center;gap:0;min-height:64px;padding:4px 40px 0;margin-top:6px;font-size:16px;font-weight:600}.upnext svg{width:28px;height:28px;animation:lift 1.8s ease-in-out infinite}@keyframes lift{50%{transform:translateY(-6px)}}@media (prefers-reduced-motion:reduce){.upnext svg{animation:none}}
+.html .q{text-wrap:pretty}.html .q .hint{display:block;font-weight:400;margin:6px 0 0}.html .chips{margin:12px 0 2px}.feed .chips button{box-shadow:inset 0 0 0 1px rgba(255,255,255,.36)}.feed .say{background:rgba(255,255,255,.14)}.feed .fine{margin-top:8px;color:inherit;opacity:.75}.feed .say input::placeholder,.feed .chips .quiet{color:inherit;opacity:.85}.feed .panel .sec{color:inherit}
+.lock .date{margin-top:44px;font-weight:600}.now1{display:flex;gap:14px;align-items:center;padding:12px;color:#fff}.now1 .face{width:66px;height:82px}.now1 .tx small{color:inherit;opacity:.8}.lock .mk{display:flex;gap:10px;align-items:center;margin-bottom:16px;font-size:14px}.lock .mk p{opacity:.7}.lock .mk button{min-height:44px;padding:0 14px;border-radius:22px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.3)}.lock .siri{margin-bottom:18px}
+.v:not(.feed) .big.white{background:#FAF1EA;color:#120A0E}
+@media (max-height:680px){.feed .pic{height:62%}.lock .date{margin-top:20px}.clock{font-size:72px}.lock .wid{margin-top:16px}.upnext{min-height:56px}}
+.where{gap:10px}.where>div{min-width:0}#hud{white-space:nowrap}.lock .mk{padding:0 16px;flex-wrap:wrap;justify-content:center}@media (max-width:340px){.aid button{font-size:14px;gap:4px;white-space:nowrap}.aid{gap:6px}.aid .two{gap:10px}}
+.feed{box-shadow:0 100vh 0 #0E1416,0 -100vh 0 #0E1416}
