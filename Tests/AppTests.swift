@@ -90,6 +90,18 @@ import Testing
         let q = Playing(store: a); q.isFast = true; var called = false; q.start(Situations.shared["paper"]) { _ in called = true }; await run(q) { if case .build = q.panel { true } else { false } }
         q.leave(); try await Task.sleep(for: .milliseconds(200)); #expect(!called && a.family.standing.seen == ["tea"])
     }
+    /// They leave the app while someone talks. Nothing goes on without them, and nobody ends up answering silently because of it.
+    @Test func leavingTheAppInTheMiddleHoldsTheScene() async throws {
+        let a = Store(file: URL.temporaryDirectory.appending(path: "\(UUID()).json")); a.family { $0.hasVisited = true; $0.kin["father"] = Relation(who: "nobody") }
+        Player.shared.isSilent = true; defer { Player.shared.isSilent = false }
+        let p = Playing(store: a); var turns = 0, isDone = false; p.stand = { m in turns += 1; return .line(m.names[m.wanted[0]]!, isBuilt: false) }
+        p.start(Situations.shared["paper"]) { _ in isDone = true }
+        for _ in 0..<400 where p.page.theirs == nil { try await Task.sleep(for: .milliseconds(20)) }
+        #expect(p.page.theirs != nil && turns == 0); p.rest(); try await Task.sleep(for: .seconds(2)); #expect(turns == 0, "it went on without them")
+        p.comeBack(); p.isFast = true
+        for _ in 0..<1500 where !isDone { if case .choose(let o) = p.panel { p.press(o[0].id) }; try await Task.sleep(for: .milliseconds(30)) }
+        #expect(isDone && turns > 2 && !p.isMuted && !a.family.isQuiet)
+    }
     /// The model works out each line of the scenes from its text alone, in a voice that isn't the one people hear.
     @Test func theListeningModelTellsTheLinesOfTheScenesApart() async throws {
         let s = Situations.shared, names = Dictionary(uniqueKeysWithValues: s.lines.map { ($1.ne, $0) }); try #require(await Listener.shared.wake()); var right = 0, wrong: [String] = [], unsure: [String] = []
