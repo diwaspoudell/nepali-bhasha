@@ -33,8 +33,8 @@ must always be able to go on from what is pushed.
 
 - TestFlight or the App Store, and anything else that reaches testers or the public. **Each upload needs its own yes.**
 - A new design for how the learning goes. It comes first in the mockup, and the owner says how it feels. The swipe version was turned down.
-  **The shape of a lesson is open since 25 December**: not a phone call each time, but different situations picked by what the learner can do. It's in
-  `design/scenes`, and no app screens are built for it before the owner agrees.
+  **The shape of a lesson is agreed since 25 December**: different situations with the same few people, picked by what the learner can do (`design/scenes`).
+  Another shape needs a new yes.
 - Any paid or online service: AI, speech, hosting.
 - Making repositories public or private, deleting branches, rewriting history.
 - Accepting terms, signing, opening accounts. Those are the owner's to do.
@@ -62,6 +62,10 @@ A yes covers the one thing it was given for. "Build the app" is not a yes to Tes
 - **Nepali comes only from the fixed list** in `design/mockup/content.js`. The running app never makes any up: a model may
   only pick from the list. The lines were drafted with an AI, so call them unchecked until a native speaker has gone
   through them.
+- **The course grows when learners need it, never to have something new.** Lines, scenes and abilities are data (`design/scenes/scenes.js`, `CAN` in `stage.js`), apart
+  from the code. Their ids never change and never go away, because they stand in people's records. A new entry needs a written reason in `design/scenes/proof.json` (a want that no
+  scene serves, an ability with too few scenes, a line that keeps failing, or proof that people say it differently) and a source, and the check refuses one without. There also stands who
+  says a line to whom, where it was heard in speech, which small words come with it, and whether someone who grew up with Nepali has checked it.
 - **Private by default.** Speech, camera and clips stay on the phone.
 - **People in pictures are computer-made**, never real, and the credits say so. No readable text in pictures.
 - English speakers first. Hindi speakers later.
@@ -104,8 +108,8 @@ changing the test, unless the test itself was wrong, and then the commit says wh
 
 `HANDOFF.md` holds the current state of each step.
 
-1. Now: how a lesson feels, and how the next one is picked: `design/scenes`. The owner plays it and says yes or no.
-2. Then: those rules in `Core`, the scenes, the home screen and the setup talk in `App`. The camera, the silent answers and the learner's own words are part of them.
+1. Done: how a lesson feels, and how the next one is picked: `design/scenes`. The owner agreed on 25 December.
+2. Now: those rules in `Core`, the scenes, the home screen and the setup talk in `App`. The camera, the silent answers and the learner's own words are part of them.
 3. A native speaker goes through every line and voice. Then voices for calls 2 to 12.
 4. Every screen on a simulator, on a small and a large iPhone, with large text and VoiceOver.
 5. The camera, rehearsals on video, Siri and the widget, where the new path needs them.
