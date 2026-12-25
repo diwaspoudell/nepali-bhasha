@@ -25,7 +25,7 @@ struct Questions: View {
                 ScrollView {
                     VStack(alignment: .leading, spacing: 16) {
                         if let said { Text(said).font(.callout).foregroundStyle(Color.cream.opacity(0.85)).transition(.opacity) }
-                        Text(c.text(of: q)).font(.title.weight(.bold)).fixedSize(horizontal: false, vertical: true).accessibilityAddTraits(.isHeader)
+                        Text(wish.text(of: q, in: c)).font(.title.weight(.bold)).fixedSize(horizontal: false, vertical: true).accessibilityAddTraits(.isHeader)
                         if isTapping { Choices(field: q.field) } else { chips(q) }
                     }.frame(maxWidth: .infinity, alignment: .leading).padding(.top, 20)
                 }.scrollBounceBehavior(.basedOnSize)
