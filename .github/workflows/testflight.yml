@@ -41,7 +41,11 @@ jobs:
           [ -z "$M" ] || { echo "::error::Missing in the environment testflight:$M. See docs/TESTFLIGHT.md."; exit 1; }
           grep -q 'BEGIN PRIVATE KEY' <<< "$KEY" || { echo "::error::ASC_KEY_P8 isn't the whole .p8 file, with its first and last line."; exit 1; }
           T=$(mktemp -d); trap 'rm -rf "$T"' EXIT
-          printf '%s\n' "$KEY" > "$T/key.p8"; unset KEY
+          # secrets are pasted by hand: a space or a line break too many is fine here, but Xcode is stricter
+          for n in KEY_ID ISSUER_ID TEAM_ID; do v="${!n}"; c=$(tr -d '[:space:]' <<< "$v"); [ "$v" = "$c" ] || echo "$n had spaces around it"; export "$n=$c"; done
+          printf '%s\n' "$KEY" > "$T/pasted"; unset KEY
+          openssl pkcs8 -topk8 -nocrypt -in "$T/pasted" -out "$T/key.p8" 2> /dev/null || { echo "::error::The key in ASC_KEY_P8 can't be read."; exit 1; }
+          cmp -s "$T/pasted" "$T/key.p8" || echo "The pasted key had other line breaks than Apple's file; using it tidied."
           [ "$FIX" != true ] || KEY_FILE="$T/key.p8" python3 ci/appstore.py fix
           KEY_FILE="$T/key.p8" python3 ci/appstore.py check; [ "$ONLY_CHECK" != true ] || exit 0
           cat > "$T/options.plist" <<P
@@ -57,6 +61,6 @@ jobs:
           P
           xcodebuild -exportArchive -archivePath "$RUNNER_TEMP/app.xcarchive" -exportPath "$T/out" -exportOptionsPlist "$T/options.plist" \
             -allowProvisioningUpdates -authenticationKeyPath "$T/key.p8" -authenticationKeyID "$KEY_ID" -authenticationKeyIssuerID "$ISSUER_ID" > "$T/log" 2>&1 \
-            || { grep -iE 'error' "$T/log" | sort -u | head -20; grep -rhiE 'errorCode|"detail"|NSLocalizedDescription' "$(sed -n 's/.*bundle at path "\(.*\)".*/\1/p' "$T/log" | head -1)" 2> /dev/null | cut -c1-300 | sort -u | head -12; exit 1; }
+            || { grep -iE 'error' "$T/log" | sort -u | head -20; grep -rhiE 'errorCode|"(detail|title|status|code)"|NSLocalizedDescription' "$(sed -n 's/.*bundle at path "\(.*\)".*/\1/p' "$T/log" | head -1)" 2> /dev/null | cut -c1-300 | grep -v embedded | sort -u | head -16; exit 1; }
           echo "Uploaded build $GITHUB_RUN_NUMBER. Apple takes a few minutes to process it."
           KEY_FILE="$T/key.p8" python3 ci/appstore.py wait "$GITHUB_RUN_NUMBER"

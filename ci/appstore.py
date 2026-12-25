@@ -34,11 +34,13 @@ def app():
     a = [x for x in get("apps", **{"filter[bundleId]": APP})["data"] if x["attributes"]["bundleId"] == APP]
     return a[0]["id"] if a else None
 def check():
-    ids = {x["attributes"]["identifier"]: x["id"] for x in get("bundleIds", limit=200)["data"]}; bad = []
+    all = get("bundleIds", limit=200)["data"]; ids = {x["attributes"]["identifier"]: x["id"] for x in all}; bad = []
+    team = [x["attributes"].get("seedId") for x in all if x["attributes"]["identifier"] == APP]
+    if team and os.environ.get("TEAM_ID") and team[0] != os.environ["TEAM_ID"]: bad.append("the right APPLE_TEAM_ID: the App IDs belong to another team than the one in that secret")
     apps = [x["attributes"]["bundleId"] for x in get("apps", limit=200)["data"]]
     # only what belongs to this app may show in a public log
-    for what, all in (("App ID", ids), ("app in App Store Connect with the bundle ID", apps)):
-        for x in sorted(all):
+    for what, found in (("App ID", ids), ("app in App Store Connect with the bundle ID", apps)):
+        for x in sorted(found):
             if "nepali" in x.lower(): print(f"There is an {what} {x}")
     for b in (APP, APP + ".widgets"):
         if b not in ids: bad.append(f"the App ID {b}"); continue
