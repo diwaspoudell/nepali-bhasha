@@ -27,7 +27,7 @@ public final class Meaning: @unchecked Sendable { // NSRegularExpression may be 
         let ideas = f.ideas.mapValues(one)
         small = Set(Self.plain(f.small).split(separator: " ").map(String.init))
         var all: [String: Bool] = [:] // a stem, and whether it's a whole word
-        for x in f.ideas.values.flatMap({ $0.split(separator: " ") }) {
+        for x in f.ideas.values.flatMap({ $0.split(separator: " ").map(String.init) }) {
             let w = Self.plain(x.replacing("=", with: "").replacing("_", with: " ")).trimmingCharacters(in: .whitespaces), isWhole = x.hasSuffix("=")
             if !w.contains(" "), w.unicodeScalars.count > (small.contains(w) ? 2 : 3) { all[w] = isWhole && all[w] != false }
         }
