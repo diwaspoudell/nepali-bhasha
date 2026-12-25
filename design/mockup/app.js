@@ -59,7 +59,7 @@ addEventListener("pointerup", () => { try { ac ||= new (window.AudioContext || w
 async function speak(t, r = "y", o = {}) {
   const me = ++turn; duck(1); for (const x of [].concat(t)) {
     const u = clip(x, r); if (me != turn) return; talking = r != "y" && !o.off; if (!u) { await wait(400 + x.length * 45); continue; }
-    await new Promise(ok => { const end = () => { player.onended = player.onerror = null; ok(); }; if (FAST()) return ok(); player.src = u; Voice.start(u); player.preservesPitch = !(o.pitch); player.playbackRate = (o.slow ? .74 : 1) * (o.pitch || 1); player.onended = player.onerror = end; player.play().catch(() => { document.querySelectorAll("[data-a=again],.ic[data-say]").forEach(e => e.classList.add("nudge")); end(); }); setTimeout(end, 9000); });
+    await new Promise(ok => { let over = 0; const end = () => { if (over) return; over = 1; player.onended = player.onerror = null; ok(); }; /* once only: a late timer must not unhook the next line */ if (FAST()) return ok(); player.src = u; Voice.start(u); player.preservesPitch = !(o.pitch); player.playbackRate = (o.slow ? .74 : 1) * (o.pitch || 1); player.onended = player.onerror = end; player.play().catch(() => { document.querySelectorAll("[data-a=again],.ic[data-say]").forEach(e => e.classList.add("nudge")); end(); }); setTimeout(end, 9000); });
     talking = 0; if (me != turn) return; await wait(120);
   } duck(0); return true;
 }
