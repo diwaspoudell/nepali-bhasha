@@ -1,6 +1,6 @@
 // Turns the mockup's checked content, voices and rules into what the app and its tests use.
 // node tools/export.mjs   (needs ffmpeg for the sound fixtures; without it the old ones stay)
-import fs from "fs"; import { execFileSync } from "child_process";
+import fs from "fs"; import { execFileSync } from "child_process"; import { createRequire } from "module";
 const D = "design/mockup/", R = "Core/Sources/NepaliCore/Resources/", X = "Core/Tests/NepaliCoreTests/Fixtures/", read = f => fs.readFileSync(D + f, "utf8");
 const C = new Function(read("content.js") + "\nreturn { COVERS, TRAIL, SEAT, LOST, SYL, ITEMS, CAN, SHARES, HUND, TAXI, BUYS, WHAT, TELL, HERE, WELL, WHERE, WHERE2, TASTY, PAID, DEAR, FAIR, WANT, RICE, FOOD, MORE, HELLO, DINNER, TERMS, HOSTS, OWN, SCORE, HOME, LENS, FILM, BOOK, CREDIT, say };")();
 const EAR = new Function(read("ear.js") + "\nreturn EAR;")();
@@ -18,7 +18,8 @@ fs.writeFileSync(R + "content.json", JSON.stringify(content, null, 1));
 // voices: one file each, and the shapes that speech is compared with
 const V = new Function("window", read("voice.js") + "\nreturn window.VOICE;")({}), clips = {}; fs.rmSync(R + "voices", { recursive: true, force: true }); fs.mkdirSync(R + "voices");
 const F = new Function("window", read("voice-family.js") + "\nreturn window.VOICE_FAMILY;")({}); for (const k of Object.keys(F)) V[k] = { ...V[k], ...F[k] }; // the calls bring a father's voice, and more lines for the others
-const role = { y: "you", d: "driver", m: "mother", p: "passenger", f: "father" }; for (const [k, name] of Object.entries(role)) { clips[name] = {}; Object.entries(V[k]).forEach(([t, b], i) => { const f = `${name}-${i}.mp3`; fs.writeFileSync(`${R}voices/${f}`, Buffer.from(b, "base64")); clips[name][t] = f; }); }
+const N = JSON.parse(fs.readFileSync("design/scenes/recorded.json")); for (const k of "fmksyp") V[k] = { ...V[k], ...N[k] }; // and the scenes a child and a shopkeeper
+const role = { y: "you", d: "driver", m: "mother", p: "passenger", f: "father", k: "child", s: "shop" }; for (const [k, name] of Object.entries(role)) { clips[name] = {}; Object.entries(V[k]).forEach(([t, b], i) => { const f = `${name}-${i}.mp3`; fs.writeFileSync(`${R}voices/${f}`, Buffer.from(b, "base64")); clips[name][t] = f; }); }
 fs.writeFileSync(R + "voices.json", JSON.stringify({ clips, shapes: V.ear }));
 
 // the rules, played by the mockup's own code: the Swift version has to give the same answers
@@ -95,6 +96,10 @@ for (const [k, [who1, word, skill]] of [["my mother", "aama", 1], ["grandfather"
   courses.push({ who: who1, word, sittings, lines: { say: u.say.filter(x => x.kind != "term").map(x => L(X2.hello(x))), call: [...u.call, ...u.again].flatMap(X2.parts).map(L), whole: [...u.call, ...u.again].map(L), pieces: X2.pieces(u).map(L), deal: X2.deal(u).map(a => a.map(x => x.id)) } });
 }
 fs.writeFileSync(X + "course.json", JSON.stringify({ topics: tops, paths: some, courses })); console.log(some.length, "paths", courses.length, "courses,", courses.flatMap(c => c.sittings).reduce((n, s) => n + s.log.length, 0), "steps");
+
+// the scenes, and what the rules make of invented learners, step for step
+{ const q = createRequire(import.meta.url), G = q("../design/scenes/stage.js"), Z = q("../design/scenes/scenes.js"), text = o => Object.fromEntries(Object.entries(o).map(([k, [ne, ro, en]]) => [k, { ne, ro, en }])), scene = s => ({ id: "first", title: "", where: "", listen: 1, lead: 1, order: 0, open: [], ...s, who: { ...s.who, voice: role[s.who.voice] }, asks: !!s.asks, turns: s.turns.map(t => ({ ...t, grave: !!t.grave, camera: !!t.camera })) });
+  fs.writeFileSync(R + "scenes.json", JSON.stringify({ can: Object.entries(G.CAN).map(([id, c]) => ({ id, ...c })), speed: G.SPEED, lines: text(Z.L), theirs: text(Z.T), first: scene(Z.first), list: Z.list.map(scene) }, null, 1)); execFileSync("node", ["tools/plays.mjs", X + "plays.json"], { stdio: "inherit" }); }
 
 // speech: a few recordings, the frames made from them, and which line they are nearest to
 try {
