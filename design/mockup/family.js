@@ -3,6 +3,14 @@
 window.FAMILY = K => {
 const { V, VIEWS, I, ne, esc, ear, open, toast, save, wait, make, choose, tap, pickOne, says, cap, speak, Pic, today, when, plural, list, FAST, fx } = K, $ = s => document.querySelector(s), S = () => K.S, first = (...a) => a.find(x => x != null);
 Object.assign(VIEWS, { welcome: "First open", talk: "Tell it what you want", taps: "The same, by tapping", got: "Here's what I understood", path: "Your path", call: "The first call", did: "After a step" });
+Object.assign(NOTES, {
+  welcome: "The app opens here, once. Whoever taps “Just start” gets the everyday family path.",
+  talk: "Typed or spoken. Apple's model on the iPhone listens and fills in who, how, what about, by when and what you know. It never writes Nepali and never picks a lesson: fixed rules in the app order the path. Nothing leaves the iPhone. Here a simple word matcher stands in for the model.",
+  taps: "For an iPhone without Apple Intelligence, and for whoever would rather tap. The same answers give the same path.",
+  got: "Shown before anything is taught. Every line can be corrected, now or later.",
+  path: "The first four calls are the same for everyone. After that your answers set the order, and changing them moves only what you haven't started. The camera joins in at “Look at this”.",
+  call: "You can say each line, and the iPhone listens, or build it. The mouth follows the recording. The lines come from the course and haven't been checked by a Nepali speaker yet.",
+  did: "One screen, one next step. What slipped comes back first on the next day.", words: "Every line you've met in the calls." });
 const P = () => S().setup ||= SETUP.blank(), plan = () => SETUP.path(SETUP.answers(P())), unit = n => COURSE.units.find(u => u.n == n), prog = n => ((S().prog ||= {})[n] ||= { step: 0, lines: {}, tries: 0 });
 const cur = () => plan().units.find(n => !prog(n).passed), READY = [1]; // which units can be played here
 
