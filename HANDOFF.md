@@ -117,15 +117,11 @@ The owner chose on 25 December to try a small model on the iPhone, once the firs
 
 ## Waiting on the owner
 
-- TestFlight. The owner has said yes for themselves alone, and on 24 December that their setup is in. The workflow
-  **TestFlight** has to be started on `ios-app` by the owner's account, and the owner then approves the run on GitHub. The four
-  secrets are in and the key works. On 25 December the owner had the
-  app entry's bundle ID, the missing App ID and App Groups corrected with their key. Nothing has been uploaded yet.
-  The automatic signing of Xcode 26 answered 401 to the key each time. The same method is known to work with Xcode 27
-  elsewhere, so the upload now runs on GitHub's `xcode-27` Mac, and Apple's signing accepted the key there on 25 December. Those Macs can be
-  busy: GitHub gives up after 15 minutes, and then `rerun-failed-jobs` signs the same build again. If that is refused too, the
-  input `own_certificate` signs with a certificate and two profiles that `ci/sign.py` makes and removes again; for that, the two
-  App IDs have to be linked to the App Group by hand on developer.apple.com. Either way it makes an internal TestFlight group
-  with only the owner in it. Start a full run only after the owner says yes to it.
+- Trying build 15 on a real iPhone: it went to TestFlight on 25 December, for the owner alone (internal group "Owner").
+  Uploading again: start the workflow **TestFlight** on `ios-app` from the owner's account; tick `check` to only ask Apple whether the
+  setup is right. It's for the owner alone; other testers, a public link or the App Store need their yes first.
+  Xcode 26's automatic signing answers 401 to the key and Xcode 27's doesn't, so the upload runs on GitHub's `xcode-27` Mac. Those
+  can be busy: GitHub gives up after 15 minutes, and then `rerun-failed-jobs` signs the same build again (it took three tries).
+  The input `own_certificate` (`ci/sign.py`) is a fallback that was never needed or run, and the owner hasn't said yes to it.
 - Any online speech or AI service. None is used.
 - Someone from Nepal to go through the lines.
