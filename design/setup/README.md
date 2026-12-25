@@ -29,8 +29,8 @@ path. The model never writes Nepali and never invents a lesson. Everything stays
 
 ## What a GitHub Mac can't show
 
-Its simulators have no Apple Intelligence. On the owner's iPhone: how many of the 288 fields the model fills correctly (the word matcher
-gets 270), how long one answer takes, what happens in airplane mode and with Apple Intelligence off, very short and very long answers, a spoken
+Its simulators have no Apple Intelligence. On the owner's iPhone: how many of the 1,200 fields the model fills correctly (the word matcher
+gets 1,195: 292 of 294 in the first set, 903 of 906 in the second), how long one answer takes, what happens in airplane mode and with Apple Intelligence off, very short and very long answers, a spoken
 answer, and an answer that tries to steer it. A debug screen should run the 200 conversations and show the count, so that this takes one tap.
 
 ## What the word matcher still gets wrong most
