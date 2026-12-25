@@ -146,7 +146,7 @@ def main():
                 recordings.append({"file": f"recordings/{name}-quiet.wav", "line": i,
                                    "ne": line["ne"], "voice": "nepali",
                                    "speaker": speaker, "speed": speed_name, "loud": False})
-                jobs.setdefault(NEPALI, []).append(
+                jobs.setdefault((NEPALI, speaker, speed_name), []).append(
                     (line["ne"], speaker, speed,
                      str(folder / "recordings" / f"{name}-quiet.wav")))
         for voice_name in ENGLISH:
@@ -155,12 +155,12 @@ def main():
             recordings.append({"file": f"recordings/{name}-quiet.wav", "line": i,
                                "ne": line["ne"], "voice": "english",
                                "speaker": voice_name, "speed": "normal", "loud": False})
-            jobs.setdefault(voice_name, []).append(
+            jobs.setdefault((voice_name,), []).append(
                 (respell(line["ro"]), None, 1.0,
                  str(folder / "recordings" / f"{name}-quiet.wav")))
 
     with Pool(4) as pool:
-        for made in pool.imap_unordered(_synth, [(str(folder), name, texts)
+        for made in pool.imap_unordered(_synth, [(str(folder), name[0], texts)
                                                  for name, texts in jobs.items()]):
             print(f"quiet: {len(made)} recordings", flush=True)
 
