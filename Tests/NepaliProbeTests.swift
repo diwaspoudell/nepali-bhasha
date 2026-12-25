@@ -10,6 +10,7 @@ import Translation
 
 // A one-off probe: what Nepali does this iOS actually offer an app? It fails on purpose
 // with the answers in the message, so CI prints them. Delete once HANDOFF records them.
+// Run 45 got no Mac runner and was dropped before this ran, so it is being run again.
 @Suite struct NepaliProbeTests {
     @Test func whatNepaliDoesIOSOffer() async {
         var out: [String] = []
