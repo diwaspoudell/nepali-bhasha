@@ -39,6 +39,7 @@ import SwiftUI
     }
     func leave() { now.isLeft = true; work?.cancel(); fail?(); ears.stop(); close() }
     private func close() { finding.stop(); Player.shared.stop(); Player.shared.isDiscreet = false }
+    func comeBack() { if panel == .camera, finding.found == nil { finding.look() } }
     /// The app went to the background. The microphone waits until they say that they're back.
     func rest() { finding.stop(); if case .listening = panel { now.isHeld = true; now.isSwitched = true; ears.stop() } }
 
@@ -115,7 +116,10 @@ import SwiftUI
     @ObservationIgnored private var last: Sight?
     @ObservationIgnored private var tell: () -> Void = {}
     func start(_ t: @escaping () -> Void) {
-        found = nil; last = nil; tell = t; let gate = Gate()
+        found = nil; tell = t; look()
+    }
+    func look() {
+        last = nil; let gate = Gate()
         Task { await camera.start(film: false) { [weak self] frame in
             guard gate.enter() else { return }
             let f = Frame(picture: frame)

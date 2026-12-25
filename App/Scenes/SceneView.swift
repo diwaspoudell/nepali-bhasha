@@ -26,15 +26,17 @@ struct SceneView: View {
                     }.frame(minHeight: 44).padding(.horizontal, 14)
                     Spacer(minLength: 0)
                 }
-                ViewThatFits(in: .vertical) { Low(playing: playing, short: short); ScrollView { Low(playing: playing, short: short) }.scrollBounceBehavior(.basedOnSize).defaultScrollAnchor(.bottom) }
+                // the question about a relative always scrolls: it keeps what was tapped and typed, also when the keyboard takes half the screen
+                Group { if case .who = playing.panel { scrolling(short) } else { ViewThatFits(in: .vertical) { Low(playing: playing, short: short); scrolling(short) } } }
                     .frame(maxHeight: g.size.height * 0.86, alignment: .bottom)
                     .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { low = $0 }
                     .background(alignment: .bottom) { Shade() }
             }
         }
         .foregroundStyle(Color.cream).tint(Color.cream).preferredColorScheme(.dark).statusBarHidden().background(Color("Night"))
-        .onChange(of: phase) { _, p in if p == .background { playing.rest() } }
+        .onChange(of: phase) { _, p in if p == .background { playing.rest() } else if p == .active { playing.comeBack() } }
     }
+    private func scrolling(_ short: Bool) -> some View { ScrollView { Low(playing: playing, short: short) }.scrollBounceBehavior(.basedOnSize).defaultScrollAnchor(.bottom) }
 }
 
 /// Darker exactly as far up as there's something to read.
