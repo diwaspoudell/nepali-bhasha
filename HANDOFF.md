@@ -27,14 +27,16 @@ Branches: `ios-app` has everything. `main` has only the README and these notes. 
 The owner tried build 15 and said that the flow feels random, that landing in Kathmandu is the wrong start, and that the app
 freezes after the camera features. **The first goal is now everyday conversation with relatives and family.**
 
-1. **The freeze.** Fixed on this branch, for a build that holds nothing else new. The likely cause, read from the code and not
+1. **The freeze.** Fixed, and in build 17 on the owner's TestFlight since 25 December, with nothing else new in it. Not yet confirmed
+   on an iPhone. The likely cause, read from the code and not
    seen happening: the camera started and stopped on the queue that also received its pictures, while the main thread set up the
    session, its preview and the sound. Now `CameraRig` does all of it on its own queue, pictures arrive on another,
    `Camera` works towards the page's last wish one step at a time, `Audio` moves sound changes off the main thread, and
    `Microphone.listen` always comes back. Tests cover starts and stops that overlap. A simulator has no camera, so only a real
    iPhone can show that the freeze is gone.
 2. **Xcode 27**, on the branch `ios-27`: Apple wants the iOS 27 kit from April 2027. The app keeps running on iOS 26. Every screen
-   is checked on both before a build made that way goes out.
+   is checked on both before a build made that way goes out. It was also played on the folding iPhone Duo with iOS 27: usable, with
+   the tabs down the right side.
 3. **A new course in the mockup**, on that branch too. No change to the lessons in `App` or `Core` before the owner agrees to it.
    The taxi moves to a later course.
    - `design/mockup/course.js` is made by `node tools/course.mjs <folder>` from the course files (12 calls, researched, not
@@ -139,7 +141,8 @@ The owner chose on 25 December to try a small model on the iPhone, once the firs
 
 ## Waiting on the owner
 
-- Trying build 15 on a real iPhone: it went to TestFlight on 25 December, for the owner alone (internal group "Owner").
+- Trying builds 15 and 17 on a real iPhone: both are on TestFlight for the owner alone (internal group "Owner"). 17 holds the camera fix.
+- If an upload waits long for a Mac while later jobs get one, it's stuck: cancel the run and re-run its failed jobs.
   Uploading again: start the workflow **TestFlight** on `ios-app` from the owner's account; tick `check` to only ask Apple whether the
   setup is right. It's for the owner alone; other testers, a public link or the App Store need their yes first.
   Xcode 26's automatic signing answers 401 to the key and Xcode 27's doesn't, so the upload runs on GitHub's `xcode-27` Mac. Those

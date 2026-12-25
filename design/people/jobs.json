@@ -329,5 +329,73 @@
   "w": 672,
   "h": 800,
   "prompt": "Keep the same person, face, forehead mark, clothes, place, light, camera, framing, plate and food as the reference photo. Only her face softens: relaxed and kind, the faintest smile with lips closed, eyes open, looking into the camera."
+ },
+ {
+  "out": "pictures/v1.jpg",
+  "refs": [
+   "pictures/v1-phone.jpg"
+  ],
+  "seed": 12,
+  "w": 672,
+  "h": 800,
+  "prompt": "Keep the same woman, face, red tika, hair, teal kurta, grey shawl, sofa, room, window light, camera and framing as the reference photo. The phone and the raised hand are gone: both her arms rest down in her lap, out of the picture, and nothing is in front of her. She looks straight into the camera, relaxed, a faint kind smile with lips closed. Head and shoulders, her head slightly right of centre. Nobody else. No phone, no readable text, no logos.",
+  "note": "drawn from an earlier try that held a phone in front of the face"
+ },
+ {
+  "out": "pictures/v-ask.jpg",
+  "refs": [
+   "pictures/v1.jpg"
+  ],
+  "seed": 33,
+  "w": 672,
+  "h": 800,
+  "prompt": "Keep the same person, face, forehead mark, clothes, room, light, camera and framing as the reference photo. She tilts her head a little, friendly and curious, eyebrows slightly raised, lips closed with a hint of a smile, eyes open and looking into the camera, waiting for an answer."
+ },
+ {
+  "out": "pictures/v-glad.jpg",
+  "refs": [
+   "pictures/v1.jpg"
+  ],
+  "seed": 38,
+  "w": 672,
+  "h": 800,
+  "prompt": "Keep the same person, face, forehead mark, clothes, room, light, camera and framing as the reference photo. Only her face changes: a warm, pleased smile with her lips closed, cheeks lifted, eyes open and kind, looking into the camera."
+ },
+ {
+  "out": "pictures/v-hello.jpg",
+  "refs": [
+   "pictures/v1.jpg"
+  ],
+  "seed": 44,
+  "w": 672,
+  "h": 800,
+  "prompt": "Keep the same person, face, forehead mark, clothes, room, light, camera and framing as the reference photo. She greets with a namaste: both palms pressed together in front of her chest, fingers pointing up, a warm smile with lips closed, eyes open and looking into the camera."
+ },
+ {
+  "out": "pictures/f1.jpg",
+  "seed": 27,
+  "w": 672,
+  "h": 800,
+  "prompt": "A Nepali father, about 62, short grey hair, thin-rimmed glasses, clean-shaven warm lined face, wearing a dark blue wool sweater vest over a light checked shirt, on a video call at home in the daytime, seen through the front camera of a phone propped up in front of him. He sits on a sofa in a modest living room. Head and shoulders fill most of the picture, his head slightly right of centre in the upper half, bright window with thin curtains at one side, a wooden shelf out of focus behind him. He looks straight into the camera, relaxed, a faint kind smile with lips closed. No phone in the picture, nobody else. Cinematic film still, natural skin texture, documentary realism, soft window light from the left on the face, gentle warm colours, fine film grain. No readable text, no logos."
+ },
+ {
+  "out": "pictures/f-ask.jpg",
+  "refs": [
+   "pictures/f1.jpg"
+  ],
+  "seed": 33,
+  "w": 672,
+  "h": 800,
+  "prompt": "Keep the same person, face, glasses, clothes, room, light, camera and framing as the reference photo. He tilts his head a little, friendly and curious, eyebrows slightly raised, lips closed with a hint of a smile, eyes open and looking into the camera, waiting for an answer."
+ },
+ {
+  "out": "pictures/f-glad.jpg",
+  "refs": [
+   "pictures/f1.jpg"
+  ],
+  "seed": 38,
+  "w": 672,
+  "h": 800,
+  "prompt": "Keep the same person, face, glasses, clothes, room, light, camera and framing as the reference photo. Only his face changes: a warm, pleased smile with his lips closed, cheeks lifted, eyes open and kind, looking into the camera."
  }
 ]

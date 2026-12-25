@@ -11,7 +11,7 @@ play() { # phone, name, then settings for the app
   env $(printf 'SIMCTL_CHILD_%s ' "$@") SIMCTL_CHILD_SHOTS="$D" perl -e 'alarm 120; exec @ARGV' xcrun simctl launch "$U" $ID || say "$N: not launched"; say "$N: playing"
   local END=$((SECONDS + ${LONG:-850})); while [ $SECONDS -lt $END ] && [ ! -e "$D/finished" ]; do
     for W in "$D"/want-*; do [ -e "$W" ] || continue; local P; P=$(basename "$W" | cut -c6-)
-      [ -z "$BLIND" ] && sim 15 io "$U" screenshot --type=jpeg "$D/$P.jpg" > shot.log 2>&1 || { [ -n "$BLIND" ] || { BLIND=1; say "no pictures from outside, so the app draws its own: $(tail -3 shot.log)"; }; mv "$D/mine-$P.jpg" "$D/$P.jpg" || say "$N: no picture of $P"; }
+      [ -z "$BLIND" ] && sim 15 io "$U" screenshot --type=jpeg ${SCREEN:-} "$D/$P.jpg" > shot.log 2>&1 || { [ -n "$BLIND" ] || { BLIND=1; say "no pictures from outside, so the app draws its own: $(tail -3 shot.log)"; }; mv "$D/mine-$P.jpg" "$D/$P.jpg" || say "$N: no picture of $P"; }
       rm -f "$D/mine-$P.jpg" "$W"; done; sleep 0.1
   done
   [ -e "$D/finished" ] || sample NepaliBhasha 3 -file "$D/sample.txt" > /dev/null 2>&1 && head -90 "$D/sample.txt" 2> /dev/null | cut -c1-200 # where it hangs, if it does
