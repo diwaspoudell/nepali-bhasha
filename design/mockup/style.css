@@ -212,3 +212,4 @@ main{height:100%;display:flex;flex-direction:column}
 .own1>span:first-child{text-align:left!important;max-width:none!important}.own1>span:first-child .sm{text-align:left;max-width:none;padding-bottom:8px}.own1>span:first-child [lang=ne]{display:block;padding-top:6px}
 .v.talk{min-width:0;width:100%}.v.talk .foot{min-width:0;grid-template-columns:minmax(0,1fr)}.v.talk .foot>*{min-width:0}
 #sheet[data-k] .big{background:#FAF1EA;color:#120A0E}
+.listen button:first-child{flex:1;text-align:left;min-height:50px}.listen{padding-right:0}

@@ -2,24 +2,24 @@
 // In the app Apple's on-device model listens and fills the fields. A page can't use it, so here a plain word matcher stands in.
 // Either way the fields are the same, and the rules below, never a model, order the course.
 const SETUP = (() => {
-  const F = Object.fromEntries(COURSE.setup.fields.map(f => [f.id, f])), AGE = { "partner's mother": "older", "partner's father": "older", "my mother": "older", "my father": "older", grandmother: "older", grandfather: "older", aunt: "older", uncle: "older", "older sibling or cousin": "older", "sibling or cousin my age": "same", "younger relative": "younger", child: "younger", partner: "same", friend: "same" };
+  const F = Object.fromEntries(COURSE.setup.fields.map(f => [f.id, f])), AGE = { child: "child", "younger relative": null, "someone else": null }, ageOf = w => w in AGE ? AGE[w] : "adult";
   const blank = () => ({ people: [], how: null, wants: null, date: null, knows: null, purpose: null, words: "", asked: [], unclear: 0 });
   const NOT_READY = { travel: "Travel", work: "Nepali for work", "reading or study": "Reading and study" };
 
   /* ---- the rules, the same as path.py in the course folder. A test compares every combination ---- */
   const CORE = [1, 2, 3, 4], TOPICS = { "everyone at home": 5, "showing my life": 6, "food and cooking": 7, "their week and mine": 8, "health and feelings": 9, children: 10, "visits and plans": 11 }, REST = [5, 6, 7, 8, 9, 10, 11], uniq = a => [...new Set(a)];
-  function path({ purpose = "family", age = "older", how = "calls", wants = [], weeks = null, knows = "nothing" } = {}) {
+  function path({ purpose = "family", first = "adult", how = "calls", wants = [], weeks = null, knows = "nothing", say = "not sure" } = {}) {
     const asked = wants.map(w => TOPICS[w]), soon = weeks != null && weeks <= 10; let want = [...asked];
-    if (soon) want = [11, ...want, 7, 5]; else if (how == "visits") want = [...want, 7, 5];
-    if (age != "older" && !want.includes(10)) want = [...want.slice(0, 2), 10, ...want.slice(2)];
+    if (soon) want = [11, ...want, 7, 5]; else if (how == "visits") want = [...want, 7, 5]; else if (how == "both") want = [...want, 7]; if (first == "child") want = [10, ...want];
     const out = []; for (const u of uniq([...want, ...REST])) { out.push(u); if (!out.includes(12) && [5, 8, 11].every(x => out.includes(x)) && out.filter(x => x != 12).length >= Math.max(3, new Set(want).size)) out.push(12); }
     if (out.at(-1) != 12) { out.splice(out.indexOf(12), 1); out.push(12); }
-    const why = u => u < 5 ? "core" : asked.includes(u) ? "want" : soon && [11, 7, 5].includes(u) ? "date" : how == "visits" && [7, 5].includes(u) ? "visits" : u == 10 && age != "older" ? "young" : u == 12 ? "last" : "next";
-    return { units: [...CORE, ...out], why: Object.fromEntries([...CORE, ...out].map(u => [u, why(u)])), dinner: 7, form: age == "older" ? "tapai" : "timi", open: how == "visits" ? "visit" : "call", ready: ["family", "friends"].includes(purpose), start: knows != "nothing" ? "placement call" : "call 1" };
+    const why = u => u < 5 ? "core" : u == 10 && first == "child" ? "young" : asked.includes(u) ? "want" : soon && [11, 7, 5].includes(u) ? "date" : (how == "visits" && [7, 5].includes(u)) || (how == "both" && u == 7) ? "visits" : u == 12 ? "last" : "next";
+    return { units: [...CORE, ...out], why: Object.fromEntries([...CORE, ...out].map(u => [u, why(u)])), dinner: 7, form: first == "child" || say == "timi" ? "timi" : "tapai", open: how == "visits" ? "visit" : "call", ready: ["family", "friends"].includes(purpose), start: knows != "nothing" ? "placement call" : "call 1" };
   }
   const DAY = 864e5, weeksTo = (d, now = Date.now()) => d?.on ? Math.max(0, Math.round((new Date(d.on) - now) / DAY / 7)) : null;
-  const answers = (a, now) => ({ purpose: a.purpose || "family", age: a.people[0]?.age || "older", how: a.how || "calls", wants: a.wants || [], weeks: weeksTo(a.date, now), knows: a.knows || "nothing" });
+  const answers = (a, now) => ({ purpose: a.purpose || "family", first: a.people[0]?.age || "adult", say: a.say || "not sure", how: a.how || "calls", wants: a.wants || [], weeks: weeksTo(a.date, now), knows: a.knows || "nothing" });
 
+  const KID = /\b(?:child(?:ren)?|kids?|toddler|baby|bab(?:y|ies)|son|daughter|(?:he|she|they)(?:'s| is|'re| are) (?:(?:only |just )?(?:[1-9]|1[0-5]|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)))\b/, GROWN = /\b(?:adults?|grown[ -]?ups?|grown up|old(?:er)?|elder(?:ly|s)?|my age|same age|retired|university|college)\b/;
   /* ---- the stand-in for the model: which fields does this answer fill? ---- */
   const has = (t, ...w) => w.some(x => new RegExp("\\b(?:" + x + ")\\b").test(t));
   const PEOPLE = [["partner's mother", "(?:mother|mom|mum|ma|mama)[ -]in[ -]law|(?:partner|husband|wife|girlfriend|boyfriend|fianc[eé]e?|spouse)(?:'?s|s')? (?:mother|mom|mum|mama)|in[ -]?laws?"], ["partner's father", "(?:father|dad)[ -]in[ -]law|(?:partner|husband|wife|girlfriend|boyfriend|fianc[eé]e?|spouse)(?:'?s|s')? (?:father|dad)|in[ -]?laws|(?:partner|husband|wife|girlfriend|boyfriend|fianc[eé]e?|spouse)(?:'?s|s')? parents"],
@@ -43,8 +43,8 @@ const SETUP = (() => {
     if (unsure) { if (asked == "knows" && /^(?:nothing|none|no|nope)/.test(t)) a.knows = "nothing"; if (asked == "date") a.date = null; return { a, unsure: true, new: false }; }
     // people. Someone named as a reason or a topic isn't a person to talk to once the first is known, unless asked
     const found = []; const PA = "(?:partner|husband|wife|girlfriend|boyfriend|fianc[eé]e?|spouse)(?:'?s|s')?"; let rest = t.replace(new RegExp("\\b" + PA + " (?:mom|mum|mother) (?:and|&) (?:dad|father)|\\b" + PA + " (?:parents|family|folks)|\\b(?:the |my )?in[ -]?laws\\b", "g"), "mother-in-law and father-in-law").replace(/\bgrand ?parents\b/g, "grandmother and grandfather").replace(/\bmother tongue\b/g, "").replace(/\bfamily friends?\b/g, "friend"); for (const [who, re] of PEOPLE) { const r = new RegExp("\\b(?:" + re + ")\\b"), m = rest.match(r); if (m) found.push([m.index, who, m[0]]); if (m && !/in[ -]?laws$|parents$|folks$/.test(m[0])) rest = rest.replace(m[0], " ".repeat(m[0].length)); }
-    if ((asked == "people" || asked == "purpose" || !a.people.length) && found.length) { const p = found.sort((x, y) => x[0] - y[0]).map(f => ({ who: f[1], age: AGE[f[1]] })); for (const x of p) if (a.people.length < 3 && !a.people.some(y => y.who == x.who)) a.people.push(x); }
-    if (asked == "people" && !found.length) { const age = has(t, "older", "elder(?:ly)?", "elders", "old") ? "older" : has(t, "my age", "same age", "about my age", "same") ? "same" : has(t, "younger", "kids?", "child(?:ren)?", "little") ? "younger" : null; if (age) { if (a.people[0] && !a.people[0].age) a.people[0].age = age; else if (!a.people.length) a.people.push({ who: "someone else", age }); } }
+    if ((asked == "people" || asked == "purpose" || !a.people.length) && found.length) { const p = found.sort((x, y) => x[0] - y[0]).map(f => ({ who: f[1], age: ageOf(f[1]) || (KID.test(t) ? "child" : null) })); for (const x of p) if (a.people.length < 3 && !a.people.some(y => y.who == x.who)) a.people.push(x); }
+    if (asked == "people" && !found.length) { const age = GROWN.test(t) ? "adult" : KID.test(t) ? "child" : null; if (age) { if (a.people[0] && !a.people[0].age) a.people[0].age = age; else if (!a.people.length) a.people.push({ who: "someone else", age }); } }
     if (asked == "people" && !a.people.length && has(t, "family", "relatives", "folks at home")) a.people.push({ who: "someone else", age: null });
     const call = has(t, "call(?:s|ing)?", "phone(?:s)?", "facetime", "whatsapp", "viber", "messenger", "video", "zoom", "ring", "over the phone"), face = has(t, "face[ -]to[ -]face", "in person", "visit(?:s|ing)?(?: (?:them|her|him|us|each other|often|every))", "live(?:s)? (?:together|with (?:us|me|them|her|him)|next door|upstairs|downstairs)", "over the fence", "(?:we|i) (?:go|come) (?:there|over|round)", "see (?:them|her|him|each other) (?:every|often|a lot|on|at|most)", "same house", "at home together", "come(?:s)? over", "dinners? (?:at|with)");
     if (!["how", "people"].includes(asked)) {} else if (has(t, "both") && asked == "how") a.how = "both"; else if (call && face) a.how = "both"; else if (call) a.how = "calls"; else if (face) a.how = "visits";
@@ -65,6 +65,6 @@ const SETUP = (() => {
     for (const k of ORDER.slice(1)) if ((k != "how" || a.people.length) && open[k](a) && !times(k)) return { field: k }; return null; // with nobody named, how they talk has no answer
   }
   const ask = (q, a) => q.vague ? F[q.field].if_vague : q.field == "purpose" ? "What would you like Nepali for?" : F[q.field].ask;
-  return { F, AGE, blank, path, answers, understand, next, ask, weeksTo, NOT_READY, TOPICS };
+  return { F, AGE, ageOf, blank, path, answers, understand, next, ask, weeksTo, NOT_READY, TOPICS };
 })();
 if (typeof module != "undefined") module.exports = SETUP;

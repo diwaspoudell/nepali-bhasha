@@ -13,7 +13,7 @@
    "people": [
     {
      "who": "partner's mother",
-     "age": "older"
+     "age": "adult"
     }
    ],
    "how": "calls",
@@ -39,7 +39,7 @@
    "people": [
     {
      "who": "grandmother",
-     "age": "older"
+     "age": "adult"
     }
    ],
    "how": "visits",
@@ -64,7 +64,7 @@
    "people": [
     {
      "who": "sibling or cousin my age",
-     "age": "same"
+     "age": "adult"
     }
    ],
    "how": "both",
@@ -93,7 +93,7 @@
    "people": [
     {
      "who": "my father",
-     "age": "older"
+     "age": "adult"
     }
    ],
    "how": "calls",
@@ -118,11 +118,11 @@
    "people": [
     {
      "who": "partner's mother",
-     "age": "older"
+     "age": "adult"
     },
     {
      "who": "partner's father",
-     "age": "older"
+     "age": "adult"
     }
    ],
    "how": "calls",
@@ -152,7 +152,7 @@
    "people": [
     {
      "who": "friend",
-     "age": "same"
+     "age": "adult"
     }
    ],
    "how": "visits",
@@ -177,7 +177,7 @@
    "people": [
     {
      "who": "younger relative",
-     "age": "younger"
+     "age": "child"
     }
    ],
    "how": "calls",
@@ -202,7 +202,7 @@
    "people": [
     {
      "who": "partner",
-     "age": "same"
+     "age": "adult"
     }
    ],
    "how": "visits",
@@ -227,11 +227,11 @@
    "people": [
     {
      "who": "my mother",
-     "age": "older"
+     "age": "adult"
     },
     {
      "who": "my father",
-     "age": "older"
+     "age": "adult"
     }
    ],
    "how": "calls",
@@ -257,7 +257,7 @@
    "people": [
     {
      "who": "older sibling or cousin",
-     "age": "older"
+     "age": "adult"
     }
    ],
    "how": "calls",
@@ -283,7 +283,7 @@
    "people": [
     {
      "who": "partner's mother",
-     "age": "older"
+     "age": "adult"
     }
    ],
    "how": "calls",
@@ -307,11 +307,11 @@
    "people": [
     {
      "who": "partner's mother",
-     "age": "older"
+     "age": "adult"
     },
     {
      "who": "partner's father",
-     "age": "older"
+     "age": "adult"
     }
    ],
    "how": "visits",
@@ -337,7 +337,7 @@
    "people": [
     {
      "who": "grandfather",
-     "age": "older"
+     "age": "adult"
     }
    ],
    "how": "calls",
@@ -353,6 +353,7 @@
   "kind": "all at once",
   "say": {
    "people": "my little sister and I only ever text in English, I'd like to call her and chat in Nepali about school",
+   "vague": "an adult, she's at university",
    "date": "no",
    "knows": "i can chat a little"
   },
@@ -360,7 +361,7 @@
    "people": [
     {
      "who": "younger relative",
-     "age": "younger"
+     "age": "adult"
     }
    ],
    "how": "calls",
@@ -376,7 +377,7 @@
   "kind": "vague",
   "say": {
    "people": "family",
-   "vague": "older, mostly",
+   "vague": "adults, mostly",
    "how": "calls",
    "wants": "I don't know",
    "date": "no",
@@ -386,7 +387,7 @@
    "people": [
     {
      "who": "someone else",
-     "age": "older"
+     "age": "adult"
     }
    ],
    "how": "calls",
@@ -400,7 +401,7 @@
   "say": {
    "people": "Someone special",
    "purpose": "family",
-   "vague": "about my age",
+   "vague": "an adult",
    "how": "face to face",
    "wants": "anything",
    "date": "no",
@@ -416,7 +417,7 @@
   "kind": "vague",
   "say": {
    "people": "Relatives",
-   "vague": "They're older than me",
+   "vague": "They're all grown up",
    "how": "not sure",
    "wants": "not sure",
    "date": "not sure",
@@ -426,7 +427,7 @@
    "people": [
     {
      "who": "someone else",
-     "age": "older"
+     "age": "adult"
     }
    ],
    "purpose": "family"
@@ -462,11 +463,11 @@
    "people": [
     {
      "who": "partner's mother",
-     "age": "older"
+     "age": "adult"
     },
     {
      "who": "partner's father",
-     "age": "older"
+     "age": "adult"
     }
    ],
    "how": "visits",
@@ -491,7 +492,7 @@
    "people": [
     {
      "who": "my mother",
-     "age": "older"
+     "age": "adult"
     }
    ],
    "how": "calls",
@@ -516,7 +517,7 @@
    "people": [
     {
      "who": "aunt",
-     "age": "older"
+     "age": "adult"
     }
    ],
    "how": "both",
@@ -537,7 +538,7 @@
    "people": [
     {
      "who": "my father",
-     "age": "older"
+     "age": "adult"
     }
    ],
    "wants": [
@@ -733,7 +734,7 @@
    "people": [
     {
      "who": "my mother",
-     "age": "older"
+     "age": "adult"
     }
    ],
    "how": "calls",
@@ -759,7 +760,7 @@
    "people": [
     {
      "who": "friend",
-     "age": "same"
+     "age": "adult"
     }
    ],
    "how": "calls",
@@ -784,11 +785,11 @@
    "people": [
     {
      "who": "grandmother",
-     "age": "older"
+     "age": "adult"
     },
     {
      "who": "sibling or cousin my age",
-     "age": "same"
+     "age": "adult"
     }
    ],
    "how": "calls",
@@ -813,7 +814,7 @@
    "people": [
     {
      "who": "uncle",
-     "age": "older"
+     "age": "adult"
     }
    ],
    "how": "both",
@@ -836,7 +837,7 @@
    "people": [
     {
      "who": "partner's mother",
-     "age": "older"
+     "age": "adult"
     }
    ],
    "how": "calls",
@@ -864,11 +865,11 @@
    "people": [
     {
      "who": "grandmother",
-     "age": "older"
+     "age": "adult"
     },
     {
      "who": "grandfather",
-     "age": "older"
+     "age": "adult"
     }
    ],
    "how": "visits",
@@ -894,7 +895,7 @@
    "people": [
     {
      "who": "partner's mother",
-     "age": "older"
+     "age": "adult"
     }
    ],
    "how": "calls",
@@ -920,7 +921,7 @@
    "people": [
     {
      "who": "partner's mother",
-     "age": "older"
+     "age": "adult"
     }
    ],
    "how": "visits",
@@ -945,7 +946,7 @@
    "people": [
     {
      "who": "my mother",
-     "age": "older"
+     "age": "adult"
     }
    ],
    "how": "calls",
@@ -974,7 +975,7 @@
    "people": [
     {
      "who": "grandfather",
-     "age": "older"
+     "age": "adult"
     }
    ],
    "how": "visits",
@@ -999,7 +1000,7 @@
    "people": [
     {
      "who": "my mother",
-     "age": "older"
+     "age": "adult"
     }
    ],
    "how": "calls",
@@ -1024,15 +1025,15 @@
    "people": [
     {
      "who": "partner's mother",
-     "age": "older"
+     "age": "adult"
     },
     {
      "who": "partner's father",
-     "age": "older"
+     "age": "adult"
     },
     {
      "who": "grandmother",
-     "age": "older"
+     "age": "adult"
     }
    ],
    "how": "calls",
@@ -1061,11 +1062,11 @@
    "people": [
     {
      "who": "friend",
-     "age": "same"
+     "age": "adult"
     },
     {
      "who": "partner",
-     "age": "same"
+     "age": "adult"
     }
    ],
    "how": "visits",
@@ -1090,7 +1091,7 @@
    "people": [
     {
      "who": "my father",
-     "age": "older"
+     "age": "adult"
     }
    ],
    "purpose": "family"
@@ -1110,7 +1111,7 @@
    "people": [
     {
      "who": "partner's mother",
-     "age": "older"
+     "age": "adult"
     }
    ],
    "how": "calls",
@@ -1132,7 +1133,7 @@
    "people": [
     {
      "who": "friend",
-     "age": "older"
+     "age": "adult"
     }
    ],
    "how": "visits",
