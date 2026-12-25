@@ -16,6 +16,7 @@ play() { # phone, name, then settings for the app
   done
   [ -e "$D/finished" ] || sample NepaliBhasha 3 -file "$D/sample.txt" > /dev/null 2>&1 && head -90 "$D/sample.txt" 2> /dev/null | cut -c1-200 # where it hangs, if it does
   [ -e "$D/finished" ] && echo "PLAYED $N in $((SECONDS - FROM))" || { echo "NOT FINISHED $N"; ls -t ~/Library/Logs/DiagnosticReports/NepaliBhasha* 2>/dev/null | head -1 | xargs head -c 3000; }
+  cat "$D"/note-* 2> /dev/null && echo
   local OUT; OUT=$(.venv/bin/python ci/sheets.py "$D"); until mkdir pictures/lock 2> /dev/null; do sleep 1; done; echo "$OUT"; rmdir pictures/lock
 }
 RUNTIME=$(xcrun simctl list runtimes -j | python3 -c "import json,sys;print([r['identifier'] for r in json.load(sys.stdin)['runtimes'] if r['isAvailable'] and 'iOS' in r['identifier']][-1])")

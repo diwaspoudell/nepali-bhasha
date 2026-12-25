@@ -36,7 +36,7 @@ import SwiftUI
                 last = now; await rest(0.45)
                 switch p.panel {
                 case .choose(let o):
-                    await photo("\(me)-" + o[0].id); let ids = o.map(\.id)
+                    await photo("\(me)-" + o[0].id); if me == 1, o[0].id == "in" { await rest(2); await photo("1-in") }; let ids = o.map(\.id)
                     if ids.contains("lost") { p.press(kind == "slow" ? "lost" : "0") } else if kind == "muted", ids.contains("quiet") { p.press("quiet") } else { p.press(ids[0]) }
                 case .who: await photo("\(me)-who"); p.met(Relation(who: env["WHO"] ?? "my mother", word: env["WORD"] ?? "mami"))
                 case .camera: await rest(1); await photo("\(me)-camera"); p.press("none")
@@ -56,7 +56,7 @@ import SwiftUI
         while me == plays, !p.isOver { await rest(0.2) }
         await rest(0.8)
         guard me == plays else { return }
-        if me == 1 { await photo("noticed"); go("questions"); await rest(2); await photo("questions") }
+        if me == 1 { await photo("noticed"); let a = Date.now; go("questions"); await rest(2); tell("questions after \(Date.now.timeIntervalSince(a)) s, model \(String(describing: Asker.wait)), asks \(String(describing: store?.family.wish.open))"); await photo("questions"); await rest(3); await photo("questions") }
         go("home"); await rest(2.5); await photo("home")
         guard me < Int(env["SCENES"] ?? "3")!, let store else { return await pages() }
         go(store.family.standing.next()[0].id)
@@ -84,6 +84,8 @@ import SwiftUI
         number += 1; let n = "\(String(format: "%02d", number))-\(s)", f = folder.appending(path: "want-\(n)"); try? mine()?.write(to: folder.appending(path: "mine-\(n).jpg")); try? Data().write(to: f)
         for _ in 0..<600 where FileManager.default.fileExists(atPath: f.path) { await rest(0.1) }
     }
+    /// A line for whoever reads the log.
+    private static func tell(_ s: String) { try? Data(s.utf8).write(to: folder.appending(path: "note-\(number)")) }
     private static func rest(_ s: Double) async { try? await Task.sleep(for: .seconds(s)) }
 }
 #else
