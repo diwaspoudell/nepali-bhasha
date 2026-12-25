@@ -9,9 +9,9 @@ Keep this true at every push. Who, what, which branch, the very next step.
 | Who | What | Branch | Next step |
 | --- | --- | --- | --- |
 | Claude | The setup questions and the path as native screens | `new-start`, tried out on `course-core` | They build and open on an iOS 26 simulator (`App/Views/AboutYou.swift`, `go("new-...")`). Next: look at the pictures again: on 25 December the test showed the first question under later ones, because the page kept its state. Nothing leads to them yet |
-| Claude | One short break: `design/call`, idea in `design/short-break.md` | `new-start` | Playable: the first break and how day 2 opens. The owner looks at it before anything of it goes into the app |
-| Claude | Listening with AI4Bharat's Nepali model on the phone, and a study plan that uses what it heard. No screens change | `listening-model`, from `course-core` | The listener in `Core` (sound to numbers, then which line), tested against the model's own Python version. Then the model file in the app, then the plan |
-| Amuse | Jobs | A branch per job, `amuse/<job>` | Job 001 (`tools/check.mjs`) is reviewed and merged. New jobs come from the owner's private place for both agents, not from this repository |
+| Claude | The family call: `design/call`, idea and rules in `design/short-break.md` | `new-start` | Playable: call 1 and call 2, one right after the other or after a break. **Nothing goes by day** (owner, 25 December). The owner says how it feels before any of it goes into the app |
+| Claude, in a thread of its own | Listening with AI4Bharat's Nepali model on the phone, and a study plan that uses what it heard. See 7 below | `listening-model` | Written and tested in `Core`. Next: it builds and passes on a simulator, then someone reviews and merges it. `Family.swift` gained three lines there |
+| Amuse | Jobs | A branch per job, `amuse/<job>` | Job 001 (`tools/check.mjs`) is reviewed and merged. **All open work, ours and Amuse's, now starts and ends on the board in the owner's private place for both agents.** This table only says what is being touched here |
 
 ## What this is
 
@@ -62,7 +62,7 @@ freezes after the camera features. **The first goal is now everyday conversation
    - `node tools/export.mjs` hands the course, its voices and played examples to `Core` (`course.json`). `Course.swift` reads it,
      `Wish.swift` holds the setup rules and the path, and 36 tests pass. No screen uses them yet.
 4. **Short moments. Turned down by the owner on 25 December, so don't build on the feed.** What stays: the course, the setup, what is
-   remembered, the voices, the pictures, and at most four tries at a line per day with more help each time. The owner had asked for learning that is as easy to pick up in a small break as a short-video app. The mockup
+   remembered, the voices, the pictures, and at most four tries at a line with more help each time. Its day limit doesn't: nothing goes by day any more. The owner had asked for learning that is as easy to pick up in a small break as a short-video app. The mockup
    now opens on the next moment, and a swipe up brings another. Rules and reasons: `design/moments/README.md`. Screens:
    `design/mockup/family.js`. `node ci/moments.mjs some 375 667 x 0:200,1:40` plays it and takes pictures. **The app's home screen and
    the way one step leads to the next wait until the owner agrees to it.** What holds either way can be built: the setup, the path
@@ -84,6 +84,45 @@ freezes after the camera features. **The first goal is now everyday conversation
 6. **Only iPhones with Apple Intelligence**, the owner's rule of 25 December. No other way round for older phones, setup choices included. "Just
    start" stays, for people who have nothing to say yet. Where a phone has it switched off or is still loading it, show how to turn it
    on (`TurnOn` in `App/Views/AboutYou.swift`).
+7. **Listening with a real Nepali model, and what comes next from it.** Branch `listening-model`, not merged, no screen changed. The owner said yes
+   on 25 December to adding it and linking it to the study plan. An upload needs its own yes.
+   - **Listener.** AI4Bharat's Nepali model (MIT, 138 MB) runs on the phone. `Catching.swift` in `Core` prepares the sound, and works out
+     from the text alone which line it was. `Listener.swift` keeps the model, `Runtime.swift` calls ONNX Runtime. A new line needs no
+     recording. `Microphone.hear` uses it in the old lessons too, and compares stored voices only when the model can't open.
+   - **It doesn't judge pronunciation, and mustn't be used for it.** It took a line with one wrong sound as right 70 times in 79.
+   - Two people's spellings of one sound (short and long i and u, the three s, the nasal mark) count as the same, and every way of
+     cutting a line into the model's pieces counts. That took quiet recordings from 384 to 400 right of 400.
+   - **Numbers, from the Swift code itself**, people saying short Nepali phrases, ten lines to choose from:
+
+     | Recordings | Stored voices, as before | The model |
+     | --- | --- | --- |
+     | 200 in quiet | 179 right | 200 right |
+     | The same 200 with three voices behind | 84 right | 192 right |
+     | The same, and the right line isn't one of the ten | 92 wrong lines taken | 0 taken |
+     | 60 bits of everyday talk | 24 right | 56 right |
+     | 400 others, not used to set the limits, quiet and with voices behind | not run | 400 and 390 right, 0 and 3 wrong lines taken |
+     | 101 lines of the course by computer voices, all 133 to choose from | not run | 92 right. The misses are mostly single short words |
+
+     The phrases come from a public collection that the model may have learned from. The everyday talk doesn't. Nobody here is a
+     beginner or has an English accent.
+   - **What it remembers.** `Practice` in `Family`: each line that comes through, keeps being missed, or rests. Noise and doubt count
+     against nobody. A line missed in three sittings running rests, because it may be the ear and not the learner.
+   - **What comes next.** `Plan` lists the steps the course allows, in the course's own order. Apple's model picks one of them
+     (`Planner.swift`): it reads the learner's wants in English, gives back a step's name, and `Plan.step(named:)` looks it up. Anything else
+     gets the first step. It never sees or writes Nepali. **Nothing goes by day**: lines come back by sittings, and time only counts after a
+     break of a week or more. Two sittings of the same are never followed by a third.
+   - **To put it on a screen**: `store.family { $0.practice.begin() }`, then `await Planner().next(store.family)` gives the warm-up lines, the step and
+     `plan.reason(step, family)` to show. A step with `isChange` is asked about first. For each line, `await microphone.hear(line, among:
+     course.lines(upTo: unit, word))`, then `practice.heard(result, wanted: id, helped:)`. After a call, `practice.took(unit, helped:)`.
+   - **Files that aren't in the repository**: `ci/model.sh` fetches the model and ONNX Runtime when the project is made and checks their
+     hashes. **Keep ONNX Runtime at 1.28.0**: 1.30.0 and 1.32.0 for iPhones hold code that talks to a server, and the script stops a build with
+     such code. Microsoft's Swift package went offline in November 2026, so it comes from their NuGet package.
+   - Licences and thanks: `App/Resources/Listening/LICENSES.txt`. No screen shows them yet.
+   - **Not known**: speed, memory and heat on a real iPhone, a beginner's voice, and which step Apple's model picks. A name that was typed in Latin
+     letters is let through as any speech.
+   - **App Store**: Apple has no setting for "needs Apple Intelligence". The nearest is `iphone-performance-gaming-tier` in
+     `UIRequiredDeviceCapabilities`: iPhone 15 Pro level and up, made for games. It has to be in the first App Store version, because an
+     update may not ask for more. Not set.
 
 The small Nepali model (branch `small-model`) waits until the new course is agreed.
 
@@ -127,7 +166,7 @@ for a driver (when a line first needs one).
 
 - **Every check that needs no Mac**: `node tools/check.mjs` (setup and moments tests, syntax, JSON, public-repo scan).
 - **Core**, any system with Swift 6: `cd Core && swift test`.
-- **App**, a Mac with Xcode 27: `brew install xcodegen && xcodegen generate`, then build the scheme NepaliBhasha.
+- **App**, a Mac with Xcode 27: `bash ci/xcodegen.sh` (it also fetches the listening model), then build the scheme NepaliBhasha.
 - **The short break**: `node tools/call.mjs <folder>` puts the page together, `node ci/call.mjs first 393 750 <folder>` plays it (`first`,
   `lost`, `silent`, `queue`, `mixed`; add `"my father" slow` for another person and real speed).
 - **Mockup**: serve `design/mockup` and open `index.html`. `node ci/mockup.mjs quick 6 2 393 750 q` lets a pretend learner

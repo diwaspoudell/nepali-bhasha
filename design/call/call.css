@@ -40,9 +40,9 @@ h2{font-size:23px;line-height:1.2;letter-spacing:-.015em;text-wrap:balance}
 .big:active,.tile:active,.chip:active{opacity:.7}
 .beside{display:flex;gap:12px;align-items:center;text-align:left;width:100%;padding:9px 16px;border-radius:18px;background:rgba(255,243,230,.13);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
 .beside .ne{font-size:25px;line-height:1.3}.beside span{flex:1}.beside small{display:block;font-size:14px;opacity:.9}.beside svg{width:22px;height:22px;flex:none}
-/* Nepali letters hang from a line. It's still while they wait, and trembles with your voice */
-#line{height:34px;width:100%;display:block}
-.mine{min-height:46px;margin-top:-20px;text-align:center}
+/* The line under your answer. It's still while they wait, and trembles with your voice */
+#line{height:26px;width:100%;display:block}
+.mine{min-height:46px;margin-bottom:-6px;text-align:center}
 .tiles{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
 .tile{min-width:74px;min-height:58px;padding:4px 14px;border-radius:15px;background:rgba(255,243,230,.15);text-align:center;font-size:14px}
 .tile span{display:block;font:400 23px/1.35 var(--ne)}.tile[disabled]{opacity:.3}

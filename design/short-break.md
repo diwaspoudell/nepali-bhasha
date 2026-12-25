@@ -1,6 +1,6 @@
 # A short break with Nepali Teacher
 
-The owner has heard the idea. A first playable version is in `design/call`. 25 December 2026.
+The owner has heard the idea and played the first version, in `design/call`. 25 December 2026.
 
 ## The idea: the call comes round to you
 
@@ -55,28 +55,45 @@ this is the real relative. The unanswered question is never locked: whoever want
 ## What stays, and what is missing
 
 The course, the setup questions (asked after the first exchange, when they make sense), the voices, the pictures, what the app
-remembers, and at most four tries at a line per day. Each call can end on the next call's first question with lines the course has.
+remembers, and at most four tries at a line per call. Each call can end on the next call's first question with lines the course has.
 
 To research, with sources, before they're used: how an older relative says "pardon?" to someone younger, and one natural, warm
 reaction to a relative who's learning. Until then they simply repeat their line, more slowly.
 
+## Nothing goes by day
+
+The owner's rule of 25 December. The learner sets the pace: after a call the next one can start at once, or whenever they come back.
+Nothing waits for tomorrow, no wording counts days, and stopping is fine at the end of any call.
+
+Older lines still have to come back after a gap to stick, so that happens quietly:
+
+- A line comes back by **how many calls ago** it was last asked for and **how well it went**. Needed help: in the next call, with the
+  whisper there from the start. Went well: after one call, then two, four, and more, and bare.
+- **Time counts only after a break.** Whoever has been away for long gets the whisper back once. It's never a lock, a limit or a number
+  on the screen.
+- **Nobody gets stuck.** After four misses in one call the person beside them answers, and the call goes on. Every call holds something
+  new, also for someone who keeps missing old lines, and at most three old lines come along.
+- What this gives up: the research on spacing is about hours and days, not calls. Someone who takes ten calls in a row will feel
+  better than they will remember. The whisper after a break is what catches that.
+
 ## What gets built first
 
-Break 1 and how day 2 opens, both playable, for one woman and one man. Nothing else until the owner has played them.
+Call 1 and how call 2 opens, both playable, for one woman and one man. Nothing else until the owner has played them.
 
 ## Made on 25 December: `design/call`
 
 - After a first "Listen in", a learner who says it right is understood within about 14 seconds. What the call needs is said before it starts:
   one word, and nobody expects more.
 - The turn: the picture goes from the phone on the table to a face, the room falls silent, one low note, a short buzz, and they say
-  "हेलो?" to you. Your own word for them comes in on day 2, because a recording can't say a name.
+  "हेलो?" to you. Your own word for them comes in on call 2, because a recording can't say a name.
 - Help is a person beside you who whispers the line. Someone else's line gets an answer that fits it (a second hello, "all right", or
   "हेलो?" when nothing came through), and then they ask again, slower. After four misses the person beside you says it for you.
 - **On mute** is offered on the first screen and at any time: listen, or read, and put the answer together.
-- Day 2 has no whisper until you need one, answers yesterday's question, and ends on the next: खाना खायौ? leads to के खायौ?
+- Call 2 can start right after call 1. It has no whisper for a line that went well, has one from the start for a line that needed help or
+  after a long break, answers the open question, and ends on the next: खाना खायौ? leads to के खायौ?
 - Progress is what you did (three answers, two with nobody helping) and what you hear: the same opening again, with more words lit.
 - New recordings, computer-made: खाना खायौ?, के खायौ? and खाएँ। The mother's voice said the question flat, so its last word was raised by
   hand to sound like one. **A Nepali speaker has to judge that melody.**
-- The course teaches "are you well?" to ask back before food. Here food comes on day 2, because it answers the open question. If the owner
+- The course teaches "are you well?" to ask back before food. Here food comes on call 2, because it answers the open question. If the owner
   likes it, the course's order for call 1 and 2 needs a look.
 - Not used: "के भन्यौ?" as a relative's "pardon?" and any praise for speaking Nepali. Neither has a source yet.
