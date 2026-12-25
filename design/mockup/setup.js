@@ -6,6 +6,10 @@ const SETUP = (() => {
   const blank = () => ({ people: [], how: null, wants: null, date: null, knows: null, purpose: null, words: "", asked: [], unclear: 0 });
   const NOT_READY = { travel: "Travel", work: "Nepali for work", "reading or study": "Reading and study" };
 
+  // words that have to be in an answer before the app believes that it named someone: the model on the iPhone may not invent a relative
+  const MA = "mothers?|mo+m\\w*|mum\\w*|mama|ma|mil|aama|sasu|parents?|folks|family|in[ -]?laws?", PA = "fathers?|dad\\w*|papa|pa|fil|buba|sasura|parents?|folks|family|in[ -]?laws?", SIB = "(?:half |step)?(?:brothers?|sisters?|siblings?|cousins?)(?:[ -]in[ -]law)?|bro|sis|dai|didi|bhai|bahini";
+  const CLUES = { "partner's mother": MA, "my mother": MA, "partner's father": PA, "my father": PA, grandmother: "gran\\w*|nan+[ay]?|hajur ?aama|bajai|boju", grandfather: "gran\\w*|gramps|hajur ?buba|baje", aunt: "aunt\\w*|kaki|phupu|maiju", uncle: "uncles?|kaka|mama", "older sibling or cousin": SIB, "sibling or cousin my age": SIB, "younger relative": SIB + "|nephews?|nieces?", child: "sons?|daughters?|kids?|child\\w*|bab(?:y|ies)|toddlers?|grand\\w*|boys?|girls?|nephews?|nieces?", partner: "partner|husband|hubby|wife|girlfriend|boyfriend|fianc\\w*|spouse", friend: "\\w*friends?|mates?|\\w*mates?|neighbou?rs?|colleagues?|co-?workers?|guys?", "someone else": "family|relatives?|folks|adults?|kids?|child\\w*|grown\\w*|elder\\w*|older" };
+
   /* ---- the rules, the same as path.py in the course folder. A test compares every combination ---- */
   const CORE = [1, 2, 3, 4], TOPICS = { "everyone at home": 5, "showing my life": 6, "food and cooking": 7, "their week and mine": 8, "health and feelings": 9, children: 10, "visits and plans": 11 }, REST = [5, 6, 7, 8, 9, 10, 11], uniq = a => [...new Set(a)];
   function path({ purpose = "family", first = "adult", how = "calls", wants = [], weeks = null, knows = "nothing", say = "not sure" } = {}) {
@@ -65,6 +69,6 @@ const SETUP = (() => {
     for (const k of ORDER.slice(1)) if ((k != "how" || a.people.length) && open[k](a) && !times(k)) return { field: k }; return null; // with nobody named, how they talk has no answer
   }
   const ask = (q, a) => q.vague ? F[q.field].if_vague : q.field == "purpose" ? "What would you like Nepali for?" : F[q.field].ask;
-  return { F, AGE, ageOf, blank, path, answers, understand, next, ask, weeksTo, NOT_READY, TOPICS };
+  return { F, AGE, CLUES, ageOf, blank, path, answers, understand, next, ask, weeksTo, NOT_READY, TOPICS };
 })();
 if (typeof module != "undefined") module.exports = SETUP;
