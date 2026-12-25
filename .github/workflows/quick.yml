@@ -1,10 +1,10 @@
 # Does the app still build, and do its tests pass? On an older Mac with Xcode 26, because those start at once. Then pictures
 # of the new start.
-# The real check is the App workflow, with Xcode 27.
+# It runs for every branch that changes the app, whoever pushes it. Before an upload the App workflow, with Xcode 27, checks it once more.
 name: Quick build
 on:
   push:
-    branches: [course-core, listening-model]
+    branches-ignore: [main, ios-app] # ios-app has the App workflow
     paths: [App/**, Widget/**, Shared/**, Tests/**, Core/Sources/**, project.yml, ci/model.sh, ci/xcodegen.sh, .github/workflows/quick.yml]
   workflow_dispatch:
 permissions:

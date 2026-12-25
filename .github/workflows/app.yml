@@ -1,7 +1,7 @@
 name: App
 on:
   push:
-    branches: [ios-app, new-start]
+    branches: [ios-app]
     paths: [App/**, Widget/**, Shared/**, Tests/**, Core/Sources/**, project.yml, ci/pictures.sh, ci/sheets.py, ci/archive.sh, ci/xcodegen.sh, .github/workflows/app.yml]
   workflow_dispatch:
     inputs:
