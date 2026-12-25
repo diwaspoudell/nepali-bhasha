@@ -1,6 +1,6 @@
 # TestFlight
 
-Nothing has been uploaded. The workflow **TestFlight** does it, for the owner's own testers only, and only when the owner
+The workflow **TestFlight** uploads a build, for the owner's own testers only, and only when the owner
 starts it by hand. Builds are marked "TestFlight Internal Only", so they can't reach outside testers or the App Store.
 
 ## What the owner has to supply, once
@@ -39,6 +39,9 @@ Xcode 27 signs it with a certificate that Apple keeps in your account. If Apple 
 makes a certificate and two profiles for that one upload, and removes them again.
 After the upload it waits until Apple has processed the build.
 
+The build uses Xcode 27 and the iOS 27 kit, which Apple asks for from April 2027. The app still runs on iOS 26: the archive
+step stops if either is not so.
+
 Never put any of these in a file, an issue or a chat.
 
 ## Uploading
@@ -48,7 +51,7 @@ to the internal group, and the iPhone gets it. A build works for 90 days.
 
 ## Without any keys
 
-On a Mac with Xcode 26 the owner can skip steps 6, 8 and 9: run `xcodegen generate`, open the project, choose their team, and
+On a Mac with Xcode 27 the owner can skip steps 6, 8 and 9: run `xcodegen generate`, open the project, choose their team, and
 use Product > Archive > Distribute App > TestFlight Internal Only. To only try it, plug in the iPhone and press Run, which
 needs none of the steps in App Store Connect.
 
@@ -61,4 +64,5 @@ needs none of the steps in App Store Connect.
 
 ## What has been tried
 
-The release build and its archive run in the App workflow, without an account. Signing and uploading have never been run.
+One build reached the owner's own TestFlight on 25 December 2026, made with the iOS 26 kit and signed by Xcode 27 with Apple's
+cloud certificate. `HANDOFF.md` says which builds came after it. `own_certificate` has never been used: ask the owner first.

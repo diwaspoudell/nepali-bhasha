@@ -15,7 +15,7 @@ concurrency:
 jobs:
   build: # the version that the App workflow has checked on simulators, made with the same Xcode and without any keys
     if: github.repository == 'diwaspoudell/nepali-bhasha' && github.ref == 'refs/heads/ios-app' && github.actor == github.repository_owner && github.triggering_actor == github.repository_owner && !inputs.check
-    runs-on: macos-26-intel
+    runs-on: xcode-27
     timeout-minutes: 40
     steps:
       - name: Get exactly this commit
@@ -24,7 +24,7 @@ jobs:
           git fetch -q --depth 1 origin "$GITHUB_SHA" && git checkout -q FETCH_HEAD && git log -1 --format='%h %s'
       - name: Build it, without any keys
         run: |
-          sudo xcode-select -s "$(ls -d /Applications/Xcode_26*.app | grep -v -i beta | sort -V | tail -1)"
+          sudo xcode-select -s "$(ls -d /Applications/Xcode_27*.app | grep -viE 'beta|candidate' | sort -V | tail -1)"
           bash ci/archive.sh "$RUNNER_TEMP/app.xcarchive" "$GITHUB_RUN_NUMBER"
           ditto -c -k --keepParent "$RUNNER_TEMP/app.xcarchive" "$RUNNER_TEMP/app.zip"
       - uses: actions/upload-artifact@v4 # holds nothing that isn't in this public repo

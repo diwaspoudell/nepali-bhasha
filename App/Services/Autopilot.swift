@@ -82,11 +82,17 @@ import SwiftUI
         default: q.options[0].id
         }
     }
+    /// The app's own drawing of its window, for a Mac whose simulator can't be photographed from outside.
+    private static func mine() -> Data? {
+        guard let w = UIApplication.shared.connectedScenes.compactMap({ ($0 as? UIWindowScene)?.keyWindow }).first else { return nil }
+        let f = UIGraphicsImageRendererFormat(); f.scale = 1
+        return UIGraphicsImageRenderer(bounds: w.bounds, format: f).jpegData(withCompressionQuality: 0.8) { _ in w.drawHierarchy(in: w.bounds, afterScreenUpdates: false) }
+    }
     private static var folder: URL { URL(filePath: env["SHOTS"] ?? NSTemporaryDirectory(), directoryHint: .isDirectory) }
     private static func photo(_ s: String) async {
         times[s, default: 0] += 1 // each kind of screen a few times is enough
         guard env["SHOTS"] != nil, times[s]! < 4, number < Int(env["MOST"] ?? "30")! || ["after", "home", "yours", "lens", "rehearse"].contains(s) else { return }
-        number += 1; let f = folder.appending(path: "want-\(String(format: "%02d", number))-\(s)"); try? Data().write(to: f)
+        number += 1; let n = "\(String(format: "%02d", number))-\(s)", f = folder.appending(path: "want-\(n)"); try? mine()?.write(to: folder.appending(path: "mine-\(n).jpg")); try? Data().write(to: f)
         for _ in 0..<600 where FileManager.default.fileExists(atPath: f.path) { await rest(0.1) }
     }
     private static func rest(_ s: Double) async { try? await Task.sleep(for: .seconds(s)) }

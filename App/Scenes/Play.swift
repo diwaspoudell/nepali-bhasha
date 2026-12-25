@@ -110,10 +110,10 @@ import SwiftUI
     /// The scene moves somewhere else: into the car, through the door.
     func move(to p: Place) { whereNow = { p }; caption = nil; resting = p.resting; reel.cut(to: p) }
     func leave() { fail?(); ears.stop(); Player.shared.stop() }
-    func hearCaption() { if let c = caption { Task { talking = role != .you; for l in c.lines { await Player.shared.say(l.ne, as: role, slowly: true, voicePitch: voicePitch()) }; talking = false } } }
+    func hearCaption(slowly: Bool = false) { if let c = caption { Task { talking = role != .you; for l in c.lines { await Player.shared.say(l.ne, as: role, slowly: slowly, voicePitch: voicePitch()) }; talking = false } } }
     func openCaption() { caption?.isOpen = true }
 
-    func hear(_ m: Making) { if !m.prompt.isNew { m.helped = true }; Task { await say(m.prompt.line.ne, slowly: m.helped || m.prompt.isNew) } }
+    func hear(_ m: Making, slowly: Bool = false) { if !m.prompt.isNew { m.helped = true }; Task { await say(m.prompt.line.ne, slowly: slowly) } }
     func place(_ i: Int, _ m: Making) {
         guard !m.isDone, !m.isBusy, !m.used.contains(i), let next = m.next else { return }
         if m.order[i][0] == next[0] {

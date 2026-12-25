@@ -1,0 +1,9 @@
+// Brings the course into the mockup: node tools/course.mjs [folder with curriculum.json and setup.json]
+// The course is written and checked elsewhere. This only carries it over, so run it again whenever it changes.
+import fs from "fs"; import path from "path"; import { fileURLToPath } from "url";
+const from = process.argv[2] || process.env.COURSE || "/mnt/project-files/nepali-coach/curriculum", to = path.join(path.dirname(fileURLToPath(import.meta.url)), "../design/mockup/course.js");
+const c = JSON.parse(fs.readFileSync(path.join(from, "curriculum.json"))), s = JSON.parse(fs.readFileSync(path.join(from, "setup.json")));
+const line = x => ({ id: x.id, ne: x.ne, ro: x.ro, en: x.en, kind: x.kind, who: x.who }), lines = a => (a || []).map(line);
+const units = c.units.map(u => ({ n: u.n, stage: u.stage, title: u.title, can: u.can_do, where: u.situation, say: lines(u.say), hear: lines(u.hear), grammar: u.grammar, sound: u.sound, call: lines(u.call), warm: lines(u.warm_up), again: lines(u.second_call), change: u.call_again, check: u.check, letters: u.letters }));
+const out = { version: c.version, checked: c.checked_by_native_speaker, steps: c.sittings.map(x => ({ step: x.step, what: x.what, mode: x.mode })), stages: c.stages, rules: { new: c.rules.new_per_sitting, recall: c.rules.recall.good_recalls_per_sitting, gaps: c.rules.recall.gaps_days }, units, visits: c.visits.map(v => ({ id: v.id, title: v.title, why: v.why })), setup: { opening: s.opening_line, fields: s.fields, stop: s.stop_when } };
+fs.writeFileSync(to, "// Made by tools/course.mjs from the course file. Don't edit it here. No native speaker has checked these lines.\nconst COURSE = " + JSON.stringify(out) + ";\n"); console.log(units.length, "units,", units.reduce((n, u) => n + u.say.length, 0), "lines to say, version", c.version);

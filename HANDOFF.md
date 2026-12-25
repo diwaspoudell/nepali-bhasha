@@ -27,17 +27,28 @@ Branches: `ios-app` has everything. `main` has only the README and these notes. 
 The owner tried build 15 and said that the flow feels random, that landing in Kathmandu is the wrong start, and that the app
 freezes after the camera features. **The first goal is now everyday conversation with relatives and family.**
 
-1. **The freeze.** Fixed on this branch, for a build that holds nothing else new. The likely cause, read from the code and not
+1. **The freeze.** Fixed, and in build 17 on the owner's TestFlight since 25 December, with nothing else new in it. Not yet confirmed
+   on an iPhone. The likely cause, read from the code and not
    seen happening: the camera started and stopped on the queue that also received its pictures, while the main thread set up the
    session, its preview and the sound. Now `CameraRig` does all of it on its own queue, pictures arrive on another,
    `Camera` works towards the page's last wish one step at a time, `Audio` moves sound changes off the main thread, and
    `Microphone.listen` always comes back. Tests cover starts and stops that overlap. A simulator has no camera, so only a real
    iPhone can show that the freeze is gone.
-2. **Xcode 27**, on the branch `ios-27`: Apple wants the iOS 27 kit from April 2027. The app keeps running on iOS 26. Every screen
-   is checked on both before a build made that way goes out.
-3. **A new course in the mockup**, on that branch too: a path made from what the learner says they want, starting with one short
-   family call that grows. The course is written from teaching research, outside this repo for now. No change to the lessons
-   in `App` or `Core` before the owner agrees to the mockup. The taxi moves to a later course.
+2. **Xcode 27.** Merged. Apple wants the iOS 27 kit from April 2027, and the app keeps running on iOS 26. Tests pass, and every
+   screen was looked at on iOS 26 (iPhone 17, a small one, very large text) and on iOS 27 (iPhone 18 Pro, very large text, and the
+   folding iPhone Duo, where the tabs sit down the right side). It also holds clearer voices, how each spoken line sounds, and a
+   slow replay. **Not uploaded yet:** the owner is asked first. Small thing left: with very large text and no camera, the title in
+   Rehearse is cut off.
+3. **A new course in the mockup**, at the owner's link. No change to the lessons in `App` or `Core` before the owner agrees to it.
+   The taxi moves to a later course.
+   - `design/mockup/course.js` is made by `node tools/course.mjs <folder>` from the course files (12 calls, researched, not
+     checked by a native speaker). Never edit lines in it by hand.
+   - `design/mockup/setup.js`: the questions, a word matcher that stands in for Apple's on-device model, and the rules that order
+     the path. `node design/setup/test.mjs` tries every set of answers and 48 invented conversations (`design/setup/samples.json`),
+     which are also meant for testing Apple's model later.
+   - `design/mockup/family.js`: first open, the questions typed or tapped, what it understood, the path, and the six steps of a call.
+     Only call 1 plays. `node ci/family.mjs some 375 667 x 40` plays it from first open and takes pictures.
+   - Still open: pictures of the relatives on the call, and voices for the new lines, once those lines are final.
 
 The small Nepali model (branch `small-model`) waits until the new course is agreed.
 
@@ -80,7 +91,7 @@ for a driver (when a line first needs one).
 ## Build and test
 
 - **Core**, any system with Swift 6: `cd Core && swift test`.
-- **App**, a Mac with Xcode 26: `brew install xcodegen && xcodegen generate`, then build the scheme NepaliBhasha.
+- **App**, a Mac with Xcode 27: `brew install xcodegen && xcodegen generate`, then build the scheme NepaliBhasha.
 - **Mockup**: serve `design/mockup` and open `index.html`. `node ci/mockup.mjs quick 6 2 393 750 q` lets a pretend learner
   play it in Chrome (`npm i --no-save puppeteer-core@24`, path in `CHROME`). `tools/look` has two scripts for looking at
   one person up close and at real-time motion.
@@ -132,7 +143,8 @@ The owner chose on 25 December to try a small model on the iPhone, once the firs
 
 ## Waiting on the owner
 
-- Trying build 15 on a real iPhone: it went to TestFlight on 25 December, for the owner alone (internal group "Owner").
+- Trying builds 15 and 17 on a real iPhone: both are on TestFlight for the owner alone (internal group "Owner"). 17 holds the camera fix.
+- If an upload waits long for a Mac while later jobs get one, it's stuck: cancel the run and re-run its failed jobs.
   Uploading again: start the workflow **TestFlight** on `ios-app` from the owner's account; tick `check` to only ask Apple whether the
   setup is right. It's for the owner alone; other testers, a public link or the App Store need their yes first.
   Xcode 26's automatic signing answers 401 to the key and Xcode 27's doesn't, so the upload runs on GitHub's `xcode-27` Mac. Those

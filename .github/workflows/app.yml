@@ -11,8 +11,45 @@ permissions:
 concurrency:
   group: app-${{ github.ref }}
   cancel-in-progress: true
+# Made with Xcode 27 and its iOS 27 kit, which Apple asks for from April 2027. The same app then plays on iOS 27, on the Mac
+# that made it, and on iOS 26, the oldest it runs on, on other Macs.
 jobs:
-  test:
+  make:
+    runs-on: xcode-27 # GitHub gives up if none is free within 15 minutes; run it again then
+    timeout-minutes: 58
+    outputs: { app: "${{ steps.app.outcome }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - name: Make the project
+        run: |
+          sudo xcode-select -s "$(ls -d /Applications/Xcode_27*.app | grep -viE 'beta|candidate' | sort -V | tail -1)"; xcodebuild -version
+          bash ci/xcodegen.sh
+      - name: Build
+        run: |
+          set -o pipefail
+          xcodebuild build-for-testing -project NepaliBhasha.xcodeproj -scheme NepaliBhasha -destination 'generic/platform=iOS Simulator' -derivedDataPath build ARCHS='arm64 x86_64' ONLY_ACTIVE_ARCH=NO CODE_SIGNING_ALLOWED=NO > build.log 2>&1 || { grep -E 'error|warning: unre' build.log | grep -v '^    ' | sed 's|.*/nepali-bhasha/||' | sort -u | head -60 | tee errors; echo "::error::$(paste -sd '~' errors | head -c 7000)"; exit 1; }
+          grep -E 'warning:' build.log | grep -v -i metadata | sort -u | head -20 || true
+          A=$(find build -name NepaliBhasha.app -path '*simulator*' | head -1); lipo -archs "$A/NepaliBhasha"; ditto -c -k --keepParent "$A" app.zip
+      - id: app
+        uses: actions/upload-artifact@v4 # holds nothing that isn't in this public repo
+        with: { name: app, path: app.zip, retention-days: 1 }
+      - name: Start an iPhone
+        run: |
+          UDID=$(xcrun simctl list devices available -j | python3 -c "import json,sys;d=json.load(sys.stdin)['devices'];print([x['udid'] for k in sorted(d) if 'iOS-27' in k for x in d[k] if x['name'].startswith('iPhone 1') and 'Max' not in x['name']][-1])")
+          echo "UDID=$UDID" >> "$GITHUB_ENV"
+          xcrun simctl boot "$UDID"; xcrun simctl bootstatus "$UDID" > /dev/null; xcrun simctl list devices booted
+      - name: Tests
+        run: |
+          set -o pipefail
+          xcodebuild test-without-building -project NepaliBhasha.xcodeproj -scheme NepaliBhasha -destination "id=$UDID" -derivedDataPath build > test.log 2>&1; S=$?
+          grep -aE "✘|✔|Test run with|error:|Fatal" test.log | sort -u | head -90; exit $S
+      - name: Pictures on iOS 27
+        if: ${{ !cancelled() && env.UDID }}
+        timeout-minutes: 32
+        run: for P in taxi pages; do PLAY=$P bash ci/pictures.sh "$(find build -name NepaliBhasha.app -path '*simulator*' | head -1)"; done
+  play:
+    needs: make
+    if: ${{ !cancelled() && needs.make.outputs.app == 'success' }}
     strategy:
       fail-fast: false
       matrix:
@@ -21,36 +58,23 @@ jobs:
     timeout-minutes: 58
     steps:
       - uses: actions/checkout@v4
-      - name: Make the project
-        run: |
-          sudo xcode-select -s "$(ls -d /Applications/Xcode_26*.app | grep -v -i beta | sort -V | tail -1)"; xcodebuild -version
-          bash ci/xcodegen.sh
-      - name: Build
-        run: |
-          set -o pipefail
-          xcodebuild build-for-testing -project NepaliBhasha.xcodeproj -scheme NepaliBhasha -destination 'generic/platform=iOS Simulator' -derivedDataPath build ARCHS=$(uname -m) CODE_SIGNING_ALLOWED=NO > build.log 2>&1 || { grep -E 'error|warning: unre' build.log | grep -v '^    ' | sed 's|.*/nepali-bhasha/||' | sort -u | head -60 | tee errors; echo "::error::$(paste -sd '~' errors | head -c 7000)"; exit 1; }
-          grep -E 'warning:' build.log | grep -v -i metadata | sort -u | head -20 || true
+      - uses: actions/download-artifact@v4
+        with: { name: app }
       - name: Start an iPhone
         run: |
-          UDID=$(xcrun simctl list devices available -j | python3 -c "import json,sys;d=json.load(sys.stdin)['devices'];print([x['udid'] for k in sorted(d) if 'iOS' in k for x in d[k] if x['name'].startswith('iPhone 17')][-1])")
+          sudo xcode-select -s "$(ls -d /Applications/Xcode_26*.app | grep -v -i beta | sort -V | tail -1)"; ditto -x -k app.zip made
+          UDID=$(xcrun simctl list devices available -j | python3 -c "import json,sys;d=json.load(sys.stdin)['devices'];print([x['udid'] for k in sorted(d) if 'iOS-26' in k for x in d[k] if x['name'].startswith('iPhone 17')][-1])")
           echo "UDID=$UDID" >> "$GITHUB_ENV"
           xcrun simctl boot "$UDID"; xcrun simctl bootstatus "$UDID" > /dev/null
-      - name: Tests
-        if: matrix.play == 'taxi'
-        run: |
-          set -o pipefail
-          xcodebuild test-without-building -project NepaliBhasha.xcodeproj -scheme NepaliBhasha -destination "id=$UDID" -derivedDataPath build ARCHS=$(uname -m) > test.log 2>&1; S=$?
-          grep -aE "✘|✔|Test run with|error:|Fatal" test.log | sort -u | head -90; exit $S
-      - name: Pictures
-        if: ${{ !cancelled() && env.UDID }}
+      - name: Pictures on iOS 26
         env: { PLAY: "${{ matrix.play }}" }
-        timeout-minutes: 32
-        run: bash ci/pictures.sh "$(find build -name NepaliBhasha.app -path '*simulator*' | head -1)"
-  release: # the build that TestFlight would get, made without an account and thrown away
-    runs-on: macos-26-intel
+        timeout-minutes: 45
+        run: bash ci/pictures.sh made/NepaliBhasha.app
+  release: # the version for a real iPhone, as TestFlight gets it, without anything that could sign or upload it
+    runs-on: xcode-27
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
       - run: |
-          sudo xcode-select -s "$(ls -d /Applications/Xcode_26*.app | grep -v -i beta | sort -V | tail -1)"
+          sudo xcode-select -s "$(ls -d /Applications/Xcode_27*.app | grep -viE 'beta|candidate' | sort -V | tail -1)"
           set -o pipefail; bash ci/archive.sh "$RUNNER_TEMP/app.xcarchive" 1 | tee said || { echo "::error::$(paste -sd '~' said | head -c 6000)"; exit 1; }

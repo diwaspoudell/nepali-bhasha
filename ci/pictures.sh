@@ -10,13 +10,15 @@ play() { # phone, name, then settings for the app
   say "$N: installing"; sim 40 uninstall "$U" $ID; sim 150 install "$U" "$APP" || { say "$N: not installed, once more"; sleep 20; sim 240 install "$U" "$APP"; } || { echo "NOT FINISHED $N: not installed"; return; }
   env $(printf 'SIMCTL_CHILD_%s ' "$@") SIMCTL_CHILD_SHOTS="$D" perl -e 'alarm 120; exec @ARGV' xcrun simctl launch "$U" $ID || say "$N: not launched"; say "$N: playing"
   local END=$((SECONDS + ${LONG:-850})); while [ $SECONDS -lt $END ] && [ ! -e "$D/finished" ]; do
-    for W in "$D"/want-*; do [ -e "$W" ] || continue; sim 15 io "$U" screenshot --type=jpeg "$D/$(basename "$W" | cut -c6-).jpg" > /dev/null 2>&1 || say "$N: no picture of $W"; rm -f "$W"; done; sleep 0.1
+    for W in "$D"/want-*; do [ -e "$W" ] || continue; local P; P=$(basename "$W" | cut -c6-)
+      [ -z "$BLIND" ] && sim 15 io "$U" screenshot --type=jpeg ${SCREEN:-} "$D/$P.jpg" > shot.log 2>&1 || { [ -n "$BLIND" ] || { BLIND=1; say "no pictures from outside, so the app draws its own: $(tail -3 shot.log)"; }; mv "$D/mine-$P.jpg" "$D/$P.jpg" || say "$N: no picture of $P"; }
+      rm -f "$D/mine-$P.jpg" "$W"; done; sleep 0.1
   done
   [ -e "$D/finished" ] || sample NepaliBhasha 3 -file "$D/sample.txt" > /dev/null 2>&1 && head -90 "$D/sample.txt" 2> /dev/null | cut -c1-200 # where it hangs, if it does
   [ -e "$D/finished" ] && echo "PLAYED $N in $((SECONDS - FROM))" || { echo "NOT FINISHED $N"; ls -t ~/Library/Logs/DiagnosticReports/NepaliBhasha* 2>/dev/null | head -1 | xargs head -c 3000; }
   local OUT; OUT=$(.venv/bin/python ci/sheets.py "$D"); until mkdir pictures/lock 2> /dev/null; do sleep 1; done; echo "$OUT"; rmdir pictures/lock
 }
-RUNTIME=$(xcrun simctl list runtimes -j | python3 -c "import json,sys;print([r['identifier'] for r in json.load(sys.stdin)['runtimes'] if r['isAvailable'] and 'iOS-26' in r['identifier']][-1])")
+RUNTIME=$(xcrun simctl list runtimes -j | python3 -c "import json,sys;print([r['identifier'] for r in json.load(sys.stdin)['runtimes'] if r['isAvailable'] and 'iOS' in r['identifier']][-1])")
 small() { local U; xcrun simctl shutdown "$UDID"; U=$(xcrun simctl create small "iPhone SE (3rd generation)" "$RUNTIME") || return; sim 60 boot "$U"; sim 300 bootstatus "$U" > /dev/null; sleep 25; say "small phone ready"; play "$U" slow BOT=slow SCENE=taxi; home small "$U"; }
 # the home screen after leaving the app, to see its name under the icon
 home() { local D=pictures/home-$1; mkdir -p "$D"; sim 40 launch "$2" com.apple.springboard; sleep 6; sim 40 io "$2" screenshot --type=jpeg "$D/01-icon.jpg" || say "no home screen"; .venv/bin/python ci/sheets.py "$D"; }

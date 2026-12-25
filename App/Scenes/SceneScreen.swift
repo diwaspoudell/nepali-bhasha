@@ -70,7 +70,7 @@ private struct Bottom: View {
     }
     private var inside: some View {
         VStack(alignment: .leading, spacing: 0) {
-            if let c = play.caption { CaptionView(play: play, caption: c, short: short).padding(.bottom, short ? 6 : 12) }
+            if let c = play.caption { CaptionView(play: play, caption: c, short: short).dynamicTypeSize(...DynamicTypeSize.xxxLarge).padding(.bottom, short ? 6 : 12) }
             PanelView(play: play, short: short)
         }.frame(maxWidth: .infinity, alignment: .leading).padding(.horizontal, 22).padding(.bottom, 12)
     }
@@ -82,8 +82,12 @@ private struct CaptionView: View {
         VStack(alignment: .leading, spacing: 0) {
             HStack(alignment: .bottom, spacing: 6) {
                 line.font(.nepali(short ? 24 : 28)).fixedSize(horizontal: false, vertical: true).frame(maxWidth: .infinity, alignment: .leading)
-                Button { play.hearCaption() } label: { Image(systemName: "speaker.wave.2").frame(width: 44, height: 44) }.accessibilityLabel("Hear it again").padding(.trailing, -10)
+                HStack(spacing: 0) {
+                    Button { play.hearCaption() } label: { Image(systemName: "speaker.wave.2").frame(width: 44, height: 44) }.accessibilityLabel("Hear it again")
+                    Button { play.hearCaption(slowly: true) } label: { Image(systemName: "tortoise").frame(width: 44, height: 44) }.accessibilityLabel("Hear it slowly")
+                }.padding(.trailing, -10)
             }
+            if play.showsRoman, !shown.isEmpty { Text(shown.map(\.ro).joined(separator: " ")).font(short ? .subheadline : .callout).opacity(0.9).fixedSize(horizontal: false, vertical: true) } // how it sounds, for eyes that can't read the letters yet
             if caption.isKnown, !caption.isOpen, !caption.hidesLast {
                 Button("What did \(play.role == .mother ? "she" : play.role == .driver ? "he" : "they") say?") { play.openCaption() }.font(.subheadline).underline().frame(minHeight: 32)
             } else { let e = english; if !e.isEmpty { Text(e).font(.callout).opacity(0.86) } }
@@ -187,11 +191,14 @@ private struct MakingView: View {
                 LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 8), count: c), spacing: 8) { tiles }
             } else { TileRows { tiles } }
             HStack {
-                if play.aloud(p.line.ne) != nil { Button { play.hear(m) } label: { Label("Hear it", systemImage: "speaker.wave.2") } }
+                if play.aloud(p.line.ne) != nil { if type.isAccessibilitySize { hearing.labelStyle(.iconOnly) } else { hearing } } // very large text leaves no room for the words
                 Spacer()
                 if play.ears.state != .off, p.canBeSpoken { Button { m.isBuilding.toggle(); play.prefersBuilding = m.isBuilding } label: { if m.isBuilding { Label("Say it instead", systemImage: "mic") } else { Text("Build it instead") } } }
-            }.font(.callout).minimumScaleFactor(0.7).frame(minHeight: 44).opacity(0.92)
+            }.font(.callout).lineLimit(1).minimumScaleFactor(0.6).frame(minHeight: 44).opacity(0.92)
         }
+    }
+    private var hearing: some View {
+        HStack(spacing: 18) { Button { play.hear(m) } label: { Label("Hear it", systemImage: "speaker.wave.2").frame(minHeight: 44) }; Button { play.hear(m, slowly: true) } label: { Label("Slower", systemImage: "tortoise").frame(minHeight: 44) } }
     }
     private var tiles: some View {
         ForEach(m.order.indices, id: \.self) { i in

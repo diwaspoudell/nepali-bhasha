@@ -10,4 +10,6 @@ codesign -d --entitlements - "$A" 2> /dev/null | grep -q group.com.diwaspoudel.n
 for P in "$A" "$A/PlugIns/NepaliWidgets.appex"; do # an app that says it runs on iPads has to turn every way, and Apple refuses it otherwise
   [ "$(plutil -extract UIDeviceFamily json -o - "$P/Info.plist")" = "[1]" ] || { echo "$P isn't for iPhone only"; exit 1; }
 done
-echo "Archived build $2, $(du -sh "$A" | cut -f1)"
+S=$(plutil -extract DTSDKName raw -o - "$A/Info.plist"); case "$S" in iphoneos27*) ;; *) echo "made with $S, and Apple asks for the iOS 27 kit"; exit 1;; esac
+[ "$(plutil -extract MinimumOSVersion raw -o - "$A/Info.plist")" = 26.0 ] || { echo "it no longer runs on iOS 26"; exit 1; }
+echo "Archived with $S, build $2, $(du -sh "$A" | cut -f1)"
