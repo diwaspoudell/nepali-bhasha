@@ -8,9 +8,9 @@ Keep this true at every push. Who, what, which branch, the very next step.
 
 | Who | What | Branch | Next step |
 | --- | --- | --- | --- |
-| Claude | The setup questions, read by Apple's model, and a test page for them | `new-start`, tried out on `course-core` | Get `App/Services/Asker.swift` and `App/Views/Trial.swift` to build on a Mac (the `App` workflow on `course-core`). They've never been compiled for iOS. The setup screens, the page of what was understood and the path are written too (`App/Views/AboutYou.swift`), and only a test run opens them |
-| Claude | How a short break feels, thought through on paper first. **The owner turned the swipe version down on 25 December**: a video feed with lessons put into it isn't a design for learning | `new-start` | The page is written: `design/short-break.md`, not agreed yet. Then one playable exchange in the mockup, and how day 2 opens. Don't polish or port the feed |
-| Amuse | The probe: what Nepali iOS offers | `new-start` | Its `App` run waits for a Mac. Whoever sees the answers writes them under "Probe" below and deletes the test |
+| Claude | The setup questions and the path as native screens | `new-start`, tried out on `course-core` | They build and open on an iOS 26 simulator (`App/Views/AboutYou.swift`, `go("new-...")`). Next: look at every picture, then drop the way around Apple's model (see below). Nothing leads to them yet |
+| Claude | One short break: `design/call`, idea in `design/short-break.md` | `new-start` | Playable: the first break and how day 2 opens. The owner looks at it before anything of it goes into the app |
+| Another Claude thread | A Nepali listening model from AI4Bharat, on the phone | its own branch | Leave `Listening.swift` and `Ear.swift` alone until that branch is reviewed and merged |
 | Amuse | Jobs | A branch per job, `amuse/<job>` | Job 001 (`tools/check.mjs`) is reviewed and merged. New jobs come from the owner's private place for both agents, not from this repository |
 
 ## What this is
@@ -77,10 +77,13 @@ freezes after the camera features. **The first goal is now everyday conversation
      design/moments/test.mjs` lets 1,098 pretend learners swipe, and every day has to end.
    - Pictures change from moment to moment (`SHOTS` in `family.js`, pictures in `shots.js`), always the same two people or the
      learner's own side of the call.
-5. **Probe.** Amuse added `Tests/NepaliProbeTests.swift`, which fails on purpose to print what Nepali iOS offers an app
-   (voice, speech, Foundation Models, Translation), and lets the `App` workflow run on `new-start`. Write its answers here, then
-   delete the test. `App` run 45 (commit `09ac42d`) never ran it: no Mac runner was free within 15 minutes, so both jobs were
-   dropped and the run ended as a failure with no answers. It is being run again; the answers are still owed here.
+5. **What Nepali iOS offers an app**, from Amuse's probe, run on an iPhone simulator with iOS 26 on 25 December: no Nepali voice and no
+   Nepali speech recognition (Hindi has both). Apple's on-device model answers there, in 22 languages without Nepali or Hindi. Apple's
+   Translation has Hindi and no Nepali. So Nepali voices and listening have to come with the app. The probe's test did its job and is
+   deleted. On a real iPhone nobody has looked.
+6. **Only iPhones with Apple Intelligence**, the owner's rule of 25 December. No other way round for older phones, setup choices included. "Just
+   start" stays, for people who have nothing to say yet. Where a phone has it switched off or is still loading it, show how to turn it
+   on. To do: `Questions` still falls back to choices when the model isn't ready.
 
 The small Nepali model (branch `small-model`) waits until the new course is agreed.
 
@@ -125,6 +128,8 @@ for a driver (when a line first needs one).
 - **Every check that needs no Mac**: `node tools/check.mjs` (setup and moments tests, syntax, JSON, public-repo scan).
 - **Core**, any system with Swift 6: `cd Core && swift test`.
 - **App**, a Mac with Xcode 27: `brew install xcodegen && xcodegen generate`, then build the scheme NepaliBhasha.
+- **The short break**: `node tools/call.mjs <folder>` puts the page together, `node ci/call.mjs first 393 750 <folder>` plays it (`first`,
+  `lost`, `silent`, `queue`, `mixed`; add `"my father" slow` for another person and real speed).
 - **Mockup**: serve `design/mockup` and open `index.html`. `node ci/mockup.mjs quick 6 2 393 750 q` lets a pretend learner
   play it in Chrome (`npm i --no-save puppeteer-core@24`, path in `CHROME`). `tools/look` has two scripts for looking at
   one person up close and at real-time motion.

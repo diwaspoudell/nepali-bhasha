@@ -64,6 +64,8 @@ A yes covers the one thing it was given for. "Build the app" is not a yes to Tes
 - **Private by default.** Speech, camera and clips stay on the phone.
 - **People in pictures are computer-made**, never real, and the credits say so. No readable text in pictures.
 - English speakers first. Hindi speakers later.
+- **Only iPhones with Apple Intelligence.** Build no other way round for the rest. Where it's switched off or still loading, show
+  how to turn it on.
 - Design changes go into the mockup first. The app follows the mockup.
 
 ## Rules for the work

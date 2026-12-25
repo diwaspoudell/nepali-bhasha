@@ -1,6 +1,6 @@
 # A short break with Nepali Teacher
 
-A proposal that the owner hasn't seen yet. Nothing is drawn. 25 December 2026.
+The owner has heard the idea. A first playable version is in `design/call`. 25 December 2026.
 
 ## The idea: the call comes round to you
 
@@ -63,3 +63,20 @@ reaction to a relative who's learning. Until then they simply repeat their line,
 ## What gets built first
 
 Break 1 and how day 2 opens, both playable, for one woman and one man. Nothing else until the owner has played them.
+
+## Made on 25 December: `design/call`
+
+- After a first "Listen in", a learner who says it right is understood within about 14 seconds. What the call needs is said before it starts:
+  one word, and nobody expects more.
+- The turn: the picture goes from the phone on the table to a face, the room falls silent, one low note, a short buzz, and they say
+  "हेलो?" to you. Your own word for them comes in on day 2, because a recording can't say a name.
+- Help is a person beside you who whispers the line. Someone else's line gets an answer that fits it (a second hello, "all right", or
+  "हेलो?" when nothing came through), and then they ask again, slower. After four misses the person beside you says it for you.
+- **On mute** is offered on the first screen and at any time: listen, or read, and put the answer together.
+- Day 2 has no whisper until you need one, answers yesterday's question, and ends on the next: खाना खायौ? leads to के खायौ?
+- Progress is what you did (three answers, two with nobody helping) and what you hear: the same opening again, with more words lit.
+- New recordings, computer-made: खाना खायौ?, के खायौ? and खाएँ। The mother's voice said the question flat, so its last word was raised by
+  hand to sound like one. **A Nepali speaker has to judge that melody.**
+- The course teaches "are you well?" to ask back before food. Here food comes on day 2, because it answers the open question. If the owner
+  likes it, the course's order for call 1 and 2 needs a look.
+- Not used: "के भन्यौ?" as a relative's "pardon?" and any praise for speaking Nepali. Neither has a source yet.
