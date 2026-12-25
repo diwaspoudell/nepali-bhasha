@@ -48,26 +48,18 @@ jobs:
           cmp -s "$T/pasted" "$T/key.p8" || echo "The pasted key had other line breaks than Apple's file; using it tidied."
           [ "$FIX" != true ] || KEY_FILE="$T/key.p8" python3 ci/appstore.py fix
           KEY_FILE="$T/key.p8" python3 ci/appstore.py check; [ "$ONLY_CHECK" != true ] || exit 0
-          cat > "$T/options.plist" <<P
-          <?xml version="1.0" encoding="UTF-8"?>
-          <plist version="1.0"><dict>
-          <key>method</key><string>app-store-connect</string>
-          <key>destination</key><string>upload</string>
-          <key>signingStyle</key><string>automatic</string>
-          <key>teamID</key><string>$TEAM_ID</string>
-          <key>testFlightInternalTestingOnly</key><true/>
-          <key>manageAppVersionAndBuildNumber</key><false/>
-          </dict></plist>
-          P
-          # Apple's signing service turns a good key away now and then. That happens before anything is uploaded, so ask again.
-          for TRY in 1 2 3 4 5 6 7 8; do
-            rm -rf "$T/out"
-            if xcodebuild -exportArchive -archivePath "$RUNNER_TEMP/app.xcarchive" -exportPath "$T/out" -exportOptionsPlist "$T/options.plist" \
-              -allowProvisioningUpdates -authenticationKeyPath "$T/key.p8" -authenticationKeyID "$KEY_ID" -authenticationKeyIssuerID "$ISSUER_ID" > "$T/log" 2>&1; then DONE=1; break; fi
-            echo "Try $TRY:"; grep -iE 'error:' "$T/log" | sort -u | head -20
-            grep -q 'exportArchive Authentication failed' "$T/log" || break
-            sleep 20
-          done
-          [ "${DONE:-}" = 1 ] || { grep -rhiE 'errorCode|"(detail|title|status|code)"|NSLocalizedDescription' "$(sed -n 's/.*bundle at path "\(.*\)".*/\1/p' "$T/log" | head -1)" 2> /dev/null | cut -c1-300 | grep -v embedded | sort -u | head -16; exit 1; }
+          # a certificate and two profiles for this upload alone, in a keychain of its own; all of it goes again at the end
+          export KEY_FILE="$T/key.p8" P12_PASSWORD="$(openssl rand -hex 16)"; K="$T/sign.keychain-db"
+          python3 ci/sign.py group
+          mkdir -m 700 "$T/s"; trap 'if [ $? = 3 ]; then echo "::warning::Apple is still at it, so the certificate for this upload stays in the account."; else python3 ci/sign.py clean "$T/s" || echo "::warning::The certificate for this upload is still in the account."; fi; security delete-keychain "$K" 2> /dev/null; rm -rf "$T"' EXIT
+          python3 ci/sign.py prepare "$T/s"
+          security create-keychain -p "$P12_PASSWORD" "$K"; security set-keychain-settings "$K"; security unlock-keychain -p "$P12_PASSWORD" "$K"
+          security import "$T/s/sign.p12" -k "$K" -P "$P12_PASSWORD" -T /usr/bin/codesign > /dev/null
+          security set-key-partition-list -S apple-tool:,apple: -s -k "$P12_PASSWORD" "$K" > /dev/null
+          security list-keychains -d user -s "$K" "$HOME/Library/Keychains/login.keychain-db"
+          for D in "$HOME/Library/Developer/Xcode/UserData/Provisioning Profiles" "$HOME/Library/MobileDevice/Provisioning Profiles"; do mkdir -p "$D"; cp "$T"/s/profiles/* "$D/"; done
+          xcodebuild -exportArchive -archivePath "$RUNNER_TEMP/app.xcarchive" -exportPath "$T/out" -exportOptionsPlist "$T/s/options.plist" > "$T/log" 2>&1 || { grep -iE 'error:' "$T/log" | sort -u | head -20; exit 1; }
+          mkdir -p "$T/keys"; cp "$T/key.p8" "$T/keys/AuthKey_$KEY_ID.p8"
+          API_PRIVATE_KEYS_DIR="$T/keys" xcrun altool --upload-app -t ios -f "$T"/out/*.ipa --apiKey "$KEY_ID" --apiIssuer "$ISSUER_ID" > "$T/log" 2>&1 || { grep -iE 'error|detail|reason' "$T/log" | cut -c1-400 | sort -u | head -20; exit 1; }
           echo "Uploaded build $GITHUB_RUN_NUMBER. Apple takes a few minutes to process it."
-          KEY_FILE="$T/key.p8" python3 ci/appstore.py wait "$GITHUB_RUN_NUMBER"
+          python3 ci/appstore.py wait "$GITHUB_RUN_NUMBER"

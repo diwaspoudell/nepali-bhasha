@@ -35,6 +35,7 @@ starts it by hand. Builds are marked "TestFlight Internal Only", so they can't r
 | `APPLE_TEAM_ID` | the team ID, under Membership details |
 
 The run first asks App Store Connect whether the key works and the app and both App IDs are there, and names what's missing.
+It signs with a certificate and two profiles made for that one upload, and removes them again.
 After the upload it waits until Apple has processed the build.
 
 Never put any of these in a file, an issue or a chat.

@@ -23,7 +23,7 @@ def stop(why): print("::error::" + why); sys.exit(1)
 def get(path, **q): return ask(path + "?" + urllib.parse.urlencode(q))
 def ask(path, how="GET", data=None):
     r = urllib.request.Request("https://api.appstoreconnect.apple.com/v1/" + path, method=how, data=data and json.dumps({"data": data}).encode(), headers={"Authorization": "Bearer " + token(), "Content-Type": "application/json"})
-    try: return json.load(urllib.request.urlopen(r, timeout=30))
+    try: body = urllib.request.urlopen(r, timeout=30).read(); return json.loads(body) if body else {}
     except urllib.error.HTTPError as e:
         try: why = "; ".join(x.get("title", "") + " " + x.get("detail", "") for x in json.load(e)["errors"])
         except Exception: why = ""
@@ -75,8 +75,8 @@ def wait(build):
     while time.time() < end:
         d = get("builds", **{"filter[app]": a, "filter[version]": build, "limit": 5})["data"]; s = d[0]["attributes"]["processingState"] if d else "not listed yet"
         if s != last: print(f"Build {build}: {s}", flush=True); last = s
-        if s == "VALID": return print(f"Build {build} is ready in TestFlight.")
+        if s == "VALID": return print(f"Build {build} is ready in TestFlight" + (", for internal testers only." if d[0]["attributes"].get("buildAudienceType") == "INTERNAL_ONLY" else "."))
         if s in ("FAILED", "INVALID"): stop(f"Apple turned build {build} down: {s}.")
         time.sleep(30)
-    print(f"::warning::Apple is still processing build {build}.")
-{"check": check, "fix": fix, "wait": wait}[sys.argv[1]](*sys.argv[2:])
+    print(f"::warning::Apple is still processing build {build}."); sys.exit(3)
+if __name__ == "__main__": {"check": check, "fix": fix, "wait": wait}[sys.argv[1]](*sys.argv[2:])
