@@ -108,7 +108,8 @@ The owner chose on 25 December to try a small model on the iPhone, once the firs
 - Never run on a real iPhone. The listening has only heard computer-made voices.
 - Loud rooms: in a quiet room no wrong line was accepted in 544 tries, with loud talk nearby 72 were. Try the iPhone's
   voice processing before trusting it.
-- Whether iOS 27 gives apps a Nepali voice (`ci/probe.swift`, workflow Probe): no Mac with iOS 27 has been free yet.
+- Apple's Nepali voice on a real iPhone. On 25 December a simulator with Xcode 27.1 gave apps no Nepali voice, dictation, translation or
+  Apple Intelligence (`ci/probe.swift`, workflow Nepali support), so the app keeps its own recordings.
 - The dinner moves from तपाईं to तिमी as she warms to you. Ask a native speaker whether a partner's mother would, and a friend's,
   and whether a mother would say `HOME`'s lines to her own grown child.
 - The family words, their spelling and their voices, and whether a visitor should use the family's own word at all.
@@ -121,7 +122,8 @@ The owner chose on 25 December to try a small model on the iPhone, once the firs
   secrets are in and the key works. On 25 December the owner had the
   app entry's bundle ID, the missing App ID and App Groups corrected with their key. Nothing has been uploaded yet.
   The automatic signing of Xcode 26 answered 401 to the key each time. The same method is known to work with Xcode 27
-  elsewhere, so the upload now runs on GitHub's `xcode-27` Mac; it hasn't been tried here. If that is refused too, the
+  elsewhere, so the upload now runs on GitHub's `xcode-27` Mac; it hasn't been tried here. Those Macs can be
+  busy: GitHub gives up after 15 minutes, and then `rerun-failed-jobs` signs the same build again. If that is refused too, the
   input `own_certificate` signs with a certificate and two profiles that `ci/sign.py` makes and removes again; for that, the two
   App IDs have to be linked to the App Group by hand on developer.apple.com. Either way it makes an internal TestFlight group
   with only the owner in it. Start a full run only after the owner says yes to it.
