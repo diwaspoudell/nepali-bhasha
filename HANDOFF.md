@@ -89,6 +89,18 @@ for a driver (when a line first needs one).
   recognition, so speech is compared with stored shapes of each line, on the phone.
 - The first conversation's answers are practice lines, not facts about the learner. The app says so.
 
+## After the first TestFlight build
+
+The owner chose on 25 December to try a small model on the iPhone, once the first build is on TestFlight and not before.
+
+- Gemma 4 E4B (about 3.7 GB) only works out what the learner meant. Apple's model then decides, in English, what happens
+  next. Every Nepali line still comes from the fixed list: no free Nepali. When the model isn't sure, the person in the
+  scene asks the learner to repeat.
+- A separate download that the learner chooses. Everyone else keeps today's matching.
+- Build it on its own branch and report to the owner before it goes into a TestFlight build. Spend nothing.
+- In tests off the phone it understood 36 of 42 learner lines. It has never run on an iPhone: check its size, memory, speed
+  and license first.
+
 ## Not checked
 
 - The lines were drafted with an AI. No native speaker has checked them, the romanisation or the voices, or whether the clothes, streets and faces look
