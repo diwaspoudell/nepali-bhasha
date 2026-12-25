@@ -2,7 +2,7 @@ import Foundation
 
 /// The sound of a place, made on the spot: rain and an idling engine on the street, a simmering pot in the kitchen.
 enum Room: Sendable {
-    case street, kitchen, cabin, ride, yard
+    case street, kitchen, cabin, ride, yard, home
     static let rate = 22050.0
     private static let seconds = 14.0
 
@@ -18,6 +18,7 @@ enum Room: Sendable {
             for t in [2.2, 6.7, 11.3] { let f = Double.random(in: 2100...3000); s.ring([f, f * 1.51, f * 2.33], at: t, 0.012, 0.5, .sine) }
         case .cabin: s.bed(.low, 420, 0.13); s.bed(.band, 1500, 0.012)
         case .ride: s.bed(.low, 300, 0.13); s.engine(41, 0.05); s.bed(.high, 5200, 0.008)
+        case .home: s.bed(.low, 650, 0.06)
         case .yard: s.bed(.low, 500, 0.03); for i in 0..<33 { s.ring([4100, 4300], at: Double(i) * 0.42, 0.004, 0.09, .sine) }
         }
         return s.x
@@ -26,8 +27,9 @@ enum Room: Sendable {
 
 /// Small sounds: a tile that fits, one that doesn't, a knock on the door.
 enum Knock: Sendable {
-    case fits(Int), wrong, done, door, plate, good, leaving
+    case fits(Int), wrong, done, door, plate, good, leaving, ring, turn
     func sound() -> [Float] {
+        if case .ring = self { var s = Synth(length: Int(Room.rate * 2.4)); for t in [0, 0.22, 1.5, 1.72] { s.ring([660, 880], at: t, 0.07, 0.5, .sine) }; return s.x }
         let (f, length, volume, shape): (Double, Double, Double, Synth.Shape) = switch self {
         case .fits(let n): (300 + Double(n) * 70, 0.08, 0.09, .triangle)
         case .wrong: (150, 0.12, 0.08, .triangle)
@@ -36,6 +38,8 @@ enum Knock: Sendable {
         case .plate: (300, 0.16, 0.07, .triangle)
         case .good: (520, 0.12, 0.06, .sine)
         case .leaving: (90, 0.8, 0.12, .saw)
+        case .turn: (196, 0.9, 0.12, .sine) // the call is yours now
+        case .ring: (660, 0.1, 0.07, .sine)
         }
         var out = [Float](), phase = 0.0; let n = Int(Room.rate * length)
         for i in 0..<n { let u = Double(i) / Double(n); phase += f * pow(0.6, u) / Room.rate; out.append(Float(shape.at(phase) * volume * pow(0.0001 / volume, u))) }

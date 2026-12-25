@@ -9,9 +9,13 @@ import SwiftUI
     private static var kind: String? { env["BOT"] }
     private static var number = 0, slips = 0, times: [String: Int] = [:], go: (String) -> Void = { _ in }
 
-    static func start(_ store: Store, go g: @escaping (String) -> Void) {
+    /// False when a test run opens something else than what people see first.
+    static var opens: Bool { kind == nil || env["SCENE"] == "calls" }
+    static func start(_ store: Store, go g: @escaping (String) -> Void, call: @escaping () -> Void) {
         guard kind != nil else { return }
         go = g; Player.shared.isSilent = env["LIVE"] == nil
+        if env["SCENE"] == "calls" { taking = call; return }
+        go("arrival")
         Task {
             await photo("open")
             if env["SCENE"] == "pages" { return await pages(store) }
@@ -33,6 +37,40 @@ import SwiftUI
             guard n.scene != "seat" else { return }
             await rest(1.6); await photo("after"); await tour()
         }
+    }
+    private static var taking: () -> Void = {}, calls = 0
+
+    /// Takes calls by itself. BOT is who's on the phone: quick, some (wrong lines first), slow (everything goes wrong), silent, or muted. MOST calls, then the home screen.
+    static func play(_ c: Calling) {
+        guard let kind, env["SCENE"] == "calls" else { return }
+        calls += 1; c.isFast = env["LIVE"] == nil; let n = calls; var tries: [Mine: Int] = [:]
+        c.stand = { y in
+            await photo("\(n)-listening-\(y.want.rawValue)"); await rest(0.1); tries[y.want, default: 0] += 1; let t = tries[y.want]!
+            return switch kind { case "quick": .line(y.want); case "silent": .nothing; case "slow": t % 2 == 0 ? .nothing : .other; default: t < 2 ? .line(y.want == .namaste ? .fine : .namaste) : .line(y.want) }
+        }
+        Task {
+            var last = ""; let began = Date.now
+            while Date.now.timeIntervalSince(began) < 300, n == calls {
+                await rest(0.12); let now = "\(c.panel)\(c.text)\(c.put.count)"
+                switch c.panel {
+                case .choose(let o):
+                    guard now != last else { continue }
+                    await rest(0.5); last = now; await photo("\(n)-" + (o.first?.id ?? ""))
+                    if o.contains(where: { $0.id == "stop" }), n >= Int(env["CALLS"] ?? "2")! { c.press("stop"); return await ending() }
+                    c.press(kind == "muted" && o.contains { $0.id == "mute" } ? "mute" : o[0].id)
+                case .meet: guard now != last else { continue }; last = now; await rest(0.5); await photo("\(n)-who"); await rest(0.2); c.met(env["WHO"] ?? "partner's mother", env["WORD"] ?? "aama")
+                case .build(let y):
+                    let want = Item.words(y.line.ne, y.line.ne).map { $0[0] }
+                    if c.put.isEmpty { await photo("\(n)-build-\(y.want.rawValue)") }
+                    if c.put.count < want.count, let i = y.tiles.indices.first(where: { y.tiles[$0][0] == want[c.put.count] && !c.put.contains($0) }) { c.place(i); if c.put.count == want.count { await rest(0.3); await photo("\(n)-built-\(y.want.rawValue)"); c.press("sent"); await rest(0.3) } } else { c.press("sent"); await rest(0.3) }
+                case .none: if c.text != CallText(), now != last { last = now; await photo("\(n)-says") } else if !c.over.isEmpty, c.lit > 0, now != last { last = now; await photo("\(n)-over") }
+                default: break
+                }
+            }
+        }
+    }
+    private static func ending() async {
+        await rest(2); await photo("family"); go("new-path"); await rest(1.5); await photo("path"); go("family"); await rest(1); try? Data().write(to: folder.appending(path: "finished"))
     }
     /// The pages between evenings, for someone who has been at it for a few days.
     private static func pages(_ store: Store) async {
@@ -107,12 +145,12 @@ import SwiftUI
     private static var folder: URL { URL(filePath: env["SHOTS"] ?? NSTemporaryDirectory(), directoryHint: .isDirectory) }
     private static func photo(_ s: String) async {
         times[s, default: 0] += 1 // each kind of screen a few times is enough
-        guard env["SHOTS"] != nil, times[s]! < 4, number < Int(env["MOST"] ?? "30")! || ["after", "home", "yours", "lens", "rehearse"].contains(s) else { return }
+        guard env["SHOTS"] != nil, times[s]! < 3, number < Int(env["MOST"] ?? "30")! || ["family", "path", "after", "home", "yours", "lens", "rehearse"].contains(s) else { return }
         number += 1; let n = "\(String(format: "%02d", number))-\(s)", f = folder.appending(path: "want-\(n)"); try? mine()?.write(to: folder.appending(path: "mine-\(n).jpg")); try? Data().write(to: f)
         for _ in 0..<600 where FileManager.default.fileExists(atPath: f.path) { await rest(0.1) }
     }
     private static func rest(_ s: Double) async { try? await Task.sleep(for: .seconds(s)) }
 }
 #else
-@MainActor enum Autopilot { static func start(_: Store, go: (String) -> Void) {}; static func play(_: Night) {} }
+@MainActor enum Autopilot { static let opens = true; static func start(_: Store, go: (String) -> Void, call: () -> Void) {}; static func play(_: Night) {}; static func play(_: Calling) {} }
 #endif

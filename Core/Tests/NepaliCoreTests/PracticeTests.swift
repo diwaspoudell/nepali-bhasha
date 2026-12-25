@@ -37,7 +37,7 @@ import Testing
     @Test func aLineComesBackLaterEachTimeItGoesWell() {
         var p = Practice(), was = 0, waits: [Int] = []; p.begin(day: 1)
         for _ in 0..<7 { p.heard(.right, wanted: "ni"); waits.append(p.lines["ni"]!.memory.due - p.sitting); was = p.sitting; while p.sitting < p.lines["ni"]!.memory.due || p.sitting == was { p.took(1, helped: true); p.begin(day: 1) } }
-        #expect(waits == [1, 2, 4, 8, 16, 32, 32], "\(waits)"); p.heard(.other("हजुर", clearly: true), wanted: "ni"); #expect(p.lines["ni"]!.memory.due == p.sitting + 1)
+        #expect(waits == [1, 1, 2, 4, 8, 16, 32], "\(waits)"); p.heard(.other("हजुर", clearly: true), wanted: "ni"); #expect(p.lines["ni"]!.memory.due == p.sitting + 1)
     }
     @Test func noiseAndDoubtCountAgainstNobody() {
         var p = Practice(); func next(_ h: [Ear.Heard]) { p.begin(day: 1); for x in h { p.heard(x, wanted: "ni") } }

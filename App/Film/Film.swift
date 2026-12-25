@@ -83,6 +83,8 @@ private func rgb(_ h: UInt32, _ w: Float = 1) -> SIMD4<Float> { [Float(h >> 16 &
     /// Cuts to a place. The picture arrives as print and turns real.
     func cut(to p: Place, _ how: Pose? = nil, gone g: Bool = false) { place = p; gone = g; show(how ?? p.resting, fresh: true); FilmStock.shared?.prepare(p.pictures) }
     func turn(_ how: Pose, gone g: Bool = false) { gone = g; show(how, fresh: false) }
+    /// Fades to another place, already real. The first picture of all simply stands there.
+    func fade(to p: Place, _ how: Pose? = nil) { place = p; gone = false; inks = p.inks; print = 1; show(how ?? p.resting, fresh: false); print = 1 }
     func photo(_ name: String) { isStill = true; wanted = name; Task { if await FilmStock.shared?.load(name) != nil, wanted == name { current = name; before = name; print = 1; redraw() } } }
 
     private func show(_ how: Pose, fresh: Bool) {
@@ -90,12 +92,13 @@ private func rgb(_ h: UInt32, _ w: Float = 1) -> SIMD4<Float> { [Float(h >> 16 &
         pose = how; let n = place.picture(how); wanted = n
         Task {
             guard await FilmStock.shared?.load(n) != nil, wanted == n, fresh || current != n else { return }
-            if fresh || current.isEmpty { inks = place.inks; before = n; current = n; mixed = 1; print = isStill ? 1 : 0; zoom = goalZoom; light = goalLight } else { before = current; current = n; mixed = isStill ? 1 : 0 }
+            if fresh || current.isEmpty { inks = place.inks; before = n; current = n; mixed = 1; print = isStill || !fresh ? 1 : 0; zoom = goalZoom; light = goalLight } else { before = current; current = n; mixed = isStill ? 1 : 0 }
             if isStill { zoom = goalZoom; light = goalLight }
             redraw()
         }
     }
-    private var goalZoom: Float { ([.lean: 1.09, .open: 1.03, .call: 1.02, .serve: 1.03, .glad: 1.03][pose] ?? 1) * (place == .kitchen ? 1.13 : 1) }
+    private var goalZoom: Float { ([.lean: 1.09, .open: 1.03, .call: 1.02, .serve: 1.03, .glad: 1.03][pose] ?? 1) * (place == .kitchen ? 1.13 : isOnLine ? ([.rest: 1.15, .ask: 1.2, .glad: 1.18, .laugh: 1.2, .ear: 1.14][pose] ?? 1.15) : 1) }
+    private var isOnLine: Bool { if case .line = place { true } else { false } }
     private var goalLight: Float { gone ? 0.16 : 1 }
 
     func attach(_ v: MTKView) { view = v; v.delegate = self; sync() }

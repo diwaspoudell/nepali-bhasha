@@ -141,7 +141,7 @@ public enum CallWay: Sendable { case far, near, beside }
     /// A line that failed in three calls running rests for a few, because it may be the ear and not the learner.
     func rests(_ m: Mine) -> Bool { m != .namaste && family.practice.lines[m.rawValue].map { $0.isAside && $0.memory.due > family.practice.sitting } ?? false }
 
-    var word: Callword? { n > 1 ? family.word(in: course) : nil }
+    public var word: Callword? { n > 1 ? family.word(in: course) : nil }
     private var relative: Relative { course.relative(family.wish.lead?.who) }
     /// She, he or they, after the person in the picture. Where the course knows only "a cousin", nobody is called he or she.
     func they(_ t: String) -> String {
@@ -253,7 +253,7 @@ public enum CallWay: Sendable { case far, near, beside }
         switch h {
         case .right: .line(m)
         case .nothing: .nothing
-        case .other(let l, _): Mine.allCases.first { $0.line(w).ne == l || $0.plain.ne == l }.map { $0 == m ? .other : .line($0) } ?? .other
+        case .other(let l, _): Mine.allCases.first { $0.line(w).ne == l || $0.plain.ne == l }.map { .line($0) } ?? .other // the greeting without their word for the person counts too
         }
     }
     /// Every line it could have been.
@@ -297,7 +297,7 @@ public enum CallWay: Sendable { case far, near, beside }
     }
     /// The same opening as in the first call, with every word lit that they have by now.
     private func hearItAgain() async throws {
-        let known = Set(Mine.allCases.filter { family.practice.strength($0.rawValue) > 0 }.flatMap { Item.words($0.plain.ne, $0.plain.ro).map { $0[0] } }).union(["नमस्ते"]), all = Set(Self.start.flatMap { Item.words($0.line, $0.line).map { $0[0] } })
+        let all = Set(Self.start.flatMap { Item.words($0.line, $0.line).map { $0[0] } }), known = all.intersection(Set(Mine.allCases.filter { family.practice.strength($0.rawValue) > 0 }.flatMap { Item.words($0.plain.ne, $0.plain.ro).map { $0[0] } }).union(["नमस्ते"]))
         stage.look(.table); stage.show(CallText(text: "The first call again. Back then you knew one word of it.")); stage.room(true)
         try await stage.overhear(Self.start, known: known); try await stage.pause(0.5); stage.room(false)
         let left = all.subtracting(known).count
@@ -317,9 +317,29 @@ public enum CallWay: Sendable { case far, near, beside }
     }
     private func goOn() async throws -> Bool {
         stage.look(.table); stage.room(false)
-        let t = n == 1 ? CallText(title: "That was your first call.", text: "The next one is for you. Take it now, or whenever you like.")
-            : n < Self.made ? CallText(title: n == 2 ? "Next, you ask them back." : "Next, a call from hello to goodbye.", text: "Take it now, or whenever you like.")
-            : CallText(title: "This call stays open.", text: "It changes a little each time. The next new one, about what you had to eat, isn't ready yet.")
+        var t = Self.ahead(after: n); if n == 1 { t = CallText(title: "That was your first call.", text: "The next one is for you. Take it now, or whenever you like.") }
         return try await stage.choose(t, [CallChoice("next", n < Self.made ? "Take the next call" : "Take it again"), CallChoice("stop", "Stop here", .link)]) == "next"
     }
+    /// What the next call brings, for the end of one and for the home screen.
+    nonisolated public static func ahead(after n: Int) -> CallText {
+        switch n {
+        case ...0: CallText(title: "A family call is on, on speaker.", text: "One word will be enough.")
+        case 1: CallText(title: "The next call is for you.", text: "You know how it starts. Take it now, or whenever you like.")
+        case 2: CallText(title: "Next, you ask them back.", text: "Take it now, or whenever you like.")
+        case 3: CallText(title: "Next, a call from hello to goodbye.", text: "Take it now, or whenever you like.")
+        default: CallText(title: "This call stays open.", text: "It changes a little each time. The next new one, about what you had to eat, isn't ready yet.")
+        }
+    }
+}
+
+/// What the home screen shows of a learner's side of the calls.
+public extension Family {
+    struct Known: Identifiable, Equatable, Sendable { public var mine: Mine, line: Line, isAlone: Bool; public var id: Mine { mine } }
+    /// The lines they've been asked for so far, and whether the last time went without help.
+    func known(in c: Course = .shared) -> [Known] {
+        let w = word(in: c)
+        return Mine.allCases.compactMap { m in calls.last { $0.misses[m.rawValue] != nil }.map { Known(mine: m, line: m.line(w), isAlone: $0.alone.contains(m.rawValue)) } }
+    }
+    /// The questions they've been asked, the newest last.
+    var met: [Theirs] { (calls.last?.n ?? 0) < 1 ? [] : [.well, .eaten] + (calls.last!.n > 1 ? [.what] : []) }
 }

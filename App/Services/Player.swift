@@ -7,15 +7,18 @@ import QuartzCore
 final class Player {
     static let shared = Player()
     private struct Clip { var sound: AVAudioPCMBuffer, loudness: [Float], seconds: Double }
-    private let engine = AVAudioEngine(), voice = AVAudioPlayerNode(), pitch = AVAudioUnitVarispeed(), pace = AVAudioUnitTimePitch(), room = AVAudioPlayerNode(), knocks = AVAudioPlayerNode()
+    private let engine = AVAudioEngine(), voice = AVAudioPlayerNode(), pitch = AVAudioUnitVarispeed(), pace = AVAudioUnitTimePitch(), tone = AVAudioUnitEQ(numberOfBands: 2), room = AVAudioPlayerNode(), knocks = AVAudioPlayerNode()
     private let format = AVAudioFormat(standardFormatWithSampleRate: 44100, channels: 1)!, low = AVAudioFormat(standardFormatWithSampleRate: Room.rate, channels: 1)!
     private var clips: [URL: Clip] = [:], turn = 0, now: Clip?, began = 0.0, delay = 0.0, speed = 1.0, place: Room?, fading: Task<Void, Never>?, ducking: Task<Void, Never>?, isListening = false, isChanging = false
     /// Tests and pictures don't wait for speech.
     var isSilent = false
+    /// On mute, the phone's own silent switch counts, because someone who can't talk may be sitting in a quiet train. Headphones still play.
+    var isDiscreet = false { didSet { guard isDiscreet != oldValue, !isListening else { return }; stop(); nonisolated(unsafe) let e = engine; Audio.later { e.pause() }; if place != nil { resume() } } }
 
     private init() {
-        for n in [voice, pitch, pace, room, knocks] as [AVAudioNode] { engine.attach(n) }
-        engine.connect(voice, to: pitch, format: format); engine.connect(pitch, to: pace, format: format); engine.connect(pace, to: engine.mainMixerNode, format: format)
+        for n in [voice, pitch, pace, tone, room, knocks] as [AVAudioNode] { engine.attach(n) }
+        engine.connect(voice, to: pitch, format: format); engine.connect(pitch, to: pace, format: format); engine.connect(pace, to: tone, format: format); engine.connect(tone, to: engine.mainMixerNode, format: format)
+        tone.bands[0].filterType = .highPass; tone.bands[1].filterType = .lowPass; sounding(.near)
         engine.connect(room, to: engine.mainMixerNode, format: low); engine.connect(knocks, to: engine.mainMixerNode, format: low)
         room.volume = 0
         // the camera, headphones and phone calls can all stop the engine. The place you're in gets its sound back afterwards
@@ -30,8 +33,8 @@ final class Player {
 
     /// Returns when the line has been said, or straight away if there is no recording of it or something else is said.
     @discardableResult
-    func say(_ line: String, as role: Voices.Role = .you, slowly: Bool = false, voicePitch: Double = 1) async -> Bool {
-        stop(); let me = turn
+    func say(_ line: String, as role: Voices.Role = .you, slowly: Bool = false, voicePitch: Double = 1, way: CallWay = .near) async -> Bool {
+        stop(); let me = turn; sounding(way)
         guard let u = Voices.shared.clip(line, role), let c = clips[u] ?? load(u) else { return false }
         clips[u] = c; speed = voicePitch * (slowly ? 0.74 : 1); pitch.rate = Float(voicePitch); pace.rate = slowly ? 0.74 : 1
         if await start(), turn == me { voice.scheduleBuffer(c.sound, at: nil, options: .interrupts, completionHandler: nil); voice.play() }
@@ -42,6 +45,16 @@ final class Player {
         while CACurrentMediaTime() - began < length, turn == me, !Task.isCancelled { try? await Task.sleep(for: .milliseconds(30)) }
         if turn == me { now = nil; level(); if Task.isCancelled { stop() } }
         return true
+    }
+    /// Out of a phone's small speaker across the table, from the person beside you, or right here.
+    private func sounding(_ w: CallWay) {
+        let (from, to, loud): (Float, Float, Float) = switch w { case .far: (520, 2700, -1); case .beside: (170, 4200, -6); case .near: (20, 20000, 0) }
+        tone.bands[0].frequency = from; tone.bands[1].frequency = to; for b in tone.bands { b.bypass = w == .near }; tone.globalGain = loud
+    }
+    /// How long a line takes, to light its words in time.
+    func length(of line: String, as role: Voices.Role) -> Double {
+        guard let u = Voices.shared.clip(line, role), let c = clips[u] ?? load(u) else { return 1 }
+        clips[u] = c; return isSilent ? 0.3 : c.seconds
     }
     func stop() { turn += 1; if now != nil { now = nil; level() }; if voice.isPlaying { voice.stop() } }
 
@@ -86,10 +99,10 @@ final class Player {
     private func start() async -> Bool {
         guard !isListening else { return false }
         if engine.isRunning { return true }
-        nonisolated(unsafe) let e = engine
+        nonisolated(unsafe) let e = engine; let discreet = isDiscreet
         let ok = await Audio.run { () -> Bool in
             if e.isRunning { return true }
-            Audio.use(.playback, options: .mixWithOthers); do { try e.start(); return true } catch { return false }
+            Audio.use(discreet ? .ambient : .playback, options: .mixWithOthers); do { try e.start(); return true } catch { return false }
         }
         if isListening { Audio.later { e.pause() }; return false }
         return ok && engine.isRunning

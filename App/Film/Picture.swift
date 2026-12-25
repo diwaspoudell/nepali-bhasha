@@ -30,20 +30,23 @@ struct Inks: Equatable, Sendable {
 
 /// Where we are. `street` and `kitchen` have people, the rest are places.
 enum Place: Equatable {
-    case arrive, sky, street(driver: Int), ride, house, kitchen
-    var inks: Inks { switch self { case .arrive, .street, .ride: .street; case .house, .kitchen: .house; case .sky: .sky } }
+    case arrive, sky, street(driver: Int), ride, house, kitchen, table, line(man: Bool)
+    var inks: Inks { switch self { case .arrive, .street, .ride: .street; case .house, .kitchen, .table, .line: .house; case .sky: .sky } }
     /// How someone stands when nothing else is said.
-    var resting: Pose { self == .kitchen ? .rest : .wait }
+    var resting: Pose { switch self { case .kitchen, .line: .rest; default: .wait } }
     func picture(_ p: Pose) -> String {
         switch self {
         case .arrive: "arrive"; case .sky: "sky"; case .ride: "ride"; case .house: "house"
         case .street(let d): ["a", "b", "c"][min(2, max(0, d))] + "-" + p.rawValue
         case .kitchen: "k-" + p.rawValue
+        case .table: "me-phone"
+        case .line(let man): { let n = (man ? "f-" : "v-") + p.rawValue; return Picture.all[n] == nil ? (man ? "f-glad" : "v-glad") : n }()
         }
     }
     var pictures: [String] {
         switch self {
         case .street: [Pose.wait, .open, .shrug, .away, .lean, .call, .door].map(picture)
+        case .table, .line: ["me-phone"] + [Pose.rest, .ask, .glad, .laugh, .ear].map(picture)
         case .house, .kitchen: ["house"] + [Pose.rest, .ask, .glad, .serve, .lean].map(Place.kitchen.picture)
         default: [picture(.wait)]
         }
