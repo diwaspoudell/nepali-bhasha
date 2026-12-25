@@ -5,5 +5,5 @@ if ! command -v xcodegen > /dev/null; then
   command -v xcodegen > /dev/null || brew install xcodegen
 fi
 xcodegen --version && xcodegen generate
-# Xcode 27 brings the compiler for the film shader as a download of its own
+# some of GitHub's Macs have Xcode without the compiler for the film shader, which is a download of its own
 xcrun metal --version > /dev/null 2>&1 || { xcodebuild -downloadComponent MetalToolchain > /dev/null 2>&1 || true; xcrun metal --version | head -1; }
