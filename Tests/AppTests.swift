@@ -30,6 +30,36 @@ import Testing
             if let other { #expect(Ear.judge(g, wanted: other, against: Voices.shared.candidates(for: other)) != .right, "\(w) taken for \(other)") }
         }
     }
+    /// The course's own voices say the first call, and the listening model works out each line from the text of the first three.
+    @Test func theListeningModelHearsTheFirstCall() async throws {
+        let c = Course.shared, w = Callword(c.who[0].words[0].id, for: c.who[0]), all = c.lines(upTo: 3, w), v = Voices.shared
+        let from = ContinuousClock.now; try #require(await Listener.shared.wake()); let opened = ContinuousClock.now - from
+        var right = 0, missed: [String] = [], sound = 0.0, time = Duration.zero
+        for l in c.lines(upTo: 1, w) { for role in [Voices.Role.you, .mother, .father] {
+            guard let u = v.clip(l, role) else { continue }
+            let x = try Microphone.sound(of: u), at = ContinuousClock.now, t = try #require(await Listener.shared.trace(of: x)); time += ContinuousClock.now - at; sound += Double(x.count) / 16000
+            switch Catching.judge(t, wanted: l, among: all) { case .right: right += 1; case let h: missed.append("\(l) by \(role): \(h)") }
+            #expect(Catching.judge(t, wanted: "के गर्दै हुनुहुन्छ?", among: all) != .right, "\(l) taken for another line")
+        } }
+        print("PROBE listening: opened in \(opened), \(right) right, missed \(missed), \(sound) s of sound in \(time), \(memory()) MB in use")
+        #expect(right > 2 * missed.count, "\(missed)")
+        await Listener.shared.rest(); print("PROBE after closing \(memory()) MB")
+    }
+    @Test func theListeningModelTurnsDownSilenceAndNoise() async throws {
+        let quiet = [Float](repeating: 0, count: 32000), noise = (0..<32000).map { _ in Float.random(in: -0.1...0.1) }
+        for x in [quiet, noise] { let t = try #require(await Listener.shared.trace(of: x)); #expect(Catching.judge(t, wanted: "सन्चै छु।", among: ["हजुर"]) == .nothing) }
+        #expect(await Listener.shared.trace(of: []) == nil)
+    }
+    /// With Apple Intelligence or without it, what comes next is one of the plan's own steps.
+    @Test func whateverPicksItStaysInTheCourse() async {
+        var f = Family(); f.change { $0.pick("partner's mother", in: .people) }; f.passed = [1, 2, 3, 4]; f.wish.words = "I want to cook with her"
+        let r = await Planner().next(f, today: 100); #expect(r.plan.steps.contains(r.step) && r.plan.steps.count == 3); print("PROBE planner: \(r.step.id), by the model: \(r.isModels)")
+    }
+    private func memory() -> Int {
+        var i = task_vm_info_data_t(), n = mach_msg_type_number_t(MemoryLayout<task_vm_info_data_t>.size / MemoryLayout<natural_t>.size)
+        let ok = withUnsafeMutablePointer(to: &i) { $0.withMemoryRebound(to: integer_t.self, capacity: Int(n)) { task_info(mach_task_self_, task_flavor_t(TASK_VM_INFO), $0, &n) } }
+        return ok == KERN_SUCCESS ? Int(i.phys_footprint / 1_048_576) : 0
+    }
     @Test func findsTheLineInEnglish() {
         let f = Finder()
         for (q, en) in [("how much does it cost", "How much do you charge?"), ("could you speak more slowly", "Please speak slowly."), ("stop here", "Stop here."), ("where is the bathroom", "Where's the toilet?"), ("I'm full", "It's delicious, but I've had enough.")] { #expect(f.closest(q)?.en == en, "\(q)") }

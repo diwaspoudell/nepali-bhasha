@@ -4,8 +4,8 @@
 name: Quick build
 on:
   push:
-    branches: [course-core]
-    paths: [App/**, Widget/**, Shared/**, Tests/**, Core/Sources/**, project.yml, .github/workflows/quick.yml]
+    branches: [course-core, listening-model]
+    paths: [App/**, Widget/**, Shared/**, Tests/**, Core/Sources/**, project.yml, ci/model.sh, .github/workflows/quick.yml]
   workflow_dispatch:
 permissions:
   contents: read

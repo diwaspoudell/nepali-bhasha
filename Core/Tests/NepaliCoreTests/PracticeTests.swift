@@ -71,6 +71,10 @@ import Testing
         for u in c.units.prefix(4) { for l in u.say where l.kind != "term" { f.practice.heard(.right, wanted: l.id!, today: 1); f.practice.heard(.right, wanted: l.id!, today: 2) } }
         let b = Plan(f, today: 3).brief(f); #expect(!b.has("[\u{0900}-\u{097F}]") && b.contains("unit-7") && b.contains("achar") && b.contains("your partner's mother"), "\(b)")
     }
+    @Test func aLineIsToldFromWhatTheyHaveLearned() {
+        let l = c.lines(upTo: 2, Callword("Ramesh Ji", for: c.relative("uncle"))); #expect(l.contains("सन्चै छु।") && l.contains("नमस्ते Ramesh Ji.") && !l.contains("काम"))
+        #expect(!c.lines(upTo: 12, nil).contains { $0.contains("{") || $0.contains("…") } && c.lines(upTo: 1, nil).contains("नमस्ते।"))
+    }
     @Test func aLongBreakLosesNothing() {
         var f = family(); live(&f, days: 0..<12) { _, _ in .right }; let had = f.practice.lines.mapValues(\.memory.strength)
         #expect(Plan(f, today: 25).steps.map(\.kind) == [.call]); let s = Plan(f, today: 60).steps

@@ -66,6 +66,13 @@ public struct Practice: Codable, Equatable, Sendable {
     func mayAsk(_ id: String, today: Int) -> Bool { lines[id].map { $0.memory.last != today || $0.asks < Self.asksADay } ?? true }
 }
 
+public extension Course {
+    /// Everything this learner may have learned to say by now, to tell a line from. Lines that hold a word nobody has asked for yet stay out.
+    func lines(upTo unit: Int, _ w: Callword?) -> [String] {
+        units.filter { $0.n <= unit }.flatMap { u in u.say.filter { $0.kind != "term" }.map { u.greeting($0, w) } }.filter { !$0.ne.replacing(#"\{elder\}"#, "").contains("{") }.map { $0.spoken(w).ne }
+    }
+}
+
 /// What this learner could do next. The rules of the course decide what is allowed, and Apple's model picks among that, because it can read
 /// the learner's own words about what they want. It sees English only, gives back the name of a step and nothing else, and whatever it says is looked up here.
 public struct Plan: Equatable, Sendable {
