@@ -59,8 +59,15 @@ jobs:
           <key>manageAppVersionAndBuildNumber</key><false/>
           </dict></plist>
           P
-          xcodebuild -exportArchive -archivePath "$RUNNER_TEMP/app.xcarchive" -exportPath "$T/out" -exportOptionsPlist "$T/options.plist" \
-            -allowProvisioningUpdates -authenticationKeyPath "$T/key.p8" -authenticationKeyID "$KEY_ID" -authenticationKeyIssuerID "$ISSUER_ID" > "$T/log" 2>&1 \
-            || { grep -iE 'error' "$T/log" | sort -u | head -20; grep -rhiE 'errorCode|"(detail|title|status|code)"|NSLocalizedDescription' "$(sed -n 's/.*bundle at path "\(.*\)".*/\1/p' "$T/log" | head -1)" 2> /dev/null | cut -c1-300 | grep -v embedded | sort -u | head -16; exit 1; }
+          # Apple's signing service turns a good key away now and then. That happens before anything is uploaded, so ask again.
+          for TRY in 1 2 3 4 5 6 7 8; do
+            rm -rf "$T/out"
+            if xcodebuild -exportArchive -archivePath "$RUNNER_TEMP/app.xcarchive" -exportPath "$T/out" -exportOptionsPlist "$T/options.plist" \
+              -allowProvisioningUpdates -authenticationKeyPath "$T/key.p8" -authenticationKeyID "$KEY_ID" -authenticationKeyIssuerID "$ISSUER_ID" > "$T/log" 2>&1; then DONE=1; break; fi
+            echo "Try $TRY:"; grep -iE 'error:' "$T/log" | sort -u | head -20
+            grep -q 'exportArchive Authentication failed' "$T/log" || break
+            sleep 20
+          done
+          [ "${DONE:-}" = 1 ] || { grep -rhiE 'errorCode|"(detail|title|status|code)"|NSLocalizedDescription' "$(sed -n 's/.*bundle at path "\(.*\)".*/\1/p' "$T/log" | head -1)" 2> /dev/null | cut -c1-300 | grep -v embedded | sort -u | head -16; exit 1; }
           echo "Uploaded build $GITHUB_RUN_NUMBER. Apple takes a few minutes to process it."
           KEY_FILE="$T/key.p8" python3 ci/appstore.py wait "$GITHUB_RUN_NUMBER"
