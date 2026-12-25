@@ -121,6 +121,7 @@ for a driver (when a line first needs one).
 
 ## Build and test
 
+- **Every check that needs no Mac**: `node tools/check.mjs` (setup and moments tests, syntax, JSON, public-repo scan).
 - **Core**, any system with Swift 6: `cd Core && swift test`.
 - **App**, a Mac with Xcode 27: `brew install xcodegen && xcodegen generate`, then build the scheme NepaliBhasha.
 - **Mockup**: serve `design/mockup` and open `index.html`. `node ci/mockup.mjs quick 6 2 393 750 q` lets a pretend learner
