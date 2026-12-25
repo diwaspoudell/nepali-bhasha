@@ -88,7 +88,7 @@
    "people": "My father-in-law",
    "how": "In person",
    "wants": "Plans to visit and news from home",
-   "date": "She's coming in June",
+   "date": "He's coming in June",
    "knows": "I can chat a little"
   },
   "want": {
@@ -147,7 +147,7 @@
   "say": {
    "people": "My husband's father",
    "how": "Phone calls mostly",
-   "wants": "What she's been up to and how she's feeling",
+   "wants": "What he's been up to and how she's feeling",
    "date": "Dashain in October",
    "knows": "Just namaste"
   },
@@ -263,7 +263,7 @@
   "say": {
    "people": "My dad",
    "how": "WhatsApp calls",
-   "wants": "Whether she's tired and the baby",
+   "wants": "Whether he's tired and the baby",
    "date": "Getting married in June",
    "knows": "Some words"
   },
@@ -292,7 +292,7 @@
   "kind": "plain",
   "say": {
    "people": "My father",
-   "how": "At her house",
+   "how": "At his house",
    "wants": "Our next trip and relatives back home",
    "date": "For Dashain",
    "knows": "I follow a lot but don't speak it"
@@ -323,7 +323,7 @@
   "say": {
    "people": "my papa",
    "how": "Sometimes calls, sometimes I go round",
-   "wants": "My dog and what she cooks",
+   "wants": "My dog and what he cooks",
    "date": "No date",
    "knows": "I can hold a conversation"
   },
@@ -469,7 +469,7 @@
   "say": {
    "people": "My grandfather",
    "how": "Over the phone",
-   "wants": "Her knee and the little ones",
+   "wants": "His knee and the little ones",
    "date": "Nothing coming up",
    "knows": "No Nepali at all"
   },
@@ -614,7 +614,7 @@
   "kind": "plain",
   "say": {
    "people": "My uncle",
-   "how": "She comes over a lot",
+   "how": "He comes over a lot",
    "wants": "Everyone back home and my new job",
    "date": "No",
    "knows": "A few phrases"
@@ -671,8 +671,8 @@
   "say": {
    "people": "My uncle",
    "how": "Viber calls",
-   "wants": "Her worries and children",
-   "date": "She flies over in September",
+   "wants": "His worries and children",
+   "date": "He flies over in September",
    "knows": "Intermediate"
   },
   "want": {
@@ -730,7 +730,7 @@
   "kind": "plain",
   "say": {
    "people": "my elder brother",
-   "how": "I phone her",
+   "how": "I phone him",
    "wants": "Pictures of my home and cooking together",
    "date": "Before Dashain",
    "knows": "Only namaste"
@@ -761,7 +761,7 @@
   "say": {
    "people": "My big sister",
    "how": "We live together",
-   "wants": "How his days go and being in hospital",
+   "wants": "How her days go and being in hospital",
    "date": "Next week",
    "knows": "More than I can speak"
   },
@@ -913,7 +913,7 @@
    "wants": "Plans to visit and news from home",
    "date": "Mum is visiting us in March",
    "knows": "Rusty, but I can chat",
-   "vague": "An adult, she's at university"
+   "vague": "An adult, he's at university"
   },
   "want": {
    "people": [
@@ -1090,7 +1090,7 @@
   "kind": "plain",
   "say": {
    "people": "my husband",
-   "how": "I pop round to hers",
+   "how": "I pop round to his",
    "wants": "Whether she's tired and the baby",
    "date": "Dashain, in about six weeks",
    "knows": "Just namaste"
@@ -1542,7 +1542,7 @@
     },
     {
      "who": "younger relative",
-     "age": "adult"
+     "age": null
     }
    ],
    "how": "calls",
@@ -1632,7 +1632,7 @@
   "say": {
    "people": "My daughter and my mum",
    "how": "I phone her",
-   "wants": "How his days go and being in hospital",
+   "wants": "How her days go and being in hospital",
    "date": "Dashain in October",
    "knows": "A few phrases"
   },
@@ -1733,7 +1733,7 @@
   "n": 108,
   "kind": "all at once",
   "say": {
-   "people": "My wife's father. We phone each other and I want to ask about her health and the kids. I don't know any Nepali.",
+   "people": "My wife's father. We phone each other and I want to ask about his health and the kids. I don't know any Nepali.",
    "date": "no"
   },
   "want": {
@@ -1802,7 +1802,7 @@
   "n": 111,
   "kind": "all at once",
   "say": {
-   "people": "My mum. She's coming in June and I want to talk about what she's been up to and how she's feeling before then. I know some words."
+   "people": "My mum. She's coming in June. We call a lot and I want to talk about what she's been up to and how she's feeling before then. I know some words."
   },
   "want": {
    "people": [
@@ -1950,7 +1950,7 @@
   "n": 117,
   "kind": "all at once",
   "say": {
-   "people": "My husband. We live together and I want to talk about my dog and what she cooks at home. I can hold a conversation, sort of.",
+   "people": "My husband. We live together and I want to talk about my dog and what he cooks at home. I can hold a conversation, sort of.",
    "date": "no"
   },
   "want": {
@@ -2244,7 +2244,7 @@
   "say": {
    "people": "Gran",
    "how": "calls",
-   "wants": "her garden",
+   "wants": "my garden",
    "date": "no",
    "knows": "namaste"
   },
@@ -2529,9 +2529,8 @@
   "n": 140,
   "kind": "vague",
   "say": {
-   "people": "Family",
+   "people": "Family, we mostly call",
    "vague": "Adults, mostly",
-   "how": "calls",
    "wants": "I don't know",
    "date": "no",
    "knows": "a bit"
@@ -2603,9 +2602,8 @@
   "n": 144,
   "kind": "vague",
   "say": {
-   "people": "A relative",
+   "people": "A relative, we mostly call",
    "vague": "an adult",
-   "how": "phone",
    "wants": "stuff",
    "date": "no",
    "knows": "some"
@@ -3072,7 +3070,7 @@
   "say": {
    "people": "my uncel",
    "how": "calls",
-   "wants": "his gardenn",
+   "wants": "my gardenn",
    "date": "no",
    "knows": "nothin"
   },
@@ -3544,7 +3542,7 @@
   "n": 181,
   "kind": "long",
   "say": {
-   "people": "We adopted our daughter two years ago and her grandmother still calls every Sunday from Nepal. I want to talk about the kids and how everyone at home is, so she hears me trying. I know a few words.",
+   "people": "We adopted our little daughter two years ago and her grandmother still calls every Sunday from Nepal. I want to talk about the kids and how everyone at home is, so she hears me trying. I know a few words.",
    "date": "no"
   },
   "want": {
@@ -3648,15 +3646,11 @@
   "n": 185,
   "kind": "long",
   "say": {
-   "people": "My little sister married into a Nepali family and now her mother-in-law is like a second mum to me too. We video call and I want to talk about recipes and the baby. Just namaste and thank you so far.",
+   "people": "My partner's mother is like a second mum to me. We video call and I want to talk about recipes and the baby. Just namaste and thank you so far.",
    "date": "no"
   },
   "want": {
    "people": [
-    {
-     "who": "younger relative",
-     "age": "adult"
-    },
     {
      "who": "partner's mother",
      "age": "adult"
