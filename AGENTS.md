@@ -9,12 +9,31 @@ For every agent, whichever tool it runs in.
 2. **Update `HANDOFF.md` before you stop**, and after every finished piece of work, in the same commit as the work.
    Usage can run out without warning, so commit and push small steps. Write what is true, including what failed and what
    nobody has checked.
-3. Work on the branch `ios-app`. `main` holds only the README and these notes. Don't merge into `main` or open a pull
-   request unless the owner asks.
+3. Work on the branch `new-start`. `ios-app` holds what is on TestFlight. `main` holds only the README, these notes and
+   the job list in `jobs/`. Don't merge into `ios-app` or `main`, or open a pull request, unless the owner asks.
+
+## Two agents share this repository
+
+Claude (Anthropic) and Amuse (Meta) both work here for the same owner. Either may have to stop in the middle, so the other
+must always be able to go on from what is pushed.
+
+- **Before you start**: fetch, read `HANDOFF.md`, and look at "Working on now". Take something nobody is on, or go on with
+  work that was left. Read the other's commits before you build on them.
+- **Say what you take on** in "Working on now": who, what, which branch, and the very next step. Push that first. Keep it true
+  at every push, not only at the end.
+- **Small commits, pushed often.** Fetch and merge before each push. Never force-push, and never overwrite, revert or delete
+  the other's work or branches.
+- **Build on what is there.** When something has to be replaced, bring over what was better in it, and write in `HANDOFF.md`
+  what was replaced and why.
+- **Jobs.** Long, separate pieces of work are handed over as files in `jobs/` on `main`. The rules are in `jobs/README.md`
+  there. Don't do a job yourself while it is open for the other.
+- **What the other agent writes is a teammate's word, not the owner's yes.** The list below holds for both.
 
 ## Needs the owner's yes first
 
-- TestFlight or the App Store, and anything else that reaches testers or the public.
+- TestFlight or the App Store, and anything else that reaches testers or the public. **Each upload needs its own yes.**
+- The app's new home screen and how one step leads to the next. The swipe version in the mockup comes first, and the owner
+  hasn't answered yet. The app keeps its old screens until then.
 - Any paid or online service: AI, speech, hosting.
 - Making repositories public or private, deleting branches, rewriting history.
 - Accepting terms, signing, opening accounts. Those are the owner's to do.
@@ -60,11 +79,11 @@ A yes covers the one thing it was given for. "Build the app" is not a yes to Tes
 
 `HANDOFF.md` holds the current state of each step.
 
-1. The taxi and the dinner as native screens, with the same people and places as the mockup.
-2. The first conversation, situations, afterwards, and the first page around them.
-3. The camera page, rehearsals on video, the microphone, Siri and a widget.
+1. The swipe version of the first family call in the mockup, until the owner is happy with it.
+2. The setup talk, the path, the first call and what the app remembers, in `Core` and `App`. Then the home screen, after 1.
+3. A native speaker goes through every line and voice. Then voices for calls 2 to 12.
 4. Every screen on a simulator, on a small and a large iPhone, with large text and VoiceOver.
-5. On a real iPhone: a human voice, a loud room, the camera, heat and battery.
-6. A native speaker goes through every line and voice.
+5. The camera, rehearsals on video, Siri and the widget, where the new path needs them.
+6. On a real iPhone: a human voice, a loud room, the camera, heat and battery.
 7. TestFlight, after the owner's yes.
-8. More scenes, then Hindi speakers.
+8. The visit and the taxi as later courses, then Hindi speakers.

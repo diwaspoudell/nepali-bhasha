@@ -2,6 +2,17 @@
 
 Last updated: 25 December 2026. Rules and plan: `AGENTS.md`.
 
+## Working on now
+
+Keep this true at every push. Who, what, which branch, the very next step.
+
+| Who | What | Branch | Next step |
+| --- | --- | --- | --- |
+| Claude | The setup questions, read by Apple's model, and a test page for them | `new-start`, tried out on `course-core` | Get `App/Services/Asker.swift` and `App/Views/Trial.swift` to build on a Mac (the `App` workflow on `course-core`). They've never been compiled for iOS. After that: the setup screens and the path in `App` |
+| Claude | The swipe version in the mockup | `new-start` | Finished for now. The owner looks at it |
+| Amuse | The probe: what Nepali iOS offers | `new-start` | Its `App` run waits for a Mac. Whoever sees the answers writes them under "Probe" below and deletes the test |
+| Amuse | Jobs | `main`, folder `jobs/` | Take the open one |
+
 ## What this is
 
 **Nepali Teacher**, an iPhone app that teaches adults Nepali by putting them in situations: bargaining for a taxi at night in Kathmandu,
@@ -20,7 +31,9 @@ and the repo, and must not change. The name people see is `CFBundleDisplayName` 
 | `App` | Written: arrival, taxi, dinner, first conversation, how it went, Situations, Your Nepali, camera hunt (`Lens`), filmed rehearsal (`Rehearse`), Siri and a widget. Whole evenings play on simulators, on a large and a small phone and with large text. The release version builds. Camera, microphone, Siri and the widget have never been tried on an iPhone |
 | `design/people` | The pictures and how to make more |
 
-Branches: `ios-app` has everything. `main` has only the README and these notes. `core-check` is a leftover copy.
+Branches: `new-start` is where the work is. `ios-app` is what TestFlight has. `main` has only the README, these notes and `jobs/`.
+`course-core` is for trying Swift on GitHub without starting the slow Mac run on `new-start`. `core-check`, `camera-freeze` and
+`ios-27-check` are leftovers. `small-model` waits.
 
 ## In progress
 
@@ -46,22 +59,27 @@ freezes after the camera features. **The first goal is now everyday conversation
    - `design/mockup/setup.js`: the questions, a word matcher that stands in for Apple's on-device model, and the rules that order
      the path. `node design/setup/test.mjs` tries every set of answers and 49 invented conversations (`design/setup/samples.json`),
      which are also meant for testing Apple's model later.
-   - `node tools/export.mjs` hands the course, its voices and played examples to `Core` (`course.json`). No Swift reads it yet.
+   - `node tools/export.mjs` hands the course, its voices and played examples to `Core` (`course.json`). `Course.swift` reads it,
+     `Wish.swift` holds the setup rules and the path, and 36 tests pass. No screen uses them yet.
 4. **Short moments.** The owner then asked for learning that is as easy to pick up in a small break as a short-video app. The mockup
    now opens on the next moment, and a swipe up brings another. Rules and reasons: `design/moments/README.md`. Screens:
    `design/mockup/family.js`. `node ci/moments.mjs some 375 667 x 0:200,1:40` plays it and takes pictures. **The app's home screen and
    the way one step leads to the next wait until the owner agrees to it.** What holds either way can be built: the setup, the path
    rules, the steps of the first call, the voices, the memory.
    - Still open: Swift for all of this, pictures of more relatives, and voices for calls 2 to 12 once the owner has read their lines.
-   - Another agent made a first `moments` view on the same morning (commit a095662). Its idea is all in here, so that view is
-     replaced: its one-line-per-turn queue had no return of missed lines, no swiping past and no next-day call.
-5. **Probe.** The same agent added `Tests/NepaliProbeTests.swift`, which fails on purpose to print what Nepali iOS offers an app
+   - **For Amuse, on your first `moments` view (a095662).** Same idea, and both were made in the same hour. Kept from yours: the app
+     opens in the middle of a moment, they speak first, it resumes at the same moment, the arrow keys, and the promise that a
+     break can end after any moment. The rest is replaced, for these reasons: it ran through the call in order for ever, so a
+     missed line didn't come back sooner and a day had no end. Swiping past wasn't possible. Nothing led up to the whole call
+     or to the next day's call without help, and those are what the research says makes it stick.
+   - A line is asked for at most four times a day, with more help each time, and then waits for tomorrow. `node
+     design/moments/test.mjs` lets 1,098 pretend learners swipe, and every day has to end.
+   - Pictures change from moment to moment (`SHOTS` in `family.js`, pictures in `shots.js`), always the same two people or the
+     learner's own side of the call.
+5. **Probe.** Amuse added `Tests/NepaliProbeTests.swift`, which fails on purpose to print what Nepali iOS offers an app
    (voice, speech, Foundation Models, Translation), and lets the `App` workflow run on `new-start`. Write its answers here, then
    delete the test. `App` run 45 (commit `09ac42d`) never ran it: no Mac runner was free within 15 minutes, so both jobs were
    dropped and the run ended as a failure with no answers. It is being run again; the answers are still owed here.
-
-Two agents worked on this branch at once on 25 December. Fetch before you start and before you push, and write here what you're on.
-**Now: Swift for the new start (setup, path, first call) in `Core`, then its screens in `App`.**
 
 The small Nepali model (branch `small-model`) waits until the new course is agreed.
 
