@@ -33,7 +33,7 @@ import Testing
     @Test func aBeginnerIsLetGoEarlyAndStartsInTheKitchen() async throws {
         let s = Player2({ m, _ in self.want(m) == "namaste" ? .line("namaste", isBuilt: false) : m.tip == nil ? .out : .line(self.want(m), isBuilt: false) }) { p, _ in p.cue == "What would you do?" ? "lost" : nil }
         let f = try await run(s) { try await $0.visit() }
-        #expect(f.hasVisited && f.standing.kind() == .start && f.standing.level("hello") >= 3 && f.standing.level("day") == 0 && f.standing.next()[0].id == "tea")
+        #expect(f.hasVisited && f.standing.kind() == .some && f.standing.level("hello") == 3 && f.standing.level("well") == 2 && f.standing.level("day") == 0 && f.standing.next()[0].id == "tea")
         #expect(!s.spoken.contains { $0.line == "हिजो के गर्‍यौ?" }, "he goes on asking although nothing got through")
     }
     @Test func someoneQuickHearsAllFiveAndSkipsTheBeginning() async throws {
