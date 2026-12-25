@@ -8,3 +8,4 @@ Widget/Info.plist
 pictures/
 App/App.entitlements
 Widget/Widget.entitlements
+__pycache__
