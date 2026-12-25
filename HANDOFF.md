@@ -35,9 +35,16 @@ freezes after the camera features. **The first goal is now everyday conversation
    iPhone can show that the freeze is gone.
 2. **Xcode 27**, on the branch `ios-27`: Apple wants the iOS 27 kit from April 2027. The app keeps running on iOS 26. Every screen
    is checked on both before a build made that way goes out.
-3. **A new course in the mockup**, on that branch too: a path made from what the learner says they want, starting with one short
-   family call that grows. The course is written from teaching research, outside this repo for now. No change to the lessons
-   in `App` or `Core` before the owner agrees to the mockup. The taxi moves to a later course.
+3. **A new course in the mockup**, on that branch too. No change to the lessons in `App` or `Core` before the owner agrees to it.
+   The taxi moves to a later course.
+   - `design/mockup/course.js` is made by `node tools/course.mjs <folder>` from the course files (12 calls, researched, not
+     checked by a native speaker). Never edit lines in it by hand.
+   - `design/mockup/setup.js`: the questions, a word matcher that stands in for Apple's on-device model, and the rules that order
+     the path. `node design/setup/test.mjs` tries every set of answers and 48 invented conversations (`design/setup/samples.json`),
+     which are also meant for testing Apple's model later.
+   - `design/mockup/family.js`: first open, the questions typed or tapped, what it understood, the path, and the six steps of a call.
+     Only call 1 plays. `node ci/family.mjs some 375 667 x 40` plays it from first open and takes pictures.
+   - Still open: pictures of the relatives on the call, and voices for the new lines, once those lines are final.
 
 The small Nepali model (branch `small-model`) waits until the new course is agreed.
 
@@ -80,7 +87,7 @@ for a driver (when a line first needs one).
 ## Build and test
 
 - **Core**, any system with Swift 6: `cd Core && swift test`.
-- **App**, a Mac with Xcode 26: `brew install xcodegen && xcodegen generate`, then build the scheme NepaliBhasha.
+- **App**, a Mac with Xcode 27: `brew install xcodegen && xcodegen generate`, then build the scheme NepaliBhasha.
 - **Mockup**: serve `design/mockup` and open `index.html`. `node ci/mockup.mjs quick 6 2 393 750 q` lets a pretend learner
   play it in Chrome (`npm i --no-save puppeteer-core@24`, path in `CHROME`). `tools/look` has two scripts for looking at
   one person up close and at real-time motion.

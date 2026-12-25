@@ -210,3 +210,5 @@ main{height:100%;display:flex;flex-direction:column}
 .road .at b{opacity:1}.road .at i{background:var(--ink);box-shadow:0 0 0 4px color-mix(in srgb,var(--ink) 22%,transparent)}.road .done i{background:var(--mut)}.road .why{display:inline-block;font-size:14px;color:#F2C9A0}.road .visit b{font-weight:500}.road span{display:block}
 @media (max-height:680px){.now h1{font-size:25px}.fine{font-size:12px}.chips button{min-height:40px;padding:0 13px;font-size:15px}.face{width:70px;height:86px}}
 .own1>span:first-child{text-align:left!important;max-width:none!important}.own1>span:first-child .sm{text-align:left;max-width:none;padding-bottom:8px}.own1>span:first-child [lang=ne]{display:block;padding-top:6px}
+.v.talk{min-width:0;width:100%}.v.talk .foot{min-width:0;grid-template-columns:minmax(0,1fr)}.v.talk .foot>*{min-width:0}
+#sheet[data-k] .big{background:#FAF1EA;color:#120A0E}
