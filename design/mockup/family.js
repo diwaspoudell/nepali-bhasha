@@ -96,9 +96,9 @@ async function recall(A, u, xs, rounds = 2) { // only the meaning is shown; a li
 }
 const them = async (A, l, o = {}) => { const f = fill({ ...l, en: parts(l).map(p => p.en).join(" ") }); if (o.broken) { Pic.pose("ask"); cap(null); K.setU({ m: "note", t: "The line breaks up." }); await A(K.crackle(f.ne, voice())); return; } await A(says({ ...f, en: o.bare ? "" : f.en }, o.pose || (/\?$/.test(l.ne) ? "ask" : "glad"), 0)); if (o.bare) cap({ ...f, en: "" }); };
 async function converse(A, u, lines, o = {}) {
-  const L = lines.flatMap(l => l.who == "me" ? parts(l) : [l]); for (let i = 0; i < L.length; i++) { const l = L[i], nx = L[i + 1];
-    if (l.who != "me") { const again = nx?.who == "me" && /फेरि भन्|^हजुर\?/.test(nx.ne); /* they ask for it again, so this time it has to be hard to hear */ await them(A, l, { broken: again }); await A(wait(250)); continue; }
-    const r = await A(make(target(u, l, { cue: o.cold ? "Your turn" : `“${cap1(l.en)}”`, secret: o.cold ? cap1(l.en) : "" }), { hint: "", alts: [] })); mark(u, l, r.g); if (!r.g) T.slip = l; Pic.pose("glad"); await A(wait(300)); }
+  const L = lines.flatMap(l => l.who == "me" ? parts(l) : [l]); let lost = 0; for (let i = 0; i < L.length; i++) { const l = L[i], nx = L[i + 1];
+    if (l.who != "me") { lost = 0; const again = nx?.who == "me" && /फेरि भन्|^हजुर\?/.test(nx.ne); /* they ask for it again, so this time it has to be hard to hear */ await them(A, l, { broken: again, bare: o.cold }); lost = again; await A(wait(250)); continue; }
+    const r = await A(make(target(u, l, { cue: o.cold ? lost ? "You couldn't hear that" : "Your turn" : `“${cap1(l.en)}”`, secret: o.cold ? cap1(l.en) : "" }), { hint: "", alts: [] })); mark(u, l, r.g); if (!r.g) T.slip = l; Pic.pose("glad"); await A(wait(300)); }
 }
 const goal = u => `Your goal: ${u.can.replace(/^I can /, "").replace(/\.$/, "")}.`;
 async function retry(A, u) { const w = T.slip || T.said.find(x => x[2] == 1)?.[1]; if (!w) return; cap(null); Pic.pose("rest"); const r = await A(make(target(u, w, { cue: `“${fill(w).en}”` }), { hint: "One line to try again.", alts: [] })); mark(u, w, r.g); }
@@ -116,7 +116,7 @@ const FLOW = [
   async (A, u) => { const [a, b] = deal(u); if (b.length) { await teach(A, u, b, `${num(b.length)} more, so that you can keep a call going and end it.`); await recall(A, u, [...b, a[0]], 1); } cap(null); Pic.pose("rest"); await A(K.panel(howHTML(u))); for (const s of SWAP[u.n] || []) { const r = await A(pickOne(s.q, s.o, { rich: 1 })); const ok = r == s.o[s.r]; fx(ok ? 520 : 180, .12, .06, "sine"); K.setU({ m: "note", t: (ok ? "Yes. " : "The other one. ") + s.why }); T.got += ok; T.of++; await A(wait(ok ? 1500 : 2400)); } },
   async (A, u) => { await A(tap("Answer", { hint: goal(u) + " If you miss something, tap the speaker to hear it again. Nothing can go wrong." })); await converse(A, u, u.call); await retry(A, u); },
   async (A, u) => { const c = deal(u)[2]; if (c.length) { await teach(A, u, c, `${num(c.length)} more ${c.length == 1 ? "line" : "lines"} first.`); await recall(A, u, c, 1); } await A(tap("Answer", { hint: "The same call with one change: this time they ask first." })); await converse(A, u, u.again); await retry(A, u); },
-  async (A, u) => { await A(tap("Answer", { hint: "" })); await converse(A, u, u.again, { cold: 1 }); }
+  async (A, u) => { await A(tap("Answer", { hint: `${who() ? ne(who()) : "Your relative"} is calling. Nothing on the screen tells you what to say this time.` })); await converse(A, u, u.again, { cold: 1 }); }
 ];
 const SWAP = { 1: [{ q: "You ask how they are. Which ending?", o: ["सन्चै हुनुहुन्छ?", "सन्चै छु।"], r: 0, why: "हुनुहुन्छ goes with you." }, { q: "You say that you're well. Which ending?", o: ["सन्चै हुनुहुन्छ?", "सन्चै छु।"], r: 1, why: "छु goes with I." }] };
 const howHTML = u => `<h2>${esc(u.grammar.point)}</h2><p>${K.mix(u.grammar.note)}</p>`;
