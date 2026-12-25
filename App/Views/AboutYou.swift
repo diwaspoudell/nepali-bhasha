@@ -2,26 +2,27 @@ import NepaliCore
 import SwiftUI
 
 /// One question about the learner. They answer in their own words, which Apple's model on this iPhone reads, or tap an answer.
-/// Without that model the whole question is asked as choices, and it ends in the same fields.
+/// While Apple Intelligence is off or loading, it says how to turn it on, and that starting without questions works too.
 struct Questions: View {
     @Environment(Store.self) private var store
-    var asChoices = !Asker.isReady
     let done: () -> Void
     /// The question on the screen. It stays while answers are being tapped, and moves on only with Next.
     @State private var now: Wish.Question?
     @State private var typed = ""
     @State private var said: String?
     @State private var isReading = false
-    @State private var tapping: Bool?
+    /// "More choices" shows every answer to this one question.
+    @State private var isTapping = false
+    @State private var wait = Asker.wait
+    @Environment(\.scenePhase) private var phase
     @FocusState private var isTyping: Bool
     private let c = Course.shared
     private var wish: Wish { store.family.wish }
-    private var isTapping: Bool { tapping ?? asChoices }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
             HStack { Spacer(); Button("Skip the rest", action: done).font(.callout).frame(minHeight: 44) }.foregroundStyle(Color.cream.opacity(0.85))
-            if let q = now {
+            if let wait { TurnOn(wait: wait, start: done) } else if let q = now {
                 ScrollView {
                     VStack(alignment: .leading, spacing: 16) {
                         if let said { Text(said).font(.callout).foregroundStyle(Color.cream.opacity(0.85)).transition(.opacity) }
@@ -38,13 +39,14 @@ struct Questions: View {
         .padding(.horizontal, 20).padding(.bottom, 12).foregroundStyle(Color.cream).background(Color("Night"))
         .animation(.easeOut(duration: 0.25), value: now)
         .onAppear { if now == nil { go() } }
+        .onChange(of: phase) { _, p in if p == .active { wait = Asker.wait } }
     }
     private func go() { now = wish.next; if now == nil { done() } }
     private func chips(_ q: Wish.Question) -> some View {
         VStack(alignment: .leading, spacing: 10) {
             Flow(spacing: 10) {
                 ForEach(q.isVague && q.field == .people ? ["An adult", "A child"] : c.asks[q.field.rawValue]!.chips, id: \.self) { t in Button(t) { answer(t, q) }.buttonStyle(Chip()) }
-                if !q.isVague { Button("More choices") { tapping = true }.buttonStyle(Chip()) }
+                if !q.isVague { Button("More choices") { isTapping = true }.buttonStyle(Chip()) }
                 Button("I'm not sure") { answer("I'm not sure", q) }.buttonStyle(Chip(quiet: true))
             }
         }.disabled(isReading)
@@ -61,15 +63,34 @@ struct Questions: View {
     private func answer(_ text: String, _ q: Wish.Question) {
         guard !isReading else { return }
         let before = wish; isTyping = false
-        if isTapping { store.family { f in f.change { if !$0.asked.contains(q.field) { $0.asked.append(q.field) } } }; said = nil; tapping = nil; return go() }
+        if isTapping { store.family { f in f.change { if !$0.asked.contains(q.field) { $0.asked.append(q.field) } } }; said = nil; isTapping = false; return go() }
         isReading = true
         Task {
             var h = Reading(); let isUnsure = Wish.isUnsure(text)
-            if !isUnsure { do { h = try await Asker().read(text, asked: q, known: before) } catch { isReading = false; tapping = true; return } } // the model stopped, so the same question comes as choices
+            if !isUnsure { do { h = try await Asker().read(text, asked: q, known: before) } catch { isReading = false; isTapping = true; wait = Asker.wait; return } } // the model stopped, so the same question comes as choices
             store.family { f in f.change { $0.asked.append(q.field); $0.take(h, said: text, asked: q.field) } }
             let back = c.saidBack(from: before, to: wish)
             said = isUnsure ? "That's fine. You can say it later." : back.isEmpty ? "I didn't get that, so I've left it open." : back
             typed = ""; isReading = false; go()
+        }
+    }
+}
+
+/// How to turn Apple Intelligence on, for an iPhone that has it but doesn't use it yet.
+private struct TurnOn: View {
+    let wait: Asker.Wait, start: () -> Void
+    private var title: String { wait == .loading ? "Apple Intelligence is still loading" : "Turn on Apple Intelligence" }
+    private var text: String {
+        wait == .loading ? "Your iPhone is downloading it. That goes faster on Wi-Fi and while it's charging. Come back in a while, or start without the questions."
+            : "It understands your answers here on your iPhone, so that your calls fit your family. Open Settings, then Apple Intelligence & Siri, and turn it on."
+    }
+    var body: some View {
+        VStack(alignment: .leading, spacing: 14) {
+            Spacer()
+            Text(title).font(.title.weight(.bold)).accessibilityAddTraits(.isHeader)
+            Text(text).fixedSize(horizontal: false, vertical: true)
+            Button("Just start with family talk", action: start).buttonStyle(BigButton())
+            Text("You can answer the questions later.").font(.footnote).foregroundStyle(Color.cream.opacity(0.8)).frame(maxWidth: .infinity)
         }
     }
 }

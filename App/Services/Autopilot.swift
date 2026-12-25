@@ -48,11 +48,11 @@ import SwiftUI
     /// The questions about the learner, what was understood and the path, for a few invented people.
     private static func newStart(_ store: Store) async {
         let picks: [Wish.Field: [String]] = [.people: ["grandmother", "uncle", "younger relative"], .how: ["both"], .wants: ["food and cooking", "health and feelings"], .date: ["wedding"], .knows: ["a few words"], .purpose: ["work"]]
-        go("new-words"); await rest(1.5); await photo("q-in-words"); go("new-questions"); await rest(1.5)
+        go("new-questions"); await rest(2.5)
         while let q = store.family.wish.next {
             await photo("q-\(q.field.rawValue)"); store.family { f in f.change { w in for v in picks[q.field] ?? [] { w.pick(v, in: q.field) } } }
             await rest(0.6); await photo("q-\(q.field.rawValue)-picked"); if store.family.wish.asked.count > 5 { break }
-            go("new-path"); await rest(0.5); go("new-questions"); await rest(0.9)
+            go("new-path"); await rest(1.2); go("new-questions"); await rest(1.2)
         }
         store.family { $0.callword = "hajuraama"; $0.wish.words = "I want to talk to her before the wedding without anyone translating" }
         for t in ["new-understood", "new-path", "new-model"] { go(t); await rest(1.2); await photo(t) }

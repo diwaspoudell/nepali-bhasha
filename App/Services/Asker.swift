@@ -9,8 +9,17 @@ struct Asker: Sendable {
     let course: Course
     init(_ c: Course = .shared) { course = c }
 
-    /// False on an iPhone without Apple Intelligence, with it switched off, or while it's still loading. Then the same questions are asked as choices.
-    static var isReady: Bool { SystemLanguageModel.default.isAvailable && SystemLanguageModel.default.supportsLocale(Locale(identifier: "en_US")) }
+    /// Why it can't be asked now. Every iPhone this app is for has Apple Intelligence, so it's either switched off or still loading.
+    enum Wait { case switchedOff, loading, other }
+    static var isReady: Bool { wait == nil }
+    static var wait: Wait? {
+        switch SystemLanguageModel.default.availability {
+        case .available: nil
+        case .unavailable(.appleIntelligenceNotEnabled): .switchedOff
+        case .unavailable(.modelNotReady): .loading
+        default: .other
+        }
+    }
 
     func read(_ said: String, asked q: Wish.Question, known: Wish) async throws -> Reading {
         guard Self.isReady else { throw Trouble.notHere }
