@@ -8,3 +8,5 @@ const V = { y: {}, p: {}, m: {}, f: {}, ear: {} }, miss = []; for (const [r, L] 
 if (miss.length) { console.log("missing:", miss.join(", ")); process.exitCode = 1; }
 const text = "// Made by tools/call.mjs. Computer-made voices, not checked by a native speaker.\nwindow.CALL = " + JSON.stringify({ who, V }) + ";\n", at = new URL("voices.js", D); if (!fs.existsSync(at) || fs.readFileSync(at, "utf8") != text) fs.writeFileSync(at, text);
 if (process.argv[2]) { const o = process.argv[2]; fs.mkdirSync(o, { recursive: true }); for (const f of ["index.html", "call.css", "call.js", "voices.js"]) fs.copyFileSync(new URL(f, D), o + "/" + f); for (const f of ["film.js", "ear.js", "calls.js", "shots.js"]) fs.copyFileSync(new URL(f, M), o + "/" + f); }
+
+const broken = ;
