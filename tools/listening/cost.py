@@ -101,21 +101,32 @@ class Trace:
         self.silence = float((best - logs[:, -1]).sum()) if self.moments else 0.0
 
 
+def _prepared(line, pieces):
+    """A line's parts with the groupings cost() needs, kept for next time.
+    The same piece twice needs a silence in between, or it's one long piece,
+    so parts are grouped by where they end and which piece they are."""
+    if not hasattr(pieces, "_ready"):
+        pieces._ready = {}
+    if line not in pieces._ready:
+        piece, frm, to, end, letters = pieces.parts(line)
+        group = {}
+        for k in range(len(piece)):
+            group.setdefault((int(to[k]), int(piece[k])), len(group))
+        gid = np.array([group[(int(to[k]), int(piece[k]))] for k in range(len(piece))])
+        # for each part, the group of parts ending where it starts with its piece
+        before = np.array([group.get((int(frm[k]), int(piece[k])), len(group))
+                           for k in range(len(piece))])
+        pieces._ready[line] = (piece, frm, to, end, letters, gid, before, len(group))
+    return pieces._ready[line]
+
+
 def cost(line, trace, pieces):
     """How badly a line fits: how much less likely it is than the best reading
     of all, in total and for each of its letters. 0 is a perfect fit.
     None when it can't be said in that time."""
-    piece, frm, to, end, letters = pieces.parts(line)
+    piece, frm, to, end, letters, gid, before, groups = _prepared(line, pieces)
     if letters == 0 or trace.moments == 0:
         return None
-    # the same piece twice needs a silence in between, or it's one long piece:
-    # group the parts by where they end and which piece they are
-    group = {}
-    for k in range(len(piece)):
-        group.setdefault((int(to[k]), int(piece[k])), len(group))
-    gid = np.array([group[(int(to[k]), int(piece[k]))] for k in range(len(piece))])
-    # for each part, the group of parts ending where it starts with its piece
-    before = np.array([group.get((int(frm[k]), int(piece[k])), -1) for k in range(len(piece))])
     column = np.where(piece == ANYTHING, trace.pieces, piece)
     # every way of spreading every spelling over the moments, silence around each piece
     rest = np.zeros(end + 1)
@@ -124,10 +135,7 @@ def cost(line, trace, pieces):
     scale = 0.0
     for m in range(trace.moments):
         ended = np.bincount(to, weights=on, minlength=end + 1)
-        again = np.zeros(len(piece))
-        known = before >= 0
-        if known.any():
-            again[known] = np.bincount(gid, weights=on, minlength=len(group))[before[known]]
+        again = np.bincount(gid, weights=on, minlength=groups + 1)[before]
         nxt = (on + rest[frm] + np.maximum(0.0, ended[frm] - again)) * trace.at[m, column]
         rest = (rest + ended) * trace.at[m, trace.pieces - 1]
         on = nxt
