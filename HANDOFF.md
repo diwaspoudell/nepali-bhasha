@@ -91,6 +91,8 @@ on 25 December to adding it and linking it to the study plan. An upload needs it
 
 ### What people are called
 
+In the scenes it's `Family.kin`: asked the first time someone turns up, one word for each person. Below is how the first version did it, which still holds for its old saves and for every new line.
+
 Asked, never assumed: whose family it is, what they call the mother and the father (before the first knock), and the word
 for a driver (when a line first needs one).
 
@@ -105,7 +107,7 @@ for a driver (when a line first needs one).
 - Each of the three drivers gets his own word, because the word depends on his age: `driver0` to `driver2`, and `driver`
   is the one in front of the learner now.
 - `Learner.terms` keeps an option's id, a typed word as typed, `?` for not sure yet (asked again next time) or `-` for no
-  word. Your Nepali changes them later.
+  word. They were changed on a page that's gone.
 - Every word on offer has its own recordings and shapes for every line. A new one needs them too, and a test checks.
 - A typed word has no recording. The voice then leaves the word out and never says another one. Speech is compared with
   all families' recordings of the line and only the rest of it is checked, so there the line has to be the nearest one.
@@ -126,25 +128,23 @@ for a driver (when a line first needs one).
   one person up close and at real-time motion.
 - **After changing lines or rules in the mockup**: `node tools/export.mjs`. It copies lines, voices and test cases into
   `Core`. It finds code in `app.js` by marker comments, so keep those.
-- **Quick build** (`.github/workflows/quick.yml`) runs at a push to `course-core`: builds the app with Xcode 26 on a Mac that starts at once,
-  runs all tests and prints pictures of the new setup screens. Use it before the slower `App` run.
+- **Quick build** (`.github/workflows/quick.yml`) runs at every push that changes the app: builds it with Xcode 26 on a Mac that starts at once, runs all tests, and prints pictures of whole visits on an iPhone 17, a small and a large one, with large text and silently.
 - **GitHub Actions**: `Core` and `Mockup` run in a minute or two. `App` needs a Mac runner, and those are often full: a
   job that waits 15 minutes is dropped. Run it again. It tries macos-26 and macos-15, and one is enough. Its log holds
   contact sheets as base64 between `SHEET-BEGIN` and `SHEET-END`.
-- `PLAY=pages` in `ci/pictures.sh` photographs the pages between evenings, for someone who has used the app for a few days.
+- `PLAY=pages` in `ci/pictures.sh` photographs the pages about the learner, `PLAY=motion` films the first visit at its real pace.
 - Load film textures with the callback version of `newTexture`. The one that waits blocks the thread that all async work
-  shares, and the app froze after a scene. Only one moving picture (`FilmView`) at a time all the same; covers are still images.
+  shares, and the app froze after a scene. Only one moving picture (`FilmView`) at a time.
 - The Mac compiler is stricter than Linux: split long sums, and Siri's phrases need one plain `let` per line.
 
 ## Decided so far
 
 - English speakers first, Hindi later. Adults only: an earlier, more playful design was dropped as childish.
-- No flashcards, scores or streaks. Scenes teach, and a lost fare or a second helping of rice is the feedback.
+- No flashcards, scores or streaks. Scenes teach, and how the person reacts is the feedback.
 - Realistic people instead of drawn ones.
 - Apple's on-device model picks lines from the list for "how do I say". It doesn't support Nepali, so it writes none.
 - Nepali voices are made in advance with Piper and shipped in the app. iOS 26 has no Nepali voice and no Nepali speech
-  recognition, so speech is compared with stored shapes of each line, on the phone.
-- The first conversation's answers are practice lines, not facts about the learner. The app says so.
+  recognition, so the listening model works out on the phone which line was said.
 
 ## After the first TestFlight build
 
