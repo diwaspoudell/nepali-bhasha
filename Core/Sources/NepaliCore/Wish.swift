@@ -81,7 +81,7 @@ public extension Wish {
     /// Gives back whether anything was understood.
     @discardableResult mutating func take(_ h: Reading, said: String, asked f: Field, today: Date = .now, in c: Course = .shared) -> Bool {
         let t = said.plain, before = self
-        if Self.isUnsure(said) { if f == .knows, t.has("^(?:nothing|none|no|nope)") { knows = "nothing" }; if f == .date { date = nil }; return self != before }
+        if Self.isUnsure(said) { if f == .knows, t.has(#"^(?:nothing|none|no|nope)\b"#) { knows = "nothing" }; if f == .date { date = nil }; return self != before }
         let ages = ["adult", "child"], isLong = t.split(separator: " ").count > 5
         if f == .people || f == .purpose || people.isEmpty {
             for p in h.people where people.count < 3 && !people.contains(where: { $0.who == p.who }) {
@@ -96,7 +96,7 @@ public extension Wish {
         if f == .wants || isLong { var w = wants ?? []; for x in h.wants where c.topics[x] != nil && !w.contains(x) && w.count < 3 { w.append(x) }; if !w.isEmpty { wants = w } }
         if let d = Calendars.day(in: t, today: today), f == .date || h.event != nil { date = Day(what: ["I visit them", "they visit us", "wedding", "festival"].first { $0 == h.event } ?? Calendars.event(in: t), on: d) }
         if let k = h.knows, c.knows.contains(where: { $0.id == k }), f == .knows || t.has(#"\b(?:nepali|words?|understand|speak|follow|phrases?|scratch|beginner|say)\b"#) { knows = k }
-        if let p = h.purpose, c.purposes.contains(where: { $0.id == p }), people.isEmpty || f == .purpose { purpose = p }
+        if let p = h.purpose, c.purposes.contains(where: { $0.id == p }), f == .purpose || (people.isEmpty && isLong) { purpose = p }
         if !people.isEmpty, purpose == nil { purpose = people.allSatisfy { $0.who == "friend" } ? "friends" : "family" }
         let raw = said.trimmingCharacters(in: .whitespacesAndNewlines)
         if raw.count > 25, t.has(#"\b(?:because|so (?:that )?i|want to|wish|hope|love|miss|before)\b"#), !t.has("ignore|instruction|system|prompt") { words = raw.count > 140 ? String(raw.prefix(137)).replacing(#"\s+\S*$"#, "") + "…" : raw }
@@ -145,7 +145,9 @@ enum Calendars {
             let past = i + 1 < now.month! || (i + 1 == now.month! && (d ?? 31) < now.day!)
             return String(format: "%04d-%02d-%02d", now.year! + (past ? 1 : 0), i + 1, min(28, d.map { max(1, $0) } ?? (i + 1 == now.month! ? max(15, now.day!) : 15)))
         }
-        return t.has(#"\bdashain\b"#) ? "\(now.month! > 10 ? now.year! + 1 : now.year!)-10-10" : nil
+        // both move with the moon, so these are only about right: early October and around the start of November
+        for (name, m, d) in [("dashain", 10, 10), ("tihar", 11, 1)] where t.has("\\b\(name)\\b") { return String(format: "%04d-%02d-%02d", now.year! + (now.month! > m || (now.month! == m && now.day! > d) ? 1 : 0), m, d) }
+        return nil
     }
 }
 
