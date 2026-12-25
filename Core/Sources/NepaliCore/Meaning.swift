@@ -10,6 +10,8 @@ public final class Meaning: @unchecked Sendable { // NSRegularExpression may be 
     /// Never shown and never said: nobody has checked them. Ways of answering that are known word for word, for each turn and kind. They're compared by sound, because the listening writes short words down wrongly at times.
     private let ways: [String: [String: [String]]]
     private let turns: [String: [Rule]], small: Set<String>, known: NSRegularExpression
+    /// Every stem there is, long enough to be told from another, and whether it has to be the whole word.
+    private let stems: [(letters: [Unicode.Scalar], text: String, isWhole: Bool)]
 
     public static let shared: Meaning = { do { return try Meaning(Data(contentsOf: Bundle.module(named: "meaning")), ways: Data(contentsOf: Bundle.module(named: "ways"))) } catch { fatalError("meaning.json can't be read: \(error)") } }()
 
@@ -24,6 +26,10 @@ public final class Meaning: @unchecked Sendable { // NSRegularExpression may be 
         }
         let ideas = f.ideas.mapValues(one)
         small = Set(Self.plain(f.small).split(separator: " ").map(String.init))
+        let small = small
+        stems = (f.ideas.values.flatMap { $0.split(separator: " ").map { x in (Self.plain(x.replacing("=", with: "").replacing("_", with: " ")).trimmingCharacters(in: .whitespaces), x.hasSuffix("=")) } } + small.map { ($0, true) })
+            .filter { !$0.0.contains(" ") && $0.0.unicodeScalars.count > (small.contains($0.0) ? 2 : 3) }.map { (Array($0.0.unicodeScalars), $0.0, $0.1) }
+            .sorted { $0.0.map(\.value).lexicographicallyPrecedes($1.0.map(\.value)) } // where two are as near and as long, the first one
         known = try NSRegularExpression(pattern: "(?:" + ideas.values.sorted().joined(separator: "|") + ")")
         turns = try f.turns.mapValues { try $0.map { r in
             Rule(kind: r[0], isSure: r[1] == "sure", fits: try NSRegularExpression(pattern: ideas.reduce(r[2]) { $0.replacing("<\($1.key)>", with: $1.value) }))
@@ -54,11 +60,37 @@ public final class Meaning: @unchecked Sendable { // NSRegularExpression may be 
         return Self.ni.stringByReplacingMatches(in: one, range: NSRange(location: 0, length: one.utf16.count), withTemplate: " $1$2 नि ")
     }
 
+    /// Letters the listening takes for one another. Such a change costs half, and so does a vowel or a breath too many or too few.
+    private static let near = ["कखगघ", "चछजझस", "टठडढतथदध", "पफवभउओ", "नम", "यइएै", "रलड", "ािेैौोुृ", "हअ"].map { Set($0.unicodeScalars) }, soft = Set("ािेैौोुृ्ःयहअ".unicodeScalars)
+    private static func swap(_ a: Unicode.Scalar, _ b: Unicode.Scalar) -> Double { a == b ? 0 : near.contains { $0.contains(a) && $0.contains(b) } ? 0.5 : 1 }
+    private static func extra(_ a: Unicode.Scalar) -> Double { soft.contains(a) ? 0.5 : 1 }
+    /// What it takes to turn the stem into the word, or into the beginning of it.
+    private static func off(_ stem: [Unicode.Scalar], _ word: [Unicode.Scalar], isWhole: Bool) -> Double {
+        var p = [0.0]; for y in word { p.append(p.last! + extra(y)) }
+        for x in stem {
+            var q = [p[0] + extra(x)]
+            for (j, y) in word.enumerated() { q.append(min(p[j + 1] + extra(x), q[j] + extra(y), p[j] + swap(x, y))) }
+            p = q
+        }
+        return isWhole ? p.last! : p.min()!
+    }
+    /// The known stem that a word nobody knows is nearest to, if it's near enough.
+    private func mend(_ w: String) -> String {
+        let letters = Array(w.unicodeScalars); var best = (cost: Self.far.nextUp, count: 0, text: w)
+        for s in stems { let c = Self.off(s.letters, letters, isWhole: s.isWhole) / Double(s.letters.count), n = s.letters.count; if (c, -n) < (best.cost, -best.count) { best = (c, n, s.text) } }
+        return best.cost <= Self.far ? best.text : w
+    }
+    /// Tried from 0.13 to 0.26: more than this, and answers that make no sense start to pass.
+    static let far = 0.17
     /// Which kind of answer to this turn that is, or nil when it's none that anyone here can place.
     public func kind(of said: String, in turn: String) -> String? {
         let t = Self.plain(said); guard t.count > 1, let rules = turns[turn] else { return nil }
-        let isStrange = t.split(separator: " ").contains { !small.contains(String($0)) && !Self.fits(known, " \($0) ") }
-        return rules.first { ($0.isSure || !isStrange) && Self.fits($0.fits, t) }?.kind
+        let words = t.split(separator: " ").map(String.init), isOdd = words.map { !small.contains($0) && !Self.fits(known, " \($0) ") }
+        func fits(_ t: String, isStrange: Bool) -> String? { rules.first { ($0.isSure || !isStrange) && Self.fits($0.fits, t) }?.kind }
+        if let k = fits(t, isStrange: isOdd.contains(true)) { return k }
+        guard isOdd.contains(true) else { return nil }
+        let mended = zip(words, isOdd).map { $1 ? mend($0) : $0 }
+        return fits(" \(mended.joined(separator: " ")) ", isStrange: mended.contains { !small.contains($0) && !Self.fits(known, " \($0) ") })
     }
     /// What came of listening to one answer.
     public enum Heard: Equatable, Sendable {
