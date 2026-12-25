@@ -8,6 +8,7 @@ Keep this true at every push. Who, what, which branch, the very next step.
 
 | Who | What | Branch | Next step |
 | --- | --- | --- | --- |
+| Claude | **First of all: whoever speaks Nepali gets through every scene in their own words.** The owner tried build 20 as a fluent speaker: it only took exact replies | `scenes-app` | The app goes by the meaning now, see "Understanding any answer". Next: Amuse's second set of answers and real voices as the test, the pictures looked at, then the owner is asked about an upload |
 | Claude | The setup questions as native screens | `scenes-app` | They come after the first visit (`App/Views/AboutYou.swift`). The page with twelve calls is gone. Still to see: answers being tapped, and Apple's model, which no simulator on GitHub has |
 | Claude | **The scenes are in the app, in place of the old lessons.** The owner agreed to them on 25 December: the shape of a lesson is settled | `scenes-app`, merged into `new-start` | Done: build 20 holds the scenes and is on TestFlight for the owner alone, since 25 December, 22:43 UTC (commit 699a685). The next upload needs a new yes, and so does a Nepali line that isn't in the course. Now the owner tries it on a real iPhone. After that, in this order and nothing new: the listening on real people's recordings, a scene for a situation that a learner describes, lessons 13 to 24 |
 | Claude | Dropped: the family call as the shape of a lesson. Nothing is deleted | `family-call-app` | The scenes take its place. Its sound, its film and its silent answers go into them |
@@ -54,9 +55,21 @@ save has to open, and they may come back as a later course. Their screens are in
   with the app.
 - Builds 18 (old lessons) and 20 (the scenes) are on TestFlight for the owner alone. Every further upload needs a new yes.
 
+## Understanding any answer
+
+Since 25 December the scenes no longer ask which line it was. The plan and its targets: `design/meaning/PLAN.md`.
+- The model writes down what it hears (`Trace.said`). `Meaning.swift` in `Core` turns that into a kind of answer (eaten, not yet, asks back) with the stems and rules of `Resources/meaning.json`: first as written, then with words that are
+  nearly a known one, last by the sound of the ways in `ways.json`, which are never shown or said. `tools/meaning/meaning.py` does the same in Python, and `MeaningTests` compares the two. **After any change to the rules: `python3 tools/meaning/meaning.py --fixtures`.**
+- What the person says back to each kind is `re` in `design/scenes/scenes.js`, with `sad`, `skip` and `as`. Any answer that makes sense counts as said alone. What nobody can place is asked again once if it was short, then the scene goes on, and the record says nothing.
+- **Numbers.** Build 20 took 8 of 100 free answers. On 380 answers the rules had never seen (Amuse's `design/meaning/heard.json`, nearly all made up): 95 of 100 understood as written words, 85 of 100 when a computer voice said them, 5 of 100 taken that make no sense.
+  The rules were improved on that set afterwards, so it's no test any more. No real person has been measured yet.
+- **The end of a turn** is `Endpoint` in `Listening.swift`: 1.3 seconds of quiet, up to 15 in all, relative to the room. Build 20 waited 0.8 and stopped at 7, which cut 6 of 10 longer sentences short in `tools/meaning/pauses.py`.
+- In the app, You > What I heard shows the last answers as they were written down, until the app closes.
+- New recordings by the same voices: Piper's ne_NP-google-medium (mother speaker 15, pitch up 1.14; the learner's own lines 8, 1.12; the whisper 3, 1.08) and ne_NP-chitwan-medium (father, 1.18). Several tries of each line, and the listening model picks the clearest.
+
 ## Listening with a real Nepali model
 
-on 25 December to adding it and linking it to the study plan. An upload needs its own yes.
+The owner agreed on 25 December to adding it and linking it to the study plan. An upload needs its own yes.
 - **Listener.** AI4Bharat's Nepali model (MIT, 138 MB) runs on the phone. `Catching.swift` in `Core` prepares the sound, and works out
   from the text alone which line it was. `Listener.swift` keeps the model, `Runtime.swift` calls ONNX Runtime. A new line needs no
   recording. `Microphone.hear` uses it in the old lessons too, and compares stored voices only when the model can't open.

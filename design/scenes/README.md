@@ -58,7 +58,7 @@ never speaks, one in a noisy room, one who follows more than they say, a quick o
 
 ## What it can't judge
 
-- **How good someone's accent is.** It knows which line was said, not how well. The page says so.
+- **How good someone's accent is.** It knows what was meant, not how well it was said. The page says so.
 - **Free talk.** A good answer that isn't one of the course's lines can't be recognised. It's then "I couldn't make that out, that's on me", and counts for nothing.
 - **A lucky guess** out of three meanings. One right pick only means "follows it", and the next scene corrects it.
 
