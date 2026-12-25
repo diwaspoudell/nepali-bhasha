@@ -23,6 +23,9 @@ A yes covers the one thing it was given for. "Build the app" is not a yes to Tes
 
 ## Rules for the product
 
+- **First goal: everyday conversation with relatives and family**, the quick daily call and the longer weekly one. The
+  course is shaped by what each learner says they want. Situations like the taxi come later.
+- **Nepali the way people really say it**, never English put into Nepali words. Look it up, and say so when nobody has checked it.
 - **For adults.** No cartoons, points, streaks, confetti or cheering. Calm, exact, a little dry.
 - **Teach a word at the moment it's needed**, inside a scene. No flashcards and no briefing pages. Word, then phrase, then
   sentence. The same word is needed again later with less help.

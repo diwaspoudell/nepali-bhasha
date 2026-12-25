@@ -1,6 +1,6 @@
 # Handoff
 
-Last updated: 24 December 2026. Rules and plan: `AGENTS.md`.
+Last updated: 25 December 2026. Rules and plan: `AGENTS.md`.
 
 ## What this is
 
@@ -24,7 +24,22 @@ Branches: `ios-app` has everything. `main` has only the README and these notes. 
 
 ## In progress
 
-The check of every screen on simulators, before the first TestFlight build.
+The owner tried build 15 and said that the flow feels random, that landing in Kathmandu is the wrong start, and that the app
+freezes after the camera features. **The first goal is now everyday conversation with relatives and family.**
+
+1. **The freeze.** Fixed on this branch, for a build that holds nothing else new. The likely cause, read from the code and not
+   seen happening: the camera started and stopped on the queue that also received its pictures, while the main thread set up the
+   session, its preview and the sound. Now `CameraRig` does all of it on its own queue, pictures arrive on another,
+   `Camera` works towards the page's last wish one step at a time, `Audio` moves sound changes off the main thread, and
+   `Microphone.listen` always comes back. Tests cover starts and stops that overlap. A simulator has no camera, so only a real
+   iPhone can show that the freeze is gone.
+2. **Xcode 27**, on the branch `ios-27`: Apple wants the iOS 27 kit from April 2027. The app keeps running on iOS 26. Every screen
+   is checked on both before a build made that way goes out.
+3. **A new course in the mockup**, on that branch too: a path made from what the learner says they want, starting with one short
+   family call that grows. The course is written from teaching research, outside this repo for now. No change to the lessons
+   in `App` or `Core` before the owner agrees to the mockup. The taxi moves to a later course.
+
+The small Nepali model (branch `small-model`) waits until the new course is agreed.
 
 - `App/Scenes/Play.swift` is the `Stage` that `Taxi`, `Dinner` and `Seat` in `Core` drive. `Night.swift` runs one evening.
   To leave a scene, cancel its task. `SceneScreen.swift` draws it. `NepaliBhashaApp.swift` decides which screen shows.
