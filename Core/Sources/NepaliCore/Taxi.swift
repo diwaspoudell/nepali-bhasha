@@ -69,7 +69,7 @@ import Foundation
             } else {
                 let rows = Move.allCases.filter { can[$0] != nil }
                 let n = rows.count < 2 ? 0 : try await stage.choose(rows.map { m in
-                    m == .yes ? Choice("Get in for \(fare)") : Choice(learner.mine(content.want[m.rawValue]!, in: content), strength(can[m]!.id) == 0 ? "new" : m == .walk ? "works once" : "")
+                    m == .yes ? Choice("Get in for \(fare)", meaning: "yes") : Choice(learner.mine(content.want[m.rawValue]!, in: content), strength(can[m]!.id) == 0 ? "new" : m == .walk ? "works once" : "", meaning: m.rawValue)
                 })
                 try await move(rows[n], can[rows[n]]!, "")
             }

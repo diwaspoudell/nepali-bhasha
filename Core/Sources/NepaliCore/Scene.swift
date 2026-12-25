@@ -23,7 +23,11 @@ public struct Said: Sendable {
     public var answer: Answer, instead: Item?
     public init(_ a: Answer, instead: Item? = nil) { answer = a; self.instead = instead }
 }
-public struct Choice: Sendable, Equatable { public var label: String, note: String; public init(_ l: String, _ n: String = "") { label = l; note = n } }
+public struct Choice: Sendable, Equatable {
+    /// What it means to pick this one, for a learner who says it instead. See Meaning.swift.
+    public var label: String, note: String, meaning: String?
+    public init(_ l: String, _ n: String = "", meaning m: String? = nil) { label = l; note = n; meaning = m }
+}
 
 /// How someone stands. The screen decides what that looks like.
 public enum Pose: String, Sendable { case wait, open, away, shrug, lean, call, door, rest, ask, glad, serve }

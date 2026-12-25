@@ -1,0 +1,39 @@
+name: Mind
+# The optional small model, on its own branch: does the app build with it, and does the app's own code understand spoken Nepali?
+on:
+  workflow_dispatch:
+  push:
+    branches: [small-model]
+    paths: [App/Services/Gemma.swift, App/Services/Mind.swift, project-mind.yml, ci/mind/**, .github/workflows/mind.yml]
+permissions:
+  contents: read
+concurrency:
+  group: mind-${{ github.ref }}
+  cancel-in-progress: true
+env: { GIT_LFS_SKIP_SMUDGE: 1 }
+jobs:
+  build: # for a real iPhone, unsigned and thrown away
+    runs-on: macos-26-intel
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          sudo xcode-select -s "$(ls -d /Applications/Xcode_26*.app | grep -v -i beta | sort -V | tail -1)"
+          SPEC=project-mind.yml bash ci/xcodegen.sh
+          xcodebuild build -project NepaliBhasha.xcodeproj -scheme NepaliBhasha -configuration Release -destination 'generic/platform=iOS' -derivedDataPath build CODE_SIGNING_ALLOWED=NO > build.log 2>&1 || { grep -E 'error:|error ' build.log | sort -u | head -40 | cut -c1-300; exit 1; }
+          A=$(find build -name NepaliBhasha.app -path '*iphoneos*' | head -1); du -sh "$A"; ls "$A/Frameworks"; du -sh "$A"/Frameworks/*
+  hear:
+    runs-on: macos-26
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build
+        run: |
+          sudo xcode-select -s "$(ls -d /Applications/Xcode_26*.app | grep -v -i beta | sort -V | tail -1)"
+          cd ci/mind; swift build -c release > build.log 2>&1 || { grep -E 'error' build.log | sort -u | head -30 | cut -c1-300; exit 1; }
+      - name: Fetch the model
+        run: |
+          U=$(grep -o 'https://huggingface[^"]*litertlm' App/Services/Mind.swift); S=$(grep -o '"[0-9a-f]\{64\}"' App/Services/Mind.swift | tr -d '"')
+          curl -sL --retry 5 -o "$RUNNER_TEMP/m.litertlm" "$U"; echo "$S  $RUNNER_TEMP/m.litertlm" | shasum -a 256 -c
+      - name: Listen
+        run: cd ci/mind; sysctl -n hw.memsize hw.ncpu; .build/release/hear "$RUNNER_TEMP/m.litertlm" clips 2> err.log || { tail -20 err.log | cut -c1-300; exit 1; }

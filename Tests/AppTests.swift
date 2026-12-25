@@ -34,6 +34,24 @@ import Testing
         for (q, en) in [("how much does it cost", "How much do you charge?"), ("could you speak more slowly", "Please speak slowly."), ("stop here", "Stop here."), ("where is the bathroom", "Where's the toilet?"), ("I'm full", "It's delicious, but I've had enough.")] { #expect(f.closest(q)?.en == en, "\(q)") }
         #expect(f.closest("purple monkeys orbit saturn") == nil)
     }
+    /// The learner's own words, with a stand-in for the model that a simulator can't run.
+    @Test func ownWordsAreUnderstoodOrAskedAgain() async throws {
+        let c = Content.shared, i = c["mahango"]!, store = Store(file: URL.temporaryDirectory.appending(path: "\(UUID()).json"))
+        defer { Mind.shared.pretend = nil }
+        for (meaning, sure, settles, answers) in [("soft", 0.9, true, true), ("soft", 0.4, false, false), ("walk", 0.9, true, false)] {
+            Mind.shared.pretend = { _ in Understood(heard: "धेरै भयो", meaning: meaning, sure: sure) }
+            let play = Play(.driver, store: store); play.isFast = true; Player.shared.isSilent = true
+            let asked = Task { try await play.make(Prompt(item: i, line: i.line, cue: i.ask, tiles: Item.words(i.ne, i.ro), others: [c["bhaigo"]!])) }
+            var m: Making?; while m == nil { if case .make(let x) = play.panel { m = x } else { try await Task.sleep(for: .milliseconds(5)) } }
+            let done = await play.ownWords(m!, .init(heard: .nothing, shape: nil, sound: []))
+            #expect(done == settles && m!.isDone == answers, "\(meaning) \(sure)")
+            if answers { #expect(try await asked.value.answer == .helped) } else { #expect(m!.instead == (settles ? c["bhaigo"] : nil)); play.leave() }
+        }
+    }
+    @Test func aDownloadIsKeptOnlyIfItsRight() throws {
+        let f = URL.temporaryDirectory.appending(path: UUID().uuidString); try Data("abc".utf8).write(to: f)
+        #expect(try Fetch.sum(f) == "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad")
+    }
     @Test func rehearsalsStayInOrder() throws {
         let f = URL.temporaryDirectory.appending(path: UUID().uuidString)
         for t in [300, 100, 200] { try Data().write(to: Rehearsals.newFile("intro", now: Date(timeIntervalSince1970: Double(t)), in: f)) }

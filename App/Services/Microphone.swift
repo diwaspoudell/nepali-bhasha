@@ -12,8 +12,20 @@ final class Microphone {
     @ObservationIgnored private let engine = AVAudioEngine()
     @ObservationIgnored private var finish: CheckedContinuation<[Float], Never>?
 
+    struct Result: Sendable { var heard: Ear.Heard, shape: Ear.Shape?, sound: [Float] }
     /// Nil when there is no microphone to use, so the line is built from its sounds instead.
-    func hear(_ p: Prompt, _ me: Learner, own: [String: [Data]] = [:]) async -> (heard: Ear.Heard, shape: Ear.Shape?)? {
+    func hear(_ p: Prompt, _ me: Learner, own: [String: [Data]] = [:]) async -> Result? {
+        guard let sound = await record() else { return nil }
+        state = .thinking
+        let r = await Task.detached(priority: .userInitiated) { () -> Result in
+            let g = Ear.shape(of: sound); return Result(heard: Ear.judge(g, wanted: p.line.ne, against: Voices.shared.candidates(for: p, me, own: own), strictly: p.hasOwnWord), shape: g, sound: sound)
+        }.value
+        state = .idle
+        return r
+    }
+    /// Just the sound, for a learner who says what they want instead of picking it.
+    func hearAnything() async -> [Float]? { let s = await record(); if s != nil { state = .idle }; return s }
+    private func record() async -> [Float]? {
         guard state != .listening, await AVAudioApplication.requestRecordPermission() else { state = .off; return nil }
         do {
             let s = AVAudioSession.sharedInstance()
@@ -23,13 +35,7 @@ final class Microphone {
             input.installTap(onBus: 0, bufferSize: 2048, format: format, block: ear.block)
             engine.prepare(); try engine.start(); state = .listening
         } catch { engine.inputNode.removeTap(onBus: 0); state = .off; return nil }
-        let sound = await withCheckedContinuation { finish = $0 }
-        state = .thinking
-        let r = await Task.detached(priority: .userInitiated) { () -> (Ear.Heard, Ear.Shape?) in
-            let g = Ear.shape(of: sound); return (Ear.judge(g, wanted: p.line.ne, against: Voices.shared.candidates(for: p, me, own: own), strictly: p.hasOwnWord), g)
-        }.value
-        state = .idle
-        return (heard: r.0, shape: r.1)
+        return await withCheckedContinuation { finish = $0 }
     }
     func stop() { end([]) }
     private func end(_ sound: [Float]) {

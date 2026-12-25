@@ -19,6 +19,7 @@ struct YourNepali: View {
                 ForEach(families, id: \.self) { f in
                     Section(content.can[f] ?? f) { ForEach(content.items.filter { $0.family == f && !$0.isListening }) { row($0) } }
                 }
+                if Mind.shared.state != .unsuited { MindSection() }
                 Section("Need a line now?") {
                     TextField("Say what you mean in English", text: $asked).submitLabel(.search).onSubmit { Task { found = await Finder().line(for: asked); looked = true; if let found, let l = store.learner.aloud(store.learner.mine(found.ne)) { await Player.shared.say(l) } } }
                     if let found { let shown = store.learner.mine(found.line); VStack(alignment: .leading) { Text(shown.ne).font(.title2); Text(shown.ro).foregroundStyle(.secondary); Text(shown.en).font(.subheadline).foregroundStyle(.secondary) } }

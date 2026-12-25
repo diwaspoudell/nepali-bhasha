@@ -113,10 +113,15 @@ private struct PanelView: View {
                 }
             }
         case .words(let q, let o, let h): VStack(alignment: .leading, spacing: 8) { hint(h); Text(q).font(.headline); rows(o.map { Choice($0) }) }
-        case .choose(let o): rows(o)
+        case .choose(let o): VStack(alignment: .leading, spacing: 8) { if let a = play.aside { hint(a) }; rows(o); if Mind.shared.isReady, let s = play.scene { orSayIt(o, s) } }
         case .asking(let q): NamePicker(question: q, short: short) { play.settle($0) }.id(q.key)
         case .make(let m): MakingView(play: play, m: m, short: short).id(m.id)
         }
+    }
+    /// For learners with the bigger download: say what you want to do, in any words.
+    private func orSayIt(_ o: [Choice], _ scene: String) -> some View {
+        let live = play.ears.state == .listening
+        return Button { live ? play.ears.stop() : play.listen(for: o, in: scene) } label: { if live { Text("Listening") } else { Label("Or say it your way", systemImage: "mic") } }.font(.callout).frame(minHeight: 44).opacity(0.92)
     }
     @ViewBuilder private func hint(_ h: String) -> some View { if !h.isEmpty { Text(h.mixed(nepali: 18)).font(.callout).opacity(0.92).fixedSize(horizontal: false, vertical: true) } }
     private func rows(_ o: [Choice]) -> some View {
@@ -169,7 +174,7 @@ private struct MakingView: View {
 
     @ViewBuilder private var feedback: some View {
         if let t = m.trouble, !m.isBusy {
-            let words = switch t { case .unheard: "I didn't catch that. Once more?"; case .wrongTile: "Not that one."; case .other(let o): o.map { "That sounded like “\($0)”." } ?? "Not quite. Listen once more and try again." }
+            let words = switch t { case .understood(let s): s; case .unheard: "I didn't catch that. Once more?"; case .wrongTile: "Not that one."; case .other(let o): o.map { "That sounded like “\($0)”." } ?? "Not quite. Listen once more and try again." }
             HStack { Text(words); if let i = m.instead { Button("That's what I meant") { play.meant(i, m) }.underline() } }.font(.subheadline).fixedSize(horizontal: false, vertical: true)
         } else if p.isNew, m.isShown, !m.isDone, !p.newPieces.isEmpty {
             TileRows(gap: 14) { ForEach(p.newPieces, id: \.self) { w in Button { Task { if let l = play.aloud(w[0]) { await Player.shared.say(l, slowly: true) } } } label: { HStack(alignment: .firstTextBaseline, spacing: 6) { Text(w[0]).font(.nepali(19, relativeTo: .body)); Text(w[1]).font(.footnote).opacity(0.85) }.frame(minHeight: 34) } } }
@@ -180,7 +185,7 @@ private struct MakingView: View {
     @ViewBuilder private var controls: some View {
         VStack(spacing: 6) {
             if !m.isBuilding {
-                Button { live ? play.ears.stop() : play.listen(m) } label: { if live { Text("Listening") } else if play.ears.state == .thinking { Text("One moment") } else { Label("Say it", systemImage: "mic.fill") } }.buttonStyle(BigButton(quiet: live))
+                Button { live ? play.ears.stop() : play.listen(m) } label: { if live { Text("Listening") } else if play.ears.state == .thinking || m.isThinking { Text("One moment") } else { Label("Say it", systemImage: "mic.fill") } }.buttonStyle(BigButton(quiet: live))
             } else if m.isShown, p.isNew { Button("Now you") { m.isShown = false }.buttonStyle(BigButton()) }
             else if m.isSyllables, !type.isAccessibilitySize {
                 let c = m.order.count > 5 ? (m.order.count + 1) / 2 : m.order.count

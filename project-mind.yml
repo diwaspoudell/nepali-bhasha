@@ -1,0 +1,8 @@
+# The app with the optional small model that understands a learner's own words: xcodegen generate --spec project-mind.yml
+# Its library has no build for simulators on Intel Macs, so project.yml stays without it, and App/Services/Mind.swift copes with both.
+include: [project.yml]
+packages:
+  LiteRTLM: { url: https://github.com/google-ai-edge/LiteRT-LM.git, exactVersion: 0.21.0 }
+targets:
+  NepaliBhasha:
+    dependencies: [{ package: LiteRTLM, product: LiteRTLM }]

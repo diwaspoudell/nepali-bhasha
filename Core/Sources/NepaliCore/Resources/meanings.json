@@ -1,0 +1,239 @@
+{
+ "taxi": {
+  "who": "a passenger",
+  "to": "a taxi driver in Kathmandu",
+  "meanings": [
+   {
+    "id": "ask",
+    "en": "asks the price",
+    "examples": [
+     "कति हो?",
+     "कति लिनुहुन्छ?",
+     "भाडा कति लाग्छ?",
+     "kati linuhunchha?"
+    ],
+    "you": "asked the price"
+   },
+   {
+    "id": "soft",
+    "en": "says the price is too high, or asks for less",
+    "examples": [
+     "महँगो भयो।",
+     "अलि कम गर्नुस् न।",
+     "धेरै महँगो छ।",
+     "mahango bhayo"
+    ],
+    "you": "said it's too much"
+   },
+   {
+    "id": "offer",
+    "en": "offers an amount of their own",
+    "examples": [
+     "पाँच सयमा मिलाउनुस् न।",
+     "छ सय दिन्छु।",
+     "मसँग तीन सय मात्र छ।",
+     "chha saya dinchhu"
+    ],
+    "you": "named your own price"
+   },
+   {
+    "id": "yes",
+    "en": "accepts and wants to go",
+    "examples": [
+     "हुन्छ, जाऔँ।",
+     "ल, ठीक छ।",
+     "hunchha, jaau"
+    ],
+    "you": "agreed"
+   },
+   {
+    "id": "walk",
+    "en": "refuses and walks away, or finds another way",
+    "examples": [
+     "भैगो, अर्को ट्याक्सी हेर्छु।",
+     "पर्दैन।",
+     "म हिँडेर जान्छु।",
+     "bhaigo"
+    ],
+    "you": "turned him down"
+   },
+   {
+    "id": "name",
+    "en": "only greets him or calls him by a family word",
+    "examples": [
+     "दाइ",
+     "नमस्ते दाइ।",
+     "ए दाइ!"
+    ],
+    "you": "called him"
+   },
+   {
+    "id": "place",
+    "en": "says where they want to go",
+    "examples": [
+     "म ठमेल जान्छु।",
+     "मलाई पाटन जानु पर्छ।",
+     "पाटनसम्म जाने हो।",
+     "malai thamel janu parchha"
+    ],
+    "you": "told him where you're going"
+   },
+   {
+    "id": "far",
+    "en": "asks how long or how far it is",
+    "examples": [
+     "कति बेर लाग्छ?",
+     "कति टाढा छ?",
+     "kati ber lagchha?"
+    ],
+    "you": "asked how far it is"
+   },
+   {
+    "id": "here",
+    "en": "asks him to stop here, or wants to get out",
+    "examples": [
+     "यहाँ रोक्नुस्।",
+     "म यहीँ झर्छु।",
+     "yahi roknus"
+    ],
+    "you": "asked him to stop"
+   },
+   {
+    "id": "lost",
+    "en": "says they did not understand",
+    "examples": [
+     "बुझिनँ।",
+     "फेरि भन्नुस् न।",
+     "के भन्नुभयो?",
+     "bujhina"
+    ]
+   },
+   {
+    "id": "other",
+    "en": "says something else",
+    "examples": [
+     "आज मौसम राम्रो छ।",
+     "तपाईंको घर कहाँ हो?",
+     "तपाईंको परिवार कति जना हुनुहुन्छ?"
+    ]
+   }
+  ]
+ },
+ "dinner": {
+  "who": "a guest",
+  "to": "the mother of the family at dinner",
+  "meanings": [
+   {
+    "id": "food",
+    "en": "says the food is good",
+    "examples": [
+     "खाना मिठो छ।",
+     "धेरै मिठो भयो।",
+     "khana mitho chha"
+    ],
+    "you": "praised the food"
+   },
+   {
+    "id": "stop",
+    "en": "says they have had enough",
+    "examples": [
+     "पुग्यो, धन्यवाद।",
+     "अब पुग्यो।",
+     "म अघाएँ।",
+     "pugyo"
+    ],
+    "you": "said you've had enough"
+   },
+   {
+    "id": "yes",
+    "en": "asks for more, or accepts a little more",
+    "examples": [
+     "अलि थप्नुस् न।",
+     "हुन्छ, अलिकति दिनुस्।",
+     "ali dinus na"
+    ],
+    "you": "said yes to more"
+   },
+   {
+    "id": "well",
+    "en": "says they are well",
+    "examples": [
+     "म सन्चै छु।",
+     "मलाई ठीक छ।",
+     "ma thik chhu"
+    ],
+    "you": "said you're well"
+   },
+   {
+    "id": "greet",
+    "en": "greets her, or asks how she is",
+    "examples": [
+     "तपाईंलाई कस्तो छ?",
+     "सन्चै हुनुहुन्छ?",
+     "tapailai kasto chha?"
+    ],
+    "you": "greeted her"
+   },
+   {
+    "id": "learn",
+    "en": "says how or where they learn Nepali",
+    "examples": [
+     "घरमा सिकेँ, अलि अलि।",
+     "म नेपाली सिक्दै छु।",
+     "साथीसँग सिकेँ।",
+     "ma nepali sikdai chhu"
+    ],
+    "you": "said how you learn Nepali"
+   },
+   {
+    "id": "diet",
+    "en": "says they cannot or do not eat something",
+    "examples": [
+     "म मासु खान्नँ।",
+     "म पिरो खान सक्दिनँ।",
+     "ma masu khanna"
+    ],
+    "you": "said there's something you can't eat"
+   },
+   {
+    "id": "drink",
+    "en": "asks for something to drink",
+    "examples": [
+     "पानी दिनुस् न।",
+     "चिया पाइन्छ?",
+     "pani dinus na"
+    ],
+    "you": "asked for something to drink"
+   },
+   {
+    "id": "bye",
+    "en": "says goodbye or that they are leaving",
+    "examples": [
+     "म जान्छु है।",
+     "फेरि भेटौँला, नमस्ते।",
+     "ma janchhu hai"
+    ],
+    "you": "said goodbye"
+   },
+   {
+    "id": "lost",
+    "en": "says they did not understand",
+    "examples": [
+     "बुझिनँ।",
+     "फेरि भन्नुस् न।",
+     "के भन्नुभयो?",
+     "bujhina"
+    ]
+   },
+   {
+    "id": "other",
+    "en": "says something else",
+    "examples": [
+     "तपाईंको घर सुन्दर छ।",
+     "मेरो दिदी शिक्षक हुनुहुन्छ।",
+     "आज जाडो छ।"
+    ]
+   }
+  ]
+ }
+}

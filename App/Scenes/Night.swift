@@ -29,6 +29,7 @@ import SwiftUI
     /// `done` runs when the scene ends by itself, and not when the learner leaves.
     func start(_ done: @escaping () -> Void) {
         guard work == nil else { return }
+        if scene != "seat" { Mind.shared.prepare(scene) }
         work = Task {
             do {
                 switch run {
@@ -42,12 +43,12 @@ import SwiftUI
                     play.reel.cut(to: .sky); Player.shared.setting(.cabin); try await play.pause(0.5)
                     let level = try await Seat(stage: play).play(); store.change { $0.begin(at: level, today: Learner.day()) }
                 }
-                isOver = true; done()
+                isOver = true; Mind.shared.rest(); done()
             } catch { isOver = true }
         }
     }
     private func head(home p: Place, _ r: Room) { isHeadingHome = true; play.move(to: p); Player.shared.setting(r) }
-    func leave() { work?.cancel(); play.leave(); Player.shared.setting(nil) }
+    func leave() { work?.cancel(); play.leave(); Mind.shared.rest(); Player.shared.setting(nil) }
 
     /// Lines met for the first time tonight, longest first.
     var new: [Item] { Content.shared.items.filter { !$0.isListening && store.learner.strength($0.id) > 0 && !before.contains($0.id) }.sorted { $0.level > $1.level } }

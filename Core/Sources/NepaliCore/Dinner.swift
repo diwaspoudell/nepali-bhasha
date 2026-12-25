@@ -76,7 +76,7 @@ import Foundation
         offers += 1; try await says(hers(offers < 2 ? "rice" : "more")); stage.pose(.serve)
         let stop = pick("stop"), yes = strength("huncha") > 0
         var more = stop == nil
-        if let stop, yes { more = try await stage.choose([Choice(content.want["stop"]!, strength(stop.id) == 0 ? "new" : ""), Choice(content.want["more"]!, helpings > 2 ? "can you?" : "")]) == 1 }
+        if let stop, yes { more = try await stage.choose([Choice(content.want["stop"]!, strength(stop.id) == 0 ? "new" : "", meaning: "stop"), Choice(content.want["more"]!, helpings > 2 ? "can you?" : "", meaning: "yes")]) == 1 }
         let i = more ? content["huncha"]! : stop!
         let r = try await line(i, hint: strength(i.id) == 0 ? "The ladle's already full. Stop her." : "", cue: more ? "Agree to more" : nil)
         var level = r.level ?? .word

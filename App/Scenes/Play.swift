@@ -3,7 +3,7 @@ import SwiftUI
 
 /// One line being said or built, from the first try to the answer.
 @MainActor @Observable final class Making: Identifiable {
-    enum Trouble: Equatable { case unheard, wrongTile, other(String?) }
+    enum Trouble: Equatable { case unheard, wrongTile, other(String?), understood(String) }
     let prompt: Prompt, order: [[String]]
     var used: [Int] = []
     var misses = 0
@@ -14,6 +14,8 @@ import SwiftUI
     var isShown: Bool
     var isBuilding: Bool
     var isBusy = false
+    /// The small model is working out what they meant.
+    var isThinking = false
     var isDone = false
 
     init(_ p: Prompt, pace: Pace, known: [Item], building: Bool) {
@@ -55,10 +57,14 @@ import SwiftUI
     /// Set when speaking isn't possible or not wanted, for the rest of the evening.
     var prefersBuilding = false
     var isFast = false
+    /// What came of speaking instead of picking a move.
+    private(set) var aside: String?
 
     init(_ role: Voices.Role, store: Store) { self.role = role; self.store = store; reel.speaking = { [weak self] in self?.talking == true ? Player.shared.mouth : 0 } }
     @ObservationIgnored private var talking = false
 
+    /// The scene as the small model knows it, when there is one.
+    var scene: String? { role == .driver ? "taxi" : role == .mother ? "dinner" : nil }
     var showsRoman: Bool { store.learner.showsRoman }
 
     // MARK: what the core asks for
@@ -83,7 +89,7 @@ import SwiftUI
         return n
     }
     func pick(_ q: String, _ o: [String], hint: String) async throws -> Int { try await ask(.words(q, o, hint: hint)) }
-    func choose(_ o: [Choice]) async throws -> Int { try await ask(.choose(o)) }
+    func choose(_ o: [Choice]) async throws -> Int { aside = nil; return try await ask(.choose(o)) }
     func ask(_ q: Asking) async throws -> String {
         caption = nil
         let v: String = try await ask(.asking(q))
@@ -122,13 +128,14 @@ import SwiftUI
         } else { Player.shared.knock(.wrong); Task { await miss(m, .wrongTile) } }
     }
     func listen(_ m: Making) {
-        guard ears.state == .idle, m.prompt.canBeSpoken, !m.isDone, !m.isBusy else { return }
+        guard ears.state == .idle, m.prompt.canBeSpoken, !m.isDone, !m.isBusy, !m.isThinking else { return }
         Task {
             Player.shared.pauseForListening(); m.trouble = nil
             let r = await ears.hear(m.prompt, store.learner, own: store.voice)
             Player.shared.resume()
             guard case .make(let now) = panel, now === m, !m.isDone else { return }
             guard let r else { prefersBuilding = true; m.isBuilding = true; if !m.prompt.isNew { m.isShown = false }; return }
+            if await ownWords(m, r) { return }
             switch r.heard {
             case .right: if let s = r.shape { store.remember(s, saying: m.prompt.line.ne) }; await finish(m, spoken: true)
             case .nothing: await miss(m, .unheard)
@@ -137,6 +144,44 @@ import SwiftUI
             }
         }
     }
+    /// With the bigger download: what they meant, when it wasn't clearly one of the lines. True when that settled it.
+    func ownWords(_ m: Making, _ r: Microphone.Result) async -> Bool {
+        if r.heard == .right { return false }
+        if case .other(_, clearly: true) = r.heard { return false }
+        guard Mind.shared.isReady, let scene = m.prompt.item?.scene else { return false }
+        m.isThinking = true; let u = await Mind.shared.understand(r.sound, in: scene); m.isThinking = false
+        guard isCurrent(m), let u else { return !isCurrent(m) }
+        switch m.prompt.sense(of: u, in: scene) {
+        case .unsure: return false
+        case .said: await finish(m, spoken: true)
+        case .meant: // understood, and the usual way to say it comes next
+            m.helped = true; m.trouble = .understood("\(they) understood you. Here's how it's usually said."); await finish(m, noted: true)
+        case .instead(let i): m.instead = i; m.trouble = .understood("\(they) took that as “\(i.en)”.")
+        case .lost: if let c = caption { m.trouble = .understood("Once more, slowly."); talking = true; for l in c.lines where !c.hidesLast || l != c.lines.last { await Player.shared.say(l.ne, as: role, slowly: true, voicePitch: voicePitch()) }; talking = false } else { return false }
+        case .aside(let a): m.trouble = .understood("You \(a.you ?? "said something else")."); await reply(to: a, scene)
+        }
+        return true
+    }
+    private var they: String { role == .mother ? "She" : role == .driver ? "He" : "They" }
+    private func reply(to a: Meanings.Meaning, _ scene: String) async {
+        let l = await Replier(scene).reply(to: a, who: Meanings.all[scene]?.to ?? "someone in Nepal")
+        turn(.lean); caption = Caption(lines: [l]); try? await speak(l.ne, slowly: store.learner.pace == .slow); turn(resting)
+    }
+    /// Says what they want to do instead of tapping it.
+    func listen(for o: [Choice], in scene: String) {
+        guard ears.state == .idle, case .choose = panel else { return }
+        aside = nil
+        Task {
+            Player.shared.pauseForListening(); let sound = await ears.hearAnything(); Player.shared.resume()
+            guard let sound, case .choose(let now) = panel, now == o else { return }
+            let u = await Mind.shared.understand(sound, in: scene)
+            guard case .choose(let now) = panel, now == o else { return }
+            if let u, let i = Meanings.choice(u, among: o) { settle(i); return }
+            let m = u.flatMap { u in u.sure < Understood.enough ? nil : Meanings.all[scene]?.meanings.first { $0.id == u.meaning } }
+            if let m, let you = m.you { aside = "You \(you)."; await reply(to: m, scene) } else { aside = "\(they) didn't catch that. Say it another way, or pick one." }
+        }
+    }
+
     func meant(_ i: Item, _ m: Making) { m.isDone = true; answer?(Said(m.misses < 2 ? .helped : .missed, instead: i)) }
 
     // MARK: inside
@@ -146,9 +191,9 @@ import SwiftUI
         for w in (bits.count > 1 ? bits : []) + [m.prompt.line.ne] { guard isCurrent(m) else { return }; await say(w, slowly: true); try? await Task.sleep(for: .milliseconds(isFast ? 1 : 140)) }
     }
     private func isCurrent(_ m: Making) -> Bool { if case .make(let now) = panel { now === m && !m.isDone } else { false } }
-    private func finish(_ m: Making, spoken: Bool = false) async {
+    private func finish(_ m: Making, spoken: Bool = false, noted: Bool = false) async {
         guard !m.isDone else { return }
-        m.isDone = true; m.isShown = true; m.trouble = nil; Player.shared.knock(.done)
+        m.isDone = true; m.isShown = true; if !noted { m.trouble = nil }; Player.shared.knock(.done)
         if spoken { try? await Task.sleep(for: .milliseconds(isFast ? 50 : 500)) } else { await say(m.prompt.line.ne) }
         answer?(Said(m.answer))
     }
