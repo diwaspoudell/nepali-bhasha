@@ -103,7 +103,7 @@ import Testing
         #expect(isDone && turns > 2 && !p.isMuted && !a.family.isQuiet)
     }
     /// The model works out each line of the scenes from its text alone, in a voice that isn't the one people hear.
-    @Test func theListeningModelTellsTheLinesOfTheScenesApart() async throws {
+    @Test(.timeLimit(.minutes(4))) func theListeningModelTellsTheLinesOfTheScenesApart() async throws {
         let s = Situations.shared, names = Dictionary(uniqueKeysWithValues: s.lines.map { ($1.ne, $0) }); try #require(await Listener.shared.wake()); var right = 0, wrong: [String] = [], unsure: [String] = []
         for (id, l) in s.lines.sorted(by: { $0.key < $1.key }) { for r in [Voices.Role.you, .passenger] {
             guard let u = Voices.shared.clip(l.ne, only: r) else { continue }
