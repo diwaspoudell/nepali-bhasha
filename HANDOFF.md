@@ -37,14 +37,14 @@ freezes after the camera features. **The first goal is now everyday conversation
 2. **Xcode 27.** Merged. Apple wants the iOS 27 kit from April 2027, and the app keeps running on iOS 26. Tests pass, and every
    screen was looked at on iOS 26 (iPhone 17, a small one, very large text) and on iOS 27 (iPhone 18 Pro, very large text, and the
    folding iPhone Duo, where the tabs sit down the right side). It also holds clearer voices, how each spoken line sounds, and a
-   slow replay. **Not uploaded yet:** the owner is asked first. Small thing left: with very large text and no camera, the title in
+   slow replay. Uploaded as **build 18** after the owner's yes, for the owner alone. Later uploads need a new yes. Small thing left: with very large text and no camera, the title in
    Rehearse is cut off.
 3. **A new course in the mockup**, at the owner's link. No change to the lessons in `App` or `Core` before the owner agrees to it.
    The taxi moves to a later course.
    - `design/mockup/course.js` is made by `node tools/course.mjs <folder>` from the course files (12 calls, researched, not
      checked by a native speaker). Never edit lines in it by hand.
    - `design/mockup/setup.js`: the questions, a word matcher that stands in for Apple's on-device model, and the rules that order
-     the path. `node design/setup/test.mjs` tries every set of answers and 48 invented conversations (`design/setup/samples.json`),
+     the path. `node design/setup/test.mjs` tries every set of answers and 49 invented conversations (`design/setup/samples.json`),
      which are also meant for testing Apple's model later.
    - `design/mockup/family.js`: first open, the questions typed or tapped, what it understood, the path, and the six steps of a call.
      Only call 1 plays. `node ci/family.mjs some 375 667 x 40` plays it from first open and takes pictures.

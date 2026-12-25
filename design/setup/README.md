@@ -9,7 +9,7 @@ path. The model never writes Nepali and never invents a lesson. Everything stays
 | The questions, fields and their allowed values | the course's `setup.json`, carried over by `tools/course.mjs` |
 | The rules that order the path, and what to ask next | `design/mockup/setup.js`: `path`, `next` |
 | A stand-in for the model, because a web page can't use it | `understand` in the same file, a plain word matcher |
-| 48 invented conversations with the right answers | `samples.json`, made by `samples.py` |
+| 49 invented conversations with the right answers | `samples.json`, made by `samples.py` |
 | The test | `node design/setup/test.mjs` |
 
 ## In the app, once the owner agrees to the mockup
@@ -23,10 +23,10 @@ path. The model never writes Nepali and never invents a lesson. Everything stays
 - The next question comes from `next`, so the model can't wander or ask more than five.
 - The same questions are there as choices, with the same fields and the same path, for an iPhone without Apple Intelligence
   (`.deviceNotEligible`), with it switched off or still loading (`.modelNotReady`), in another language, or when the model refuses.
-- iOS 26.0, 26.4 and 27.0 bring different versions of the model, so the 48 conversations have to run on each.
+- iOS 26.0, 26.4 and 27.0 bring different versions of the model, so the 49 conversations have to run on each.
 
 ## What a GitHub Mac can't show
 
 Its simulators have no Apple Intelligence. On the owner's iPhone: how many of the 288 fields the model fills correctly (the word matcher
 gets 270), how long one answer takes, what happens in airplane mode and with Apple Intelligence off, very short and very long answers, a spoken
-answer, and an answer that tries to steer it. A debug screen should run the 48 conversations and show the count, so that this takes one tap.
+answer, and an answer that tries to steer it. A debug screen should run the 49 conversations and show the count, so that this takes one tap.

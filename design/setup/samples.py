@@ -26,6 +26,7 @@ s("vague",dict(people="Someone special",purpose="family",vague="an adult",how="f
 s("vague",dict(people="Relatives",vague="They're all grown up",how="not sure",wants="not sure",date="not sure",knows="not sure"),dict(people=P(("someone else","adult")),purpose="family"))
 s("vague",dict(people="everyone lol",purpose="family I guess",how="phone",wants="whatever",date="no",knows="zero"),dict(knows="nothing",purpose="family"))
 s("vague",dict(people="the in-laws",how="They come over a lot",wants="dinner stuff",date="no",knows="none"),dict(people=P(MIL,FIL),how="visits",wants=["food and cooking"],knows="nothing",purpose="family"))
+s("plain",dict(people="My wife's mum",how="We have dinner there on Sundays",wants="Food",date="no",knows="a few words"),dict(people=P(MIL),how="visits",wants=["food and cooking"],knows="a few words",purpose="family"))
 s("short",dict(people="Mum",how="call",wants="food",date="no",knows="no"),dict(people=P(MOM),how="calls",wants=["food and cooking"],knows="nothing",purpose="family"))
 s("short",dict(people="aunt",how="both",wants="",date="",knows=""),dict(people=P(("aunt","adult")),how="both",purpose="family"))
 s("short",dict(people="dad",how="?",wants="health",date="may",knows="some"),dict(people=P(DAD),wants=["health and feelings"],date=dict(what="I visit them",month=5),knows="a few words",purpose="family"))
