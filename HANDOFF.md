@@ -17,135 +17,77 @@ Keep this true at every push. Who, what, which branch, the very next step.
 
 ## What this is
 
-**Nepali Teacher**, an iPhone app that teaches adults Nepali by putting them in situations: bargaining for a taxi at night in Kathmandu,
-dinner with a partner's or a friend's family. A word turns up when it's needed, the learner says it or builds it from its sounds, and
-the person in front of them reacts. It remembers what holds and what fades. SwiftUI, iOS 26 and up.
+**Nepali Teacher**, an iPhone app that teaches adults Nepali by putting them into moments with the same few people: tea in her kitchen, a dinner where she won't stop
+serving, the corner shop, someone who's ill, a child with a game. They speak first, the learner answers aloud or silently, and which moment comes next follows from what the learner can
+do by now. SwiftUI, iOS 26 and up, only iPhones with Apple Intelligence.
 
 The owner chose the name on 24 December. `NepaliBhasha` and `nepalibhasha` remain in the code, the bundle IDs, the App Group
 and the repo, and must not change. The name people see is `CFBundleDisplayName` in `project.yml`, for the app and the widget.
 
-## Where it stands
+## How it works
 
-| Part | State |
+| Part | Where |
 | --- | --- |
-| `design/mockup` | Finished and approved as the look to build. Both scenes play through in a browser, with voices, a microphone, and realistic people who talk and blink |
-| `Core` | Finished for the two scenes and the first conversation: lines, memory, pacing, speech matching, scene rules. 19 tests pass |
-| `App` | Written: arrival, taxi, dinner, first conversation, how it went, Situations, Your Nepali, camera hunt (`Lens`), filmed rehearsal (`Rehearse`), Siri and a widget. Whole evenings play on simulators, on a large and a small phone and with large text. The release version builds. Camera, microphone, Siri and the widget have never been tried on an iPhone |
-| `design/people` | The pictures and how to make more |
+| The design, its reasons and studies, and a page to play it | `design/scenes` (`README.md`). Design changes go there first |
+| The scenes, their lines and what they teach | `design/scenes/scenes.js` and `CAN` in `stage.js`. `node tools/export.mjs` hands them to `Core` as `scenes.json`. A reason and a source for each stand in `proof.json` |
+| The rules: a record line by line, how much help, which scene comes next | `stage.js`, and the same in Swift: `Standing.swift`. `tools/plays.mjs` plays invented learners through the first, and `StandingTests` compares every step. GitHub plays a thousand new ones each time |
+| What happens in a scene and in the first visit | `Playthrough.swift` in `Core`. It asks a `SceneStage` to show, speak and listen, so the tests play whole scenes without a screen. What it says about the learner: `StandingWords.swift` |
+| The same on a screen | `App/Scenes/Playing.swift` is that stage, `SceneView.swift` draws it. `App/Views/Home.swift`: the page between scenes, the speeds, and what was noticed. `You.swift`: everything about the learner. `NepaliBhashaApp.swift` decides which screen shows |
+| Apple's model puts one of the first three allowed scenes on top | `Choosing.swift` in `Core` makes the list and the English brief, `App/Services/Planner.swift` asks. It never sees or writes Nepali. Without an answer the rules' own first scene stands |
+| The questions about what they want | `AboutYou.swift`, `Wish.swift`. They come after the first visit and can be skipped |
+| Pictures and film | `App/Film`, the Metal twin of `design/mockup/film.js`. `node tools/pictures.mjs` copies what the scenes need. More people: `design/people` |
+| What's remembered | `Family` in one file on the phone (`Store`): `standing`, `kin` (who somebody in a scene is to the learner, and the word for them), the wants. An update never resets it, and a file it can't read is put aside |
 
-Branches: `new-start` is where the work is. `ios-app` is what TestFlight has. `main` has only the README, these notes and `jobs/`.
-`course-core` is for trying Swift on GitHub without starting the slow Mac run on `new-start`. `core-check`, `camera-freeze` and
-`ios-27-check` are leftovers. `small-model` waits.
+The taxi, the evening dinner and the first conversation of the first version are no longer in the app. Their rules, tests and memory (`Taxi`, `Dinner`, `Seat`, `Learner`) are still in `Core`: an old
+save has to open, and they may come back as a later course. Their screens are in the history before 25 December, 15:00.
+`Practice.swift` holds a study plan for a course of calls that no screen uses.
 
-## In progress
+## Before that
 
-The owner tried build 15 and said that the flow feels random, that landing in Kathmandu is the wrong start, and that the app
-freezes after the camera features. **The first goal is now everyday conversation with relatives and family.**
+- The owner found that landing in Kathmandu is the wrong start, turned down a feed to swipe (made like a copy), and turned down a phone call as the shape of every lesson. What stayed:
+  easy to pick up in a short break, never by day, each moment complete in itself, and a question left open at the end.
+- **The freeze after the camera** in build 15: `CameraRig` now does all of it on its own queue, `Camera` works towards the page's last wish one step at a time, `Audio` moves sound changes off
+  the main thread, and `Microphone.listen` always comes back. In build 17 and later. Only a real iPhone can show that it's gone.
+- **What Nepali iOS offers an app** (looked at on simulators on 25 December): no Nepali voice, no Nepali speech recognition, and Apple's model has neither Nepali nor Hindi. So voices and listening come
+  with the app.
+- Build 18 is on TestFlight for the owner alone, with the old lessons. Every further upload needs a new yes.
 
-1. **The freeze.** Fixed, and in build 17 on the owner's TestFlight since 25 December, with nothing else new in it. Not yet confirmed
-   on an iPhone. The likely cause, read from the code and not
-   seen happening: the camera started and stopped on the queue that also received its pictures, while the main thread set up the
-   session, its preview and the sound. Now `CameraRig` does all of it on its own queue, pictures arrive on another,
-   `Camera` works towards the page's last wish one step at a time, `Audio` moves sound changes off the main thread, and
-   `Microphone.listen` always comes back. Tests cover starts and stops that overlap. A simulator has no camera, so only a real
-   iPhone can show that the freeze is gone.
-2. **Xcode 27.** Merged. Apple wants the iOS 27 kit from April 2027, and the app keeps running on iOS 26. Tests pass, and every
-   screen was looked at on iOS 26 (iPhone 17, a small one, very large text) and on iOS 27 (iPhone 18 Pro, very large text, and the
-   folding iPhone Duo, where the tabs sit down the right side). It also holds clearer voices, how each spoken line sounds, and a
-   slow replay. Uploaded as **build 18** after the owner's yes, for the owner alone. Later uploads need a new yes. Small thing left: with very large text and no camera, the title in
-   Rehearse is cut off.
-3. **The new course goes into the app**, on branch `new-start`. The owner said yes on 25 December to it replacing the old lessons.
-   An upload still needs its own yes. The taxi moves to a later course.
-   - `design/mockup/course.js` is made by `node tools/course.mjs <folder>` from the course files (12 calls, researched, not
-     checked by a native speaker). Never edit lines in it by hand.
-   - `design/mockup/setup.js`: the questions, a word matcher that stands in for Apple's on-device model, and the rules that order
-     the path. `node design/setup/test.mjs` tries every set of answers and 200 invented conversations (`design/setup/samples.json` and `samples-2.json`),
-     which are also meant for testing Apple's model later.
-   - `node tools/export.mjs` hands the course, its voices and played examples to `Core` (`course.json`). `Course.swift` reads it,
-     `Wish.swift` holds the setup rules and the path, and 36 tests pass. No screen uses them yet.
-4. **Short moments. Turned down by the owner on 25 December, so don't build on the feed.** What stays: the course, the setup, what is
-   remembered, the voices, the pictures, and at most four tries at a line with more help each time. Its day limit doesn't: nothing goes by day any more. The owner had asked for learning that is as easy to pick up in a small break as a short-video app. The mockup
-   now opens on the next moment, and a swipe up brings another. Rules and reasons: `design/moments/README.md`. Screens:
-   `design/mockup/family.js`. `node ci/moments.mjs some 375 667 x 0:200,1:40` plays it and takes pictures. **The app's home screen and
-   the way one step leads to the next wait until the owner agrees to it.** What holds either way can be built: the setup, the path
-   rules, the steps of the first call, the voices, the memory.
-   - Still open: Swift for all of this, pictures of more relatives, and voices for calls 2 to 12 once the owner has read their lines.
-   - **For Amuse, on your first `moments` view (a095662).** Same idea, and both were made in the same hour. Kept from yours: the app
-     opens in the middle of a moment, they speak first, it resumes at the same moment, the arrow keys, and the promise that a
-     break can end after any moment. The rest is replaced, for these reasons: it ran through the call in order for ever, so a
-     missed line didn't come back sooner and a day had no end. Swiping past wasn't possible. Nothing led up to the whole call
-     or to the next day's call without help, and those are what the research says makes it stick.
-   - A line is asked for at most four times a day, with more help each time, and then waits for tomorrow. `node
-     design/moments/test.mjs` lets 1,098 pretend learners swipe, and every day has to end.
-   - Pictures change from moment to moment (`SHOTS` in `family.js`, pictures in `shots.js`), always the same two people or the
-     learner's own side of the call.
-5. **What Nepali iOS offers an app**, from Amuse's probe, run on an iPhone simulator with iOS 26 on 25 December: no Nepali voice and no
-   Nepali speech recognition (Hindi has both). Apple's on-device model answers there, in 22 languages without Nepali or Hindi. Apple's
-   Translation has Hindi and no Nepali. So Nepali voices and listening have to come with the app. The probe's test did its job and is
-   deleted. On a real iPhone nobody has looked.
-6. **Only iPhones with Apple Intelligence**, the owner's rule of 25 December. No other way round for older phones, setup choices included. "Just
-   start" stays, for people who have nothing to say yet. Where a phone has it switched off or is still loading it, show how to turn it
-   on (`TurnOn` in `App/Views/AboutYou.swift`).
-7. **Listening with a real Nepali model, and what comes next from it.** Merged into `new-start` on 25 December, not in any upload. The old lessons listen with it, and nothing else on a screen changed. The owner said yes
-   on 25 December to adding it and linking it to the study plan. An upload needs its own yes.
-   - **Listener.** AI4Bharat's Nepali model (MIT, 138 MB) runs on the phone. `Catching.swift` in `Core` prepares the sound, and works out
-     from the text alone which line it was. `Listener.swift` keeps the model, `Runtime.swift` calls ONNX Runtime. A new line needs no
-     recording. `Microphone.hear` uses it in the old lessons too, and compares stored voices only when the model can't open.
-   - **It doesn't judge pronunciation, and mustn't be used for it.** It took a line with one wrong sound as right 70 times in 79.
-   - Two people's spellings of one sound (short and long i and u, the three s, the nasal mark) count as the same, and every way of
-     cutting a line into the model's pieces counts. That took quiet recordings from 384 to 400 right of 400.
-   - **Numbers, from the Swift code itself**, people saying short Nepali phrases, ten lines to choose from:
+## Listening with a real Nepali model
 
-     | Recordings | Stored voices, as before | The model |
-     | --- | --- | --- |
-     | 200 in quiet | 179 right | 200 right |
-     | The same 200 with three voices behind | 84 right | 192 right |
-     | The same, and the right line isn't one of the ten | 92 wrong lines taken | 0 taken |
-     | 60 bits of everyday talk | 24 right | 55 right |
-     | 400 others, not used to set the limits, quiet and with voices behind | not run | 400 and 390 right, 0 and 3 wrong lines taken |
-     | 101 lines of the course by computer voices, all 133 to choose from | not run | 92 right. The misses are mostly single short words |
+on 25 December to adding it and linking it to the study plan. An upload needs its own yes.
+- **Listener.** AI4Bharat's Nepali model (MIT, 138 MB) runs on the phone. `Catching.swift` in `Core` prepares the sound, and works out
+  from the text alone which line it was. `Listener.swift` keeps the model, `Runtime.swift` calls ONNX Runtime. A new line needs no
+  recording. `Microphone.hear` uses it in the old lessons too, and compares stored voices only when the model can't open.
+- **It doesn't judge pronunciation, and mustn't be used for it.** It took a line with one wrong sound as right 70 times in 79.
+- Two people's spellings of one sound (short and long i and u, the three s, the nasal mark) count as the same, and every way of
+  cutting a line into the model's pieces counts. That took quiet recordings from 384 to 400 right of 400.
+- **Numbers, from the Swift code itself**, people saying short Nepali phrases, ten lines to choose from:
 
-     The phrases come from a public collection that the model may have learned from. The everyday talk doesn't. Nobody here is a
-     beginner or has an English accent.
-   - A hiss or a hum can pass for a short word, so a word of up to eight letters also has to be likelier than nobody speaking. A steady tone still gets through at times.
-   - On a simulator: 21 of 21 of the first call's recordings right through the iPhone's own audio code. The simulator is far too slow to say anything about speed.
-   - **What it remembers.** `Practice` in `Family`: each line that comes through, keeps being missed, or rests. Noise and doubt count
-     against nobody. A line missed in three sittings running rests, because it may be the ear and not the learner.
-   - **`Plan` and `Planner` are on hold: no screen may use them yet.** They hold the first call back until enough lines are practised, the third sitting for a
-     quick learner and the tenth for a slow one. In the family call that the owner is trying, the call comes at once and teaches inside itself. If the owner
-     agrees to it, the plan has to follow: call first, missed lines come back inside later calls, nobody practises before the family appears. `Practice`,
-     what was heard, holds either way.
-   - **What comes next.** `Plan` lists the steps the course allows, in the course's own order. Apple's model picks one of them
-     (`Planner.swift`): it reads the learner's wants in English, gives back a step's name, and `Plan.step(named:)` looks it up. Anything else
-     gets the first step. It never sees or writes Nepali. **Nothing goes by day**: lines come back by sittings, and time only counts after a
-     break of a week or more. Two sittings of the same are never followed by a third.
-   - **To put it on a screen**: `store.family { $0.practice.begin() }`, then `await Planner().next(store.family)` gives the warm-up lines, the step and
-     `plan.reason(step, family)` to show. A step with `isChange` is asked about first. For each line, `await microphone.hear(line, among:
-     course.lines(upTo: unit, word))`, then `practice.heard(result, wanted: id, helped:)`. After a call, `practice.took(unit, helped:)`.
-   - **Files that aren't in the repository**: `ci/model.sh` fetches the model and ONNX Runtime when the project is made and checks their
-     hashes. **Keep ONNX Runtime at 1.28.0**: 1.30.0 and 1.32.0 for iPhones hold code that talks to a server, and the script stops a build with
-     such code. Microsoft's Swift package went offline in November 2026, so it comes from their NuGet package.
-   - Licences and thanks: `App/Resources/Listening/LICENSES.txt`, shown under Your Nepali, Licences. That page goes when the old lessons go, so the new start needs the same link.
-   - The review found that the check for network code in `ci/model.sh` could never fail: it let everything through. It's repaired, and 1.28.0 was looked
-     at by hand and is clean. ONNX Runtime does ask for file dates (`stat`, `fstat`), so `PrivacyInfo.xcprivacy` has to say so before the next upload.
-   - **Not known**: speed, memory and heat on a real iPhone, a beginner's voice, and which step Apple's model picks. A name that was typed in Latin
-     letters is let through as any speech.
-   - **App Store**: Apple has no setting for "needs Apple Intelligence". The nearest is `iphone-performance-gaming-tier` in
-     `UIRequiredDeviceCapabilities`: iPhone 15 Pro level and up, made for games. It has to be in the first App Store version, because an
-     update may not ask for more. Not set.
+  | Recordings | Stored voices, as before | The model |
+  | --- | --- | --- |
+  | 200 in quiet | 179 right | 200 right |
+  | The same 200 with three voices behind | 84 right | 192 right |
+  | The same, and the right line isn't one of the ten | 92 wrong lines taken | 0 taken |
+  | 60 bits of everyday talk | 24 right | 55 right |
+  | 400 others, not used to set the limits, quiet and with voices behind | not run | 400 and 390 right, 0 and 3 wrong lines taken |
+  | 101 lines of the course by computer voices, all 133 to choose from | not run | 92 right. The misses are mostly single short words |
 
-The small Nepali model (branch `small-model`) waits until the new course is agreed.
+  The phrases come from a public collection that the model may have learned from. The everyday talk doesn't. Nobody here is a
+  beginner or has an English accent.
+- A hiss or a hum can pass for a short word, so a word of up to eight letters also has to be likelier than nobody speaking. A steady tone still gets through at times.
+- On a simulator: 21 of 21 of the first call's recordings right through the iPhone's own audio code. The simulator is far too slow to say anything about speed.
+- **Files that aren't in the repository**: `ci/model.sh` fetches the model and ONNX Runtime when the project is made and checks their
+  hashes. **Keep ONNX Runtime at 1.28.0**: 1.30.0 and 1.32.0 for iPhones hold code that talks to a server, and the script stops a build with
+  such code. Microsoft's Swift package went offline in November 2026, so it comes from their NuGet package.
+- Licences and thanks: `App/Resources/Listening/LICENSES.txt`, shown under You, Licences.
+- The review found that the check for network code in `ci/model.sh` could never fail: it let everything through. It's repaired, and 1.28.0 was looked
+  at by hand and is clean. ONNX Runtime asks for file dates (`stat`, `fstat`), and `PrivacyInfo.xcprivacy` says so.
+- **Not known**: speed, memory and heat on a real iPhone, a beginner's voice, and which scene Apple's model picks. A name that was typed in Latin
+  letters is let through as any speech.
+- **App Store**: Apple has no setting for "needs Apple Intelligence". The nearest is `iphone-performance-gaming-tier` in
+  `UIRequiredDeviceCapabilities`: iPhone 15 Pro level and up, made for games. It has to be in the first App Store version, because an
+  update may not ask for more. Not set.
 
-- `App/Scenes/Play.swift` is the `Stage` that `Taxi`, `Dinner` and `Seat` in `Core` drive. `Night.swift` runs one evening.
-  To leave a scene, cancel its task. `SceneScreen.swift` draws it. `NepaliBhashaApp.swift` decides which screen shows.
-- `App/Film` is the moving picture, the Metal twin of `design/mockup/film.js`: a print in two inks turns into a photo,
-  poses crossfade, eyes blink, the mouth follows the voice. Change both together.
-- `node tools/pictures.mjs` copies the pictures from the mockup into `App/Resources/Film`.
-- `App/Services/Autopilot.swift` (debug builds only) plays the app by itself, and `ci/pictures.sh` photographs it.
-- Texts, layout and timing follow `design/mockup/app.js` and `style.css`.
-
-Next: look at every screen again, small phone and large text included. The simulator has no camera, so Lens and Rehearse
-need an iPhone.
 
 ### What people are called
 
