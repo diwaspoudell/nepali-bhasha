@@ -166,7 +166,7 @@ The owner chose on 25 December to try a small model on the iPhone, once the firs
 - The lines were drafted with an AI. No native speaker has checked them, the romanisation or the voices, or whether the clothes, streets and faces look
   right for Nepal.
 - Never run on a real iPhone. The listening has only heard computer-made voices.
-- **How it goes with a strong accent.** Computer voices with an English accent got 35 of 76 of the scenes' lines right, Nepali ones 224 of 228. Nearly every miss is "nothing" and no wrong line, and then the scene helps
+- **How it goes with a learner.** Nobody knows yet. There's only a rough stand-in, in which no person speaks: English computer voices reading respelled words got 35 of 76 of the scenes' lines right, Nepali computer voices 224 of 228. How often a wrong line gets through is being tested on real people's recordings. Nearly every miss is "nothing" and no wrong line, and then the scene helps
   and goes on. A real learner has to show whether that's good enough. खाएँ। and चिया। are the weak lines when people talk nearby.
 - **Words for things the camera finds** are weak: 283 of 420 with Nepali voices in quiet, and खाट, झोला, थाल and फूल almost never. In the scene with the child that means "that's on me", and it goes on.
 - Loud rooms: in a quiet room no wrong line was accepted in 544 tries, with loud talk nearby 72 were. Try the iPhone's
