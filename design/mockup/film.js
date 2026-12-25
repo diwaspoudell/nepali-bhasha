@@ -25,7 +25,7 @@ const Film = (() => {
     if(k.w<1.){ mat2 q=mat2(.7071,-.7071,.7071,.7071); vec2 g=q*gl_FragCoord.xy/cell; vec2 f=fract(g)-.5; float r=sqrt(clamp(l*.95-.01,0.,1.))*.74; float grow=k.w*k.w*1.5; float on=smoothstep(.06,-.06,length(f)-r-grow); vec3 pr=mix(paper,mix(ink,c,smoothstep(.0,.42,k.w)),on); c=mix(pr,c,smoothstep(.72,1.,k.w)); }
     gl_FragColor=vec4(c,1.); }`;
   // the pictures come in a few files, fetched when a scene needs them
-  const files = {}, file = n => /^[abc]-/.test(n) ? (n[0] == "c" && /^c-(intro|clinic|tea|third)$/.test(n) ? "covers" : "street-" + n[0]) : /^(?:[vf]-(?:tea|ear|window|laugh)|me-)/.test(n) ? "shots" : /^[vf]-|^welcome$/.test(n) ? "calls" : n[1] == "-" ? "kitchen" : "places";
+  const files = {}, file = n => window.FILMFILES?.[n] || (/^[abc]-/.test(n) ? (n[0] == "c" && /^c-(intro|clinic|tea|third)$/.test(n) ? "covers" : "street-" + n[0]) : /^(?:[vf]-(?:tea|ear|window|laugh)|me-)/.test(n) ? "shots" : /^[vf]-|^welcome$/.test(n) ? "calls" : n[1] == "-" ? "kitchen" : "places");
   const load = k => files[k] ||= new Promise((ok, no) => document.head.append(Object.assign(document.createElement("script"), { src: k + ".js", onload: ok, onerror: () => { files[k] = null; no(new Error("not loaded " + k)); } })));
   const pics = {}, get = n => pics[n] ||= load(file(n)).then(() => new Promise((ok, no) => { const f = FILMS[n]; if (!f) return no(new Error("no picture " + n)); const im = new Image(); im.onload = () => { f.img = im; ok(f); }; im.onerror = no; im.src = "data:image/jpeg;base64," + f.s; })).catch(e => { pics[n] = null; throw e; });
   // cover the window, keeping the focus point of the picture in view

@@ -1,8 +1,8 @@
-# Plays the family call in the mockup as five learners, on a small and a large screen. It fails when one of them never gets to the end or the page has errors.
+# Plays the scenes in the mockup as seven invented learners, and the older family call as two, on small and large screens. It fails when one of them never gets to the end or the page has errors.
 name: Mockup
 on:
   push:
-    paths: [design/call/**, ci/call.mjs, tools/call.mjs, .github/workflows/mockup.yml]
+    paths: [design/scenes/**, ci/scenes.mjs, tools/scenes.mjs, design/call/**, ci/call.mjs, tools/call.mjs, .github/workflows/mockup.yml]
   workflow_dispatch:
 permissions:
   contents: read
@@ -14,14 +14,14 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        learner: [first 393 852, lost 375 667, silent 393 852, queue 320 568, "first 430 932 pictures/call aunt+"]
+        play: [scenes quick 393 852, scenes struggling 375 667, scenes silent 393 852, scenes overclaims 430 932, scenes listener 393 852, scenes muted 320 568, scenes noisy 375 667, call first 393 852, call queue 320 568]
     runs-on: ubuntu-latest
     timeout-minutes: 9
     steps:
       - uses: actions/checkout@v4
       - run: |
           npm i --no-save puppeteer-core@24 > /dev/null 2>&1
-          CHROME=$(which google-chrome) node ci/call.mjs ${{ matrix.learner }}
+          CHROME=$(which google-chrome) node ci/$(echo ${{ matrix.play }} | sed 's/ /.mjs /') pictures/play
       - uses: actions/upload-artifact@v4
         if: always()
-        with: { name: "pictures ${{ strategy.job-index }}", path: pictures/call/*.png, retention-days: 3 }
+        with: { name: "pictures ${{ strategy.job-index }}", path: pictures/play/*.png, retention-days: 3 }

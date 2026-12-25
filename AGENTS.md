@@ -33,7 +33,8 @@ must always be able to go on from what is pushed.
 
 - TestFlight or the App Store, and anything else that reaches testers or the public. **Each upload needs its own yes.**
 - A new design for how the learning goes. It comes first in the mockup, and the owner says how it feels. The swipe version was turned down.
-  **The family call was agreed on 25 December**: build it into the app, with the home screen that goes with it, in place of the old lessons.
+  **The shape of a lesson is open since 25 December**: not a phone call each time, but different situations picked by what the learner can do. It's in
+  `design/scenes`, and no app screens are built for it before the owner agrees.
 - Any paid or online service: AI, speech, hosting.
 - Making repositories public or private, deleting branches, rewriting history.
 - Accepting terms, signing, opening accounts. Those are the owner's to do.
@@ -96,15 +97,15 @@ the job's report or into `HANDOFF.md`. "Should work" is not a proof, and what no
 
 GitHub runs four checks by itself: **Check** for every push to every branch, **Core** where the rules or the app changed, and **Quick build** where
 the app changed: it builds the app, runs its tests and takes pictures. **Mockup** plays the
-family call in the browser as five learners. A red one is repaired before anything else is built on it. Never by
+scenes in the browser as invented learners. A red one is repaired before anything else is built on it. Never by
 changing the test, unless the test itself was wrong, and then the commit says why.
 
 ## Plan of action
 
 `HANDOFF.md` holds the current state of each step.
 
-1. Done: how a short break of learning feels. The owner agreed to the family call in `design/call`.
-2. Now: the first calls, what the app remembers, the home screen, and the setup talk after the first call, in `Core` and `App`.
+1. Now: how a lesson feels, and how the next one is picked: `design/scenes`. The owner plays it and says yes or no.
+2. Then: those rules in `Core`, the scenes, the home screen and the setup talk in `App`. The camera, the silent answers and the learner's own words are part of them.
 3. A native speaker goes through every line and voice. Then voices for calls 2 to 12.
 4. Every screen on a simulator, on a small and a large iPhone, with large text and VoiceOver.
 5. The camera, rehearsals on video, Siri and the widget, where the new path needs them.

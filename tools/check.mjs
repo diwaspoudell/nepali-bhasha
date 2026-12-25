@@ -92,6 +92,7 @@ function scan() {
 
 const checks = [
   ["setup", testWithLine("design/setup/test.mjs", "0 differ from path.py")],
+  ["scenes", testWithLine("design/scenes/test.mjs", "every rule holds")],
   ["moments", testWithLine("design/moments/test.mjs", "0 broken rules")],
   ["syntax", syntax],
   ["json", json],
