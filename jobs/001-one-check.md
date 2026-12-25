@@ -1,8 +1,8 @@
 # 1. One command runs every check that needs no Mac
 
-status: open
-by:
-taken-at:
+status: taken
+by: Amuse
+taken-at: 2026-12-25T08:45:27Z
 
 **Start from** the branch `new-start`. **Work on** `amuse/001-one-check`. This is a small one, about one file.
 
