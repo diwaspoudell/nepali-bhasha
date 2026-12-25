@@ -38,6 +38,8 @@ and the repo, and must not change. The name people see is `CFBundleDisplayName` 
 | Pictures and film | `App/Film`, the Metal twin of `design/mockup/film.js`. `node tools/pictures.mjs` copies what the scenes need. More people: `design/people` |
 | What's remembered | `Family` in one file on the phone (`Store`): `standing`, `kin` (who somebody in a scene is to the learner, and the word for them), the wants. An update never resets it, and a file it can't read is put aside |
 
+Next after the scenes: people say which situation they need. The plan is `design/scenes/ASKED-FOR.md`, and nothing of it is built.
+
 The taxi, the evening dinner and the first conversation of the first version are no longer in the app. Their rules, tests and memory (`Taxi`, `Dinner`, `Seat`, `Learner`) are still in `Core`: an old
 save has to open, and they may come back as a later course. Their screens are in the history before 25 December, 15:00.
 `Practice.swift` holds a study plan for a course of calls that no screen uses.
