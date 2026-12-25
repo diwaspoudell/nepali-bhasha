@@ -46,6 +46,12 @@ A page for testers shows for each answer how loud it was, how long, and what was
 - Said by computer voices that the matching wasn't tuned on, and by real people wherever such a recording exists. Quiet, and with voices behind.
 - **Wanted before a screen changes**: of the answers that fit, at least 90 in 100 understood, the right kind in 85 of 100. Of what doesn't fit, at most 10 in 100 taken for an answer. And in all cases a fluent speaker reaches the end of every scene.
 
+## What came out, 25 December
+
+Understood of answers the rules had never seen: 85 of 100 in the first set, 88 in the second, said by computer voices in a quiet room (95 as written words). The kind was right in 77 and 78, and 5 or 6 of 100 were taken though they make no sense. **The mark of 90 and 85 was missed both times.**
+Most misses are the listening's spelling: single short words (हेलो as एलु), अँ glued to the next word, a first letter lost. So two things hold the rest: a word that's nearly right counts, and what can't be placed goes on all the same, so a fluent speaker reaches the end of every scene (tested).
+Both sets have since been used to improve the rules. The next test is real voices.
+
 ## Looked at and left
 
 | Way | Size, licence | Why not, or not yet |

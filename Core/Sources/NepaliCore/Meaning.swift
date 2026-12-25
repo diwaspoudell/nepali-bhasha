@@ -79,7 +79,9 @@ public final class Meaning: @unchecked Sendable { // NSRegularExpression may be 
     }
     /// The known stem that a word nobody knows is nearest to, if it's near enough.
     private func mend(_ w: String) -> String {
-        let letters = Array(w.unicodeScalars); var best = (cost: Self.far.nextUp, count: 0, text: w)
+        let letters = Array(w.unicodeScalars), rest = String(String.UnicodeScalarView(letters.dropFirst()))
+        if letters.first == "अ", letters.count > 3, Self.fits(known, " \(rest) ") { return "अ \(rest)" } // अँ runs into the next word at times
+        var best = (cost: Self.far.nextUp, count: 0, text: w)
         for s in stems { let c = Self.off(s.letters, letters, isWhole: s.isWhole) / Double(s.letters.count), n = s.letters.count; if (c, -n) < (best.cost, -best.count) { best = (c, n, s.text) } }
         return best.cost <= Self.far ? best.text : w
     }
@@ -93,7 +95,7 @@ public final class Meaning: @unchecked Sendable { // NSRegularExpression may be 
         if let k = fits(t, isStrange: isOdd.contains(true)) { return k }
         guard isOdd.contains(true) else { return nil }
         let mended = zip(words, isOdd).map { $1 ? mend($0) : $0 }
-        return fits(" \(mended.joined(separator: " ")) ", isStrange: mended.contains { !small.contains($0) && !Self.fits(known, " \($0) ") })
+        return fits(" \(mended.joined(separator: " ")) ", isStrange: mended.joined(separator: " ").split(separator: " ").map(String.init).contains { !small.contains($0) && !Self.fits(known, " \($0) ") })
     }
     /// What came of listening to one answer.
     public enum Heard: Equatable, Sendable {

@@ -61,8 +61,15 @@ Since 25 December the scenes no longer ask which line it was. The plan and its t
 - The model writes down what it hears (`Trace.said`). `Meaning.swift` in `Core` turns that into a kind of answer (eaten, not yet, asks back) with the stems and rules of `Resources/meaning.json`: first as written, then with words that are
   nearly a known one, last by the sound of the ways in `ways.json`, which are never shown or said. `tools/meaning/meaning.py` does the same in Python, and `MeaningTests` compares the two. **After any change to the rules: `python3 tools/meaning/meaning.py --fixtures`.**
 - What the person says back to each kind is `re` in `design/scenes/scenes.js`, with `sad`, `skip` and `as`. Any answer that makes sense counts as said alone. What nobody can place is asked again once if it was short, then the scene goes on, and the record says nothing.
-- **Numbers.** Build 20 took 8 of 100 free answers. On 380 answers the rules had never seen (Amuse's `design/meaning/heard.json`, nearly all made up): 95 of 100 understood as written words, 85 of 100 when a computer voice said them, 5 of 100 taken that make no sense.
-  The rules were improved on that set afterwards, so it's no test any more. No real person has been measured yet.
+- **Numbers**, always on answers the rules had never seen, nearly all made up by Amuse. The rules were improved on each set after it was counted, so neither is a test any more:
+
+  | Answers | Written words | A computer voice, quiet | With voices behind | Taken, though it makes no sense |
+  | --- | --- | --- | --- | --- |
+  | Build 20, on 462 of ours | | 8 of 100 | | |
+  | First set, 380 (`design/meaning/heard.json`) | 95 of 100 | 85 | 76 | 5 |
+  | Second set, 190 (`heard-2.json`) | 95 of 100 | 88 | 79 | 6 |
+
+  The kind was right in 78 of 100 of the second set. Our mark was 90 and 85. **No real person has been measured yet.** What isn't placed still goes on, so nobody is stopped by it.
 - **The end of a turn** is `Endpoint` in `Listening.swift`: 1.3 seconds of quiet, up to 15 in all, relative to the room. Build 20 waited 0.8 and stopped at 7, which cut 6 of 10 longer sentences short in `tools/meaning/pauses.py`.
 - In the app, You > What I heard shows the last answers as they were written down, until the app closes.
 - New recordings by the same voices: Piper's ne_NP-google-medium (mother speaker 15, pitch up 1.14; the learner's own lines 8, 1.12; the whisper 3, 1.08) and ne_NP-chitwan-medium (father, 1.18). Several tries of each line, and the listening model picks the clearest.

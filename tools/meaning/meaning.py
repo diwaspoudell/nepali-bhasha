@@ -39,7 +39,9 @@ class Rules:
         self.turns = {t: [(k, s == "sure", re.compile(re.sub("<([a-z]+)>", lambda m: self.idea[m[1]], r))) for k, s, r in L] for t, L in d["turns"].items()}
     def mend(self, w):
         """The known stem that a word nobody knows is nearest to, if it's near enough."""
-        if w not in self.mended: c, _, a = min((off(a, w, e) / len(a), -len(a), a) for a, e in self.stems); self.mended[w] = a if c <= self.LIMIT else w
+        if w not in self.mended:
+            c, _, a = min((off(a, w, e) / len(a), -len(a), a) for a, e in self.stems); rest = w[1:] # अँ runs into the next word at times
+            self.mended[w] = "अ " + rest if w[0] == "अ" and len(rest) > 2 and self.known.search(f" {rest} ") else a if c <= self.LIMIT else w
         return self.mended[w]
     def kind(self, turn, text):
         n = norm(text)
@@ -57,7 +59,7 @@ def main(args):
     own = json.loads((ROOT / "design/meaning/answers.json").read_text(encoding="utf-8"))
     rows = [(t, k, w) for t, d in own["turns"].items() for k, ws in d["kinds"].items() for w in ws] + [(t, "none", w) for t in own["turns"] for w in own["off"]]
     if "--fixtures" in args:
-        extra = ["", " ", "हजुर ठीिक छु", "हजुरले नै", "सञचय छु", "हो निफू सधैँ छैन", "abc", "सन्चै!!", "सन्दै छु", "पोक लागेको छैन", "खानस है", "हुनन्छ एक चम्चा मात्र"]
+        extra = ["", " ", "हजुर ठीिक छु", "हजुरले नै", "सञचय छु", "हो निफू सधैँ छैन", "abc", "सन्चै!!", "सन्दै छु", "पोक लागेको छैन", "खानस है", "हुनन्छ एक चम्चा मात्र", "अमन पर्छ", "अठिक छ"]
         out = [[t, w, rules.kind(t, w)] for t, _, w in rows] + [[t, w, rules.kind(t, w)] for t in own["turns"] for w in extra]
         (ROOT / "Core/Tests/NepaliCoreTests/Fixtures/meaning.json").write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")).replace("],[", "],\n["), encoding="utf-8")
         (ROOT / "Core/Sources/NepaliCore/Resources/ways.json").write_text(json.dumps({t: d["kinds"] for t, d in own["turns"].items()}, ensure_ascii=False, indent=0), encoding="utf-8")
