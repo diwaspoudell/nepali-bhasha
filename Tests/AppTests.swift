@@ -4,7 +4,8 @@ import os
 import Testing
 @testable import NepaliBhasha
 
-@MainActor @Suite struct AppTests {
+/// One after the other, because they share one player and one microphone.
+@MainActor @Suite(.serialized) struct AppTests {
     @Test func remembersAcrossLaunches() throws {
         let f = URL.temporaryDirectory.appending(path: "\(UUID()).json"), c = Content.shared
         var night = Tonight("taxi"); let a = Store(file: f)
