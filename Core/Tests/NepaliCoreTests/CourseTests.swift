@@ -87,3 +87,32 @@ import Testing
         var a = Wish(); a.toggle("grandmother"); a.how = "calls"; #expect(c.saidBack(from: Wish(), to: a) == "Your grandmother, mostly on calls.")
     }
 }
+
+/// What the learner reads about themselves, on the page of what was understood and on the path.
+@Suite struct FamilyTests {
+    let c = Course.shared, today = Talk.today
+    @Test func pagesSayOnlyWhatWasSaid() {
+        var w = Wish(); #expect(c.opening(w) == "Everyday family talk, from the first hello."); #expect(c.rows(w).map(\.text) == ["An older relative, until you say who", "Mostly on calls, I assumed", "Everyday family talk", "None", "Starting from nothing, I assumed"])
+        w.purpose = "work"; #expect(!c.opening(w).contains("family") && c.missing(w)!.hasPrefix("Nepali for work isn't ready yet.") && c.rows(w).last?.text == "For work")
+        w = Wish(); for x in ["partner's mother", "uncle"] { w.pick(x, in: .people, today: today) }; w.pick("food and cooking", in: .wants, today: today); w.pick("wedding", in: .date, today: today)
+        #expect(c.opening(w) == "Made for talking with your partner's mother and your uncle, about food."); #expect(c.missing(w) == nil && c.standIn(w) == nil)
+        #expect(w.date?.on == "2027-02-15" && c.rows(w)[3].text == "A wedding in February 2027"); #expect(w.place(of: "uncle", in: .people) == 2 && w.place(of: "", in: .date) == nil)
+        let r = w.path(today: today); #expect(r.units == [1, 2, 3, 4, 11, 7, 5, 6, 8, 9, 10, 12]); #expect(c.reason(7, w, r) == "You asked for food" && c.reason(11, w, r) == "Before a wedding" && c.reason(6, w, r) == nil && c.reason(12, w, r) == "Everything together")
+        #expect(c.order(w, r) == "Plans and food come first, to be ready for a wedding in February 2027.")
+    }
+    @Test func someoneWithOnlyAChildStillStartsPolitely() {
+        var w = Wish(); w.pick("child", in: .people); #expect(c.standIn(w)!.contains("The one with a child")); #expect(c.asking(w).ask == "Who would you like to practise with?")
+    }
+    @Test func anotherPersonMeansAnotherWord() {
+        var f = Family(); f.change { $0.pick("partner's mother", in: .people) }; f.callword = c.asking(f.wish).options[0].id; #expect(f.word() != nil)
+        f.change { $0.pick("calls", in: .how) }; #expect(f.word() != nil); f.change { $0.pick("partner's mother", in: .people); $0.pick("uncle", in: .people) }; #expect(f.callword == nil)
+    }
+    @Test func everyChoiceIsAFieldTheCourseKnows() {
+        for f in Wish.Field.allCases { for x in c.choices(f) { var w = Wish(); w.pick(x.id, in: f, today: today); #expect(w.place(of: x.id, in: f) == 1, "\(f) \(x.id)"); #expect(!x.text.contains("your")) } }
+        #expect(Wish.months(from: today).map(\.name).joined(separator: " ") == "Dec Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov")
+    }
+    @Test func olderSavesStillOpen() throws {
+        #expect(try JSONDecoder().decode(Family.self, from: Data("{}".utf8)) == Family())
+        var f = Family(); f.wish.pick("aunt", in: .people); f.callword = "kaki"; #expect(try JSONDecoder().decode(Family.self, from: JSONEncoder().encode(f)) == f)
+    }
+}
