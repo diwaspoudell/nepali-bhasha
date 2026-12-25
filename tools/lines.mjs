@@ -1,6 +1,6 @@
 // Where every piece of Nepali writing comes from: node tools/lines.mjs [--check|--write]
 // Plain Node 20+, no packages, no network. Reads the tracked text files in App,
-// Widget, Shared, Core, design/call and design/mockup. --write writes docs/LINES.md.
+// Widget, Shared, Core, design/call, design/mockup and design/scenes. --write writes docs/LINES.md.
 // --check fails when a line that is in neither list is missing from docs/LINES.md,
 // or when docs/LINES.md still lists one that no longer stands anywhere, and says which.
 //
@@ -162,7 +162,7 @@ function classifyFresh(text) {
 }
 
 // ---- every piece in the tree ----
-const DIRS = ["App", "Widget", "Shared", "Core", "design/call", "design/mockup"];
+const DIRS = ["App", "Widget", "Shared", "Core", "design/call", "design/mockup", "design/scenes"];
 const TEXT = /\.(swift|js|mjs|json|html|css|txt|xcprivacy|metal|h)$/;
 function tracked() {
   const r = spawnSync("git", ["-C", root, "ls-files", "-z", "--", ...DIRS],
@@ -322,7 +322,7 @@ export function markdown(r = report()) {
   lines.push("Made by `node tools/lines.mjs --write`. Don't edit it by hand: change the",
     "line, or the list it should come from, and make it again.", "");
   lines.push("Every piece of Nepali writing in `App`, `Widget`, `Shared`, `Core`,",
-    "`design/call` and `design/mockup` (tracked text files), counted where it stands:",
+    "`design/call`, `design/mockup` and `design/scenes` (tracked text files), counted where it stands:",
     "a line in a list and the same line on a screen are two pieces. A line put",
     "together from parts keeps a `{…}` where a part is filled in at run time.", "");
   lines.push("| Where it comes from | Pieces |", "| --- | ---: |",
