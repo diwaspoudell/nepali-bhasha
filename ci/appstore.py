@@ -5,7 +5,7 @@ It never prints a key, an ID or a name, because the log of this repo is public.
   appstore.py fix            adds the App ID for the app, turns App Groups on for both, and gives the app entry its bundle ID
   appstore.py wait <build>   waits until Apple has processed that build
 KEY_ID, ISSUER_ID and KEY_FILE come from the environment."""
-import base64, json, os, subprocess, sys, time, urllib.error, urllib.parse, urllib.request
+import base64, json, os, re, subprocess, sys, time, urllib.error, urllib.parse, urllib.request
 APP = "com.diwaspoudel.nepalibhasha"
 
 def b64(b): return base64.urlsafe_b64encode(b).rstrip(b"=").decode()
@@ -36,7 +36,10 @@ def app():
 def check():
     all = get("bundleIds", limit=200)["data"]; ids = {x["attributes"]["identifier"]: x["id"] for x in all}; bad = []
     team = [x["attributes"].get("seedId") for x in all if x["attributes"]["identifier"] == APP]
-    if team and os.environ.get("TEAM_ID") and team[0] != os.environ["TEAM_ID"]: bad.append("the right APPLE_TEAM_ID: the App IDs belong to another team than the one in that secret")
+    want = os.environ.get("TEAM_ID", ""); shape = "ten letters and digits, as it should be" if re.fullmatch("[A-Z0-9]{10}", want) else "not the ten capital letters and digits of a team ID"
+    print("APPLE_TEAM_ID is " + shape + ("" if not team or not team[0] else ", and it's the team these App IDs belong to" if team[0] == want else ", but these App IDs belong to another team"))
+    if team and team[0] and team[0] != want: bad.append("the right APPLE_TEAM_ID")
+    print("Certificates in the account: " + (", ".join(sorted(x["attributes"]["certificateType"] for x in get("certificates", limit=100)["data"])) or "none"))
     apps = [x["attributes"]["bundleId"] for x in get("apps", limit=200)["data"]]
     # only what belongs to this app may show in a public log
     for what, found in (("App ID", ids), ("app in App Store Connect with the bundle ID", apps)):
