@@ -139,9 +139,9 @@ public enum Caught: Equatable, Sendable {
         while true {
             let r = try await stage.answer(moment(want, page(isKnown), tip: tip, out: tip == nil ? "Help me with this" : nil, turn: t.meaning))
             switch r {
-            case .meant(let kind, _): // any answer that makes sense is theirs, and only repeating what was whispered counts as helped
-                let line = t.as[kind] ?? (t.say.contains(want[0]) ? want[0] : t.say[0]), isWhispered = tip.map { Meaning.shared.kind(of: $0.sound, in: t.meaning) == kind } ?? false
-                let what: Happened = isWhispered ? .helped : tip != nil || isSecond ? .second : .alone
+            case .meant(let kind, let said): // any answer that makes sense is theirs. Only repeating what was whispered counts as helped
+                let line = t.as[kind] ?? (t.say.contains(want[0]) ? want[0] : t.say[0]), isRepeated = tip.map { Meaning.shared.repeats(said, $0.sound) } ?? false
+                let what: Happened = isRepeated ? .helped : isSecond || misses > 0 || (tip != nil && start != .whisper) ? .second : .alone
                 note(line, what); return try await after(t, what, kind)
             case .line(let id, let isBuilt) where want.contains(id) || t.say.contains(id):
                 let what: Happened = isBuilt ? .built : tip != nil ? .helped : isSecond ? .second : .alone
@@ -237,12 +237,12 @@ public enum Caught: Equatable, Sendable {
         scene = s; said = nil; let v = s.who.voice.rawValue, before = me
         if s.asks, family.kin[v] == nil { stage.away(true); look(.rest, 1.06); let k = try await stage.who(is: s.who); keep { $0.kin[v] = k } }
         stage.away(false); stage.show(Page()); look(.rest, 1.1); try await stage.pause(0.7)
-        skips = false
-        for t in s.turns { if skips { skips = false; continue }; _ = try await turn(t, me.help(t)) }
+        skips = false; let talks = me.kind(c) == .quick && !family.isQuiet // whoever answers on their own is told what it's about, and gets a line whispered only when they ask
+        for t in s.turns { if skips { skips = false; continue }; let h = me.help(t); _ = try await turn(t, talks && h == .whisper ? .cue : h) }
         if let q = me.question(s), let o = c.theirs[q] {
             try await stage.pause(0.3); look(.rest, 1.26); stage.show(Page(theirs: o)); try await stage.speak(o.ne, s.who.voice, slowly: false); try await stage.pause(1.3)
             keep { $0.standing.finish(s.id) }; stage.away(true); look(.rest, 1.1); let follows = me.follows(question: q)
-            let a = try await stage.choose(Page(theirs: o, title: follows ? "You follow this one. Next time it's yours to answer." : "\(s.who.they.capitalisedFirst) asked one more thing, and you don't have an answer for it yet."),
+            let a = try await stage.choose(Page(theirs: o, title: follows ? "You follow this one. Next time it's yours to answer." : talks ? "\(s.who.they.capitalisedFirst) asked one more thing. That's where you pick it up next time." : "\(s.who.they.capitalisedFirst) asked one more thing, and you don't have an answer for it yet."),
                                            [Option("what", follows ? "Hear it again" : "What was that?"), Option("on", "Leave it open", .link)])
             if a == "what" { stage.show(Page(theirs: o, isMeant: true)); try await stage.speak(o.ne, s.who.voice, slowly: true); _ = try await stage.choose(Page(theirs: o, isMeant: true, text: "You don't have to answer yet. You'll meet it again."), [Option("on", "Go on")]) }
         } else { keep { $0.standing.finish(s.id) }; stage.away(true) }

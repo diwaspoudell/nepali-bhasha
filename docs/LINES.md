@@ -13,13 +13,13 @@ only hear (`Meaning.swift`, `meaning.json`, `ways.json`) isn't counted: the app 
 | --- | ---: |
 | course list (`course.json`) | 4956 |
 | earlier lessons (`content.json`, `things.json`, `answers.json`) | 3276 |
-| neither | 1203 |
+| neither | 1205 |
 
 Course and earlier include a line with the learner's own word for a
 relative in the place the list gives for it. Spaces, commas and the full stop
 don't make a line different; everything else does.
 
-## Neither list: 317 lines
+## Neither list: 319 lines
 
 Every line that stands in neither list, once, with everywhere it stands.
 "Seen or heard" is by where it stands: a screen, the app or the course code
@@ -83,6 +83,7 @@ word) can stand here and still be the one people hear.
 | एक हजार। | seen and heard | `Core/Sources/NepaliCore/Content.swift:79`<br>`Core/Sources/NepaliCore/Resources/voices.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/scenes.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/scenes.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/scenes.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/scenes.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/scenes.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/scenes.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/scenes.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/scenes.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/scenes.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/scenes.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/scenes.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/scenes.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/scenes.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/scenes.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/scenes.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/scenes.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/scenes.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/scenes.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/scenes.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/scenes.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/scenes.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/scenes.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/scenes.json:1`<br>`design/mockup/voice.js:1` |
 | एकदम मिठो छ आमा। | heard | `Core/Sources/NepaliCore/Resources/voices.json:1`<br>`Core/Sources/NepaliCore/Resources/voices.json:1`<br>`design/mockup/voice.js:1`<br>`design/mockup/voice.js:1` |
 | एका | neither | `Core/Sources/NepaliCore/Resources/pieces.txt:96` |
+| एके भयो | neither | `Core/Tests/NepaliCoreTests/PlaythroughTests.swift:85` |
 | एको | neither | `Core/Sources/NepaliCore/Resources/pieces.txt:38` |
 | एपबाट सिकेँ। | heard | `Core/Sources/NepaliCore/Resources/voices.json:1`<br>`Core/Sources/NepaliCore/Resources/voices.json:1`<br>`design/mockup/voice.js:1`<br>`design/mockup/voice.js:1` |
 | ऐ | seen | `Core/Sources/NepaliCore/Resources/pieces.txt:238`<br>`design/mockup/course.js:2` |
@@ -137,6 +138,7 @@ word) can stand here and still be the one people hear.
 | ट्याक्सीमा | neither | `Core/Tests/NepaliCoreTests/Fixtures/scenes.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/scenes.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/scenes.json:1` |
 | ठीक छ। | heard | `Core/Sources/NepaliCore/Resources/voices.json:1`<br>`Core/Sources/NepaliCore/Resources/voices.json:1`<br>`design/mockup/voice.js:1`<br>`design/mockup/voice.js:1` |
 | ड | neither | `Core/Sources/NepaliCore/Resources/pieces.txt:168`<br>`Core/Sources/NepaliCore/Resources/pieces.txt:208` |
+| डाक्टरकहाँ जाने हो | neither | `Core/Tests/NepaliCoreTests/PlaythroughTests.swift:83` |
 | डेडी ड्याड | seen | `design/mockup/content.js:59` |
 | ढ | seen | `Core/Sources/NepaliCore/Resources/pieces.txt:224`<br>`design/mockup/course.js:2` |
 | ण | neither | `Core/Sources/NepaliCore/Resources/pieces.txt:211` |
@@ -222,7 +224,7 @@ word) can stand here and still be the one people hear.
 | मा मिलाउनुस् न। | seen | `Core/Sources/NepaliCore/Scene.swift:136`<br>`design/mockup/content.js:85` |
 | मिठो छ राजु बुवा, तर पुग्यो। | neither | `Core/Tests/NepaliCoreTests/Fixtures/scenes.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/scenes.json:1` |
 | मिठो छ राजु बुवा। | neither | `Core/Tests/NepaliCoreTests/Fixtures/scenes.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/scenes.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/scenes.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/scenes.json:1` |
-| मेरो दाइको गाडी बाटोमा बिग्रियो नि | neither | `Core/Tests/NepaliCoreTests/PlaythroughTests.swift:83` |
+| मेरो दाइको गाडी बाटोमा बिग्रियो नि | neither | `Core/Tests/NepaliCoreTests/PlaythroughTests.swift:89` |
 | म् | neither | `Core/Sources/NepaliCore/Resources/pieces.txt:49` |
 | य | seen | `Core/Sources/NepaliCore/Resources/pieces.txt:53`<br>`Core/Sources/NepaliCore/Resources/pieces.txt:186`<br>`design/mockup/course.js:2` |
 | यस | neither | `Core/Sources/NepaliCore/Resources/pieces.txt:140` |
@@ -300,7 +302,7 @@ word) can stand here and still be the one people hear.
 | हरू | neither | `Core/Sources/NepaliCore/Resources/pieces.txt:97` |
 | हा | neither | `Core/Sources/NepaliCore/Resources/pieces.txt:103` |
 | हाई नानी | neither | `Core/Tests/NepaliCoreTests/PlaythroughTests.swift:73` |
-| हावा | neither | `Core/Tests/NepaliCoreTests/PlaythroughTests.swift:68`<br>`Core/Tests/NepaliCoreTests/PlaythroughTests.swift:85`<br>`Core/Tests/NepaliCoreTests/PlaythroughTests.swift:90` |
+| हावा | neither | `Core/Tests/NepaliCoreTests/PlaythroughTests.swift:68`<br>`Core/Tests/NepaliCoreTests/PlaythroughTests.swift:91`<br>`Core/Tests/NepaliCoreTests/PlaythroughTests.swift:96` |
 | हि | neither | `Core/Sources/NepaliCore/Resources/pieces.txt:88` |
 | हिजो के गर् | seen and heard | `Core/Sources/NepaliCore/Resources/scenes.json:298`<br>`Core/Sources/NepaliCore/Resources/voices.json:1`<br>`Core/Sources/NepaliCore/Resources/voices.json:1`<br>`Core/Tests/NepaliCoreTests/PlaythroughTests.swift:37`<br>`design/scenes/recorded.json:1`<br>`design/scenes/recorded.json:1`<br>`design/scenes/scenes.js:15` |
 | ही | neither | `Core/Sources/NepaliCore/Resources/pieces.txt:142` |

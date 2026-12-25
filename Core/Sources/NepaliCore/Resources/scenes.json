@@ -463,7 +463,7 @@
      "Say your name",
      "Say you're hungry"
     ],
-    "cue": "Tell him you're well.",
+    "cue": "Say how you are.",
     "back": "e",
     "pic": "ask",
     "re": {
@@ -488,7 +488,7 @@
      "Say you're tired",
      "Say it's cold"
     ],
-    "cue": "Tell him you've eaten.",
+    "cue": "Say if you've eaten.",
     "back": "okay",
     "pic": "ask",
     "re": {
@@ -512,7 +512,7 @@
      "Say you're coming soon",
      "Say you don't like it"
     ],
-    "cue": "Tell him it's been a lot of work.",
+    "cue": "Say if there's a lot of work.",
     "back": "e",
     "pic": "rest",
     "re": {
@@ -534,7 +534,7 @@
      "Say you're having tea",
      "Say you're learning Nepali"
     ],
-    "cue": "Tell him you went out with a friend.",
+    "cue": "Say what you did.",
     "back": "e",
     "pic": "ask",
     "re": {
@@ -597,7 +597,7 @@
      "say": [
       "fine"
      ],
-     "cue": "Tell her you're well.",
+     "cue": "Say how you are.",
      "means": [
       "Say you're well",
       "Say your name",
@@ -685,7 +685,7 @@
      "say": [
       "fine"
      ],
-     "cue": "Tell him you're well.",
+     "cue": "Say how you are.",
      "means": [
       "Say you're well",
       "Say your name",
@@ -709,7 +709,7 @@
      "say": [
       "ate"
      ],
-     "cue": "Tell him you've eaten.",
+     "cue": "Say if you've eaten.",
      "means": [
       "Say you've eaten",
       "Say you're tired",
@@ -776,7 +776,7 @@
      "say": [
       "okay"
      ],
-     "cue": "Tell her you will.",
+     "cue": "She wants you to eat. Answer her.",
      "means": [
       "Say all right, and start eating",
       "Say you're not well",
@@ -798,7 +798,7 @@
      "say": [
       "tasty"
      ],
-     "cue": "Tell her it's delicious.",
+     "cue": "Say how it tastes.",
      "means": [
       "Say it's delicious",
       "Say it's cold outside",
@@ -821,7 +821,7 @@
      "say": [
       "full"
      ],
-     "cue": "Tell her you're full.",
+     "cue": "Say if you want more.",
      "means": [
       "Say you're full",
       "Say you're well",
@@ -844,7 +844,7 @@
      "say": [
       "okay"
      ],
-     "cue": "She won't give up. Say all right.",
+     "cue": "She won't give up. What do you say?",
      "means": [
       "Give in and say all right",
       "Say goodbye",
@@ -907,7 +907,7 @@
      "say": [
       "learning"
      ],
-     "cue": "Tell her you're learning.",
+     "cue": "Say if you speak it.",
      "means": [
       "Say you're learning",
       "Say you're full",

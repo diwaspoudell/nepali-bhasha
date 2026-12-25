@@ -97,6 +97,10 @@ public final class Meaning: @unchecked Sendable { // NSRegularExpression may be 
         let mended = zip(words, isOdd).map { $1 ? mend($0) : $0 }
         return fits(" \(mended.joined(separator: " ")) ", isStrange: mended.joined(separator: " ").split(separator: " ").map(String.init).contains { !small.contains($0) && !Self.fits(known, " \($0) ") })
     }
+    /// Did they say the whispered line after it, more or less, or something of their own?
+    func repeats(_ said: String, _ line: String) -> Bool {
+        let a = Array(Self.plain(line).unicodeScalars), b = Array(Self.plain(said).unicodeScalars); return Self.off(a, b, isWhole: true) / Double(max(a.count, b.count)) < 0.45
+    }
     /// What came of listening to one answer.
     public enum Heard: Equatable, Sendable {
         case meant(String, said: String)
