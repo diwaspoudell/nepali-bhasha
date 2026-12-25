@@ -53,27 +53,18 @@ import Testing
 
 /// Forty-nine invented conversations. A model that understands everything has to end at the right answers, and one that makes things up mustn't get far.
 @Suite struct WishTests {
-    struct Talk: Decodable {
-        struct Want: Decodable { struct Day: Decodable { let what: String, month: Int?, weeks: Int? }; let people: [Wish.Someone]?, how: String?, wants: [String]?, date: Day?, knows: String?, purpose: String? }
-        let n: Int, kind: String, say: [String: String], want: Want
-    }
-    let c = Course.shared, today = ISO8601DateFormatter().date(from: "2026-12-25T09:00:00Z")!
-    func talks() throws -> [Talk] { try JSONDecoder().decode([Talk].self, from: Data(contentsOf: Bundle.module(named: "answers"))) }
-    func play(_ t: Talk, _ h: Reading) -> (Wish, Int) {
-        var w = Wish(), n = 0
-        while let q = w.next, n < 9 { n += 1; w.asked.append(q.field); w.take(h, said: t.say[q.isVague ? "vague" : q.field.rawValue] ?? "not sure", asked: q.field, today: today) }
-        return (w, n)
-    }
-    @Test func aGoodModelEndsAtTheRightPath() throws {
-        for t in try talks() {
+    let c = Course.shared, today = Talk.today
+    @Test func aGoodModelEndsAtTheRightPath() async throws {
+        let all = try Talk.all(); #expect(all.count == 49)
+        for t in all {
             var h = Reading(); h.people = t.want.people ?? []; h.how = t.want.how; h.wants = t.want.wants ?? []; h.event = t.want.date?.what; h.knows = t.want.knows; h.purpose = t.want.purpose
-            let (w, n) = play(t, h), want = t.want.date
-            func same<T: Equatable>(_ what: String, _ a: T, _ b: T) { if a != b { Issue.record("\(t.n) \(t.kind), \(what): \(a) for \(b)") } }
-            #expect(n <= 5)
-            same("people", w.people, t.want.people ?? []); same("how", w.how, t.want.how); same("wants", w.wants ?? [], t.want.wants ?? []); if w.asked.contains(.knows) || w.knows != nil { same("knows", w.knows, t.want.knows) } /* five questions can run out first */; same("purpose", w.purpose, t.want.purpose); same("event", w.date?.what, want?.what)
-            if let m = want?.month { same("month", w.date.map { String($0.on.dropFirst(5).prefix(2)) }, String(format: "%02d", m)) }
-            if let k = want?.weeks { same("weeks", w.weeks(from: today), k) }
+            let w = await t.play { _, _, _ in h }; #expect(w.asked.count <= 5)
+            for f in t.faults(w) { Issue.record("\(t.n) \(t.kind), \(f)") }
         }
+    }
+    /// A model that reads nothing gets nothing for free.
+    @Test func faultsAreFound() async throws {
+        var n = 0; for t in try Talk.all() { n += t.faults(await t.play { _, _, _ in Reading() }).count }; #expect(n > 150)
     }
     @Test func aModelThatMakesThingsUpIsNotBelieved() {
         var w = Wish(), h = Reading(); h.people = [.init("grandmother"), .init("the Queen")]; h.how = "telepathy"; h.wants = ["taxes"]; h.knows = "fluent"; h.purpose = "crime"
