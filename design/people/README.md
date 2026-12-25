@@ -8,6 +8,8 @@ Computer-made pictures. **Nobody in them is real**, and the app says so in its c
 | `a`, `b`, `c` + `1 open away shrug lean call door` | The three drivers. `a1` is driver one waiting; the others are redrawn from it |
 | `k-` + `rest ask glad serve lean` | The partner's mother, redrawn from `k1` |
 | `v` + `1 ask glad hello`, `f` + `1 ask glad` | The mother and the father on the family calls |
+| `v` + `tea window ear laugh`, `f` + `tea ear` | The same two in other moments of the day. The text on his newspaper was blurred by hand |
+| `me-phone me-train me-kitchen` | The learner's side of a call: a table, a train, a stove. No face, so it can be anyone |
 | `house ride sky arrive table self` | Places, the passenger in the next seat, the camera page and the video page |
 | `intro clinic tea third` | Covers of scenes that can't be played yet |
 
@@ -25,7 +27,7 @@ Hugging Face, plus `torch diffusers transformers pillow opencv-python-headless<5
 3. `python 3-faces.py pictures/NAME.jpg`, `python 4-patches.py NAME`, then 1 and 2 again with `patches.json`. If the
    head is tilted, check the box in `faces.json` by eye.
 4. `python 5-pack.py ../mockup/street-a.js a1=a-wait a-open a-away a-shrug a-lean a-call a-door` (same for `street-b`
-   and `street-c`; `kitchen.js`: the five `k-`; `places.js`: `house ride sky arrive table self`; `calls.js`: `v1=v-rest v-ask v-glad v-hello f1=f-rest f-ask f-glad`; `covers.js`:
+   and `street-c`; `kitchen.js`: the five `k-`; `places.js`: `house ride sky arrive table self`; `calls.js`: `v1=v-rest v-ask v-glad v-hello f1=f-rest f-ask f-glad`; `shots.js`: `v-tea f-tea v-window v-ear f-ear v-laugh me-phone me-train me-kitchen`; `covers.js`:
    `intro=c-intro clinic=c-clinic tea=c-tea third=c-third`).
    Each picture gets a strip below it with the mouth, the eyes and a depth map, which `film.js` puts back in place.
    `focus.json` says which part must stay in view.
