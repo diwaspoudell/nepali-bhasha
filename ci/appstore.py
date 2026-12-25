@@ -30,6 +30,10 @@ def ask(path, how="GET", data=None):
         if e.code == 401: stop("Apple doesn't accept the key. ASC_KEY_ID, ASC_ISSUER_ID and ASC_KEY_P8 have to belong together, and the key has to be a Team key that wasn't revoked. " + why)
         stop(f"Apple answered {e.code} for {path}. {why}")
 
+def can(path, **q):
+    r = urllib.request.Request("https://api.appstoreconnect.apple.com/v1/" + path + "?" + urllib.parse.urlencode(q), headers={"Authorization": "Bearer " + token()})
+    try: urllib.request.urlopen(r, timeout=30).close(); return True
+    except urllib.error.HTTPError as e: print(f"{path}: {e.code}"); return False
 def app():
     a = [x for x in get("apps", **{"filter[bundleId]": APP})["data"] if x["attributes"]["bundleId"] == APP]
     return a[0]["id"] if a else None
@@ -39,6 +43,8 @@ def check():
     want = os.environ.get("TEAM_ID", ""); shape = "ten letters and digits, as it should be" if re.fullmatch("[A-Z0-9]{10}", want) else "not the ten capital letters and digits of a team ID"
     print("APPLE_TEAM_ID is " + shape + ("" if not team or not team[0] else ", and it's the team these App IDs belong to" if team[0] == want else ", but these App IDs belong to another team"))
     if team and team[0] and team[0] != want: bad.append("the right APPLE_TEAM_ID")
+    # only an Admin key may read the team's list of users; what's in it is never looked at
+    print("The key's role is Admin" if can("users", limit=1) else "::warning::The key's role is lower than Admin, and Apple's cloud signing needs Admin.")
     print("Certificates in the account: " + (", ".join(sorted(x["attributes"]["certificateType"] for x in get("certificates", limit=100)["data"])) or "none"))
     apps = [x["attributes"]["bundleId"] for x in get("apps", limit=200)["data"]]
     # only what belongs to this app may show in a public log
