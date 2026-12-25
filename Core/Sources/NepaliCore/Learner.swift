@@ -11,7 +11,7 @@ public struct Memory: Codable, Hashable, Sendable {
     public var guessed = false
 
     /// One answer. `floor` is how strong the answer alone shows it to be.
-    mutating func take(_ a: Answer, floor: Int, today: Int) {
+    mutating func take(_ a: Answer, floor: Int, today: Int, gaps: [Int] = Learner.gaps) {
         if last != today { from = strength; last = today }
         times += 1; guessed = false
         switch a {
@@ -19,7 +19,7 @@ public struct Memory: Codable, Hashable, Sendable {
         case .helped: strength = max(strength, min(2, floor))
         case .missed: strength = max(1, strength - (strength > 3 ? 2 : 1)); misses += 1
         }
-        due = today + (a == .missed ? 1 : Learner.gaps[strength])
+        due = today + (a == .missed ? 1 : gaps[strength])
     }
 }
 

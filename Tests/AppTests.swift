@@ -53,7 +53,7 @@ import Testing
     /// With Apple Intelligence or without it, what comes next is one of the plan's own steps.
     @Test func whateverPicksItStaysInTheCourse() async {
         var f = Family(); f.change { $0.pick("partner's mother", in: .people) }; f.passed = [1, 2, 3, 4]; f.wish.words = "I want to cook with her"
-        let r = await Planner().next(f, today: 100); #expect(r.plan.steps.contains(r.step) && r.plan.steps.count == 3); print("PROBE planner: \(r.step.id), by the model: \(r.isModels)")
+        let r = await Planner().next(f); #expect(r.plan.steps.contains(r.step) && r.plan.steps.count == 3); print("PROBE planner: \(r.step.id), by the model: \(r.isModels)")
     }
     private func memory() -> Int {
         var i = task_vm_info_data_t(), n = mach_msg_type_number_t(MemoryLayout<task_vm_info_data_t>.size / MemoryLayout<natural_t>.size)
