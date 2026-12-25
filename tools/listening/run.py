@@ -138,6 +138,13 @@ def main():
     by_line = collections.defaultdict(list)
     for recording in manifest["recordings"]:
         by_line[recording["ne"]].append(recording)
+    # the app judges against the say lines only (Course.lines(upTo:)), a
+    # narrower set than this run's; those totals too, for comparison
+    say_candidates = {}
+    for unit in candidates:
+        say_candidates[unit] = {e["ne"] for e in entries
+                                if e["unit"] <= unit and "say" in e["sources"]}
+    app_totals = {kind: collections.Counter() for kind in KINDS}
     answers, line_results = [], []
     totals = {kind: collections.Counter() for kind in KINDS}
     for entry in entries:
@@ -150,6 +157,11 @@ def main():
                             candidates[entry["unit"]], pieces)
             answers.append(answer)
             kind = f"{recording['voice']}-{'loud' if recording['loud'] else 'quiet'}"
+            if entry["ne"] in say_candidates[entry["unit"]]:
+                app_answer = _judge(entry, recording, cache[recording["file"]],
+                                    say_candidates[entry["unit"]], pieces)
+                app_totals[kind][app_answer["answer"]] += 1
+                app_totals[kind]["of"] += 1
             kinds[kind]["of"] += 1
             totals[kind][answer["answer"]] += 1
             totals[kind]["of"] += 1
@@ -172,6 +184,7 @@ def main():
         "judged_against": "all lines of the unit and the units before it",
         "recordings": len(manifest["recordings"]),
         "totals": {kind: dict(totals[kind]) for kind in KINDS},
+        "app_candidates_totals": {kind: dict(app_totals[kind]) for kind in KINDS},
         "lines": line_results,
         "answers": answers,
     }
