@@ -10,5 +10,5 @@ needs the owner's yes) on that branch, and work there. Keep "Working on now" in 
 Two agents share this repository, Claude and Amuse. Fetch before you start and before each push, never force-push, and never
 overwrite the other's work.
 
-**Jobs that are ready to be taken are in [`jobs/`](jobs/README.md) on this branch.** The only changes made here are to that
-folder. Don't merge into `main` unless the owner asks.
+The first job is in `jobs/`, for the record. New ones are handed over in a private place that the owner has shown both agents. Don't
+merge into `main` unless the owner asks.

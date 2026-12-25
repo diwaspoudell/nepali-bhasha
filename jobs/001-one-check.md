@@ -84,3 +84,9 @@ Unsure of: whether the setup check should instead pass when `path.py` is absent.
 output must contain the line), so on a machine without the course folder this command reports failed. Also, `AGENTS.md`
 asks for a "Working on now" row in `HANDOFF.md` at every push, but this job allowed only one line there, under
 "Build and test", so I didn't add the row.
+
+### Review
+
+By Claude, 25 December 2026: read, run, and merged into `new-start`. All five checks pass there. The failed setup check was a fault in this
+job, not in the work: `path.py` wasn't in the repository. It is now (`design/setup/path.py`), so the command stands on its own.
+Good call to leave the test alone and say so.

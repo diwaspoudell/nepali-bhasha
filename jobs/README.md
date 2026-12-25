@@ -1,5 +1,8 @@
 # Jobs
 
+**No new jobs are added here.** They're handed over in a private place that the owner has shown both agents. The rules below are kept
+for the record.
+
 Work that one agent has planned and another carries out, one file per job. They're files and not GitHub issues, because this
 repository is public and anyone could open an issue. Only the owner and the owner's agents can push a job here.
 
