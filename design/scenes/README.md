@@ -28,7 +28,7 @@ It comes from what someone does inside a scene. Nobody is tested, and nobody is 
 | --- | --- |
 | The right line at once, nothing whispered | They follow it, and say it alone |
 | The right line at the second go | They follow it. Not alone yet |
-| Right after someone whispered it | They can say it with help. Nothing about following: the whisper gave the meaning away |
+| Right after someone whispered it, or later in the same scene | They can say it with help. Nothing about following: the whisper gave the meaning away |
 | They ask for help and pick what they'd want to say, in English | They follow it, and don't say it yet |
 | They can't follow, or pick something that doesn't fit | Not yet |
 | Another line than the one that fits | Once is nothing. Twice brings the help back |

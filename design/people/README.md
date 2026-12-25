@@ -11,7 +11,7 @@ Computer-made pictures. **Nobody in them is real**, and the app says so in its c
 | `v` + `tea window ear laugh`, `f` + `tea ear` | The same two in other moments of the day. The text on his newspaper was blurred by hand |
 | `v` + `dine serve dine-glad ill ill-glad` | The same mother at dinner, and unwell on the sofa (`design/scenes`) |
 | `n` + `rest glad` | The family's granddaughter, about eight, on the carpet with a phone |
-| `s` + `rest show glad` | The woman who keeps the corner shop |
+| `s` + `rest show` | The woman who keeps the corner shop |
 | `me-phone me-train me-kitchen` | The learner's side of a call: a table, a train, a stove. No face, so it can be anyone |
 | `house ride sky arrive table self` | Places, the passenger in the next seat, the camera page and the video page |
 | `intro clinic tea third` | Covers of scenes that can't be played yet |

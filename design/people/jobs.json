@@ -562,15 +562,5 @@
   "w": 672,
   "h": 800,
   "prompt": "Keep the same person, face, forehead mark, clothes, place, light, camera and framing as the reference photo. She holds up a small plain glass jar of dark red chilli pickle beside her shoulder in one hand, eyebrows slightly raised, a friendly questioning look, lips closed, eyes open and looking into the camera."
- },
- {
-  "out": "pictures/s-glad.jpg",
-  "refs": [
-   "pictures/s-rest.jpg"
-  ],
-  "seed": 43,
-  "w": 672,
-  "h": 800,
-  "prompt": "Keep the same person, face, forehead mark, clothes, place, light, camera and framing as the reference photo. Only her face changes: a surprised, delighted smile with her lips closed, cheeks lifted, eyes open and kind, looking into the camera."
  }
 ]

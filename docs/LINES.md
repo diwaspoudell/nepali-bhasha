@@ -187,7 +187,7 @@ word) can stand here and still be the one people hear.
 | पुग्यो आमा, मिठो छ। | heard | `Core/Sources/NepaliCore/Resources/voices.json:1`<br>`Core/Sources/NepaliCore/Resources/voices.json:1`<br>`design/mockup/voice.js:1`<br>`design/mockup/voice.js:1` |
 | पुग्यो राजु बुवा। | neither | `Core/Tests/NepaliCoreTests/Fixtures/scenes.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/scenes.json:1` |
 | पुग्यो, पुग्यो। | seen | `design/scenes/recorded.json:1`<br>`design/scenes/recorded.json:1`<br>`design/scenes/recorded.json:1`<br>`design/scenes/scenes.js:9` |
-| पुग्यो, पुग्यो। कस्तो छ? पिरो छ? अलिकति थप है? अलिकति! | seen | `design/scenes/test.mjs:41` |
+| पुग्यो, पुग्यो। कस्तो छ? पिरो छ? अलिकति थप है? अलिकति! | seen | `design/scenes/test.mjs:43` |
 | प्र | neither | `Core/Sources/NepaliCore/Resources/pieces.txt:27` |
 | प्रति | neither | `Core/Sources/NepaliCore/Resources/pieces.txt:160` |
 | फ | neither | `Core/Sources/NepaliCore/Resources/pieces.txt:101`<br>`Core/Sources/NepaliCore/Resources/pieces.txt:216` |

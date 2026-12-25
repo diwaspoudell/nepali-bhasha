@@ -41,9 +41,9 @@ const SCENES = (() => {
       { them: "hot", say: ["tasty"], cue: "Tell her it's delicious.", means: ["Say it's delicious", "Say it's cold outside", "Say you're coming soon"], pic: "rest" },
       { them: "more", say: ["full"], cue: "Tell her you're full.", means: ["Say you're full", "Say you're well", "Say you have a lot of work"], pic: "ask" },
       { them: "little", say: ["okay"], cue: "She won't give up. Say all right.", means: ["Give in and say all right", "Say goodbye", "Ask how she is"], pic: "ask" } ], open: ["did", "when"] },
-    { id: "shop", listen: 2, lead: 1, order: 3, title: "The corner shop", where: "You only wanted rice. She's never seen you before.", who: { voice: "s", they: "she", them: "her" }, pics: { rest: "s-rest", ask: "s-show", glad: "s-glad" }, turns: [
-      { them: "namaste", say: ["namaste"], cue: "Say hello to her.", means: ["Say hello back", "Say goodbye", "Say thank you"], plain: 1 },
-      { them: "speak", say: ["learning"], cue: "Tell her you're learning.", means: ["Say you're learning", "Say you're full", "Say you're not well"], back: "nice" },
+    { id: "shop", listen: 2, lead: 1, order: 3, title: "The corner shop", where: "You only wanted rice. She's never seen you before.", who: { voice: "s", they: "she", them: "her" }, pics: { rest: "s-rest", ask: "s-show", glad: "s-rest" }, turns: [
+      { them: "namaste", say: ["namaste"], cue: "Say hello to her.", means: ["Say hello back", "Say goodbye", "Say thank you"], pic: "rest" },
+      { them: "speak", say: ["learning"], cue: "Tell her you're learning.", means: ["Say you're learning", "Say you're full", "Say you're not well"], back: "nice", pic: "rest" },
       { them: "piro", say: ["like", "nothot"], cue: "She's holding up a jar of pickle. Tell her what's true for you.", means: ["Say whether you like it hot", "Say you've eaten", "Say what you did yesterday"], back: "right", pic: "ask" } ], open: ["name"] },
     { id: "ill", listen: 2, lead: 3, order: 4, title: "She isn't herself today", where: "She's on the sofa under a blanket, and she's quiet.", who: SHE, asks: 1, pics: { rest: "v-ill", ask: "v-ill", glad: "v-ill-glad" }, turns: [
       { them: "ill", say: ["what"], cue: "She isn't so well. Ask what's wrong.", means: ["Ask what's wrong", "Say that's nice", "Say you're full"], back: "head", grave: 1 },
@@ -53,7 +53,7 @@ const SCENES = (() => {
       { them: "helo", say: ["hikid"], cue: "Say hello, and ask if she's well. With a child the end of the word changes.", means: ["Say hello and ask how she is", "Say goodbye", "Say you're full"], back: "fine" },
       { them: null, say: ["doing"], cue: "Ask what she's doing.", means: ["Ask what she's doing", "Ask if she's eaten", "Ask her name"], back: "play" },
       { them: null, say: ["playing"], cue: "Ask what she's playing.", means: ["Ask what she's playing", "Ask where she is", "Ask how old she is"], back: "game" },
-      { them: "this", say: ["tea"], cue: "Now it's her turn to ask. Show her what's on your table.", means: ["Tell her what it is", "Say you're well", "Say all right"], back: "e", pic: "ask", camera: 1 } ], open: ["guess"] },
+      { them: "this", say: ["tea"], cue: "Tell her what it is.", means: ["Tell her what it is", "Say you're well", "Say all right"], back: "e", pic: "ask", camera: 1 } ], open: ["guess"] },
   ];
   return { L, T, first, list };
 })();

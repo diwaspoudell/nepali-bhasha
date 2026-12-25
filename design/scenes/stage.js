@@ -23,7 +23,7 @@ const STAGE = (() => {
   const of = (r, line) => r.l[line] ||= { heard: 0, lost: 0, said: 0, places: [], slips: 0, last: -9, gap: 1, quiet: 0 }; // said: 0 never, 1 with help, 2 alone
 
   // One thing that happened inside a scene. Never a quiz, never the learner's own opinion of themselves
-  function note(r, { line, what, scene }) { const x = of(r, line), good = () => { x.last = r.n; };
+  function note(r, { line, what, scene }) { const x = of(r, line); if (what == "alone" && x.whispered == r.n) what = "second"; if (what == "helped") x.whispered = r.n; const good = () => { x.last = r.n; };
     if (what == "alone") { x.heard++; x.said = 2; if (!x.places.includes(scene)) x.places.push(scene); x.gap = Math.min(16, x.last < 0 ? 1 : x.gap * 2); x.slips = 0; good(); } // right line, first go, nothing whispered
     else if (what == "second") { x.heard++; x.said = Math.max(1, x.said); x.gap = 1; good(); }       // right without a whisper, but not at once
     else if (what == "helped") { x.said = Math.max(1, x.said); x.gap = 1; good(); }                    // said it after someone whispered it

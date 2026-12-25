@@ -33,6 +33,8 @@ for (const k of ["silent", "noisy"]) is(k + " isn't called a beginner", story[k]
 { const r = G.blank(); G.note(r, { line: "what", what: "alone", scene: "ill" }); is("one line of three isn't the whole ability", [G.level(r, "care"), G.help(r, "med")], [0, "whisper"]); }
 // one ability is only learned when it worked somewhere it wasn't met before
 { const r = G.blank(); G.note(r, { line: "namaste", what: "alone", scene: "tea" }); G.note(r, { line: "namaste", what: "alone", scene: "tea" }); is("twice in the same scene isn't learned yet", G.level(r, "hello"), 3); G.note(r, { line: "namaste", what: "alone", scene: "shop" }); is("in another scene it is", G.level(r, "hello"), 4); G.note(r, { line: "namaste", what: "slip", scene: "shop" }); is("one slip is nothing", G.level(r, "hello"), 4); G.note(r, { line: "namaste", what: "slip", scene: "shop" }); is("two bring the help back", [G.level(r, "hello"), G.help(r, "namaste")], [2, "cue"]); }
+// a line that was whispered a moment ago isn't "alone" a moment later
+{ const r = G.blank(); r.n = 3; G.note(r, { line: "okay", what: "helped", scene: "dinner" }); G.note(r, { line: "okay", what: "alone", scene: "dinner" }); is("whispered and then said, in one scene", G.at(r.l.okay), 2); r.n = 4; G.note(r, { line: "okay", what: "alone", scene: "dinner" }); is("said the next time", G.at(r.l.okay), 3); }
 // what worked comes back later and later, counted in scenes
 { const r = G.blank(), waits = []; let since = 0; for (let i = 0; i < 80; i++) { if (i == 0 || G.fading(r, "hello")) { waits.push(since); since = 0; G.note(r, { line: "namaste", what: "alone", scene: "s" + i }); } r.n++; since++; } is("comes back after", waits.slice(1, 6), [2, 3, 5, 9, 17]); }
 // lines and words hold together
