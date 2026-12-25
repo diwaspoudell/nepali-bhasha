@@ -12,7 +12,7 @@ public struct Family: Codable, Equatable, Sendable {
     /// Where they stand in the scenes. The first visit has happened once `hasVisited` is true.
     public var standing = Standing(), hasVisited = false
     /// Who the people in the scenes are in their own family, by voice. Asked the first time that someone turns up, never assumed.
-    public var kin: [String: Kin] = [:]
+    public var kin: [String: Relation] = [:]
     /// They answer silently, by putting the line together.
     public var isQuiet = false
     public init() {}
@@ -21,7 +21,7 @@ public struct Family: Codable, Equatable, Sendable {
         wish = try c.decodeIfPresent(Wish.self, forKey: .wish) ?? Wish(); callword = try c.decodeIfPresent(String.self, forKey: .callword); passed = try c.decodeIfPresent([Int].self, forKey: .passed) ?? []
         practice = try c.decodeIfPresent(Practice.self, forKey: .practice) ?? Practice()
         standing = try c.decodeIfPresent(Standing.self, forKey: .standing) ?? Standing(); hasVisited = try c.decodeIfPresent(Bool.self, forKey: .hasVisited) ?? false
-        kin = try c.decodeIfPresent([String: Kin].self, forKey: .kin) ?? [:]; isQuiet = try c.decodeIfPresent(Bool.self, forKey: .isQuiet) ?? false
+        kin = try c.decodeIfPresent([String: Relation].self, forKey: .kin) ?? [:]; isQuiet = try c.decodeIfPresent(Bool.self, forKey: .isQuiet) ?? false
     }
     public func word(in c: Course = .shared) -> Callword? { Callword(callword, for: c.relative(wish.lead?.who)) }
 
@@ -32,7 +32,7 @@ public struct Family: Codable, Equatable, Sendable {
 }
 
 /// Someone from the scenes, as the learner knows them: which relative, and the word for them. The word is kept like every other: an id, their own text, or "?".
-public struct Kin: Codable, Equatable, Sendable {
+public struct Relation: Codable, Equatable, Sendable {
     public var who: String, word: String?
     public init(who: String, word: String? = nil) { self.who = who; self.word = word }
     public func callword(in c: Course = .shared) -> Callword? { who == "nobody" ? nil : Callword(word, for: c.relative(who)) }

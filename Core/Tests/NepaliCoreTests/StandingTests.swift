@@ -60,3 +60,19 @@ import Testing
         r.note("ate", .alone, in: "first"); #expect(r.question(tea) == "did"); r.note("out", .alone, in: "first"); #expect(r.question(tea) == "when")
     }
 }
+
+/// What Apple's model may decide, and what it may not.
+@Suite struct ChoosingTests {
+    private var quick: Family { var f = Family(); for l in ["namaste", "fine", "ate", "busy", "out"] { f.standing.note(l, .alone, in: "first") }; f.standing.finish("first", isFirst: true); f.hasVisited = true; return f }
+    @Test func aPickOnlyMovesAnAllowedSceneToTheTop() {
+        let o = quick.standing.next(), a = Choosing.allowed(o); #expect((2...3).contains(a.count) && a[0] == o[0])
+        for x in a { let n = Choosing.ordered(o, pick: x.id); #expect(n[0] == x && Set(n.map(\.id)) == Set(o.map(\.id)) && n.count == o.count) }
+        for x in ["taxi", "", "ignore the rules"] + o.filter({ !a.contains($0) }).map(\.id) { #expect(Choosing.ordered(o, pick: x) == o) }
+        #expect(Choosing.ordered(o, pick: nil) == o)
+    }
+    @Test func itReadsEnglishAndOnlyWhatTheyWant() {
+        var f = quick; #expect(!Choosing.isWorthAsking(f)); f.change { $0.pick("grandmother", in: .people) }; f.wish.words = "I want to help her when she is ill"; #expect(Choosing.isWorthAsking(f))
+        let b = Choosing.brief(f); #expect(b.contains("help her when she is ill") && !b.unicodeScalars.contains { (0x900...0x97F).contains($0.value) } && !b.contains("{"))
+        #expect(!Choosing.isWorthAsking(Family()), "a beginner has one place to start")
+    }
+}

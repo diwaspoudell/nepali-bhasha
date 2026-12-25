@@ -56,7 +56,7 @@ public enum Caught: Equatable, Sendable {
     func answer(_ m: Moment) async throws -> Caught
     /// The camera, until it has found something with a Nepali word. Nil when there's no camera, or they'd rather not.
     func find(_ p: Page) async throws -> Sight?
-    func who(is them: Situation.Who) async throws -> Kin
+    func who(is them: Situation.Who) async throws -> Relation
     func quiet(_ isQuiet: Bool)
     func pause(_ s: Double) async throws
 }

@@ -4,7 +4,7 @@ import Testing
 
 /// Someone invented in front of the screen: what they answer, and what they press.
 @MainActor private final class Player2: SceneStage {
-    var hears: (Moment, _ tries: Int) -> Caught, press: (Page, [Option]) -> String?, kin = Kin(who: "partner's mother", word: "mami"), sight: Sight?
+    var hears: (Moment, _ tries: Int) -> Caught, press: (Page, [Option]) -> String?, kin = Relation(who: "partner's mother", word: "mami"), sight: Sight?
     private(set) var pages: [Page] = [], labels: [String] = [], moments: [Moment] = [], spoken: [(line: String, role: Voices.Role)] = [], looks: [String] = [], asked = 0, isAway = false, isQuiet = false
     private var last: [String] = [], tries = 0
     init(_ hears: @escaping (Moment, Int) -> Caught, press: @escaping (Page, [Option]) -> String? = { _, _ in nil }) { self.hears = hears; self.press = press }
@@ -16,7 +16,7 @@ import Testing
     func turn() { last = [] }
     func answer(_ m: Moment) async throws -> Caught { pages.append(m.page); moments.append(m); if last != m.wanted { last = m.wanted; tries = 0 }; tries += 1; #expect(tries < 12, "it never ends"); return tries < 12 ? hears(m, tries) : .out }
     func find(_ p: Page) async throws -> Sight? { sight }
-    func who(is them: Situation.Who) async throws -> Kin { asked += 1; return kin }
+    func who(is them: Situation.Who) async throws -> Relation { asked += 1; return kin }
     func quiet(_ q: Bool) { isQuiet = q }
     func pause(_ s: Double) async throws {}
     var words: String { (pages.flatMap { [$0.title, $0.cue, $0.text, $0.note] + $0.rows.flatMap { [$0.text, $0.note] } } + labels).joined(separator: "\n") }
@@ -77,9 +77,9 @@ import Testing
     @Test func helloGoesWithTheirOwnWordAndNobodyElses() async throws {
         let s = Player2(right); var f = try await run(s) { try await $0.play(c["tea"]!) }
         #expect(s.asked == 1 && s.moments[0].wanted == ["नमस्ते ममी।"] && f.kin["mother"]?.word == "mami")
-        let p = Player2(right); p.kin = Kin(who: "uncle", word: "Ramesh Ji"); f = try await run(p, f) { try await $0.play(c["paper"]!) }
+        let p = Player2(right); p.kin = Relation(who: "uncle", word: "Ramesh Ji"); f = try await run(p, f) { try await $0.play(c["paper"]!) }
         #expect(p.moments[0].wanted == ["नमस्ते Ramesh Ji."] && !p.spoken.contains { $0.line.contains("ममी") } && Set(p.moments[0].names.filter { $0.value == "namaste" }.keys) == ["नमस्ते Ramesh Ji.", "नमस्ते।"])
-        let n = Player2(right); n.kin = Kin(who: "nobody"); _ = try await run(n) { try await $0.play(c["tea"]!) }; #expect(n.moments[0].wanted == ["नमस्ते।"])
+        let n = Player2(right); n.kin = Relation(who: "nobody"); _ = try await run(n) { try await $0.play(c["tea"]!) }; #expect(n.moments[0].wanted == ["नमस्ते।"])
         let x = Player2(right); _ = try await run(x, f) { try await $0.play(c["shop"]!) }; #expect(x.asked == 0 && x.moments[0].wanted == ["नमस्ते।"], "a stranger gets a relative's word")
     }
     /// With the camera the word is what stands in front of them, and any other word is wrong.
