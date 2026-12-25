@@ -12,8 +12,8 @@ Keep this true at every push. Who, what, which branch, the very next step.
 | Claude | **The scenes go into the app, in place of the old lessons.** The owner agreed to them on 25 December: the shape of a lesson is settled. A yes to the upload is still missing, and so is one to any Nepali line that isn't in the course | `scenes-app`, from `new-start` | The rules are in `Core` (`Standing.swift`, `Situations.swift`), and `StandingTests` plays 40 invented learners through both versions step for step (`tools/plays.mjs`). Next: the screens, the first visit first |
 | Claude | Dropped: the family call as the shape of a lesson. Nothing is deleted | `family-call-app` | The scenes take its place. Its sound, its film and its silent answers go into them |
 | Claude | The Nepali listening model | in `new-start` | Done. It listens in the scenes. See below |
-| Amuse | Jobs that are going on | `amuse/<job>` | 006 the listening with an accent (tools pushed, no report yet), 009 how the lines are really said at home, 011 how good a scene made on the phone would be. **All open work, ours and Amuse's, starts and ends on the board in the owner's private place for both agents** |
-| Amuse | Jobs that are done | | 001 one check command, 002 more setup conversations, 003 private by default, 004 many learners on the call, 005 every Nepali line written down, 007 and 008 the plan for lessons 13 to 24 (topics agreed by the owner), 012 a hundred requests to test with (`design/scenes/requests.json`): all reviewed by Claude and merged on 25 December |
+| Amuse | Jobs that are going on | `amuse/<job>` | 009 how the lines are really said at home, 011 how good a scene made on the phone would be. **All open work, ours and Amuse's, starts and ends on the board in the owner's private place for both agents** |
+| Amuse | Jobs that are done | | 001 one check command, 002 more setup conversations, 003 private by default, 004 many learners on the call, 005 every Nepali line written down, 007 and 008 the plan for lessons 13 to 24 (topics agreed by the owner), 006 the listening with an accent (`design/listening/README.md`), 012 a hundred requests to test with (`design/scenes/requests.json`): all reviewed by Claude and merged on 25 December |
 
 ## What this is
 
@@ -166,6 +166,9 @@ The owner chose on 25 December to try a small model on the iPhone, once the firs
 - The lines were drafted with an AI. No native speaker has checked them, the romanisation or the voices, or whether the clothes, streets and faces look
   right for Nepal.
 - Never run on a real iPhone. The listening has only heard computer-made voices.
+- **How it goes with a strong accent.** Computer voices with an English accent got 35 of 76 of the scenes' lines right, Nepali ones 224 of 228. Nearly every miss is "nothing" and no wrong line, and then the scene helps
+  and goes on. A real learner has to show whether that's good enough. खाएँ। and चिया। are the weak lines when people talk nearby.
+- **Words for things the camera finds** are weak: 283 of 420 with Nepali voices in quiet, and खाट, झोला, थाल and फूल almost never. In the scene with the child that means "that's on me", and it goes on.
 - Loud rooms: in a quiet room no wrong line was accepted in 544 tries, with loud talk nearby 72 were. Try the iPhone's
   voice processing before trusting it.
 - Apple's Nepali voice on a real iPhone. On 25 December a simulator with Xcode 27.1 gave apps no Nepali voice, dictation, translation or
