@@ -2,7 +2,7 @@ import Foundation
 
 /// The computer-made voices that come with the app, and the shapes that speech is compared with.
 public struct Voices: Sendable {
-    public enum Role: String, Sendable, CaseIterable { case you, driver, mother, passenger }
+    public enum Role: String, Codable, Sendable, CaseIterable { case you, driver, mother, passenger, father, child, shop }
     let clips: [String: [String: String]]
     public let shapes: [String: [Ear.Shape]]
 
@@ -19,9 +19,11 @@ public struct Voices: Sendable {
         } catch { fatalError("voices.json can't be read: \(error)") }
     }
 
-    /// A recorded line in any of the four voices.
+    /// A recorded line in any of the voices.
     public func has(_ line: String) -> Bool { clips.values.contains { $0[line] != nil } }
 
+    /// The recording of a line in this voice and no other.
+    public func clip(_ line: String, only role: Role) -> URL? { clips[role.rawValue]?[line].flatMap { Bundle.module.url(forResource: $0, withExtension: nil, subdirectory: "voices") } }
     /// The recording of a line in someone's voice, or in any voice that has it.
     public func clip(_ line: String, _ role: Role = .you) -> URL? {
         let name = clips[role.rawValue]?[line] ?? Role.allCases.lazy.compactMap { clips[$0.rawValue]?[line] }.first

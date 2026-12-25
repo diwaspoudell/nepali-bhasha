@@ -1,0 +1,978 @@
+{
+ "can": [
+  {
+   "id": "hello",
+   "can": "say hello",
+   "lines": [
+    [
+     "namaste"
+    ]
+   ],
+   "needs": []
+  },
+  {
+   "id": "well",
+   "can": "say how you are",
+   "lines": [
+    [
+     "fine"
+    ]
+   ],
+   "needs": [
+    "hello"
+   ]
+  },
+  {
+   "id": "askwell",
+   "can": "ask how someone is",
+   "lines": [
+    [
+     "how"
+    ]
+   ],
+   "needs": [
+    "hello"
+   ]
+  },
+  {
+   "id": "ate",
+   "can": "say you've eaten",
+   "lines": [
+    [
+     "ate"
+    ]
+   ],
+   "needs": [
+    "well"
+   ]
+  },
+  {
+   "id": "day",
+   "can": "talk about your day",
+   "lines": [
+    [
+     "busy"
+    ]
+   ],
+   "needs": [
+    "ate"
+   ]
+  },
+  {
+   "id": "past",
+   "can": "say what you did",
+   "lines": [
+    [
+     "out"
+    ]
+   ],
+   "needs": [
+    "day"
+   ]
+  },
+  {
+   "id": "offer",
+   "can": "answer when someone serves you",
+   "lines": [
+    [
+     "okay"
+    ],
+    [
+     "full"
+    ]
+   ],
+   "needs": [
+    "ate"
+   ]
+  },
+  {
+   "id": "taste",
+   "can": "praise the food",
+   "lines": [
+    [
+     "tasty"
+    ]
+   ],
+   "needs": [
+    "ate"
+   ]
+  },
+  {
+   "id": "like",
+   "can": "say what you like",
+   "lines": [
+    [
+     "like",
+     "nothot"
+    ]
+   ],
+   "needs": [
+    "ate"
+   ]
+  },
+  {
+   "id": "learning",
+   "can": "say you're learning Nepali",
+   "lines": [
+    [
+     "learning"
+    ]
+   ],
+   "needs": [
+    "well"
+   ]
+  },
+  {
+   "id": "name",
+   "can": "say what something is",
+   "lines": [
+    [
+     "tea"
+    ]
+   ],
+   "needs": [
+    "well"
+   ]
+  },
+  {
+   "id": "care",
+   "can": "help someone who isn't well",
+   "lines": [
+    [
+     "what"
+    ],
+    [
+     "med"
+    ],
+    [
+     "take"
+    ]
+   ],
+   "needs": [
+    "well"
+   ]
+  },
+  {
+   "id": "kid",
+   "can": "chat with a child",
+   "lines": [
+    [
+     "hikid"
+    ],
+    [
+     "doing"
+    ],
+    [
+     "playing"
+    ]
+   ],
+   "needs": [
+    "well"
+   ]
+  }
+ ],
+ "speed": {
+  "relaxed": 2,
+  "steady": 3,
+  "fast": 5
+ },
+ "lines": {
+  "namaste": {
+   "ne": "नमस्ते।",
+   "ro": "namaste",
+   "en": "Hello"
+  },
+  "fine": {
+   "ne": "सन्चै छु।",
+   "ro": "sanchai chhu",
+   "en": "I'm well"
+  },
+  "how": {
+   "ne": "सन्चै हुनुहुन्छ?",
+   "ro": "sanchai hunuhunchha?",
+   "en": "Are you well?"
+  },
+  "ate": {
+   "ne": "खाएँ।",
+   "ro": "khāẽ",
+   "en": "Yes, I've eaten"
+  },
+  "busy": {
+   "ne": "हजुर, धेरै काम छ।",
+   "ro": "hajur, dherai kām chha",
+   "en": "Yes, a lot of work"
+  },
+  "out": {
+   "ne": "साथीसँग घुम्न गएँ।",
+   "ro": "sāthīsãga ghumna gaẽ",
+   "en": "I went out with a friend"
+  },
+  "okay": {
+   "ne": "हुन्छ।",
+   "ro": "hunchha",
+   "en": "All right"
+  },
+  "tasty": {
+   "ne": "धेरै मिठो छ!",
+   "ro": "dherai miṭho chha!",
+   "en": "It's delicious!"
+  },
+  "full": {
+   "ne": "पुग्यो, पुग्यो।",
+   "ro": "pugyo, pugyo",
+   "en": "I'm full, really"
+  },
+  "what": {
+   "ne": "ए, के भयो?",
+   "ro": "e, ke bhayo?",
+   "en": "Oh, what's wrong?"
+  },
+  "med": {
+   "ne": "औषधि खानुभयो?",
+   "ro": "auṣadhi khānubhayo?",
+   "en": "Have you taken medicine?"
+  },
+  "take": {
+   "ne": "औषधि खानुस् है।",
+   "ro": "auṣadhi khānus hai",
+   "en": "Do take some, okay?"
+  },
+  "hikid": {
+   "ne": "हेलो! सन्चै छौ?",
+   "ro": "helo! sanchai chhau?",
+   "en": "Hello! Are you well?"
+  },
+  "doing": {
+   "ne": "के गर्दै छौ?",
+   "ro": "ke gardai chhau?",
+   "en": "What are you doing?"
+  },
+  "playing": {
+   "ne": "ए, के खेल्दै छौ?",
+   "ro": "e, ke kheldai chhau?",
+   "en": "Oh, what are you playing?"
+  },
+  "tea": {
+   "ne": "चिया।",
+   "ro": "chiyā",
+   "en": "Tea"
+  },
+  "learning": {
+   "ne": "सिक्दै छु।",
+   "ro": "sikdai chhu",
+   "en": "I'm learning"
+  },
+  "like": {
+   "ne": "मन पर्छ।",
+   "ro": "man parchha",
+   "en": "I like it"
+  },
+  "nothot": {
+   "ne": "धेरै पिरो मन पर्दैन।",
+   "ro": "dherai piro man pardaina",
+   "en": "Not very hot"
+  }
+ },
+ "theirs": {
+  "namaste": {
+   "ne": "नमस्ते।",
+   "ro": "namaste",
+   "en": "Hello"
+  },
+  "well": {
+   "ne": "सन्चै छौ?",
+   "ro": "sanchai chhau?",
+   "en": "Are you well?"
+  },
+  "ate": {
+   "ne": "खाना खायौ?",
+   "ro": "khānā khāyau?",
+   "en": "Have you eaten?"
+  },
+  "work": {
+   "ne": "आज धेरै काम छ?",
+   "ro": "āja dherai kām chha?",
+   "en": "Lots of work today?"
+  },
+  "did": {
+   "ne": "हिजो के गर्‍यौ?",
+   "ro": "hijo ke garyau?",
+   "en": "What did you do yesterday?"
+  },
+  "e": {
+   "ne": "ए।",
+   "ro": "e",
+   "en": "I see"
+  },
+  "okay": {
+   "ne": "हुन्छ।",
+   "ro": "hunchha",
+   "en": "All right"
+  },
+  "fine": {
+   "ne": "सन्चै छु।",
+   "ro": "sanchai chhu",
+   "en": "I'm well"
+  },
+  "eat": {
+   "ne": "ल, खाना खाऊ।",
+   "ro": "la, khānā khāū",
+   "en": "Go on, eat"
+  },
+  "hot": {
+   "ne": "कस्तो छ? पिरो छ?",
+   "ro": "kasto chha? piro chha?",
+   "en": "How is it? Is it hot?"
+  },
+  "more": {
+   "ne": "अलिकति थप है?",
+   "ro": "alikati thapa hai?",
+   "en": "Have a little more, will you?"
+  },
+  "little": {
+   "ne": "अलिकति!",
+   "ro": "alikati!",
+   "en": "Just a little!"
+  },
+  "ill": {
+   "ne": "आज अलि सन्चो छैन।",
+   "ro": "āja ali sancho chhaina",
+   "en": "I'm not so well today"
+  },
+  "head": {
+   "ne": "टाउको दुखेको छ।",
+   "ro": "ṭāuko dukheko chha",
+   "en": "I have a headache"
+  },
+  "notyet": {
+   "ne": "खाएको छैन।",
+   "ro": "khāeko chhaina",
+   "en": "I haven't taken any"
+  },
+  "when": {
+   "ne": "कहिले आउँछौ?",
+   "ro": "kahile āũchhau?",
+   "en": "When are you coming?"
+  },
+  "helo": {
+   "ne": "हेलो!",
+   "ro": "helo!",
+   "en": "Hello!"
+  },
+  "play": {
+   "ne": "खेल्दै छु।",
+   "ro": "kheldai chhu",
+   "en": "I'm playing"
+  },
+  "game": {
+   "ne": "गेम!",
+   "ro": "gem!",
+   "en": "A game!"
+  },
+  "this": {
+   "ne": "यो के हो?",
+   "ro": "yo ke ho?",
+   "en": "What's this?"
+  },
+  "guess": {
+   "ne": "थाहा छ?",
+   "ro": "thāhā chha?",
+   "en": "Guess what?"
+  },
+  "speak": {
+   "ne": "नेपाली बोल्नुहुन्छ?",
+   "ro": "nepālī bolnuhunchha?",
+   "en": "Do you speak Nepali?"
+  },
+  "nice": {
+   "ne": "ए, राम्रो!",
+   "ro": "e, rāmro!",
+   "en": "Oh, nice!"
+  },
+  "piro": {
+   "ne": "पिरो मन पर्छ?",
+   "ro": "piro man parchha?",
+   "en": "Do you like it hot?"
+  },
+  "right": {
+   "ne": "ए। हुन्छ, हुन्छ।",
+   "ro": "e. hunchha, hunchha",
+   "en": "Ah. All right, all right"
+  },
+  "name": {
+   "ne": "तपाईंको नाम के हो?",
+   "ro": "tapāīko nām ke ho?",
+   "en": "What's your name?"
+  }
+ },
+ "first": {
+  "id": "first",
+  "title": "",
+  "where": "",
+  "listen": 1,
+  "lead": 1,
+  "order": 0,
+  "open": [],
+  "who": {
+   "voice": "father",
+   "they": "he",
+   "them": "him"
+  },
+  "pics": {
+   "rest": "f-rest",
+   "ask": "f-ask",
+   "glad": "f-glad"
+  },
+  "turns": [
+   {
+    "them": "namaste",
+    "say": [
+     "namaste"
+    ],
+    "means": [
+     "Say hello back",
+     "Say goodbye",
+     "Say thank you"
+    ],
+    "cue": "Say hello to him.",
+    "pic": "rest",
+    "grave": false,
+    "camera": false
+   },
+   {
+    "them": "well",
+    "say": [
+     "fine"
+    ],
+    "means": [
+     "Say you're well",
+     "Say your name",
+     "Say you're hungry"
+    ],
+    "cue": "Tell him you're well.",
+    "back": "e",
+    "pic": "ask",
+    "grave": false,
+    "camera": false
+   },
+   {
+    "them": "ate",
+    "say": [
+     "ate"
+    ],
+    "means": [
+     "Say you've eaten",
+     "Say you're tired",
+     "Say it's cold"
+    ],
+    "cue": "Tell him you've eaten.",
+    "back": "okay",
+    "pic": "ask",
+    "grave": false,
+    "camera": false
+   },
+   {
+    "them": "work",
+    "say": [
+     "busy"
+    ],
+    "means": [
+     "Say it's been a lot of work",
+     "Say you're coming soon",
+     "Say you don't like it"
+    ],
+    "cue": "Tell him it's been a lot of work.",
+    "back": "e",
+    "pic": "rest",
+    "grave": false,
+    "camera": false
+   },
+   {
+    "them": "did",
+    "say": [
+     "out"
+    ],
+    "means": [
+     "Say you went out with a friend",
+     "Say you're having tea",
+     "Say you're learning Nepali"
+    ],
+    "cue": "Tell him you went out with a friend.",
+    "back": "e",
+    "pic": "ask",
+    "grave": false,
+    "camera": false
+   }
+  ],
+  "asks": false
+ },
+ "list": [
+  {
+   "id": "tea",
+   "title": "Morning tea with her",
+   "where": "Her kitchen. She's up before everyone.",
+   "listen": 1,
+   "lead": 1,
+   "order": 0,
+   "open": [
+    "ate",
+    "did",
+    "when"
+   ],
+   "who": {
+    "voice": "mother",
+    "they": "she",
+    "them": "her"
+   },
+   "asks": true,
+   "pics": {
+    "rest": "v-tea",
+    "ask": "v-tea",
+    "glad": "v-tea"
+   },
+   "turns": [
+    {
+     "them": "namaste",
+     "say": [
+      "namaste"
+     ],
+     "cue": "Say hello to her.",
+     "means": [
+      "Say hello back",
+      "Say goodbye",
+      "Say thank you"
+     ],
+     "grave": false,
+     "camera": false
+    },
+    {
+     "them": "well",
+     "say": [
+      "fine"
+     ],
+     "cue": "Tell her you're well.",
+     "means": [
+      "Say you're well",
+      "Say your name",
+      "Say you're hungry"
+     ],
+     "back": "e",
+     "grave": false,
+     "camera": false
+    },
+    {
+     "them": null,
+     "say": [
+      "how"
+     ],
+     "cue": "Now ask if she's well.",
+     "means": [
+      "Ask if she's well",
+      "Ask where she is",
+      "Ask what it is"
+     ],
+     "back": "fine",
+     "grave": false,
+     "camera": false
+    }
+   ]
+  },
+  {
+   "id": "paper",
+   "title": "He puts the paper down",
+   "where": "The table by the window. He looks up when you sit.",
+   "listen": 1,
+   "lead": 1,
+   "order": 1,
+   "open": [
+    "work",
+    "did",
+    "when"
+   ],
+   "like": "first",
+   "who": {
+    "voice": "father",
+    "they": "he",
+    "them": "him"
+   },
+   "asks": true,
+   "pics": {
+    "rest": "f-tea",
+    "ask": "f-tea",
+    "glad": "f-tea"
+   },
+   "turns": [
+    {
+     "them": "namaste",
+     "say": [
+      "namaste"
+     ],
+     "cue": "Say hello to him.",
+     "means": [
+      "Say hello back",
+      "Say goodbye",
+      "Say thank you"
+     ],
+     "grave": false,
+     "camera": false
+    },
+    {
+     "them": "well",
+     "say": [
+      "fine"
+     ],
+     "cue": "Tell him you're well.",
+     "means": [
+      "Say you're well",
+      "Say your name",
+      "Say you're hungry"
+     ],
+     "back": "e",
+     "grave": false,
+     "camera": false
+    },
+    {
+     "them": "ate",
+     "say": [
+      "ate"
+     ],
+     "cue": "Tell him you've eaten.",
+     "means": [
+      "Say you've eaten",
+      "Say you're tired",
+      "Say it's cold"
+     ],
+     "back": "okay",
+     "grave": false,
+     "camera": false
+    },
+    {
+     "them": null,
+     "say": [
+      "how"
+     ],
+     "cue": "He's still looking at you. Ask how he is.",
+     "means": [
+      "Ask if he's well",
+      "Ask where he is",
+      "Ask what it is"
+     ],
+     "back": "fine",
+     "grave": false,
+     "camera": false
+    }
+   ]
+  },
+  {
+   "id": "dinner",
+   "title": "She won't stop serving",
+   "where": "Dinner at hers. Your plate is already full.",
+   "listen": 3,
+   "lead": 1,
+   "order": 2,
+   "open": [
+    "did",
+    "when"
+   ],
+   "who": {
+    "voice": "mother",
+    "they": "she",
+    "them": "her"
+   },
+   "asks": true,
+   "pics": {
+    "rest": "v-dine",
+    "ask": "v-serve",
+    "glad": "v-dine-glad"
+   },
+   "turns": [
+    {
+     "them": "eat",
+     "say": [
+      "okay"
+     ],
+     "cue": "Tell her you will.",
+     "means": [
+      "Say all right, and start eating",
+      "Say you're not well",
+      "Ask what it is"
+     ],
+     "pic": "rest",
+     "grave": false,
+     "camera": false
+    },
+    {
+     "them": "hot",
+     "say": [
+      "tasty"
+     ],
+     "cue": "Tell her it's delicious.",
+     "means": [
+      "Say it's delicious",
+      "Say it's cold outside",
+      "Say you're coming soon"
+     ],
+     "pic": "rest",
+     "grave": false,
+     "camera": false
+    },
+    {
+     "them": "more",
+     "say": [
+      "full"
+     ],
+     "cue": "Tell her you're full.",
+     "means": [
+      "Say you're full",
+      "Say you're well",
+      "Say you have a lot of work"
+     ],
+     "pic": "ask",
+     "grave": false,
+     "camera": false
+    },
+    {
+     "them": "little",
+     "say": [
+      "okay"
+     ],
+     "cue": "She won't give up. Say all right.",
+     "means": [
+      "Give in and say all right",
+      "Say goodbye",
+      "Ask how she is"
+     ],
+     "pic": "ask",
+     "grave": false,
+     "camera": false
+    }
+   ]
+  },
+  {
+   "id": "shop",
+   "title": "The corner shop",
+   "where": "You only wanted rice. She's never seen you before.",
+   "listen": 2,
+   "lead": 1,
+   "order": 3,
+   "open": [
+    "name"
+   ],
+   "who": {
+    "voice": "shop",
+    "they": "she",
+    "them": "her"
+   },
+   "pics": {
+    "rest": "s-rest",
+    "ask": "s-show",
+    "glad": "s-rest"
+   },
+   "turns": [
+    {
+     "them": "namaste",
+     "say": [
+      "namaste"
+     ],
+     "cue": "Say hello to her.",
+     "means": [
+      "Say hello back",
+      "Say goodbye",
+      "Say thank you"
+     ],
+     "pic": "rest",
+     "grave": false,
+     "camera": false
+    },
+    {
+     "them": "speak",
+     "say": [
+      "learning"
+     ],
+     "cue": "Tell her you're learning.",
+     "means": [
+      "Say you're learning",
+      "Say you're full",
+      "Say you're not well"
+     ],
+     "back": "nice",
+     "pic": "rest",
+     "grave": false,
+     "camera": false
+    },
+    {
+     "them": "piro",
+     "say": [
+      "like",
+      "nothot"
+     ],
+     "cue": "She's holding up a jar of pickle. Tell her what's true for you.",
+     "means": [
+      "Say whether you like it hot",
+      "Say you've eaten",
+      "Say what you did yesterday"
+     ],
+     "back": "right",
+     "pic": "ask",
+     "grave": false,
+     "camera": false
+    }
+   ],
+   "asks": false
+  },
+  {
+   "id": "ill",
+   "title": "She isn't herself today",
+   "where": "She's on the sofa under a blanket, and she's quiet.",
+   "listen": 2,
+   "lead": 3,
+   "order": 4,
+   "open": [
+    "when"
+   ],
+   "who": {
+    "voice": "mother",
+    "they": "she",
+    "them": "her"
+   },
+   "asks": true,
+   "pics": {
+    "rest": "v-ill",
+    "ask": "v-ill",
+    "glad": "v-ill-glad"
+   },
+   "turns": [
+    {
+     "them": "ill",
+     "say": [
+      "what"
+     ],
+     "cue": "She isn't so well. Ask what's wrong.",
+     "means": [
+      "Ask what's wrong",
+      "Say that's nice",
+      "Say you're full"
+     ],
+     "back": "head",
+     "grave": true,
+     "camera": false
+    },
+    {
+     "them": null,
+     "say": [
+      "med"
+     ],
+     "cue": "Ask if she's taken any medicine.",
+     "means": [
+      "Ask if she's taken medicine",
+      "Ask when she's coming",
+      "Ask her name"
+     ],
+     "back": "notyet",
+     "grave": true,
+     "camera": false
+    },
+    {
+     "them": null,
+     "say": [
+      "take"
+     ],
+     "cue": "Tell her to take some.",
+     "means": [
+      "Tell her to take some",
+      "Tell her you've eaten",
+      "Tell her you went out"
+     ],
+     "back": "okay",
+     "grave": false,
+     "camera": false
+    }
+   ]
+  },
+  {
+   "id": "child",
+   "title": "The one with the game",
+   "where": "A girl of eight, on the carpet. She talks fast.",
+   "listen": 3,
+   "lead": 3,
+   "order": 5,
+   "open": [
+    "guess"
+   ],
+   "who": {
+    "voice": "child",
+    "they": "she",
+    "them": "her"
+   },
+   "pics": {
+    "rest": "n-rest",
+    "ask": "n-rest",
+    "glad": "n-glad"
+   },
+   "turns": [
+    {
+     "them": "helo",
+     "say": [
+      "hikid"
+     ],
+     "cue": "Say hello, and ask if she's well. With a child the end of the word changes.",
+     "means": [
+      "Say hello and ask how she is",
+      "Say goodbye",
+      "Say you're full"
+     ],
+     "back": "fine",
+     "grave": false,
+     "camera": false
+    },
+    {
+     "them": null,
+     "say": [
+      "doing"
+     ],
+     "cue": "Ask what she's doing.",
+     "means": [
+      "Ask what she's doing",
+      "Ask if she's eaten",
+      "Ask her name"
+     ],
+     "back": "play",
+     "grave": false,
+     "camera": false
+    },
+    {
+     "them": null,
+     "say": [
+      "playing"
+     ],
+     "cue": "Ask what she's playing.",
+     "means": [
+      "Ask what she's playing",
+      "Ask where she is",
+      "Ask how old she is"
+     ],
+     "back": "game",
+     "grave": false,
+     "camera": false
+    },
+    {
+     "them": "this",
+     "say": [
+      "tea"
+     ],
+     "cue": "Tell her what it is.",
+     "means": [
+      "Tell her what it is",
+      "Say you're well",
+      "Say all right"
+     ],
+     "back": "e",
+     "pic": "ask",
+     "camera": true,
+     "grave": false
+    }
+   ],
+   "asks": false
+  }
+ ]
+}

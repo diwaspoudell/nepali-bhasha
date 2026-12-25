@@ -22,17 +22,17 @@ final class Microphone {
 
     init(silence: Duration = .seconds(3), longest: Duration = .seconds(12), open: @escaping Opener = Microphone.iPhone) { self.silence = silence; self.longest = longest; opener = open }
 
-    /// Nil when there is no microphone to use, so the line is built from its sounds instead.
-    func hear(_ p: Prompt, _ me: Learner, own: [String: [Data]] = [:]) async -> (heard: Ear.Heard, shape: Ear.Shape?)? {
+    /// Which line was it? Nil when there is no microphone to use, or no listening model, so the line is put together instead.
+    func hear(_ m: Moment) async -> Caught? {
         guard state == .idle || state == .off else { return nil }
         guard await AVAudioApplication.requestRecordPermission() else { state = .off; return nil }
+        guard await Listener.shared.wake() else { return nil }
         guard let sound = await listen() else { state = .idle; return nil }
-        state = .thinking
-        let r = await Task.detached(priority: .userInitiated) { () -> (Ear.Heard, Ear.Shape?) in
-            let g = Ear.shape(of: sound); return (Ear.judge(g, wanted: p.line.ne, against: Voices.shared.candidates(for: p, me, own: own), strictly: p.hasOwnWord), g)
+        state = .thinking; defer { state = .idle }
+        return await Task.detached(priority: .userInitiated) { () -> Caught? in
+            guard Ear.shape(of: sound) != nil else { return .nothing }
+            return await Listener.shared.trace(of: sound).map { m.caught(Catching.judge($0, wanted: m.wanted[0], among: m.names.keys)) }
         }.value
-        state = .idle
-        return (heard: r.0, shape: r.1)
     }
     /// One line's worth of sound. It always comes back: empty when stopped, nil when the microphone gives nothing at all,
     /// which happens when the camera or a call has just had it.

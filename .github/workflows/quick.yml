@@ -1,0 +1,64 @@
+# Does the app still build, and do its tests pass? On an older Mac with Xcode 26, because those start at once. Then pictures
+# of the scenes on three iPhones.
+# It runs for every branch that changes the app, whoever pushes it. Before an upload the App workflow, with Xcode 27, checks it once more.
+name: Quick build
+on:
+  push:
+    branches-ignore: [main, ios-app] # ios-app has the App workflow
+    paths: [App/**, Widget/**, Shared/**, Tests/**, Core/Sources/**, project.yml, ci/model.sh, ci/xcodegen.sh, .github/workflows/quick.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: quick-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: macos-26-intel
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          ls /Applications | grep Xcode; sudo xcode-select -s "$(ls -d /Applications/Xcode_26*.app | sort -V | tail -1)"; xcodebuild -version; bash ci/xcodegen.sh
+      - name: Build
+        run: |
+          set -o pipefail
+          xcodebuild build-for-testing -showBuildTimingSummary -project NepaliBhasha.xcodeproj -scheme NepaliBhasha -destination 'generic/platform=iOS Simulator' -derivedDataPath build ARCHS=x86_64 CODE_SIGNING_ALLOWED=NO > build.log 2>&1 || { grep -E -A12 'error|Undefined symbols|warning: unre' build.log | grep -vE '^    (cd|export|/)' | sed 's|.*/nepali-bhasha/||' | sort -u | head -60 | tee errors; echo "::error::$(paste -sd '~' errors | head -c 7000)"; exit 1; }
+          sed -n '/Build Timing Summary/,$p' build.log | head -14
+      - run: tar -cf app.tar -C build/Build Products
+      - uses: actions/upload-artifact@v4
+        with: { name: app, path: app.tar, retention-days: 1, compression-level: 1 }
+  # the tests and each set of pictures on a Mac of their own, at the same time
+  tests:
+    needs: build
+    runs-on: macos-26-intel
+    timeout-minutes: 35
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { name: app }
+      - name: Tests
+        run: |
+          sudo xcode-select -s "$(ls -d /Applications/Xcode_26*.app | sort -V | tail -1)"; tar -xf app.tar
+          UDID=$(xcrun simctl list devices available -j | python3 -c "import json,sys;d=json.load(sys.stdin)['devices'];print([x['udid'] for k in sorted(d) if 'iOS-26' in k for x in d[k] if x['name'].startswith('iPhone 1') and 'Max' not in x['name']][-1])")
+          xcrun simctl boot "$UDID"; xcrun simctl bootstatus "$UDID" > /dev/null; S=0
+          xcodebuild test-without-building -xctestrun "$(ls Products/*.xctestrun | head -1)" -destination "id=$UDID" -test-timeouts-enabled YES -default-test-execution-time-allowance 120 -maximum-test-execution-time-allowance 300 > test.log 2>&1 || S=$?
+          grep -aE "✘|✔|Test run with|error:|Fatal|PROBE" test.log | sort -u | cut -c1-6000 | head -90; exit $S
+  pictures:
+    needs: build
+    runs-on: macos-26-intel
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        play: [scenes, scenes-small, scenes-large]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: app }
+      - name: Pictures
+        run: |
+          sudo xcode-select -s "$(ls -d /Applications/Xcode_26*.app | sort -V | tail -1)"; tar -xf app.tar
+          UDID=$(xcrun simctl list devices available -j | python3 -c "import json,sys;d=json.load(sys.stdin)['devices'];print([x['udid'] for k in sorted(d) if 'iOS-26' in k for x in d[k] if x['name'].startswith('iPhone 1') and 'Max' not in x['name']][-1])")
+          [ "$PLAY" = scenes ] && { xcrun simctl boot "$UDID"; xcrun simctl bootstatus "$UDID" > /dev/null; }
+          UDID="$UDID" bash ci/pictures.sh "$(find Products -name NepaliBhasha.app -path '*simulator*' | head -1)"
+        env: { PLAY: "${{ matrix.play }}" }

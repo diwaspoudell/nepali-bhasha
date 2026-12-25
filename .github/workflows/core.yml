@@ -1,7 +1,7 @@
 name: Core
 on:
   push:
-    paths: [Core/**, App/**, Widget/**, Shared/**, .github/workflows/core.yml]
+    paths: [Core/**, tools/plays.mjs, design/scenes/stage.js, design/scenes/scenes.js, App/**, Widget/**, Shared/**, .github/workflows/core.yml]
 permissions:
   contents: read
 concurrency:
@@ -15,4 +15,8 @@ jobs:
       - uses: actions/checkout@v4
       - run: |
           cd Core; swift --version 2>&1 | head -1; S=0; swift test > test.log 2>&1 || S=$?
-          grep -aE "error:|Fatal|✘|✔|Test run|^ *[wg]|Core/(Sources|Tests).*swift:[0-9]+" test.log | grep -av "^\[" | cut -c1-400 | awk '!seen[$0]++' | head -90; exit $S
+          grep -aE "error:|Fatal|✘|↳|✔|Test run|^ *[wg]|Core/(Sources|Tests).*swift:[0-9]+" test.log | grep -av "^\[" | cut -c1-400 | awk '!seen[$0]++' | head -90; exit $S
+      - name: A thousand more learners, others each time, through the mockup's rules and the app's
+        run: |
+          SEED=$((RANDOM * 7 + 1)); node tools/plays.mjs "$RUNNER_TEMP/plays.json" 1000 16 $SEED; echo "seed $SEED"; cd Core; S=0; time PLAYS="$RUNNER_TEMP/plays.json" swift test --filter everyLearner > more.log 2>&1 || S=$?
+          grep -aE "error:|Fatal|✘|✔|Test run" more.log | cut -c1-400 | awk '!seen[$0]++' | head -30; exit $S

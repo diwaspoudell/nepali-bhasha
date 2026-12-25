@@ -43,7 +43,7 @@ struct SayItView: View {
                     Text(ask.ne).font(.custom("TiroDevaHindi-Regular", size: isSmall ? 19 : 25)).minimumScaleFactor(0.6).lineLimit(isSmall ? 1 : 2)
                     if !isSmall { Text(ask.ro).font(.caption).opacity(0.8) }
                 } else { Button(intent: ShowLine()) { Capsule().frame(height: 3).frame(maxWidth: .infinity, minHeight: isSmall ? 20 : 40, alignment: .center).contentShape(.rect) }.buttonStyle(.plain).accessibilityLabel("Show the line") }
-            } else { Text("Your lines will wait here after tonight.").font(isSmall ? .caption : .callout) }
+            } else { Text("Your lines will wait here after the first scene.").font(isSmall ? .caption : .callout) }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading).foregroundStyle(Color(red: 1, green: 0.95, blue: 0.9))
         .containerBackground(Color(red: 0.086, green: 0.02, blue: 0.043), for: .widget)

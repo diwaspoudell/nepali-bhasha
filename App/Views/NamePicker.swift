@@ -47,7 +47,7 @@ struct NamePicker: View {
             .background(.white.opacity(isNow ? 0.2 : 0.001), in: .rect(cornerRadius: 14))
             .overlay(RoundedRectangle(cornerRadius: 14).strokeBorder(Color.cream.opacity(isNow ? 1 : 0.45)))
         }
-        .buttonStyle(.plain).accessibilityLabel(o.ro).accessibilityAddTraits(isNow ? .isSelected : [])
+        .buttonStyle(.plain).accessibilityLabel([o.ro, o.en ?? ""].filter { !$0.isEmpty }.joined(separator: ", ")).accessibilityAddTraits(isNow ? .isSelected : [])
     }
     private var others: some View {
         HStack(spacing: 22) {

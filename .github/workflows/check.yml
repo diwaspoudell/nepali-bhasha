@@ -1,0 +1,15 @@
+# The check that everybody runs before a push, run once more for every push to every branch: node tools/check.mjs
+name: Check
+on: [push, workflow_dispatch]
+permissions:
+  contents: read
+concurrency:
+  group: check-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - run: node --version; node tools/check.mjs

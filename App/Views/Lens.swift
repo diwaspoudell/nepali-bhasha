@@ -92,7 +92,7 @@ struct Lens: View {
 }
 
 /// One camera picture on its way to being named. Nothing else holds on to it.
-private struct Frame: @unchecked Sendable { let picture: CVPixelBuffer }
+struct Frame: @unchecked Sendable { let picture: CVPixelBuffer }
 
 /// Lets one frame through at a time. If naming one takes too long, the next one goes ahead without it.
 final class Gate: Sendable {

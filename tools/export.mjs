@@ -1,6 +1,6 @@
 // Turns the mockup's checked content, voices and rules into what the app and its tests use.
 // node tools/export.mjs   (needs ffmpeg for the sound fixtures; without it the old ones stay)
-import fs from "fs"; import { execFileSync } from "child_process";
+import fs from "fs"; import { execFileSync } from "child_process"; import { createRequire } from "module";
 const D = "design/mockup/", R = "Core/Sources/NepaliCore/Resources/", X = "Core/Tests/NepaliCoreTests/Fixtures/", read = f => fs.readFileSync(D + f, "utf8");
 const C = new Function(read("content.js") + "\nreturn { COVERS, TRAIL, SEAT, LOST, SYL, ITEMS, CAN, SHARES, HUND, TAXI, BUYS, WHAT, TELL, HERE, WELL, WHERE, WHERE2, TASTY, PAID, DEAR, FAIR, WANT, RICE, FOOD, MORE, HELLO, DINNER, TERMS, HOSTS, OWN, SCORE, HOME, LENS, FILM, BOOK, CREDIT, say };")();
 const EAR = new Function(read("ear.js") + "\nreturn EAR;")();
@@ -17,7 +17,9 @@ fs.writeFileSync(R + "content.json", JSON.stringify(content, null, 1));
 
 // voices: one file each, and the shapes that speech is compared with
 const V = new Function("window", read("voice.js") + "\nreturn window.VOICE;")({}), clips = {}; fs.rmSync(R + "voices", { recursive: true, force: true }); fs.mkdirSync(R + "voices");
-const role = { y: "you", d: "driver", m: "mother", p: "passenger" }; for (const [k, name] of Object.entries(role)) { clips[name] = {}; Object.entries(V[k]).forEach(([t, b], i) => { const f = `${name}-${i}.mp3`; fs.writeFileSync(`${R}voices/${f}`, Buffer.from(b, "base64")); clips[name][t] = f; }); }
+const F = new Function("window", read("voice-family.js") + "\nreturn window.VOICE_FAMILY;")({}); for (const k of Object.keys(F)) V[k] = { ...V[k], ...F[k] }; // the calls bring a father's voice, and more lines for the others
+const N = JSON.parse(fs.readFileSync("design/scenes/recorded.json")); for (const k of "fmksyp") V[k] = { ...V[k], ...N[k] }; // and the scenes a child and a shopkeeper
+const role = { y: "you", d: "driver", m: "mother", p: "passenger", f: "father", k: "child", s: "shop" }; for (const [k, name] of Object.entries(role)) { clips[name] = {}; Object.entries(V[k]).forEach(([t, b], i) => { const f = `${name}-${i}.mp3`; fs.writeFileSync(`${R}voices/${f}`, Buffer.from(b, "base64")); clips[name][t] = f; }); }
 fs.writeFileSync(R + "voices.json", JSON.stringify({ clips, shapes: V.ear }));
 
 // the rules, played by the mockup's own code: the Swift version has to give the same answers
@@ -63,6 +65,41 @@ for (let seed = 1; seed <= 16; seed++) {
   plays.push({ seed: seed * 104729, evenings: out });
 }
 fs.writeFileSync(X + "scenes.json", JSON.stringify(plays)); console.log("scenes", plays.flatMap(p => p.evenings).length, "steps", plays.flatMap(p => p.evenings).reduce((a, e) => a + e.steps.length, 0), "family", plays.flatMap(p => p.evenings).filter(e => e.scene == "dinner" && e.end[2]).length, "lost", plays.flatMap(p => p.evenings).filter(e => e.scene == "taxi" && e.end[3]).length);
+
+// the course: the questions, the words for relatives, the rules that order the path, and the calls
+const stub = {}, never = () => {}, COURSE = new Function(read("course.js") + "\nreturn COURSE;")(), SETUP = new Function("COURSE", "module", read("setup.js") + "\nreturn SETUP;")(COURSE);
+const state = { terms: {}, skip: 0 }, log = []; let day = 20000, U = null; // a stand-in for the page, which writes down what a call asks of it
+const K = { V: {}, VIEWS: {}, I: {}, TERMS: C.TERMS, mix: String, esc: String, ne: String, ear: never, open: never, toast: never, save: never, fx: never, draw: never, go: never, hudText: never, FAST: () => 1, wait: async () => {}, today: () => day, plural: (n, w) => n + " " + w + (n == 1 ? "" : "s"), list: a => a.length < 2 ? a.join("") : a.slice(0, -1).join(", ") + " and " + a.at(-1), shuffle: a => [...a], known: t => !!V.ear[t]?.length, S: state, VO: V,
+  wordsOf: (n, r) => { const f = t => t.replace(/[।?,!.]/g, "").split(/\s+/).filter(Boolean), b = f(r); return f(n).map((x, i) => [x, b[i] || ""]); }, Pic: { to: never, pose: p => log.push(["pose", p]) }, setU: u => { if (u.m == "note") log.push(["note", u.t]); }, cap: c => log.push(["cap", c ? c.ne : "", c ? c.en : ""]), says: async (p, pose) => { log.push(["says", p.ne, p.en, pose]); }, speak: async (t, r = "y", o = {}) => { log.push(["speak", t, r, o.slow ? 1 : 0]); }, crackle: async t => { log.push(["crackle", t]); },
+  tap: async (t, o = {}) => { log.push(["tap", t, o.hint || ""]); }, panel: async () => { log.push(["page"]); }, term: async k => { log.push(["term", K.TERMS.call.ask, K.TERMS.call.opts.map(o => o.id).join("|")]); return bot.word; }, pickOne: async (q, o) => { log.push(["pick", q, o.join("|")]); return o[bot.pick(q, o)]; }, make: async (t, o) => { const g = bot.make(t, o); log.push(["make", t.ne, t.cue || "", o.first ? 1 : 0, o.hint || "", t.tiles.map(x => x[0]).join("|"), t.secret || "", g]); return { g }; } };
+const FAM = new Function("window", "K", "COURSE", "SETUP", "NOTES", "document", read("family.js") + "\nreturn window.FAMILY(K);")({}, K, COURSE, SETUP, {}, { addEventListener: never, querySelector: () => null }), X2 = FAM.data; let bot;
+const named = o => ({ id: o.id, ne: o.ne, ro: o.ro, ...(o.en ? { en: o.en } : {}), sounds: o.s ? split(o.s) : [], also: (o.also || "").split(" ").filter(Boolean) }), field = k => COURSE.setup.fields.find(f => f.id == k);
+const line = x => ({ ...(x.id ? { id: x.id } : {}), ne: x.ne, ro: x.ro, en: x.en, ...(x.kind ? { kind: x.kind } : {}), ...(x.who ? { who: x.who } : {}) });
+const who = [...field("people").values.relation.map(w => ({ who: w })), { who: "someone else", none: 1 }].map(p => { const a = X2.askWord({ ...p, age: "adult" }); return { id: p.none ? "nobody" : p.who, label: p.none ? "an older relative" : X2.LABEL[p.who], ...(p.none ? { age: "adult" } : SETUP.ageOf(p.who) ? { age: SETUP.ageOf(p.who) } : {}), face: X2.MALE.includes(p.who) ? "man" : X2.SHE.includes(p.who) ? "woman" : "either", clue: SETUP.CLUES[p.none ? "someone else" : p.who], ask: a.ask, hint: a.hint, words: a.opts.map(named) }; });
+const texts = o => Object.entries(o).map(([id, text]) => ({ id, text }));
+fs.writeFileSync(R + "course.json", JSON.stringify({
+  version: COURSE.version, steps: COURSE.steps.map((s, i) => ({ name: i == COURSE.steps.length - 1 ? "Without help" : s.step, what: s.what.split(/[.:]/)[0] })), first: COURSE.rules.new.start, recall: COURSE.rules.recall, ready: X2.READY, men: [...new Set(X2.HIS)],
+  units: COURSE.units.map(u => ({ n: u.n, title: u.title, can: u.can, say: u.say.map(line), hear: u.hear.map(line), call: u.call.map(line), again: u.again.map(line), point: u.grammar.point, note: u.grammar.note, ...(u.sound ? { sound: { words: u.sound.words, note: u.sound.note } } : {}), swaps: (X2.SWAP[u.n] || []).map(s => ({ ask: s.q, options: s.o, right: s.r, why: s.why })) })),
+  asks: Object.fromEntries(["people", "how", "wants", "date", "knows", "purpose"].map(k => [k, { ask: k == "purpose" ? "What would you like Nepali for?" : field(k).ask, vague: field(k).if_vague || "", chips: X2.chips[k] }])), who,
+  wants: texts(X2.WANT), knows: texts(X2.KNOWS), purposes: texts(X2.PURPOSE), topics: SETUP.TOPICS, notReady: SETUP.NOT_READY }, null, 1));
+fs.copyFileSync("design/setup/samples.json", R + "answers.json"); // conversations with the right answers, for trying Apple's model on an iPhone
+
+// the path for a thirtieth of all possible answers, and whole courses of the first call played by the mockup's own code
+const some = [], tops = Object.keys(SETUP.TOPICS), lists = [[]]; for (const a of tops) { lists.push([a]); for (const b of tops) if (b != a) { lists.push([a, b]); for (const c of tops) if (c != a && c != b) lists.push([a, b, c]); } }
+let count = 0; for (const purpose of ["family", "work"]) for (const first of ["adult", "child"]) for (const how of ["calls", "visits", "both"]) for (const wants of lists) for (const weeks of [null, 2, 10, 20]) if (count++ % 31 == 0) { const p = SETUP.path({ purpose, first, how, wants, weeks }); some.push({ first, how, wants: wants.map(w => tops.indexOf(w)), weeks, units: p.units, why: p.units.map(u => p.why[u]) }); }
+const courses = [];
+for (const [k, [who1, word, skill]] of [["my mother", "aama", 1], ["grandfather", "baje", 1], ["partner's father", "Ramesh Ji", 1], ["aunt", "?", 1], ["friend", "didi", .6], [null, "aama", .4]].entries()) {
+  const mind = lcg((k + 3) * 7919), sittings = []; Object.assign(state, { setup: { ...SETUP.blank(), people: who1 ? [{ who: who1, age: "adult" }] : [] }, callword: null, prog: {} });
+  bot = { word, pick: (q, o) => q.startsWith("When they speak") ? k % 3 : 0, make: (t, o) => o.first || mind() < skill ? 2 : mind() < .5 ? 1 : 0 };
+  for (let i = 0; i < 6; i++) { log.length = 0; const T = X2.start(1, i); await X2.FLOW[i](p => p, COURSE.units[0]); sittings.push({ log: structuredClone(log), said: T.said.map(s => [s[0] || "", s[2]]) }); }
+  const u = COURSE.units[0], L = x => { const f = X2.fill(x); return [f.ne, f.ro, f.en, f.more, f.typed ? f.bare : f.ne]; }; // how each line reads for this learner
+  courses.push({ who: who1, word, sittings, lines: { say: u.say.filter(x => x.kind != "term").map(x => L(X2.hello(x))), call: [...u.call, ...u.again].flatMap(X2.parts).map(L), whole: [...u.call, ...u.again].map(L), pieces: X2.pieces(u).map(L), deal: X2.deal(u).map(a => a.map(x => x.id)) } });
+}
+fs.writeFileSync(X + "course.json", JSON.stringify({ topics: tops, paths: some, courses })); console.log(some.length, "paths", courses.length, "courses,", courses.flatMap(c => c.sittings).reduce((n, s) => n + s.log.length, 0), "steps");
+
+// the scenes, and what the rules make of invented learners, step for step
+{ const q = createRequire(import.meta.url), G = q("../design/scenes/stage.js"), Z = q("../design/scenes/scenes.js"), text = o => Object.fromEntries(Object.entries(o).map(([k, [ne, ro, en]]) => [k, { ne, ro, en }])), scene = s => ({ id: "first", title: "", where: "", listen: 1, lead: 1, order: 0, open: [], ...s, who: { ...s.who, voice: role[s.who.voice] }, asks: !!s.asks, turns: s.turns.map(t => ({ ...t, grave: !!t.grave, camera: !!t.camera })) });
+  fs.writeFileSync(R + "scenes.json", JSON.stringify({ can: Object.entries(G.CAN).map(([id, c]) => ({ id, ...c })), speed: G.SPEED, lines: text(Z.L), theirs: text(Z.T), first: scene(Z.first), list: Z.list.map(scene) }, null, 1)); execFileSync("node", ["tools/plays.mjs", X + "plays.json"], { stdio: "inherit" }); }
 
 // speech: a few recordings, the frames made from them, and which line they are nearest to
 try {

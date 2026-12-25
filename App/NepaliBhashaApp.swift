@@ -7,39 +7,40 @@ struct NepaliBhashaApp: App {
     var body: some Scene { WindowGroup { Root().environment(store) } }
 }
 
-/// Which screen is showing: the arrival, a scene, how it went, or the pages between evenings.
+/// Which screen is showing. The app opens on the first visit, and after that on the scene that comes next.
 struct Root: View {
-    private enum Screen { case arrival, scene(Night), after(Night), home }
+    private enum Screen { case scene(Playing), noticed, questions, home([Standing.Offer]), you, page(String) }
     @Environment(Store.self) private var store
-    @Environment(\.scenePhase) private var phase
     @State private var screen: Screen?
-    @State private var tab = "situations"
+    @State private var chooser = Chooser()
 
     var body: some View {
         ZStack {
             Color("Night").ignoresSafeArea()
             switch screen {
             case nil: Color.clear
-            case .arrival: Arrival { go($0 ? "seat" : "taxi") }.transition(.opacity)
-            case .scene(let n): SceneScreen(night: n) { n.leave(); show(store.learner.evenings.isEmpty && store.learner.isNew ? .arrival : .home) }.id(n.id).transition(.opacity)
-            case .after(let n): Afterwards(night: n) { Player.shared.setting(nil); show(.home) }.transition(.opacity)
-            case .home:
-                TabView(selection: $tab) {
-                    Tab("Situations", systemImage: "book.closed", value: "situations") { Situations(play: go) }
-                    Tab("Your Nepali", systemImage: "chart.bar", value: "yours") { YourNepali() }
-                    Tab("Lens", systemImage: "camera.viewfinder", value: "lens") { Lens() }
-                    Tab("Rehearse", systemImage: "video", value: "rehearse") { Rehearse() }
-                }.preferredColorScheme(.dark).transition(.opacity)
+            case .scene(let p): SceneView(playing: p, leave: { p.leave(); home() }).id(p.id).transition(.comes)
+            case .noticed: Noticed { store.family.wish.asked.isEmpty ? show(.questions) : home() }.transition(.comes)
+            case .questions: Questions { chooser.think(store.family); home() }.transition(.comes)
+            case .home(let o): Home(offers: o, play: { play($0) }, you: { show(.you) }).transition(.comes)
+            case .you: You(again: { play(nil) }, done: { chooser.think(store.family); home() }).transition(.comes)
+            case .page(let p): if p == "understood" { Understood() } else { NavigationStack { Trial() } }
             }
         }
-        .onChange(of: phase) { _, p in if p == .active { Player.shared.wake() } }
-        .task { if screen == nil { screen = store.learner.isNew && store.learner.evenings.isEmpty ? .arrival : .home; Autopilot.start(store, go: go) } }
+        .onChange(of: store.family.standing.speed) { if case .home = screen { home() } }
+        .task { Task.detached(priority: .utility) { _ = Asker.isReady } // asking for Apple's model the first time can take a while, and the questions mustn't wait for it
+            if screen == nil { Autopilot.start(store, go: go); if screen == nil { go(store.family.hasVisited || store.family.standing.n > 0 ? "home" : "visit") } } }
     }
-    private func show(_ s: Screen) { store.updateWidget(); withAnimation(.easeInOut(duration: 0.35)) { screen = s } }
-    private func go(_ scene: String) {
-        if scene == "home" { return show(.home) }
-        if ["yours", "lens", "rehearse"].contains(scene) { tab = scene; return show(.home) }
-        let n = Night(scene, store: store); show(.scene(n)); Autopilot.play(n)
-        n.start { scene == "seat" ? go("taxi") : show(.after(n)) }
+    private func show(_ s: Screen) { Player.shared.stop(); screen = s }
+    private func home() { store.updateWidget(); show(.home(chooser.offers(store.family))) }
+    /// Nil is the first visit. The scenes after this one are thought about as soon as it's counted.
+    private func play(_ s: Situation?) {
+        let n = store.family.standing.n, p = Playing(store: store) { f in if f.standing.n > n { chooser.think(f) } }
+        show(.scene(p)); Autopilot.play(p)
+        p.start(s) { all in if s == nil { store.updateWidget(); show(.noticed) } else if all { store.updateWidget(); show(.you) } else { home() } }
+    }
+    private func go(_ to: String) {
+        switch to { case "home": home(); case "visit": play(nil); case "you": show(.you); case "questions": show(.questions); case "noticed": show(.noticed)
+        default: if let s = Situations.shared[to] { play(s) } else { show(.page(to)) } }
     }
 }
