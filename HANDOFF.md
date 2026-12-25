@@ -53,6 +53,14 @@ freezes after the camera features. **The first goal is now everyday conversation
    the way one step leads to the next wait until the owner agrees to it.** What holds either way can be built: the setup, the path
    rules, the steps of the first call, the voices, the memory.
    - Still open: Swift for all of this, pictures of more relatives, and voices for calls 2 to 12 once the owner has read their lines.
+   - Another agent made a first `moments` view on the same morning (commit a095662). Its idea is all in here, so that view is
+     replaced: its one-line-per-turn queue had no return of missed lines, no swiping past and no next-day call.
+5. **Probe.** The same agent added `Tests/NepaliProbeTests.swift`, which fails on purpose to print what Nepali iOS offers an app
+   (voice, speech, Foundation Models, Translation), and lets the `App` workflow run on `new-start`. Write its answers here, then
+   delete the test.
+
+Two agents worked on this branch at once on 25 December. Fetch before you start and before you push, and write here what you're on.
+**Now: Swift for the new start (setup, path, first call) in `Core`, then its screens in `App`.**
 
 The small Nepali model (branch `small-model`) waits until the new course is agreed.
 
