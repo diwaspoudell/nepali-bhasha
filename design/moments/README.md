@@ -4,7 +4,7 @@ The app opens on the next short moment, full screen, with a relative and sound. 
 
 - `design/mockup/moments.js`: which moment comes next. No screens in it.
 - `design/mockup/family.js`, from "short moments": the screens, the swipe, the Lock Screen.
-- `node design/moments/test.mjs [-v]`: 405 pretend learners over several days. `-v` prints what five of them meet.
+- `node design/moments/test.mjs [-v]`: over a thousand pretend learners over several days. `-v` prints what five of them meet.
 - `ci/moments.js`: a pretend learner that plays the mockup itself.
 
 The rules
@@ -15,7 +15,11 @@ The rules
 5. The call without help comes on a later day, before any review.
 6. A break of ten minutes or a new day: up to three due lines first.
 7. A call that was left goes on at the same turn.
-8. The day ends. No streaks, points, reminders to keep a run going, or guilt.
+8. Every day ends, also for someone who gets nothing right: four tries a line, with more help each time, then it waits for tomorrow.
+   No streaks, points, reminders to keep a run going, or guilt.
 9. The setup questions are moments too. Passing them gives the ready path.
+
+The pictures show one call from both ends: the relative at home, and the learner on a train, in the kitchen or at a table. The same
+picture never comes twice running (`SHOTS` and `FIT` in `family.js`).
 
 Waiting for a yes on the mockup before the app's home screen is built this way.
