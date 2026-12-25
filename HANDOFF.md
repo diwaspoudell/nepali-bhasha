@@ -1,5 +1,7 @@
 # Handoff
 
+**The work has moved to the branch `new-start`, and its `HANDOFF.md` is the current one.** This branch holds what is on TestFlight.
+
 Last updated: 25 December 2026. Rules and plan: `AGENTS.md`.
 
 ## What this is

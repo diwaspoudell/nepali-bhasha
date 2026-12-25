@@ -1,5 +1,7 @@
 # Working on Nepali Teacher
 
+**Work on the branch `new-start` and follow the `AGENTS.md` there.** This branch holds what is on TestFlight.
+
 The app is called **Nepali Teacher** wherever people see it. `NepaliBhasha` and `nepalibhasha` stay in the code, the bundle
 IDs, the App Group and the repo's name: they're registered with Apple, so never change them.
 
