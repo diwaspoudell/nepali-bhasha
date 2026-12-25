@@ -12,6 +12,7 @@ Keep this true at every push. Who, what, which branch, the very next step.
 | Claude | The family call: `design/call`, idea and rules in `design/short-break.md` | `new-start` | Playable: call 1 and call 2, one right after the other or after a break. **Nothing goes by day** (owner, 25 December). The owner says how it feels before any of it goes into the app |
 | Claude | The Nepali listening model. See 7 below | `new-start`, from `listening-model` | Reviewed and merged on 25 December. 23 app tests pass with it on iOS 26. Its study plan is in the code and on hold. Later work on the listening starts from `new-start` |
 | Amuse | Jobs | A branch per job, `amuse/<job>` | Job 001 (`tools/check.mjs`) is reviewed and merged. **All open work, ours and Amuse's, now starts and ends on the board in the owner's private place for both agents.** This table only says what is being touched here |
+| Amuse | A second, larger set of invented setup conversations, and a better word matcher for the setup talk | `amuse/002-more-conversations` | Reading the first set and the matcher; next, writing the new conversations |
 
 ## What this is
 
