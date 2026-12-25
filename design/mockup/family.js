@@ -201,6 +201,6 @@ return {
   first: () => "feed",
   enter(v) { if (v == "feed") { MOMENTS.begin(M(), today(), now()); cm = pull(); over = 0; save(); } if (v == "feed") T = { unit: 1, step: 0, said: [], got: 0, of: 0 }; },
   flow: v => v == "feed" ? feed : null, get T() { return T; }, who: voice, cast, label, sets: () => SETUP.answers(P()), get moment() { return cm; },
-  data: { LABEL, WANT, KNOWS, PURPOSE, SWAP, MALE, SHE, HIS, chips, vague, kinOf, askWord, FLOW, READY, start: (unit, step) => (T = { unit, step, said: [], got: 0, of: 0 }) } // what tools/export.mjs hands to the iPhone app
+  data: { LABEL, WANT, KNOWS, PURPOSE, SWAP, MALE, SHE, HIS, chips, vague, kinOf, askWord, fill, parts, deal, hello, pieces, FLOW, READY, start: (unit, step) => (T = { unit, step, said: [], got: 0, of: 0 }) } // what tools/export.mjs hands to the iPhone app
 };
 };

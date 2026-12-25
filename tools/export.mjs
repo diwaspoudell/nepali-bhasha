@@ -91,7 +91,8 @@ for (const [k, [who1, word, skill]] of [["my mother", "aama", 1], ["grandfather"
   const mind = lcg((k + 3) * 7919), sittings = []; Object.assign(state, { setup: { ...SETUP.blank(), people: who1 ? [{ who: who1, age: "adult" }] : [] }, callword: null, prog: {} });
   bot = { word, pick: (q, o) => q.startsWith("When they speak") ? k % 3 : 0, make: (t, o) => o.first || mind() < skill ? 2 : mind() < .5 ? 1 : 0 };
   for (let i = 0; i < 6; i++) { log.length = 0; const T = X2.start(1, i); await X2.FLOW[i](p => p, COURSE.units[0]); sittings.push({ log: structuredClone(log), said: T.said.map(s => [s[0] || "", s[2]]) }); }
-  courses.push({ who: who1, word, sittings });
+  const u = COURSE.units[0], L = x => { const f = X2.fill(x); return [f.ne, f.ro, f.en, f.more, f.typed ? f.bare : f.ne]; }; // how each line reads for this learner
+  courses.push({ who: who1, word, sittings, lines: { say: u.say.filter(x => x.kind != "term").map(x => L(X2.hello(x))), call: [...u.call, ...u.again].flatMap(X2.parts).map(L), whole: [...u.call, ...u.again].map(L), pieces: X2.pieces(u).map(L), deal: X2.deal(u).map(a => a.map(x => x.id)) } });
 }
 fs.writeFileSync(X + "course.json", JSON.stringify({ topics: tops, paths: some, courses })); console.log(some.length, "paths", courses.length, "courses,", courses.flatMap(c => c.sittings).reduce((n, s) => n + s.log.length, 0), "steps");
 
