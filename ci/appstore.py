@@ -31,7 +31,12 @@ def app():
     a = [x for x in get("apps", **{"filter[bundleId]": APP})["data"] if x["attributes"]["bundleId"] == APP]
     return a[0]["id"] if a else None
 def check():
-    ids = {x["attributes"]["identifier"]: x["id"] for x in get("bundleIds", **{"filter[identifier]": APP, "limit": 50})["data"]}; bad = []
+    ids = {x["attributes"]["identifier"]: x["id"] for x in get("bundleIds", limit=200)["data"]}; bad = []
+    apps = [x["attributes"]["bundleId"] for x in get("apps", limit=200)["data"]]
+    # only what belongs to this app may show in a public log
+    for what, all in (("App ID", ids), ("app in App Store Connect with the bundle ID", apps)):
+        for x in sorted(all):
+            if "nepali" in x.lower(): print(f"There is an {what} {x}")
     for b in (APP, APP + ".widgets"):
         if b not in ids: bad.append(f"the App ID {b}"); continue
         if not any(c["attributes"]["capabilityType"] == "APP_GROUPS" for c in get(f"bundleIds/{ids[b]}/bundleIdCapabilities")["data"]): bad.append(f"App Groups on the App ID {b}")
