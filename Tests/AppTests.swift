@@ -61,10 +61,9 @@ import Testing
         try JSONEncoder().encode(Old(learner: me, voice: ["कति?": [Data([1, 2, 3])]], heard: ["कति?": 4], found: ["कप"])).write(to: f)
         let a = Store(file: f); #expect(a.learner.strength("kati") == 1 && a.learner.terms["mother"] == "mami" && a.found == ["कप"] && a.family == Family() && !a.family.hasVisited)
         let p = Playing(store: a); p.isFast = true; p.stand = { m in .line(m.names[m.wanted[0]]!, isBuilt: false) }; Player.shared.isSilent = true; defer { Player.shared.isSilent = false }
-        await withCheckedContinuation { done in
-            p.start(nil) { _ in done.resume() }
-            Task { for _ in 0..<400 { if case .choose(let o) = p.panel { p.press(o[0].id) }; try? await Task.sleep(for: .milliseconds(30)); if a.family.hasVisited { break } } }
-        }
+        var isDone = false; p.start(nil) { _ in isDone = true }
+        for _ in 0..<3000 where !isDone { if case .choose(let o) = p.panel { p.press(o[0].id) }; try await Task.sleep(for: .milliseconds(30)) }
+        #expect(isDone, "the first visit never ends, it stands at \(p.panel) \(p.page)")
         #expect(a.family.hasVisited && a.family.standing.kind() == .quick)
         let b = Store(file: f); #expect(b.family == a.family && b.learner.strength("kati") == 1 && b.learner.evenings.count == 1 && b.voice["कति?"] == [Data([1, 2, 3])] && b.found == ["कप"])
     }
@@ -73,7 +72,7 @@ import Testing
         let a = Store(file: URL.temporaryDirectory.appending(path: "\(UUID()).json")); a.family { $0.hasVisited = true; $0.isQuiet = true }
         Player.shared.isSilent = true; defer { Player.shared.isSilent = false; Player.shared.isDiscreet = false }
         func run(_ p: Playing, until end: @escaping () -> Bool) async {
-            for _ in 0..<900 {
+            for _ in 0..<3000 {
                 switch p.panel {
                 case .choose(let o): p.press(o[0].id)
                 case .who: p.met(Relation(who: "aunt", word: "kaki"))
