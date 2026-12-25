@@ -71,7 +71,7 @@ final class Player {
             while room.volume < goal { room.volume = min(goal, room.volume + 0.03); try? await Task.sleep(for: .milliseconds(40)); if Task.isCancelled { return } }
         }
     }
-    func knock(_ k: Knock) { guard !isSilent, !isListening, let b = buffer(k.sound()) else { return }; Task { if await start() { knocks.scheduleBuffer(b); knocks.play() } } }
+    func knock(_ k: Knock) { guard !isSilent, !isListening, let b = buffer(k.sound()) else { return }; Task { if await start() { knocks.scheduleBuffer(b, completionHandler: nil); knocks.play() } } }
 
     /// The microphone needs the room to itself.
     func pauseForListening() { stop(); isListening = true; nonisolated(unsafe) let e = engine; Audio.later { e.pause() } }

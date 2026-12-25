@@ -77,7 +77,7 @@ final class Camera {
         preview = layer; layer.session = rig.session
     }
 
-    func film(to url: URL, done: @escaping (URL?) -> Void) {
+    func film(to url: URL, done: @escaping @MainActor @Sendable (URL?) -> Void) {
         guard state == .running, !isFilming, let rig = work as? CameraRig else { return }
         isFilming = true; filming += 1; let take = filming
         rig.film(to: url) { ok in Task { @MainActor in guard take == self.filming, self.isFilming else { return }; self.isFilming = false; done(ok ? url : nil) } }
