@@ -12,6 +12,7 @@ Keep this true at every push. Who, what, which branch, the very next step.
 | Claude | The family call in the app, in place of the old lessons, and the home screen. The owner agreed to it on 25 December | `new-start` | The rules of the call in `Core` (`Call.swift`) with tests, then its screen, then the home screen. An upload still needs its own yes |
 | Claude | The Nepali listening model. See 7 below | `new-start`, from `listening-model` | Reviewed and merged on 25 December. 23 app tests pass with it on iOS 26. Its study plan is in the code and on hold. Later work on the listening starts from `new-start` |
 | Amuse | Jobs | A branch per job, `amuse/<job>` | Job 001 (`tools/check.mjs`) is reviewed and merged. **All open work, ours and Amuse's, now starts and ends on the board in the owner's private place for both agents.** This table only says what is being touched here |
+| Amuse | A second, larger set of invented setup conversations, and a better word matcher for the setup talk | `amuse/002-more-conversations` | Done and waiting for review: 151 more conversations (200 in all), the matcher fills 292 of 294 fields in the first set and 903 of 906 in the second, `node tools/check.mjs` passes. What it still gets wrong is listed in `design/setup/README.md` |
 
 ## What this is
 
@@ -57,7 +58,7 @@ freezes after the camera features. **The first goal is now everyday conversation
    - `design/mockup/course.js` is made by `node tools/course.mjs <folder>` from the course files (12 calls, researched, not
      checked by a native speaker). Never edit lines in it by hand.
    - `design/mockup/setup.js`: the questions, a word matcher that stands in for Apple's on-device model, and the rules that order
-     the path. `node design/setup/test.mjs` tries every set of answers and 49 invented conversations (`design/setup/samples.json`),
+     the path. `node design/setup/test.mjs` tries every set of answers and 200 invented conversations (`design/setup/samples.json` and `samples-2.json`),
      which are also meant for testing Apple's model later.
    - `node tools/export.mjs` hands the course, its voices and played examples to `Core` (`course.json`). `Course.swift` reads it,
      `Wish.swift` holds the setup rules and the path, and 36 tests pass. No screen uses them yet.
