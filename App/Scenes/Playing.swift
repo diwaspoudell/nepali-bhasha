@@ -36,7 +36,9 @@ import SwiftUI
         guard work == nil else { return }
         FilmStock.shared?.prepare(Set((s ?? Situations.shared.first).pics.values).sorted()); Player.shared.isDiscreet = isMuted
         Task { await Listener.shared.wake() } // it takes a moment to open
-        work = Task { do { var all = false; if let s { all = try await run.play(s) } else { try await run.visit() }; if !now.isLeft { close(); done(all) } } catch { close() } }
+        let first = (s ?? Situations.shared.first).picture(.rest)
+        work = Task { do { await FilmStock.shared?.load(first) // whoever they're about to meet is there before the words are
+            try Task.checkCancellation(); var all = false; if let s { all = try await run.play(s) } else { try await run.visit() }; if !now.isLeft { close(); done(all) } } catch { close() } }
     }
     func leave() { now.isLeft = true; work?.cancel(); fail?(); ears.stop(); close() }
     private func close() { isOver = true; finding.stop(); Player.shared.stop(); Player.shared.isDiscreet = false }

@@ -28,7 +28,8 @@ struct Root: View {
             }
         }
         .onChange(of: store.family.standing.speed) { if case .home = screen { home() } }
-        .task { if screen == nil { Autopilot.start(store, go: go); if screen == nil { go(store.family.hasVisited ? "home" : "visit") } } }
+        .task { Task.detached(priority: .utility) { _ = Asker.isReady } // asking for Apple's model the first time can take a while, and the questions mustn't wait for it
+            if screen == nil { Autopilot.start(store, go: go); if screen == nil { go(store.family.hasVisited ? "home" : "visit") } } }
     }
     private func show(_ s: Screen) { Player.shared.stop(); screen = s }
     private func home() { store.updateWidget(); show(.home(chooser.offers(store.family))) }
