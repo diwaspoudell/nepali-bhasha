@@ -144,7 +144,7 @@ import Testing
         let f = URL.temporaryDirectory.appending(path: "\(UUID()).json"), c = Content.shared, a = Store(file: f); var night = Tonight("taxi")
         #expect(Store.glance(a.learner).ask(on: 100) == nil)
         a.change { me in for id in ["kati", "mahango"] { me.answer(c[id]!, .easy, today: 100, tonight: &night) } }
-        var f = Family(); f.standing.note("fine", .meant, in: "first"); #expect(Store.glance(Learner(), f).ask(on: 1) == nil); f.standing.note("fine", .helped, in: "first"); #expect(Store.glance(a.learner, f).asks.map(\.ne) == ["सन्चै छु।"])
+        var who = Family(); who.standing.note("fine", .meant, in: "first"); #expect(Store.glance(Learner(), who).ask(on: 1) == nil); who.standing.note("fine", .helped, in: "first"); #expect(Store.glance(a.learner, who).asks.map(\.ne) == ["सन्चै छु।"])
         let g = Store.glance(a.learner); #expect(g.asks.count == 2 && Set((100...101).compactMap { g.ask(on: $0)?.ne }).count == 2)
     }
     @Test func aMouthOpensWhileALineIsSaid() async throws {
