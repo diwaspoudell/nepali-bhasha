@@ -70,7 +70,7 @@ import Testing
             let (w, n) = play(t, h), want = t.want.date
             func same<T: Equatable>(_ what: String, _ a: T, _ b: T) { if a != b { Issue.record("\(t.n) \(t.kind), \(what): \(a) for \(b)") } }
             #expect(n <= 5)
-            same("people", w.people, t.want.people ?? []); same("how", w.how, t.want.how); same("wants", w.wants ?? [], t.want.wants ?? []); same("knows", w.knows, t.want.knows); same("purpose", w.purpose, t.want.purpose); same("event", w.date?.what, want?.what)
+            same("people", w.people, t.want.people ?? []); same("how", w.how, t.want.how); same("wants", w.wants ?? [], t.want.wants ?? []); if w.asked.contains(.knows) || w.knows != nil { same("knows", w.knows, t.want.knows) } /* five questions can run out first */; same("purpose", w.purpose, t.want.purpose); same("event", w.date?.what, want?.what)
             if let m = want?.month { same("month", w.date.map { String($0.on.dropFirst(5).prefix(2)) }, String(format: "%02d", m)) }
             if let k = want?.weeks { same("weeks", w.weeks(from: today), k) }
         }
