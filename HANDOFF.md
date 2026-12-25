@@ -8,7 +8,7 @@ Keep this true at every push. Who, what, which branch, the very next step.
 
 | Who | What | Branch | Next step |
 | --- | --- | --- | --- |
-| Claude | The setup questions and the path as native screens | `new-start`, tried out on `course-core` | They build and open on an iOS 26 simulator (`App/Views/AboutYou.swift`, `go("new-...")`). Next: look at every picture, then drop the way around Apple's model (see below). Nothing leads to them yet |
+| Claude | The setup questions and the path as native screens | `new-start`, tried out on `course-core` | They build and open on an iOS 26 simulator (`App/Views/AboutYou.swift`, `go("new-...")`). Next: look at the pictures again: on 25 December the test showed the first question under later ones, because the page kept its state. Nothing leads to them yet |
 | Claude | One short break: `design/call`, idea in `design/short-break.md` | `new-start` | Playable: the first break and how day 2 opens. The owner looks at it before anything of it goes into the app |
 | Another Claude thread | A Nepali listening model from AI4Bharat, on the phone | its own branch | Leave `Listening.swift` and `Ear.swift` alone until that branch is reviewed and merged |
 | Amuse | Jobs | A branch per job, `amuse/<job>` | Job 001 (`tools/check.mjs`) is reviewed and merged. New jobs come from the owner's private place for both agents, not from this repository |
@@ -83,7 +83,7 @@ freezes after the camera features. **The first goal is now everyday conversation
    deleted. On a real iPhone nobody has looked.
 6. **Only iPhones with Apple Intelligence**, the owner's rule of 25 December. No other way round for older phones, setup choices included. "Just
    start" stays, for people who have nothing to say yet. Where a phone has it switched off or is still loading it, show how to turn it
-   on. To do: `Questions` still falls back to choices when the model isn't ready.
+   on (`TurnOn` in `App/Views/AboutYou.swift`).
 
 The small Nepali model (branch `small-model`) waits until the new course is agreed.
 

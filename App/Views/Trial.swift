@@ -5,7 +5,7 @@ import SwiftUI
 struct Trial: View {
     private struct Result: Identifiable { let talk: Talk, faults: [String], seconds: Double; var id: Int { talk.n } }
     @State private var done: [Result] = []
-    @State private var state = Asker.isReady ? "" : "Apple Intelligence isn't on or isn't ready on this iPhone, so setup asks with choices here."
+    @State private var state = Asker.isReady ? "" : "Apple Intelligence isn't on or is still loading on this iPhone."
     @State private var isRunning = false
 
     private var summary: String {

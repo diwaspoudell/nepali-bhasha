@@ -52,7 +52,6 @@ private struct Coming: View {
     var body: some View {
         switch part {
         case "new-questions": Questions { go("new-path") }
-        case "new-words": Questions(asChoices: false) { go("new-path") }
         case "new-understood": Understood()
         case "new-model": NavigationStack { Trial() }
         default: FamilyPath()
