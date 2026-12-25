@@ -9,7 +9,7 @@ Keep this true at every push. Who, what, which branch, the very next step.
 | Who | What | Branch | Next step |
 | --- | --- | --- | --- |
 | Claude | The setup questions as native screens | `scenes-app` | They come after the first visit (`App/Views/AboutYou.swift`). The page with twelve calls is gone. Still to see: answers being tapped, and Apple's model, which no simulator on GitHub has |
-| Claude | **The scenes are in the app, in place of the old lessons.** The owner agreed to them on 25 December: the shape of a lesson is settled | `scenes-app`, merged into `new-start` | The owner said yes to the upload of this version on 25 December. `ios-app` holds it, the App workflow with Xcode 27 is green, and TestFlight run 20 waits for a Mac: re-run its failed job until it's through, and start no second run. A Nepali line that isn't in the course still needs the owner's yes. After that, in this order and nothing new: the listening on real people's recordings, a scene for a situation that a learner describes, lessons 13 to 24 |
+| Claude | **The scenes are in the app, in place of the old lessons.** The owner agreed to them on 25 December: the shape of a lesson is settled | `scenes-app`, merged into `new-start` | Done: build 20 holds the scenes and is on TestFlight for the owner alone, since 25 December, 22:43 UTC (commit 699a685). The next upload needs a new yes, and so does a Nepali line that isn't in the course. Now the owner tries it on a real iPhone. After that, in this order and nothing new: the listening on real people's recordings, a scene for a situation that a learner describes, lessons 13 to 24 |
 | Claude | Dropped: the family call as the shape of a lesson. Nothing is deleted | `family-call-app` | The scenes take its place. Its sound, its film and its silent answers go into them |
 | Claude | The Nepali listening model | in `new-start` | Done. It listens in the scenes. See below |
 | Amuse | Jobs that are going on | `amuse/<job>` | 009 how the lines are really said at home, 011 how good a scene made on the phone would be, 013 the listening on recordings of real people. **All open work, ours and Amuse's, starts and ends on the board in the owner's private place for both agents** |
@@ -52,7 +52,7 @@ save has to open, and they may come back as a later course. Their screens are in
   the main thread, and `Microphone.listen` always comes back. In build 17 and later. Only a real iPhone can show that it's gone.
 - **What Nepali iOS offers an app** (looked at on simulators on 25 December): no Nepali voice, no Nepali speech recognition, and Apple's model has neither Nepali nor Hindi. So voices and listening come
   with the app.
-- Build 18 is on TestFlight for the owner alone, with the old lessons. Every further upload needs a new yes.
+- Builds 18 (old lessons) and 20 (the scenes) are on TestFlight for the owner alone. Every further upload needs a new yes.
 
 ## Listening with a real Nepali model
 
@@ -183,7 +183,7 @@ The owner chose on 25 December to try a small model on the iPhone, once the firs
 
 ## Waiting on the owner
 
-- Trying builds 15 and 17 on a real iPhone: both are on TestFlight for the owner alone (internal group "Owner"). 17 holds the camera fix.
+- Trying build 20 on a real iPhone: the first visit aloud, the child scene with its camera and whether anything freezes after it, a wish in the owner's own words, leaving the app in the middle of a line.
 - If an upload waits long for a Mac while later jobs get one, it's stuck: cancel the run and re-run its failed jobs.
   Uploading again: start the workflow **TestFlight** on `ios-app` from the owner's account; tick `check` to only ask Apple whether the
   setup is right. It's for the owner alone; other testers, a public link or the App Store need their yes first.
