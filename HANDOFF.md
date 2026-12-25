@@ -122,7 +122,7 @@ The owner chose on 25 December to try a small model on the iPhone, once the firs
   secrets are in and the key works. On 25 December the owner had the
   app entry's bundle ID, the missing App ID and App Groups corrected with their key. Nothing has been uploaded yet.
   The automatic signing of Xcode 26 answered 401 to the key each time. The same method is known to work with Xcode 27
-  elsewhere, so the upload now runs on GitHub's `xcode-27` Mac; it hasn't been tried here. Those Macs can be
+  elsewhere, so the upload now runs on GitHub's `xcode-27` Mac, and Apple's signing accepted the key there on 25 December. Those Macs can be
   busy: GitHub gives up after 15 minutes, and then `rerun-failed-jobs` signs the same build again. If that is refused too, the
   input `own_certificate` signs with a certificate and two profiles that `ci/sign.py` makes and removes again; for that, the two
   App IDs have to be linked to the App Group by hand on developer.apple.com. Either way it makes an internal TestFlight group

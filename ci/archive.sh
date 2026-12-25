@@ -7,4 +7,7 @@ xcodebuild archive -project NepaliBhasha.xcodeproj -scheme NepaliBhasha -configu
 A="$1/Products/Applications/NepaliBhasha.app"
 codesign -d --entitlements - "$A" 2> /dev/null | grep -q group.com.diwaspoudel.nepalibhasha || { echo "the app group is missing"; exit 1; }
 [ -e "$A/PlugIns/NepaliWidgets.appex/PrivacyInfo.xcprivacy" ] && [ -e "$A/PrivacyInfo.xcprivacy" ] || { echo "a privacy manifest is missing"; exit 1; }
+for P in "$A" "$A/PlugIns/NepaliWidgets.appex"; do # an app that says it runs on iPads has to turn every way, and Apple refuses it otherwise
+  [ "$(plutil -extract UIDeviceFamily json -o - "$P/Info.plist")" = "[1]" ] || { echo "$P isn't for iPhone only"; exit 1; }
+done
 echo "Archived build $2, $(du -sh "$A" | cut -f1)"
