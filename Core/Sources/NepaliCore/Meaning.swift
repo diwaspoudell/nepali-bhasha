@@ -26,10 +26,13 @@ public final class Meaning: @unchecked Sendable { // NSRegularExpression may be 
         }
         let ideas = f.ideas.mapValues(one)
         small = Set(Self.plain(f.small).split(separator: " ").map(String.init))
-        let small = small
-        stems = (f.ideas.values.flatMap { $0.split(separator: " ").map { x in (Self.plain(x.replacing("=", with: "").replacing("_", with: " ")).trimmingCharacters(in: .whitespaces), x.hasSuffix("=")) } } + small.map { ($0, true) })
-            .filter { !$0.0.contains(" ") && $0.0.unicodeScalars.count > (small.contains($0.0) ? 2 : 3) }.map { (Array($0.0.unicodeScalars), $0.0, $0.1) }
-            .sorted { $0.0.map(\.value).lexicographicallyPrecedes($1.0.map(\.value)) } // where two are as near and as long, the first one
+        var all: [String: Bool] = [:] // a stem, and whether it's a whole word
+        for x in f.ideas.values.flatMap({ $0.split(separator: " ") }) {
+            let w = Self.plain(x.replacing("=", with: "").replacing("_", with: " ")).trimmingCharacters(in: .whitespaces), isWhole = x.hasSuffix("=")
+            if !w.contains(" "), w.unicodeScalars.count > (small.contains(w) ? 2 : 3) { all[w] = isWhole && all[w] != false }
+        }
+        for w in small where w.unicodeScalars.count > 2 && all[w] == nil { all[w] = true }
+        stems = all.map { (letters: Array($0.key.unicodeScalars), text: $0.key, isWhole: $0.value) }.sorted { a, b in a.letters.map(\.value).lexicographicallyPrecedes(b.letters.map(\.value)) } // where two are as near and as long, the first one
         known = try NSRegularExpression(pattern: "(?:" + ideas.values.sorted().joined(separator: "|") + ")")
         turns = try f.turns.mapValues { try $0.map { r in
             Rule(kind: r[0], isSure: r[1] == "sure", fits: try NSRegularExpression(pattern: ideas.reduce(r[2]) { $0.replacing("<\($1.key)>", with: $1.value) }))

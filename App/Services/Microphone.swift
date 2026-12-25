@@ -19,6 +19,7 @@ final class Microphone {
     @ObservationIgnored private var turn = 0
     @ObservationIgnored private var isStopped = false
     @ObservationIgnored private var hasSound = false
+    @ObservationIgnored private var loudest = 0.0
 
     init(silence: Duration = .seconds(3), longest: Duration = .seconds(18), open: @escaping Opener = Microphone.iPhone) { self.silence = silence; self.longest = longest; opener = open }
 
@@ -27,18 +28,22 @@ final class Microphone {
         guard state == .idle || state == .off else { return nil }
         guard await AVAudioApplication.requestRecordPermission() else { state = .off; return nil }
         guard await Listener.shared.wake() else { return nil }
+        let began = Date.now
         guard let sound = await listen() else { state = .idle; return nil }
+        let seconds = Date.now.timeIntervalSince(began), wasStopped = isStopped
         state = .thinking; defer { state = .idle }
-        return await Task.detached(priority: .userInitiated) { () -> Caught? in
+        let r = await Task.detached(priority: .userInitiated) { () -> Caught? in
             guard !sound.isEmpty else { return .nothing }
             return await Listener.shared.trace(of: sound).map { m.caught($0) }
         }.value
+        if !wasStopped, let r { Lately.shared.add(r, to: m, seconds: seconds, loudest: loudest) }
+        return r
     }
     /// One line's worth of sound. It always comes back: empty when stopped, nil when the microphone gives nothing at all,
     /// which happens when the camera or a call has just had it.
     func listen() async -> [Float]? {
-        state = .listening; turn += 1; isStopped = false; hasSound = false; let me = turn
-        close = await opener { [weak self] l, done in Task { @MainActor in guard let self, self.turn == me else { return }; self.hasSound = true; self.level = min(1, l * 9); if let done { self.end(done) } } }
+        state = .listening; turn += 1; isStopped = false; hasSound = false; loudest = 0; let me = turn
+        close = await opener { [weak self] l, done in Task { @MainActor in guard let self, self.turn == me else { return }; self.hasSound = true; self.level = min(1, l * 9); self.loudest = max(self.loudest, l); if let done { self.end(done) } } }
         guard close != nil else { return nil }
         if isStopped { end([]); return [] }
         let watch = Task {
@@ -76,6 +81,17 @@ final class Microphone {
         guard let b = AVAudioPCMBuffer(pcmFormat: f.processingFormat, frameCapacity: AVAudioFrameCount(f.length)), let c = Resampler(from: f.processingFormat) else { return [] }
         try f.read(into: b)
         return c.convert(b)
+    }
+}
+
+/// What the listening wrote down for the last answers, so that whoever tries the app can see where it went wrong. It's gone when the app closes, and no sound is in it.
+@MainActor @Observable final class Lately {
+    struct Answer: Identifiable { let id = UUID(); var to: String, said: String, note: String, seconds: Double, loudest: Double }
+    static let shared = Lately()
+    private(set) var all: [Answer] = []
+    func add(_ c: Caught, to m: Moment, seconds: Double, loudest: Double) {
+        let (said, note): (String, String) = switch c { case .meant(_, let s): (s, "Understood"); case .unplaced(let s): (s, "Heard, and couldn't place it"); default: ("", "Heard nobody") }
+        all.insert(Answer(to: m.page.theirs?.en ?? m.page.cue, said: said, note: note, seconds: seconds, loudest: loudest), at: 0); all = Array(all.prefix(40))
     }
 }
 

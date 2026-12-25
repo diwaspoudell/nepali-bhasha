@@ -24,7 +24,7 @@ struct Root: View {
             case .questions: Questions { chooser.think(store.family); home() }.transition(.comes)
             case .home(let o): Home(offers: o, play: { play($0) }, you: { show(.you) }).transition(.comes)
             case .you: You(again: { play(nil) }, done: { chooser.think(store.family); home() }).transition(.comes)
-            case .page(let p): if p == "understood" { Understood() } else { NavigationStack { Trial() } }
+            case .page(let p): if p == "understood" { Understood() } else if p == "heard" { Heard().foregroundStyle(Color.cream) } else { NavigationStack { Trial() } }
             }
         }
         .onChange(of: store.family.standing.speed) { if case .home = screen { home() } }
