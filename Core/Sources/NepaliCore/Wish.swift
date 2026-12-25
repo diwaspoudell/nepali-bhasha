@@ -145,8 +145,11 @@ enum Calendars {
             let past = i + 1 < now.month! || (i + 1 == now.month! && (d ?? 31) < now.day!)
             return String(format: "%04d-%02d-%02d", now.year! + (past ? 1 : 0), i + 1, min(28, d.map { max(1, $0) } ?? (i + 1 == now.month! ? max(15, now.day!) : 15)))
         }
-        // both move with the moon, so these are only about right: early October and around the start of November
-        for (name, m, d) in [("dashain", 10, 10), ("tihar", 11, 1)] where t.has("\\b\(name)\\b") { return String(format: "%04d-%02d-%02d", now.year! + (now.month! > m || (now.month! == m && now.day! > d) ? 1 : 0), m, d) }
+        // these move every year, so the next one is looked up. Without a date for that year it's the earliest it can be: better a week early than late
+        let iso = ISO8601DateFormatter.string(from: today, timeZone: .gmt, formatOptions: [.withFullDate])
+        for (name, known, early) in [("dashain", ["2026-10-20", "2027-10-09"], "10-01"), ("tihar", ["2026-11-08", "2027-10-29"], "10-20"), ("teej", ["2026-09-14", "2027-09-03"], "08-25")] where t.has("\\b\(name)\\b") {
+            let y = Int(iso.prefix(4))!; return known.first { $0 >= iso } ?? "\("\(y)-\(early)" < iso ? y + 1 : y)-\(early)"
+        }
         return nil
     }
 }
