@@ -9,9 +9,9 @@ Keep this true at every push. Who, what, which branch, the very next step.
 | Who | What | Branch | Next step |
 | --- | --- | --- | --- |
 | Claude | The setup questions and the path as native screens | `new-start`, tried out on `course-core` | They build and open on an iOS 26 simulator (`App/Views/AboutYou.swift`, `go("new-...")`). Next: look at the pictures again: on 25 December the test showed the first question under later ones, because the page kept its state. Nothing leads to them yet |
-| Claude | One short break: `design/call`, idea in `design/short-break.md` | `new-start` | Playable: the first break and how day 2 opens. The owner looks at it before anything of it goes into the app |
+| Claude | The family call: `design/call`, idea and rules in `design/short-break.md` | `new-start` | Playable: call 1 and call 2, one right after the other or after a break. **Nothing goes by day** (owner, 25 December). The owner says how it feels before any of it goes into the app |
 | Another Claude thread | A Nepali listening model from AI4Bharat, on the phone | its own branch | Leave `Listening.swift` and `Ear.swift` alone until that branch is reviewed and merged |
-| Amuse | Jobs | A branch per job, `amuse/<job>` | Job 001 (`tools/check.mjs`) is reviewed and merged. New jobs come from the owner's private place for both agents, not from this repository |
+| Amuse | Jobs | A branch per job, `amuse/<job>` | Job 001 (`tools/check.mjs`) is reviewed and merged. **All open work, ours and Amuse's, now starts and ends on the board in the owner's private place for both agents.** This table only says what is being touched here |
 
 ## What this is
 
@@ -62,7 +62,7 @@ freezes after the camera features. **The first goal is now everyday conversation
    - `node tools/export.mjs` hands the course, its voices and played examples to `Core` (`course.json`). `Course.swift` reads it,
      `Wish.swift` holds the setup rules and the path, and 36 tests pass. No screen uses them yet.
 4. **Short moments. Turned down by the owner on 25 December, so don't build on the feed.** What stays: the course, the setup, what is
-   remembered, the voices, the pictures, and at most four tries at a line per day with more help each time. The owner had asked for learning that is as easy to pick up in a small break as a short-video app. The mockup
+   remembered, the voices, the pictures, and at most four tries at a line with more help each time. Its day limit doesn't: nothing goes by day any more. The owner had asked for learning that is as easy to pick up in a small break as a short-video app. The mockup
    now opens on the next moment, and a swipe up brings another. Rules and reasons: `design/moments/README.md`. Screens:
    `design/mockup/family.js`. `node ci/moments.mjs some 375 667 x 0:200,1:40` plays it and takes pictures. **The app's home screen and
    the way one step leads to the next wait until the owner agrees to it.** What holds either way can be built: the setup, the path
