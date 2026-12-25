@@ -82,7 +82,7 @@ private struct TurnOn: View {
     private var title: String { wait == .loading ? "Apple Intelligence is still loading" : "Turn on Apple Intelligence" }
     private var text: String {
         wait == .loading ? "Your iPhone is downloading it. That goes faster on Wi-Fi and while it's charging. Come back in a while, or start without the questions."
-            : "It understands your answers here on your iPhone, so that your calls fit your family. Open Settings, then Apple Intelligence & Siri, and turn it on."
+            : "It understands your answers here on your iPhone, so that your scenes fit your family. Open Settings, then Apple Intelligence & Siri, and turn it on."
     }
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
@@ -134,7 +134,6 @@ struct Understood: View {
     @Environment(Store.self) private var store
     @Environment(\.dismiss) private var dismiss
     @State private var editing: Wish.Field?
-    @State private var isNaming = false
     private let c = Course.shared
     private var wish: Wish { store.family.wish }
 
@@ -145,7 +144,6 @@ struct Understood: View {
                 Text("Tap a line to correct it.").foregroundStyle(Color.cream.opacity(0.85)).padding(.top, 6).padding(.bottom, 14)
                 if let m = c.missing(wish) { Text(m).padding(16).frame(maxWidth: .infinity, alignment: .leading).background(.white.opacity(0.1), in: .rect(cornerRadius: 16)).padding(.bottom, 14) }
                 ForEach(c.rows(wish)) { r in row(r.name, r.text) { editing = r.id } }
-                if wish.lead != nil { row("You call them", store.family.word()?.ne ?? "Not said yet", isNepali: store.family.word() != nil) { isNaming = true } }
                 if !wish.words.isEmpty {
                     VStack(alignment: .leading, spacing: 4) {
                         Text("In your words").font(.footnote).foregroundStyle(Color.cream.opacity(0.85)); Text("“\(wish.words)”")
@@ -160,65 +158,17 @@ struct Understood: View {
             ScrollView { VStack(alignment: .leading, spacing: 16) { Text(c.asks[f.rawValue]!.ask).font(.title2.weight(.bold)); Choices(field: f); Button("Done") { editing = nil }.buttonStyle(BigButton()) }.padding(20).padding(.top, 14) }
                 .foregroundStyle(Color.cream).presentationBackground(Color("Night")).presentationDetents([.medium, .large])
         }
-        .sheet(isPresented: $isNaming) {
-            ScrollView { NamePicker(question: c.asking(wish), now: store.family.callword) { v in store.family { $0.callword = v }; isNaming = false }.padding(20).padding(.top, 14) }
-                .foregroundStyle(Color.cream).presentationBackground(Color("Night")).presentationDetents([.medium, .large])
-        }
     }
-    private func row(_ name: String, _ text: String, isNepali: Bool = false, _ go: @escaping () -> Void) -> some View {
+    private func row(_ name: String, _ text: String, _ go: @escaping () -> Void) -> some View {
         Button(action: go) {
             HStack(alignment: .firstTextBaseline) {
-                VStack(alignment: .leading, spacing: 2) { Text(name).font(.footnote).foregroundStyle(Color.cream.opacity(0.85)); Text(text).font(isNepali ? .nepali(22, relativeTo: .body) : .body.weight(.semibold)).multilineTextAlignment(.leading) }
+                VStack(alignment: .leading, spacing: 2) { Text(name).font(.footnote).foregroundStyle(Color.cream.opacity(0.85)); Text(text).font(.body.weight(.semibold)).multilineTextAlignment(.leading) }
                 Spacer(minLength: 12); Text("Change").font(.footnote).foregroundStyle(Color.cream.opacity(0.85))
             }.padding(.vertical, 12).frame(minHeight: 60).contentShape(.rect).overlay(alignment: .bottom) { Color.cream.opacity(0.2).frame(height: 0.5) }
         }.buttonStyle(.plain)
     }
 }
 extension Wish.Field: @retroactive Identifiable { public var id: String { rawValue } }
-
-/// The twelve calls in this learner's order.
-struct FamilyPath: View {
-    @Environment(Store.self) private var store
-    @State private var isCorrecting = false
-    private let c = Course.shared
-
-    var body: some View {
-        let w = store.family.wish, r = w.path(), passed = store.family.passed, now = r.units.first { !passed.contains($0) }
-        ScrollView {
-            VStack(alignment: .leading, spacing: 0) {
-                Text("Your path").font(.largeTitle.weight(.bold)).accessibilityAddTraits(.isHeader)
-                Text(c.opening(w)).foregroundStyle(Color.cream.opacity(0.85)).padding(.top, 6)
-                Button("Change it") { isCorrecting = true }.font(.body.weight(.semibold)).frame(minHeight: 44)
-                if let s = c.standIn(w) { Text(s).font(.callout).foregroundStyle(Color.cream.opacity(0.85)) }
-                part("The quick call", "Everyone starts here. Four calls, each a little longer.")
-                ForEach(r.units.prefix(4), id: \.self) { stop($0, w, r, isPassed: passed.contains($0), isNow: $0 == now) }
-                part(c.isMade(w) ? "Then, in your order" : "Then, everyone at home", c.order(w, r))
-                ForEach(r.units.dropFirst(4), id: \.self) { n in
-                    stop(n, w, r, isPassed: passed.contains(n), isNow: n == now)
-                    if n == 7 { Stop(title: "Dinner with \(c.isAlone(w) ? "a" : "the") family", notes: ["A visit, once you've talked about food"], isVisit: true) }
-                }
-            }.padding(20)
-        }
-        .foregroundStyle(Color.cream).background(Color("Night"))
-        .fullScreenCover(isPresented: $isCorrecting) { Understood() }
-    }
-    private func part(_ t: String, _ sub: String) -> some View {
-        VStack(alignment: .leading, spacing: 4) { Text(t).font(.title2.weight(.bold)).accessibilityAddTraits(.isHeader); Text(sub).font(.callout).foregroundStyle(Color.cream.opacity(0.85)) }.padding(.top, 28).padding(.bottom, 12)
-    }
-    private func stop(_ n: Int, _ w: Wish, _ r: Route, isPassed: Bool, isNow: Bool) -> Stop {
-        Stop(title: c[n].title, notes: [c.reason(n, w, r), n == 6 ? "Your camera joins in here" : nil].compactMap { $0 }, isPassed: isPassed, isNow: isNow)
-    }
-    private struct Stop: View {
-        let title: String, notes: [String]; var isPassed = false, isNow = false, isVisit = false
-        var body: some View {
-            HStack(alignment: .firstTextBaseline, spacing: 14) {
-                Circle().strokeBorder(Color.cream.opacity(isNow || isPassed ? 1 : 0.5), lineWidth: 1.5).background(Circle().fill(isPassed ? Color.cream : .clear)).frame(width: isVisit ? 9 : 13, height: isVisit ? 9 : 13).frame(width: 14)
-                VStack(alignment: .leading, spacing: 2) { Text(title).font(isNow ? .body.weight(.bold) : .body.weight(.medium)); ForEach(notes, id: \.self) { Text($0).font(.footnote).foregroundStyle(Color.cream.opacity(0.85)) } }
-                Spacer(minLength: 0); if isPassed { Text("Yours").font(.footnote) }
-            }.padding(.vertical, 9).accessibilityElement(children: .combine).accessibilityValue(isNow ? "You're here" : "")
-        }
-    }
-}
 
 struct Chip: ButtonStyle {
     var isOn = false, quiet = false

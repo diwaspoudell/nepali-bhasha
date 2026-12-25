@@ -2,101 +2,72 @@ import NepaliCore
 import SwiftUI
 
 #if DEBUG
-/// Plays the app by itself so that every screen can be photographed. Set BOT to quick, some or slow, SCENE to where it
-/// starts, and SHOTS to a folder on the Mac. It asks for a picture by writing a file there, and waits until it's gone.
+/// Plays the app by itself so that every screen can be photographed. BOT is who's playing: quick, some (help first), slow (hardly follows), muted, or silent.
+/// SCENE is where it starts: visit, pages, or a scene's name. SHOTS is a folder on the Mac: it asks for a picture by writing a file there, and waits until it's gone.
 @MainActor enum Autopilot {
     private static let env = ProcessInfo.processInfo.environment
     private static var kind: String? { env["BOT"] }
-    private static var number = 0, slips = 0, times: [String: Int] = [:], go: (String) -> Void = { _ in }
+    private static var number = 0, times: [String: Int] = [:], go: (String) -> Void = { _ in }, plays = 0, seen: Set<String> = []
+    private static weak var store: Store?
 
-    static func start(_ store: Store, go g: @escaping (String) -> Void) {
+    static func start(_ s: Store, go g: @escaping (String) -> Void) {
         guard kind != nil else { return }
-        go = g; Player.shared.isSilent = env["LIVE"] == nil
-        Task {
-            await photo("open")
-            if env["SCENE"] == "pages" { return await pages(store) }
-            if env["SCENE"] == "new" { return await newStart(store) }
-            go(env["SCENE"] ?? "taxi")
-        }
+        go = g; store = s; Player.shared.isSilent = env["LIVE"] == nil
+        let from = env["SCENE"] ?? "visit"
+        if from == "pages" { go("home"); Task { await pages() } } else { go(from) }
     }
-    static func play(_ n: Night) {
-        guard kind != nil else { return }
-        n.play.isFast = env["LIVE"] == nil
+    private static func answers(_ m: Moment, _ tries: Int) -> Caught {
+        let right = Caught.line(m.names[m.wanted[0]]!, isBuilt: false)
+        return switch kind { case "quick": right; case "silent": .nothing; case "slow": m.tip != nil ? (tries % 2 == 0 ? right : .unclear) : plays == 1 && m.names[m.wanted[0]] != "namaste" ? .out : tries < 2 ? .other : right; default: m.tip != nil || tries > 1 ? right : .out }
+    }
+    static func play(_ p: Playing) {
+        guard let kind else { return }
+        p.isFast = env["LIVE"] == nil; plays += 1; let me = plays; var tries: [String: Int] = [:]
+        if kind == "muted", !p.isMuted, me > 1 { p.quiet(true) }
+        p.stand = { m in
+            await rest(0.3); await photo("\(me)-listening-\(m.names[m.wanted[0]]!)"); tries[m.wanted[0], default: 0] += 1; await rest(0.1); return answers(m, tries[m.wanted[0]]!)
+        }
         Task {
             var last = ""; let began = Date.now
-            while !n.isOver, Date.now.timeIntervalSince(began) < 900 {
-                await rest(0.12); let now = name(n.play)
-                guard !now.isEmpty else { last = ""; continue }
-                if now != last { last = now; await rest(0.45); if name(n.play) == now { await photo(n.scene + "-" + now) } }
-                act(n)
+            while Date.now.timeIntervalSince(began) < 240, me == plays {
+                await rest(0.12); let now = "\(p.panel)\(p.page)\(p.put.count)"; guard now != last else { continue }
+                last = now; await rest(0.45)
+                switch p.panel {
+                case .choose(let o):
+                    await photo("\(me)-" + o[0].id); let ids = o.map(\.id)
+                    if ids.contains("lost") { p.press(kind == "slow" ? "lost" : "0") } else if kind == "muted", ids.contains("quiet") { p.press("quiet") } else { p.press(ids[0]) }
+                case .who: await photo("\(me)-who"); p.met(Relation(who: env["WHO"] ?? "my mother", word: env["WORD"] ?? "mami"))
+                case .camera: await rest(1); await photo("\(me)-camera"); p.press("none")
+                case .build(let m):
+                    let want = m.tiles.isEmpty ? [] : m.wanted[0].split(separator: " ").map { String($0.unicodeScalars.filter { !"।?,!.".unicodeScalars.contains($0) }) }
+                    if p.put.isEmpty { await photo("\(me)-build") }
+                    if p.put.count < want.count, let i = m.tiles.indices.first(where: { m.tiles[$0][0] == want[p.put.count] && !p.put.contains($0) }) { p.place(i) } else { await photo("\(me)-built"); p.press("sent") }
+                case .none: if p.page != Page() { await photo("\(me)-says") }
+                default: break
+                }
             }
-            guard n.scene != "seat" else { return }
-            await rest(1.6); await photo("after"); await tour()
         }
+        Task { await pages(after: me) }
     }
-    /// The pages between evenings, for someone who has been at it for a few days.
-    private static func pages(_ store: Store) async {
-        let c = Content.shared, day = Learner.day()
-        store.change { me in
-            for (k, v) in ["host": "partner", "mother": "mami", "father": "Ramesh Ji", "driver": "dai"] { me.change(v, for: k) }
-            var night = Tonight("taxi")
-            for id in ["kati", "mahango", "dai", "pmahango", "five", "bhaigo", "aama", "mitho", "pugyo", "pmitho"] { for _ in 0..<2 { me.answer(c[id]!, .easy, today: day - 1, tonight: &night) } }
-            me.finish("taxi", good: true, tonight: night, today: day - 1)
+    /// Whatever stands between the scenes. It goes on by itself until it has played as many as SCENES says.
+    private static func pages(after me: Int) async {
+        while me == plays, store?.family.hasVisited != true || (store?.family.standing.n ?? 0) < me { await rest(0.3); if times["finished"] != nil { return } }
+        await rest(5) // the last pages of the scene
+        guard me == plays else { return }
+        if me == 1 { await photo("noticed"); go("questions"); await rest(2); await photo("questions") }
+        go("home"); await rest(1.6); await photo("home")
+        guard me < Int(env["SCENES"] ?? "3")!, let store else { return await pages() }
+        go(store.family.standing.next()[0].id)
+    }
+    /// The pages about the learner, with somebody invented in them.
+    private static func pages() async {
+        guard let store else { return }
+        if store.family.standing.n == 0 {
+            store.family { f in for (l, w) in [("namaste", Happened.alone), ("fine", .alone), ("ate", .helped), ("busy", .meant), ("tasty", .built)] { f.standing.note(l, w, in: "first") }; f.standing.finish("first", isFirst: true); f.standing.note("namaste", .alone, in: "shop"); f.standing.finish("tea"); f.hasVisited = true; f.kin["mother"] = Relation(who: "grandmother", word: "bajai"); f.change { $0.pick("grandmother", in: .people); $0.pick("food and cooking", in: .wants) } }
+            go("noticed"); await rest(1.5); await photo("noticed"); go("home"); await rest(1.6); await photo("home")
         }
-        await tour()
-    }
-    /// The questions about the learner, what was understood and the path, for a few invented people.
-    private static func newStart(_ store: Store) async {
-        let picks: [Wish.Field: [String]] = [.people: ["grandmother", "uncle", "younger relative"], .how: ["both"], .wants: ["food and cooking", "health and feelings"], .date: ["wedding"], .knows: ["a few words"], .purpose: ["work"]]
-        go("new-questions"); await rest(2.5)
-        while let q = store.family.wish.next {
-            await photo("q-\(q.field.rawValue)"); store.family { f in f.change { w in for v in picks[q.field] ?? [] { w.pick(v, in: q.field) } } }
-            await rest(0.6); await photo("q-\(q.field.rawValue)-picked"); if store.family.wish.asked.count > 5 { break }
-            go("new-path"); await rest(1.2); go("new-questions"); await rest(1.2)
-        }
-        store.family { $0.callword = "hajuraama"; $0.wish.words = "I want to talk to her before the wedding without anyone translating" }
-        for t in ["new-understood", "new-path", "new-model"] { go(t); await rest(2.5); await photo(t) }
-        store.family { $0 = Family(); $0.change { $0.pick("child", in: .people) } }; go("new-understood"); await rest(1); await photo("child-understood"); go("new-path"); await rest(1); await photo("child-path")
-        store.family { $0 = Family(); $0.passed = [1]; $0.wish.purpose = "work" }; go("new-understood"); await rest(1); await photo("work-understood"); go("new-path"); await rest(1); await photo("work-path")
-        try? Data().write(to: folder.appending(path: "finished"))
-    }
-    private static func tour() async {
-        go("home"); await rest(2); await photo("home")
-        for t in ["yours", "lens", "rehearse"] { go(t); await rest(2); await photo(t) }
-        go("home"); await rest(1.5); await photo("home"); try? Data().write(to: folder.appending(path: "finished"))
-    }
-    private static func name(_ p: Play) -> String {
-        switch p.panel {
-        case .none: ""
-        case .tap: "tap"; case .numbers: "numbers"; case .words: "words"; case .choose: "choose"; case .asking(let q): "ask-" + q.key
-        case .make(let m): m.isDone || m.isBusy ? "" : "make" + (m.isShown ? "-shown" : "") + (m.isBuilding ? "-build" : "-speak") + (m.trouble == nil ? "" : "-trouble")
-        }
-    }
-    private static func act(_ n: Night) {
-        let p = n.play; slips += 1; let right = kind == "quick" || (kind == "slow" ? slips % 2 == 0 : slips % 5 != 0)
-        switch p.panel {
-        case .none: break
-        case .tap: p.settle(0)
-        case .numbers(_, let o, _): if case .taxi(let t) = n.run, let i = o.firstIndex(of: t.fare) { p.settle(right ? i : (i + 1) % o.count) } else { p.settle(o.count / 2) }
-        case .words(_, let o, _): let i = Content.shared.seat.first { $0.asked == p.caption?.lines.first }.flatMap { q in o.firstIndex(of: q.asked.en) } ?? 0; p.settle(i)
-        case .asking(let q): p.settle(answer(q))
-        case .choose(let o): if case .taxi(let t) = n.run, t.patience < 2 || t.fare <= t.floor + 50 { p.settle(o.count - 1) } else { p.settle(number % max(1, o.count - 1)) }
-        case .make(let m):
-            if !m.isBuilding { m.isBuilding = true; p.prefersBuilding = true }
-            else if m.isShown, m.prompt.isNew { m.isShown = false }
-            else if m.used.isEmpty, !right, m.misses < 3, let w = m.order.indices.first(where: { m.order[$0][0] != m.next?[0] }) { p.place(w, m) }
-            else if let next = m.next, let i = m.order.indices.first(where: { m.order[$0][0] == next[0] && !m.used.contains($0) }) { p.place(i, m) }
-        }
-    }
-    /// NAMES picks how the family's words are answered: usual, another (a different one from the list), own (typed), unsure, or mine (the learner's own family).
-    private static func answer(_ q: Asking) -> String {
-        switch env["NAMES"] ?? "usual" {
-        case "another": q.options[1].id
-        case "mine": q.key == "host" ? "own" : q.options[2].id
-        case "own": q.skip != nil ? q.value(typed: q.key == "father" ? "राजु बुवा" : "Sanu Maa") : q.options[1].id
-        case "unsure": q.skip != nil ? Asking.unsure : q.options[0].id
-        default: q.options[0].id
-        }
+        go("you"); await rest(1.6); await photo("you"); go("understood"); await rest(1.6); await photo("understood")
+        times["finished"] = 1; try? Data().write(to: folder.appending(path: "finished"))
     }
     /// The app's own drawing of its window, for a Mac whose simulator can't be photographed from outside.
     private static func mine() -> Data? {
@@ -107,12 +78,12 @@ import SwiftUI
     private static var folder: URL { URL(filePath: env["SHOTS"] ?? NSTemporaryDirectory(), directoryHint: .isDirectory) }
     private static func photo(_ s: String) async {
         times[s, default: 0] += 1 // each kind of screen a few times is enough
-        guard env["SHOTS"] != nil, times[s]! < 4, number < Int(env["MOST"] ?? "30")! || ["after", "home", "yours", "lens", "rehearse"].contains(s) else { return }
+        guard env["SHOTS"] != nil, times[s]! < 3, number < Int(env["MOST"] ?? "40")! || ["noticed", "home", "you", "understood", "questions"].contains(s) else { return }
         number += 1; let n = "\(String(format: "%02d", number))-\(s)", f = folder.appending(path: "want-\(n)"); try? mine()?.write(to: folder.appending(path: "mine-\(n).jpg")); try? Data().write(to: f)
         for _ in 0..<600 where FileManager.default.fileExists(atPath: f.path) { await rest(0.1) }
     }
     private static func rest(_ s: Double) async { try? await Task.sleep(for: .seconds(s)) }
 }
 #else
-@MainActor enum Autopilot { static func start(_: Store, go: (String) -> Void) {}; static func play(_: Night) {} }
+@MainActor enum Autopilot { static func start(_: Store, go: (String) -> Void) {}; static func play(_: Playing) {} }
 #endif

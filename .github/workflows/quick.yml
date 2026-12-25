@@ -1,5 +1,5 @@
 # Does the app still build, and do its tests pass? On an older Mac with Xcode 26, because those start at once. Then pictures
-# of the new start.
+# of the scenes on three iPhones.
 # It runs for every branch that changes the app, whoever pushes it. Before an upload the App workflow, with Xcode 27, checks it once more.
 name: Quick build
 on:
@@ -15,7 +15,7 @@ concurrency:
 jobs:
   build:
     runs-on: macos-26-intel
-    timeout-minutes: 40
+    timeout-minutes: 55
     steps:
       - uses: actions/checkout@v4
       - run: |
@@ -32,4 +32,4 @@ jobs:
           grep -aE "✘|✔|Test run with|error:|Fatal|PROBE" test.log | sort -u | cut -c1-6000 | head -90; exit $S
       - name: Pictures
         if: ${{ !cancelled() && env.UDID }}
-        run: PLAY=new bash ci/pictures.sh "$(find build -name NepaliBhasha.app -path '*simulator*' | head -1)"
+        run: A="$(find build -name NepaliBhasha.app -path '*simulator*' | head -1)"; for P in scenes scenes-small scenes-large; do PLAY=$P bash ci/pictures.sh "$A"; done

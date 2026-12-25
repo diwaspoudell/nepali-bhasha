@@ -33,29 +33,6 @@ import SwiftUI
         return p
     }
     func prepare(_ names: [String]) { Task { for n in names { await load(n) } } }
-
-    /// A picture printed in two inks, as a still image: a cover. Covers scroll and sit under the tab bar, so they aren't live views.
-    func printed(_ n: String, _ inks: Inks, dot: Float, width: Int, height: Int, scale: Float) async -> UIImage? {
-        guard width > 0, height > 0, let p = await load(n), let work = queue.makeCommandBuffer() else { return nil }
-        let d = MTLTextureDescriptor.texture2DDescriptor(pixelFormat: .bgra8Unorm, width: width, height: height, mipmapped: false); d.usage = .renderTarget; d.storageMode = .private
-        // drawn on the GPU's side and copied out, since not every simulator can share a texture
-        let row = (width * 4 + 255) / 256 * 256
-        guard let t = device.makeTexture(descriptor: d), let out = device.makeBuffer(length: row * height, options: .storageModeShared) else { return nil }
-        let pass = MTLRenderPassDescriptor(); pass.colorAttachments[0].texture = t; pass.colorAttachments[0].loadAction = .clear; pass.colorAttachments[0].storeAction = .store
-        guard let e = work.makeRenderCommandEncoder(descriptor: pass) else { return nil }
-        var k = Look(); k.a = Sheet(p.info, width: Float(width), height: Float(height), zoom: 1); k.b = k.a
-        k.mix = .zero; k.screen = [Float(width), Float(height), 0, dot * scale]; k.paper = rgb(inks.paper, 1); k.ink = rgb(inks.ink); k.tone = rgb(0x1A1416)
-        e.setRenderPipelineState(pipeline); e.setFragmentBytes(&k, length: MemoryLayout<Look>.stride, index: 0)
-        e.setFragmentTexture(p.texture, index: 0); e.setFragmentTexture(p.texture, index: 1); e.drawPrimitives(type: .triangle, vertexStart: 0, vertexCount: 3); e.endEncoding()
-        guard let copy = work.makeBlitCommandEncoder() else { return nil }
-        copy.copy(from: t, sourceSlice: 0, sourceLevel: 0, sourceOrigin: MTLOrigin(x: 0, y: 0, z: 0), sourceSize: MTLSize(width: width, height: height, depth: 1), to: out, destinationOffset: 0, destinationBytesPerRow: row, destinationBytesPerImage: row * height)
-        copy.endEncoding()
-        await withCheckedContinuation { (c: CheckedContinuation<Void, Never>) in work.addCompletedHandler { @Sendable _ in c.resume() }; work.commit() }
-        guard let data = CGDataProvider(data: Data(bytes: out.contents(), count: row * height) as CFData) else { return nil }
-        let info = CGBitmapInfo(rawValue: CGImageAlphaInfo.noneSkipFirst.rawValue | CGBitmapInfo.byteOrder32Little.rawValue)
-        return CGImage(width: width, height: height, bitsPerComponent: 8, bitsPerPixel: 32, bytesPerRow: row, space: CGColorSpace(name: CGColorSpace.sRGB)!, bitmapInfo: info, provider: data, decode: nil, shouldInterpolate: true, intent: .defaultIntent)
-            .map { UIImage(cgImage: $0, scale: CGFloat(scale), orientation: .up) }
-    }
 }
 
 private struct Sheet { var fit = SIMD4<Float>(0, 0, 1, 1), size = SIMD4<Float>(1, 1, 1, 1), mouth = SIMD4<Float>.zero, mouthAt = SIMD4<Float>.zero, eyes = SIMD4<Float>.zero, eyesAt = SIMD4<Float>.zero, depth = SIMD4<Float>.zero }
@@ -69,47 +46,35 @@ private extension Sheet {
 }
 private func rgb(_ h: UInt32, _ w: Float = 1) -> SIMD4<Float> { [Float(h >> 16 & 255) / 255, Float(h >> 8 & 255) / 255, Float(h & 255) / 255, w] }
 
-/// What one view shows, and how it moves from one thing to the next.
+/// What one view shows, and how it moves from one picture to the next.
 @MainActor final class Reel: NSObject, MTKViewDelegate {
-    private(set) var place: Place?, pose = Pose.wait
     /// 0 to 1: how open the mouth is right now.
     var speaking: () -> Float = { 0 }
     var isStill = UIAccessibility.isReduceMotionEnabled { didSet { sync() } }
-    private var current = "", before = "", wanted = "", mixed: Float = 1, print: Float = 0, inks = Inks.street, gone = false
-    private var zoom: Float = 1, light: Float = 1, mouth: Float = 0, lid: Float = 0, blinkAt = 2.0, last = 0.0, dot: Float = 4
+    private(set) var current = ""
+    private var before = "", wanted = "", mixed: Float = 1, zoom: Float = 1, goal: Float = 1, mouth: Float = 0, lid: Float = 0, blinkAt = 2.0, last = 0.0
     private let began = CACurrentMediaTime()
     private weak var view: MTKView?
 
-    /// Cuts to a place. The picture arrives as print and turns real.
-    func cut(to p: Place, _ how: Pose? = nil, gone g: Bool = false) { place = p; gone = g; show(how ?? p.resting, fresh: true); FilmStock.shared?.prepare(p.pictures) }
-    func turn(_ how: Pose, gone g: Bool = false) { gone = g; show(how, fresh: false) }
-    func photo(_ name: String) { isStill = true; wanted = name; Task { if await FilmStock.shared?.load(name) != nil, wanted == name { current = name; before = name; print = 1; redraw() } } }
-
-    private func show(_ how: Pose, fresh: Bool) {
-        guard let place else { return }
-        pose = how; let n = place.picture(how); wanted = n
+    /// Fades to a picture, and moves a little closer or further away.
+    func look(_ name: String, zoom z: Double = 1) {
+        goal = Float(z); wanted = name; if isStill { zoom = goal }
+        guard name != current else { return redraw() }
         Task {
-            guard await FilmStock.shared?.load(n) != nil, wanted == n, fresh || current != n else { return }
-            if fresh || current.isEmpty { inks = place.inks; before = n; current = n; mixed = 1; print = isStill ? 1 : 0; zoom = goalZoom; light = goalLight } else { before = current; current = n; mixed = isStill ? 1 : 0 }
-            if isStill { zoom = goalZoom; light = goalLight }
-            redraw()
+            guard await FilmStock.shared?.load(name) != nil, wanted == name, current != name else { return }
+            before = current.isEmpty ? name : current; if current.isEmpty { zoom = goal }; current = name; mixed = isStill || before == name ? 1 : 0; redraw()
         }
     }
-    private var goalZoom: Float { ([.lean: 1.09, .open: 1.03, .call: 1.02, .serve: 1.03, .glad: 1.03][pose] ?? 1) * (place == .kitchen ? 1.13 : 1) }
-    private var goalLight: Float { gone ? 0.16 : 1 }
-
     func attach(_ v: MTKView) { view = v; v.delegate = self; sync() }
     private func sync() { guard let view else { return }; view.isPaused = isStill; view.enableSetNeedsDisplay = isStill; redraw() }
     private func redraw() { if isStill { view?.setNeedsDisplay() } }
 
     private func step(_ now: Double) {
         let d = Float(min(0.1, max(0, now - last))); last = now
-        mixed = min(1, mixed + d / 0.28); print = min(1, print + d / 1.7)
-        let e = 1 - exp(-d * 3); zoom += (goalZoom - zoom) * e; light += (goalLight - light) * e * 0.7
+        mixed = min(1, mixed + d / 0.5); zoom += (goal - zoom) * (1 - exp(-d * 1.6))
         let t = now - began; if t > blinkAt + 0.17 { blinkAt = t + .random(in: 1.8...5.6) }
         lid = t > blinkAt ? Float(sin(min(1, (t - blinkAt) / 0.17) * .pi)) : 0
-        // wide open, she looks alarmed when she asks something
-        mouth += (speaking() * (current == "k-ask" ? 0.6 : 1) - mouth) * min(1, d * 24)
+        mouth += (speaking() - mouth) * min(1, d * 24)
     }
     func mtkView(_ view: MTKView, drawableSizeWillChange size: CGSize) { redraw() }
     func draw(in view: MTKView) {
@@ -117,10 +82,8 @@ private func rgb(_ h: UInt32, _ w: Float = 1) -> SIMD4<Float> { [Float(h >> 16 &
         guard let stock = FilmStock.shared, let b = stock.ready(current), let pass = view.currentRenderPassDescriptor, let screen = view.currentDrawable, let work = stock.queue.makeCommandBuffer(), let e = work.makeRenderCommandEncoder(descriptor: pass) else { return }
         let a = mixed < 1 ? stock.ready(before) ?? b : b, w = Float(view.drawableSize.width), h = Float(view.drawableSize.height), scale = Float(view.contentScaleFactor)
         var k = Look(); k.a = Sheet(a.info, width: w, height: h, zoom: zoom); k.b = Sheet(b.info, width: w, height: h, zoom: zoom)
-        k.mix = [mixed < 1 ? mixed : 0, mouth, lid, print]; k.screen = [w, h, isStill ? 0 : Float(now - began), dot * scale]
-        let wet = switch place { case .street, .arrive: true; default: false }, warm = place == .kitchen || place == .house
-        k.weather = [wet ? 1 : 0, place == .kitchen ? 1 : 0, place == nil ? 0 : warm ? 0.5 : 1, isStill ? 0 : 1]
-        k.paper = rgb(inks.paper, light); k.ink = rgb(inks.ink); k.tone = rgb(place == nil ? 0x1A1416 : inks.tone)
+        k.mix = [mixed < 1 ? mixed : 0, mouth, lid, 1]; k.screen = [w, h, isStill ? 0 : Float(now - began), 4 * scale]; k.weather = [0, 0, 0, isStill ? 0 : 1]
+        k.paper = rgb(0x0E1416); k.ink = rgb(0xBFE0D6); k.tone = rgb(0x1A1416)
         e.setRenderPipelineState(stock.pipeline); e.setFragmentBytes(&k, length: MemoryLayout<Look>.stride, index: 0)
         e.setFragmentTexture(a.texture, index: 0); e.setFragmentTexture(b.texture, index: 1); e.drawPrimitives(type: .triangle, vertexStart: 0, vertexCount: 3); e.endEncoding()
         work.present(screen); work.commit()
@@ -136,26 +99,4 @@ struct FilmView: UIViewRepresentable {
         reel.attach(v); return v
     }
     func updateUIView(_ v: MTKView, context: Context) {}
-}
-
-/// A cover: one situation, one word, two inks.
-struct CoverView: View {
-    let cover: Cover, size: CGFloat, tall: CGFloat, corner: CGFloat
-    @State private var picture: UIImage?
-    @State private var room = CGSize.zero
-    private var inks: Inks { Inks.covers[cover.id] ?? .street }
-    var body: some View {
-        Color(hex: inks.paper).frame(maxWidth: .infinity).frame(height: tall)
-            .overlay { if let picture { Image(uiImage: picture).resizable().transition(.opacity) } }
-            .overlay(LinearGradient(stops: [.init(color: .clear, location: 0.45), .init(color: Color(hex: 0x0C0508).opacity(0.86), location: 0.9)], startPoint: .top, endPoint: .bottom))
-            .overlay(alignment: .bottom) { Text(cover.word).font(.nepali(size * (cover.word.utf16.count > 6 ? 0.72 : 1))).foregroundStyle(Color.cream).lineLimit(1).minimumScaleFactor(0.6).padding(.horizontal, 8).padding(.bottom, size * 0.08) }
-            .clipShape(.rect(cornerRadius: corner))
-            .onGeometryChange(for: CGSize.self) { $0.size } action: { room = $0 }
-            .task(id: room) {
-                let n = ["taxi": "a-open", "dinner": "k-glad"][cover.id] ?? "c-" + cover.id
-                let p = await FilmStock.shared?.printed(n, inks, dot: size > 70 ? 3.2 : 2.3, width: Int(room.width * 2), height: Int(room.height * 2), scale: 2)
-                if let p, !Task.isCancelled { withAnimation(.easeOut(duration: 0.3)) { picture = p } }
-            }
-            .accessibilityHidden(true)
-    }
 }

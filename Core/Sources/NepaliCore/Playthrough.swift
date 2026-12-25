@@ -23,11 +23,22 @@ public struct Moment: Equatable, Sendable {
     public var wanted: [String], names: [String: String]
     /// Words to put an answer together from when they can't talk: the letters, and how they sound.
     public var tiles: [[String]]
+    public init(page: Page, tip: Spoken? = nil, out: String? = nil, wanted: [String], names: [String: String], tiles: [[String]]) { self.page = page; self.tip = tip; self.out = out; self.wanted = wanted; self.names = names; self.tiles = tiles }
 
     /// What was put together: a line's name, or nil when it's none.
     public func reads(_ words: [String]) -> String? {
         let t = words.joined(separator: " "); if t == "पुग्यो" { return "full" } // once is as good as twice
         return names.first { Item.split($0.key).joined(separator: " ") == t }?.value
+    }
+}
+public extension Moment {
+    /// What the listening made of it. It has to be clearly another line before anyone is told that they said another one.
+    func caught(_ h: Ear.Heard) -> Caught {
+        switch h {
+        case .right: .line(names[wanted[0]]!, isBuilt: false)
+        case .other(let l, clearly: true): names[l].map { .line($0, isBuilt: false) } ?? .other
+        case .other, .nothing: .unclear
+        }
     }
 }
 /// What reached them of an answer.
@@ -62,7 +73,7 @@ public enum Caught: Equatable, Sendable {
 }
 
 /// Plays the first visit and the scenes, like design/scenes/play.js. What happens in them goes into the learner's record, and nothing else does.
-@MainActor public final class SceneRun {
+@MainActor public final class Playthrough {
     public private(set) var family: Family
     public var save: (Family) -> Void = { _ in }
     private let c: Situations, course: Course
@@ -78,6 +89,8 @@ public enum Caught: Equatable, Sendable {
     public init(_ f: Family, stage: any SceneStage, content: Situations = .shared, course: Course = .shared) { family = f; self.stage = stage; c = content; self.course = course; scene = content.first }
     /// Changes something and keeps it at once, so that nothing is lost when the app is closed in the middle.
     private func keep(_ work: (inout Family) -> Void) { work(&family); save(family) }
+    /// They switched between talking and answering silently, in the middle of a scene.
+    public func answersSilently(_ q: Bool) { keep { $0.isQuiet = q } }
     private func note(_ line: String, _ what: Happened) { let s = scene.id; keep { $0.standing.note(line, what, in: s) } }
     private func look(_ l: Situation.Look, _ zoom: Double) { stage.look(scene.picture(l), zoom: zoom) }
 
@@ -89,6 +102,8 @@ public enum Caught: Equatable, Sendable {
         if scene.turns.contains(where: { $0.camera && $0.say == [id] }), let t = thing { return Spoken(id: id, ne: t.ne, ro: t.ro, en: t.en, more: "", sound: t.ne) }
         let l = c.lines[id]!; return Spoken(id: id, ne: l.ne, ro: l.ro, en: l.en, more: "", sound: l.ne)
     }
+    /// The recording of a line as this learner says it here.
+    public func sound(of id: String) -> String { mine(id).sound }
     private func moment(_ want: [String], _ p: Page, tip: Spoken?, out: String?) -> Moment {
         var names: [String: String] = [:]
         for id in c.lines.keys { let m = mine(id); names[m.ne] = id; if m.id == "namaste" { names[c.lines[id]!.ne] = id } }

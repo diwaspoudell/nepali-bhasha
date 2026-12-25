@@ -60,7 +60,7 @@ public extension Course {
     }
     /// Said once, when what they want Nepali for isn't there yet.
     func missing(_ w: Wish) -> String? {
-        w.purpose.flatMap { notReady[$0] }.map { "\($0) isn't ready yet. Your first four calls are everyday talk, and they carry over. I've kept what you asked for." }
+        w.purpose.flatMap { notReady[$0] }.map { "\($0) isn't ready yet. Everyday family talk comes first, and it carries over. I've kept what you asked for." }
     }
     /// Nobody to talk to, and no family behind it either, so nothing may say "your family".
     func isAlone(_ w: Wish) -> Bool { w.people.isEmpty && !["family", "friends", nil].contains(w.purpose) }
@@ -107,7 +107,7 @@ public extension Course {
         case .purpose: purposes.map { Choice(id: $0.id, text: $0.text.capitalisedFirst) }
         }
     }
-    func note(_ f: Wish.Field) -> String? { [.people: "One to three. The first one is on your first calls.", .wants: "Up to three, in your order. None is fine too."][f] }
+    func note(_ f: Wish.Field) -> String? { [.people: "One to three, the most important one first.", .wants: "Up to three, in your order. None is fine too."][f] }
 }
 
 public extension Wish {

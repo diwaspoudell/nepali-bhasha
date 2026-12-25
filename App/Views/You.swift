@@ -1,0 +1,81 @@
+import NepaliCore
+import SwiftUI
+
+/// Everything about the learner in one place: what they can do and say, who their people are, what they want, and the tools beside the scenes.
+struct You: View {
+    let again: () -> Void, done: () -> Void
+    @Environment(Store.self) private var store
+    @State private var sheet: Sheet?
+    private enum Sheet: Identifiable, Hashable { case kin(String), wants, understood, lens, film, licences; var id: Self { self } }
+    private let c = Situations.shared, course = Course.shared
+    private var f: Family { store.family }
+
+    var body: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 30) {
+                part("What you can do") { Abilities(); Text("I go by which line you said. I can't judge your accent.").font(.footnote).opacity(0.85).padding(.top, 14) }
+                part("How much is new each time") { Pace(); link("I know more than this", "Sit down with him again. What you answer on your own counts at once.", go: again).padding(.top, 8) }
+                if !said.isEmpty { part("What you say") { ForEach(said, id: \.0) { id, l in row(id, l) } } }
+                part("Your people") {
+                    ForEach([("mother", "The woman in the kitchen"), ("father", "The man at the table")], id: \.0) { v, name in
+                        let k = f.kin[v]
+                        link(k.flatMap { x in x.who == "nobody" ? nil : course.relative(x.who).mine } ?? name, k?.callword()?.ne ?? (k == nil ? "You'll be asked when you sit down with them" : "No word yet"), isNepali: k?.callword() != nil) { sheet = .kin(v) }
+                    }
+                }
+                part("What you want") {
+                    if f.wish.asked.isEmpty { link("Say what you want Nepali for", "A few questions, so that the right scenes come first") { sheet = .wants } }
+                    else { link("What I understood", course.isMade(f.wish) ? course.opening(f.wish) : "Everyday family talk, until you say more") { sheet = .understood }; if f.wish.next != nil { link("Answer the other questions", "They're still open") { sheet = .wants } } }
+                }
+                part("Beside the scenes") {
+                    link("Name things around you", "A Nepali word, and the camera to find the thing") { sheet = .lens }
+                    link("Film yourself", "Introduce yourself, and watch the first time beside the newest") { sheet = .film }
+                    link("Licences", "Who made the listening") { sheet = .licences }
+                }
+                Text("Your voice and your answers stay on this iPhone. The voices and the people are computer-made, and nobody who grew up with Nepali has checked the lines yet.").font(.footnote).opacity(0.85)
+            }.padding(.horizontal, 22).padding(.bottom, 30).frame(maxWidth: .infinity, alignment: .leading)
+        }
+        .safeAreaInset(edge: .top) { HStack { Spacer(); Button("Done", action: done).font(.body.weight(.semibold)).frame(minWidth: 60, minHeight: 44) }.padding(.horizontal, 14).background(Color("Night").opacity(0.94)) }
+        .foregroundStyle(Color.cream).tint(Color.cream).background(Color("Night")).preferredColorScheme(.dark)
+        .fullScreenCover(item: $sheet) { s in
+            switch s {
+            case .kin(let v): framed { ScrollView { Who(they: v == "father" ? "he" : "she") { k in store.family { $0.kin[v] = k }; sheet = nil }.padding(22) } }
+            case .wants: Questions { sheet = nil }.preferredColorScheme(.dark)
+            case .understood: Understood().preferredColorScheme(.dark)
+            case .lens: framed { Lens() }
+            case .film: framed { Rehearse() }
+            case .licences: NavigationStack { Licences().toolbar { ToolbarItem(placement: .confirmationAction) { Button("Done") { sheet = nil } } } }.preferredColorScheme(.dark)
+            }
+        }
+    }
+    /// The lines they have said, the surest first.
+    private var said: [(String, Line)] { c.lines.filter { f.standing.at($0.key) > 1 }.sorted { (-f.standing.at($0.key), $0.key) < (-f.standing.at($1.key), $1.key) }.map { ($0.key, $0.value) } }
+    private func row(_ id: String, _ l: Line) -> some View {
+        Button { Task { await Player.shared.say(l.ne) } } label: {
+            HStack(spacing: 12) {
+                VStack(alignment: .leading, spacing: 0) { Text(l.ne).font(.nepali(25)); Text(l.ro).font(.callout).opacity(0.9); Text(l.en).font(.callout).opacity(0.9) }.multilineTextAlignment(.leading).fixedSize(horizontal: false, vertical: true)
+                Spacer(minLength: 0); VStack(alignment: .trailing, spacing: 4) { Image(systemName: "speaker.wave.2").accessibilityHidden(true); Text(f.standing.at(id) > 2 ? "On your own" : "With help").font(.footnote).opacity(0.85) }
+            }.padding(.vertical, 10).contentShape(.rect).overlay(alignment: .top) { line }
+        }.buttonStyle(.plain).accessibilityHint("Hear it")
+    }
+    private var line: some View { Color.cream.opacity(0.22).frame(height: 0.5) }
+    private func part(_ t: String, @ViewBuilder _ inside: () -> some View) -> some View { VStack(alignment: .leading, spacing: 0) { Text(t).font(.title2.weight(.bold)).padding(.bottom, 12).accessibilityAddTraits(.isHeader); inside() } }
+    private func link(_ t: String, _ sub: String, isNepali: Bool = false, go: @escaping () -> Void) -> some View {
+        Button(action: go) {
+            HStack { VStack(alignment: .leading, spacing: 2) { Text(t).font(.body.weight(.semibold)); Text(sub).font(isNepali ? .nepali(20, relativeTo: .body) : .footnote).opacity(0.88) }.multilineTextAlignment(.leading); Spacer(minLength: 8); Image(systemName: "chevron.right").font(.footnote.weight(.semibold)).opacity(0.7).accessibilityHidden(true) }
+                .padding(.vertical, 12).frame(minHeight: 56).contentShape(.rect).overlay(alignment: .top) { line }
+        }.buttonStyle(.plain)
+    }
+    private func framed(@ViewBuilder _ inside: () -> some View) -> some View {
+        VStack(alignment: .trailing, spacing: 0) { Button("Done") { sheet = nil }.font(.body.weight(.semibold)).frame(minWidth: 60, minHeight: 44).padding(.horizontal, 14); inside().frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top) }
+            .foregroundStyle(Color.cream).background(Color("Night")).preferredColorScheme(.dark)
+    }
+}
+
+/// What the makers of the listening ask everyone to pass on, word for word.
+struct Licences: View {
+    private static let text = Bundle.main.url(forResource: "LICENSES", withExtension: "txt").flatMap { try? String(contentsOf: $0, encoding: .utf8) } ?? ""
+    var body: some View {
+        ScrollView { Text(Self.text).font(.footnote).textSelection(.enabled).frame(maxWidth: .infinity, alignment: .leading).padding(20) }
+            .background(Color("Night")).navigationTitle("Licences").navigationBarTitleDisplayMode(.inline)
+    }
+}

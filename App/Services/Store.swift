@@ -27,19 +27,18 @@ final class Store {
     func change(_ work: (inout Learner) -> Void) { work(&learner); save() }
     func keep(_ l: Learner) { learner = l; save() }
     func family(_ work: (inout Family) -> Void) { work(&family); save() }
-    func timesHeard(_ line: String) -> Int { hearings[line] ?? 0 }
-    func heard(_ line: String) { hearings[line, default: 0] += 1; save() }
     func find(_ thing: String) { found.insert(thing); save() }
-    func remember(_ shape: Ear.Shape, saying line: String) { voice[line] = Array(((voice[line] ?? []) + [Ear.pack(shape)]).suffix(2)); save() }
 
     private func save() {
         try? FileManager.default.createDirectory(at: file.deletingLastPathComponent(), withIntermediateDirectories: true)
         do { try JSONEncoder().encode(Saved(learner: learner, voice: voice, heard: hearings, found: found, family: family)).write(to: file, options: .atomic) } catch { print("not saved: \(error)") }
     }
-    /// What the widget may ask for: lines that have held at least once.
-    static func glance(_ l: Learner, _ c: Content = .shared) -> Glance {
-        Glance(asks: c.items.filter { !$0.isListening && l.strength($0.id) > 0 }.map { let i = l.said($0); return Glance.Ask(cue: i.ask, ne: i.ne, ro: i.ro, due: l.memory[$0.id]?.due ?? 0) }.sorted { ($0.due, $0.ne) < ($1.due, $1.ne) })
+    /// What the widget may ask for: lines from the scenes that they have said. Until there is one, those of the first version of the app.
+    static func glance(_ l: Learner, _ f: Family = Family(), _ c: Content = .shared) -> Glance {
+        let s = Situations.shared, mine = s.lines.filter { f.standing.at($0.key) > 1 }.map { Glance.Ask(cue: $0.value.en, ne: $0.value.ne, ro: $0.value.ro, due: 0) }.sorted { $0.ne < $1.ne }
+        if !mine.isEmpty { return Glance(asks: mine) }
+        return Glance(asks: c.items.filter { !$0.isListening && l.strength($0.id) > 0 }.map { let i = l.said($0); return Glance.Ask(cue: i.ask, ne: i.ne, ro: i.ro, due: l.memory[$0.id]?.due ?? 0) }.sorted { ($0.due, $0.ne) < ($1.due, $1.ne) })
     }
-    /// Tells the widget, once an evening is over.
-    func updateWidget() { let g = Self.glance(learner); if g != Glance.read() { g.write(); WidgetCenter.shared.reloadAllTimelines() } }
+    /// Tells the widget, once a scene is over.
+    func updateWidget() { let g = Self.glance(learner, family); if g != Glance.read() { g.write(); WidgetCenter.shared.reloadAllTimelines() } }
 }

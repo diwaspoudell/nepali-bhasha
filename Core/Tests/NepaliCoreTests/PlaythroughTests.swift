@@ -22,13 +22,13 @@ import Testing
     var words: String { (pages.flatMap { [$0.title, $0.cue, $0.text, $0.note] + $0.rows.flatMap { [$0.text, $0.note] } } + labels).joined(separator: "\n") }
 }
 
-@MainActor @Suite struct SceneRunTests {
+@MainActor @Suite struct PlaythroughTests {
     let c = Situations.shared
     /// Which line is wanted, by name.
     private func want(_ m: Moment) -> String { m.names[m.wanted[0]]! }
     private func right(_ m: Moment, _: Int) -> Caught { .line(want(m), isBuilt: false) }
     private func fits(_ p: Page, _ o: [Option]) -> String? { p.cue == "What would you do?" ? "0" : nil }
-    private func run(_ s: Player2, _ f: Family = Family(), _ work: (SceneRun) async throws -> Void) async throws -> Family { let r = SceneRun(f, stage: s); var saved = f; r.save = { saved = $0 }; try await work(r); #expect(saved == r.family, "something wasn't kept"); return r.family }
+    private func run(_ s: Player2, _ f: Family = Family(), _ work: (Playthrough) async throws -> Void) async throws -> Family { let r = Playthrough(f, stage: s); var saved = f; r.save = { saved = $0 }; try await work(r); #expect(saved == r.family, "something wasn't kept"); return r.family }
 
     @Test func aBeginnerIsLetGoEarlyAndStartsInTheKitchen() async throws {
         let s = Player2({ m, _ in self.want(m) == "namaste" ? .line("namaste", isBuilt: false) : m.tip == nil ? .out : .line(self.want(m), isBuilt: false) }) { p, _ in p.cue == "What would you do?" ? "lost" : nil }
