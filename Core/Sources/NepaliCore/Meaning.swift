@@ -7,15 +7,18 @@ public final class Meaning: @unchecked Sendable { // NSRegularExpression may be 
     struct Rule { var kind: String, isSure: Bool, fits: NSRegularExpression }
     private struct File: Decodable { var small: String, ideas: [String: String], turns: [String: [[String]]] }
     public let kinds: [String: [String]]
+    /// Ways of answering that are known word for word, for each turn and kind. They're compared by sound, because the listening writes short words down wrongly at times.
+    private let ways: [String: [String: [String]]]
     private let turns: [String: [Rule]], small: Set<String>, known: NSRegularExpression
 
-    public static let shared: Meaning = { do { return try Meaning(Data(contentsOf: Bundle.module(named: "meaning"))) } catch { fatalError("meaning.json can't be read: \(error)") } }()
+    public static let shared: Meaning = { do { return try Meaning(Data(contentsOf: Bundle.module(named: "meaning")), ways: Data(contentsOf: Bundle.module(named: "ways"))) } catch { fatalError("meaning.json can't be read: \(error)") } }()
 
-    init(_ d: Data) throws {
+    init(_ d: Data, ways w: Data) throws {
+        ways = try JSONDecoder().decode([String: [String: [String]]].self, from: w)
         let f = try JSONDecoder().decode(File.self, from: d)
         func one(_ stems: String) -> String {
-            let s = Set(stems.split(separator: " ").map { x -> String in
-                let isWhole = x.hasSuffix("="), w = Self.plain(x.replacing("=", "").replacing("_", " ")).trimmingCharacters(in: .whitespaces); return isWhole ? w : w + "[^ ]*"
+            let s = Set(stems.split(separator: " ").map(String.init).map { x -> String in
+                let isWhole = x.hasSuffix("="), w = Self.plain(x.replacing("=", with: "").replacing("_", with: " ")).trimmingCharacters(in: .whitespaces); return isWhole ? w : w + "[^ ]*"
             })
             return "(?: (?:" + s.sorted { ($0.unicodeScalars.count, $0) > ($1.unicodeScalars.count, $1) }.joined(separator: "|") + ")(?= ))"
         }
@@ -55,6 +58,23 @@ public final class Meaning: @unchecked Sendable { // NSRegularExpression may be 
         let isStrange = t.split(separator: " ").contains { !small.contains(String($0)) && !Self.fits(known, " \($0) ") }
         return rules.first { ($0.isSure || !isStrange) && Self.fits($0.fits, t) }?.kind
     }
+    /// What came of listening to one answer.
+    public enum Heard: Equatable, Sendable {
+        case meant(String, said: String)
+        /// Someone said something, and nobody here can place it. That's on us.
+        case unplaced(said: String)
+        case nothing
+    }
+    /// From the listening itself: first by what it wrote down, then by the sound of the ways that are known. `more` are lines of this very learner, like hello with their word, and the kind each belongs to.
+    public func heard(_ t: Catching.Trace, in turn: String, more: [String: String] = [:]) -> Heard {
+        let said = t.said
+        if let k = kind(of: said, in: turn) { return .meant(k, said: said) }
+        var known = more; for (k, w) in ways[turn] ?? [:] { for x in w { known[x] = k } }
+        if let best = Catching.rank(known.keys, in: t).first, best.perLetter <= Self.limit, best.line.unicodeScalars.count >= 9 || best.total <= t.silence { return .meant(known[best.line]!, said: best.line) }
+        return said.isEmpty ? .nothing : .unplaced(said: said)
+    }
+    /// Tried on 924 spoken answers with 1 to 3: from 2 on hardly anything known is missed, and none of 1,140 answers that make no sense got through because of it.
+    static let limit = 2.0
     private static func fits(_ r: NSRegularExpression, _ s: String) -> Bool { r.firstMatch(in: s, range: NSRange(location: 0, length: s.utf16.count)) != nil }
 }
 

@@ -1,8 +1,8 @@
 """Which kind of answer was that? The same as Core's Meaning.swift, from the same rules (Core/Sources/NepaliCore/Resources/meaning.json).
 
 python3 tools/meaning/meaning.py                  the answers in design/meaning/answers.json, from the written words
-python3 tools/meaning/meaning.py --fixtures       writes the cases that Core's test compares Swift with
-python3 tools/meaning/meaning.py heard.json       the same count for a list of {"turn", "kind", "ne"}; kind "none" makes no sense there"""
+python3 tools/meaning/meaning.py --fixtures       writes the cases that Core's test compares Swift with, and Core's ways.json
+python3 tools/meaning/meaning.py heard.json       the same count for a list of {"turn", "kind", "ne"}; kind "nonsense" makes no sense there"""
 import collections, json, pathlib, re, sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent.parent
@@ -38,11 +38,12 @@ def main(args):
         extra = ["", " ", "हजुर ठीिक छु", "हजुरले नै", "सञचय छु", "हो निफू सधैँ छैन", "abc", "सन्चै!!"]
         out = [[t, w, rules.kind(t, w)] for t, _, w in rows] + [[t, w, rules.kind(t, w)] for t in own["turns"] for w in extra]
         (ROOT / "Core/Tests/NepaliCoreTests/Fixtures/meaning.json").write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")).replace("],[", "],\n["), encoding="utf-8")
+        (ROOT / "Core/Sources/NepaliCore/Resources/ways.json").write_text(json.dumps({t: d["kinds"] for t, d in own["turns"].items()}, ensure_ascii=False, indent=0), encoding="utf-8")
         return print(len(out), "cases")
     if args: rows = [(r["turn"], r["kind"], r["ne"]) for r in json.loads(pathlib.Path(args[0]).read_text(encoding="utf-8"))]
     c, odd = collections.defaultdict(collections.Counter), []
     for t, k, w in rows:
-        g = rules.kind(t, w); fits = k != "none"
+        g = rules.kind(t, w); fits = k not in ("none", "nonsense")
         for x in (t, "all"): c[x]["fit" if fits else "off"] += 1; c[x][("understood" if fits else "taken") if g else "not"] += 1; c[x]["kind"] += fits and g == k
         if g != (k if fits else None): odd.append((t, k, g, w))
     for t, n in c.items(): print(f"{t:10} understood {n['understood']}/{n['fit']}, the right kind {n['kind']}, taken though it makes no sense {n['taken']}/{n['off']}")
