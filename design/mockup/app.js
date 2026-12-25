@@ -119,7 +119,7 @@ async function listen() {
 }
 // what was heard, against every line that could be said now
 function heardIt(G) {
-  const u = U; if (u?.m != "make" || u.done) return; const wanted = u.t.ne, refs = {}; for (const [t, base] of [[wanted, u.t.base || wanted], ...u.alts.map(a => [a.ne, a.base]), ...ids(i => !i.fares && Math.abs(i.ne.length - wanted.length) < 12).map(x => [mine(ITEMS[x].ne), ITEMS[x].ne])]) { if (refs[t]) continue; const R = heardAs(base).flatMap(x => EARS[x]); if (R.length) refs[t] = R.concat((S.own[t] || []).map(EAR.open)); } ms = "idle";
+  const u = U; if (u?.m != "make" || u.done) return; const wanted = u.t.ne, refs = {}; for (const [t, base] of [[wanted, u.t.base || wanted], ...u.alts.map(a => [a.ne, a.base]), ...(u.t.rivals || []), ...ids(i => !i.fares && Math.abs(i.ne.length - wanted.length) < 12).map(x => [mine(ITEMS[x].ne), ITEMS[x].ne])]) { if (refs[t]) continue; const R = heardAs(base).flatMap(x => EARS[x]); if (R.length) refs[t] = R.concat((S.own[t] || []).map(EAR.open)); } ms = "idle";
   if (!G || !refs[wanted]) return missed("none"); const R = EAR.rank(G, refs), i = R.findIndex(x => x[0] == wanted);
   const len = refs[R[0][0]].map(x => x.length).sort((a, b) => a - b), long = G.length / len[len.length >> 1]; if (R[0][1] > 6.300 || long > 2 || long < .4) return missed("none"); // far off, or far too long or short to be any of these
   if (!i || (heardAs(u.t.base || wanted).length < 2 && R[i][1] / R[0][1] < 1.050)) { S.own[wanted] = (S.own[wanted] || []).concat([EAR.pack(G)]).slice(-2); S.mic = "on"; save(); u.spoke = 1; return finishLine(); }
@@ -144,7 +144,7 @@ const mine = text => KEYS.reduce((x, k) => adapt(x, k), text), fam = t => S.term
 // the recording to play: with the learner's word if there is one, and without the word rather than with a wrong one
 const aloud = shown => { if (!VO || VO.y[shown]) return shown; let x = shown; for (const k of KEYS) { const t = termOf(k); if (t?.typed) x = x.split(` ${t.ne}.`).join("।").split(` ${t.ne}`).join(""); } return VO.y[x] ? x : ""; };
 // the stored voices a spoken line is compared with. An own word has none, so any family's word counts there, and only the rest is checked
-const heardAs = base => KEYS.reduce((a, k) => a.flatMap(x => { const t = termOf(k); return t?.typed && x.includes(WORDS[k][0]) ? [...TERMS[k].opts.map(o => adapt(x, k, { ...o, base: o == TERMS[k].opts[0] })), adapt(x, k, NONE)] : [adapt(x, k)]; }), [base]).filter(x => EARS[x]);
+const heardAs = base => U?.t?.rivals ? [base].filter(x => EARS[x]) : KEYS.reduce((a, k) => a.flatMap(x => { const t = termOf(k); return t?.typed && x.includes(WORDS[k][0]) ? [...TERMS[k].opts.map(o => adapt(x, k, { ...o, base: o == TERMS[k].opts[0] })), adapt(x, k, NONE)] : [adapt(x, k)]; }), [base]).filter(x => EARS[x]);
 const pairs = s => { const a = s.split(" "); return a.flatMap((x, k) => k % 2 ? [] : [[x, a[k + 1]]]); };
 const soundsOf = t => t.s ? pairs(t.s) : /[\u0900-\u097f]/.test(t.ne) && /[a-z]/i.test(t.ne) ? t.ne.split(" ").map(x => [x, ""]) : /[\u0900-\u097f]/.test(t.ne) ? (t.ne.match(/(?:[\u0904-\u0939\u0958-\u0961]\u093c?\u094d)*[\u0904-\u0939\u0958-\u0961]\u093c?[\u093e-\u094c\u0962\u0963]*[\u0900-\u0903\u094d]*/g) || [t.ne]).map(x => [x, ""]) : (t.ne.match(/[^aeiou\s]*[aeiou]+(?:[^aeiou\s]+(?=\s|$))?|[^aeiou\s]+/gi) || [t.ne]).map(x => [x, ""]);
 function decoys(t, n) { const have = new Set(t.tiles.map(x => x[0])), pool = t.pool || (t.id && !ITEMS[t.id].lv ? Object.keys(SYL).filter(x => x != t.id && st(x)).concat(Object.keys(SYL).filter(x => x != t.id)).flatMap(tilesOf) : ids((i, x) => !i.fares && i.lv && x != t.id && st(x)).concat(ids((i, x) => !i.fares && x != t.id && ITEMS[t.id]?.sit == i.sit)).flatMap(x => wordsOf(mine(ITEMS[x].ne), mine(ITEMS[x].ro)))); const o = []; for (const x of shuffle(pool.slice(0, 14))) if (!have.has(x[0]) && o.length < n) { have.add(x[0]); o.push(x); } return o; }
@@ -398,7 +398,7 @@ document.addEventListener("input", e => { if (e.target.id == "find") { q = e.tar
 document.addEventListener("keydown", e => { if (e.key == "Escape") sheet.hidden = true; });
 document.addEventListener("visibilitychange", () => { if (document.hidden) { hush(); ac?.suspend(); } else ac?.resume(); });
 addEventListener("hashchange", () => location.hash.slice(1) != view && go(location.hash.slice(1)));
-window.peek = () => ({ F: HOME1.T, S, T, U, C, view, pace: pace(), Pic }); window.hearTest = G => heardIt(G);
+window.peek = () => ({ heardIt, K, F: HOME1.T, S, T, U, C, view, pace: pace(), Pic }); window.hearTest = G => heardIt(G);
 const left = 0 && S.at?.t > Date.now() - 6e5 && S.at.T && ["taxi", "dinner"].includes(S.at.v) && !S.at.T.end && S.at.v; // allowing the microphone reloads the page: carry on where it was
 go(location.hash.slice(1) || HOME1.first(), 1);
 window.claude?.use?.("sample").then(s => { sample = s; if (U?.m == "choose") ui(); }).catch(() => {});
