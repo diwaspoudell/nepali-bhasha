@@ -13,7 +13,7 @@ struct Lens: View {
     var body: some View {
         ZStack(alignment: .bottom) {
             Color(hex: 0x16050B).ignoresSafeArea()
-            if camera.state == .running { CameraPreview(session: camera.session).ignoresSafeArea().accessibilityLabel(hunt.other.map { "Camera. It sees \($0.en)" } ?? "Camera") }
+            if camera.state == .running { CameraPreview(camera: camera).ignoresSafeArea().accessibilityLabel(hunt.other.map { "Camera. It sees \($0.en)" } ?? "Camera") }
             if case .unavailable(let why) = camera.state { ContentUnavailableView("Lens needs your camera", systemImage: "camera", description: Text(why)).padding(.bottom, 260) }
             VStack(alignment: .leading, spacing: 0) {
                 if let o = hunt.other, !hunt.isFound { label(o).frame(maxWidth: .infinity).padding(.bottom, 60).transition(.opacity) }
@@ -26,7 +26,7 @@ struct Lens: View {
         .sensoryFeedback(.success, trigger: hunt.isFound) { _, now in now }
         .task { hunt.begin(knowing: store.found); await start() }
         .onDisappear { camera.stop() }
-        .onChange(of: phase) { _, p in if p == .active { Task { await start() } } else { camera.stop() } }
+        .onChange(of: phase) { _, p in if p == .active { Task { await start() } } else if p == .background { camera.stop() } } // not on inactive: the question about the camera does that too
         .onChange(of: hunt.isFound) { _, yes in if yes { store.find(hunt.target.ne); Task { await Player.shared.say(hunt.target.ne) } } }
     }
 
@@ -94,9 +94,11 @@ struct Lens: View {
 /// One camera picture on its way to being named. Nothing else holds on to it.
 private struct Frame: @unchecked Sendable { let picture: CVPixelBuffer }
 
-/// Lets one frame through at a time.
-private final class Gate: Sendable {
-    private let busy = OSAllocatedUnfairLock(initialState: false)
-    func enter() -> Bool { busy.withLock { b in if b { return false }; b = true; return true } }
-    func leave() { busy.withLock { $0 = false } }
+/// Lets one frame through at a time. If naming one takes too long, the next one goes ahead without it.
+final class Gate: Sendable {
+    private let since = OSAllocatedUnfairLock<ContinuousClock.Instant?>(initialState: nil)
+    private let longest: Duration
+    init(longest: Duration = .seconds(4)) { self.longest = longest }
+    func enter() -> Bool { since.withLock { s in if let t = s, t.duration(to: .now) < longest { return false }; s = .now; return true } }
+    func leave() { since.withLock { $0 = nil } }
 }

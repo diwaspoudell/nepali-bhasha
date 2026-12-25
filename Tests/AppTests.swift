@@ -1,4 +1,5 @@
 import AVFoundation
+import os
 @testable import NepaliCore
 import Testing
 @testable import NepaliBhasha
@@ -77,4 +78,61 @@ import Testing
         for _ in 0..<40 { try await Task.sleep(for: .milliseconds(40)); widest = max(widest, p.mouth) }
         #expect(await say.value && widest > 0.5); try await Task.sleep(for: .milliseconds(200)); #expect(p.mouth == 0)
     }
+    // MARK: nothing waits for the camera or the microphone for ever
+
+    @Test func theCameraEndsOnTheLastWishHoweverFastPagesChange() async throws {
+        let w = SlowCamera(), c = Camera { w }
+        for n in 0..<12 { let t = Task { await c.start(film: false) }; if n % 3 != 0 { await Task.yield() }; if n % 4 == 1 { try await Task.sleep(for: .milliseconds(25)) }; c.stop(); #expect(c.state == .off); if n % 2 == 0 { Task { await c.start(film: false) }; Task { await c.start(film: false) } }; _ = t }
+        c.stop(); #expect(c.state == .off)
+        try await Task.sleep(for: .milliseconds(400)); #expect(w.now.isOpen == false && w.now.worst == 1, "\(w.now)")
+        await c.start(film: false); #expect(c.state == .running && w.now.isOpen && w.now.worst == 1)
+        c.stop(); try await Task.sleep(for: .milliseconds(200)); #expect(!w.now.isOpen && w.now.opened == w.now.closed)
+    }
+    @Test func twoStartsAtOnceOpenTheCameraOnce() async {
+        let w = SlowCamera(), c = Camera { w }
+        async let a: Void = c.start(film: false); async let b: Void = c.start(film: false); _ = await (a, b)
+        #expect(c.state == .running && w.now.opened == 1 && w.now.worst == 1)
+    }
+    @Test func aCameraThatNeverAnswersLeavesThePageUsable() async throws {
+        let w = SlowCamera(opening: .seconds(1.2)), c = Camera(patience: .milliseconds(150)) { w }
+        let t = Task { await c.start(film: false) }
+        try await Task.sleep(for: .milliseconds(500)); guard case .unavailable = c.state else { Issue.record("still \(c.state)"); return }
+        c.stop(); await t.value; try await Task.sleep(for: .milliseconds(200)); #expect(!w.now.isOpen)
+    }
+    @Test func aRefusedCameraCanBeAskedAgain() async {
+        let w = SlowCamera(refuses: true), c = Camera { w }
+        await c.start(film: false); #expect(c.state != .running && w.now.opened == 0)
+        w.allow(); await c.start(film: false); #expect(c.state == .running)
+    }
+    @Test func aMicrophoneThatStaysSilentGivesUp() async {
+        let m = Microphone(silence: .milliseconds(100), longest: .milliseconds(300)) { _ in {} }
+        #expect(await m.listen() == nil)
+        let endless = Microphone(silence: .milliseconds(100), longest: .milliseconds(300)) { tell in tell(0.1, nil); return {} }
+        #expect(await endless.listen() == [])
+        let gone = Microphone { _ in nil }; #expect(await gone.listen() == nil)
+    }
+    @Test func stoppingWhileTheMicrophoneOpensEndsTheWait() async throws {
+        let closed = Flag(), m = Microphone { _ in try? await Task.sleep(for: .milliseconds(150)); return { closed.raise() } }
+        let t = Task { await m.listen() }; try await Task.sleep(for: .milliseconds(40)); m.stop()
+        #expect(await t.value == [] && closed.isUp)
+    }
+    @Test func aLookThatNeverReturnsDoesntBlockTheNext() async throws {
+        let g = Gate(longest: .milliseconds(80)); #expect(g.enter() && !g.enter()); try await Task.sleep(for: .milliseconds(120)); #expect(g.enter()); g.leave(); #expect(g.enter())
+    }
 }
+
+/// Stands in for a camera, which a simulator doesn't have. It counts how many steps run at once.
+private final class SlowCamera: CameraWork {
+    struct Count { var isOpen = false, opened = 0, closed = 0, busy = 0, worst = 0, refuses = false }
+    private let c: OSAllocatedUnfairLock<Count>, opening: Duration
+    init(opening: Duration = .milliseconds(20), refuses: Bool = false) { self.opening = opening; c = .init(initialState: Count(refuses: refuses)) }
+    var now: Count { c.withLock { $0 } }
+    func allow() { c.withLock { $0.refuses = false } }
+    func mayUse(_ u: CameraUse) async -> Bool { try? await Task.sleep(for: .milliseconds(5)); return !now.refuses }
+    func open(_ u: CameraUse, onFrame: (@Sendable (CVPixelBuffer) -> Void)?) async throws(CameraTrouble) { await step(opening) { $0.isOpen = true; $0.opened += 1 } }
+    func close() async { await step(.milliseconds(15)) { $0.isOpen = false; $0.closed += 1 } }
+    private func step(_ d: Duration, _ end: @Sendable (inout Count) -> Void) async {
+        c.withLock { $0.busy += 1; $0.worst = max($0.worst, $0.busy) }; try? await Task.sleep(for: d); c.withLock { end(&$0); $0.busy -= 1 }
+    }
+}
+private final class Flag: Sendable { private let up = OSAllocatedUnfairLock(initialState: false); func raise() { up.withLock { $0 = true } }; var isUp: Bool { up.withLock { $0 } } }

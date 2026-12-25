@@ -9,7 +9,7 @@ final class Player {
     private struct Clip { var sound: AVAudioPCMBuffer, loudness: [Float], seconds: Double }
     private let engine = AVAudioEngine(), voice = AVAudioPlayerNode(), pitch = AVAudioUnitVarispeed(), pace = AVAudioUnitTimePitch(), room = AVAudioPlayerNode(), knocks = AVAudioPlayerNode()
     private let format = AVAudioFormat(standardFormatWithSampleRate: 44100, channels: 1)!, low = AVAudioFormat(standardFormatWithSampleRate: Room.rate, channels: 1)!
-    private var clips: [URL: Clip] = [:], turn = 0, now: Clip?, began = 0.0, speed = 1.0, place: Room?, fading: Task<Void, Never>?, isListening = false
+    private var clips: [URL: Clip] = [:], turn = 0, now: Clip?, began = 0.0, speed = 1.0, place: Room?, fading: Task<Void, Never>?, ducking: Task<Void, Never>?, isListening = false, isChanging = false
     /// Tests and pictures don't wait for speech.
     var isSilent = false
 
@@ -18,6 +18,14 @@ final class Player {
         engine.connect(voice, to: pitch, format: format); engine.connect(pitch, to: pace, format: format); engine.connect(pace, to: engine.mainMixerNode, format: format)
         engine.connect(room, to: engine.mainMixerNode, format: low); engine.connect(knocks, to: engine.mainMixerNode, format: low)
         room.volume = 0
+        // the camera, headphones and phone calls can all stop the engine. The place you're in gets its sound back afterwards
+        let center = NotificationCenter.default
+        center.addObserver(forName: .AVAudioEngineConfigurationChange, object: engine, queue: .main) { _ in Task { @MainActor in Player.shared.restart() } }
+        center.addObserver(forName: AVAudioSession.mediaServicesWereResetNotification, object: nil, queue: .main) { _ in Task { @MainActor in Player.shared.restart() } }
+        center.addObserver(forName: AVAudioSession.interruptionNotification, object: nil, queue: .main) { n in
+            guard (n.userInfo?[AVAudioSessionInterruptionTypeKey] as? UInt) == AVAudioSession.InterruptionType.ended.rawValue else { return }
+            Task { @MainActor in Player.shared.restart() }
+        }
     }
 
     /// Returns when the line has been said, or straight away if there is no recording of it or something else is said.
@@ -26,14 +34,22 @@ final class Player {
         stop(); let me = turn
         guard let u = Voices.shared.clip(line, role), let c = clips[u] ?? load(u) else { return false }
         clips[u] = c; speed = voicePitch * (slowly ? 0.74 : 1); pitch.rate = Float(voicePitch); pace.rate = slowly ? 0.74 : 1
-        if start() { voice.scheduleBuffer(c.sound, at: nil, options: .interrupts, completionHandler: nil); voice.play() }
-        now = c; began = CACurrentMediaTime()
+        if await start(), turn == me { voice.scheduleBuffer(c.sound, at: nil, options: .interrupts, completionHandler: nil); voice.play() }
+        guard turn == me else { return true }
+        now = c; began = CACurrentMediaTime(); level()
         let length = isSilent ? 0.35 : c.seconds / speed + 0.06
         while CACurrentMediaTime() - began < length, turn == me, !Task.isCancelled { try? await Task.sleep(for: .milliseconds(30)) }
-        if turn == me { now = nil; if Task.isCancelled { stop() } }
+        if turn == me { now = nil; level(); if Task.isCancelled { stop() } }
         return true
     }
-    func stop() { turn += 1; now = nil; if voice.isPlaying { voice.stop() } }
+    func stop() { turn += 1; if now != nil { now = nil; level() }; if voice.isPlaying { voice.stop() } }
+
+    /// The room steps back while someone speaks, so that every syllable is heard, and comes up again afterwards.
+    private var goal: Float { now == nil ? 1 : 0.25 }
+    private func level() {
+        ducking?.cancel(); guard !isChanging, place != nil else { return }
+        ducking = Task { if now == nil { try? await Task.sleep(for: .milliseconds(350)) }; while !Task.isCancelled, abs(room.volume - goal) > 0.02 { room.volume += (goal - room.volume) * 0.3; try? await Task.sleep(for: .milliseconds(25)) } }
+    }
 
     /// 0 to 1: how open a mouth saying this would be right now.
     var mouth: Float {
@@ -44,30 +60,38 @@ final class Player {
     /// The sound of where you are. Nil fades it out.
     func setting(_ r: Room?) {
         guard r != place else { return }
-        place = r; fading?.cancel()
+        place = r; fading?.cancel(); ducking?.cancel(); isChanging = true
         fading = Task {
             while room.volume > 0.02 { room.volume -= 0.06; try? await Task.sleep(for: .milliseconds(30)); if Task.isCancelled { return } }
             room.stop(); room.volume = 0; guard let r, !isSilent else { return }
             let s = await Task.detached(priority: .utility) { r.sound() }.value
-            guard !Task.isCancelled, let b = buffer(s), start() else { return }
+            guard !Task.isCancelled, let b = buffer(s), await start(), !Task.isCancelled else { return }
             room.loop(b); room.play()
-            while room.volume < 1 { room.volume = min(1, room.volume + 0.03); try? await Task.sleep(for: .milliseconds(40)); if Task.isCancelled { return } }
+            isChanging = false
+            while room.volume < goal { room.volume = min(goal, room.volume + 0.03); try? await Task.sleep(for: .milliseconds(40)); if Task.isCancelled { return } }
         }
     }
-    func knock(_ k: Knock) { guard !isSilent, !isListening, let b = buffer(k.sound()), start() else { return }; knocks.scheduleBuffer(b); knocks.play() }
+    func knock(_ k: Knock) { guard !isSilent, !isListening, let b = buffer(k.sound()) else { return }; Task { if await start() { knocks.scheduleBuffer(b); knocks.play() } } }
 
     /// The microphone needs the room to itself.
-    func pauseForListening() { stop(); isListening = true; engine.pause() }
-    func resume() { isListening = false; if place != nil, start() { room.play() } }
+    func pauseForListening() { stop(); isListening = true; nonisolated(unsafe) let e = engine; Audio.later { e.pause() } }
+    func resume() { isListening = false; Task { if place != nil, await start(), place != nil { room.play() } } }
 
     /// Back from the background or a phone call: the room starts again.
     func wake() { if !isListening, place != nil, !engine.isRunning { resume() } }
+    private func restart() { guard !isListening, !engine.isRunning, let p = place else { return }; place = nil; setting(p) }
 
-    private func start() -> Bool {
+    /// Never on the main thread: iOS may hold on to the sound for a while after the camera.
+    private func start() async -> Bool {
         guard !isListening else { return false }
         if engine.isRunning { return true }
-        let s = AVAudioSession.sharedInstance(); try? s.setCategory(.playback, mode: .default, options: .mixWithOthers); try? s.setActive(true)
-        do { try engine.start(); return true } catch { return false }
+        nonisolated(unsafe) let e = engine
+        let ok = await Audio.run { () -> Bool in
+            if e.isRunning { return true }
+            Audio.use(.playback, options: .mixWithOthers); do { try e.start(); return true } catch { return false }
+        }
+        if isListening { Audio.later { e.pause() }; return false }
+        return ok && engine.isRunning
     }
     private func buffer(_ x: [Float]) -> AVAudioPCMBuffer? {
         guard let b = AVAudioPCMBuffer(pcmFormat: low, frameCapacity: AVAudioFrameCount(x.count)), let d = b.floatChannelData else { return nil }

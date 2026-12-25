@@ -9,21 +9,24 @@ final class Microphone {
     private(set) var state = State.idle
     /// 0 to 1, for the line that trembles with your voice.
     private(set) var level = 0.0
-    @ObservationIgnored private let engine = AVAudioEngine()
-    @ObservationIgnored private var finish: CheckedContinuation<[Float], Never>?
+    /// Opens the microphone and tells how loud it is, then the whole sound once the speaker has finished. Gives back how to close it, or nil.
+    typealias Opener = @Sendable (@escaping @Sendable (Double, [Float]?) -> Void) async -> (@Sendable () -> Void)?
+    private let opener: Opener
+    private let silence: Duration
+    private let longest: Duration
+    @ObservationIgnored private var close: (@Sendable () -> Void)?
+    @ObservationIgnored private var finish: CheckedContinuation<[Float]?, Never>?
+    @ObservationIgnored private var turn = 0
+    @ObservationIgnored private var isStopped = false
+    @ObservationIgnored private var hasSound = false
+
+    init(silence: Duration = .seconds(3), longest: Duration = .seconds(12), open: @escaping Opener = Microphone.iPhone) { self.silence = silence; self.longest = longest; opener = open }
 
     /// Nil when there is no microphone to use, so the line is built from its sounds instead.
     func hear(_ p: Prompt, _ me: Learner, own: [String: [Data]] = [:]) async -> (heard: Ear.Heard, shape: Ear.Shape?)? {
-        guard state != .listening, await AVAudioApplication.requestRecordPermission() else { state = .off; return nil }
-        do {
-            let s = AVAudioSession.sharedInstance()
-            try s.setCategory(.playAndRecord, mode: .measurement, options: [.defaultToSpeaker, .allowBluetoothHFP]); try s.setActive(true)
-            let input = engine.inputNode, format = input.outputFormat(forBus: 0)
-            guard format.sampleRate > 0, let ear = EarTap(from: format, tell: { [weak self] l, done in Task { @MainActor in self?.level = min(1, l * 9); if let done { self?.end(done) } } }) else { state = .off; return nil }
-            input.installTap(onBus: 0, bufferSize: 2048, format: format, block: ear.block)
-            engine.prepare(); try engine.start(); state = .listening
-        } catch { engine.inputNode.removeTap(onBus: 0); state = .off; return nil }
-        let sound = await withCheckedContinuation { finish = $0 }
+        guard state == .idle || state == .off else { return nil }
+        guard await AVAudioApplication.requestRecordPermission() else { state = .off; return nil }
+        guard let sound = await listen() else { state = .idle; return nil }
         state = .thinking
         let r = await Task.detached(priority: .userInitiated) { () -> (Ear.Heard, Ear.Shape?) in
             let g = Ear.shape(of: sound); return (Ear.judge(g, wanted: p.line.ne, against: Voices.shared.candidates(for: p, me, own: own), strictly: p.hasOwnWord), g)
@@ -31,11 +34,41 @@ final class Microphone {
         state = .idle
         return (heard: r.0, shape: r.1)
     }
-    func stop() { end([]) }
-    private func end(_ sound: [Float]) {
-        guard let f = finish else { return }
-        finish = nil; engine.inputNode.removeTap(onBus: 0); engine.stop(); level = 0; f.resume(returning: sound)
+    /// One line's worth of sound. It always comes back: empty when stopped, nil when the microphone gives nothing at all,
+    /// which happens when the camera or a call has just had it.
+    func listen() async -> [Float]? {
+        state = .listening; turn += 1; isStopped = false; hasSound = false; let me = turn
+        close = await opener { [weak self] l, done in Task { @MainActor in guard let self, self.turn == me else { return }; self.hasSound = true; self.level = min(1, l * 9); if let done { self.end(done) } } }
+        guard close != nil else { return nil }
+        if isStopped { end([]); return [] }
+        let watch = Task {
+            try? await Task.sleep(for: silence); if !Task.isCancelled, turn == me, !hasSound { return end(nil) }
+            try? await Task.sleep(for: longest - silence); if !Task.isCancelled, turn == me { end([]) }
+        }
+        defer { watch.cancel() }
+        return await withCheckedContinuation { finish = $0 }
     }
+    func stop() { isStopped = true; if finish != nil { end([]) } }
+    private func end(_ sound: [Float]?) {
+        close?(); close = nil; level = 0
+        guard let f = finish else { return }
+        finish = nil; f.resume(returning: sound)
+    }
+
+    /// A new engine each time: one made before the camera had the sound can still believe in the old microphone.
+    nonisolated static let iPhone: Opener = { tell in
+        let o = await Audio.run { () -> Opened? in
+            guard Audio.use(.playAndRecord, mode: .measurement, options: [.defaultToSpeaker, .allowBluetoothHFP]) else { return nil }
+            let engine = AVAudioEngine(), input = engine.inputNode, format = input.outputFormat(forBus: 0)
+            guard format.sampleRate > 0, format.channelCount > 0, let ear = EarTap(from: format, tell: tell) else { return nil }
+            input.installTap(onBus: 0, bufferSize: 2048, format: format, block: ear.block); engine.prepare()
+            do { try engine.start() } catch { input.removeTap(onBus: 0); return nil }
+            return Opened(engine: engine)
+        }
+        guard let o else { return nil }
+        return { Audio.later { o.engine.inputNode.removeTap(onBus: 0); o.engine.stop() } }
+    }
+    private struct Opened: @unchecked Sendable { let engine: AVAudioEngine }
 
     /// Any recording as the 16 kHz sound the matcher wants.
     nonisolated static func sound(of file: URL) throws -> [Float] {

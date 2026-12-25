@@ -16,14 +16,14 @@ struct Rehearse: View {
             if isComparing, let first = clips.first, let last = clips.last { compare(first, last) } else { film }
         }
         .foregroundStyle(Color.cream)
-        .task { await camera.start(film: true) }
-        .onDisappear { if camera.isFilming { camera.cut() }; camera.stop(); Player.shared.resume() }
+        .task { if !isComparing { await camera.start(film: true) } }
+        .onDisappear { if camera.isFilming { camera.cut() }; camera.stop() }
         .onChange(of: phase) { _, p in if p == .active, !isComparing { Task { await camera.start(film: true) } } else if p == .background { if camera.isFilming { camera.cut() }; camera.stop() } }
     }
 
     private var film: some View {
         ZStack(alignment: .bottom) {
-            if camera.state == .running { CameraPreview(session: camera.session).ignoresSafeArea().accessibilityLabel("You, in the front camera") }
+            if camera.state == .running { CameraPreview(camera: camera).ignoresSafeArea().accessibilityLabel("You, in the front camera") }
             VStack(alignment: .leading, spacing: 4) {
                 Text(camera.isFilming ? "Recording" : "Introduce yourself to the camera").font(.subheadline).opacity(0.85)
                 ForEach(lines, id: \.self) { l in Text(l).font(.nepali(25)).fixedSize(horizontal: false, vertical: true) }
@@ -62,7 +62,6 @@ struct Rehearse: View {
     }
     private func record() {
         if camera.isFilming { camera.cut(); return }
-        Player.shared.stop()
         camera.film(to: Rehearsals.newFile("intro")) { url in guard url != nil else { return }; clips = Rehearsals.clips(); isComparing = true; camera.stop() }
     }
 }
