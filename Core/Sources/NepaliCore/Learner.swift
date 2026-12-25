@@ -9,6 +9,18 @@ public struct Memory: Codable, Hashable, Sendable {
     public var from = 0
     /// Taken from the first conversation and not yet seen for real.
     public var guessed = false
+
+    /// One answer. `floor` is how strong the answer alone shows it to be.
+    mutating func take(_ a: Answer, floor: Int, today: Int) {
+        if last != today { from = strength; last = today }
+        times += 1; guessed = false
+        switch a {
+        case .easy: strength = min(7, max(3, from + 1), max(strength + 1, floor))
+        case .helped: strength = max(strength, min(2, floor))
+        case .missed: strength = max(1, strength - (strength > 3 ? 2 : 1)); misses += 1
+        }
+        due = today + (a == .missed ? 1 : Learner.gaps[strength])
+    }
 }
 
 public enum Answer: Int, Codable, Sendable { case missed, helped, easy }
@@ -100,15 +112,7 @@ public struct Learner: Codable, Sendable {
     /// `floor` is how strong the answer alone shows the item to be.
     mutating func grade(_ item: Item, _ a: Answer, floor: Int, asked: Bool, today: Int, in c: Content) {
         var m = memory[item.id] ?? Memory(metOn: today)
-        if m.last != today { m.from = m.strength; m.last = today }
-        m.times += 1
-        switch a {
-        case .easy: m.strength = min(7, max(3, m.from + 1), max(m.strength + 1, floor))
-        case .helped: m.strength = max(m.strength, min(2, floor))
-        case .missed: m.strength = max(1, m.strength - (m.strength > 3 ? 2 : 1)); m.misses += 1
-        }
-        m.due = today + (a == .missed ? 1 : Self.gaps[m.strength])
-        m.guessed = false
+        m.take(a, floor: floor, today: today)
         memory[item.id] = m
         if a == .easy { // saying the sentence was practice for its parts too
             for part in item.need where strength(part) > 0 { memory[part]!.due = max(memory[part]!.due, m.due) }
@@ -119,7 +123,8 @@ public struct Learner: Codable, Sendable {
     // MARK: pace
 
     /// Two misses in four slow it down until three go well. Three easy ones in a row speed it up, four or six after recent misses.
-    public var pace: Pace {
+    public var pace: Pace { Self.pace(of: recent) }
+    static func pace(of recent: [Answer]) -> Pace {
         var p = Pace.steady
         for i in recent.indices {
             func last(_ n: Int) -> ArraySlice<Answer>? { i + 1 >= n ? recent[(i + 1 - n)...i] : nil }
