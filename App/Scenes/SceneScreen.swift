@@ -70,7 +70,7 @@ private struct Bottom: View {
     }
     private var inside: some View {
         VStack(alignment: .leading, spacing: 0) {
-            if let c = play.caption { CaptionView(play: play, caption: c, short: short).padding(.bottom, short ? 6 : 12) }
+            if let c = play.caption { CaptionView(play: play, caption: c, short: short).dynamicTypeSize(...DynamicTypeSize.xxxLarge).padding(.bottom, short ? 6 : 12) }
             PanelView(play: play, short: short)
         }.frame(maxWidth: .infinity, alignment: .leading).padding(.horizontal, 22).padding(.bottom, 12)
     }
@@ -191,11 +191,14 @@ private struct MakingView: View {
                 LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 8), count: c), spacing: 8) { tiles }
             } else { TileRows { tiles } }
             HStack {
-                if play.aloud(p.line.ne) != nil { Button { play.hear(m) } label: { Label("Hear it", systemImage: "speaker.wave.2") }; Button { play.hear(m, slowly: true) } label: { Label("Slower", systemImage: "tortoise") }.padding(.leading, 10) }
+                if play.aloud(p.line.ne) != nil { if type.isAccessibilitySize { hearing.labelStyle(.iconOnly) } else { hearing } } // very large text leaves no room for the words
                 Spacer()
                 if play.ears.state != .off, p.canBeSpoken { Button { m.isBuilding.toggle(); play.prefersBuilding = m.isBuilding } label: { if m.isBuilding { Label("Say it instead", systemImage: "mic") } else { Text("Build it instead") } } }
-            }.font(.callout).minimumScaleFactor(0.7).frame(minHeight: 44).opacity(0.92)
+            }.font(.callout).lineLimit(1).minimumScaleFactor(0.6).frame(minHeight: 44).opacity(0.92)
         }
+    }
+    private var hearing: some View {
+        HStack(spacing: 18) { Button { play.hear(m) } label: { Label("Hear it", systemImage: "speaker.wave.2").frame(minHeight: 44) }; Button { play.hear(m, slowly: true) } label: { Label("Slower", systemImage: "tortoise").frame(minHeight: 44) } }
     }
     private var tiles: some View {
         ForEach(m.order.indices, id: \.self) { i in
