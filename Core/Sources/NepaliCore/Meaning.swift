@@ -31,6 +31,7 @@ public final class Meaning: @unchecked Sendable { // NSRegularExpression may be 
         kinds = turns.mapValues { $0.map(\.kind).reduce(into: []) { if !$0.contains($1) { $0.append($1) } } }
     }
 
+    private static let nch = try! NSRegularExpression(pattern: "\\u0928\\u094d?[\\u091a\\u091c]([\\u0948\\u092f])"), ni = try! NSRegularExpression(pattern: " (हजुर|तपाइ)(ले|लाइ|को)? (?:न|नै|मि) $")
     /// One spelling for what sounds the same, no marks, one space between words and at both ends. The listening writes some vowels twice, and नि at the end of a question in three ways.
     static func plain(_ s: String) -> String {
         var out = String.UnicodeScalarView(), last: Unicode.Scalar = " "
@@ -48,8 +49,9 @@ public final class Meaning: @unchecked Sendable { // NSRegularExpression may be 
             out.append(c); last = c
         }
         if last != " " { out.append(" ") }
-        return String(out).replacing(/न्?[चज](?<v>[\u{948}य])/.matchingSemantics(.unicodeScalar)) { "न्च\($0.output.v)" }
-            .replacing(/\ (?<who>हजुर|तपाइ)(?<end>ले|लाइ|को)? (?:न|नै|मि) $/.matchingSemantics(.unicodeScalar)) { " \($0.output.who)\($0.output.end ?? "") नि " }
+        // the same patterns as in Python, letter for letter: a Swift pattern would take a consonant and its mark for one sign
+        let one = Self.nch.stringByReplacingMatches(in: String(out), range: NSRange(location: 0, length: String(out).utf16.count), withTemplate: "न्च$1")
+        return Self.ni.stringByReplacingMatches(in: one, range: NSRange(location: 0, length: one.utf16.count), withTemplate: " $1$2 नि ")
     }
 
     /// Which kind of answer to this turn that is, or nil when it's none that anyone here can place.
