@@ -34,10 +34,12 @@ freezes after the camera features. **The first goal is now everyday conversation
    `Camera` works towards the page's last wish one step at a time, `Audio` moves sound changes off the main thread, and
    `Microphone.listen` always comes back. Tests cover starts and stops that overlap. A simulator has no camera, so only a real
    iPhone can show that the freeze is gone.
-2. **Xcode 27**, on the branch `ios-27`: Apple wants the iOS 27 kit from April 2027. The app keeps running on iOS 26. Every screen
-   is checked on both before a build made that way goes out. It was also played on the folding iPhone Duo with iOS 27: usable, with
-   the tabs down the right side.
-3. **A new course in the mockup**, on that branch too. No change to the lessons in `App` or `Core` before the owner agrees to it.
+2. **Xcode 27.** Merged. Apple wants the iOS 27 kit from April 2027, and the app keeps running on iOS 26. Tests pass, and every
+   screen was looked at on iOS 26 (iPhone 17, a small one, very large text) and on iOS 27 (iPhone 18 Pro, very large text, and the
+   folding iPhone Duo, where the tabs sit down the right side). It also holds clearer voices, how each spoken line sounds, and a
+   slow replay. **Not uploaded yet:** the owner is asked first. Small thing left: with very large text and no camera, the title in
+   Rehearse is cut off.
+3. **A new course in the mockup**, at the owner's link. No change to the lessons in `App` or `Core` before the owner agrees to it.
    The taxi moves to a later course.
    - `design/mockup/course.js` is made by `node tools/course.mjs <folder>` from the course files (12 calls, researched, not
      checked by a native speaker). Never edit lines in it by hand.
