@@ -164,11 +164,13 @@ function classifyFresh(text) {
 // ---- every piece in the tree ----
 const DIRS = ["App", "Widget", "Shared", "Core", "design/call", "design/mockup", "design/scenes"];
 const TEXT = /\.(swift|js|mjs|json|html|css|txt|xcprivacy|metal|h)$/;
+// What the listening may hear from someone, and never says, teaches or shows. It has its own rules: design/meaning/PLAN.md
+const HEARD = /^Core\/(Sources\/NepaliCore\/(Meaning\.swift|Resources\/(meaning|ways)\.json)|Tests\/NepaliCoreTests\/(MeaningTests\.swift|Fixtures\/meaning\.json))$/;
 function tracked() {
   const r = spawnSync("git", ["-C", root, "ls-files", "-z", "--", ...DIRS],
     { encoding: "utf8", maxBuffer: 64 * 1024 * 1024 });
   if (r.error || r.status !== 0) throw new Error("git ls-files failed");
-  return r.stdout.split("\0").filter((f) => f && TEXT.test(f));
+  return r.stdout.split("\0").filter((f) => f && TEXT.test(f) && !HEARD.test(f));
 }
 
 // A part filled in at run time becomes {…}, so the line around it stays one piece.
@@ -324,7 +326,8 @@ export function markdown(r = report()) {
   lines.push("Every piece of Nepali writing in `App`, `Widget`, `Shared`, `Core`,",
     "`design/call`, `design/mockup` and `design/scenes` (tracked text files), counted where it stands:",
     "a line in a list and the same line on a screen are two pieces. A line put",
-    "together from parts keeps a `{…}` where a part is filled in at run time.", "");
+    "together from parts keeps a `{…}` where a part is filled in at run time. What the listening may",
+    "only hear (`Meaning.swift`, `meaning.json`, `ways.json`) isn't counted: the app never says or shows it.", "");
   lines.push("| Where it comes from | Pieces |", "| --- | ---: |",
     `| course list (\`course.json\`) | ${r.counts.course} |`,
     `| earlier lessons (\`content.json\`, \`things.json\`, \`answers.json\`) | ${r.counts.earlier} |`,

@@ -7,7 +7,7 @@ public final class Meaning: @unchecked Sendable { // NSRegularExpression may be 
     struct Rule { var kind: String, isSure: Bool, fits: NSRegularExpression }
     private struct File: Decodable { var small: String, ideas: [String: String], turns: [String: [[String]]] }
     public let kinds: [String: [String]]
-    /// Ways of answering that are known word for word, for each turn and kind. They're compared by sound, because the listening writes short words down wrongly at times.
+    /// Never shown and never said: nobody has checked them. Ways of answering that are known word for word, for each turn and kind. They're compared by sound, because the listening writes short words down wrongly at times.
     private let ways: [String: [String: [String]]]
     private let turns: [String: [Rule]], small: Set<String>, known: NSRegularExpression
 
@@ -70,7 +70,7 @@ public final class Meaning: @unchecked Sendable { // NSRegularExpression may be 
         let said = t.said
         if let k = kind(of: said, in: turn) { return .meant(k, said: said) }
         var known = more; for (k, w) in ways[turn] ?? [:] { for x in w { known[x] = k } }
-        if let best = Catching.rank(known.keys, in: t).first, best.perLetter <= Self.limit, best.line.unicodeScalars.count >= 9 || best.total <= t.silence { return .meant(known[best.line]!, said: best.line) }
+        if let best = Catching.rank(known.keys, in: t).first, best.perLetter <= Self.limit, best.line.unicodeScalars.count >= 9 || best.total <= t.silence { return .meant(known[best.line]!, said: said) }
         return said.isEmpty ? .nothing : .unplaced(said: said)
     }
     /// Tried on 924 spoken answers with 1 to 3: from 2 on hardly anything known is missed, and none of 1,140 answers that make no sense got through because of it.
