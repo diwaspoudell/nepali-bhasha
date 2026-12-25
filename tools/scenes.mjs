@@ -7,7 +7,7 @@ const V = { f: {}, m: {}, k: {}, s: {}, y: {}, p: {}, ear: {} }, miss = [], add 
 for (const s of scenes) { const r = s.who.voice; for (const t of s.turns) for (const k of [t.them, t.back]) if (k) add(r, C.T[k][0]); if (s.open) add(r, C.T[s.open[0]][0]); } add("f", C.T.namaste[0]);
 for (const t of [...Object.values(C.L).map(x => x[0]), ...hello]) for (const r of ["y", "p", "ear"]) add(r, t);
 if (miss.length) { console.log("missing:", miss.join(", ")); process.exitCode = 1; }
-fs.mkdirSync(out, { recursive: true }); fs.writeFileSync(out + "/voices.js", "// Computer-made voices, not checked by a native speaker.\nwindow.VOICES = " + JSON.stringify({ who, V, sure: N.sure, cup: N.cup }) + ";\n");
+fs.mkdirSync(out, { recursive: true }); fs.writeFileSync(out + "/voices.js", "// Computer-made voices, not checked by a native speaker.\nwindow.VOICES = " + JSON.stringify({ who, V, sure: N.sure }) + ";\n");
 for (const f of ["index.html", "play.css", "play.js", "stage.js", "scenes.js", "people-2.js", "people-3.js"]) if (fs.existsSync(new URL(f, D))) fs.copyFileSync(new URL(f, D), out + "/" + f); // the pictures of the first people are the mockup's own
 const pics = {}; for (const f of ["calls.js", "shots.js"]) for (const m of fs.readFileSync(new URL(f, M), "utf8").matchAll(/^FILMS\["([^"]+)"\]=.*$/gm)) pics[m[1]] = m[0]; fs.writeFileSync(out + "/people-1.js", "// Computer-made pictures. Nobody in them exists.\nwindow.FILMS=window.FILMS||{};\n" + ["f-rest", "f-ask", "f-glad", "f-tea", "v-tea"].map(n => pics[n]).join("\n") + "\n");
 fs.copyFileSync(new URL("design/call/call.css", R), out + "/call.css"); for (const f of ["film.js", "ear.js"]) fs.copyFileSync(new URL(f, M), out + "/" + f);

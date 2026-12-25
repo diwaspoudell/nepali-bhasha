@@ -478,5 +478,99 @@
   "w": 672,
   "h": 1120,
   "prompt": "A phone stands propped against a mug on a wooden kitchen table at home in the early evening, its dark screen catching a soft warm reflection, nothing shown on it. A chair pulled back, a folded sweater over it, a window with blue dusk light, a small lamp on. The feeling just before calling someone. Empty room, no people. The table and the phone in the middle of the picture, dark and quiet lower third. Cinematic film still, natural skin texture, documentary realism, soft window light from the left on the face, gentle warm colours, fine film grain. No readable text, no logos."
+ },
+ {
+  "out": "pictures/v-dine.jpg",
+  "seed": 31,
+  "w": 672,
+  "h": 800,
+  "prompt": "Keep the same woman, face, red tika, hair, clothes as the reference photo. A new moment in her home in the evening: she sits on the far side of a wooden table with a brass plate of rice, lentils and greens in front of the camera, a warm lamp, plain steel pots on a shelf behind her out of focus. A faint warm smile with lips closed, looking into the camera from across the table. Head and shoulders in the upper half of the picture. Cinematic film still, natural skin texture, documentary realism, soft light, fine film grain. No readable text, no logos.",
+  "refs": [
+   "pictures/v1.jpg"
+  ]
+ },
+ {
+  "out": "pictures/v-ill.jpg",
+  "seed": 32,
+  "w": 672,
+  "h": 800,
+  "prompt": "Keep the same woman, face, red tika, hair, clothes as the reference photo. A new moment in her home on a grey morning: she is unwell and sits on the same sofa wrapped in a thick brown woollen blanket, a pillow behind her, a steel cup on a small table beside her. Tired eyes, no smile, lips closed, looking into the camera. Head and shoulders in the upper half of the picture. Cinematic film still, natural skin texture, documentary realism, soft light, fine film grain. No readable text, no logos.",
+  "refs": [
+   "pictures/v1.jpg"
+  ]
+ },
+ {
+  "out": "pictures/n-rest.jpg",
+  "seed": 41,
+  "w": 672,
+  "h": 800,
+  "prompt": "A Nepali girl, about eight, round face, black hair in two short braids, wearing a yellow knitted sweater over a school shirt, sits cross-legged on a carpet in a modest living room in the afternoon, a phone held low in both hands in her lap, looking up into the camera with a curious small smile, lips closed. Head and shoulders in the upper half of the picture. Cinematic film still, natural skin texture, documentary realism, soft light, fine film grain. No readable text, no logos."
+ },
+ {
+  "out": "pictures/s-rest.jpg",
+  "seed": 42,
+  "w": 672,
+  "h": 800,
+  "prompt": "A Nepali shopkeeper, a woman of about 45, high cheekbones, black hair tied back, wearing a maroon fleece jacket over a cotton kurta, stands behind the wooden counter of a tiny neighbourhood grocery in Kathmandu in daylight, shelves of plain jars and sacks of rice and lentils behind her out of focus, glass jars of dark red pickle on the counter. She looks into the camera with a friendly face, lips closed. Head and shoulders in the upper half of the picture. Cinematic film still, natural skin texture, documentary realism, soft light, fine film grain. No readable text, no logos."
+ },
+ {
+  "out": "pictures/v-serve.jpg",
+  "refs": [
+   "pictures/v-dine.jpg"
+  ],
+  "seed": 35,
+  "w": 672,
+  "h": 800,
+  "prompt": "Keep the same woman, face, clothes, table, plate, food, lamp, shelf, light, camera and framing as the reference photo. She holds a steel ladle full of white rice level above the plate, offering more, with a gentle insistent smile, lips closed, eyes open and looking into the camera."
+ },
+ {
+  "out": "pictures/v-dine-glad.jpg",
+  "refs": [
+   "pictures/v-dine.jpg"
+  ],
+  "seed": 38,
+  "w": 672,
+  "h": 800,
+  "prompt": "Keep the same person, face, forehead mark, clothes, place, light, camera and framing as the reference photo. Only her face changes: a warm, pleased smile with her lips closed, cheeks lifted, eyes open and kind, looking into the camera."
+ },
+ {
+  "out": "pictures/v-ill-glad.jpg",
+  "refs": [
+   "pictures/v-ill.jpg"
+  ],
+  "seed": 39,
+  "w": 672,
+  "h": 800,
+  "prompt": "Keep the same person, face, forehead mark, clothes, place, light, camera and framing as the reference photo. Only her face changes: still tired, but touched and grateful, a small soft smile with lips closed, eyes open, looking into the camera."
+ },
+ {
+  "out": "pictures/n-glad.jpg",
+  "refs": [
+   "pictures/n-rest.jpg"
+  ],
+  "seed": 41,
+  "w": 672,
+  "h": 800,
+  "prompt": "Keep the same person, face, forehead mark, clothes, place, light, camera and framing as the reference photo. Only her face changes: a big amused smile, cheeks lifted, eyes bright and open, looking into the camera."
+ },
+ {
+  "out": "pictures/s-show.jpg",
+  "refs": [
+   "pictures/s-rest.jpg"
+  ],
+  "seed": 42,
+  "w": 672,
+  "h": 800,
+  "prompt": "Keep the same person, face, forehead mark, clothes, place, light, camera and framing as the reference photo. She holds up a small plain glass jar of dark red chilli pickle beside her shoulder in one hand, eyebrows slightly raised, a friendly questioning look, lips closed, eyes open and looking into the camera."
+ },
+ {
+  "out": "pictures/s-glad.jpg",
+  "refs": [
+   "pictures/s-rest.jpg"
+  ],
+  "seed": 43,
+  "w": 672,
+  "h": 800,
+  "prompt": "Keep the same person, face, forehead mark, clothes, place, light, camera and framing as the reference photo. Only her face changes: a surprised, delighted smile with her lips closed, cheeks lifted, eyes open and kind, looking into the camera."
  }
 ]

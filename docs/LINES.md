@@ -10,7 +10,7 @@ together from parts keeps a `{…}` where a part is filled in at run time.
 
 | Where it comes from | Pieces |
 | --- | ---: |
-| course list (`course.json`) | 4842 |
+| course list (`course.json`) | 4844 |
 | earlier lessons (`content.json`, `things.json`, `answers.json`) | 3273 |
 | neither | 1140 |
 

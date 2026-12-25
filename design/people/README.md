@@ -9,6 +9,9 @@ Computer-made pictures. **Nobody in them is real**, and the app says so in its c
 | `k-` + `rest ask glad serve lean` | The partner's mother, redrawn from `k1` |
 | `v` + `1 ask glad hello`, `f` + `1 ask glad` | The mother and the father on the family calls |
 | `v` + `tea window ear laugh`, `f` + `tea ear` | The same two in other moments of the day. The text on his newspaper was blurred by hand |
+| `v` + `dine serve dine-glad ill ill-glad` | The same mother at dinner, and unwell on the sofa (`design/scenes`) |
+| `n` + `rest glad` | The family's granddaughter, about eight, on the carpet with a phone |
+| `s` + `rest show glad` | The woman who keeps the corner shop |
 | `me-phone me-train me-kitchen` | The learner's side of a call: a table, a train, a stove. No face, so it can be anyone |
 | `house ride sky arrive table self` | Places, the passenger in the next seat, the camera page and the video page |
 | `intro clinic tea third` | Covers of scenes that can't be played yet |
@@ -29,6 +32,7 @@ Hugging Face, plus `torch diffusers transformers pillow opencv-python-headless<5
 4. `python 5-pack.py ../mockup/street-a.js a1=a-wait a-open a-away a-shrug a-lean a-call a-door` (same for `street-b`
    and `street-c`; `kitchen.js`: the five `k-`; `places.js`: `house ride sky arrive table self`; `calls.js`: `v1=v-rest v-ask v-glad v-hello f1=f-rest f-ask f-glad`; `shots.js`: `v-tea f-tea v-window v-ear f-ear v-laugh me-phone me-train me-kitchen`; `covers.js`:
    `intro=c-intro clinic=c-clinic tea=c-tea third=c-third`).
+   For the scenes: `5-pack.py ../scenes/people-2.js` with the five `v-`, and `../scenes/people-3.js` with the `n-`, the `s-` and `tea-near` (a close cut of `tea`: 290, 200 to 590, 800, made 640 wide).
    Each picture gets a strip below it with the mouth, the eyes and a depth map, which `film.js` puts back in place.
    `focus.json` says which part must stay in view.
 

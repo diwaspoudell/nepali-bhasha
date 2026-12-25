@@ -81,7 +81,7 @@ How much was read is in the last column. "Summary" means the abstract or a page 
 
 ## What's real in the mockup, and what is acted out
 
-- **Real**: the rules above, listening through the microphone (a simple comparison with computer voices on the page, much weaker than the app's Nepali model), answering
+- **Real**: the rules above, listening through the microphone (a simple comparison with computer voices on the page. It placed 76 of 76 lines from four computer voices it hadn't stored; no human voice has been tried, and the app's Nepali model is much stronger), answering
   silently, the learner's own word for her, the three speeds.
 - **Acted out**: the camera always looks at the same table and always finds the tea. Apple's model isn't there: the rules pick.
 - "See it as somebody else" is only in the mockup, to feel how the choice differs.
