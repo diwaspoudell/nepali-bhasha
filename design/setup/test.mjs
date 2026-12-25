@@ -15,3 +15,5 @@ for (const c of samples) {
   const goal = { ...S.blank(), ...w, date: D ? { ...D, on: new Date(now + (D.weeks != null ? D.weeks * 7 : ((D.month - 13 + 12) % 12) * 30 + 15) * 864e5).toISOString() } : null }; if (JSON.stringify(S.path(S.answers(a, now)).units) == JSON.stringify(S.path(S.answers({ ...goal, people: w.people || [] }, now)).units)) same++;
 }
 console.log(`stand-in: ${ok} of ${samples.length} conversations filled without a mistake, ${right} of ${fields} fields right, the same path in ${same}`); if (process.argv.includes("-v")) console.log(miss.join("\n"));
+const PEOPLE = { "My father-in-law": "partner's father", "my mother in law": "partner's mother", "My husbands mom": "partner's mother", "My brother-in-law": "sibling or cousin my age", "in-laws": "partner's mother, partner's father", "my dad": "my father", "My partner's father and my grandma": "partner's father, grandmother", "My uncle and aunt": "uncle, aunt", "my wife": "partner" };
+for (const [t, w] of Object.entries(PEOPLE)) { const g = S.understand(t, S.blank(), "people", now).a.people.map(p => p.who).join(", "); if (g != w) { console.log("WRONG", t, "->", g); process.exitCode = 1; } }

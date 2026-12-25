@@ -52,7 +52,8 @@ const meet = id => { if (T) { T.met.push(id); } };
 /* ---- sound: ready-made voices through one player, and the street and the kitchen made on the spot ---- */
 let VO = null, EARS = {}; const player = new Audio(); player.preload = "auto"; let turn = 0, talking = 0;
 const clip = (t, r) => { const v = VO && (VO[r]?.[t] || ["y", "d", "m", "p", "f"].map(k => VO[k]?.[t]).find(Boolean)); return v && "data:audio/mpeg;base64," + v; };
-new Promise((ok, no) => document.head.append(Object.assign(document.createElement("script"), { src: "voice.js", onload: () => ok(window.VOICE), onerror: no }))).then(v => { VO = v; for (const [t, a] of Object.entries(v.ear)) EARS[t] = a.map(EAR.open); }).catch(() => {});
+const bring = src => new Promise((ok, no) => document.head.append(Object.assign(document.createElement("script"), { src, onload: ok, onerror: no })));
+Promise.all([bring("voice.js"), bring("voice-family.js").catch(() => {})]).then(() => { const v = window.VOICE; for (const [r, x] of Object.entries(window.VOICE_FAMILY || {})) v[r] = { ...v[r], ...x }; VO = v; for (const [t, a] of Object.entries(v.ear)) EARS[t] = a.map(EAR.open); }).catch(() => {});
 let ac, amb; // a tap lets an iPhone play sound afterwards
 addEventListener("pointerup", () => { try { ac ||= new (window.AudioContext || window.webkitAudioContext)(); ac.resume(); if (amb && !amb.on) ambience(amb.k); } catch {} if (!VO) { player.src = "data:audio/wav;base64," + btoa("RIFF\xb4\0\0\0WAVEfmt \x10\0\0\0\x01\0\x01\0\x40\x1f\0\0\x40\x1f\0\0\x01\0\x08\0data\x90\0\0\0" + "\x80".repeat(144)); player.play().catch(() => {}); } }, { capture: true });
 async function speak(t, r = "y", o = {}) {
