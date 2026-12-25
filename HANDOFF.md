@@ -99,12 +99,14 @@ freezes after the camera features. **The first goal is now everyday conversation
      | 200 in quiet | 179 right | 200 right |
      | The same 200 with three voices behind | 84 right | 192 right |
      | The same, and the right line isn't one of the ten | 92 wrong lines taken | 0 taken |
-     | 60 bits of everyday talk | 24 right | 56 right |
+     | 60 bits of everyday talk | 24 right | 55 right |
      | 400 others, not used to set the limits, quiet and with voices behind | not run | 400 and 390 right, 0 and 3 wrong lines taken |
      | 101 lines of the course by computer voices, all 133 to choose from | not run | 92 right. The misses are mostly single short words |
 
      The phrases come from a public collection that the model may have learned from. The everyday talk doesn't. Nobody here is a
      beginner or has an English accent.
+   - A hiss or a hum can pass for a short word, so a word of up to eight letters also has to be likelier than nobody speaking. A steady tone still gets through at times.
+   - On a simulator: 21 of 21 of the first call's recordings right through the iPhone's own audio code. The simulator is far too slow to say anything about speed.
    - **What it remembers.** `Practice` in `Family`: each line that comes through, keeps being missed, or rests. Noise and doubt count
      against nobody. A line missed in three sittings running rests, because it may be the ear and not the learner.
    - **What comes next.** `Plan` lists the steps the course allows, in the course's own order. Apple's model picks one of them

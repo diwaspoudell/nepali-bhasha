@@ -24,6 +24,10 @@ import Testing
             #expect(Catching.judge(t, wanted: "थाहा छैन।", among: ["सन्चै हुनुहुन्छ?"]) == .nothing)
         }
     }
+    @Test func whenNobodySpeaksNothingIsHeard() {
+        // the model leans to silence and isn't sure: a short line would be cheap by itself
+        let n = 257, t = Catching.Trace(logs: (0..<50 * n).map { $0 % n == n - 1 ? -0.1 : -8 }); #expect(Catching.judge(t, wanted: "हजुर", among: ["ए"]) == .nothing)
+    }
     @Test func everyLineOfTheCourseCanBeScored() {
         let c = Course.shared, p = Catching.Pieces.shared; #expect(p.all.count == 256)
         for l in c.units.flatMap({ $0.say + $0.hear + $0.call + $0.again }) where !l.ne.contains("{") { let k = p.parts(of: l.ne); #expect(k.letters > 0 && !k.parts.contains { $0.piece == Catching.Pieces.anything }, "\(l.ne)") }

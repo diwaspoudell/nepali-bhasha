@@ -55,6 +55,8 @@ public enum Catching {
             let rows = (0..<logs.count / pieces).map { logs[$0 * pieces..<($0 + 1) * pieces] }
             self.logs = logs; self.pieces = pieces; best = rows.map { $0.max()! }; loudest = rows.map { $0.dropLast().max()! }
         }
+        /// What it costs to say that nobody spoke.
+        var silence: Double { best.indices.reduce(0) { $0 + Double(best[$1] - logs[$1 * pieces + pieces - 1]) } }
         /// Next to the likeliest piece of that moment, which counts as 1.
         func at(_ t: Int, _ piece: Int) -> Double { exp(Double((piece == Pieces.anything ? loudest[t] : logs[t * pieces + piece]) - best[t])) }
     }
@@ -135,6 +137,8 @@ public enum Catching {
     public static func judge(_ t: Trace, wanted: String, among lines: some Sequence<String>) -> Ear.Heard {
         let r = rank(Set(lines).union([wanted]), in: t), mine = r.first { $0.line == wanted }
         guard let best = r.first else { return .nothing }
+        // a hiss or a hum can pass for a short word, so a short one has to be likelier than nobody speaking
+        if best.line.unicodeScalars.count < 9, best.total > t.silence { return .nothing }
         // two lines can sound the same, or nearly: then it was the one asked for
         if let mine, mine.perLetter <= limit, mine.total - best.total < 0.5 { return .right }
         return best.perLetter <= limitForOthers && best.line != wanted ? .other(best.line, clearly: (mine?.perLetter ?? .infinity) > limit) : .nothing
