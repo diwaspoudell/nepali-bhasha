@@ -24,6 +24,8 @@ for (const k of ["silent", "noisy"]) { const r = story[k].r; is(k + " holds noth
 is("on mute nothing counts as spoken aloud", Object.keys(G.CAN).some(id => G.level(story.muted.r, id) > 2), false); is("a quick learner has met every scene", new Set(story.quick.log.map(x => x.id)).size, C.list.length); is("and does everything alone in the end", Object.keys(G.CAN).filter(id => G.level(story.quick.r, id) < 3 && id != "past" && id != "day"), []);
 is("someone who struggles never gets shut out", story.struggling.log.every(x => x.options > 0), true); is("the first three scenes differ between a beginner and a quick learner", story.beginner.log.slice(0, 3).map(x => x.id).join() == story.quick.log.slice(0, 3).map(x => x.id).join(), false);
 
+for (const k of ["silent", "noisy"]) is(k + " isn't called a beginner", story[k].kind, "unheard");
+
 // speed: how much is new, and it can change in the middle without losing anything
 { const at = s => { const [r] = first(P.quick); r.speed = s; return G.next(r, C.list)[0]; }; is("faster means more new lines at once", [at("relaxed").fresh, at("steady").fresh, at("fast").fresh].every((x, i, a) => !i || x >= a[i - 1]), true); is("and another scene", new Set([at("relaxed").id, at("steady").id, at("fast").id]).size > 1, true); if (v) console.log("speeds", at("relaxed"), at("steady"), at("fast"));
   const [r] = first(P.quick); play(P.quick, r, 3); const before = JSON.stringify(r.l); r.speed = "relaxed"; G.next(r, C.list); is("changing speed forgets nothing", JSON.stringify(r.l), before); const log = play(P.quick, r, 12, i => i < 6 ? "relaxed" : "fast"); for (const x of log) if (x.fresh > x.max && !x.over) no("more new than the speed allows", x); }

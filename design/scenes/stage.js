@@ -57,7 +57,7 @@ const STAGE = (() => {
   // The first visit gets harder until it's clear where someone stands. Following and speaking are watched apart
   const climb = () => ({ lost: 0, mute: 0, still: 0 });
   const step = (c, what) => { c.still = what == "silent" ? c.still + 1 : 0; if (what == "lost") c.lost++; else if (["alone", "second", "built", "meant", "helped"].includes(what)) c.lost = 0; if (what == "alone" || what == "second" || what == "built") c.mute = 0; else if (what != "silent" && what != "unsure") c.mute++; return { stop: c.lost > 1, listenOnly: c.mute > 1, ask: c.still > 1 }; }; // ask: would they rather answer without talking?
-  const kind = r => { const ids = ["hello", "well", "ate", "day", "past"], f = ids.filter(i => follows(r, i)).length, s = ids.filter(i => level(r, i) > 2).length; return ids.some(i => quiet(r, i)) ? "quiet" : f < 2 ? "start" : s >= 4 ? "quick" : f - s > 1 ? "listener" : "some"; }; // only picks the sentence on the screen, never the scene
+  const kind = r => { const ids = ["hello", "well", "ate", "day", "past"], f = ids.filter(i => follows(r, i)).length, s = ids.filter(i => level(r, i) > 2).length; return Object.values(r.l).every(x => !x.heard && !x.said && !x.lost) ? "unheard" : ids.some(i => quiet(r, i)) ? "quiet" : f < 2 ? "start" : s >= 4 ? "quick" : f - s > 1 ? "listener" : "some"; }; // only picks the sentence on the screen, never the scene
   return { CAN, SPEED, home, blank, note, at, level, follows, quiet, fading, help, fresh, next, ears, mouth, done, climb, step, kind };
 })();
 if (typeof module != "undefined" && module) module.exports = STAGE;
