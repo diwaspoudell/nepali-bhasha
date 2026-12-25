@@ -34,7 +34,7 @@ public struct Practice: Codable, Equatable, Sendable {
     }
 
     /// Sittings until a line returns, by strength.
-    static let gaps = [0, 1, 1, 2, 4, 8, 16, 32]
+    static let gaps = [0, 9, 9, 9, 9, 9, 9, 9]
     /// Asked for more often than this in one sitting, a line only annoys.
     public static let asks = 4
 
