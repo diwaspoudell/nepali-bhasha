@@ -50,6 +50,15 @@ freezes after the camera features. **The first goal is now everyday conversation
      Only call 1 plays. `node ci/family.mjs some 375 667 x 40` plays it from first open and takes pictures.
    - Still open: pictures of the relatives on the call, and voices for the new lines, once those lines are final.
 
+4. **Moments (owner, 25 December).** Learning should stick like TikTok and fit a small break: the family calls cut
+   into short moments you swipe through. In the mockup (`moments` view in `family.js`): a returning learner opens
+   straight into a relative talking, one exchange per moment, swipe up (or tap, or arrow keys) for the next, stop
+   any time and it resumes at the same moment (`S.moments`). The difference from TikTok: the learner answers every
+   moment, because recall is what makes a line stay. New lines are taught inside their moment; later rounds show
+   less help. Not yet in the app, and the widget entry is only described in the mockup note. Checked with a stub
+   harness (returning learner opens in moments, three moments answered, resume index saved) and
+   `node design/setup/test.mjs`; not yet looked at in a browser.
+
 The small Nepali model (branch `small-model`) waits until the new course is agreed.
 
 - `App/Scenes/Play.swift` is the `Stage` that `Taxi`, `Dinner` and `Seat` in `Core` drive. `Night.swift` runs one evening.

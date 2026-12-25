@@ -2,7 +2,7 @@
 // app.js hands over its tools (K). Lines, units and questions come from course.js; which path, from setup.js.
 window.FAMILY = K => {
 const { V, VIEWS, I, ne, esc, ear, open, toast, save, wait, make, choose, tap, pickOne, says, cap, speak, Pic, today, when, plural, list, FAST, fx } = K, $ = s => document.querySelector(s), S = () => K.S, first = (...a) => a.find(x => x != null);
-Object.assign(VIEWS, { welcome: "First open", talk: "Tell it what you want", taps: "The same, by tapping", got: "Here's what I understood", path: "Your path", call: "The first call", did: "After a step" });
+Object.assign(VIEWS, { welcome: "First open", talk: "Tell it what you want", taps: "The same, by tapping", got: "Here's what I understood", path: "Your path", call: "The first call", moments: "Moments (swipe)", did: "After a step" });
 Object.assign(NOTES, {
   welcome: "The app opens here, once. Whoever taps “Just start” gets the everyday family path.",
   talk: "Typed or spoken. Apple's model on the iPhone listens and fills in who, how, what about, by when and what you know. It never writes Nepali and never picks a lesson: fixed rules in the app order the path. Nothing leaves the iPhone. Here a simple word matcher stands in for the model.",
@@ -10,6 +10,7 @@ Object.assign(NOTES, {
   got: "Shown before anything is taught. Every line can be corrected, now or later.",
   path: "The first four calls are the same for everyone. After that your answers set the order, and changing them moves only what you haven't started. The camera joins in at “Look at this”.",
   call: "You can say each line, and the iPhone listens, or build it. The mouth follows the recording. The lines come from the course and haven't been checked by a Nepali speaker yet.",
+  moments: "The sticky shape: opening the app lands here, mid-moment, with a relative already talking. One exchange per moment, swipe up for the next, stop any time and it resumes at the same moment. On a real iPhone the widget shows who is waiting and opens straight into this. You answer every moment; watching alone teaches nothing.",
   did: "One screen, one next step. What slipped comes back first on the next day.", words: "Every line you've met in the calls." });
 const P = () => S().setup ||= SETUP.blank(), plan = () => SETUP.path(SETUP.answers(P())), unit = n => COURSE.units.find(u => u.n == n), prog = n => ((S().prog ||= {})[n] ||= { step: 0, lines: {}, tries: 0 });
 const cur = () => plan().units.find(n => !prog(n).passed), READY = [1]; // which units can be played here
@@ -71,7 +72,7 @@ V.got = () => { const a = P(), miss = SETUP.NOT_READY[a.purpose]; return `<div c
 const WHY = (u, p) => { const a = P(), k = Object.keys(SETUP.TOPICS).find(x => SETUP.TOPICS[x] == u); return { core: "", want: `You asked for ${WANT[k]}`, date: `Before ${a.date ? DATE(a.date).replace(/ (?:in|around) .*/, "") : "the day"}`, visits: "Because you meet face to face", young: `Because you talk to ${a.people[0] ? label(a.people[0]) : "a child"}`, last: "Everything together", next: "" }[p.why[u]]; };
 const stepName = i => i == COURSE.steps.length - 1 ? "Without help" : COURSE.steps[i]?.step, /* the course calls it the cold call, which sounds like a sales call */ STEPS = COURSE.steps.length, due = n => { const g = prog(n); return g.step >= STEPS - 1 && !g.passed; };
 const card = () => { const n = cur(), u = unit(n), g = n && prog(n); if (!n) return ""; if (!READY.includes(n)) return `<div class="plain"><b>Next: ${esc(u.title)}</b><p>This call isn't in the mockup yet. Call 1 is, and you can take it again.</p><button class="big gh" data-f="replay">Take call 1 again</button></div>`;
-  const cold = due(n), wait = cold && g.cold > today(), who = word(); return `<button class="nextcall" data-f="${wait ? "skip" : "play"}"><span class="face"><canvas data-photo="${face()}"></canvas></span><span class="tx"><small>${g.step || g.cold ? `Call ${n}, step ${Math.min(STEPS, g.step + 1)} of ${STEPS}` : "Call 1 of 12"}</small><b>${cold ? wait ? `${who ? ne(who.ne) : "They"} will call ${when(g.cold)}` : `${who ? ne(who.ne) : "Someone"} is calling` : esc(u.title)}</b><small>${cold ? wait ? "Nothing to do until then." : "No help this time. Answer when you're ready." : g.step ? stepName(g.step) : esc(u.can)}</small></span></button>${wait ? `<button class="sec sm mut" data-f="skip">Skip to that day (mockup only)</button><button class="sec sm" data-f="replay">Practise it again now</button>` : `<button class="big white" data-f="play">${cold ? "Answer" : g.step ? "Carry on" : "Start"}</button>${g.step && g.on == today() ? `<button class="sec sm mut" data-f="day">Come back tomorrow (mockup only)</button>` : ""}`}`; };
+  const cold = due(n), wait = cold && g.cold > today(), who = word(); return `<button class="nextcall" data-f="${wait ? "skip" : "play"}"><span class="face"><canvas data-photo="${face()}"></canvas></span><span class="tx"><small>${g.step || g.cold ? `Call ${n}, step ${Math.min(STEPS, g.step + 1)} of ${STEPS}` : "Call 1 of 12"}</small><b>${cold ? wait ? `${who ? ne(who.ne) : "They"} will call ${when(g.cold)}` : `${who ? ne(who.ne) : "Someone"} is calling` : esc(u.title)}</b><small>${cold ? wait ? "Nothing to do until then." : "No help this time. Answer when you're ready." : g.step ? stepName(g.step) : esc(u.can)}</small></span></button>${wait ? `<button class="sec sm mut" data-f="skip">Skip to that day (mockup only)</button><button class="sec sm" data-f="replay">Practise it again now</button>` : `<button class="big white" data-f="play">${cold ? "Answer" : g.step ? "Carry on" : "Start"}</button><button class="sec" data-f="moments">Moments instead: one exchange at a time, swipe up</button>${g.step && g.on == today() ? `<button class="sec sm mut" data-f="day">Come back tomorrow (mockup only)</button>` : ""}`}`; };
 const face = () => cast() + "-glad";
 V.path = () => { const a = P(), p = plan(), done = p.units.filter(n => prog(n).passed).length, row = n => { const u = unit(n), g = prog(n), at = n == cur(), why = WHY(n, p); return `<li class="${g.passed ? "done" : at ? "at" : ""}"><i></i><div><b>${esc(u.title)}</b>${why ? `<span class="why">${esc(why)}</span>` : ""}${n == 6 ? `<span class="mut sm">Your camera joins in here</span>` : ""}</div>${g.passed ? '<span class="sm">Yours</span>' : ""}</li>${n == p.dinner ? `<li class="visit"><i></i><div><b>Dinner with ${alone ? "a" : "the"} family</b><span class="mut sm">A visit, once you've talked about food</span></div></li>` : ""}`; };
   const own = p.units.slice(4), made = a.people.length || a.wants?.length || a.date, about = a.wants?.length ? `, about ${list(a.wants.map(w => WANT[w]))}` : "", alone = !a.people.length && a.purpose && !["family", "friends"].includes(a.purpose); // nobody to talk to yet, so nothing here may say "your family"
@@ -111,6 +112,27 @@ async function converse(A, u, lines, o = {}) {
 const goal = u => `Your goal: ${u.can.replace(/^I can /, "").replace(/\.$/, "")}.`;
 async function retry(A, u) { const w = T.slip || T.said.find(x => x[2] == 1 && !x[3])?.[1]; if (!w) return; cap(null); Pic.pose("rest"); const r = await A(make(target(u, w, { cue: `“${fill(w).en}”` }), { hint: "One line to try again.", alts: [] })); mark(u, w, r.g); }
 const pieces = u => { const seen = new Set(), P0 = u.call.flatMap(l => parts(l)).filter(p => { const k = p.ne.replace(/ ?\{elder\}/, ""); return !seen.has(k) && seen.add(k); }); return P0.sort((a, b) => (a.who == "me") - (b.who == "me")).slice(0, 5); };
+/* ---- moments: the call cut into short exchanges you swipe through ---- */
+V.moments = () => film("call", `<div class="where"><button class="ic" data-go="path" aria-label="Leave">${I.x}</button><div><p><b>${label()}</b></p><p class="sm mut">One moment at a time. Stop any time.</p></div><p class="sm" id="hud"></p></div><div class="low"><div id="cap" aria-live="polite">${K.capHTML()}</div><div id="ui" class="panel"></div></div>`, "calls moments");
+const queue = u => { const M = []; let them = null; for (const round of [u.call, u.again]) for (const l of round) { if (l.who != "me") { them = l; continue; } for (const part of parts(l)) { M.push({ them, me: part, again: round == u.again }); them = null; } } return M; };
+async function runMoments(A) {
+  const u = unit(1); T = { unit: 1, step: 0, said: [], got: 0, of: 0 }; Pic.to("call", { pose: "rest", who: cast() }, 1); K.hudText(who());
+  if (S().callword == null) { S().callword = await A(K.term("call")); save(); K.draw(); }
+  const M = queue(u), at = S().moments ||= { i: 0, round: 0 };
+  while (true) {
+    const m = M[at.i % M.length], id = idOf(u, m.me.ne.replace(/ ?\{elder\}/, "")), met = id && prog(1).lines[id];
+    if (m.them) await them(A, m.them, { bare: at.round > 0 });
+    if (!met && !at.round) { const x = u.say.find(y => y.id == id) || m.me; await teach(A, u, [x], ""); }
+    else { const r = await A(make(target(u, m.me, { cue: at.round ? "Your turn" : `“${cap1(m.me.en)}”` }), { alts: [] })); mark(u, m.me, r.g); }
+    Pic.pose("glad"); at.i++; if (at.i % M.length == 0) at.round++; save();
+    await A(tap("Swipe up for the next moment", { hint: "That is one moment. A small break can end here; the next one waits where you left it." }));
+    cap(null); Pic.pose("rest"); await A(wait(250));
+  }
+}
+let swipeY = null;
+document.addEventListener("touchstart", e => { swipeY = e.touches[0].clientY; }, { passive: true });
+document.addEventListener("touchend", e => { if (swipeY != null && swipeY - e.changedTouches[0].clientY > 60) document.querySelector('#screen [data-a="tap"]')?.click(); swipeY = null; }, { passive: true });
+document.addEventListener("keydown", e => { if (e.key == "ArrowDown" || e.key == "ArrowUp") document.querySelector('#screen [data-a="tap"]')?.click(); });
 const FLOW = [
   async (A, u) => { // hear the call
     if (S().callword == null) { S().callword = await A(K.term("call")); save(); K.draw(); }
@@ -142,14 +164,14 @@ V.did = () => { T ||= { unit: 1, step: 0, said: [], got: 0, of: 0 }; const u = u
 /* ---- taps ---- */
 const DO = { begin: () => { log = null; page = 0; S().setup = null; K.go("talk"); }, just: () => { S().setup = SETUP.blank(); S().setup.just = 1; log = null; save(); K.go("path"); }, chip: b => answer(b.textContent), again: () => { log = null; page = 0; K.go(P().just ? "path" : "talk"); }, prev: () => page ? (page--, K.draw()) : K.go("welcome"), nextpage: () => { const k = PAGES[page]; if (k == "wants" && !P().wants) P().wants = null; if (++page < PAGES.length) K.draw(); else { page = 0; K.go("got"); } save(); },
   set: b => { set(b.dataset.k, b.dataset.v); redraw(b); }, age: b => { P().people[+b.dataset.k].age = b.dataset.v; save(); redraw(b); }, month: b => { P().date.on = b.dataset.v; save(); redraw(b); }, edit: b => edit(b.dataset.k), done: () => { $("#sheet").hidden = true; K.draw(); }, forget: () => { P().words = ""; save(); K.draw(); }, make: () => { P().just = 0; P().made = 1; save(); K.go("path"); },
-  play: () => { T = null; K.go("call"); }, replay: () => { T = { unit: 1, step: 3, again: 1 }; K.go("call"); }, day: () => { S().skip++; save(); K.draw(); }, skip: () => { const g = prog(cur()); S().skip += Math.max(1, g.cold - today()); save(); K.draw(); }, showcue: () => K.showCue() };
+  play: () => { T = null; K.go("call"); }, moments: () => { T = null; K.go("moments"); }, replay: () => { T = { unit: 1, step: 3, again: 1 }; K.go("call"); }, day: () => { S().skip++; save(); K.draw(); }, skip: () => { const g = prog(cur()); S().skip += Math.max(1, g.cold - today()); save(); K.draw(); }, showcue: () => K.showCue() };
 const edit = k => { open(`<h2 style="font-size:22px">${ASKS(k)}</h2>${NOTE[k] ? `<p class="mut">${NOTE[k]}</p>` : ""}${field(k)}<button class="big" data-f="done" style="margin-top:18px">Done</button>`); $("#sheet").dataset.k = k; }, redraw = b => { const inSheet = b.closest("#sheet"); if (inSheet) { const y = $("#sheet>div").scrollTop; edit($("#sheet").dataset.k); $("#sheet>div").scrollTop = y; } else { const y = $(".grow").scrollTop; K.draw(); $(".grow").scrollTop = y; } };
 document.addEventListener("click", e => { const b = e.target.closest("[data-f]"); if (b) DO[b.dataset.f]?.(b); });
 document.addEventListener("submit", e => { if (e.target.id == "sayform") { e.preventDefault(); answer($("#sayin").value); } });
 return {
-  first: () => S().setup?.made || S().setup?.just ? "path" : "welcome",
-  enter(v) { if (v == "talk" && !log) V.talk(); if (v == "call") { const g = prog(cur() || 1); T = { unit: T?.again && !T.done ? T.unit : cur() || 1, step: T?.again && !T.done ? T.step : Math.min(STEPS - 1, g.step), again: T?.again && !T.done, said: [], got: 0, of: 0 }; if (!READY.includes(T.unit)) T.unit = 1; }},
-  flow: v => v == "call" ? run : v == "welcome" ? async () => Pic.to("welcome", {}, 1) : null, ambience: v => null, get T() { return T; }, who: voice, cast, label, sets: () => SETUP.answers(P()),
+  first: () => S().setup?.made || S().setup?.just ? "moments" : "welcome",
+  enter(v) { if (v == "talk" && !log) V.talk(); if (v == "moments") T = { unit: 1, step: 0, said: [], got: 0, of: 0 }; if (v == "call") { const g = prog(cur() || 1); T = { unit: T?.again && !T.done ? T.unit : cur() || 1, step: T?.again && !T.done ? T.step : Math.min(STEPS - 1, g.step), again: T?.again && !T.done, said: [], got: 0, of: 0 }; if (!READY.includes(T.unit)) T.unit = 1; }},
+  flow: v => v == "call" ? run : v == "moments" ? runMoments : v == "welcome" ? async () => Pic.to("welcome", {}, 1) : null, ambience: v => null, get T() { return T; }, who: voice, cast, label, sets: () => SETUP.answers(P()),
   data: { LABEL, WANT, KNOWS, PURPOSE, SWAP, MALE, SHE, HIS, chips, vague, kinOf, askWord, FLOW, READY, start: (unit, step) => (T = { unit, step, said: [], got: 0, of: 0 }) } // what tools/export.mjs hands to the iPhone app
 };
 };
