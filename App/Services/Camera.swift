@@ -104,7 +104,7 @@ final class CameraRig: NSObject, CameraWork, AVCaptureFileOutputRecordingDelegat
     }
     func open(_ u: CameraUse, onFrame: (@Sendable (CVPixelBuffer) -> Void)?) async throws(CameraTrouble) {
         let sound = u == .film && AVCaptureDevice.authorizationStatus(for: .audio) == .authorized
-        if sound { await Audio.run { Audio.use(.playAndRecord, options: [.defaultToSpeaker, .allowBluetoothHFP]) } }
+        if sound { _ = await Audio.run { Audio.use(.playAndRecord, options: [.defaultToSpeaker, .allowBluetoothHFP]) } }
         let r: Result<Void, CameraTrouble> = await withCheckedContinuation { c in queue.async { c.resume(returning: self.begin(u, sound: sound, onFrame)) } }
         try r.get()
     }
