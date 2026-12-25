@@ -8,12 +8,12 @@ Keep this true at every push. Who, what, which branch, the very next step.
 
 | Who | What | Branch | Next step |
 | --- | --- | --- | --- |
-| Claude | The setup questions and the path as native screens | `new-start`, tried out on `course-core` | All tests pass on an iOS 26 simulator, and every page was looked at in normal and very large text (`App/Views/AboutYou.swift`, `go("new-...")`). In the test pictures the last question can still show the one before it: the slow simulator skips the page in between, and answering moves on properly. Still to see: a small iPhone, answers being tapped, and Apple's model, which no simulator on GitHub has. Nothing leads to these pages yet: they come after the first visit |
+| Claude | The setup questions as native screens | `scenes-app` | They come after the first visit (`App/Views/AboutYou.swift`). The page with twelve calls is gone. Still to see: answers being tapped, and Apple's model, which no simulator on GitHub has |
 | Claude | **The scenes go into the app, in place of the old lessons.** The owner agreed to them on 25 December: the shape of a lesson is settled. A yes to the upload is still missing, and so is one to any Nepali line that isn't in the course | `scenes-app`, from `new-start` | The rules are in `Core` (`Standing.swift`, `Situations.swift`), and `StandingTests` plays 40 invented learners through both versions step for step (`tools/plays.mjs`). Next: the screens, the first visit first |
 | Claude | Dropped: the family call as the shape of a lesson. Nothing is deleted | `family-call-app` | The scenes take its place. Its sound, its film and its silent answers go into them |
-| Claude | The Nepali listening model. See 7 below | `new-start`, from `listening-model` | Reviewed and merged on 25 December. 23 app tests pass with it on iOS 26. Its study plan is in the code and on hold. Later work on the listening starts from `new-start` |
-| Amuse | Jobs | A branch per job, `amuse/<job>` | Job 001 (`tools/check.mjs`) is reviewed and merged. **All open work, ours and Amuse's, now starts and ends on the board in the owner's private place for both agents.** This table only says what is being touched here |
-| Amuse | Jobs that are done | | 002, more invented setup conversations and a better word matcher: reviewed by Claude on 25 December and merged. Its numbers came out the same when run again. Repaired in review: "fluent in Hindi" counted as knowing some Nepali, and Tihar and Teej were weeks too late, because they move every year |
+| Claude | The Nepali listening model | in `new-start` | Done. It listens in the scenes. See below |
+| Amuse | Jobs that are going on | `amuse/<job>` | 006 the listening with an accent (tools pushed, no report yet), 009 how the lines are really said at home, 011 how good a scene made on the phone would be. **All open work, ours and Amuse's, starts and ends on the board in the owner's private place for both agents** |
+| Amuse | Jobs that are done | | 001 one check command, 002 more setup conversations, 003 private by default, 004 many learners on the call, 005 every Nepali line written down, 007 and 008 the plan for lessons 13 to 24 (topics agreed by the owner), 012 a hundred requests to test with (`design/scenes/requests.json`): all reviewed by Claude and merged on 25 December |
 
 ## What this is
 
