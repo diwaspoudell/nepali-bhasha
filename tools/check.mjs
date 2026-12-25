@@ -99,6 +99,7 @@ function lines() {
 const checks = [
   ["setup", testWithLine("design/setup/test.mjs", "0 differ from path.py")],
   ["scenes", testWithLine("design/scenes/test.mjs", "every rule holds")],
+  ["requests", testWithLine("design/scenes/requests.test.mjs", "100 requests")],
   ["moments", testWithLine("design/moments/test.mjs", "0 broken rules")],
   ["syntax", syntax],
   ["json", json],
