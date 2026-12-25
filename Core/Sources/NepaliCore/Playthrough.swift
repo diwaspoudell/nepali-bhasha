@@ -23,7 +23,9 @@ public struct Moment: Equatable, Sendable {
     public var wanted: [String], names: [String: String]
     /// Words to put an answer together from when they can't talk: the letters, and how they sound.
     public var tiles: [[String]]
-    public init(page: Page, tip: Spoken? = nil, out: String? = nil, wanted: [String], names: [String: String], tiles: [[String]]) { self.page = page; self.tip = tip; self.out = out; self.wanted = wanted; self.names = names; self.tiles = tiles }
+    /// Where Meaning keeps the kinds of answer that make sense here, and which of them each line is that only this learner says.
+    public var turn: String, own: [String: String]
+    public init(page: Page, tip: Spoken? = nil, out: String? = nil, wanted: [String], names: [String: String], tiles: [[String]], turn: String = "", own: [String: String] = [:]) { self.page = page; self.tip = tip; self.out = out; self.wanted = wanted; self.names = names; self.tiles = tiles; self.turn = turn; self.own = own }
 
     /// What was put together: a line's name, or nil when it's none.
     public func reads(_ words: [String]) -> String? {
@@ -32,23 +34,21 @@ public struct Moment: Equatable, Sendable {
     }
 }
 public extension Moment {
-    /// What the listening made of it. It has to be clearly another line before anyone is told that they said another one.
-    func caught(_ h: Ear.Heard) -> Caught {
-        switch h {
-        case .right: .line(names[wanted[0]]!, isBuilt: false)
-        case .other(let l, clearly: true): names[l].map { .line($0, isBuilt: false) } ?? .other
-        case .other, .nothing: .unclear
-        }
+    /// What the listening made of it, in whatever words they said it.
+    func caught(_ t: Catching.Trace, by m: Meaning = .shared) -> Caught {
+        switch m.heard(t, in: turn, more: own) { case .meant(let k, let s): .meant(k, said: s); case .unplaced(let s): .unplaced(said: s); case .nothing: .nothing }
     }
 }
 /// What reached them of an answer.
 public enum Caught: Equatable, Sendable {
-    /// A line of the course, said or put together silently.
+    /// Said in their own words: which kind of answer it was, and what the listening wrote down.
+    case meant(String, said: String)
+    /// Something was said, and we can't place it. That's on us, and it goes on all the same.
+    case unplaced(said: String)
+    /// A line of the course, put together silently, or said in a test.
     case line(String, isBuilt: Bool)
-    /// Words that make no line of the course.
+    /// Words put together silently that make no line of the course.
     case other
-    /// Something was said, and nobody can tell what. Nobody is blamed for it.
-    case unclear
     case nothing
     /// They took the other thing.
     case out
@@ -84,6 +84,8 @@ public enum Caught: Equatable, Sendable {
     /// What the camera found.
     private var thing: Sight?
     private var climb: Climb?, hasOffered = false
+    /// Their answer already settles what the next turn was going to ask.
+    private var skips = false
     private var me: Standing { family.standing }
 
     public init(_ f: Family, stage: any SceneStage, content: Situations = .shared, course: Course = .shared) { family = f; self.stage = stage; c = content; self.course = course; scene = content.first }
@@ -105,13 +107,13 @@ public enum Caught: Equatable, Sendable {
     }
     /// The recording of a line as this learner says it here.
     public func sound(of id: String) -> String { mine(id).sound }
-    private func moment(_ want: [String], _ p: Page, tip: Spoken?, out: String?) -> Moment {
-        var names: [String: String] = [:]
+    private func moment(_ want: [String], _ p: Page, tip: Spoken?, out: String?, turn: String) -> Moment {
+        var names: [String: String] = [:]; let main = Meaning.shared.kinds[turn]?.first(where: { k in Meaning.shared.kind(of: c.lines[want[0]]!.ne, in: turn) == k }), own = Dictionary(uniqueKeysWithValues: main.map { k in want.map { (mine($0).sound, k) } } ?? [])
         for id in c.lines.keys { let m = mine(id); names[m.ne] = id; if m.id == "namaste" { names[c.lines[id]!.ne] = id } }
         let sounds = Dictionary(c.lines.values.flatMap { Item.words($0.ne, $0.ro) }.map { ($0[0], $0) }, uniquingKeysWith: { a, _ in a })
         let need = want.flatMap { let m = mine($0); return Item.words(m.ne, m.ro) }.reduce(into: [[String]]()) { a, x in if !a.contains(where: { $0[0] == x[0] }) { a.append(x) } }
         let more = ["खाएँ", "सन्चै", "छु", "हुन्छ", "गएँ", "नमस्ते"].filter { x in !need.contains { $0[0] == x } }.prefix(need.count > 2 ? 2 : 6 - need.count).compactMap { sounds[$0] }
-        return Moment(page: p, tip: tip, out: out, wanted: want.map { mine($0).ne }, names: names, tiles: (need + more).sorted { $0[0] < $1[0] })
+        return Moment(page: p, tip: tip, out: out, wanted: want.map { mine($0).ne }, names: names, tiles: (need + more).sorted { $0[0] < $1[0] }, turn: turn, own: own)
     }
 
     // MARK: one turn
@@ -125,20 +127,31 @@ public enum Caught: Equatable, Sendable {
         stage.turn(); let last = them == nil ? said : nil; said = nil
         func bar(_ isMeant: Bool, _ text: String = "") -> Page { Page(theirs: them ?? last, isMeant: them == nil || isMeant, text: text) }
         var want = t.say, tip: Spoken?, misses = 0, isSecond = false
-        if want.count > 1 {
+        /// Several lines may be true for them. Nobody who talks is asked first which one it is: that's what they're about to say.
+        func pick() async throws {
+            guard want.count > 1 else { return }
             var p = bar(isKnown); p.cue = isKnown ? "What's true for you?" : t.cue
-            want = [try await stage.choose(p, want.map { Option($0, c.lines[$0]!.en, .chip) })]; help = me.help(want[0])
+            want = [try await stage.choose(p, want.map { Option($0, c.lines[$0]!.en, .chip) })]
         }
+        if want.count > 1, family.isQuiet || isKnown { try await pick(); help = me.help(want[0]) }
         func page(_ isMeant: Bool) -> Page { var p = bar(isMeant); if tip != nil || (climb == nil && !(help == .none && misses == 0)) { p.cue = t.cue }; return p }
         if help == .whisper { tip = mine(want[0]); stage.show(page(true)); if !t.camera { try await stage.speak(tip!.sound, .passenger, slowly: false) } }
         while true {
-            let r = try await stage.answer(moment(want, page(isKnown), tip: tip, out: tip == nil ? "Help me with this" : nil))
+            let r = try await stage.answer(moment(want, page(isKnown), tip: tip, out: tip == nil ? "Help me with this" : nil, turn: t.meaning))
             switch r {
+            case .meant(let kind, _): // any answer that makes sense is theirs, and only repeating what was whispered counts as helped
+                let line = t.as[kind] ?? (t.say.contains(want[0]) ? want[0] : t.say[0]), isWhispered = tip.map { Meaning.shared.kind(of: $0.sound, in: t.meaning) == kind } ?? false
+                let what: Happened = isWhispered ? .helped : tip != nil || isSecond ? .second : .alone
+                note(line, what); return try await after(t, what, kind)
             case .line(let id, let isBuilt) where want.contains(id) || t.say.contains(id):
                 let what: Happened = isBuilt ? .built : tip != nil ? .helped : isSecond ? .second : .alone
-                note(id, what); return try await after(t, what)
-            case .unclear: // noise and doubt count for nothing
-                stage.show(bar(isKnown, "I couldn't make that out, or I don't know that line yet. That's on me.")); try await stage.pause(1.7); misses += 1; if misses < 3 { continue }
+                note(id, what); return try await after(t, what, Meaning.shared.kind(of: c.lines[id]!.ne, in: t.meaning))
+            case .unplaced(let said): // it says nothing about them, good or bad. People ask again once, and whoever talks in whole sentences isn't stopped at all
+                misses += 1; let isOver = misses > 1 || said.split(separator: " ").count > 3
+                stage.show(bar(isKnown, tip != nil && !isOver ? "I heard “\(said)”. Once more, if you like." : "I heard “\(said)”, and I can't place it. That's on me.")); try await stage.pause(1.5)
+                if isOver { return try await after(t, .unsure) }
+                if tip == nil, let them { isSecond = true; try await stage.speak(them.ne, w.voice, slowly: true) }
+                continue
             case .nothing:
                 note(want[0], .silent); misses += 1
                 if climb?.step(.silent).ask == true, !hasOffered {
@@ -163,7 +176,7 @@ public enum Caught: Equatable, Sendable {
                     let isOver = climb?.step(.lost).stop == true; try await stage.speak(them.ne, w.voice, slowly: true); try await stage.pause(isOver ? 0.9 : 0.5); if isOver { return nil }
                 }
             }
-            tip = mine(want[0]); help = .cue; stage.show(page(isKnown)); try await stage.speak(tip!.sound, .passenger, slowly: false)
+            try await pick(); tip = mine(want[0]); help = .cue; stage.show(page(isKnown)); try await stage.speak(tip!.sound, .passenger, slowly: false)
         }
     }
     /// Which of three things would they do? It shows what was understood, with no Nepali needed. 0 is the one that fits, nil is that they can't follow.
@@ -171,9 +184,11 @@ public enum Caught: Equatable, Sendable {
         var p = p; p.cue = "What would you do?"; let n = t.means[0].count
         return Int(try await stage.choose(p, (0..<3).map { ($0 + n) % 3 }.map { Option(String($0), t.means[$0], .chip) } + [Option("lost", "I can't follow \(scene.who.them)", .link)]))
     }
-    private func after(_ t: Situation.Turn, _ what: Happened) async throws -> Happened {
-        if t.grave { look(.rest, 1.24) } else { look(.glad, 1.22) }
-        if let b = t.back.flatMap({ c.theirs[$0] }) { said = b; stage.show(Page(theirs: b, isMeant: me.at(t.say[0]) < 3 || t.grave)); try await stage.speak(b.ne, scene.who.voice, slowly: false) } else { stage.show(Page()) }
+    /// They react to what was meant. What nobody could place gets the same small word that people give each other all day.
+    private func after(_ t: Situation.Turn, _ what: Happened, _ kind: String? = nil) async throws -> Happened {
+        if t.grave || kind.map(t.sad.contains) == true { look(.rest, 1.24) } else { look(.glad, 1.22) }
+        if let kind, t.skip.contains(kind) { skips = true }
+        if let b = (kind.flatMap { t.re[$0] } ?? t.back).flatMap({ c.theirs[$0] }) { said = b; stage.show(Page(theirs: b, isMeant: me.at(t.say[0]) < 3 || t.grave)); try await stage.speak(b.ne, scene.who.voice, slowly: false) } else { stage.show(Page()) }
         try await stage.pause(what == .alone ? 0.5 : 0.8); return what
     }
     /// They show something from their own table. Without a camera it's the tea on hers.
@@ -207,7 +222,11 @@ public enum Caught: Equatable, Sendable {
         }
         let bye = c.theirs["namaste"]!, knows = me.level("hello", c) > 2, p = Page(theirs: bye, text: "That's him saying goodbye. The same word does.")
         look(.glad, 1.1); stage.show(p); try await stage.speak(bye.ne, scene.who.voice, slowly: false); try await stage.pause(0.4)
-        if case .line("namaste", let isBuilt) = try await stage.answer(moment(["namaste"], p, tip: knows ? nil : mine("namaste"), out: "Just wave")) { note("namaste", isBuilt ? .built : knows ? .alone : .helped) }
+        switch try await stage.answer(moment(["namaste"], p, tip: knows ? nil : mine("namaste"), out: "Just wave", turn: "namaste")) {
+        case .line("namaste", let isBuilt): note("namaste", isBuilt ? .built : knows ? .alone : .helped)
+        case .meant: note("namaste", knows ? .alone : .helped)
+        default: break
+        }
         keep { $0.standing.finish("first", isFirst: true); $0.hasVisited = true }; stage.away(true); try await stage.pause(0.3)
     }
 
@@ -218,7 +237,8 @@ public enum Caught: Equatable, Sendable {
         scene = s; said = nil; let v = s.who.voice.rawValue, before = me
         if s.asks, family.kin[v] == nil { stage.away(true); look(.rest, 1.06); let k = try await stage.who(is: s.who); keep { $0.kin[v] = k } }
         stage.away(false); stage.show(Page()); look(.rest, 1.1); try await stage.pause(0.7)
-        for t in s.turns { _ = try await turn(t, me.help(t)) }
+        skips = false
+        for t in s.turns { if skips { skips = false; continue }; _ = try await turn(t, me.help(t)) }
         if let q = me.question(s), let o = c.theirs[q] {
             try await stage.pause(0.3); look(.rest, 1.26); stage.show(Page(theirs: o)); try await stage.speak(o.ne, s.who.voice, slowly: false); try await stage.pause(1.3)
             keep { $0.standing.finish(s.id) }; stage.away(true); look(.rest, 1.1); let follows = me.follows(question: q)

@@ -354,6 +354,16 @@
    "ro": "kahile āũchhau?",
    "en": "When are you coming?"
   },
+  "oh": {
+   "ne": "ए, के भयो?",
+   "ro": "e, ke bhayo?",
+   "en": "Oh, what's wrong?"
+  },
+  "me": {
+   "ne": "खाएँ।",
+   "ro": "khāẽ",
+   "en": "Yes, I've eaten"
+  },
   "helo": {
    "ne": "हेलो!",
    "ro": "helo!",
@@ -437,7 +447,11 @@
     "cue": "Say hello to him.",
     "pic": "rest",
     "grave": false,
-    "camera": false
+    "camera": false,
+    "re": {},
+    "sad": [],
+    "skip": [],
+    "as": {}
    },
    {
     "them": "well",
@@ -452,8 +466,17 @@
     "cue": "Tell him you're well.",
     "back": "e",
     "pic": "ask",
+    "re": {
+     "back": "fine",
+     "notwell": "oh"
+    },
+    "sad": [
+     "notwell"
+    ],
     "grave": false,
-    "camera": false
+    "camera": false,
+    "skip": [],
+    "as": {}
    },
    {
     "them": "ate",
@@ -468,8 +491,16 @@
     "cue": "Tell him you've eaten.",
     "back": "okay",
     "pic": "ask",
+    "re": {
+     "notyet": "eat",
+     "later": "eat",
+     "back": "me"
+    },
     "grave": false,
-    "camera": false
+    "camera": false,
+    "sad": [],
+    "skip": [],
+    "as": {}
    },
    {
     "them": "work",
@@ -484,8 +515,14 @@
     "cue": "Tell him it's been a lot of work.",
     "back": "e",
     "pic": "rest",
+    "re": {
+     "back": ""
+    },
     "grave": false,
-    "camera": false
+    "camera": false,
+    "sad": [],
+    "skip": [],
+    "as": {}
    },
    {
     "them": "did",
@@ -500,8 +537,14 @@
     "cue": "Tell him you went out with a friend.",
     "back": "e",
     "pic": "ask",
+    "re": {
+     "back": ""
+    },
     "grave": false,
-    "camera": false
+    "camera": false,
+    "sad": [],
+    "skip": [],
+    "as": {}
    }
   ],
   "asks": false
@@ -543,7 +586,11 @@
       "Say thank you"
      ],
      "grave": false,
-     "camera": false
+     "camera": false,
+     "re": {},
+     "sad": [],
+     "skip": [],
+     "as": {}
     },
     {
      "them": "well",
@@ -557,8 +604,17 @@
       "Say you're hungry"
      ],
      "back": "e",
+     "re": {
+      "back": "fine",
+      "notwell": "oh"
+     },
+     "sad": [
+      "notwell"
+     ],
      "grave": false,
-     "camera": false
+     "camera": false,
+     "skip": [],
+     "as": {}
     },
     {
      "them": null,
@@ -573,7 +629,11 @@
      ],
      "back": "fine",
      "grave": false,
-     "camera": false
+     "camera": false,
+     "re": {},
+     "sad": [],
+     "skip": [],
+     "as": {}
     }
    ]
   },
@@ -614,7 +674,11 @@
       "Say thank you"
      ],
      "grave": false,
-     "camera": false
+     "camera": false,
+     "re": {},
+     "sad": [],
+     "skip": [],
+     "as": {}
     },
     {
      "them": "well",
@@ -628,8 +692,17 @@
       "Say you're hungry"
      ],
      "back": "e",
+     "re": {
+      "back": "fine",
+      "notwell": "oh"
+     },
+     "sad": [
+      "notwell"
+     ],
      "grave": false,
-     "camera": false
+     "camera": false,
+     "skip": [],
+     "as": {}
     },
     {
      "them": "ate",
@@ -643,8 +716,16 @@
       "Say it's cold"
      ],
      "back": "okay",
+     "re": {
+      "notyet": "eat",
+      "later": "eat",
+      "back": "me"
+     },
      "grave": false,
-     "camera": false
+     "camera": false,
+     "sad": [],
+     "skip": [],
+     "as": {}
     },
     {
      "them": null,
@@ -659,7 +740,11 @@
      ],
      "back": "fine",
      "grave": false,
-     "camera": false
+     "camera": false,
+     "re": {},
+     "sad": [],
+     "skip": [],
+     "as": {}
     }
    ]
   },
@@ -698,8 +783,15 @@
       "Ask what it is"
      ],
      "pic": "rest",
+     "re": {
+      "join": "okay",
+      "no": "okay"
+     },
      "grave": false,
-     "camera": false
+     "camera": false,
+     "sad": [],
+     "skip": [],
+     "as": {}
     },
     {
      "them": "hot",
@@ -713,8 +805,16 @@
       "Say you're coming soon"
      ],
      "pic": "rest",
+     "re": {
+      "hot": "e",
+      "nothot": "e",
+      "bad": "e"
+     },
      "grave": false,
-     "camera": false
+     "camera": false,
+     "sad": [],
+     "skip": [],
+     "as": {}
     },
     {
      "them": "more",
@@ -728,8 +828,16 @@
       "Say you have a lot of work"
      ],
      "pic": "ask",
+     "re": {
+      "yes": "okay"
+     },
+     "skip": [
+      "yes"
+     ],
      "grave": false,
-     "camera": false
+     "camera": false,
+     "sad": [],
+     "as": {}
     },
     {
      "them": "little",
@@ -743,8 +851,14 @@
       "Ask how she is"
      ],
      "pic": "ask",
+     "re": {
+      "no": "okay"
+     },
      "grave": false,
-     "camera": false
+     "camera": false,
+     "sad": [],
+     "skip": [],
+     "as": {}
     }
    ]
   },
@@ -782,7 +896,11 @@
      ],
      "pic": "rest",
      "grave": false,
-     "camera": false
+     "camera": false,
+     "re": {},
+     "sad": [],
+     "skip": [],
+     "as": {}
     },
     {
      "them": "speak",
@@ -797,8 +915,14 @@
      ],
      "back": "nice",
      "pic": "rest",
+     "re": {
+      "no": "right"
+     },
      "grave": false,
-     "camera": false
+     "camera": false,
+     "sad": [],
+     "skip": [],
+     "as": {}
     },
     {
      "them": "piro",
@@ -814,8 +938,16 @@
      ],
      "back": "right",
      "pic": "ask",
+     "as": {
+      "yes": "like",
+      "little": "nothot",
+      "no": "nothot"
+     },
      "grave": false,
-     "camera": false
+     "camera": false,
+     "re": {},
+     "sad": [],
+     "skip": []
     }
    ],
    "asks": false
@@ -855,7 +987,11 @@
      ],
      "back": "head",
      "grave": true,
-     "camera": false
+     "camera": false,
+     "re": {},
+     "sad": [],
+     "skip": [],
+     "as": {}
     },
     {
      "them": null,
@@ -870,7 +1006,13 @@
      ],
      "back": "notyet",
      "grave": true,
-     "camera": false
+     "re": {
+      "care": "okay"
+     },
+     "camera": false,
+     "sad": [],
+     "skip": [],
+     "as": {}
     },
     {
      "them": null,
@@ -885,7 +1027,11 @@
      ],
      "back": "okay",
      "grave": false,
-     "camera": false
+     "camera": false,
+     "re": {},
+     "sad": [],
+     "skip": [],
+     "as": {}
     }
    ]
   },
@@ -923,7 +1069,11 @@
      ],
      "back": "fine",
      "grave": false,
-     "camera": false
+     "camera": false,
+     "re": {},
+     "sad": [],
+     "skip": [],
+     "as": {}
     },
     {
      "them": null,
@@ -938,7 +1088,11 @@
      ],
      "back": "play",
      "grave": false,
-     "camera": false
+     "camera": false,
+     "re": {},
+     "sad": [],
+     "skip": [],
+     "as": {}
     },
     {
      "them": null,
@@ -953,7 +1107,11 @@
      ],
      "back": "game",
      "grave": false,
-     "camera": false
+     "camera": false,
+     "re": {},
+     "sad": [],
+     "skip": [],
+     "as": {}
     },
     {
      "them": "this",
@@ -969,7 +1127,11 @@
      "back": "e",
      "pic": "ask",
      "camera": true,
-     "grave": false
+     "grave": false,
+     "re": {},
+     "sad": [],
+     "skip": [],
+     "as": {}
     }
    ],
    "asks": false

@@ -2,7 +2,7 @@ import AVFoundation
 import NepaliCore
 import Observation
 
-/// Listens to one line and works out which it was. The sound never leaves the iPhone and isn't kept.
+/// Listens to one answer and works out what was meant. The sound never leaves the iPhone and isn't kept.
 @MainActor @Observable
 final class Microphone {
     enum State: Equatable { case idle, listening, thinking, off }
@@ -22,7 +22,7 @@ final class Microphone {
 
     init(silence: Duration = .seconds(3), longest: Duration = .seconds(18), open: @escaping Opener = Microphone.iPhone) { self.silence = silence; self.longest = longest; opener = open }
 
-    /// Which line was it? Nil when there is no microphone to use, or no listening model, so the line is put together instead.
+    /// What did they mean, in whatever words? Nil when there is no microphone to use, or no listening model, so the line is put together instead.
     func hear(_ m: Moment) async -> Caught? {
         guard state == .idle || state == .off else { return nil }
         guard await AVAudioApplication.requestRecordPermission() else { state = .off; return nil }
@@ -31,7 +31,7 @@ final class Microphone {
         state = .thinking; defer { state = .idle }
         return await Task.detached(priority: .userInitiated) { () -> Caught? in
             guard !sound.isEmpty else { return .nothing }
-            return await Listener.shared.trace(of: sound).map { m.caught(Catching.judge($0, wanted: m.wanted[0], among: m.names.keys)) }
+            return await Listener.shared.trace(of: sound).map { m.caught($0) }
         }.value
     }
     /// One line's worth of sound. It always comes back: empty when stopped, nil when the microphone gives nothing at all,

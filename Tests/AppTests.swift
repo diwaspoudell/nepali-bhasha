@@ -107,8 +107,8 @@ import Testing
         let s = Situations.shared, names = Dictionary(uniqueKeysWithValues: s.lines.map { ($1.ne, $0) }); try #require(await Listener.shared.wake()); var right = 0, wrong: [String] = [], unsure: [String] = []
         for (id, l) in s.lines.sorted(by: { $0.key < $1.key }) { for r in [Voices.Role.you, .passenger] {
             guard let u = Voices.shared.clip(l.ne, only: r) else { continue }
-            let t = try #require(await Listener.shared.trace(of: Microphone.sound(of: u))), m = Moment(page: Page(), wanted: [l.ne], names: names, tiles: [])
-            switch m.caught(Catching.judge(t, wanted: l.ne, among: names.keys)) { case .line(id, _): right += 1; case .line(let x, _): wrong.append("\(id) as \(x)"); default: unsure.append(id) }
+            let t = try #require(await Listener.shared.trace(of: Microphone.sound(of: u)))
+            switch Catching.judge(t, wanted: l.ne, among: names.keys) { case .right: right += 1; case .other(let x, clearly: true): wrong.append("\(id) as \(x)"); default: unsure.append(id) }
         } }
         print("PROBE scenes: \(right) of \(s.lines.count * 2) lines right, as another line \(wrong), couldn't tell \(unsure)")
         #expect(wrong.isEmpty && right > s.lines.count * 2 * 4 / 5); await Listener.shared.rest()
