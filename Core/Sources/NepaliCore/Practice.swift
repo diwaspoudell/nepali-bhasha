@@ -85,20 +85,22 @@ public extension Course {
     }
 }
 
-/// What this learner could do next. The rules of the course decide what is allowed, and Apple's model picks among that, because it can read
-/// the learner's own words about what they want. It sees English only, gives back the name of a step and nothing else, and whatever it says is looked up here.
+/// Which call comes next. **The call always comes first**: from the first sitting on there's a call, it teaches inside itself, and what was missed
+/// comes back inside later ones. Nobody practises before the family appears. The rules of the course decide what is allowed, and between two calls Apple's
+/// model may pick among that, because it can read the learner's own words about what they want. It sees English only, gives back the name of a
+/// step and nothing else, and whatever it says is looked up here.
 public struct Plan: Equatable, Sendable {
     public struct Step: Equatable, Sendable, Identifiable {
-        public enum Kind: String, Sendable { case mend, new, call, cold, unit, sample }
-        public enum Why: String, Sendable { case missed, shaky, goesOn, wanted, inOrder, away }
-        public var kind: Kind, unit: Int, lines: [String], why: Why
+        public enum Kind: String, Sendable { case call, unit }
+        public enum Why: String, Sendable { case goesOn, wanted, inOrder, away }
+        public var kind: Kind, unit: Int, why: Why
         /// It moves a call forward that was planned for later. The learner is asked first.
         public var isChange = false
-        public var id: String { kind == .mend || kind == .sample ? kind.rawValue : "\(kind.rawValue)-\(unit)" }
+        public var id: String { "\(kind.rawValue)-\(unit)" }
     }
-    /// Lines to open with: they are fading, or were missed.
-    public var warmUp: [String]
-    /// What may come next, the course's own choice first. Never empty.
+    /// Lines that come along inside the call: what was missed first, then what is due by how many calls ago it was and how well it went.
+    public var along: [String]
+    /// What may come next, the course's own choice first. Never empty, and always a call.
     public var steps: [Step]
 
     public init(_ f: Family, date: Date = .now, in c: Course = .shared) {
@@ -108,38 +110,15 @@ public struct Plan: Equatable, Sendable {
         let unit = open.first ?? order.last!, ids = Set(c.units.flatMap(\.say).filter { $0.kind != "term" }.compactMap(\.id))
         let known = p.lines.filter { ids.contains($0.key) && $0.value.memory.strength > 0 && p.mayAsk($0.key) }
         let due = known.filter { $0.value.memory.due <= p.sitting || ($0.value.slips > 0 && !$0.value.isAside) }.sorted { (-$0.value.slips, $0.value.memory.due, $0.key) < (-$1.value.slips, $1.value.memory.due, $1.key) }.map(\.key)
-        let missing = p.keepsMissing.filter { known[$0] != nil }
-        let shaky = known.filter { !$0.value.isAside && !missing.contains($0.key) }.sorted { ($0.value.memory.strength, $0.key) < ($1.value.memory.strength, $1.key) }.map(\.key)
+        let weakest = known.filter { !$0.value.isAside }.sorted { ($0.value.memory.strength, $0.key) < ($1.value.memory.strength, $1.key) }.map(\.key)
         // after a break everything has faded, whatever the count says
-        warmUp = Array((p.away < 7 ? due : due + shaky.filter { !due.contains($0) }).prefix(c.recall))
-        // what is missed, with one or two that do work beside it
-        let mend = Step(kind: .mend, unit: unit, lines: Array((missing + shaky).prefix(c.recall)), why: missing.isEmpty ? .shaky : .missed), isSlow = p.pace == .slow
-        let isStale = p.lastFresh.map { p.sitting - $0 > 2 } ?? false // two sittings of the same is enough for anyone
-        if p.away > 30 { // two lines of each call they finished show what is left
-            let some = c.units.filter { f.passed.contains($0.n) }.flatMap { u in u.say.compactMap(\.id).filter { known[$0] != nil }.prefix(2) }
-            steps = [Step(kind: .sample, unit: unit, lines: some.isEmpty ? Array(known.keys.sorted().prefix(4)) : some, why: .away)]; return
-        }
-        if p.away >= 7, let easy = f.passed.last ?? p.called.keys.sorted().last { steps = [Step(kind: .call, unit: easy, lines: [], why: .away)]; return }
-        if missing.count > 2, !isStale { steps = [mend]; return }
-
-        // the call they are in, one step further
-        let u = c[unit], left = u.deal(first: c.first).joined().compactMap(\.id).filter { p.strength($0) == 0 }, begun = left.count < u.say.count { $0.kind != "term" }
-        var next: [Step] = []
-        if !left.isEmpty {
-            let isQuick = p.pace == .quick && !p.lines.contains { $0.value.slips > 0 }
-            next = [Step(kind: .new, unit: unit, lines: Array(left.prefix(isSlow ? 2 : isQuick ? 5 : c.first)), why: .goesOn)]
-        } else { // with help, once more with something changed, and then without help
-            next = [Step(kind: (p.called[unit]?.count ?? 0) > 1 ? .cold : .call, unit: unit, lines: [], why: .goesOn)]
-        }
+        along = Array((p.away < 7 ? due : due + weakest.filter { !due.contains($0) }).prefix(c.recall))
+        if p.away >= 7, let easy = f.passed.last ?? (p.called.keys.max()) { steps = [Step(kind: .call, unit: easy, why: .away)]; return }
+        let isBegun = p.called[unit] != nil || p.tried[unit] != nil || c[unit].say.contains { $0.id.map { p.strength($0) > 0 } ?? false }
         // between two calls the order may change, but the first four stay first and the last stays last
-        if !begun, unit > 4, let new = next.first {
-            let topics = Set((f.wish.wants ?? []).compactMap { c.topics[$0] })
-            next = open.filter { $0 != 12 || open.count == 1 }.prefix(3).enumerated().map { i, n in
-                Step(kind: .unit, unit: n, lines: Array(c[n].deal(first: c.first).joined().compactMap(\.id).prefix(new.lines.count)), why: topics.contains(n) ? .wanted : .inOrder, isChange: i > 0)
-            }
-        }
-        if !missing.isEmpty || (isSlow && !shaky.isEmpty) { next = (isSlow || missing.count > 2) && !isStale ? [mend] + next : next + [mend] }
-        steps = next
+        guard !isBegun, unit > 4 else { steps = [Step(kind: .call, unit: unit, why: .goesOn)]; return }
+        let topics = Set((f.wish.wants ?? []).compactMap { c.topics[$0] })
+        steps = open.filter { $0 != 12 || open.count == 1 }.prefix(3).enumerated().map { i, n in Step(kind: .unit, unit: n, why: topics.contains(n) ? .wanted : .inOrder, isChange: i > 0) }
     }
 
     /// The step the model named, if it is one of these. Anything else gets the course's own choice.
@@ -147,36 +126,22 @@ public struct Plan: Equatable, Sendable {
 
     /// Everything the model is told. English only, so that it never has Nepali to copy or change.
     public func brief(_ f: Family, in c: Course = .shared) -> String {
-        func names(_ a: [String]) -> String { a.compactMap { i in c.units.lazy.flatMap(\.say).first { $0.id == i }.map { "“\($0.en.gloss)”" } }.joined(separator: ", ") }
-        func list(_ a: [String]) -> String { a.isEmpty ? "nothing yet" : names(a) }
+        func list(_ a: [String]) -> String { a.isEmpty ? "nothing yet" : a.compactMap { i in c.units.lazy.flatMap(\.say).first { $0.id == i }.map { "“\($0.en.gloss)”" } }.joined(separator: ", ") }
         let w = f.wish, p = f.practice, pace = [Pace.slow: "finding it hard", .steady: "steady", .quick: "finding it easy"][p.pace]!
         let talk = w.people.isEmpty ? "their family" : Course.joined(w.people.map(c.label)), about = w.wants.map { Course.joined($0.map { c.text(c.wants, $0) }) } ?? "everyday family talk"
         var a = ["They want to talk with \(talk) about \(about)."]
         if !w.words.isEmpty { a.append("In their words: “\(w.words)”") }
         if !p.wished.isEmpty { a.append("Lately they wanted to say, and couldn't: “\(p.wished.prefix(200))”") }
         a += ["They can say: \(list(Array(p.comesThrough.suffix(12)))).", "They keep missing: \(list(p.keepsMissing)).", "Right now they are \(pace).", "Steps:"]
-        a += steps.map { s in
-            switch s.kind {
-            case .mend: "\(s.id): practise \(names(s.lines)) again, before anything new"
-            case .new: "\(s.id): learn \(names(s.lines)), for the call “\(c[s.unit].title)”"
-            case .call: "\(s.id): take the call “\(c[s.unit].title)”, with help"
-            case .cold: "\(s.id): take the call “\(c[s.unit].title)” without help"
-            case .unit: "\(s.id): start the call “\(c[s.unit].title)”. \(c[s.unit].can)"
-            case .sample: "\(s.id): see what is still there"
-            }
-        }
-        return a.joined(separator: "\n")
+        return (a + steps.map { "\($0.id): the call “\(c[$0.unit].title)”. \(c[$0.unit].can)" }).joined(separator: "\n")
     }
     /// Why this comes next, for the learner. Written here and not by the model.
     public func reason(_ s: Step, _ f: Family, in c: Course = .shared) -> String {
-        let l = s.lines.first.flatMap { i in c.units.lazy.flatMap(\.say).first { $0.id == i }?.en.gloss }
         switch s.why {
-        case .missed: return l.map { "“\($0.capitalisedFirst)” isn't coming through yet, so that first." } ?? "What isn't coming through yet, first."
-        case .shaky: return "A little more of what you have, before anything new."
-        case .away: return "It's been a while, so we start with something you know."
-        case .wanted: return c.topics.first { $0.value == s.unit }.map { "You asked for \(c.text(c.wants, $0.key))." } ?? "You asked for this."
-        case .goesOn: return s.kind == .cold ? "You've taken this call with help. Now without." : "Next in “\(c[s.unit].title)”"
-        case .inOrder: return s.isChange ? "This may fit better what you told me. Shall we do it first?" : "Next in your order."
+        case .away: "It's been a while, so we start with something you know."
+        case .wanted: c.topics.first { $0.value == s.unit }.map { "You asked for \(c.text(c.wants, $0.key))." } ?? "You asked for this."
+        case .goesOn: "Next in “\(c[s.unit].title)”"
+        case .inOrder: s.isChange ? "This may fit better what you told me. Shall we do it first?" : "Next in your order."
         }
     }
 }

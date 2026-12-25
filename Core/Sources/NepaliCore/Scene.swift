@@ -26,7 +26,7 @@ public struct Said: Sendable {
 public struct Choice: Sendable, Equatable { public var label: String, note: String; public init(_ l: String, _ n: String = "") { label = l; note = n } }
 
 /// How someone stands. The screen decides what that looks like.
-public enum Pose: String, Sendable { case wait, open, away, shrug, lean, call, door, rest, ask, glad, serve }
+public enum Pose: String, Sendable { case wait, open, away, shrug, lean, call, door, rest, ask, glad, serve, laugh, ear }
 
 /// What a scene needs from whatever shows it. The app draws it; the tests play it.
 @MainActor public protocol Stage: AnyObject {

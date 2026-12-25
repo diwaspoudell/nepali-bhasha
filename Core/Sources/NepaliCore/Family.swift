@@ -9,11 +9,16 @@ public struct Family: Codable, Equatable, Sendable {
     public var passed: [Int] = []
     /// What they have said so far, line by line.
     public var practice = Practice()
+    /// The calls they have been on, oldest first.
+    public var calls: [CallRecord] = []
+    /// They said they would use a line for real, and haven't been asked yet how it went. It's the id of the line.
+    public var promise: String?
     public init() {}
     public init(from d: Decoder) throws {
         let c = try d.container(keyedBy: CodingKeys.self)
         wish = try c.decodeIfPresent(Wish.self, forKey: .wish) ?? Wish(); callword = try c.decodeIfPresent(String.self, forKey: .callword); passed = try c.decodeIfPresent([Int].self, forKey: .passed) ?? []
         practice = try c.decodeIfPresent(Practice.self, forKey: .practice) ?? Practice()
+        calls = try c.decodeIfPresent([CallRecord].self, forKey: .calls) ?? []; promise = try c.decodeIfPresent(String.self, forKey: .promise)
     }
     public func word(in c: Course = .shared) -> Callword? { Callword(callword, for: c.relative(wish.lead?.who)) }
 
