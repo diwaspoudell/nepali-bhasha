@@ -36,6 +36,11 @@ import Testing
         var deaf = family(); let x = live(&deaf, 0..<40) { id, _ in id == "sanchai_q" ? .other("हजुर", clearly: true) : .right }
         #expect(deaf.practice.aside == ["sanchai_q"] && Set(x.map(\.step.unit)).count > 2)
     }
+    @Test func aLineComesBackLaterEachTimeItGoesWell() {
+        var p = Practice(), was = 0, waits: [Int] = []; p.begin(day: 1)
+        for _ in 0..<7 { p.heard(.right, wanted: "ni"); waits.append(p.lines["ni"]!.memory.due - p.sitting); was = p.sitting; while p.sitting < p.lines["ni"]!.memory.due || p.sitting == was { p.took(1, helped: true); p.begin(day: 1) } }
+        #expect(waits == [1, 1, 2, 4, 8, 16, 32], "\(waits)"); p.heard(.other("हजुर", clearly: true), wanted: "ni"); #expect(p.lines["ni"]!.memory.due == p.sitting + 1)
+    }
     @Test func noiseAndDoubtCountAgainstNobody() {
         var p = Practice(); func next(_ h: [Ear.Heard]) { p.begin(day: 1); for x in h { p.heard(x, wanted: "ni") } }
         next([.right]); next([.right]); let was = p.strength("ni"); next([.nothing, .other("हजुर", clearly: false)])
