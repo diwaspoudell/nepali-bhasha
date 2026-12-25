@@ -89,17 +89,21 @@ for a driver (when a line first needs one).
   recognition, so speech is compared with stored shapes of each line, on the phone.
 - The first conversation's answers are practice lines, not facts about the learner. The app says so.
 
-## After the first TestFlight build
+## The small model trial, on the branch `small-model`
 
-The owner chose on 25 December to try a small model on the iPhone, once the first build is on TestFlight and not before.
+Paused on 25 December until the new path through the app is agreed. Nothing of it is on `ios-app` or TestFlight. It must be
+shown to the owner before any TestFlight build holds it. Spend nothing.
 
-- Gemma 4 E4B (about 3.7 GB) only works out what the learner meant. Apple's model then decides, in English, what happens
-  next. Every Nepali line still comes from the fixed list: no free Nepali. When the model isn't sure, the person in the
-  scene asks the learner to repeat.
-- A separate download that the learner chooses. Everyone else keeps today's matching.
-- Build it on its own branch and report to the owner before it goes into a TestFlight build. Spend nothing.
-- In tests off the phone it understood 36 of 42 learner lines. It has never run on an iPhone: check its size, memory, speed
-  and license first.
+- Gemma 4 E4B (3.5 GB, Apache 2.0), a download the learner chooses under Your Nepali. It hears a line, writes it down for itself
+  and picks a meaning from `meanings.json`. Every Nepali line still comes from the fixed list. Apple's model, reading only
+  English, picks which line someone answers with. Unsure means the person asks again.
+- `Core/.../Meaning.swift` decides what a meaning counts for, `App/Services/Mind.swift` downloads, `Gemma.swift` runs it with
+  Google's LiteRT-LM on the processor (about 1 GB of memory by Google's numbers), `Play.ownWords` uses it.
+- Its library can't be built for simulators on Intel Macs, so `project.yml` leaves it out and `project-mind.yml` adds it.
+- On spoken lines, with computer voices and the same model file on a Linux machine: 58 of 90 understood; when at least 70%
+  sure, 39 of 42 right. About 2.5 seconds a line. Typed lines: 87 of 90, so mishearing is the weak spot. Telling it the
+  scene's usual words hears more (64) but makes it sure of wrong things (46 of 52), so that isn't used.
+- Core's tests pass. Next: `mind.yml` has to pass (the Mac test, and the build for a real iPhone), then a real iPhone.
 
 ## Not checked
 

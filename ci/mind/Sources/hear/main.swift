@@ -6,7 +6,7 @@ struct Clip: Decodable { var file: String, scene: String, said: String, ok: [Str
 let model = URL(filePath: CommandLine.arguments[1]), folder = URL(filePath: CommandLine.arguments[2])
 let clips = try JSONDecoder().decode([Clip].self, from: Data(contentsOf: folder.appending(path: "clips.json"))).sorted { $0.scene < $1.scene }
 let clock = ContinuousClock(); var t = clock.now
-func since() -> Double { let d = (clock.now - t) / .seconds(1); t = clock.now; return d }
+@MainActor func since() -> Double { let d = (clock.now - t) / .seconds(1); t = clock.now; return d }
 func memory() -> Double {
     var i = task_vm_info_data_t(), n = mach_msg_type_number_t(MemoryLayout<task_vm_info_data_t>.size / 4)
     let ok = withUnsafeMutablePointer(to: &i) { $0.withMemoryRebound(to: integer_t.self, capacity: Int(n)) { task_info(mach_task_self_, task_flavor_t(TASK_VM_INFO), $0, &n) } }
