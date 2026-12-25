@@ -1,0 +1,3992 @@
+[
+ {
+  "turn": "namaste",
+  "kind": "hello",
+  "ne": "नमस्ते।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "namaste",
+  "kind": "hello",
+  "ne": "नमस्ते, हजुर।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "namaste",
+  "kind": "hello",
+  "ne": "नमस्ते! सन्चै हुनुहुन्छ?",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "namaste",
+  "kind": "hello",
+  "ne": "हजुर, नमस्ते।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "namaste",
+  "kind": "hello",
+  "ne": "नमस्ते नमस्ते!",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "namaste",
+  "kind": "hello",
+  "ne": "ए, नमस्ते! आउनुस्, बस्नुस्।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "namaste",
+  "kind": "hello",
+  "ne": "नमस्ते। शुभ प्रभात!",
+  "source": "https://pressbooks.bccampus.ca/nepali/chapter/chapter-14-unit-3-conversations/",
+  "how": "read"
+ },
+ {
+  "turn": "namaste",
+  "kind": "hello",
+  "ne": "नमस्ते, कस्तो हुनुहुन्छ?",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "namaste",
+  "kind": "hello",
+  "ne": "अँ, नमस्ते! धेरै दिनपछि भेट भयो।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "namaste",
+  "kind": "hello",
+  "ne": "नमस्ते हजुर, घरमा सबै सन्चै?",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "namaste",
+  "kind": "hello",
+  "ne": "हेलो, नमस्ते!",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "namaste",
+  "kind": "hello",
+  "ne": "नमस्ते! के छ खबर?",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "namaste",
+  "kind": "hello",
+  "ne": "हजुर नमस्ते, बस्नुस् न।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "namaste",
+  "kind": "hello",
+  "ne": "नमस्ते, नमस्ते। खाना खानुभयो?",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "namaste",
+  "kind": "hello",
+  "ne": "ए हजुर, नमस्ते। आउनुभयो?",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "namaste",
+  "kind": "hello",
+  "ne": "नमस्ते! म त तपाईंलाई नै पर्खिरा'को थिएँ।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "namaste",
+  "kind": "hello",
+  "ne": "अँ नमस्ते, भित्र आउनुस्।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "namaste",
+  "kind": "hello",
+  "ne": "नमस्ते हजुर, बाटोमा गाह्रो भएन नि?",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "namaste",
+  "kind": "hello",
+  "ne": "नमस्ते! आज त छिट्टै आउनुभएछ।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "namaste",
+  "kind": "hello",
+  "ne": "नमस्ते, नमस्ते। चिया खानुहुन्छ?",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "namaste",
+  "kind": "nonsense",
+  "ne": "पुग्यो, अघाएँ।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "namaste",
+  "kind": "nonsense",
+  "ne": "औषधि खानुस्।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "namaste",
+  "kind": "nonsense",
+  "ne": "मेरो जुत्ता हरियो छ।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "namaste",
+  "kind": "nonsense",
+  "ne": "भोलि पानी पर्छ होला।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "namaste",
+  "kind": "nonsense",
+  "ne": "यो चिया हो।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "namaste",
+  "kind": "nonsense",
+  "ne": "मलाई पिरो मन पर्दैन।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "namaste",
+  "kind": "nonsense",
+  "ne": "बस कति बजे आउँछ?",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "namaste",
+  "kind": "nonsense",
+  "ne": "मेरो बिरालो सुतिरा'छ।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "namaste",
+  "kind": "nonsense",
+  "ne": "दाल अलिकति थप्नुस्।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "namaste",
+  "kind": "nonsense",
+  "ne": "हिजो माछा किनेँ।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "well",
+  "kind": "fine",
+  "ne": "सन्चै छु।",
+  "source": "https://sahityasangraha.com/2021/03/22/%e0%a4%95%e0%a5%8d%e0%a4%b7%e0%a4%bf%e0%a4%a4%e0%a4%bf%e0%a4%9c%e0%a4%aa%e0%a4%be%e0%a4%b0%e0%a5%80%e0%a4%95%e0%a4%be-%e0%a4%95%e0%a4%a5%e0%a4%be%e0%a4%b9%e0%a4%b0%e0%a5%82/",
+  "how": "read"
+ },
+ {
+  "turn": "well",
+  "kind": "fine",
+  "ne": "हजुर, सन्चै छु।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "well",
+  "kind": "fine",
+  "ne": "ठिकै छु नि।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "well",
+  "kind": "fine",
+  "ne": "एकदम राम्रो छ।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "well",
+  "kind": "fine",
+  "ne": "मलाई पनि सन्चै छ।",
+  "source": "https://pressbooks.bccampus.ca/nepali/chapter/chapter-14-unit-3-conversations/",
+  "how": "read"
+ },
+ {
+  "turn": "well",
+  "kind": "fine",
+  "ne": "अँ, सन्चै नै छु।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "well",
+  "kind": "fine",
+  "ne": "ठिक छ, काम चलिरा'छ।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "well",
+  "kind": "fine",
+  "ne": "यहाँ हामी सबैजना सन्चै छौं।",
+  "source": "https://sahityasangraha.com/2021/03/22/%e0%a4%95%e0%a5%8d%e0%a4%b7%e0%a4%bf%e0%a4%a4%e0%a4%bf%e0%a4%9c%e0%a4%aa%e0%a4%be%e0%a4%b0%e0%a5%80%e0%a4%95%e0%a4%be-%e0%a4%95%e0%a4%a5%e0%a4%be%e0%a4%b9%e0%a4%b0%e0%a5%82/",
+  "how": "read"
+ },
+ {
+  "turn": "well",
+  "kind": "fine",
+  "ne": "सन्चै छु, अलि थकाइ लागेको मात्र हो।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "well",
+  "kind": "fine",
+  "ne": "राम्रै छ हजुर, केही गाह्रो छैन।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "well",
+  "kind": "notwell",
+  "ne": "त्यति सन्चो छैन आज।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "well",
+  "kind": "notwell",
+  "ne": "अलि बिरामी छु।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "well",
+  "kind": "notwell",
+  "ne": "टाउको दुखिरा'छ।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "well",
+  "kind": "notwell",
+  "ne": "अँ, अलि सन्चो छैन, रुघा लागेको छ।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "well",
+  "kind": "notwell",
+  "ne": "ठिकै छैन, ज्वरो आएको छ।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "well",
+  "kind": "back",
+  "ne": "सन्चै छ, धन्यवाद। तपाईंलाई नि?",
+  "source": "https://pressbooks.bccampus.ca/nepali/chapter/chapter-14-unit-3-conversations/",
+  "how": "read"
+ },
+ {
+  "turn": "well",
+  "kind": "back",
+  "ne": "सन्चै छु। अनि तपाईं सन्चै हुनुहुन्छ?",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "well",
+  "kind": "back",
+  "ne": "हजुर, ठिकै छु। तपाईंलाई कस्तो छ?",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "well",
+  "kind": "back",
+  "ne": "राम्रै छ। घरमा सबै सन्चै हुनुहुन्छ नि?",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "well",
+  "kind": "back",
+  "ne": "अँ सन्चै छु, तपाईंको के खबर?",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "well",
+  "kind": "nonsense",
+  "ne": "मैले हिजो माछा किनेँ।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "well",
+  "kind": "nonsense",
+  "ne": "यो कलम नीलो छ।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "well",
+  "kind": "nonsense",
+  "ne": "पुग्यो, पेट भरियो।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "well",
+  "kind": "nonsense",
+  "ne": "भोलि बजार जान्छु।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "well",
+  "kind": "nonsense",
+  "ne": "चिया तातो छ।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "well",
+  "kind": "nonsense",
+  "ne": "मेरो घर टाढा छ।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "well",
+  "kind": "nonsense",
+  "ne": "औषधि सकियो।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "well",
+  "kind": "nonsense",
+  "ne": "आज सोमबार हो।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "well",
+  "kind": "nonsense",
+  "ne": "बल खेल्दै छु।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "well",
+  "kind": "nonsense",
+  "ne": "झ्याल खोल्नुस्।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "ate",
+  "kind": "yes",
+  "ne": "खाएँ।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "ate",
+  "kind": "yes",
+  "ne": "हजुर, खाएँ।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "ate",
+  "kind": "yes",
+  "ne": "खाइसकेँ।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "ate",
+  "kind": "yes",
+  "ne": "मैले भर्खर खाएँ।",
+  "source": "https://www.langue-nepalaise.com/cours-nepalais-en-ligne/lecon-85-le-passe-en-eko.htm",
+  "how": "read"
+ },
+ {
+  "turn": "ate",
+  "kind": "yes",
+  "ne": "हजुर, मैले खाएको छु।",
+  "source": "https://www.langue-nepalaise.com/cours-nepalais-en-ligne/lecon-85-le-passe-en-eko.htm",
+  "how": "read"
+ },
+ {
+  "turn": "ate",
+  "kind": "yes",
+  "ne": "अँ, खा'को छु।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "ate",
+  "kind": "yes",
+  "ne": "भर्खरै खाएँ, पेट भरिएको छ।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "ate",
+  "kind": "yes",
+  "ne": "खाएँ खाएँ, धेरै मिठो थियो।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "ate",
+  "kind": "notyet",
+  "ne": "छैन, खा'को छैन।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "ate",
+  "kind": "notyet",
+  "ne": "खाना खाएको छैनँ, भोक लाग्यो!",
+  "source": "https://www.langue-nepalaise.com/cours-nepalais-en-ligne/lecon-85-le-passe-en-eko.htm",
+  "how": "read"
+ },
+ {
+  "turn": "ate",
+  "kind": "notyet",
+  "ne": "अहिलेसम्म खाएको छैन।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "ate",
+  "kind": "notyet",
+  "ne": "छैन हजुर, भोक लागिरा'छ।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "ate",
+  "kind": "notyet",
+  "ne": "खाएको छैन, तपाईंलाई पर्खेको थिएँ।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "ate",
+  "kind": "later",
+  "ne": "पछि खान्छु।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "ate",
+  "kind": "later",
+  "ne": "एकछिनपछि खान्छु, अहिले भोक लागेको छैन।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "ate",
+  "kind": "later",
+  "ne": "अलि पछि खाउँला।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "ate",
+  "kind": "later",
+  "ne": "काम सकिएपछि खान्छु।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "ate",
+  "kind": "back",
+  "ne": "खाएँ, धन्यवाद। अनि तपाईंले?",
+  "source": "https://www.langue-nepalaise.com/cours-nepalais-en-ligne/lecon-85-le-passe-en-eko.htm",
+  "how": "read"
+ },
+ {
+  "turn": "ate",
+  "kind": "back",
+  "ne": "हजुर खाएँ। तपाईंले खानुभयो?",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "ate",
+  "kind": "back",
+  "ne": "अँ खाइसकेँ, तपाईं नि?",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "ate",
+  "kind": "nonsense",
+  "ne": "मेरो नाम राम हो।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "ate",
+  "kind": "nonsense",
+  "ne": "यो किताब मेरो हो।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "ate",
+  "kind": "nonsense",
+  "ne": "भोलि पानी पर्छ।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "ate",
+  "kind": "nonsense",
+  "ne": "म गीत गाउँछु।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "ate",
+  "kind": "nonsense",
+  "ne": "जुत्ता नयाँ छ।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "ate",
+  "kind": "nonsense",
+  "ne": "आज बिदा हो।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "ate",
+  "kind": "nonsense",
+  "ne": "चन्द्रमा देखियो।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "ate",
+  "kind": "nonsense",
+  "ne": "मेरो फोन हरायो।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "ate",
+  "kind": "nonsense",
+  "ne": "कुकुर भुकिरा'छ।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "ate",
+  "kind": "nonsense",
+  "ne": "यो बाटो लामो छ।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "work",
+  "kind": "yes",
+  "ne": "हजुर, आज धेरै काम छ।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "work",
+  "kind": "yes",
+  "ne": "अँ, आज त कामै काम छ।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "work",
+  "kind": "yes",
+  "ne": "धेरै छ, बिहानदेखि व्यस्त छु।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "work",
+  "kind": "yes",
+  "ne": "हो नि, आज अलि बढी काम छ।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "work",
+  "kind": "yes",
+  "ne": "छ छ, आज meeting पनि छ।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "work",
+  "kind": "yes",
+  "ne": "हजुर, आज फुर्सदै छैन।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "work",
+  "kind": "yes",
+  "ne": "काम त धेरै छ, तर सकिन्छ होला।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "work",
+  "kind": "yes",
+  "ne": "अँ, आज दिनभरि काम छ।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "work",
+  "kind": "no",
+  "ne": "छैन, आज त्यति काम छैन।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "work",
+  "kind": "no",
+  "ne": "होइन, आज हलुका छ।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "work",
+  "kind": "no",
+  "ne": "आज बिदा हो, काम छैन।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "work",
+  "kind": "no",
+  "ne": "त्यति धेरै छैन, अलिअलि मात्र।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "work",
+  "kind": "no",
+  "ne": "छैन हजुर, आज आराम छ।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "work",
+  "kind": "no",
+  "ne": "होइन, हिजो धेरै थियो, आज छैन।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "work",
+  "kind": "no",
+  "ne": "काम त छैन, घरमै बस्ने हो आज।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "work",
+  "kind": "back",
+  "ne": "अलिअलि छ। तपाईंलाई नि?",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "work",
+  "kind": "back",
+  "ne": "हजुर धेरै छ। तपाईंको कस्तो छ?",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "work",
+  "kind": "back",
+  "ne": "छैन त्यति। अनि तपाईंलाई?",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "work",
+  "kind": "back",
+  "ne": "आज त धेरै छ। तपाईं व्यस्त हुनुहुन्छ?",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "work",
+  "kind": "back",
+  "ne": "ठिकै छ। तपाईंलाई काम कस्तो छ आज?",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "work",
+  "kind": "nonsense",
+  "ne": "मलाई चिया मन पर्छ।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "work",
+  "kind": "nonsense",
+  "ne": "हिजो फिल्म हेरेँ।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "work",
+  "kind": "nonsense",
+  "ne": "यो फूल रातो छ।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "work",
+  "kind": "nonsense",
+  "ne": "पेट भरियो, पुग्यो।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "work",
+  "kind": "nonsense",
+  "ne": "मेरो साथी आउँछ।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "work",
+  "kind": "nonsense",
+  "ne": "आज चिसो छ।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "work",
+  "kind": "nonsense",
+  "ne": "किताब पढ्दै छु।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "work",
+  "kind": "nonsense",
+  "ne": "औषधि खानुस् है।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "work",
+  "kind": "nonsense",
+  "ne": "बल हरायो।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "work",
+  "kind": "nonsense",
+  "ne": "घरमा बिरालो छ।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "did",
+  "kind": "did",
+  "ne": "हिजो साथीसँग घुम्न गएँ।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "did",
+  "kind": "did",
+  "ne": "घरमै बसेँ, केही खास गरिनँ।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "did",
+  "kind": "did",
+  "ne": "बजार गएर तरकारी किनेँ।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "did",
+  "kind": "did",
+  "ne": "दिनभरि काम गरेँ।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "did",
+  "kind": "did",
+  "ne": "बेलुका फिल्म हेरेँ।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "did",
+  "kind": "did",
+  "ne": "हामी तिब्बती रेस्टुरेन्टमा गयौं र मोमो खायौं।",
+  "source": "http://pressbooks.bccampus.ca/nepali/chapter/chapter-14-unit-6-listening/",
+  "how": "read"
+ },
+ {
+  "turn": "did",
+  "kind": "did",
+  "ne": "साथीहरूसँग खाना खाएँ।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "did",
+  "kind": "did",
+  "ne": "बिहान हिँड्न गएँ, दिउँसो सुतेँ।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "did",
+  "kind": "did",
+  "ne": "आमासँग फोनमा कुरा गरेँ।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "did",
+  "kind": "did",
+  "ne": "खाना पकाएँ र घर सफा गरेँ।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "did",
+  "kind": "did",
+  "ne": "पढेँ अलिअलि, अनि चिया खाएँ।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "did",
+  "kind": "did",
+  "ne": "गाउँ गएको थिएँ हिजो।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "did",
+  "kind": "did",
+  "ne": "केही गरिनँ, आराम गरेँ।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "did",
+  "kind": "did",
+  "ne": "shopping गएँ, जुत्ता किनेँ।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "did",
+  "kind": "back",
+  "ne": "साथीसँग भेटेँ। अनि तपाईंले के गर्नुभयो?",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "did",
+  "kind": "back",
+  "ne": "घरमै थिएँ। तपाईं नि?",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "did",
+  "kind": "back",
+  "ne": "बजार गएँ। तपाईंको हिजो कस्तो भयो?",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "did",
+  "kind": "forgot",
+  "ne": "खै, बिर्सेँ।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "did",
+  "kind": "forgot",
+  "ne": "याद छैन, के गरेँ के गरेँ।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "did",
+  "kind": "forgot",
+  "ne": "अँ... बिर्सिएँ, खास केही थिएन होला।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "did",
+  "kind": "nonsense",
+  "ne": "पुग्यो, धन्यवाद।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "did",
+  "kind": "nonsense",
+  "ne": "यो चिया हो नानी।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "did",
+  "kind": "nonsense",
+  "ne": "मलाई पिरो मन पर्छ।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "did",
+  "kind": "nonsense",
+  "ne": "सन्चै छु हजुर।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "did",
+  "kind": "nonsense",
+  "ne": "औषधि खानुस्।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "did",
+  "kind": "nonsense",
+  "ne": "भोलि जान्छु।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "did",
+  "kind": "nonsense",
+  "ne": "यो जुत्ता मेरो हो।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "did",
+  "kind": "nonsense",
+  "ne": "चिया खान्छु।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "did",
+  "kind": "nonsense",
+  "ne": "मेरो घर नजिक छ।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "did",
+  "kind": "nonsense",
+  "ne": "आज काम धेरै छ।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "how",
+  "kind": "askwell",
+  "ne": "सन्चै हुनुहुन्छ?",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "how",
+  "kind": "askwell",
+  "ne": "तपाईंलाई कस्तो छ?",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "how",
+  "kind": "askwell",
+  "ne": "तपाईंलाई सन्चै छ?",
+  "source": "https://pressbooks.bccampus.ca/nepali/chapter/chapter-14-unit-3-conversations/",
+  "how": "read"
+ },
+ {
+  "turn": "how",
+  "kind": "askwell",
+  "ne": "हजुर, सन्चै हुनुहुन्छ नि?",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "how",
+  "kind": "askwell",
+  "ne": "घरमा सबै सन्चै हुनुहुन्छ?",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "how",
+  "kind": "askwell",
+  "ne": "के छ खबर, सन्चै हुनुहुन्छ?",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "how",
+  "kind": "askwell",
+  "ne": "तपाईंलाई नि, सन्चै छ?",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "how",
+  "kind": "askwell",
+  "ne": "आमालाई कस्तो छ अहिले?",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "how",
+  "kind": "askwell",
+  "ne": "सन्चै छौ?",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "how",
+  "kind": "askwell",
+  "ne": "तिमीलाई कस्तो छ?",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "how",
+  "kind": "askwell",
+  "ne": "सबै ठिक छ नि?",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "how",
+  "kind": "askwell",
+  "ne": "हजुर, तपाईंको स्वास्थ्य कस्तो छ?",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "how",
+  "kind": "askelse",
+  "ne": "खाना खानुभयो?",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "how",
+  "kind": "askelse",
+  "ne": "के गर्दै हुनुहुन्छ?",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "how",
+  "kind": "askelse",
+  "ne": "आज के गर्ने योजना छ?",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "how",
+  "kind": "askelse",
+  "ne": "काम कस्तो चलिरा'छ?",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "how",
+  "kind": "askelse",
+  "ne": "हिजो के गर्नुभयो?",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "how",
+  "kind": "askelse",
+  "ne": "चिया खानुहुन्छ?",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "how",
+  "kind": "askelse",
+  "ne": "कहाँ जान लाग्नुभएको?",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "how",
+  "kind": "askelse",
+  "ne": "घरतिर के खबर छ?",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "how",
+  "kind": "nonsense",
+  "ne": "पुग्यो, अघाएँ।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "how",
+  "kind": "nonsense",
+  "ne": "यो चिया हो।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "how",
+  "kind": "nonsense",
+  "ne": "म हिजो बजार गएँ।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "how",
+  "kind": "nonsense",
+  "ne": "औषधि खानुस् न।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "how",
+  "kind": "nonsense",
+  "ne": "मलाई पिरो मन पर्दैन।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "how",
+  "kind": "nonsense",
+  "ne": "खाएँ, धन्यवाद।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "how",
+  "kind": "nonsense",
+  "ne": "यो बल मेरो हो।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "how",
+  "kind": "nonsense",
+  "ne": "भोलि पानी पर्छ होला।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "how",
+  "kind": "nonsense",
+  "ne": "म सिक्दै छु।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "how",
+  "kind": "nonsense",
+  "ne": "झ्याल बन्द गर्नुस्।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "eat",
+  "kind": "ok",
+  "ne": "हुन्छ, खान्छु।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "eat",
+  "kind": "ok",
+  "ne": "हजुर, खान्छु।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "eat",
+  "kind": "ok",
+  "ne": "ल हुन्छ, दिनुस्।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "eat",
+  "kind": "ok",
+  "ne": "अँ, भोक लागेको छ, खान्छु।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "eat",
+  "kind": "ok",
+  "ne": "हुन्छ हजुर, धन्यवाद।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "eat",
+  "kind": "ok",
+  "ne": "खान्छु नि, मिठो देखिन्छ।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "eat",
+  "kind": "ok",
+  "ne": "ल ल, खान्छु।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "eat",
+  "kind": "ok",
+  "ne": "हुन्छ, अलिकति खान्छु।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "eat",
+  "kind": "join",
+  "ne": "तपाईं पनि खानुस् न।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "eat",
+  "kind": "join",
+  "ne": "हजुर पनि बस्नुस्, सँगै खाउँ।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "eat",
+  "kind": "join",
+  "ne": "तपाईंले खानुभयो? सँगै खानुस् न।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "eat",
+  "kind": "join",
+  "ne": "सबैजना सँगै खाउँ न।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "eat",
+  "kind": "join",
+  "ne": "तपाईं पनि खानुस्, म एक्लै खान्नँ।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "eat",
+  "kind": "join",
+  "ne": "आउनुस्, तपाईं पनि खानुस्।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "eat",
+  "kind": "no",
+  "ne": "अहिले खान्नँ, भर्खर खाएको छु।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "eat",
+  "kind": "no",
+  "ne": "भोक लागेको छैन हजुर।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "eat",
+  "kind": "no",
+  "ne": "पछि खान्छु, अहिले पुग्यो।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "eat",
+  "kind": "no",
+  "ne": "होइन, अहिले नखाउँ होला।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "eat",
+  "kind": "no",
+  "ne": "पेट भरिएको छ, अहिले सक्दिनँ।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "eat",
+  "kind": "no",
+  "ne": "अलि पछि खान्छु है।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "eat",
+  "kind": "nonsense",
+  "ne": "मेरो नाम सीता हो।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "eat",
+  "kind": "nonsense",
+  "ne": "भोलि सोमबार हो।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "eat",
+  "kind": "nonsense",
+  "ne": "यो किताब राम्रो छ।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "eat",
+  "kind": "nonsense",
+  "ne": "म गीत सुन्छु।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "eat",
+  "kind": "nonsense",
+  "ne": "आज चिसो छ बाहिर।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "eat",
+  "kind": "nonsense",
+  "ne": "मेरो जुत्ता हरायो।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "eat",
+  "kind": "nonsense",
+  "ne": "कुकुर दौडिरा'छ।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "eat",
+  "kind": "nonsense",
+  "ne": "यो बाटो गाउँ जान्छ।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "eat",
+  "kind": "nonsense",
+  "ne": "म हिजो सुतेँ।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "eat",
+  "kind": "nonsense",
+  "ne": "फोन बजिरा'छ।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "hot",
+  "kind": "good",
+  "ne": "मिठो छ!",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "hot",
+  "kind": "good",
+  "ne": "धेरै मिठो छ हजुर।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "hot",
+  "kind": "good",
+  "ne": "एकदम मिठो भयो।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "hot",
+  "kind": "good",
+  "ne": "राम्रो छ, मन पर्यो।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "hot",
+  "kind": "good",
+  "ne": "मिठो छ, अचार त झन् मिठो।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "hot",
+  "kind": "good",
+  "ne": "हजुर, स्वाद राम्रो छ।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "hot",
+  "kind": "good",
+  "ne": "वाह, मिठो रहेछ!",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "hot",
+  "kind": "hot",
+  "ne": "पिरो छ!",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "hot",
+  "kind": "hot",
+  "ne": "अलि पिरो छ।",
+  "source": "http://pressbooks.bccampus.ca/nepali/chapter/chapter-15-unit-2-cultural-insight/",
+  "how": "read"
+ },
+ {
+  "turn": "hot",
+  "kind": "hot",
+  "ne": "धेरै पिरो छ, पानी चाहियो।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "hot",
+  "kind": "hot",
+  "ne": "अँ, पिरो रहेछ, मुख पोल्यो।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "hot",
+  "kind": "hot",
+  "ne": "पिरो छ तर मिठो छ।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "hot",
+  "kind": "hot",
+  "ne": "हजुर, अलि बढी पिरो भयो।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "hot",
+  "kind": "nothot",
+  "ne": "त्यति पिरो छैन।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "hot",
+  "kind": "nothot",
+  "ne": "पिरो छैन, ठिक्क छ।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "hot",
+  "kind": "nothot",
+  "ne": "होइन, मलाई त पिरो लागेन।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "hot",
+  "kind": "nothot",
+  "ne": "अलिकति मात्र पिरो छ, गाह्रो छैन।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "hot",
+  "kind": "bad",
+  "ne": "मलाई दालभात त्यति मिठो लाग्दैन, अलिकति मात्र मिठो लाग्छ।",
+  "source": "http://pressbooks.bccampus.ca/nepali/chapter/chapter-14-unit-6-listening/",
+  "how": "read"
+ },
+ {
+  "turn": "hot",
+  "kind": "bad",
+  "ne": "अलि नुन बढी भयो।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "hot",
+  "kind": "bad",
+  "ne": "त्यति मिठो लागेन आज।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "hot",
+  "kind": "nonsense",
+  "ne": "मेरो घर टाढा छ।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "hot",
+  "kind": "nonsense",
+  "ne": "भोलि बजार जान्छु।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "hot",
+  "kind": "nonsense",
+  "ne": "यो कलम मेरो हो।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "hot",
+  "kind": "nonsense",
+  "ne": "सन्चै छु।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "hot",
+  "kind": "nonsense",
+  "ne": "औषधि सकियो।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "hot",
+  "kind": "nonsense",
+  "ne": "म गीत गाउँछु।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "hot",
+  "kind": "nonsense",
+  "ne": "आज बिदा हो।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "hot",
+  "kind": "nonsense",
+  "ne": "बल खेल्दै छु।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "hot",
+  "kind": "nonsense",
+  "ne": "झ्याल खोल्नुस् न।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "hot",
+  "kind": "nonsense",
+  "ne": "मेरो साथी आउँदै छ।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "more",
+  "kind": "no",
+  "ne": "पुग्यो।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "more",
+  "kind": "no",
+  "ne": "पुग्यो, पुग्यो! धेरै मीठो छ, दिदी।",
+  "source": "https://www.nepali-language.com/nepali-course/lesson-54.htm",
+  "how": "read"
+ },
+ {
+  "turn": "more",
+  "kind": "no",
+  "ne": "अघाएँ हजुर, पुग्यो।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "more",
+  "kind": "no",
+  "ne": "होइन, पेट भरियो।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "more",
+  "kind": "no",
+  "ne": "पुग्यो, धन्यवाद।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "more",
+  "kind": "no",
+  "ne": "साँच्चै पुग्यो, अब सक्दिनँ।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "more",
+  "kind": "no",
+  "ne": "धेरै भयो, पुग्यो।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "more",
+  "kind": "no",
+  "ne": "होइन हजुर, अलि बढी नै खाएँ।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "more",
+  "kind": "no",
+  "ne": "पुग्यो पुग्यो, मिठो थियो।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "more",
+  "kind": "no",
+  "ne": "अब नथप्नुस्, पुग्यो।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "more",
+  "kind": "no",
+  "ne": "भयो हजुर, पेट टन्न भयो।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "more",
+  "kind": "no",
+  "ne": "होइन, चिया मात्र खान्छु अब।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "more",
+  "kind": "yes",
+  "ne": "हुन्छ, अलिकति थप्नुस्।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "more",
+  "kind": "yes",
+  "ne": "अलिकति भात थप्नुहोस्। दाल पनि अलिकति।",
+  "source": "https://www.nepali-language.com/nepali-course/lesson-54.htm",
+  "how": "read"
+ },
+ {
+  "turn": "more",
+  "kind": "yes",
+  "ne": "हुन्छ, अलिकति।",
+  "source": "https://www.nepali-language.com/nepali-course/lesson-54.htm",
+  "how": "read"
+ },
+ {
+  "turn": "more",
+  "kind": "yes",
+  "ne": "अँ, अलिकति दिनुस् न।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "more",
+  "kind": "yes",
+  "ne": "हुन्छ हजुर, थोरै मात्र।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "more",
+  "kind": "yes",
+  "ne": "दाल अलिकति थप्नुस्।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "more",
+  "kind": "yes",
+  "ne": "हुन्छ, तरकारी अलिकति।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "more",
+  "kind": "yes",
+  "ne": "ल हुन्छ, अलिकति खान्छु।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "more",
+  "kind": "nonsense",
+  "ne": "नमस्ते हजुर।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "more",
+  "kind": "nonsense",
+  "ne": "मेरो नाम राम हो।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "more",
+  "kind": "nonsense",
+  "ne": "भोलि पानी पर्छ।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "more",
+  "kind": "nonsense",
+  "ne": "यो किताब मेरो हो।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "more",
+  "kind": "nonsense",
+  "ne": "म सिक्दै छु।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "more",
+  "kind": "nonsense",
+  "ne": "आज सोमबार हो।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "more",
+  "kind": "nonsense",
+  "ne": "कुकुर भुक्छ।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "more",
+  "kind": "nonsense",
+  "ne": "यो बाटो लामो छ।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "more",
+  "kind": "nonsense",
+  "ne": "मेरो फोन नयाँ छ।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "more",
+  "kind": "nonsense",
+  "ne": "हिजो घुम्न गएँ।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "little",
+  "kind": "ok",
+  "ne": "हुन्छ, अलिकति।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "little",
+  "kind": "ok",
+  "ne": "ल, अलिकति खान्छु।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "little",
+  "kind": "ok",
+  "ne": "हुन्छ हजुर, थोरै दिनुस्।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "little",
+  "kind": "ok",
+  "ne": "अँ, अलिकति मात्र है।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "little",
+  "kind": "ok",
+  "ne": "हुन्छ, तपाईंले भन्नुभयो भने खान्छु।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "little",
+  "kind": "ok",
+  "ne": "ल ल, अलिकति।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "little",
+  "kind": "ok",
+  "ne": "हुन्छ, एक चम्चा मात्र।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "little",
+  "kind": "ok",
+  "ne": "अलिकति खान्छु, धेरै नदिनुस्।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "little",
+  "kind": "ok",
+  "ne": "हुन्छ, तर साँच्चै अलिकति।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "little",
+  "kind": "ok",
+  "ne": "अँ हुन्छ, दिनुस्।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "little",
+  "kind": "no",
+  "ne": "पुग्यो, दिदी, पुग्यो! म अघाएँ।",
+  "source": "https://www.langue-nepalaise.com/cours-nepalais-en-ligne/lecon-39-encore-un-peu-ca-suffit.htm",
+  "how": "read"
+ },
+ {
+  "turn": "little",
+  "kind": "no",
+  "ne": "पुग्यो! एकदम मिठो भयो, दिदी।",
+  "source": "https://www.langue-nepalaise.com/cours-nepalais-en-ligne/lecon-39-encore-un-peu-ca-suffit.htm",
+  "how": "read"
+ },
+ {
+  "turn": "little",
+  "kind": "no",
+  "ne": "धेरै मीठो भयो, पुग्यो।",
+  "source": "http://pressbooks.bccampus.ca/nepali/chapter/chapter-15-unit-2-cultural-insight/",
+  "how": "read"
+ },
+ {
+  "turn": "little",
+  "kind": "no",
+  "ne": "साँच्चै पुग्यो हजुर।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "little",
+  "kind": "no",
+  "ne": "होइन, पेट भरियो, सक्दिनँ।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "little",
+  "kind": "no",
+  "ne": "पुग्यो पुग्यो, धन्यवाद।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "little",
+  "kind": "no",
+  "ne": "अब एक गाँस पनि सक्दिनँ।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "little",
+  "kind": "no",
+  "ne": "होइन हजुर, धेरै खाएँ आज।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "little",
+  "kind": "no",
+  "ne": "पुग्यो, भोलि फेरि खान्छु।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "little",
+  "kind": "no",
+  "ne": "नाइँ, अब पुग्यो।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "little",
+  "kind": "nonsense",
+  "ne": "नमस्ते, सन्चै हुनुहुन्छ?",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "little",
+  "kind": "nonsense",
+  "ne": "मेरो जुत्ता हरियो छ।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "little",
+  "kind": "nonsense",
+  "ne": "भोलि बजार जान्छु।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "little",
+  "kind": "nonsense",
+  "ne": "यो चिया हो।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "little",
+  "kind": "nonsense",
+  "ne": "औषधि खानुस्।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "little",
+  "kind": "nonsense",
+  "ne": "म गीत गाउँछु।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "little",
+  "kind": "nonsense",
+  "ne": "आज चिसो छ।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "little",
+  "kind": "nonsense",
+  "ne": "बल हरायो।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "little",
+  "kind": "nonsense",
+  "ne": "मेरो साथी आउँछ।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "little",
+  "kind": "nonsense",
+  "ne": "किताब पढेँ हिजो।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "speak",
+  "kind": "learning",
+  "ne": "सिक्दै छु।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "speak",
+  "kind": "learning",
+  "ne": "म नेपाली सिक्दै छु।",
+  "source": "https://nepalansh.com/how-to-speak-nepali/",
+  "how": "read"
+ },
+ {
+  "turn": "speak",
+  "kind": "learning",
+  "ne": "अलिअलि बोल्छु, सिक्दै छु।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "speak",
+  "kind": "learning",
+  "ne": "भर्खर सिक्न थालेको छु।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "speak",
+  "kind": "learning",
+  "ne": "अलिकति आउँछ, सिकिरा'को छु।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "speak",
+  "kind": "learning",
+  "ne": "बोल्न खोज्छु, तर राम्ररी आउँदैन।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "speak",
+  "kind": "learning",
+  "ne": "सिक्दै छु हजुर, बिस्तारै बोल्नुस् न।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "speak",
+  "kind": "learning",
+  "ne": "थोरैथोरै बुझ्छु, बोल्न सिक्दै छु।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "speak",
+  "kind": "learning",
+  "ne": "class मा सिक्दै छु अहिले।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "speak",
+  "kind": "learning",
+  "ne": "अलि अलि आउँछ, गल्ती भए सच्याइदिनुस् है।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "speak",
+  "kind": "yes",
+  "ne": "हजुर, बोल्छु।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "speak",
+  "kind": "yes",
+  "ne": "अँ, नेपाली बोल्छु।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "speak",
+  "kind": "yes",
+  "ne": "बोल्छु नि।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "speak",
+  "kind": "yes",
+  "ne": "हजुर, राम्ररी बोल्छु।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "speak",
+  "kind": "yes",
+  "ne": "बोल्छु, तपाईं नेपालीमै बोल्नुस्।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "speak",
+  "kind": "yes",
+  "ne": "अँ बोल्छु, के भन्न खोज्नुभएको?",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "speak",
+  "kind": "no",
+  "ne": "बोल्दिनँ।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "speak",
+  "kind": "no",
+  "ne": "आउँदैन हजुर।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "speak",
+  "kind": "no",
+  "ne": "नेपाली बोल्दिनँ, English मात्र।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "speak",
+  "kind": "no",
+  "ne": "होइन, मलाई नेपाली आउँदैन।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "speak",
+  "kind": "nonsense",
+  "ne": "पुग्यो, पेट भरियो।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "speak",
+  "kind": "nonsense",
+  "ne": "यो चिया हो।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "speak",
+  "kind": "nonsense",
+  "ne": "भोलि पानी पर्छ होला।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "speak",
+  "kind": "nonsense",
+  "ne": "मेरो घर टाढा छ।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "speak",
+  "kind": "nonsense",
+  "ne": "औषधि खानुस् है।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "speak",
+  "kind": "nonsense",
+  "ne": "आज काम धेरै छ।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "speak",
+  "kind": "nonsense",
+  "ne": "म हिजो बजार गएँ।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "speak",
+  "kind": "nonsense",
+  "ne": "यो फूल राम्रो छ।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "speak",
+  "kind": "nonsense",
+  "ne": "कुकुर सुतिरा'छ।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "speak",
+  "kind": "nonsense",
+  "ne": "चिया तातो छ।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "piro",
+  "kind": "yes",
+  "ne": "मन पर्छ।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "piro",
+  "kind": "yes",
+  "ne": "मलाई पिरो मन पर्छ! अचार दिनुस्।",
+  "source": "https://www.langue-nepalaise.com/cours-nepalais-en-ligne/lecon-40-revision-diner-chez-maya-didi.htm",
+  "how": "read"
+ },
+ {
+  "turn": "piro",
+  "kind": "yes",
+  "ne": "धेरै मन पर्छ।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "piro",
+  "kind": "yes",
+  "ne": "अँ, पिरो भए मिठो लाग्छ।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "piro",
+  "kind": "yes",
+  "ne": "मन पर्छ नि, खुर्सानी हाल्नुस्।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "piro",
+  "kind": "yes",
+  "ne": "हजुर, पिरो मन पर्छ।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "piro",
+  "kind": "yes",
+  "ne": "पिरो त मनै पर्छ मलाई।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "piro",
+  "kind": "yes",
+  "ne": "मन पर्छ, जति पिरो उति राम्रो।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "piro",
+  "kind": "little",
+  "ne": "अलिकति मन पर्छ।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "piro",
+  "kind": "little",
+  "ne": "थोरै भए हुन्छ, धेरै होइन।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "piro",
+  "kind": "little",
+  "ne": "अलिअलि मन पर्छ, धेरै पिरो सक्दिनँ।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "piro",
+  "kind": "little",
+  "ne": "ठिक्कको पिरो मन पर्छ।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "piro",
+  "kind": "little",
+  "ne": "अलिकति मात्र है।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "piro",
+  "kind": "little",
+  "ne": "मन त पर्छ, तर अलिकति।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "piro",
+  "kind": "no",
+  "ne": "मन पर्दैन।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "piro",
+  "kind": "no",
+  "ne": "होइन, मलाई पिरो मन पर्दैन।",
+  "source": "https://pressbooks.bccampus.ca/nepali/chapter/chapter-15-unit-5-speaking/",
+  "how": "read"
+ },
+ {
+  "turn": "piro",
+  "kind": "no",
+  "ne": "पिरो सक्दिनँ हजुर।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "piro",
+  "kind": "no",
+  "ne": "होइन, पिरो नहाल्नुस्।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "piro",
+  "kind": "no",
+  "ne": "मलाई पिरो मन पर्दैन, पेट दुख्छ।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "piro",
+  "kind": "no",
+  "ne": "नाइँ, पिरो भए खान सक्दिनँ।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "piro",
+  "kind": "nonsense",
+  "ne": "नमस्ते हजुर।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "piro",
+  "kind": "nonsense",
+  "ne": "मेरो नाम सीता हो।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "piro",
+  "kind": "nonsense",
+  "ne": "भोलि सोमबार हो।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "piro",
+  "kind": "nonsense",
+  "ne": "यो किताब मेरो हो।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "piro",
+  "kind": "nonsense",
+  "ne": "म सिक्दै छु।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "piro",
+  "kind": "nonsense",
+  "ne": "आज बिदा छ।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "piro",
+  "kind": "nonsense",
+  "ne": "झ्याल खोल्नुस्।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "piro",
+  "kind": "nonsense",
+  "ne": "मेरो फोन हरायो।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "piro",
+  "kind": "nonsense",
+  "ne": "हिजो फिल्म हेरेँ।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "piro",
+  "kind": "nonsense",
+  "ne": "यो बाटो गाउँ जान्छ।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "ill",
+  "kind": "askwhat",
+  "ne": "के भयो हजुर?",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "ill",
+  "kind": "askwhat",
+  "ne": "कहाँ दुख्छ?",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "ill",
+  "kind": "askwhat",
+  "ne": "कहिलेदेखि सन्चो छैन?",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "ill",
+  "kind": "askwhat",
+  "ne": "ज्वरो पनि छ?",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "ill",
+  "kind": "askwhat",
+  "ne": "के भएको हो, भन्नुस् न।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "ill",
+  "kind": "askwhat",
+  "ne": "टाउको दुखेको हो?",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "ill",
+  "kind": "askwhat",
+  "ne": "डाक्टरलाई देखाउनुभयो?",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "ill",
+  "kind": "askwhat",
+  "ne": "औषधि खानुभयो?",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "ill",
+  "kind": "askwhat",
+  "ne": "अहिले कस्तो छ, अलि राम्रो भयो?",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "ill",
+  "kind": "askwhat",
+  "ne": "किन, के भयो?",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "ill",
+  "kind": "care",
+  "ne": "आराम गर्नुस् है।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "ill",
+  "kind": "care",
+  "ne": "पानी धेरै खानुस्।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "ill",
+  "kind": "care",
+  "ne": "डाक्टरलाई देखाउनुस् न।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "ill",
+  "kind": "care",
+  "ne": "आज काम नगर्नुस्, सुत्नुस्।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "ill",
+  "kind": "care",
+  "ne": "म चिया बनाइदिन्छु, खानुस्।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "ill",
+  "kind": "care",
+  "ne": "औषधि समयमा खानुस्।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "ill",
+  "kind": "care",
+  "ne": "गाह्रो भए भन्नुस्, म आउँछु।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "ill",
+  "kind": "care",
+  "ne": "तातो पानी खानुस्, राम्रो हुन्छ।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "ill",
+  "kind": "care",
+  "ne": "धेरै नबोल्नुस्, आराम गर्नुस्।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "ill",
+  "kind": "care",
+  "ne": "केही चाहियो भने फोन गर्नुस् है।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "ill",
+  "kind": "nonsense",
+  "ne": "पुग्यो, अघाएँ।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "ill",
+  "kind": "nonsense",
+  "ne": "यो चिया हो नानी।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "ill",
+  "kind": "nonsense",
+  "ne": "मलाई पिरो मन पर्छ।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "ill",
+  "kind": "nonsense",
+  "ne": "भोलि बजार जान्छु।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "ill",
+  "kind": "nonsense",
+  "ne": "मेरो जुत्ता नयाँ छ।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "ill",
+  "kind": "nonsense",
+  "ne": "आज सोमबार हो।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "ill",
+  "kind": "nonsense",
+  "ne": "बल खेल्दै छु।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "ill",
+  "kind": "nonsense",
+  "ne": "म गीत गाउँछु।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "ill",
+  "kind": "nonsense",
+  "ne": "यो किताब राम्रो छ।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "ill",
+  "kind": "nonsense",
+  "ne": "खाएँ, धन्यवाद।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "med",
+  "kind": "ask",
+  "ne": "औषधि खानुभयो?",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "med",
+  "kind": "ask",
+  "ne": "आजको औषधि खानुभयो?",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "med",
+  "kind": "ask",
+  "ne": "कुन औषधि खानुहुन्छ?",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "med",
+  "kind": "ask",
+  "ne": "औषधि सकियो कि छ?",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "med",
+  "kind": "ask",
+  "ne": "डाक्टरले के औषधि दिनुभयो?",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "med",
+  "kind": "ask",
+  "ne": "बिहानको औषधि खानुभयो नि?",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "med",
+  "kind": "ask",
+  "ne": "औषधि कति बेला खानुहुन्छ?",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "med",
+  "kind": "ask",
+  "ne": "औषधि खाएपछि राम्रो भयो?",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "med",
+  "kind": "ask",
+  "ne": "औषधि ल्याइदिऊँ?",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "med",
+  "kind": "ask",
+  "ne": "खानापछि खाने औषधि खानुभयो?",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "med",
+  "kind": "ask",
+  "ne": "औषधि छ कि सकियो?",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "med",
+  "kind": "ask",
+  "ne": "हजुर, औषधि खानुभएन?",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "med",
+  "kind": "care",
+  "ne": "औषधि समयमा खानुस् है।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "med",
+  "kind": "care",
+  "ne": "औषधि नबिर्सनुस्।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "med",
+  "kind": "care",
+  "ne": "खाना खाएपछि औषधि खानुस्।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "med",
+  "kind": "care",
+  "ne": "औषधि पानीसँग खानुस्।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "med",
+  "kind": "care",
+  "ne": "गाह्रो भए डाक्टरलाई भन्नुस्।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "med",
+  "kind": "care",
+  "ne": "आराम पनि गर्नुस्, औषधि मात्रले हुँदैन।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "med",
+  "kind": "care",
+  "ne": "औषधि सकिए म किनिदिन्छु।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "med",
+  "kind": "care",
+  "ne": "आज औषधि खाएर सुत्नुस्।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "med",
+  "kind": "nonsense",
+  "ne": "नमस्ते, सन्चै हुनुहुन्छ?",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "med",
+  "kind": "nonsense",
+  "ne": "पुग्यो, पेट भरियो।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "med",
+  "kind": "nonsense",
+  "ne": "यो चिया हो।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "med",
+  "kind": "nonsense",
+  "ne": "मलाई पिरो मन पर्दैन।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "med",
+  "kind": "nonsense",
+  "ne": "भोलि पानी पर्छ।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "med",
+  "kind": "nonsense",
+  "ne": "मेरो घर नजिक छ।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "med",
+  "kind": "nonsense",
+  "ne": "आज काम धेरै छ।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "med",
+  "kind": "nonsense",
+  "ne": "म हिजो घुम्न गएँ।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "med",
+  "kind": "nonsense",
+  "ne": "यो फूल रातो छ।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "med",
+  "kind": "nonsense",
+  "ne": "कुकुर भुकिरा'छ।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "take",
+  "kind": "take",
+  "ne": "ल, अहिले खानुस्।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "take",
+  "kind": "take",
+  "ne": "औषधि खानुस् न हजुर।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "take",
+  "kind": "take",
+  "ne": "अहिले नै खानुस्, नबिर्सनुस्।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "take",
+  "kind": "take",
+  "ne": "पानीसँग खानुस्।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "take",
+  "kind": "take",
+  "ne": "लिनुस्, यो खानुस्।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "take",
+  "kind": "take",
+  "ne": "खानुस् है, राम्रो हुन्छ।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "take",
+  "kind": "take",
+  "ne": "अहिले खानुस्, पछि बिर्सनुहुन्छ।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "take",
+  "kind": "take",
+  "ne": "ल, म पानी ल्याइदिन्छु, खानुस्।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "take",
+  "kind": "take",
+  "ne": "खानुपर्छ हजुर, नखाएर हुँदैन।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "take",
+  "kind": "take",
+  "ne": "एकछिनमा खानुस्, खाना खाएपछि।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "take",
+  "kind": "take",
+  "ne": "ल खानुस्, म हेरिरा'को छु।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "take",
+  "kind": "take",
+  "ne": "औषधि खानुस्, अनि आराम गर्नुस्।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "take",
+  "kind": "care",
+  "ne": "आराम गर्नुस् है।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "take",
+  "kind": "care",
+  "ne": "पानी खानुस् पहिले।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "take",
+  "kind": "care",
+  "ne": "गाह्रो भए भन्नुस्।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "take",
+  "kind": "care",
+  "ne": "आज धेरै काम नगर्नुस्।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "take",
+  "kind": "care",
+  "ne": "तातो चिया खानुस्।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "take",
+  "kind": "care",
+  "ne": "सुत्नुस् अलि बेर।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "take",
+  "kind": "care",
+  "ne": "डाक्टरलाई फोन गरौँ?",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "take",
+  "kind": "care",
+  "ne": "केही चाहियो भने भन्नुस् है।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "take",
+  "kind": "nonsense",
+  "ne": "नमस्ते हजुर।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "take",
+  "kind": "nonsense",
+  "ne": "यो चिया हो।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "take",
+  "kind": "nonsense",
+  "ne": "पुग्यो, अघाएँ।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "take",
+  "kind": "nonsense",
+  "ne": "मलाई पिरो मन पर्छ।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "take",
+  "kind": "nonsense",
+  "ne": "भोलि सोमबार हो।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "take",
+  "kind": "nonsense",
+  "ne": "मेरो जुत्ता हरायो।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "take",
+  "kind": "nonsense",
+  "ne": "आज बिदा हो।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "take",
+  "kind": "nonsense",
+  "ne": "म गीत सुन्छु।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "take",
+  "kind": "nonsense",
+  "ne": "यो किताब मेरो हो।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "take",
+  "kind": "nonsense",
+  "ne": "हिजो बजार गएँ।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "helo",
+  "kind": "hello",
+  "ne": "हेलो!",
+  "source": "https://sahityasangraha.com/2021/03/22/%e0%a4%95%e0%a5%8d%e0%a4%b7%e0%a4%bf%e0%a4%a4%e0%a4%bf%e0%a4%9c%e0%a4%aa%e0%a4%be%e0%a4%b0%e0%a5%80%e0%a4%95%e0%a4%be-%e0%a4%95%e0%a4%a5%e0%a4%be%e0%a4%b9%e0%a4%b0%e0%a5%82/",
+  "how": "read"
+ },
+ {
+  "turn": "helo",
+  "kind": "hello",
+  "ne": "हेलो नानी!",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "helo",
+  "kind": "hello",
+  "ne": "हाइ!",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "helo",
+  "kind": "hello",
+  "ne": "हेलो हेलो!",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "helo",
+  "kind": "hello",
+  "ne": "नमस्ते नानी।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "helo",
+  "kind": "hello",
+  "ne": "ए, हेलो!",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "helo",
+  "kind": "hello",
+  "ne": "हेलो, सन्चै छौ?",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "helo",
+  "kind": "hello",
+  "ne": "हाइ नानी, के छ?",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "helo",
+  "kind": "hello",
+  "ne": "हेलो! म आएँ।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "helo",
+  "kind": "hello",
+  "ne": "अँ हेलो!",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "helo",
+  "kind": "hello",
+  "ne": "हेलो, मलाई चिन्यौ?",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "helo",
+  "kind": "hello",
+  "ne": "नमस्ते! हेलो!",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "helo",
+  "kind": "hello",
+  "ne": "हेलो साथी!",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "helo",
+  "kind": "hello",
+  "ne": "ए नानी, हेलो!",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "helo",
+  "kind": "hello",
+  "ne": "हाइ हाइ!",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "helo",
+  "kind": "hello",
+  "ne": "हेलो, खेल्दै छौ?",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "helo",
+  "kind": "hello",
+  "ne": "हेलो नानी, आऊ यता।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "helo",
+  "kind": "hello",
+  "ne": "हेलो! धेरै दिनपछि।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "helo",
+  "kind": "hello",
+  "ne": "अँ, हेलो हेलो, सुन्यौ?",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "helo",
+  "kind": "hello",
+  "ne": "हेलो, के गर्दै छौ?",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "helo",
+  "kind": "nonsense",
+  "ne": "पुग्यो, अघाएँ।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "helo",
+  "kind": "nonsense",
+  "ne": "औषधि खानुस्।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "helo",
+  "kind": "nonsense",
+  "ne": "मेरो जुत्ता हरियो छ।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "helo",
+  "kind": "nonsense",
+  "ne": "भोलि पानी पर्छ।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "helo",
+  "kind": "nonsense",
+  "ne": "मलाई पिरो मन पर्दैन।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "helo",
+  "kind": "nonsense",
+  "ne": "दाल थप्नुस्।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "helo",
+  "kind": "nonsense",
+  "ne": "आज काम धेरै छ।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "helo",
+  "kind": "nonsense",
+  "ne": "यो किताब मेरो हो।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "helo",
+  "kind": "nonsense",
+  "ne": "म हिजो सुतेँ।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "helo",
+  "kind": "nonsense",
+  "ne": "झ्याल खोल्नुस्।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "doing",
+  "kind": "ask",
+  "ne": "के गर्दै छौ?",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "doing",
+  "kind": "ask",
+  "ne": "के गरिरा'की छौ?",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "doing",
+  "kind": "ask",
+  "ne": "नानी, के गर्दै छौ?",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "doing",
+  "kind": "ask",
+  "ne": "ए, के गर्दै?",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "doing",
+  "kind": "ask",
+  "ne": "के गर्दै छौ अहिले?",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "doing",
+  "kind": "ask",
+  "ne": "भन त, के गर्दै छौ?",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "doing",
+  "kind": "ask",
+  "ne": "के गरिरहेकी छौ नानी?",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "doing",
+  "kind": "ask",
+  "ne": "अहिले के गर्दै छौ?",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "doing",
+  "kind": "ask",
+  "ne": "के गर्दै छौ, खेल्दै छौ?",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "doing",
+  "kind": "ask",
+  "ne": "के काम गर्दै छौ?",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "doing",
+  "kind": "ask",
+  "ne": "ए नानी, के गर्दै छौ?",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "doing",
+  "kind": "ask",
+  "ne": "के गर्दै छौ, पढ्दै छौ?",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "doing",
+  "kind": "ask",
+  "ne": "भन न, के गर्दै?",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "doing",
+  "kind": "ask",
+  "ne": "के गर्दै छौ साथी?",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "doing",
+  "kind": "ask",
+  "ne": "अहिले के गरिरा'की?",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "doing",
+  "kind": "ask",
+  "ne": "के गर्दै छौ, चित्र बनाउँदै छौ?",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "doing",
+  "kind": "ask",
+  "ne": "नानी के गर्दै छौ, सुनाऊ त।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "doing",
+  "kind": "ask",
+  "ne": "के गर्दै छौ, गीत गाउँदै छौ?",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "doing",
+  "kind": "ask",
+  "ne": "ए, के गरिरहेकी छौ?",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "doing",
+  "kind": "ask",
+  "ne": "के गर्दै छौ, मलाई पनि देखाऊ न।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "doing",
+  "kind": "nonsense",
+  "ne": "पुग्यो, धन्यवाद।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "doing",
+  "kind": "nonsense",
+  "ne": "यो चिया हो।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "doing",
+  "kind": "nonsense",
+  "ne": "औषधि खानुस् नानी।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "doing",
+  "kind": "nonsense",
+  "ne": "मलाई पिरो मन पर्छ।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "doing",
+  "kind": "nonsense",
+  "ne": "भोलि सोमबार हो।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "doing",
+  "kind": "nonsense",
+  "ne": "मेरो घर टाढा छ।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "doing",
+  "kind": "nonsense",
+  "ne": "खाएँ, पेट भरियो।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "doing",
+  "kind": "nonsense",
+  "ne": "यो जुत्ता मेरो हो।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "doing",
+  "kind": "nonsense",
+  "ne": "आज चिसो छ।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "doing",
+  "kind": "nonsense",
+  "ne": "म सिक्दै छु।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "playing",
+  "kind": "ask",
+  "ne": "के खेल्दै छौ?",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "playing",
+  "kind": "ask",
+  "ne": "के खेलिरा'की छौ?",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "playing",
+  "kind": "ask",
+  "ne": "नानी, के खेल्दै छौ?",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "playing",
+  "kind": "ask",
+  "ne": "ए, के खेल्दै?",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "playing",
+  "kind": "ask",
+  "ne": "के खेल हो यो?",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "playing",
+  "kind": "ask",
+  "ne": "भन त, के खेल्दै छौ?",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "playing",
+  "kind": "ask",
+  "ne": "के खेलिरहेकी छौ?",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "playing",
+  "kind": "ask",
+  "ne": "अहिले के खेल्दै छौ?",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "playing",
+  "kind": "ask",
+  "ne": "कुन खेल खेल्दै छौ?",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "playing",
+  "kind": "ask",
+  "ne": "के खेल्दै छौ, बल खेल्दै छौ?",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "playing",
+  "kind": "ask",
+  "ne": "ए नानी, के खेल्दै?",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "playing",
+  "kind": "ask",
+  "ne": "के खेल्दै छौ, म पनि खेल्छु।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "playing",
+  "kind": "ask",
+  "ne": "भन न, के खेल हो?",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "playing",
+  "kind": "ask",
+  "ne": "के खेलिरा'की, देखाऊ त।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "playing",
+  "kind": "ask",
+  "ne": "साथीहरूसँग के खेल्दै छौ?",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "playing",
+  "kind": "ask",
+  "ne": "के खेल्दै छौ, लुकामारी?",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "playing",
+  "kind": "ask",
+  "ne": "नानी के खेल्दै छौ?",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "playing",
+  "kind": "ask",
+  "ne": "के खेल खेलिरहेकी छौ?",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "playing",
+  "kind": "ask",
+  "ne": "ए, के खेल्दै छौ अहिले?",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "playing",
+  "kind": "ask",
+  "ne": "के खेल्दै छौ, नियम सुनाऊ त।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "playing",
+  "kind": "nonsense",
+  "ne": "पुग्यो, अघाएँ।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "playing",
+  "kind": "nonsense",
+  "ne": "यो चिया हो नानी।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "playing",
+  "kind": "nonsense",
+  "ne": "औषधि खानुस्।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "playing",
+  "kind": "nonsense",
+  "ne": "मलाई पिरो मन पर्दैन।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "playing",
+  "kind": "nonsense",
+  "ne": "भोलि बजार जान्छु।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "playing",
+  "kind": "nonsense",
+  "ne": "मेरो फोन हरायो।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "playing",
+  "kind": "nonsense",
+  "ne": "आज काम धेरै छ।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "playing",
+  "kind": "nonsense",
+  "ne": "यो किताब राम्रो छ।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "playing",
+  "kind": "nonsense",
+  "ne": "सन्चै छु।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "playing",
+  "kind": "nonsense",
+  "ne": "झ्याल बन्द गर्नुस्।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "tea",
+  "kind": "thing",
+  "ne": "यो चिया हो।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "tea",
+  "kind": "thing",
+  "ne": "चिया हो।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "tea",
+  "kind": "thing",
+  "ne": "चिया।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "tea",
+  "kind": "thing",
+  "ne": "यो त चिया हो नि।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "tea",
+  "kind": "thing",
+  "ne": "दूध चिया हो।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "tea",
+  "kind": "thing",
+  "ne": "यो चिया हो, खान्छौ?",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "tea",
+  "kind": "thing",
+  "ne": "चिया हो नानी।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "tea",
+  "kind": "thing",
+  "ne": "यो कालो चिया हो।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "tea",
+  "kind": "thing",
+  "ne": "चिया, तातो छ है।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "tea",
+  "kind": "thing",
+  "ne": "यो चिया हो, मैले बनाएको।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "tea",
+  "kind": "thing",
+  "ne": "अँ, चिया हो।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "tea",
+  "kind": "thing",
+  "ne": "यो चियाको कप हो।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "tea",
+  "kind": "other",
+  "ne": "यो कफी हो।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "tea",
+  "kind": "other",
+  "ne": "यो दूध हो।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "tea",
+  "kind": "other",
+  "ne": "थाहा छैन।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "tea",
+  "kind": "other",
+  "ne": "खै, के हो कुन्नि।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "tea",
+  "kind": "other",
+  "ne": "यो पानी हो।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "tea",
+  "kind": "other",
+  "ne": "यो जुस हो।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "tea",
+  "kind": "other",
+  "ne": "यो त कप हो।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "tea",
+  "kind": "other",
+  "ne": "मलाई थाहा छैन नानी।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "tea",
+  "kind": "nonsense",
+  "ne": "नमस्ते हजुर।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "tea",
+  "kind": "nonsense",
+  "ne": "पुग्यो, पेट भरियो।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "tea",
+  "kind": "nonsense",
+  "ne": "औषधि खानुस्।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "tea",
+  "kind": "nonsense",
+  "ne": "मलाई पिरो मन पर्छ।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "tea",
+  "kind": "nonsense",
+  "ne": "भोलि पानी पर्छ होला।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "tea",
+  "kind": "nonsense",
+  "ne": "मेरो जुत्ता नयाँ छ।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "tea",
+  "kind": "nonsense",
+  "ne": "आज सोमबार हो।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "tea",
+  "kind": "nonsense",
+  "ne": "म गीत गाउँछु।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "tea",
+  "kind": "nonsense",
+  "ne": "हिजो घुम्न गएँ।",
+  "source": "made up",
+  "how": "made up"
+ },
+ {
+  "turn": "tea",
+  "kind": "nonsense",
+  "ne": "कुकुर सुतिरा'छ।",
+  "source": "made up",
+  "how": "made up"
+ }
+]
