@@ -10,7 +10,7 @@ they ask you that you may not have met yet. Not a feed: one scene, then a proper
 | --- | --- | --- | --- | --- |
 | The first visit | Him | Gets harder until it's clear where you stand | rising | answer |
 | Morning tea with her | Her | Say how you are, ask back | little | answer |
-| He puts the paper down | Him | The same, with someone else, and "I've eaten" | little | answer |
+| He puts the paper down | Him | The same, at another table, and "I've eaten" | little | answer |
 | She won't stop serving | Her | Accept food, praise it, say you're full | much | answer |
 | The corner shop | A stranger | Say you're learning, say what you like | some | answer |
 | She isn't herself today | Her | Ask what's wrong, look after her | some | lead |

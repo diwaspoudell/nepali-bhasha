@@ -52,6 +52,17 @@ import Testing
         let t = Player2({ m, _ in s.isQuiet ? .nothing : .line(self.want(m), isBuilt: true) }) { _, o in o.contains { $0.id == "quiet" } ? "quiet" : nil }
         let g = try await run(t) { try await $0.visit() }; #expect(g.isQuiet && t.isQuiet && !g.standing.rows().contains { $0.note.hasPrefix("On your own") } && g.standing.rows().contains { $0.note.hasPrefix("Silently") })
     }
+    /// "Nothing you can do already gets lost", says the first page of it.
+    @Test func takingTheFirstVisitAgainTakesNothingAway() async throws {
+        let f = try await run(Player2(right)) { try await $0.visit() }
+        let g = try await run(Player2({ m, _ in m.tip == nil ? .other : .line(self.want(m), isBuilt: false) }) { p, _ in p.cue == "What would you do?" ? "lost" : nil }, f) { try await $0.visit() }
+        for a in c.can { #expect(g.standing.level(a) >= f.standing.level(a), "\(a.id)") }
+    }
+    /// What they typed for her may be a word that's in the line already. Each word is on the table once, and once is enough.
+    @Test func aWordThatComesTwiceCanStillBePutTogether() {
+        let n = "नमस्ते", m = Moment(page: Page(), wanted: ["\(n) \(n)।"], names: ["\(n) \(n)।": "namaste", "पुग्यो, पुग्यो।": "full", "सन्चै छु।": "fine"], tiles: [])
+        #expect(m.reads([n]) == "namaste" && m.reads(["पुग्यो"]) == "full" && m.reads(["पुग्यो", "पुग्यो"]) == "full" && m.reads(["सन्चै", "छु"]) == "fine" && m.reads(["छु"]) == nil)
+    }
     /// Noise all the time: it goes on, and nothing is said about the learner.
     @Test func noiseCountsForNothing() async throws {
         let s = Player2({ _, _ in .unclear }, press: fits), f = try await run(s) { try await $0.visit() }

@@ -21,10 +21,10 @@ struct Planner: Sendable {
 
 /// Keeps the model's pick for the page between scenes. It thinks while the last scene comes to its end, so that nobody waits, and nothing moves once the page is there.
 @MainActor final class Chooser {
-    private var pick: (after: Int, id: String)?, thinking: Task<Void, Never>?
+    private var pick: (after: Int, speed: Speed, id: String)?, thinking: Task<Void, Never>?
     func think(_ f: Family) {
-        thinking?.cancel(); let n = f.standing.n
-        thinking = Task { if let id = await Planner().pick(for: f), !Task.isCancelled { pick = (n, id) } }
+        thinking?.cancel(); let n = f.standing.n, s = f.standing.speed
+        thinking = Task { if let id = await Planner().pick(for: f), !Task.isCancelled { pick = (n, s, id) } }
     }
-    func offers(_ f: Family) -> [Standing.Offer] { Choosing.ordered(f.standing.next(), pick: pick?.after == f.standing.n ? pick?.id : nil) }
+    func offers(_ f: Family) -> [Standing.Offer] { Choosing.ordered(f.standing.next(), pick: pick.flatMap { $0.after == f.standing.n && $0.speed == f.standing.speed ? $0.id : nil }) }
 }

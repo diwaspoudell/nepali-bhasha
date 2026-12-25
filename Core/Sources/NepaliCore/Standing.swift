@@ -31,6 +31,7 @@ public struct Standing: Codable, Equatable, Sendable {
         var said = 0
         /// The scenes it worked in alone.
         var places: [String] = []
+        /// `quiet`: only ever put together silently.
         var slips = 0, last = -9, gap = 1, quiet = false
         /// The scene it was last whispered in, by number.
         var whispered: Int?
@@ -61,10 +62,10 @@ public struct Standing: Codable, Equatable, Sendable {
         switch what {
         case .alone:
             x.heard += 1; x.said = 2; if !x.places.contains(scene) { x.places.append(scene) }
-            x.gap = min(16, x.last < 0 ? 1 : x.gap * 2); x.slips = 0; x.last = n
-        case .second: x.heard += 1; x.said = max(1, x.said); x.gap = 1; x.last = n
-        case .helped: x.said = max(1, x.said); x.gap = 1; x.last = n
-        case .built: x.heard += 1; x.said = max(1, x.said); x.quiet = true; x.gap = 1; x.last = n
+            x.gap = min(16, x.last < 0 ? 1 : x.gap * 2); x.slips = 0; x.quiet = false; x.last = n
+        case .second: x.heard += 1; x.said = max(1, x.said); x.gap = 1; x.quiet = false; x.last = n
+        case .helped: x.said = max(1, x.said); x.gap = 1; x.quiet = false; x.last = n
+        case .built: x.heard += 1; if x.said == 0 { x.quiet = true }; x.said = max(1, x.said); x.gap = 1; x.last = n
         case .meant: x.heard += 1
         case .lost: x.lost += 1
         case .slip: x.gap = 1; x.slips += 1; if x.slips > 1, x.said == 2 { x.said = 1; x.slips = 0 } // once is nothing, twice brings the help back
@@ -81,7 +82,8 @@ public struct Standing: Codable, Equatable, Sendable {
     /// An ability is only as far along as the line of it that's furthest behind.
     public func level(_ a: Ability) -> Int { a.lines.map { $0.map(at).max() ?? 0 }.min() ?? 0 }
     public func level(_ id: String, _ c: Situations = .shared) -> Int { level(c.ability(id)) }
-    public func isQuiet(_ a: Ability) -> Bool { a.lines.joined().contains { lines[$0]?.quiet == true && at($0) < 3 } }
+    /// Nobody has heard any of it yet.
+    public func isQuiet(_ a: Ability) -> Bool { let l = a.lines.joined().compactMap { lines[$0] }.filter { $0.said > 0 }; return !l.isEmpty && l.allSatisfy(\.quiet) }
     /// It worked, and by now it's time to need it again.
     func isOld(_ line: String) -> Bool { guard let x = lines[line], x.at > 1 else { return false }; return n - x.last > x.gap }
     public func isFading(_ a: Ability) -> Bool { a.lines.joined().contains(where: isOld) }

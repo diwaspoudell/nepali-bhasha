@@ -19,7 +19,7 @@ struct Root: View {
             Color("Night").ignoresSafeArea()
             switch screen {
             case nil: Color.clear
-            case .scene(let p): SceneView(playing: p, leave: store.family.hasVisited ? { p.leave(); home() } : nil).id(p.id).transition(.comes)
+            case .scene(let p): SceneView(playing: p, leave: { p.leave(); home() }).id(p.id).transition(.comes)
             case .noticed: Noticed { store.family.wish.asked.isEmpty ? show(.questions) : home() }.transition(.comes)
             case .questions: Questions { chooser.think(store.family); home() }.transition(.comes)
             case .home(let o): Home(offers: o, play: { play($0) }, you: { show(.you) }).transition(.comes)
@@ -29,7 +29,7 @@ struct Root: View {
         }
         .onChange(of: store.family.standing.speed) { if case .home = screen { home() } }
         .task { Task.detached(priority: .utility) { _ = Asker.isReady } // asking for Apple's model the first time can take a while, and the questions mustn't wait for it
-            if screen == nil { Autopilot.start(store, go: go); if screen == nil { go(store.family.hasVisited ? "home" : "visit") } } }
+            if screen == nil { Autopilot.start(store, go: go); if screen == nil { go(store.family.hasVisited || store.family.standing.n > 0 ? "home" : "visit") } } }
     }
     private func show(_ s: Screen) { Player.shared.stop(); screen = s }
     private func home() { store.updateWidget(); show(.home(chooser.offers(store.family))) }

@@ -24,10 +24,10 @@ const STAGE = (() => {
 
   // One thing that happened inside a scene. Never a quiz, never the learner's own opinion of themselves
   function note(r, { line, what, scene }) { const x = of(r, line); if (what == "alone" && x.whispered == r.n) what = "second"; if (what == "helped") x.whispered = r.n; const good = () => { x.last = r.n; };
-    if (what == "alone") { x.heard++; x.said = 2; if (!x.places.includes(scene)) x.places.push(scene); x.gap = Math.min(16, x.last < 0 ? 1 : x.gap * 2); x.slips = 0; good(); } // right line, first go, nothing whispered
-    else if (what == "second") { x.heard++; x.said = Math.max(1, x.said); x.gap = 1; good(); }       // right without a whisper, but not at once
-    else if (what == "helped") { x.said = Math.max(1, x.said); x.gap = 1; good(); }                    // said it after someone whispered it
-    else if (what == "built") { x.heard++; x.said = Math.max(1, x.said); x.quiet = 1; x.gap = 1; good(); }  // put together silently: knows it, but nobody has heard it yet
+    if (what == "alone") { x.heard++; x.said = 2; if (!x.places.includes(scene)) x.places.push(scene); x.gap = Math.min(16, x.last < 0 ? 1 : x.gap * 2); x.slips = 0; x.quiet = 0; good(); } // right line, first go, nothing whispered
+    else if (what == "second") { x.heard++; x.said = Math.max(1, x.said); x.gap = 1; x.quiet = 0; good(); }       // right without a whisper, but not at once
+    else if (what == "helped") { x.said = Math.max(1, x.said); x.gap = 1; x.quiet = 0; good(); }                    // said it after someone whispered it
+    else if (what == "built") { x.heard++; if (!x.said) x.quiet = 1; x.said = Math.max(1, x.said); x.gap = 1; good(); }  // put together silently: knows it, but nobody has heard it yet
     else if (what == "meant") x.heard++;                                                              // knew what they wanted to answer
     else if (what == "lost") x.lost++;                                                                // couldn't follow, or answered something else
     else if (what == "slip") { x.gap = 1; if (++x.slips > 1 && x.said == 2) { x.said = 1; x.slips = 0; } }  // another line than the one that fits. Once is nothing, twice brings the help back
@@ -36,7 +36,7 @@ const STAGE = (() => {
 
   const at = x => !x ? 0 : x.said == 2 ? (x.places.length > 1 ? 4 : 3) : x.said ? 2 : x.heard > x.lost ? 1 : 0; // new, follows it, with help, alone, alone somewhere new
   // An ability is only as far along as the line of it that's furthest behind
-  const level = (r, id) => Math.min(...CAN[id].lines.map(g => Math.max(...g.map(k => at(r.l[k]))))), follows = (r, id) => level(r, id) > 0, quiet = (r, id) => CAN[id].lines.flat().some(k => r.l[k]?.quiet && at(r.l[k]) < 3);
+  const level = (r, id) => Math.min(...CAN[id].lines.map(g => Math.max(...g.map(k => at(r.l[k]))))), follows = (r, id) => level(r, id) > 0, quiet = (r, id) => { const l = CAN[id].lines.flat().map(k => r.l[k]).filter(x => x?.said); return l.length > 0 && l.every(x => x.quiet); };
   const old = (r, line) => at(r.l[line]) > 1 && r.n - r.l[line].last > r.l[line].gap, fading = (r, id) => CAN[id].lines.flat().some(k => old(r, k));
   const help = (r, line) => { const l = at(r.l[line]); return l < 2 ? "whisper" : l == 2 || old(r, line) ? "cue" : "none"; }; // what's there from the start of a turn: a line nobody has given you yet is always whispered
 

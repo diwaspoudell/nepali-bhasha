@@ -49,7 +49,7 @@ const SCENES = (() => {
       { them: "ill", say: ["what"], cue: "She isn't so well. Ask what's wrong.", means: ["Ask what's wrong", "Say that's nice", "Say you're full"], back: "head", grave: 1 },
       { them: null, say: ["med"], cue: "Ask if she's taken any medicine.", means: ["Ask if she's taken medicine", "Ask when she's coming", "Ask her name"], back: "notyet", grave: 1 },
       { them: null, say: ["take"], cue: "Tell her to take some.", means: ["Tell her to take some", "Tell her you've eaten", "Tell her you went out"], back: "okay" } ], open: ["when"] },
-    { id: "child", listen: 3, lead: 3, order: 5, title: "The one with the game", where: "Their granddaughter, eight, on the carpet. She talks fast.", who: { voice: "k", they: "she", them: "her" }, pics: { rest: "n-rest", ask: "n-rest", glad: "n-glad" }, turns: [
+    { id: "child", listen: 3, lead: 3, order: 5, title: "The one with the game", where: "A girl of eight, on the carpet. She talks fast.", who: { voice: "k", they: "she", them: "her" }, pics: { rest: "n-rest", ask: "n-rest", glad: "n-glad" }, turns: [
       { them: "helo", say: ["hikid"], cue: "Say hello, and ask if she's well. With a child the end of the word changes.", means: ["Say hello and ask how she is", "Say goodbye", "Say you're full"], back: "fine" },
       { them: null, say: ["doing"], cue: "Ask what she's doing.", means: ["Ask what she's doing", "Ask if she's eaten", "Ask her name"], back: "play" },
       { them: null, say: ["playing"], cue: "Ask what she's playing.", means: ["Ask what she's playing", "Ask where she is", "Ask how old she is"], back: "game" },

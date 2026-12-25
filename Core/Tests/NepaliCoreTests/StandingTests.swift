@@ -42,6 +42,12 @@ import Testing
         #expect(r.level("hello") == 3 && r.speed == .steady && !r.next().isEmpty)
         #expect(try JSONDecoder().decode(Standing.self, from: Data("{}".utf8)) == Standing())
     }
+    /// "I haven't heard you say it yet" is only said when it's true of everything in it.
+    @Test func oneLineSaidAloudIsEnoughToHaveBeenHeard() {
+        let a = c.can.first { $0.lines.joined().contains("full") }!; var r = Standing()
+        r.note("okay", .built, in: "dinner"); r.note("full", .built, in: "dinner"); #expect(r.isQuiet(a))
+        r.note("full", .helped, in: "dinner"); #expect(!r.isQuiet(a)); r.note("full", .built, in: "dinner"); #expect(!r.isQuiet(a))
+    }
     @Test func everySceneIsWhole() throws {
         #expect(c.list.count >= 6 && Set(c.list.map(\.id)).count == c.list.count)
         for s in [c.first] + c.list {

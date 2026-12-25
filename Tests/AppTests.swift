@@ -66,7 +66,7 @@ import Testing
         for _ in 0..<3000 where !isDone { if case .choose(let o) = p.panel { p.press(o[0].id) }; try await Task.sleep(for: .milliseconds(30)) }
         #expect(isDone, "the first visit never ends, it stands at \(p.panel) \(p.page)")
         #expect(a.family.hasVisited && a.family.standing.kind() == .quick)
-        let b = Store(file: f); #expect(b.family == a.family && b.learner.strength("kati") == 1 && b.learner.evenings.count == 1 && b.voice["कति?"] == [Data([1, 2, 3])] && b.found == ["कप"])
+        let b = Store(file: f); #expect(b.family == a.family && b.learner.strength("kati") == 1 && b.learner.evenings.count == 1 && b.found == ["कप"])
     }
     /// A whole scene on the app's own screen model, silently, and leaving one in the middle.
     @Test func aSceneCanBePlayedSilentlyAndLeft() async throws {

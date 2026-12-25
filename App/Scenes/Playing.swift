@@ -20,7 +20,7 @@ import SwiftUI
     @ObservationIgnored private var fail: (() -> Void)?
     @ObservationIgnored private var work: Task<Void, Never>?
     /// What one turn is in the middle of. The screen doesn't look at any of it.
-    private struct Now { var isTalking = false, isSwitched = false, isHeld = false, wantsWhisper = false, isOut = false, isLeft = false, kin = Relation(who: "nobody") }
+    private struct Now { var isTalking = false, isSwitched = false, isHeld = false, wantsWhisper = false, isOut = false, isLeft = false, isGone = false, isCut = false, misses = 0, kin = Relation(who: "nobody") }
     @ObservationIgnored private var now = Now()
     /// A test run answers by itself, and doesn't wait as long.
     @ObservationIgnored var stand: ((Moment) async -> Caught)?
@@ -42,9 +42,11 @@ import SwiftUI
     }
     func leave() { now.isLeft = true; work?.cancel(); fail?(); ears.stop(); close() }
     private func close() { isOver = true; finding.stop(); Player.shared.stop(); Player.shared.isDiscreet = false }
-    func comeBack() { if panel == .camera, finding.found == nil { finding.look() } }
+    func comeBack() { now.isGone = false; if panel == .camera, finding.found == nil { finding.look() } }
     /// The app went to the background. The microphone waits until they say that they're back.
-    func rest() { finding.stop(); if case .listening = panel { now.isHeld = true; now.isSwitched = true; ears.stop() } }
+    func rest() { now.isGone = true; now.isCut = true; now.isHeld = true; finding.stop(); if case .listening = panel { now.isSwitched = true; ears.stop() } }
+    /// Nothing goes on while they're somewhere else.
+    private func here() async throws { while now.isGone { try await Task.sleep(for: .milliseconds(200)) }; try Task.checkCancellation() }
 
     // MARK: what the scene asks for
 
@@ -54,7 +56,9 @@ import SwiftUI
     func choose(_ p: Page, _ o: [Option]) async throws -> String { try await ask(.choose(o), p) }
     func speak(_ line: String, _ r: Voices.Role, slowly: Bool) async throws {
         try Task.checkCancellation(); let isTheirs = r != .you && r != .passenger; now.isTalking = isTheirs; defer { now.isTalking = false }
-        await Player.shared.say(line, as: r, slowly: slowly, way: isTheirs ? .near : .beside); try await pause(0.12)
+        // a line that was cut off, because they left the app or tapped "I can't talk now", is said again: nobody can be asked about something they didn't get to hear
+        for _ in 0..<4 { try await here(); now.isCut = false; await Player.shared.say(line, as: r, slowly: slowly, way: isTheirs ? .near : .beside); if !now.isCut { break }; try await pause(0.4) }
+        try await pause(0.12)
     }
     func turn() { isTheirTurn = true; Player.shared.knock(.turn); UIImpactFeedbackGenerator(style: .soft).impactOccurred() }
     func quiet(_ q: Bool) { isMuted = q; Player.shared.isDiscreet = q }
@@ -69,7 +73,7 @@ import SwiftUI
     /// Said aloud, or put together silently. Switching between the two starts it over.
     func answer(_ m: Moment) async throws -> Caught {
         while true {
-            try Task.checkCancellation(); now.isSwitched = false; now.isOut = false; var p = m.page; if !notice.isEmpty { p.text = notice }
+            try await here(); now.isSwitched = false; now.isOut = false; var p = m.page; if !notice.isEmpty { p.text = notice }
             if isMuted {
                 put = []; let a = try await ask(.build(m), p); if a == "out" { return .out }; guard a == "sent" else { continue }
                 notice = ""; guard let id = m.reads(put.map { m.tiles[$0][0] }) else { try await pause(0.4); return .other }
@@ -83,8 +87,10 @@ import SwiftUI
             if now.isOut { return .out }
             if now.wantsWhisper { now.wantsWhisper = false; if let t = m.tip { try await speak(t.sound, .passenger, slowly: true) }; continue }
             if now.isSwitched { continue }
+            // a call that comes in takes the microphone away for a moment, so once is no reason to give up on it
+            if r == nil, AVAudioApplication.shared.recordPermission != .denied, now.misses == 0 { now.misses = 1; now.isHeld = true; notice = "The microphone was busy for a moment."; continue }
             guard let r else { quiet(true); notice = AVAudioApplication.shared.recordPermission == .denied ? "The microphone is off for this app, so you answer silently. You can turn it on in Settings." : "The microphone doesn't answer, so you answer silently."; continue }
-            return r
+            now.misses = 0; notice = ""; return r
         }
     }
 
@@ -92,7 +98,7 @@ import SwiftUI
 
     func press(_ id: String) { if id == "out", case .listening = panel { now.isOut = true; ears.stop() } else { answer?(id) } }
     /// "I can't talk now" works at any moment.
-    func toggleMute() { quiet(!isMuted); run.answersSilently(isMuted); notice = ""; now.isSwitched = true; ears.stop(); switch panel { case .say, .build: answer?("switched"); default: break } }
+    func toggleMute() { now.isCut = true; quiet(!isMuted); run.answersSilently(isMuted); notice = ""; now.isSwitched = true; ears.stop(); switch panel { case .say, .build: answer?("switched"); default: break } }
     /// Hears the whispered line once more. Never while the microphone is open, or it would hear the whisper.
     func whisper(_ m: Moment) {
         if case .listening = panel { now.wantsWhisper = true; ears.stop() } else if let t = m.tip { Task { try? await speak(t.sound, .passenger, slowly: true) } }
@@ -107,7 +113,7 @@ import SwiftUI
             var waiting = true
             answer = { v in guard waiting else { return }; waiting = false; c.resume(returning: v) }
             fail = { guard waiting else { return }; waiting = false; c.resume(throwing: CancellationError()) }
-            page = on; panel = p
+            page = on; panel = p; if p != .camera { AccessibilityNotification.ScreenChanged().post() } // VoiceOver starts reading at the top of what's new
         }
     }
 }

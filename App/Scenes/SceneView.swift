@@ -4,8 +4,7 @@ import SwiftUI
 /// A scene: the picture fills the screen, and only what's needed right now stands at the bottom.
 struct SceneView: View {
     let playing: Playing
-    /// Nil on the very first visit, where there's nowhere to go back to yet.
-    var leave: (() -> Void)?
+    let leave: () -> Void
     @Environment(\.scenePhase) private var phase
     @Environment(\.accessibilityReduceMotion) private var still
     @State private var low = CGFloat.zero
@@ -20,7 +19,7 @@ struct SceneView: View {
                 if playing.panel == .camera { Showing(finding: playing.finding).ignoresSafeArea().transition(.comes) }
                 VStack {
                     HStack {
-                        if let leave { Button(action: leave) { Image(systemName: "xmark").font(.body.weight(.semibold)).frame(width: 44, height: 44).background(.ultraThinMaterial, in: .circle) }.accessibilityLabel("Leave") }
+                        Button(action: leave) { Image(systemName: "xmark").font(.body.weight(.semibold)).frame(width: 44, height: 44).background(.ultraThinMaterial, in: .circle) }.accessibilityLabel("Leave")
                         Spacer(minLength: 8)
                         if playing.isTheirTurn { Button(playing.isMuted ? "Answering silently" : "I can't talk now") { playing.toggleMute() }.buttonStyle(Pill(isOn: playing.isMuted)).accessibilityAddTraits(playing.isMuted ? .isSelected : []) }
                     }.frame(minHeight: 44).padding(.horizontal, 14).padding(.top, g.safeAreaInsets.top < 20 ? 14 : 0) // an iPhone with a home button has nothing up there that keeps a distance
@@ -120,7 +119,7 @@ private struct Low: View {
                     VStack(alignment: .leading, spacing: 0) { Text(t.ne).font(.nepali(25)); Text("\(t.ro) · \(t.en)").font(.footnote).opacity(0.92) }.multilineTextAlignment(.leading).fixedSize(horizontal: false, vertical: true)
                     Spacer(minLength: 0); Image(systemName: "speaker.wave.2")
                 }.padding(.horizontal, 16).padding(.vertical, 8).background(.ultraThinMaterial, in: .rect(cornerRadius: 18)).contentShape(.rect)
-            }.buttonStyle(.plain).accessibilityLabel("\(t.ne), \(t.en)").accessibilityHint("Hear it slowly")
+            }.buttonStyle(.plain).accessibilityLabel("\(t.ro), \(t.en)").accessibilityHint("Hear it slowly")
         }
     }
     /// The answer stands above the line, with room between them.

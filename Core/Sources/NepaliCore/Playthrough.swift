@@ -27,8 +27,8 @@ public struct Moment: Equatable, Sendable {
 
     /// What was put together: a line's name, or nil when it's none.
     public func reads(_ words: [String]) -> String? {
-        let t = words.joined(separator: " "); if t == "पुग्यो" { return "full" } // once is as good as twice
-        return names.first { Item.split($0.key).joined(separator: " ") == t }?.value
+        // every word is there only once, so a line that says one twice counts with it once
+        return names.first { let w = Item.split($0.key); return w == words || w.reduce(into: [String]()) { if !$0.contains($1) { $0.append($1) } } == words }?.value
     }
 }
 public extension Moment {
@@ -91,7 +91,8 @@ public enum Caught: Equatable, Sendable {
     private func keep(_ work: (inout Family) -> Void) { work(&family); save(family) }
     /// They switched between talking and answering silently, in the middle of a scene.
     public func answersSilently(_ q: Bool) { keep { $0.isQuiet = q } }
-    private func note(_ line: String, _ what: Happened) { let s = scene.id; keep { $0.standing.note(line, what, in: s) } }
+    /// When someone takes the first visit again, nothing that goes wrong in it takes anything away.
+    private func note(_ line: String, _ what: Happened) { if climb != nil, family.hasVisited, what == .slip || what == .lost { return }; let s = scene.id; keep { $0.standing.note(line, what, in: s) } }
     private func look(_ l: Situation.Look, _ zoom: Double) { stage.look(scene.picture(l), zoom: zoom) }
 
     /// A line as this learner says it here: hello with their word for this person, and what the camera found.
@@ -223,7 +224,7 @@ public enum Caught: Equatable, Sendable {
             keep { $0.standing.finish(s.id) }; stage.away(true); look(.rest, 1.1); let follows = me.follows(question: q)
             let a = try await stage.choose(Page(theirs: o, title: follows ? "You follow this one. Next time it's yours to answer." : "\(s.who.they.capitalisedFirst) asked one more thing, and you don't have an answer for it yet."),
                                            [Option("what", follows ? "Hear it again" : "What was that?"), Option("on", "Leave it open", .link)])
-            if a == "what" { stage.show(Page(theirs: o, isMeant: true)); try await stage.speak(o.ne, s.who.voice, slowly: true); _ = try await stage.choose(Page(theirs: o, isMeant: true, text: "You don't have to answer yet. It comes back, and then it's yours."), [Option("on", "Go on")]) }
+            if a == "what" { stage.show(Page(theirs: o, isMeant: true)); try await stage.speak(o.ne, s.who.voice, slowly: true); _ = try await stage.choose(Page(theirs: o, isMeant: true, text: "You don't have to answer yet. You'll meet it again."), [Option("on", "Go on")]) }
         } else { keep { $0.standing.finish(s.id) }; stage.away(true) }
         let e = me.ending(since: before, c)
         return try await stage.choose(Page(title: e.title, text: e.text), [Option("on", "What comes next"), Option("all", "Everything you can do", .link)]) == "all"
