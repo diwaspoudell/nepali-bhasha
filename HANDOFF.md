@@ -57,7 +57,8 @@ freezes after the camera features. **The first goal is now everyday conversation
      replaced: its one-line-per-turn queue had no return of missed lines, no swiping past and no next-day call.
 5. **Probe.** The same agent added `Tests/NepaliProbeTests.swift`, which fails on purpose to print what Nepali iOS offers an app
    (voice, speech, Foundation Models, Translation), and lets the `App` workflow run on `new-start`. Write its answers here, then
-   delete the test.
+   delete the test. `App` run 45 (commit `09ac42d`) never ran it: no Mac runner was free within 15 minutes, so both jobs were
+   dropped and the run ended as a failure with no answers. It is being run again; the answers are still owed here.
 
 Two agents worked on this branch at once on 25 December. Fetch before you start and before you push, and write here what you're on.
 **Now: Swift for the new start (setup, path, first call) in `Core`, then its screens in `App`.**
