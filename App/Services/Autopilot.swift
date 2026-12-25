@@ -55,7 +55,7 @@ import SwiftUI
             go("new-path"); await rest(1.2); go("new-questions"); await rest(1.2)
         }
         store.family { $0.callword = "hajuraama"; $0.wish.words = "I want to talk to her before the wedding without anyone translating" }
-        for t in ["new-understood", "new-path", "new-model"] { go(t); await rest(1.2); await photo(t) }
+        for t in ["new-understood", "new-path", "new-model"] { go(t); await rest(2.5); await photo(t) }
         store.family { $0 = Family(); $0.change { $0.pick("child", in: .people) } }; go("new-understood"); await rest(1); await photo("child-understood"); go("new-path"); await rest(1); await photo("child-path")
         store.family { $0 = Family(); $0.passed = [1]; $0.wish.purpose = "work" }; go("new-understood"); await rest(1); await photo("work-understood"); go("new-path"); await rest(1); await photo("work-path")
         try? Data().write(to: folder.appending(path: "finished"))

@@ -33,7 +33,7 @@ struct Questions: View {
                 if isTapping {
                     Button("Next") { answer("", q) }.buttonStyle(BigButton())
                 } else { field(q) }
-                Text("Your answers stay on this iPhone.").font(.footnote).foregroundStyle(Color.cream.opacity(0.8)).frame(maxWidth: .infinity).padding(.top, 10)
+                Text("Your answers stay on this iPhone.").font(.footnote).multilineTextAlignment(.center).foregroundStyle(Color.cream.opacity(0.8)).frame(maxWidth: .infinity).padding(.top, 10)
             }
         }
         .padding(.horizontal, 20).padding(.bottom, 12).foregroundStyle(Color.cream).background(Color("Night"))
@@ -90,7 +90,7 @@ private struct TurnOn: View {
             Text(title).font(.title.weight(.bold)).accessibilityAddTraits(.isHeader)
             Text(text).fixedSize(horizontal: false, vertical: true)
             Button("Just start with family talk", action: start).buttonStyle(BigButton())
-            Text("You can answer the questions later.").font(.footnote).foregroundStyle(Color.cream.opacity(0.8)).frame(maxWidth: .infinity)
+            Text("You can answer the questions later.").font(.footnote).multilineTextAlignment(.center).foregroundStyle(Color.cream.opacity(0.8)).frame(maxWidth: .infinity)
         }
     }
 }
@@ -154,7 +154,7 @@ struct Understood: View {
                 }
             }.padding(20)
         }
-        .safeAreaInset(edge: .bottom) { Button("Done") { dismiss() }.buttonStyle(BigButton()).padding(.horizontal, 20).padding(.vertical, 10).background(Color("Night").opacity(0.9)) }
+        .safeAreaInset(edge: .bottom) { Button("Done") { dismiss() }.buttonStyle(BigButton()).padding(.horizontal, 20).padding(.vertical, 10).background(Color("Night").ignoresSafeArea()) }
         .foregroundStyle(Color.cream).background(Color("Night"))
         .sheet(item: $editing) { f in
             ScrollView { VStack(alignment: .leading, spacing: 16) { Text(c.asks[f.rawValue]!.ask).font(.title2.weight(.bold)); Choices(field: f); Button("Done") { editing = nil }.buttonStyle(BigButton()) }.padding(20).padding(.top, 14) }
