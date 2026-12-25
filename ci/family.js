@@ -4,8 +4,8 @@ window.makeFamilyBot = (kind = "quick", says = {}) => { let n = 0; const $ = s =
     if (view == "welcome") { tap($('[data-f="begin"]')); return "WELCOME"; }
     if (view == "talk") { const q = $(".now h1").textContent, t = says[q] ?? "I'm not sure"; $("#sayin").value = t; $("#sayform").requestSubmit(); return `ASKED ${q} SAID ${t}`; }
     if (view == "got") { const t = $(".under2").innerText; tap($('[data-f="make"]')); return "UNDERSTOOD " + t; }
-    if (view == "path") { const b = $('.next .big[data-f="play"]') || $('.next [data-f="skip"]'); const t = $(".grow").innerText; if (!b) return "END " + t; tap(b); return "PATH " + b.textContent; }
-    if (view == "did") { const t = $(".under2").innerText, b = $('.foot [data-f="play"]') || $(".foot button"); tap(b); return "DID " + t; }
+    if (view == "path") { const b = (says.day && $('.next [data-f="day"]')) || $('.next .big[data-f="play"]') || $('.next [data-f="skip"]'); const t = $(".grow").innerText; if (!b) return "END " + t; tap(b); return "PATH " + b.textContent; }
+    if (view == "did") { const t = $(".under2").innerText, b = (!says.day && $('.foot [data-f="play"]')) || $(".foot button"); tap(b); return "DID " + t; }
     if (!U || U.m == "wait" || U.m == "note" || U.busy || U.done) return "";
     if (U.m == "tap" || U.m == "panel") { const t = $("#ui").innerText; tap($('[data-a="tap"]')); return "TAP " + t; }
     if (U.m == "term") { const t = $("#ui").innerText; tap($('[data-term]')); return "TERM " + t; }

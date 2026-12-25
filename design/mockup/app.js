@@ -51,13 +51,13 @@ const meet = id => { if (T) { T.met.push(id); } };
 
 /* ---- sound: ready-made voices through one player, and the street and the kitchen made on the spot ---- */
 let VO = null, EARS = {}; const player = new Audio(); player.preload = "auto"; let turn = 0, talking = 0;
-const clip = (t, r) => { const v = VO && (VO[r]?.[t] || ["y", "d", "m", "p"].map(k => VO[k]?.[t]).find(Boolean)); return v && "data:audio/mpeg;base64," + v; };
+const clip = (t, r) => { const v = VO && (VO[r]?.[t] || ["y", "d", "m", "p", "f"].map(k => VO[k]?.[t]).find(Boolean)); return v && "data:audio/mpeg;base64," + v; };
 new Promise((ok, no) => document.head.append(Object.assign(document.createElement("script"), { src: "voice.js", onload: () => ok(window.VOICE), onerror: no }))).then(v => { VO = v; for (const [t, a] of Object.entries(v.ear)) EARS[t] = a.map(EAR.open); }).catch(() => {});
 let ac, amb; // a tap lets an iPhone play sound afterwards
 addEventListener("pointerup", () => { try { ac ||= new (window.AudioContext || window.webkitAudioContext)(); ac.resume(); if (amb && !amb.on) ambience(amb.k); } catch {} if (!VO) { player.src = "data:audio/wav;base64," + btoa("RIFF\xb4\0\0\0WAVEfmt \x10\0\0\0\x01\0\x01\0\x40\x1f\0\0\x40\x1f\0\0\x01\0\x08\0data\x90\0\0\0" + "\x80".repeat(144)); player.play().catch(() => {}); } }, { capture: true });
 async function speak(t, r = "y", o = {}) {
   const me = ++turn; duck(1); for (const x of [].concat(t)) {
-    const u = clip(x, r); if (me != turn) return; talking = r != "y"; if (!u) { await wait(400 + x.length * 45); continue; }
+    const u = clip(x, r); if (me != turn) return; talking = r != "y" && !o.off; if (!u) { await wait(400 + x.length * 45); continue; }
     await new Promise(ok => { const end = () => { player.onended = player.onerror = null; ok(); }; if (FAST()) return ok(); player.src = u; Voice.start(u); player.preservesPitch = !(o.pitch); player.playbackRate = (o.slow ? .74 : 1) * (o.pitch || 1); player.onended = player.onerror = end; player.play().catch(() => { document.querySelectorAll("[data-a=again],.ic[data-say]").forEach(e => e.classList.add("nudge")); end(); }); setTimeout(end, 9000); });
     talking = 0; if (me != turn) return; await wait(120);
   } duck(0); return true;
@@ -82,7 +82,7 @@ const fx = (f, len = .07, v = .09, type = "triangle") => { if (!ac || FAST()) re
 const Pic = (() => {
   let g, cv, sg, cur = "", prev = "", want = "", mixed = 1, shown = 0, scene = "", keep = {}, raf, last = 0, slow = 0, half = 1, t0 = performance.now(), zoom = 1, dark = 1, lid = 0, nextBlink = 2, mouth = 0, goal = {}; const calm = matchMedia("(prefers-reduced-motion:reduce)").matches;
   const PAPER = { street: ["#16050B", "#E8405A", "#4A101C"], arrive: ["#16050B", "#E8405A", "#4A101C"], ride: ["#16050B", "#E8405A", "#4A101C"], kitchen: ["#04191A", "#7FD9B4", "#0A3230"], house: ["#04191A", "#7FD9B4", "#0A3230"], sky: ["#0B1030", "#F7BDCB", "#1A2458"], call: ["#0E1416", "#BFE0D6", "#24383A"], welcome: ["#0E1416", "#F2C9A0", "#2A2A30"] };
-  const name = (s, o) => { return s == "street" ? "abc"[o.who || 0] + "-" + (o.pose || "wait") : s == "kitchen" ? "k-" + (o.pose || "rest") : s == "call" ? (o.who || "v") + "-" + (o.pose || "rest") : s; };
+  const name = (s, o) => { return s == "street" ? "abc"[o.who || 0] + "-" + (o.pose || "wait") : s == "kitchen" ? "k-" + (o.pose || "rest") : s == "call" ? (o.who || "v") + "-" + (o.pose || "rest") : s == "welcome" ? "v-hello" : s; };
   const ZOOM = { lean: 1.090, open: 1.030, call: 1.020, serve: 1.030, glad: 1.030 };
   function to(s, o = {}, cut) { if (!cv) return; if (s != scene) keep = {}; Object.assign(keep, o); const n = name(s, keep), fresh = s != scene || cut; scene = s; goal = { pose: keep.pose, zoom: (ZOOM[keep.pose] || 1) * (s == "kitchen" ? 1.130 : 1), dark: keep.gone ? .16 : 1 }; want = n;
     Film.get(n).then(() => { if (want != n || (cur == n && !fresh)) return; if (fresh || !cur) { prev = cur = n; mixed = 1; shown = FAST() || calm ? 1 : 0; zoom = goal.zoom; dark = goal.dark; } else { prev = cur; cur = n; mixed = FAST() || calm ? 1 : 0; } paint(); }).catch(() => { cv.dataset.flat = 1; });
