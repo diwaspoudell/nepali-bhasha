@@ -97,7 +97,7 @@ struct TalkTests {
     }
     /// A long talk is read afresh from its newest turns, and nothing of it is lost for the memory.
     @MainActor @Test func aLongTalkStillFits() async throws {
-        let m = Told((0..<16).map { said("Number \($0).", "\(["आलु", "साग", "दाल", "भात"][$0 % 4]) \(["राम्रो", "मिठो", "तातो", "चिसो"][$0 / 4]) छ।") }), t = talk(m); t.open(rules.places[0].opens[0])
+        let m = Told((0..<16).map { said("\(String(UnicodeScalar(UInt8(97 + $0))))own it is.", "\(["आलु", "साग", "दाल", "भात"][$0 % 4]) \(["राम्रो", "मिठो", "तातो", "चिसो"][$0 / 4]) छ।") }), t = talk(m); t.open(rules.places[0].opens[0])
         for i in 0..<16 { _ = try await t.answer("अनि \(i)?"); try await t.tidy() }
         #expect(t.turns.count == 33); let l = await m.loaded; #expect(l.count == 1); #expect(l[0].messages.count < 40)
     }
