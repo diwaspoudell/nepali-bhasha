@@ -32,7 +32,7 @@ def tags(w):
 
 
 HINDI = {plain(w) for w in "हाँ चाय हम हमे हमें अच्छा बहुत नहीं मुझे तुम तुम्हारा आप आपको क्यों और लेकिन बेटा पैसे अभी थोड़ा थोडा ठीकहै सब्जी रोटीयाँ मेरेको कैसे जाओ करो खाओ पीयो पिओ आओ बैठो सुनो मत जल्दी सिर्फ वो ये उनको कल परसो बोलो देखो रहा रही रहे था थी है। की में से का".split()} - {plain("से"), plain("का"), plain("कि")}
-BOOK = {plain(w) for w in "अत्यन्त अवश्य कृपया धन्यवाद स्वागत प्रसन्न यद्यपि तथापि आवश्यकता उपलब्ध सम्पूर्ण विश्राम भोजन निवास प्रिय पुत्र पुत्री स्वादिष्ट सहायता पश्चात् थकित अस्तव्यस्त भावुक महसुस प्रयोग अवस्था समस्या व्यस्त चिन्तित हेरचाह सुनिश्चित अनुभव प्रशंसा उत्तम सुन्दर शुभ रात्री साहस".split()}
+BOOK = {plain(w) for w in "अत्यन्त अवश्य कृपया धन्यवाद स्वागत प्रसन्न यद्यपि तथापि आवश्यकता उपलब्ध सम्पूर्ण विश्राम भोजन निवास प्रिय पुत्र पुत्री स्वादिष्ट सहायता पश्चात् थकित अस्तव्यस्त भावुक महसुस प्रयोग अवस्था समस्या व्यस्त चिन्तित हेरचाह सुनिश्चित अनुभव प्रशंसा उत्तम सुन्दर शुभ रात्री साहस प्रयास सुरक्षित चाहन्छ व्यवस्थित प्रतीक्षा ध्वनि".split()}
 WORD = re.compile(r"[\u0900-\u0963\u0970-\u097f\u200d\u200c'’]+")
 
 
@@ -70,6 +70,16 @@ KEYS = set(ENGLISH.read_text(encoding="utf-8").split()) if ENGLISH.exists() else
 def is_english(w):
     """An English word written in Nepali letters, with or without a Nepali ending (टेन्सनले)."""
     return key(w) in KEYS or any(w.endswith(t) and len(w) > len(t) + 2 and key(w[:-len(t)]) in KEYS for t in TAILS)
+
+
+PLAIN = "go look see get take do make know think now today tomorrow yesterday first later maybe then more much many little big old new time day come here there what how why who when where can will want need like say tell try use give put work home house friend something anything thing one two very too also only again still just really was were had did im ill dont cant its thats youre let's lets should must might".split()
+
+
+def again(en, talk):
+    """What they bring up for the third time in four replies, though the learner doesn't talk about it: the radio, and the radio again."""
+    import two
+    mine = [two.bag(m["en"]) for m in talk if m["role"] == "assistant" and m.get("en")][-3:]; theirs = set().union(*[two.bag(m.get("means") or "") for m in talk if m["role"] == "assistant"][-2:], set())
+    x = sorted(w for w in two.bag(en) - two.DULL - {two.STEM(w) for w in PLAIN} - theirs if sum(w in m for m in mine) > 1); return x[0] if x else ""
 
 
 def check(reply, talk, says, lex, en=""):
@@ -119,5 +129,7 @@ def check(reply, talk, says, lex, en=""):
     seen = runs(ps) & {r for m in mine[-8:] for r in runs([plain(w) for w in WORD.findall(m)])}
     if seen: out.append((3, "words said before: " + sorted(seen)[0]))
     if mine and reply.strip() in mine: out.append((6, "the same again"))
+    a = again(en, talk)
+    if a: out.append((3, "again about: " + a))
     if reply.rstrip().endswith("?") and len(mine) > 1 and all(m.rstrip().endswith("?") for m in mine[-2:]): out.append((2, "third question in a row"))
     return out

@@ -107,8 +107,27 @@ def aim(who, talk, can, words=(), port=0):
     t = r["text"].strip().split("\n")[0].partition("Aim:")[2].strip(); return "" if t.lower().startswith("none") else t
 
 
+BACK = "Say in plain English what this Nepali sentence means, exactly as it stands, also when it's odd. One short line."
+ODD = re.compile(r"\b(odd|unusual|incorrect|nonsens\w*|unclear|doesn't make|not natural|grammatical\w* wrong)", re.I)
+
+
+def opener(who, talk, lex, level="", port=0, mind=None, tries=3):
+    """The first line has time: nobody waits for an answer yet. Each try is read back into English; what comes back differently, or odd, isn't said."""
+    got = []
+    for i in range(tries):
+        r = free.ask(one.reading(who, talk, level, mind), port, temperature=.4 if i == 0 else .9, seed=5 + i, max_tokens=60); p = one.parse(r["text"]); f = check.check(p["text"], [], free.PEOPLE[who]["says"], lex, p["en"])
+        b = free.ask([{"role": "system", "content": BACK}, {"role": "user", "content": p["text"]}], port, temperature=0, max_tokens=30)["text"]; got.append({**p, "faults": [y for _, y in f], "back": b, "score": close(p["en"], b) - .3 * sum(x for x, _ in f)})
+        if got[-1]["score"] >= .4: break
+    return max(got, key=lambda x: x["score"])
+
+
+def close(a, b):
+    """How much of one English line is in the other, from 0 to 1. What's called odd counts for less."""
+    x, y = two.bag(a) - two.DULL, two.bag(re.split(r"[(\n]", b)[0]) - two.DULL; return len(x & y) / max(1, len(x | y)) - (.5 if ODD.search(b) else 0)
+
+
 def visit(home, who, now, said, lex, level="", can="talks in whole sentences", port=0, show=print, teacher=False):
-    day(home, who, now, port); once = mind(home, who, now, [], port=port); head = (lambda t, a="": {**once, "aim": a}) if REPLY is one.reply else (lambda t, a="": mind(home, who, now, t, a, port)); talk = [{"role": "user", "content": two.ENTER}]; r = REPLY(who, talk, lex, level, port=port, mind=head(talk)); show(f"-- {when(now)}\n  {who}: {r['text']}  ({r['en']})  {'; '.join(r['faults'])}")
+    day(home, who, now, port); once = mind(home, who, now, [], port=port); head = (lambda t, a="": {**once, "aim": a}) if REPLY is one.reply else (lambda t, a="": mind(home, who, now, t, a, port)); talk = [{"role": "user", "content": two.ENTER}]; r = opener(who, talk, lex, level, port, head(talk)) if REPLY is one.reply else REPLY(who, talk, lex, level, port=port, mind=head(talk)); show(f"-- {when(now)}\n  {who}: {r['text']}  ({r['en']})  {'; '.join(r['faults'])}")
     talk = [{"role": "assistant", "content": r["text"], "en": r["en"], "faults": r["faults"]}]; hint = ""
     for l in said:
         talk.append({"role": "user", "content": l}); talk[-1]["note"] = one.note(talk, head(talk, hint), recall(home, who, now, talk)); r = REPLY(who, talk, lex, level, port=port, mind=head(talk, hint)); talk.append({"role": "assistant", "content": r["text"], "means": r["means"], "en": r["en"], "faults": r["faults"], "ms": r["ms"], "tokens": [r.get("in"), r.get("out")], "others": [t["text"] for t in r["tries"] if t["text"] != r["text"]], **({"aim": hint} if hint else {})})

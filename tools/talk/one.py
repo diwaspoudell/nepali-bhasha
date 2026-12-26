@@ -12,7 +12,7 @@ RULE = """
 Answer in three short lines.
 "They mean:" what they just said, in English. Nepali leaves out who does it: without a person it's usually about themselves.
 "I answer:" what you'd really say back, in English, like a real {role} at home: one or two whole sentences with who does it (I, you, he), at most eight words each, concrete, with your own opinion or a bit of teasing. Pick up the very thing they said, or tell something of your own that it reminds you of. If they asked, answer. What nobody told you about them, you don't know: say so. Never like a counsellor or a proverb. Don't keep telling them to sit, eat or rest.
-"In Nepali:" the same the way a {role} in Kathmandu says it to {to}. Not word by word. {says} Short everyday words in Devanagari. No Hindi. English words that people mix in every day are fine. A gentle ask for later ends in -नु है; the short order is for right now: जाऊ न, never जानु न. A yes or no is said with the verb that was asked: गयौ? गएँ; छ? छैन; not होइन. Feeling sits in small words, not in extra sentences: र? is doubt (सक्छौ र?), पो and रहेछ are what you just noticed, नि is what's plain to both, रे is what you only heard, होला is a guess.
+"In Nepali:" the same the way a {role} in Kathmandu says it to {to}. Not word by word. {says} Short everyday words in Devanagari. No Hindi. English words that people mix in every day are fine. A gentle ask for later ends in -नु है; the short order is for right now: जाऊ न, never जानु न. A yes or no is said with the verb that was asked: गयौ? गएँ; छ? छैन.
 
 How things are said at home:
 {phrases}"""
@@ -56,6 +56,14 @@ def reading(who, talk, level="", mind=None):
     return out
 
 
+YES = re.compile(r"^\s*(हो|होइन|हैन|अँ|अहँ)\s*[,।!]\s*(?=\S+\s+\S)")
+
+
+def straight(text, line):
+    """गाडी चलाउनुभएको छ? is answered with छैन, not होइन. The word goes when nobody asked हो?; what follows it says it all."""
+    return text if set(re.findall(r"[\u0900-\u0963]+", line)) & {"हो", "होइन", "हैन", "होला"} else YES.sub("", text)
+
+
 def parse(t):
     g = lambda k: (re.search(re.escape(HEAD[k]) + r"[ \t]*(.*)", t) or [None, ""])[1].strip(); en = g("e")
     if not en and HEAD["n"] in t: en = t.split(HEAD["n"])[0].strip().split("\n")[-1].strip()                # it sometimes leaves the first heading out
@@ -67,7 +75,9 @@ def reply(who, talk, lex, level="", tries=2, port=0, mind=None):
     import check
     ms, all_ = 0, []
     for i in range(tries):
-        r = free.ask(reading(who, talk, level, mind), port, temperature=.4 if i == 0 else .8, seed=5 + i + len(talk) + 100 * int(os.environ.get("SEED", "0")), max_tokens=130); ms += r["ms"]; p = parse(r["text"])
+        q = reading(who, talk, level, mind)
+        if i: a = next((y[13:] for y in all_[-1]["faults"] if y.startswith("again about: ")), ""); q[-1]["content"] += f" (Not about {a} again, answer what they said.)" if a else " (Say it another way.)"
+        r = free.ask(q, port, temperature=.4 if i == 0 else .8, seed=5 + i + len(talk) + 100 * int(os.environ.get("SEED", "0")), max_tokens=130); ms += r["ms"]; p = parse(r["text"]); p["text"] = straight(p["text"], talk[-1]["content"])
         f = check.check(p["text"], [] if two.LOST.search(talk[-1]["content"]) else talk[:-1], free.PEOPLE[who]["says"], lex, p["en"]); all_.append({**p, "faults": [y for _, y in f], "w": sum(x for x, _ in f), "out": r.get("out"), "in": r.get("in")})
         if all_[-1]["w"] < 3 and p["en"]: break
     b = min(all_, key=lambda x: x["w"]); return {**b, "ms": ms, "tries": all_}

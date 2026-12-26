@@ -24,7 +24,7 @@ public struct Fault: Codable, Sendable, Equatable { public var weight: Int, what
 
 public final class TalkRules: @unchecked Sendable { // nothing here changes once it's read
     public struct Person: Decodable, Sendable { public var says, who, how, others: String; public var always, wants: [String]; var show: [[String]] }
-    struct File: Decodable { var version: String, people: [String: Person], places: [Place], says, names, calls: [String: String], bonds: [String: [String]], rules, one, order, enter, day, remember, pass, teach, lost, past: String, heads: [String: String], style: [[String]], areas: [String], levels: [String: String], dull: [String], glossary: [[String]], hindi, book, stems, helps, tails, ends: [String], third, later: String, small, keep: [String] }
+    struct File: Decodable { var version: String, people: [String: Person], places: [Place], says, names, calls: [String: String], bonds: [String: [String]], rules, one, order, enter, day, remember, pass, teach, lost, past, back, odd, yes: String, plain: [String], heads: [String: String], style: [[String]], areas: [String], levels: [String: String], dull: [String], glossary: [[String]], hindi, book, stems, helps, tails, ends: [String], third, later: String, small, keep: [String] }
     /// Whom a verb form speaks of.
     struct Tags: OptionSet { let rawValue: Int; static let i = Tags(rawValue: 1), we = Tags(rawValue: 2), low = Tags(rawValue: 4), timi = Tags(rawValue: 8), tapai = Tags(rawValue: 16), they = Tags(rawValue: 128), order = Tags(rawValue: 256), nobody = Tags(rawValue: 512) }
 
@@ -33,7 +33,7 @@ public final class TalkRules: @unchecked Sendable { // nothing here changes once
         do { return try TalkRules(Data(contentsOf: Bundle.module(named: "talk")), words: text("words"), english: text("english")) } catch { fatalError("talk.json can't be read: \(error)") }
     }()
     let file: File, forms: [String: Tags], words: Set<String>, english: Set<String>
-    private let stems: Set<String>, hindi: Set<String>, small: Set<String>, dull: Set<String>, lost: NSRegularExpression, past: NSRegularExpression, third: NSRegularExpression, later: NSRegularExpression
+    private let stems: Set<String>, hindi: Set<String>, small: Set<String>, dull: Set<String>, common: Set<String>, odd: NSRegularExpression, lost: NSRegularExpression, past: NSRegularExpression, third: NSRegularExpression, later: NSRegularExpression
     public var version: String { file.version }
     public var people: [String: Person] { file.people }
     public var places: [Place] { file.places }
@@ -47,7 +47,7 @@ public final class TalkRules: @unchecked Sendable { // nothing here changes once
             if p.count > 1, let bits = Int(p[1], radix: 16) { f[word] = Tags(rawValue: bits) }
         }
         forms = f; words = all
-        stems = Set(file.stems); hindi = Set(file.hindi); small = Set(file.small); dull = Set(file.dull)
+        stems = Set(file.stems); hindi = Set(file.hindi); small = Set(file.small); dull = Set(file.dull); common = Set(file.plain); odd = try NSRegularExpression(pattern: file.odd, options: [.caseInsensitive])
         lost = try NSRegularExpression(pattern: file.lost, options: [.caseInsensitive]); past = try NSRegularExpression(pattern: file.past, options: [.caseInsensitive]); third = try NSRegularExpression(pattern: file.third); later = try NSRegularExpression(pattern: file.later)
     }
 
@@ -202,6 +202,23 @@ public final class TalkRules: @unchecked Sendable { // nothing here changes once
         if e.isEmpty, let r = text.range(of: file.heads["n"]!) { e = text[..<r.lowerBound].trimmingCharacters(in: .whitespacesAndNewlines).split(separator: "\n").last.map { $0.trimmingCharacters(in: .whitespaces) } ?? "" }
         return (part("m"), e, n)
     }
+    /// गाडी चलाउनुभएको छ? is answered with छैन, not होइन. The word goes when nobody asked हो?; what follows it says it all.
+    func straight(_ reply: String, after line: String) -> String {
+        guard Set(Self.nepali(line)).isDisjoint(with: ["हो", "होइन", "हैन", "होला"]) else { return reply }
+        return reply.replacing(try! Regex(file.yes), maxReplacements: 1) { _ in "" }
+    }
+    /// What a Nepali line means, read by a model that isn't told what it was meant to say.
+    func backwards(_ nepali: String) -> Request { Request(system: file.back, messages: [Part(nepali)], warmth: 0, most: 30) }
+    /// How much of one English line is in the other, from 0 to 1. What's called odd counts for less.
+    func closeness(_ a: String, _ b: String) -> Double {
+        let plain = b.split(maxSplits: 1, omittingEmptySubsequences: false) { $0 == "(" || $0.isNewline }.first.map(String.init) ?? "", x = meaning(a), y = meaning(plain)
+        return Double(x.intersection(y).count) / Double(max(1, x.union(y).count)) - (odd.firstMatch(in: b, range: NSRange(b.startIndex..., in: b)) == nil ? 0 : 0.5)
+    }
+    /// What they bring up for the third time in four replies, though the learner doesn't talk about it: the radio, and the radio again.
+    func again(_ english: String, after talk: [TalkTurn]) -> String? {
+        let replies = talk.filter { !$0.isLearner }, mine = replies.filter { !($0.english ?? "").isEmpty }.suffix(3).map { Self.bag($0.english!) }, theirs = replies.suffix(2).reduce(into: Set<String>()) { $0.formUnion(Self.bag($1.means ?? "")) }
+        return meaning(english).subtracting(common).subtracting(theirs).filter { w in mine.count { $0.contains(w) } > 1 }.min()
+    }
     /// The first sentence, once it's surely over: something follows it, or nothing more comes.
     static func first(of nepali: String, isWhole: Bool) -> String? {
         if let i = nepali.firstIndex(where: { "।?!".contains($0) }) {
@@ -263,6 +280,7 @@ public final class TalkRules: @unchecked Sendable { // nothing here changes once
         let seen = runs(ps).intersection(mine.suffix(8).reduce(into: Set<String>()) { $0.formUnion(runs(Self.nepali($1).map(Self.plain))) })
         if let s = seen.min(by: { $0.unicodeScalars.lexicographicallyPrecedes($1.unicodeScalars) }) { add(3, "words said before: " + s) }
         if mine.contains(reply.trimmingCharacters(in: .whitespacesAndNewlines)) { add(6, "the same again") }
+        if let a = again(english, after: talk) { add(3, "again about: " + a) }
         let asks = { (s: String) in s.trimmingCharacters(in: .whitespacesAndNewlines).hasSuffix("?") }
         if asks(reply), mine.count > 1, mine.suffix(2).allSatisfy(asks) { add(2, "third question in a row") }
         return out

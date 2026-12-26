@@ -61,8 +61,21 @@ public struct Record: Codable, Sendable, Equatable {
     public func begin() async throws -> Line {
         let who = place.person; if !home.owed.isEmpty { _ = try? await remember() } // of a talk that the app was closed after
         if let r = home.dayRequest(who, now(), rules, calendar) { let t = try await mind.write(r, seed: Int(now().timeIntervalSince1970 / 86400) + who.count); home.keepDay(who, t, now(), calendar) }
-        try await load(); do { let l = try await answer(rules.file.enter).line; turns.removeAll(where: \.isLearner); records = []; return l }
-        catch let e as Trouble { _ = e; let l = place.opens.randomElement()!; open(l); return l }
+        try await load(); if let l = try await opener() { return l }; let l = place.opens.randomElement()!; open(l); try await load(); return l
+    }
+    /// The first line has time: nobody waits for an answer yet. Each try is read back into English, and what comes back differently, or odd, isn't said.
+    private func opener() async throws -> Line? {
+        var asked = TalkTurn(learner: rules.file.enter), best: (line: Line, means: String, score: Double, at: Int)?, last = 0; asked.note = rules.note([asked], recall: home.recall(place.person, now(), [asked], rules, calendar))
+        for i in 0..<3 where (best?.score ?? -1) < 0.4 {
+            var text = ""; let again = isLoose; isLoose = true; last = i
+            for try await t in mind.say(asked.text + (asked.note ?? "") + (i > 0 ? " (Something else.)" : ""), most: 60, again: again) { text = t }
+            let r = rules.read(text); guard !r.nepali.isEmpty else { continue }
+            let bad = rules.faults(r.nepali, after: [], says: rules.people[place.person]!.says, english: r.english).map(\.weight).reduce(0, +), score = rules.closeness(r.english, try await mind.write(rules.backwards(r.nepali), seed: 1)) - 0.3 * Double(bad)
+            if score > best?.score ?? -9 { best = (Line(ne: r.nepali, ro: Sounds.latin(r.nepali), en: r.english), r.means, score, i) }
+        }
+        guard let b = best, b.score > 0 else { return nil }
+        open(b.line); if b.at == last { isLoose = false } else { try await load() } // the model has to know which of them was said
+        return b.line
     }
     /// Between turns, while they speak or the learner thinks: the teacher looks at the talk.
     public func look() async throws { guard turns.count >= 5, turns.count % 4 == 1 else { return }; aim = Household.aim(from: try await mind.write(Household.aimRequest(place.person, turns, can: can, words: words, rules), seed: 1)) }
@@ -91,12 +104,12 @@ public struct Record: Codable, Sendable, Equatable {
             var best: (means: String, english: String, nepali: String, faults: [Fault])?, spoken: String?, at: Int?, tries = 0
             for i in 0..<2 where spoken == nil && (best.map { weight($0.faults) >= 3 } ?? true) {
                 var text = ""; tries += 1; let again = isLoose; isLoose = true
-                for try await t in mind.say(heard + (asked.note ?? "") + (i > 0 ? " (Say it another way.)" : ""), most: 130, again: again) {
-                    text = t; let r = rules.read(t); guard spoken == nil, let s = TalkRules.first(of: r.nepali, isWhole: false) else { continue }
+                for try await t in mind.say(heard + (asked.note ?? "") + (i > 0 ? hint(best?.faults ?? []) : ""), most: 130, again: again) {
+                    text = t; var r = rules.read(t); r.nepali = rules.straight(r.nepali, after: heard); guard spoken == nil, let s = TalkRules.first(of: r.nepali, isWhole: false) else { continue }
                     let f = rules.faults(s, after: old, says: says, english: r.english); if weight(f) >= 3 { break }
                     spoken = s; at = passed(); first(Line(ne: s, ro: Sounds.latin(s), en: r.english))
                 }
-                try Task.checkCancellation(); var r = rules.read(text); guard !r.nepali.isEmpty else { continue }
+                try Task.checkCancellation(); var r = rules.read(text); r.nepali = rules.straight(r.nepali, after: heard); guard !r.nepali.isEmpty else { continue }
                 var f = rules.faults(r.nepali, after: old, says: says, english: r.english)
                 if let spoken, weight(f) >= 3 { r.nepali = spoken; f = rules.faults(spoken, after: old, says: says, english: r.english) } // what's wrong stands in the rest: that isn't said
                 if best == nil || weight(f) < weight(best!.faults) { best = (r.means, r.english, r.nepali, f) }
@@ -105,6 +118,10 @@ public struct Record: Codable, Sendable, Equatable {
             isLoose = false; turns.append(TalkTurn(reply: b.nepali, means: b.means, english: b.english)); note(heard, b.means, b.english, b.nepali, passed(), tries, b.faults, before); records[records.count - 1].first = at ?? passed()
             return Reply(line: Line(ne: b.nepali, ro: Sounds.latin(b.nepali), en: b.english), faults: b.faults)
         } catch { turns = before; throw error }
+    }
+    private func hint(_ f: [Fault]) -> String {
+        guard let a = f.first(where: { $0.what.hasPrefix("again about: ") }) else { return " (Say it another way.)" }
+        return " (Not about \(a.what.dropFirst(13)) again, answer what they said.)"
     }
     /// How long the learner waited, as the app measured it.
     public func waited(sound: Int, pause: Int?) { guard let i = records.indices.last else { return }; records[i].sound = sound; records[i].pause = pause }
