@@ -14,7 +14,7 @@ import SwiftUI
     private(set) var heard = ""
     private(set) var isOff = false
     let reel = Reel(), ears = Microphone()
-    private let talk: FreeTalk, mind: any Mind
+    private let talk: FreeTalk, mind: any Mind, kin: [String: Relation]
     @ObservationIgnored private var work: Task<Void, Never>?
     @ObservationIgnored private var typed: String?
     @ObservationIgnored private var isTalking = false
@@ -23,7 +23,8 @@ import SwiftUI
     @ObservationIgnored var stand: (() async -> String?)?
     var records: [Record] { talk.records }
 
-    init(_ p: Place, isNew: Bool, mind: any Mind = Talker.shared) {
+    init(_ p: Place, isNew: Bool, kin: [String: Relation] = [:], mind: any Mind = Talker.shared) {
+        self.kin = kin;
         place = p; self.mind = mind; isMeant = isNew; talk = FreeTalk(p, level: isNew ? "beginner" : "", home: Remembered.home, mind: mind)
         reel.speaking = { [weak self] in self?.isTalking == true ? Player.shared.mouth : 0 }
     }
@@ -32,7 +33,9 @@ import SwiftUI
         FilmStock.shared?.prepare([place.picture]); reel.look(place.picture, zoom: 1.02)
         work = Task {
             do {
-                await Remembered.work?.value; talk.remind(Remembered.home)
+                await Remembered.work?.value; var h = Remembered.home
+                for (v, who) in [("mother", "aama"), ("father", "buwa")] { h.bonds[who] = kin[v]?.who; h.calls[who] = kin[v]?.callword()?.ne }
+                talk.remind(h)
                 if let t = mind as? Talker { async let a: Void = t.wake(); async let b = Listener.shared.wake(); _ = await b; try await a }
                 try await say(try await talk.begin()); Remembered.home = talk.home
                 while !Task.isCancelled { try await turn() }

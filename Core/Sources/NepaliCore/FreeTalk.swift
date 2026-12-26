@@ -58,7 +58,7 @@ public struct Record: Codable, Sendable, Equatable {
     /// After the talk: what stays with this person, and what they'd tell at home.
     public func remember() async throws {
         guard turns.contains(where: \.isLearner) else { return }; let who = place.person
-        let told = home.keep(who, try await mind.write(Home.rememberRequest(who, turns, rules), seed: 3), now(), rules, calendar)
+        let told = home.keep(who, try await mind.write(home.rememberRequest(who, turns, rules), seed: 3), now(), rules, calendar)
         if !told.isEmpty { home.pass(who, told, try await mind.write(Home.passRequest(who, told, rules), seed: 3), now(), calendar) }
     }
 
@@ -76,7 +76,7 @@ public struct Record: Codable, Sendable, Equatable {
             guard !english.isEmpty else { throw Trouble.nothingToSay }
             var ways: [(String, [Fault])] = []
             for i in 0..<3 where i == 0 || clock.now - start < patience || ways.allSatisfy({ !$0.1.isEmpty }) {
-                var r = rules.saying(who, talk, english, level: level); if i > 0 { r.warmth = 0.9 }
+                var r = rules.saying(who, talk, english, level: level, head: head); if i > 0 { r.warmth = 0.9 }
                 let t = try await mind.write(r, seed: seed * 10 + i).trimmingCharacters(in: .whitespacesAndNewlines).split(separator: "\n").first.map(String.init) ?? ""
                 if !t.isEmpty, !ways.contains(where: { $0.0 == t }) { ways.append((t, rules.faults(t, after: rules.isLost(heard) ? [] : before, says: rules.people[who]!.says))) }
             }
@@ -84,7 +84,7 @@ public struct Record: Codable, Sendable, Equatable {
             guard let least = ways.map({ weight($0.1) }).min() else { throw Trouble.nothingToSay }
             let best = ways.filter { weight($0.1) == least }; var pick = 0
             if best.count > 1, clock.now - start < patience {
-                let a = try await mind.write(rules.picking(who, english, best.map(\.0)), seed: seed).unicodeScalars.first { ("A"..."C").contains($0) }
+                let a = try await mind.write(rules.picking(who, english, best.map(\.0), head: head), seed: seed).unicodeScalars.first { ("A"..."C").contains($0) }
                 pick = min(best.count - 1, Int((a?.value ?? 65) - 65))
             }
             try Task.checkCancellation()

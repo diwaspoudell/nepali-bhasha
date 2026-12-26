@@ -15,7 +15,7 @@ struct TalkTests {
         #expect(r.system == m[0].content); #expect(r.messages.map(\.text) == m.dropFirst().map(\.content)); #expect(r.messages.map(\.fromModel) == m.dropFirst().map { $0.role == "assistant" })
     }
 
-    let head = Head(when: "Saturday, 26 December, evening", day: ["You saw a kite on the roof."], wants: ["You want to repair the radio."], kept: ["They told you (yesterday): They bought a guitar."], heard: ["Buwa told you (2 days ago): They have a new office."], aim: "ask about yesterday")
+    let head = Head(when: "Saturday, 26 December, evening", day: ["You saw a kite on the roof."], wants: ["You want to repair the radio."], kept: ["They told you (yesterday): They bought a guitar."], heard: ["Buwa told you (2 days ago): They have a new office."], aim: "ask about yesterday", bond: "my mother", calls: ["aama": "मामु"])
 
     @Test func soundsAreTheSame() { for x in f.sounds { #expect(Sounds.say(x[0]) == x[1], "\(x[0])"); #expect(Sounds.latin(x[0]) == x[2], "\(x[0])") } }
     @Test func spellingIsTheSame() { for x in f.plain { #expect(TalkRules.plain(x[0]) == x[1]) } }
@@ -23,7 +23,7 @@ struct TalkTests {
         for t in f.talks {
             let all = turns(t), at = [1, 9, 23]
             for (i, m) in zip(at, t.plans) { same(rules.planning(t.who, Array(all[..<i]), level: t.level, head: head), m) }
-            for (i, m) in zip(at, t.says) { same(rules.saying(t.who, Array(all[..<i]), all[i].english!, level: t.level), m) }
+            for (i, m) in zip(at, t.says) { same(rules.saying(t.who, Array(all[..<i]), all[i].english!, level: t.level, head: head), m) }
         }
     }
     @Test func theFirstLineIsAskedForInTheSameWay() { same(rules.planning("aama", [TalkTurn(learner: rules.file.enter)], head: head), f.enter); #expect(Home.aimRequest("aama", Array(turns(f.talks[0])[..<8]), can: "", words: [], rules).messages[0].text == f.teach) }

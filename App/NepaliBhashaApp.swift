@@ -9,7 +9,7 @@ struct NepaliBhashaApp: App {
 
 /// Which screen is showing. The app opens on the first visit, and after that on the scene that comes next.
 struct Root: View {
-    private enum Screen { case scene(Playing), ready, talk(Talking), noticed, questions, home([Standing.Offer]), you, page(String) }
+    private enum Screen { case scene(Playing), ready, who(Place), talk(Talking), noticed, questions, home([Standing.Offer]), you, page(String) }
     @Environment(Store.self) private var store
     @State private var screen: Screen?
     @State private var chooser = Chooser()
@@ -20,7 +20,8 @@ struct Root: View {
             switch screen {
             case nil: Color.clear
             case .scene(let p): SceneView(playing: p, leave: { p.leave(); home() }).id(p.id).transition(.comes)
-            case .ready: GettingReady(on: talk, back: home).transition(.comes)
+            case .ready: GettingReady(on: { talk() }, back: home).transition(.comes)
+            case .who(let p): ScrollView { Who(they: p.person == "buwa" ? "he" : "she") { k in store.family { $0.kin[p.person == "buwa" ? "father" : "mother"] = k }; talk(p) }.padding(22) }.foregroundStyle(Color.cream).tint(Color.cream).preferredColorScheme(.dark).transition(.comes)
             case .talk(let t): TalkingView(talking: t) { t.leave(); home() }.id(t.id).transition(.comes)
             case .noticed: Noticed { store.family.wish.asked.isEmpty ? show(.questions) : home() }.transition(.comes)
             case .questions: Questions { chooser.think(store.family); home() }.transition(.comes)
@@ -44,7 +45,10 @@ struct Root: View {
     /// Free talk, each time with the other one of the two.
     private func talk() {
         let all = TalkRules.shared.places, n = UserDefaults.standard.integer(forKey: "talks"); UserDefaults.standard.set(n + 1, forKey: "talks")
-        let t = Talking(all[n % all.count], isNew: store.family.standing.rows().count < 5); show(.talk(t)); t.start()
+        let p = all[n % all.count]; if store.family.kin[p.person == "buwa" ? "father" : "mother"] == nil { show(.who(p)) } else { talk(p) } // never a word for someone that the learner didn't give
+    }
+    private func talk(_ p: Place) {
+        let t = Talking(p, isNew: store.family.standing.rows().count < 5, kin: store.family.kin); show(.talk(t)); t.start()
     }
     private func go(_ to: String) {
         switch to { case "home": home(); case "visit": play(nil); case "you": show(.you); case "questions": show(.questions); case "noticed": show(.noticed); case "ready": show(.ready)

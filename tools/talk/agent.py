@@ -2,7 +2,7 @@
 Nobody knows what only somebody else was told. What's fit to pass on goes on the family's one list, with whom it came from.
 All of them run on the one model, one at a time. What's here runs between talks, never while the learner waits.
 
-A home is a dictionary, kept as a file: {"aama": {"kept": [{"by": "you"|"them", "en", "day"}], "days": {"2026-12-26": [...]}, "talks": n}, ..., "family": [{"from", "en", "day"}]}
+A home is a dictionary, kept as a file: {"aama": {"kept": [{"by": "you"|"them", "en", "day"}], "days": {"2026-12-26": [...]}, "talks": n}, ..., "family": [{"from", "en", "day"}], "kin": {"aama": {"bond": "my mother", "calls": {"aama": "मामु"}}}}
 python3 tools/talk/agent.py <home.json> <person> <2026-12-26T19:10> "line" ...    one visit: they speak first, then answer each line, then remember"""
 import datetime, json, os, pathlib, re, sys
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
@@ -28,8 +28,8 @@ def lines(text, most, longest=16):
     out = [re.sub(r"^[\s\-*•\d.)]+", "", l).strip() for l in text.split("\n")]; return [l for l in out if 3 <= len(l.split()) <= longest][:most]
 
 
-def who_is(who):
-    p = free.PEOPLE[who]; return f'{p["who"]} You are {p["how"]}. {" ".join(p["always"])} These days: {" ".join(p["wants"])}'
+def who_is(who, home=None):
+    p = free.PEOPLE[who]; return f'{free.filled(who, p["who"], (home or {}).get("kin", {}).get(who))} You are {p["how"]}. {" ".join(p["always"])} These days: {" ".join(p["wants"])}'
 
 
 DAY = "\n\nIt's {when}. Write three small, ordinary things of your day today, in simple English, one a line, at most eight words each, each starting with \"You\". What you did, saw, or are busy with. They have to fit everything above, the time of day and the season in Kathmandu. No big news, nobody ill, nothing about the person you talk to.{old}"
@@ -40,7 +40,7 @@ def day(home, who, now, port=0):
     me = home.setdefault(who, {"kept": [], "days": {}, "talks": 0}); k = now.date().isoformat()
     if k not in me["days"]:
         old = [l for d in sorted(me["days"])[-4:] for l in me["days"][d]]
-        r = free.ask([{"role": "system", "content": who_is(who) + DAY.format(when=when(now), old=" Other than on the days before: " + " ".join(old) if old else "")}, {"role": "user", "content": "Your day."}], port, temperature=.9, seed=now.toordinal() + len(who), max_tokens=90)
+        r = free.ask([{"role": "system", "content": who_is(who, home) + DAY.format(when=when(now), old=" Other than on the days before: " + " ".join(old) if old else "")}, {"role": "user", "content": "Your day."}], port, temperature=.9, seed=now.toordinal() + len(who), max_tokens=90)
         me["days"][k] = [l for l in lines(r["text"], 3) if l.startswith("You")]
     return me["days"][k]
 
@@ -52,7 +52,7 @@ def mind(home, who, now, talk, aim="", port=0):
     heard = [f for f in home.get("family", []) if f["from"] != who][-3:]
     fresh = lambda s: not any(same(s, e) for e in en)
     return {"when": when(now), "day": [x for x in day(home, who, now, port) if fresh(x)], "always": free.PEOPLE[who]["always"], "wants": [w for w in free.PEOPLE[who]["wants"] if fresh(w)],
-            "kept": [f'{"They told you" if k["by"] == "them" else "You told them"} ({ago(k["day"], now)}): {k["en"]}' for k in near + kept[-6:]], "heard": [f'{NAME[f["from"]]} told you ({ago(f["day"], now)}): {f["en"]}' for f in heard if fresh(f["en"])], "aim": aim}
+            "kept": [f'{"They told you" if k["by"] == "them" else "You told them"} ({ago(k["day"], now)}): {k["en"]}' for k in near + kept[-6:]], "heard": [f'{NAME[f["from"]]} told you ({ago(f["day"], now)}): {f["en"]}' for f in heard if fresh(f["en"])], "aim": aim, **home.get("kin", {}).get(who, {})}
 
 
 REMEMBER = "\n\nBelow is a talk you just had. Which few things would you still know next week? Write at most five lines in simple English, at most twelve words each, only what was really said, each starting with \"They:\" or \"I:\":\n\"They: ...\" for what they told you about their own life.\n\"I: ...\" for what you told them about yourself or promised.\nWrite \"they\" for the person, never he or she. Say when, if it was about a day. No greetings, no food offered, no feelings about the talk."
@@ -62,7 +62,7 @@ PASS = "You are {me} in a Nepali family. Which of these things, that {them} told
 def remember(home, who, talk, now, port=0):
     """After a talk: what stays with this person, and what they'd tell at home."""
     me = home[who]; said = "\n".join(x for m in talk if m["role"] == "assistant" for x in ([f'They: {m["means"]}'] if m.get("means") else []) + [f'I: {m["en"]}'])
-    r = free.ask([{"role": "system", "content": who_is(who) + REMEMBER}, {"role": "user", "content": said}], port, temperature=.2, seed=3, max_tokens=130); new = []
+    r = free.ask([{"role": "system", "content": who_is(who, home) + REMEMBER}, {"role": "user", "content": said}], port, temperature=.2, seed=3, max_tokens=130); new = []
     for l in r["text"].split("\n"):
         m = re.match(r"\W*(They|I)\b[:\s]*(.+)", l.strip())
         if m and not any(same(m[2], k["en"]) for k in new):
@@ -71,7 +71,7 @@ def remember(home, who, talk, now, port=0):
     new = new[:5]; me["kept"] = (me["kept"] + new)[-KEEP:]; me["talks"] += 1
     theirs = [k for k in new if k["by"] == "them"]
     if theirs:
-        r = free.ask([{"role": "system", "content": PASS.format(me=NAME[who], them="the one married to your child", other=NAME[ALSO[who]])}, {"role": "user", "content": "\n".join(f"{i + 1}. {k['en']}" for i, k in enumerate(theirs))}], port, temperature=0, max_tokens=12)
+        r = free.ask([{"role": "system", "content": PASS.format(me=NAME[who], them="someone younger in the family", other=NAME[ALSO[who]])}, {"role": "user", "content": "\n".join(f"{i + 1}. {k['en']}" for i, k in enumerate(theirs))}], port, temperature=0, max_tokens=12)
         for i in {int(x) for x in re.findall(r"\d", r["text"])}:
             if 0 < i <= len(theirs): home.setdefault("family", []).append({"from": who, "en": theirs[i - 1]["en"], "day": now.date().isoformat()})
     return new

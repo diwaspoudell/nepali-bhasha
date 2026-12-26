@@ -17,10 +17,19 @@ def ask(messages, port=0, **k):
     r = urllib.request.Request(f"http://127.0.0.1:{port}", json.dumps({"messages": messages, **k}).encode()); return json.loads(urllib.request.urlopen(r, timeout=300).read())
 
 
-def brief(p, mind=None):
+def kin(who, mind=None):
+    """Who this person is to the learner, as the learner said it: (age, role, for the brief, for the wording) and the words used in this family."""
+    m = mind or {}; b = PEOPLE["bonds"]; k = b.get(m.get("bond", {"aama": "partner's mother", "buwa": "partner's father"}[who]), b[""]); return k, {**PEOPLE["calls"], **m.get("calls", {})}
+
+
+def filled(who, t, mind=None):
+    (age, role, bond, _), calls = kin(who, mind); return t.format(age=age, role=role, bond=bond, **calls)
+
+
+def brief(who, mind=None):
     """Who they are, and what's in their head (agent.mind): today, what they want, what was told in earlier talks."""
-    m = mind or {}; part = lambda head, k: f"\n\n{head}\n" + "\n".join("- " + x for x in m[k]) if m.get(k) else ""
-    return f'{p["who"]} You are {p["how"]}. {" ".join(p["always"])}\n{p["others"]}\n{PEOPLE["rules"]}' + (f'\n\nIt\'s {m["when"]}.' if m.get("when") else "") + part("Your day today. Tell it only if it fits, and one thing at a time:", "day") + part("On your mind these days:", "wants") + part("From your earlier talks with them, all still true. Don't tell it again as if it were new, ask how it went:", "kept") + part("What you heard at home:", "heard") + (f'\n\nA hint, only if it fits what they just said: {m["aim"]}' if m.get("aim") else "")
+    p = PEOPLE[who]; m = mind or {}; part = lambda head, k: f"\n\n{head}\n" + "\n".join("- " + x for x in m[k]) if m.get(k) else ""
+    return f'{filled(who, p["who"], m)} You are {p["how"]}. {" ".join(p["always"])}\n{filled(who, p["others"], m)}\n{PEOPLE["rules"]}' + (f'\n\nIt\'s {m["when"]}.' if m.get("when") else "") + part("Your day today. Tell it only if it fits, and one thing at a time:", "day") + part("On your mind these days:", "wants") + part("From your earlier talks with them, all still true. Don't tell it again as if it were new, ask how it went:", "kept") + part("What you heard at home:", "heard") + (f'\n\nA hint, only if it fits what they just said: {m["aim"]}' if m.get("aim") else "")
 
 
 def reply(who, talk, lex, level="", tries=3, port=0, mind=None):
@@ -28,10 +37,10 @@ def reply(who, talk, lex, level="", tries=3, port=0, mind=None):
     import two
     pl = two.plan(who, talk, level, port, mind=mind); all_, ms = [], pl["ms"]
     for i in range(tries):
-        t, m = two.said(who, talk, pl["en"], level, port, .2 if i == 0 else .9, i + 7 * len(talk)); ms += m
+        t, m = two.said(who, talk, pl["en"], level, port, .2 if i == 0 else .9, i + 7 * len(talk), mind); ms += m
         if t in [x["text"] for x in all_]: continue
         f = check.check(t, [] if two.LOST.search(talk[-1]["content"]) else talk[:-1], PEOPLE[who]["says"], lex); all_.append({"text": t, "faults": [y for _, y in f], "w": sum(x for x, _ in f)})
-    least = min(x["w"] for x in all_); best = [x for x in all_ if x["w"] == least]; i, m = two.pick(who, pl["en"], [x["text"] for x in best], port)
+    least = min(x["w"] for x in all_); best = [x for x in all_ if x["w"] == least]; i, m = two.pick(who, pl["en"], [x["text"] for x in best], port, mind)
     return {**best[i], **{k: pl[k] for k in ("means", "en")}, "ms": ms + m, "tries": all_}
 
 

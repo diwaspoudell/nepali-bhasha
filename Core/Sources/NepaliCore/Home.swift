@@ -3,7 +3,9 @@ import Foundation
 /// What one person has in their head for the next answer.
 public struct Head: Sendable, Equatable {
     public var when = "", day: [String] = [], wants: [String] = [], kept: [String] = [], heard: [String] = [], aim = ""
-    public init(when: String = "", day: [String] = [], wants: [String] = [], kept: [String] = [], heard: [String] = [], aim: String = "") { self.when = when; self.day = day; self.wants = wants; self.kept = kept; self.heard = heard; self.aim = aim }
+    /// Who they are to the learner (one of the relatives of the course), and what everybody is called in this family.
+    public var bond: String?, calls: [String: String] = [:]
+    public init(when: String = "", day: [String] = [], wants: [String] = [], kept: [String] = [], heard: [String] = [], aim: String = "", bond: String? = nil, calls: [String: String] = [:]) { self.bond = bond; self.calls = calls; self.when = when; self.day = day; self.wants = wants; self.kept = kept; self.heard = heard; self.aim = aim }
 }
 
 /// Everybody in the family is an agent of their own: a character that lasts, days that differ, and a memory of what they and the learner told each other.
@@ -13,12 +15,14 @@ public struct Home: Codable, Sendable, Equatable {
     public struct Kept: Codable, Sendable, Equatable { public var byLearner: Bool, english: String, day: String }
     public struct Member: Codable, Sendable, Equatable { public var kept: [Kept] = [], days: [String: [String]] = [:], talks = 0 }
     public struct Passed: Codable, Sendable, Equatable { public var from: String, english: String, day: String }
+    /// Said by the learner, never guessed: who each person is to them, and what they call each other. Set by the app before a talk.
+    public var bonds: [String: String] = [:], calls: [String: String] = [:]
     public private(set) var members: [String: Member] = [:], family: [Passed] = []
     static let most = 40
     public init() {}
     public var isEmpty: Bool { members.values.allSatisfy(\.kept.isEmpty) && family.isEmpty }
     /// The learner wants this person to forget, or everybody. What was passed on from them goes too.
-    public mutating func forget(_ who: String? = nil) { if let who { members[who] = nil; family.removeAll { $0.from == who } } else { self = Home() } }
+    public mutating func forget(_ who: String? = nil) { if let who { members[who] = nil; family.removeAll { $0.from == who } } else { members = [:]; family = [] } }
 
     static func key(_ d: Date, _ c: Calendar) -> String { let p = c.dateComponents([.year, .month, .day], from: d); return String(format: "%04d-%02d-%02d", p.year!, p.month!, p.day!) }
     static func when(_ d: Date, _ c: Calendar) -> String {
@@ -38,7 +42,7 @@ public struct Home: Codable, Sendable, Equatable {
     func dayRequest(_ who: String, _ now: Date, _ r: TalkRules, _ c: Calendar) -> Request? {
         let m = members[who] ?? Member(); guard m.days[Self.key(now, c)] == nil else { return nil }
         let old = m.days.keys.sorted().suffix(4).flatMap { m.days[$0]! }
-        return Request(system: r.whoIs(who) + r.file.day.replacing("{when}", with: Self.when(now, c)).replacing("{old}", with: old.isEmpty ? "" : " Other than on the days before: " + old.joined(separator: " ")), messages: [Part("Your day.")], warmth: 0.9, most: 90)
+        return Request(system: r.whoIs(who, me(who)) + r.file.day.replacing("{when}", with: Self.when(now, c)).replacing("{old}", with: old.isEmpty ? "" : " Other than on the days before: " + old.joined(separator: " ")), messages: [Part("Your day.")], warmth: 0.9, most: 90)
     }
     mutating func keepDay(_ who: String, _ text: String, _ now: Date, _ c: Calendar) {
         let all = text.split(separator: "\n").map { String($0.drop { $0.isWhitespace || $0.isNumber || "-*•.)".contains($0) }).trimmingCharacters(in: .whitespaces) }.filter { (3...16).contains($0.split(separator: " ").count) }.prefix(3).filter { $0.hasPrefix("You") }
@@ -55,14 +59,15 @@ public struct Home: Codable, Sendable, Equatable {
         let fresh = { (s: String) in !en.contains { r.isSame(s, $0) } }, p = r.people[who]!
         return Head(when: Self.when(now, c), day: (m.days[Self.key(now, c)] ?? []).filter(fresh), wants: p.wants.filter(fresh),
                     kept: (near + m.kept.suffix(6)).map { "\($0.byLearner ? "They told you" : "You told them") (\(Self.ago($0.day, now, c))): \($0.english)" },
-                    heard: family.filter { $0.from != who }.suffix(3).filter { fresh($0.english) }.map { "\(r.file.names[$0.from]!) told you (\(Self.ago($0.day, now, c))): \($0.english)" }, aim: aim)
+                    heard: family.filter { $0.from != who }.suffix(3).filter { fresh($0.english) }.map { "\(r.file.names[$0.from]!) told you (\(Self.ago($0.day, now, c))): \($0.english)" }, aim: aim, bond: bonds[who], calls: calls)
     }
+    private func me(_ who: String) -> Head { Head(bond: bonds[who], calls: calls) }
 
     // MARK: after a talk
 
-    static func rememberRequest(_ who: String, _ talk: [TalkTurn], _ r: TalkRules) -> Request {
+    func rememberRequest(_ who: String, _ talk: [TalkTurn], _ r: TalkRules) -> Request {
         let said = talk.filter { !$0.isLearner }.flatMap { t in ((t.means ?? "").isEmpty ? [] : ["They: \(t.means!)"]) + ["I: \(t.english ?? "")"] }
-        return Request(system: r.whoIs(who) + r.file.remember, messages: [Part(said.joined(separator: "\n"))], warmth: 0.2, most: 130)
+        return Request(system: r.whoIs(who, me(who)) + r.file.remember, messages: [Part(said.joined(separator: "\n"))], warmth: 0.2, most: 130)
     }
     /// Keeps what's new, and gives back what the learner told.
     mutating func keep(_ who: String, _ text: String, _ now: Date, _ r: TalkRules, _ c: Calendar) -> [String] {
@@ -80,7 +85,7 @@ public struct Home: Codable, Sendable, Equatable {
     }
     static func passRequest(_ who: String, _ told: [String], _ r: TalkRules) -> Request {
         let other = r.file.names.first { $0.key != who }?.value ?? ""
-        return Request(system: r.file.pass.replacing("{me}", with: r.file.names[who]!).replacing("{them}", with: "the one married to your child").replacing("{other}", with: other), messages: [Part(told.enumerated().map { "\($0 + 1). \($1)" }.joined(separator: "\n"))], warmth: 0, most: 12)
+        return Request(system: r.file.pass.replacing("{me}", with: r.file.names[who]!).replacing("{them}", with: "someone younger in the family").replacing("{other}", with: other), messages: [Part(told.enumerated().map { "\($0 + 1). \($1)" }.joined(separator: "\n"))], warmth: 0, most: 12)
     }
     mutating func pass(_ who: String, _ told: [String], _ answer: String, _ now: Date, _ c: Calendar) {
         for i in Set(answer.compactMap(\.wholeNumberValue)).sorted() where (1...told.count).contains(i) { family.append(Passed(from: who, english: told[i - 1], day: Self.key(now, c))) }
@@ -100,5 +105,5 @@ public struct Home: Codable, Sendable, Equatable {
 }
 
 extension TalkRules {
-    func whoIs(_ who: String) -> String { let p = file.people[who]!; return "\(p.who) You are \(p.how). \(p.always.joined(separator: " ")) These days: \(p.wants.joined(separator: " "))" }
+    func whoIs(_ who: String, _ m: Head) -> String { let p = file.people[who]!; return "\(filled(who, p.who, m)) You are \(p.how). \(p.always.joined(separator: " ")) These days: \(p.wants.joined(separator: " "))" }
 }

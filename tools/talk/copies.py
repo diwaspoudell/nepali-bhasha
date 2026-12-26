@@ -8,7 +8,7 @@ from words import plain
 
 R = pathlib.Path(__file__).resolve().parents[2]; D = R / "design/talk"; ws = lambda s: [plain(w) for w in re.findall(r"[\u0900-\u0963\u0970-\u097f\u200d]+", s)]
 given = [ws(b) for _, b in two.P] + [ws(x) for l in (D / "exchanges.txt").read_text(encoding="utf-8").splitlines() if l and l[0] != "#" for x in l.split("|")[1:2]] + [ws(l[0]) for p in json.loads((D / "places.json").read_text(encoding="utf-8")) for l in p["opens"]]
-english = two.bag(" ".join([a for a, _ in two.P] + [x for v in free.PEOPLE.values() if isinstance(v, dict) for x in v["always"] + v["wants"]] + [b for p in json.loads((D / "places.json").read_text(encoding="utf-8")) for b in (p["goal"], p["where"], *(o[1] for o in p["opens"]))] + [x for v in two.SHOW.values() for _, x in v]))
+english = two.bag(" ".join([a for a, _ in two.P] + [x for v in free.PEOPLE.values() if isinstance(v, dict) and "always" in v for x in v["always"] + v["wants"]] + [b for p in json.loads((D / "places.json").read_text(encoding="utf-8")) for b in (p["goal"], p["where"], *(o[1] for o in p["opens"]))] + [x for v in two.SHOW.values() for _, x in v]))
 
 
 def run(a, b):
