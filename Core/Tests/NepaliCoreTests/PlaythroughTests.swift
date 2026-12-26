@@ -84,6 +84,25 @@ import Testing
         #expect(own.moments.contains { $0.turn == "ill" && $0.tip != nil } && f.standing.at("what") == 3)
         let after = Player2({ m, _ in m.turn == "ill" ? .meant("askwhat", said: "एके भयो") : self.right(m, 1) }), g = try await run(after) { try await $0.play(c["ill"]!) }; #expect(g.standing.at("what") == 2)
     }
+    /// "Not well" is an answer, and he asks what's wrong and waits. The turn counts, and nobody is told that they say "I'm well".
+    @Test func anotherTrueAnswerCountsWithoutClaimingTheLine() async throws {
+        let s = Player2({ m, _ in m.turn == "well" ? .meant("notwell", said: "सन्चै छैन") : m.turn == "free" ? .unplaced(said: "टाउको दुख्यो") : self.right(m, 1) }), f = try await run(s) { try await $0.visit() }
+        #expect(s.moments.contains { $0.turn == "free" } && f.standing.at("fine") == 3 && f.otherwise == ["fine"] && s.spoken.contains { $0.line == "ए, के भयो?" })
+        let g = try await run(Player2(right), f) { try await $0.visit() }; #expect(g.otherwise == ["fine"]) // a line put in by a test isn't a meaning
+        let h = try await run(Player2({ m, _ in m.turn == "well" ? .meant("fine", said: "ठिकै छु") : self.right(m, 1) }), f) { try await $0.visit() }; #expect(h.otherwise.isEmpty)
+    }
+    /// They said something we couldn't place and are quiet the second time. It goes on, with no quiz and nothing whispered.
+    @Test func quietAfterOurMissIsNoTest() async throws {
+        let s = Player2({ m, n in n == 1 ? .unplaced(said: "हावा") : .nothing }), f = try await run(s) { try await $0.visit() }
+        #expect(!s.words.contains("What would you do?") && s.moments.allSatisfy { $0.tip == nil || $0.turn == "namaste" } && f.standing.lines.values.allSatisfy { $0.lost == 0 && $0.slips == 0 })
+    }
+    /// She's offered food and says no: she presses her a little, as people do. Asking about medicine at once saves the next turn.
+    @Test func theReactionFitsAndTheSceneFollows() async throws {
+        let no = Player2({ m, _ in m.turn == "eat" ? .meant("no", said: "अहिले खान्नँ") : self.right(m, 1) }); _ = try await run(no) { try await $0.play(c["dinner"]!) }
+        #expect(no.spoken.dropFirst().first { $0.role == .mother }?.line == "अलिकति!")
+        let med = Player2({ m, _ in m.turn == "ill" ? .meant("askmed", said: "औषधि खानुभयो") : self.right(m, 1) }), f = try await run(med) { try await $0.play(c["ill"]!) }
+        #expect(!med.moments.contains { $0.turn == "med" } && med.moments.contains { $0.turn == "take" } && f.standing.at("med") == 3 && f.standing.at("what") < 2)
+    }
     /// Someone talks in long sentences that nobody here can place: it goes on at once, with a small word, and the record says nothing.
     @Test func whatCannotBePlacedStopsNobody() async throws {
         let s = Player2({ _, _ in .unplaced(said: "मेरो दाइको गाडी बाटोमा बिग्रियो नि") }), f = try await run(s) { try await $0.visit() }

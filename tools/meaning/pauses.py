@@ -30,7 +30,7 @@ def now(ls):
         peak = max(peak * .998, l); line = max(.0008, min(room * 2, peak * .4) if peak > room * 5 else room * 2.5, peak * .1)
         if l > line: loud += DT; quiet = 0
         else: quiet += DT
-        if (loud > .12 and quiet > 1.3) or heard > 15 or (loud <= .12 and heard > 6): break
+        if (loud > .12 and quiet > (1.7 if loud > 2.5 else 1.3)) or heard > 20 or (loud <= .12 and heard > 6 and quiet > .3): break
     return heard, loud > .12
 
 

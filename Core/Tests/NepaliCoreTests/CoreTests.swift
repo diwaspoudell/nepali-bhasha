@@ -141,7 +141,8 @@ func fixture(_ name: String) throws -> Data { try Data(contentsOf: Bundle.module
         }
         let atOnce = stop { $0 < 1.4 ? talk($0) : 0.003 }; #expect(atOnce.voice && atOnce.at > 2.5 && atOnce.at < 3, "cut off someone who started at once: \(atOnce.at)")
         for still in [0.0002, 0.003, 0.2] { let s = stop { _ in still }; #expect(!s.voice && abs(s.at - 6) < 0.2) }
-        #expect(abs(stop { $0.truncatingRemainder(dividingBy: 2) < 1.2 ? talk($0) : 0.003 }.at - 15) < 0.2)
+        #expect(abs(stop { $0.truncatingRemainder(dividingBy: 2) < 1.2 ? talk($0) : 0.003 }.at - 20) < 0.2)
+        let late = stop { $0 > 5.8 && $0 < 7.5 ? talk($0) : 0.0003 }; #expect(late.voice && late.at > 8.5, "someone who begins late is stopped: \(late.at)")
     }
 }
 

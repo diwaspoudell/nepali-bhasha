@@ -451,6 +451,7 @@
     "re": {},
     "sad": [],
     "skip": [],
+    "asks": [],
     "as": {}
    },
    {
@@ -473,6 +474,9 @@
     "sad": [
      "notwell"
     ],
+    "asks": [
+     "notwell"
+    ],
     "grave": false,
     "camera": false,
     "skip": [],
@@ -493,13 +497,14 @@
     "pic": "ask",
     "re": {
      "notyet": "eat",
-     "later": "eat",
+     "later": "okay",
      "back": "me"
     },
     "grave": false,
     "camera": false,
     "sad": [],
     "skip": [],
+    "asks": [],
     "as": {}
    },
    {
@@ -522,6 +527,7 @@
     "camera": false,
     "sad": [],
     "skip": [],
+    "asks": [],
     "as": {}
    },
    {
@@ -544,6 +550,7 @@
     "camera": false,
     "sad": [],
     "skip": [],
+    "asks": [],
     "as": {}
    }
   ],
@@ -590,6 +597,7 @@
      "re": {},
      "sad": [],
      "skip": [],
+     "asks": [],
      "as": {}
     },
     {
@@ -609,6 +617,9 @@
       "notwell": "oh"
      },
      "sad": [
+      "notwell"
+     ],
+     "asks": [
       "notwell"
      ],
      "grave": false,
@@ -633,6 +644,7 @@
      "re": {},
      "sad": [],
      "skip": [],
+     "asks": [],
      "as": {}
     }
    ]
@@ -678,6 +690,7 @@
      "re": {},
      "sad": [],
      "skip": [],
+     "asks": [],
      "as": {}
     },
     {
@@ -699,6 +712,9 @@
      "sad": [
       "notwell"
      ],
+     "asks": [
+      "notwell"
+     ],
      "grave": false,
      "camera": false,
      "skip": [],
@@ -718,13 +734,14 @@
      "back": "okay",
      "re": {
       "notyet": "eat",
-      "later": "eat",
+      "later": "okay",
       "back": "me"
      },
      "grave": false,
      "camera": false,
      "sad": [],
      "skip": [],
+     "asks": [],
      "as": {}
     },
     {
@@ -739,11 +756,14 @@
       "Ask what it is"
      ],
      "back": "fine",
+     "re": {
+      "askate": "me"
+     },
      "grave": false,
      "camera": false,
-     "re": {},
      "sad": [],
      "skip": [],
+     "asks": [],
      "as": {}
     }
    ]
@@ -785,12 +805,13 @@
      "pic": "rest",
      "re": {
       "join": "okay",
-      "no": "okay"
+      "no": "little"
      },
      "grave": false,
      "camera": false,
      "sad": [],
      "skip": [],
+     "asks": [],
      "as": {}
     },
     {
@@ -810,10 +831,13 @@
       "nothot": "e",
       "bad": "e"
      },
+     "sad": [
+      "bad"
+     ],
      "grave": false,
      "camera": false,
-     "sad": [],
      "skip": [],
+     "asks": [],
      "as": {}
     },
     {
@@ -837,6 +861,7 @@
      "grave": false,
      "camera": false,
      "sad": [],
+     "asks": [],
      "as": {}
     },
     {
@@ -858,6 +883,7 @@
      "camera": false,
      "sad": [],
      "skip": [],
+     "asks": [],
      "as": {}
     }
    ]
@@ -900,6 +926,7 @@
      "re": {},
      "sad": [],
      "skip": [],
+     "asks": [],
      "as": {}
     },
     {
@@ -922,6 +949,7 @@
      "camera": false,
      "sad": [],
      "skip": [],
+     "asks": [],
      "as": {}
     },
     {
@@ -947,7 +975,8 @@
      "camera": false,
      "re": {},
      "sad": [],
-     "skip": []
+     "skip": [],
+     "asks": []
     }
    ],
    "asks": false
@@ -986,12 +1015,19 @@
       "Say you're full"
      ],
      "back": "head",
+     "re": {
+      "askmed": "notyet"
+     },
+     "skip": [
+      "askmed"
+     ],
+     "as": {
+      "askmed": "med"
+     },
      "grave": true,
      "camera": false,
-     "re": {},
      "sad": [],
-     "skip": [],
-     "as": {}
+     "asks": []
     },
     {
      "them": null,
@@ -1009,9 +1045,12 @@
      "re": {
       "care": "okay"
      },
+     "skip": [
+      "care"
+     ],
      "camera": false,
      "sad": [],
-     "skip": [],
+     "asks": [],
      "as": {}
     },
     {
@@ -1031,6 +1070,7 @@
      "re": {},
      "sad": [],
      "skip": [],
+     "asks": [],
      "as": {}
     }
    ]
@@ -1073,6 +1113,7 @@
      "re": {},
      "sad": [],
      "skip": [],
+     "asks": [],
      "as": {}
     },
     {
@@ -1092,6 +1133,7 @@
      "re": {},
      "sad": [],
      "skip": [],
+     "asks": [],
      "as": {}
     },
     {
@@ -1111,6 +1153,7 @@
      "re": {},
      "sad": [],
      "skip": [],
+     "asks": [],
      "as": {}
     },
     {
@@ -1131,6 +1174,7 @@
      "re": {},
      "sad": [],
      "skip": [],
+     "asks": [],
      "as": {}
     }
    ],

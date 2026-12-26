@@ -126,7 +126,7 @@ public enum Caught: Equatable, Sendable {
         if t.camera { try await camera(t) }
         stage.turn(); let last = them == nil ? said : nil; said = nil
         func bar(_ isMeant: Bool, _ text: String = "") -> Page { Page(theirs: them ?? last, isMeant: them == nil || isMeant, text: text) }
-        var want = t.say, tip: Spoken?, misses = 0, isSecond = false
+        var want = t.say, tip: Spoken?, misses = 0, isSecond = false, hasSpoken = false
         /// Several lines may be true for them. Nobody who talks is asked first which one it is: that's what they're about to say.
         func pick() async throws {
             guard want.count > 1 else { return }
@@ -140,9 +140,11 @@ public enum Caught: Equatable, Sendable {
             let r = try await stage.answer(moment(want, page(isKnown), tip: tip, out: tip == nil ? "Help me with this" : nil, turn: t.meaning))
             switch r {
             case .meant(let kind, let said): // any answer that makes sense is theirs. Only repeating what was whispered counts as helped
-                let line = t.as[kind] ?? (t.say.contains(want[0]) ? want[0] : t.say[0]), isRepeated = tip.map { Meaning.shared.repeats(said, $0.sound) } ?? false
-                let what: Happened = isRepeated ? .helped : isSecond || misses > 0 || (tip != nil && start != .whisper) ? .second : .alone
-                note(line, what); return try await after(t, what, kind)
+                let line = t.as[kind] ?? (t.say.contains(want[0]) ? want[0] : t.say[0]), before = me.at(line), isRepeated = tip.map { Meaning.shared.kind(of: $0.sound, in: t.meaning) == kind && Meaning.shared.repeats(said, $0.sound) } ?? false
+                // a miss that was ours doesn't count against them
+                let what: Happened = isRepeated ? .helped : isSecond || (tip != nil && start != .whisper) ? .second : .alone
+                note(line, what); if Meaning.shared.kind(of: c.lines[line]!.ne, in: t.meaning) == kind || t.camera { if family.otherwise.contains(line) { keep { $0.otherwise.remove(line) } } } else if me.at(line) > 1, !family.otherwise.contains(line), before < 2 { keep { $0.otherwise.insert(line) } }
+                return try await after(t, what, kind)
             case .line(let id, let isBuilt) where want.contains(id) || t.say.contains(id):
                 let what: Happened = isBuilt ? .built : tip != nil ? .helped : isSecond ? .second : .alone
                 note(id, what); return try await after(t, what, Meaning.shared.kind(of: c.lines[id]!.ne, in: t.meaning))
@@ -150,9 +152,10 @@ public enum Caught: Equatable, Sendable {
                 misses += 1; let isOver = misses > 1 || said.split(separator: " ").count > 3 || t.meaning == "helo"
                 stage.show(bar(isKnown, tip != nil && !isOver ? "I heard “\(said)”. Once more, if you like." : "I heard “\(said)”, and I can't place it. That's on me.")); try await stage.pause(1.5)
                 if isOver { return try await after(t, .unsure) }
-                if tip == nil, let them { isSecond = true; try await stage.speak(them.ne, w.voice, slowly: true) }
+                hasSpoken = true; if tip == nil, let them { try await stage.speak(them.ne, w.voice, slowly: true) }
                 continue
             case .nothing:
+                if hasSpoken { return try await after(t, .unsure) } // they did answer, we just couldn't place it, so nobody quizzes them now
                 note(want[0], .silent); misses += 1
                 if climb?.step(.silent).ask == true, !hasOffered {
                     hasOffered = true
@@ -172,7 +175,7 @@ public enum Caught: Equatable, Sendable {
             if !isKnown, let them {
                 let a = try await meaning(t, bar(false)); isKnown = true
                 if a == 0 { note(want[0], .meant) } else {
-                    note(want[0], .lost); stage.show(bar(true, a == nil ? "Here's what it means." : "That isn't what \(w.they) asked."))
+                    note(want[0], .lost); stage.show(bar(true, a == nil ? "Here's what it means." : "This is what \(w.they) \(them.ne.contains("?") ? "asked" : "said")."))
                     let isOver = climb?.step(.lost).stop == true; try await stage.speak(them.ne, w.voice, slowly: true); try await stage.pause(isOver ? 0.9 : 0.5); if isOver { return nil }
                 }
             }
@@ -189,7 +192,13 @@ public enum Caught: Equatable, Sendable {
         if t.grave || kind.map(t.sad.contains) == true { look(.rest, 1.24) } else { look(.glad, 1.22) }
         if let kind, t.skip.contains(kind) { skips = true }
         if let b = (kind.flatMap { t.re[$0] } ?? t.back).flatMap({ c.theirs[$0] }) { said = b; stage.show(Page(theirs: b, isMeant: me.at(t.say[0]) < 3 || t.grave)); try await stage.speak(b.ne, scene.who.voice, slowly: false) } else { stage.show(Page()) }
-        try await stage.pause(what == .alone ? 0.5 : 0.8); return what
+        try await stage.pause(what == .alone ? 0.5 : 0.8)
+        if let kind, t.asks.contains(kind), !family.isQuiet { // they asked back, so they wait for the answer, whatever it is
+            let q = said, e = c.theirs["e"]!; stage.turn()
+            _ = try await stage.answer(moment(t.say, Page(theirs: q, isMeant: true, cue: "Tell \(scene.who.them), if you like."), tip: nil, out: "Just nod", turn: "free"))
+            said = e; stage.show(Page(theirs: e)); try await stage.speak(e.ne, scene.who.voice, slowly: false); try await stage.pause(0.5)
+        }
+        return what
     }
     /// They show something from their own table. Without a camera it's the tea on hers.
     private func camera(_ t: Situation.Turn) async throws {
@@ -203,7 +212,7 @@ public enum Caught: Equatable, Sendable {
     /// It gets harder until it's clear where they stand, and ends on something they can do. Taken again later, it only adds to what's known: that's how someone skips ahead.
     public func visit() async throws {
         scene = c.first; said = nil; let isAgain = family.hasVisited; stage.away(true); look(.rest, 1.04)
-        let a = try await stage.choose(isAgain ? Page(title: "He asks you again, from the start.", text: "What you answer on your own counts at once. Nothing you can do already gets lost.") : Page(title: "You're at their place, and he's glad you came.", text: "He'll talk to you. Answer when you can. If you can't follow, that's fine."),
+        let a = try await stage.choose(isAgain ? Page(title: "He asks you again, from the start.", text: "What you answer on your own counts at once. Nothing you can do already gets lost.") : Page(title: "You're at their place, and he's glad you came.", text: "He'll talk to you. Answer in your own words. If you can't follow, that's fine."),
                                        [Option("in", "Sit down"), Option("quiet", "I can't talk right now", .link)])
         keep { $0.isQuiet = a == "quiet" }; stage.quiet(a == "quiet"); stage.away(false); climb = Climb(); hasOffered = false; var isListening = false
         defer { climb = nil }

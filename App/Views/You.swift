@@ -13,7 +13,7 @@ struct You: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 30) {
-                part("What you can do") { Abilities(); Text("I go by what you meant, in whatever words. I can't judge your accent.").font(.footnote).opacity(0.85).padding(.top, 14) }
+                part("What you can do") { Abilities(); Text("When you talk, I go by what you meant, in whatever words. I can't judge your accent.").font(.footnote).opacity(0.85).padding(.top, 14) }
                 part("How much is new each time") { Pace(); link("I know more than this", "Sit down with him again. What you answer on your own counts at once.", go: again).padding(.top, 8) }
                 if !said.isEmpty { part("What you say") { ForEach(said, id: \.0) { id, l in row(id, l) } } }
                 part("Your people") {
@@ -50,7 +50,7 @@ struct You: View {
         }
     }
     /// The lines they have said, the surest first.
-    private var said: [(String, Line)] { c.lines.filter { f.standing.at($0.key) > 1 }.sorted { (-f.standing.at($0.key), $0.key) < (-f.standing.at($1.key), $1.key) }.map { ($0.key, $0.value) } }
+    private var said: [(String, Line)] { c.lines.filter { f.standing.at($0.key) > 1 && !f.otherwise.contains($0.key) }.sorted { (-f.standing.at($0.key), $0.key) < (-f.standing.at($1.key), $1.key) }.map { ($0.key, $0.value) } }
     private func row(_ id: String, _ l: Line) -> some View {
         Button { Task { await Player.shared.say(l.ne) } } label: {
             HStack(spacing: 12) {

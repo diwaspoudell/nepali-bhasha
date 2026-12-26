@@ -21,7 +21,7 @@ final class Microphone {
     @ObservationIgnored private var hasSound = false
     @ObservationIgnored private var loudest = 0.0
 
-    init(silence: Duration = .seconds(3), longest: Duration = .seconds(18), open: @escaping Opener = Microphone.iPhone) { self.silence = silence; self.longest = longest; opener = open }
+    init(silence: Duration = .seconds(3), longest: Duration = .seconds(23), open: @escaping Opener = Microphone.iPhone) { self.silence = silence; self.longest = longest; opener = open }
 
     /// What did they mean, in whatever words? Nil when there is no microphone to use, or no listening model, so the line is put together instead.
     func hear(_ m: Moment) async -> Caught? {
@@ -90,7 +90,7 @@ final class Microphone {
     static let shared = Lately()
     private(set) var all: [Answer] = []
     func add(_ c: Caught, to m: Moment, seconds: Double, loudest: Double) {
-        let (said, note): (String, String) = switch c { case .meant(_, let s): (s, "Understood"); case .unplaced(let s): (s, "Heard, and couldn't place it"); default: ("", "Heard nobody") }
+        let (said, note): (String, String) = switch c { case .meant(_, let s): (s, "Understood"); case .unplaced(let s): (s, m.turn == "free" ? "Heard" : "Heard, and couldn't place it"); default: ("", "Heard nobody") }
         all.insert(Answer(to: m.page.theirs?.en ?? m.page.cue, said: said, note: note, seconds: seconds, loudest: loudest), at: 0); all = Array(all.prefix(40))
     }
 }
@@ -124,7 +124,7 @@ private final class EarTap: @unchecked Sendable {
             sound += x
             let l = Double(x.reduce(0) { $0 + $1 * $1 } / Float(x.count)).squareRoot()
             done = end.add(l, seconds: Double(x.count) / Ear.rate)
-            tell(l, done ? (end.hasVoice ? sound : []) : nil)
+            tell(l, done ? sound : nil) // also when it seemed that nobody spoke: a very quiet or very even voice can seem so, and the model writes nothing down for a room without one
         }
     }
 }
