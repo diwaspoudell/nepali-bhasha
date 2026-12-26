@@ -31,10 +31,10 @@ def words_for(en):
 
 PLAN = """
 
-Don't write Nepali now. Write two lines in English. "They mean:" what they just said, in English. Then "I answer:" what you'd really say back, like a real {0} at home: short, one or two sentences, warm, concrete, with your own opinion, a small detail or a bit of teasing. If they asked something, answer it. If they told you news, react to it. Ask back only when you really want to know. Use plain words, at most eight in a sentence, and no English sayings, because it will be said in Nepali. Move the talk on: don't keep telling them to sit, eat or rest."""
+Don't write Nepali now. Write two lines in English. "They mean:" what they just said, in English. Then "I answer:" what you'd really say back, like a real {0} at home: short, one or two sentences, warm, concrete, with your own opinion, a small detail or a bit of teasing. If they asked something, answer it. If they told you news, react to it. Ask back only when you really want to know. Say only what you know from above; if they ask something else about you, make up something small that fits. Say it plainly, at most eight words in a sentence: \"I'll wake you.\", not \"I'll try my best to wake you.\" No English sayings and no comments on the weather or the hour to round it off, because it will be said in Nepali. Move the talk on: don't keep telling them to sit, eat or rest."""
 SHOW = {"aama": [("आमा, आज अफिसमा झगडा भयो।", "They mean: there was a fight at the office today\nI answer: Oh no, with whom? What happened?"), ("हाकिमसँग। सानो कुरामा रिसाउनुभयो।", "They mean: with the boss, he got angry over something small\nI answer: He'll have forgotten it by tomorrow. Don't take it to heart."), ("तपाईंले कहिले सिक्नुभयो पकाउन?", "They mean: when did you learn to cook\nI answer: I must have been ten. My mother taught me."), ("म... कपडा किन्छ आज", "They mean: I bought clothes today (a learner, small slip)\nI answer: You bought clothes? Show me!")],
         "buwa": [("बुवा, के पढ्दै हुनुहुन्छ?", "They mean: what are you reading\nI answer: The same old paper. Nothing new in it."), ("म आज ढिलो आउँछु।", "They mean: I'll be late today\nI answer: Why, a lot of work? Just don't forget the key."), ("पहिले पनि बाटो यस्तै थियो?", "They mean: were the roads like this before too\nI answer: There were no cars at all! We walked to school, two hours."), ("म... किताब किन्छ आज", "They mean: I bought a book today (a learner, small slip)\nI answer: You bought a book? Which one?")]}
-SAY = "You say in Nepali, the way it's spoken at home in Kathmandu, what you're given in English. Not word by word: what a {who} would really say there to {to}. {says} Short, everyday words, Devanagari only, no Hindi, no English."
+SAY = "You say in Nepali, the way it's spoken at home in Kathmandu, what you're given in English. Not word by word: what a {who} would really say there to {to}. {says} Short, everyday words, in Devanagari. No Hindi. English words that people in Kathmandu mix in every day are fine inside a Nepali sentence, as they really use them, but never one because you lack the Nepali word. A gentle ask for later is said with -नु है, not as an order; the short order is for right now."
 TO = {"aama": ("mother", "her grown child's wife or husband"), "buwa": ("father", "his grown child's wife or husband")}
 
 
@@ -47,39 +47,37 @@ EASY = " They're a beginner: very short, easy words."
 AGAIN = "\n\nThey didn't understand your last line, \"{0}\". Say exactly that again, shorter and with easier words, nothing new."
 
 
-def cut(s):
-    """The parts of a brief that are about Nepali: the first step answers in English."""
-    for x in ("Devanagari only, no Hindi, no English, no bookish words. ", "Talk exactly like the person in the talk so far: everyday spoken Nepali, short. "): s = s.replace(x, "")
-    return s
-
-
 def told(talk):
     """What was said already, in English; nothing when the learner asks to hear it again."""
     return [] if LOST.search(talk[-1]["content"]) else [m["en"] for m in talk if m.get("en")][-8:]
 
 
-def planning(who, talk, level=""):
+ENTER = "(They just came in and haven't said anything yet.)"
+FIRST = "\n\nThey haven't said anything yet, so you speak first. Begin with one thing of your day, or with something they told you last time. Not \"come in\", not \"sit\", nothing about being tired or hungry. Then \"They mean:\" is \"nothing yet\"."
+
+
+def planning(who, talk, level="", mind=None):
     """What the model reads to decide on an answer. The talk so far is there with what was meant and answered, in English."""
-    s, old = cut(free.brief(free.PEOPLE[who], talk)), told(talk); hard = words_in(talk[-1]["content"]) + words_for(talk[-1]["content"]); last = next((m["en"] for m in reversed(talk) if m.get("en")), "")
+    s, old = free.brief(free.PEOPLE[who], mind), told(talk); hard = words_in(talk[-1]["content"]) + words_for(talk[-1]["content"]); last = next((m["en"] for m in reversed(talk) if m.get("en")), "")
     if last and LOST.search(talk[-1]["content"]): s += AGAIN.format(last)
     if hard: s += "\n\nWords in what they just said: " + "; ".join(f"{a} = {b}" for a, b in hard)
     if old: s += "\n\nYou already said this, so say something new, start another way, and never offer the same thing twice: " + " / ".join(old)
     show = [m for q, x in SHOW[who] for m in ({"role": "user", "content": q}, {"role": "assistant", "content": x})]
-    return [{"role": "system", "content": s + LEVELS[level] + PLAN.format(TO[who][0])}, *show, *[{"role": m["role"], "content": f"They mean: {m['means']}\nI answer: {m['en']}" if m.get("means") else m["content"]} for m in talk[-24:]]]
+    return [{"role": "system", "content": s + LEVELS[level] + PLAN.format(TO[who][0]) + (FIRST if talk[-1]["content"] == ENTER else "")}, *show, *[{"role": m["role"], "content": f"They mean: {m['means']}\nI answer: {m['en']}" if m.get("means") else m["content"]} for m in talk[-24:]]]
 
 
-def plan(who, talk, level="", port=0, t=.4, seed=5):
-    r = free.ask(planning(who, talk, level), port, temperature=t, seed=seed, max_tokens=80)
+def plan(who, talk, level="", port=0, t=.4, seed=5, mind=None):
+    r = free.ask(planning(who, talk, level, mind), port, temperature=t, seed=seed, max_tokens=80)
     means, _, en = r["text"].strip().partition("I answer:"); en = en.strip().split("\n")[0]
     again = any(len(bag(en) & bag(o) - DULL) >= .5 * max(1, len(bag(en) - DULL)) for o in told(talk))
-    if (again or not en) and seed == 5: b = plan(who, talk, level, port, .9, 6); return {**b, "ms": b["ms"] + r["ms"], "again": en}
+    if (again or not en) and seed == 5: b = plan(who, talk, level, port, .9, 6, mind); return {**b, "ms": b["ms"] + r["ms"], "again": en}
     return {"means": means.replace("They mean:", "").strip(), "en": en, "ms": r["ms"]}
 
 
 def saying(who, talk, en, level=""):
     """What the model reads to say that answer in Nepali: the nearest things family says, and which words to use."""
     ws = list(dict.fromkeys(words_for(en) + (words_for(talk[-1]["content"]) if talk else [])))
-    s = SAY.format(who=TO[who][0], to=TO[who][1], says=free.SAYS[free.PEOPLE[who]["says"]]) + (EASY if level else "") + "\n\nThe talk just now: " + " / ".join(x["content"] for x in talk[-3:]) + ("\n\nWords: " + "; ".join(f"{b} = {a}" for a, b in ws) if ws else "")
+    s = SAY.format(who=TO[who][0], to=TO[who][1], says=free.SAYS[free.PEOPLE[who]["says"]]) + (EASY if level else "") + "\n\nThe talk just now: " + " / ".join(x["content"] for x in talk[-3:] if x["content"][0] != "(") + ("\n\nWords: " + "; ".join(f"{b} = {a}" for a, b in ws) if ws else "")
     return [{"role": "system", "content": s}, *[m for a, b in near(en)[::-1] for m in ({"role": "user", "content": a}, {"role": "assistant", "content": b})], {"role": "user", "content": en}]
 
 

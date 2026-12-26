@@ -1,0 +1,101 @@
+import Foundation
+
+/// What one person has in their head for the next answer.
+public struct Head: Sendable, Equatable {
+    public var when = "", day: [String] = [], wants: [String] = [], kept: [String] = [], heard: [String] = [], aim = ""
+    public init(when: String = "", day: [String] = [], wants: [String] = [], kept: [String] = [], heard: [String] = [], aim: String = "") { self.when = when; self.day = day; self.wants = wants; self.kept = kept; self.heard = heard; self.aim = aim }
+}
+
+/// Everybody in the family is an agent of their own: a character that lasts, days that differ, and a memory of what they and the learner told each other.
+/// Nobody knows what only somebody else was told. What's fit to pass on goes on the family's one list, with whom it came from. It all stays on this iPhone, and the learner can wipe it.
+/// The same as tools/talk/agent.py, where it was tried.
+public struct Home: Codable, Sendable, Equatable {
+    public struct Kept: Codable, Sendable, Equatable { public var byLearner: Bool, english: String, day: String }
+    public struct Member: Codable, Sendable, Equatable { public var kept: [Kept] = [], days: [String: [String]] = [:], talks = 0 }
+    public struct Passed: Codable, Sendable, Equatable { public var from: String, english: String, day: String }
+    public private(set) var members: [String: Member] = [:], family: [Passed] = []
+    static let most = 40
+    public init() {}
+    public var isEmpty: Bool { members.values.allSatisfy(\.kept.isEmpty) && family.isEmpty }
+    /// The learner wants this person to forget, or everybody. What was passed on from them goes too.
+    public mutating func forget(_ who: String? = nil) { if let who { members[who] = nil; family.removeAll { $0.from == who } } else { self = Home() } }
+
+    static func key(_ d: Date, _ c: Calendar) -> String { let p = c.dateComponents([.year, .month, .day], from: d); return String(format: "%04d-%02d-%02d", p.year!, p.month!, p.day!) }
+    static func when(_ d: Date, _ c: Calendar) -> String {
+        let p = c.dateComponents([.weekday, .day, .month, .hour], from: d), h = p.hour!
+        let days = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], months = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
+        return "\(days[p.weekday! - 1]), \(p.day!) \(months[p.month! - 1]), " + (h < 7 ? "early morning" : h < 11 ? "morning" : h < 15 ? "midday" : h < 18 ? "afternoon" : h < 21 ? "evening" : "night")
+    }
+    static func ago(_ day: String, _ now: Date, _ c: Calendar) -> String {
+        let p = day.split(separator: "-").compactMap { Int($0) }; guard p.count == 3, let d = c.date(from: DateComponents(year: p[0], month: p[1], day: p[2])) else { return "some time ago" }
+        let n = c.dateComponents([.day], from: d, to: c.startOfDay(for: now)).day ?? 0
+        return n < 1 ? "earlier today" : n == 1 ? "yesterday" : n < 14 ? "\(n) days ago" : "some weeks ago"
+    }
+
+    // MARK: their day
+
+    /// What to ask the model for this person's day. Nil when today is already thought up: then it stays so.
+    func dayRequest(_ who: String, _ now: Date, _ r: TalkRules, _ c: Calendar) -> Request? {
+        let m = members[who] ?? Member(); guard m.days[Self.key(now, c)] == nil else { return nil }
+        let old = m.days.keys.sorted().suffix(4).flatMap { m.days[$0]! }
+        return Request(system: r.whoIs(who) + r.file.day.replacing("{when}", with: Self.when(now, c)).replacing("{old}", with: old.isEmpty ? "" : " Other than on the days before: " + old.joined(separator: " ")), messages: [Part("Your day.")], warmth: 0.9, most: 90)
+    }
+    mutating func keepDay(_ who: String, _ text: String, _ now: Date, _ c: Calendar) {
+        let all = text.split(separator: "\n").map { String($0.drop { $0.isWhitespace || $0.isNumber || "-*•.)".contains($0) }).trimmingCharacters(in: .whitespaces) }.filter { (3...16).contains($0.split(separator: " ").count) }.prefix(3).filter { $0.hasPrefix("You") }
+        var m = members[who] ?? Member(); m.days[Self.key(now, c)] = Array(all); while m.days.count > 14 { m.days[m.days.keys.min()!] = nil }; members[who] = m
+    }
+
+    // MARK: what they know
+
+    /// Of older talks: the newest lines, and those nearest to what was just said.
+    func head(_ who: String, _ now: Date, _ talk: [TalkTurn], aim: String = "", _ r: TalkRules, _ c: Calendar) -> Head {
+        let m = members[who] ?? Member(), en = talk.compactMap(\.english).filter { !$0.isEmpty }, line = TalkRules.bag(([talk.last?.text ?? ""] + en.suffix(2)).joined(separator: " "))
+        let score = { (k: Kept) in r.meaning(k.english).intersection(line).count }, old = m.kept.dropLast(6)
+        let near = old.enumerated().filter { score($0.1) > 0 }.sorted { a, b in let x = score(a.1), y = score(b.1); return x == y ? a.0 < b.0 : x > y }.prefix(3).map(\.1)
+        let fresh = { (s: String) in !en.contains { r.isSame(s, $0) } }, p = r.people[who]!
+        return Head(when: Self.when(now, c), day: (m.days[Self.key(now, c)] ?? []).filter(fresh), wants: p.wants.filter(fresh),
+                    kept: (near + m.kept.suffix(6)).map { "\($0.byLearner ? "They told you" : "You told them") (\(Self.ago($0.day, now, c))): \($0.english)" },
+                    heard: family.filter { $0.from != who }.suffix(3).filter { fresh($0.english) }.map { "\(r.file.names[$0.from]!) told you (\(Self.ago($0.day, now, c))): \($0.english)" }, aim: aim)
+    }
+
+    // MARK: after a talk
+
+    static func rememberRequest(_ who: String, _ talk: [TalkTurn], _ r: TalkRules) -> Request {
+        let said = talk.filter { !$0.isLearner }.flatMap { t in ((t.means ?? "").isEmpty ? [] : ["They: \(t.means!)"]) + ["I: \(t.english ?? "")"] }
+        return Request(system: r.whoIs(who) + r.file.remember, messages: [Part(said.joined(separator: "\n"))], warmth: 0.2, most: 130)
+    }
+    /// Keeps what's new, and gives back what the learner told.
+    mutating func keep(_ who: String, _ text: String, _ now: Date, _ r: TalkRules, _ c: Calendar) -> [String] {
+        var m = members[who] ?? Member(), new: [Kept] = []
+        for l in text.split(separator: "\n") {
+            let l = l.drop { !$0.isLetter }; let isLearner = l.hasPrefix("They:"); guard isLearner || l.hasPrefix("I:") else { continue }
+            let t = l.dropFirst(isLearner ? 5 : 2).trimmingCharacters(in: .whitespaces)
+            if !t.isEmpty, new.count < 5, !(m.kept + new).contains(where: { r.isSame(t, $0.english) }) { new.append(Kept(byLearner: isLearner, english: t, day: Self.key(now, c))) }
+        }
+        m.kept = Array((m.kept + new).suffix(Self.most)); m.talks += 1; members[who] = m
+        return new.filter(\.byLearner).map(\.english)
+    }
+    static func passRequest(_ who: String, _ told: [String], _ r: TalkRules) -> Request {
+        let other = r.file.names.first { $0.key != who }?.value ?? ""
+        return Request(system: r.file.pass.replacing("{me}", with: r.file.names[who]!).replacing("{them}", with: "the one married to your child").replacing("{other}", with: other), messages: [Part(told.enumerated().map { "\($0 + 1). \($1)" }.joined(separator: "\n"))], warmth: 0, most: 12)
+    }
+    mutating func pass(_ who: String, _ told: [String], _ answer: String, _ now: Date, _ c: Calendar) {
+        for i in Set(answer.compactMap(\.wholeNumberValue)).sorted() where (1...told.count).contains(i) { family.append(Passed(from: who, english: told[i - 1], day: Self.key(now, c))) }
+        family = Array(family.suffix(Self.most))
+    }
+
+    // MARK: the teacher nobody sees
+
+    static func aimRequest(_ who: String, _ talk: [TalkTurn], can: String, words: [String], _ r: TalkRules) -> Request {
+        let name = r.file.names[who]!, said = talk.suffix(6).map { t in "\(t.isLearner ? "Learner" : name): \(t.text)" + ((t.english ?? "").isEmpty ? "" : " (\(t.english!))") }
+        return Request(system: r.file.teach.replacing("{name}", with: name).replacing("{can}", with: can).replacing("{words}", with: words.isEmpty ? "none yet" : words.joined(separator: ", ")), messages: [Part(said.joined(separator: "\n"))], warmth: 0.2, most: 30)
+    }
+    static func aim(from text: String) -> String {
+        let l = text.trimmingCharacters(in: .whitespacesAndNewlines).split(separator: "\n").first.map(String.init) ?? ""; guard let r = l.range(of: "Aim:") else { return "" }
+        let t = l[r.upperBound...].trimmingCharacters(in: .whitespaces); return t.lowercased().hasPrefix("none") ? "" : t
+    }
+}
+
+extension TalkRules {
+    func whoIs(_ who: String) -> String { let p = file.people[who]!; return "\(p.who) You are \(p.how). \(p.always.joined(separator: " ")) These days: \(p.wants.joined(separator: " "))" }
+}

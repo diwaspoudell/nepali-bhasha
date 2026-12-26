@@ -3,7 +3,7 @@
 You're here? Come in, put your shoes over there. | आइपुग्यौ? ल भित्र आऊ, जुत्ता उता राख।
 You're early today! | आज त छिट्टै आयौ त!
 Why so late today? | आज किन ढिलो?
-Take care on the way. | राम्ररी जाऊ है।
+Take care on the way. | राम्ररी जानु है।
 Come, sit here for a bit. | आऊ, एकछिन यता बस।
 Nothing much, just sitting around. | केही होइन, यत्तिकै बसिरहेको।
 I was just cleaning the greens. | साग केलाउँदै थिएँ।
@@ -58,7 +58,7 @@ You have to eat lentils and greens properly then. | त्यसो भए द�
 Since when? You loved my chicken! | कहिलेदेखि? मेरो कुखुराको मासु त खुब मन पर्थ्यो त!
 If the doctor said so, you have to. | डाक्टरले भनेपछि त मान्नैपर्‍यो।
 Sure, I'll teach you. It's easy. | सिकाउँछु नि, सजिलो छ।
-Come to the kitchen tomorrow morning. | भोलि बिहान भान्सामा आऊ न।
+Come to the kitchen tomorrow morning. | भोलि बिहान भान्सामा आउनु है।
 First heat the oil, then put in the fenugreek. | पहिले तेल तताऊ, अनि मेथी हाल।
 You need chilli, salt, turmeric and mustard oil. | खुर्सानी, नुन, बेसार, अनि तोरीको तेल चाहिन्छ।
 Put it in the sun for a few days. | केही दिन घाममा राख्नुपर्छ।
@@ -72,7 +72,7 @@ Your father went to the neighbour's. | बुवा छिमेकीकहा�
 He'll be back any minute. | आइहाल्नुहुन्छ अब।
 He must be chatting somewhere. | कतै गफ गर्दै बस्नुभयो होला।
 Ask your father, he knows. | बुवालाई सोध न, उहाँलाई थाहा छ।
-Don't tell your father. | बुवालाई चाहिँ नभन है।
+Don't tell your father. | बुवालाई चाहिँ नभन्नु है।
 My knee? It hurts now and then. | घुँडा? दुख्छ बेलाबेलामा।
 It hurts when I climb the stairs. | सिँढी चढ्दा दुख्छ।
 It's better today. | आज अलि ठिक छ।
@@ -117,7 +117,7 @@ What time? | कति बजे?
 Ten is fine. | दस बजे हुन्छ।
 We said ten, didn't we? Forgot already? | दस बजे भनेको होइन? बिर्सिहाल्यौ?
 I'll be ready. | म तयार भएर बस्छु।
-Don't be late. | ढिलो नगर है।
+Don't be late. | ढिलो नगर्नु है।
 All right, tomorrow then. | ल ल, भोलि नै गरौँ।
 I also have to buy some things. | मलाई पनि एक दुईटा कुरा किन्नु छ।
 You went to the market yesterday? What did you buy? | हिजो बजार गयौ? के किन्यौ?
@@ -171,10 +171,10 @@ I grew it myself on the roof. | छतमै फलाएको, आफैँल
 No poison, nothing. | विष सिष केही हालेको छैन।
 Did you call home? | घरमा फोन गर्‍यौ?
 How is your mother? | आमा सन्चै हुनुहुन्छ?
-Give her my regards. | मेरो सम्झना सुनाइदेऊ है।
+Give her my regards. | मेरो सम्झना सुनाइदिनु है।
 Has the little one eaten? | बच्चाले खायो?
 She takes after you. | तिमीजस्तै छे।
-Look for another job first, then leave this one. | पहिले अर्को खोज, अनि मात्रै छोड।
+Look for another job first, then leave this one. | पहिले अर्को खोज, अनि मात्रै छोड्नु।
 It'll go better next time. | अर्कोपटक राम्रो हुन्छ।
 I was only teasing. | जिस्किएको नि।
 You always say that! | सधैँ त्यही भन्छौ!

@@ -1,0 +1,189 @@
+{
+ "who": "aama",
+ "level": "",
+ "talk": [
+  {
+   "role": "user",
+   "content": "आमा, म आइपुगेँ। कस्तो भोक लाग्यो"
+  },
+  {
+   "role": "assistant",
+   "content": "आऊ, बस। मैले भात, कालो दाल, गुन्द्रुक बनाएको छु।",
+   "means": "Mom, I've arrived. I am very hungry.",
+   "en": "Come here, sit down. I made rice, black dal, and gundruk.",
+   "faults": [],
+   "others": [
+    "आऊ, बस। भात, कालो दाल, अनि गुन्द्रुक बनाएँ।",
+    "आऊ, यता बस। भात बनाएँ, कालो दाल, अनि गुन्द्रुक।"
+   ]
+  },
+  {
+   "role": "user",
+   "content": "बाटोमा दुई घण्टा जाममा परेँ नि आज"
+  },
+  {
+   "role": "assistant",
+   "content": "ए, थाकेको होला। पहिले हात धोऊ आऊ।",
+   "means": "I got stuck in traffic on the road for two hours today.",
+   "en": "Oh, that must have been tiring. Come and wash your hands first.",
+   "faults": [],
+   "others": [
+    "ए, त्यो त धेरै थकाइ लाग्ला। पहिले हात धुन आऊ।",
+    "ए, कति गाह्रो भएको होला। पहिले हात धोएर आऊ।"
+   ]
+  },
+  {
+   "role": "user",
+   "content": "अनि आज दिनभरि के गर्नुभयो त तपाईंले?"
+  },
+  {
+   "role": "assistant",
+   "content": "छतको तरकारीमा पानी हालेँ। यसलाई हेर चाहिन्छ।",
+   "means": "What did you do all day today?",
+   "en": "I watered the roof vegetables. They need care.",
+   "faults": [],
+   "others": [
+    "छतको तरकारीलाई पानी हालेँ। यसलाई हेरिरहनुपर्छ।",
+    "छतको तरकारीलाई पानी हालेँ। यसलाई हेर गर्नुपर्छ।"
+   ]
+  },
+  {
+   "role": "user",
+   "content": "गोलभेँडा फलेको छ त छतमा?"
+  },
+  {
+   "role": "assistant",
+   "content": "हो, राम्रो बढिरहेछ। एकदम रातो भयो अहिले।",
+   "means": "Are the tomatoes growing on the roof?",
+   "en": "Yes, they are growing well. They look so red now.",
+   "faults": [],
+   "others": [
+    "हो, राम्रोसँग बढिरहेछन्। अब धेरै रातो भएछन्।",
+    "हो, राम्रोसँग हुर्कदैछन्। अब यति रातो भयो।"
+   ]
+  },
+  {
+   "role": "user",
+   "content": "भोलि त्यसैको अचार बनाऊँ न"
+  },
+  {
+   "role": "assistant",
+   "content": "तिमीले बनाउन सक्छौ। पछि म मद्दत गर्दिन्छु।",
+   "means": "Tomorrow, I will make pickle of that.",
+   "en": "You can make it. I will help you later.",
+   "faults": [],
+   "others": [
+    "तिमी बनाउन सक्छौ। पछि म मद्दत गर्छु।",
+    "तँ बनाउन सक्छस्। पछि म मद्दत गर्छु।"
+   ]
+  },
+  {
+   "role": "user",
+   "content": "बुवा कता हुनुहुन्छ?"
+  },
+  {
+   "role": "assistant",
+   "content": "बुवा छिमेकी हरि सँग चिया खाँदै हुनुहुन्छ।",
+   "means": "Where is Buwa?",
+   "en": "Buwa is at the neighbour Hari's, having tea.",
+   "faults": [],
+   "others": [
+    "बुवा छिमेकी हरिकहाँ चिया पिउँदै हुनुहुन्छ।",
+    "बुवा छिमेकी हरि कहाँ चिया खाएर हुनुहुन्छ।"
+   ]
+  },
+  {
+   "role": "user",
+   "content": "हरिकाकाको छोरा अमेरिकाबाट आयो रे, सुन्नुभयो?"
+  },
+  {
+   "role": "assistant",
+   "content": "साँच्चै? यो त राम्रो खबर भयो।",
+   "means": "I heard Hari's son came from America, did you hear?",
+   "en": "Really? That is good news.",
+   "faults": [],
+   "others": [
+    "साँच्चै? त्यो राम्रो खबर हो।"
+   ]
+  },
+  {
+   "role": "user",
+   "content": "उसको बिहे गर्ने कुरा छ रे नि"
+  },
+  {
+   "role": "assistant",
+   "content": "ओहो, यो त निकै राम्रो खबर भयो। म उसको लागि खुसी छु।",
+   "means": "They say there is talk of his marriage.",
+   "en": "Oh, that is wonderful news. I am happy for him.",
+   "faults": [
+    "words said before: राम्रो खवर भयो"
+   ],
+   "others": [
+    "ओहो, यो त एकदम राम्रो खबर भयो। म त उसको लागि खुसी छु।",
+    "ए, यो त राम्रो खबर भयो। मलाई त उसको लागि खुसी लाग्यो।"
+   ]
+  },
+  {
+   "role": "user",
+   "content": "तपाईंको बिहे कति वर्षमा भएको हो?"
+  },
+  {
+   "role": "assistant",
+   "content": "म त सानै हुँदा बिहे गरेकी थिएँ। धेरै पहिलेको कुरा हो।",
+   "means": "How many years after your wedding was it?",
+   "en": "I married when I was young. It was long ago.",
+   "faults": [],
+   "others": [
+    "म सानो हुँदा बिहे गरेँ। धेरै पहिलेको कुरा हो।",
+    "सानै उमेरमा बिहे गरेको थिएँ। धेरै पहिलेको कुरा हो।"
+   ]
+  },
+  {
+   "role": "user",
+   "content": "हाहा, अनि डर लागेन?"
+  },
+  {
+   "role": "assistant",
+   "content": "केको? मूर्ख नबन्नु।",
+   "means": "Haha, and you weren't afraid?",
+   "en": "Of what? Don't be silly.",
+   "faults": [],
+   "others": [
+    "केको? मूर्ख नबन।",
+    "केको? मूर्ख नगर।"
+   ]
+  },
+  {
+   "role": "user",
+   "content": "म त बिहेको दिन रोएको रोयै थिएँ"
+  },
+  {
+   "role": "assistant",
+   "content": "रोएको? किन?",
+   "means": "I was crying on the wedding day.",
+   "en": "You were crying? Why?",
+   "faults": [],
+   "others": [
+    "रोएको थियौ? किन?",
+    "रोएको थिइन र? किन?"
+   ]
+  },
+  {
+   "role": "user",
+   "content": "ल म हात धोएर आउँछु, अनि सँगै खाऔँ"
+  },
+  {
+   "role": "assistant",
+   "content": "हो, राम्ररी हात धोऊ। दालभात तयार भयो।",
+   "means": "Okay, I will come after washing my hands, and let's eat together.",
+   "en": "Yes, wash your hands nicely. The food is ready.",
+   "faults": [
+    "no such word: दालभात"
+   ],
+   "others": [
+    "हो, राम्ररी हात धुन। दालभात तयार छ।",
+    "हो, राम्रोसँग हात धुन। दालभात तयार भयो।"
+   ]
+  }
+ ]
+}

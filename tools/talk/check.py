@@ -3,6 +3,7 @@ check(reply, talk, says) -> [(weight, what)]. talk: the messages so far. says: h
 import json, pathlib, re, sys
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
 import words
+from english import key
 from words import plain
 
 FORMS = {}
@@ -34,10 +35,13 @@ BOOK = {plain(w) for w in "अत्यन्त अवश्य कृपया
 WORD = re.compile(r"[\u0900-\u0963\u0970-\u097f\u200d\u200c'’]+")
 
 
-def load(lexicon, least=40):
-    """The words of the app's own list, or of a new count from lexicon.py; there, what's only a known word with an ending is left out."""
+LATER = re.compile("|".join(plain(x) for x in "भोलि पर्सि पछि अर्को अर्कोपटक पुगेर गएर फर्किँदा जाँदा आउँदा बेलुकि".split()))
+
+
+def load(lexicon, least=40, english=()):
+    """The words of the app's own list, or of a new count from lexicon.py; there, what's only a known word with an ending is left out. A rarer word counts too when it sounds like an English one (english.py)."""
     if str(lexicon).endswith(".txt"): return {l.split("\t")[0] for l in pathlib.Path(lexicon).read_text(encoding="utf-8").splitlines()}
-    d = json.loads(pathlib.Path(lexicon).read_text(encoding="utf-8")); base = {plain(w) for w, n in d.items() if n >= least}; ends = [plain(x) for x in TAILS]; must = set(FORMS) | {plain(w) for w in EXTRA}; both = base | must
+    d = json.loads(pathlib.Path(lexicon).read_text(encoding="utf-8")); base = {plain(w) for w, n in d.items() if n >= least or english and n >= 5 and key(w) in english}; ends = [plain(x) for x in TAILS]; must = set(FORMS) | {plain(w) for w in EXTRA}; both = base | must
     return {w for w in base if len(w) > 1 and not any(w.endswith(t) and len(w) > len(t) + 3 and w[:-len(t)] in both for t in ends)} | must
 
 
@@ -58,13 +62,22 @@ def known(w, lex):
     return False
 
 
+ENGLISH = pathlib.Path(__file__).resolve().parents[2] / "Core/Sources/NepaliCore/Resources/english.txt"
+KEYS = set(ENGLISH.read_text(encoding="utf-8").split()) if ENGLISH.exists() else set()
+
+
+def is_english(w):
+    """An English word written in Nepali letters, with or without a Nepali ending (टेन्सनले)."""
+    return key(w) in KEYS or any(w.endswith(t) and len(w) > len(t) + 2 and key(w[:-len(t)]) in KEYS for t in TAILS)
+
+
 def check(reply, talk, says, lex):
     ws = WORD.findall(reply); ps = [plain(w) for w in ws]; out = []; mine = [m["content"] for m in talk if m["role"] == "assistant"]
     if not ps: return [(9, "empty")]
     if re.search(r"[A-Za-z\u0980-\u0fff\u0600-\u06ff\u4e00-\u9fff*#\[\]]", reply): out.append((5, "not Nepali letters"))
     out += [(4, "Hindi: " + w) for w, p in zip(ws, ps) if p in HINDI]
     out += [(2, "bookish: " + w) for w, p in zip(ws, ps) if any(p.startswith(b) for b in BOOK)]
-    out += [(3, "no such word: " + w) for w in ws if not known(w, lex)]
+    out += [(1, "English: " + w) if is_english(w) else (3, "no such word: " + w) for w in ws if not known(w, lex)]
     if len(ps) > 18: out.append((2, "long"))
     out += [(3, "said twice: " + a) for a, b in zip(ps, ps[1:]) if a == b and len(a) < 3]
     # how the learner is addressed. तपाईं forms also speak of someone respected, so they only count when no such person is in the sentence
@@ -86,6 +99,9 @@ def check(reply, talk, says, lex):
         if len(q) > 1 and q[0] in ("म", plain("मैले")) and not re.search(r"[,]", s):
             v = next((x for x in reversed(q) if tags(x) and x not in ("न", "नि")), None); t = tags(v) if v else set()
             if t and not t & {"1", "1p", "x", "imp"} : out.append((3, "म with " + v))
+        if len(q) > 1 and LATER.search(" ".join(q)):                                                # भोलि बनाऊ is an order; at home it's बनाउनु है
+            v = next((x for x in reversed(WORD.findall(s)) if tags(x) and x not in ("न", "नि", "है")), None)
+            if v and "2m" in tags(v) and ("imp" in tags(v) or v[-1] in "ऊउ"): out.append((1, "an order for later: " + v))
         if len(q) > 1 and q[0] in (plain("तिमी"), plain("तिमीले")):
             v = next((x for x in reversed(q) if tags(x) and x not in ("न", "नि", "त")), None); t = tags(v) if v else set()
             if t and not t & {"2m", "x", "imp"} and v != plain("होला"): out.append((3, "तिमी with " + v))

@@ -24,7 +24,7 @@ import SwiftUI
     var records: [Record] { talk.records }
 
     init(_ p: Place, isNew: Bool, mind: any Mind = Talker.shared) {
-        place = p; self.mind = mind; isMeant = isNew; talk = FreeTalk(p, level: isNew ? "beginner" : "", mind: mind)
+        place = p; self.mind = mind; isMeant = isNew; talk = FreeTalk(p, level: isNew ? "beginner" : "", home: Remembered.home, mind: mind)
         reel.speaking = { [weak self] in self?.isTalking == true ? Player.shared.mouth : 0 }
     }
     func start() {
@@ -32,19 +32,17 @@ import SwiftUI
         FilmStock.shared?.prepare([place.picture]); reel.look(place.picture, zoom: 1.02)
         work = Task {
             do {
+                await Remembered.work?.value; talk.remind(Remembered.home)
                 if let t = mind as? Talker { async let a: Void = t.wake(); async let b = Listener.shared.wake(); _ = await b; try await a }
-                let first = place.opens.filter { $0.ne != Self.lastOpening }.randomElement() ?? place.opens[0]; Self.lastOpening = first.ne
-                talk.open(first); try await say(first)
+                try await say(try await talk.begin()); Remembered.home = talk.home
                 while !Task.isCancelled { try await turn() }
             } catch is CancellationError {} catch { print("the talk stopped: \(error)"); state = .stuck(mind is Talker && !Supplies.isHere ? "What this talk needs isn't on this iPhone any more." : "The model didn't open. Closing other apps often helps, because it needs a lot of room.") }
         }
     }
-    private static var lastOpening: String { get { UserDefaults.standard.string(forKey: "opening") ?? "" } set { UserDefaults.standard.set(newValue, forKey: "opening") } }
-
     private func turn() async throws {
         guard let said = try await listen(), !said.isEmpty else { return }
         heard = said; state = .thinking; isOff = false; Player.shared.resume()
-        do { let r = try await talk.answer(said); try await say(r.line) } catch let e as FreeTalk.Trouble { _ = e; state = .waiting("I lost the thread there. Say it again, or in other words.") }
+        do { let r = try await talk.answer(said); async let looked: Void = talk.look(); try await say(r.line); try await looked } catch let e as FreeTalk.Trouble { _ = e; state = .waiting("I lost the thread there. Say it again, or in other words.") }
     }
     /// The learner's own words, spoken or typed. Nil when it goes round again.
     private func listen() async throws -> String? {
@@ -77,7 +75,10 @@ import SwiftUI
     private var isWaiting: Bool { if case .waiting = state { true } else { false } }
     /// This reply wasn't something a person would say.
     func off() { isOff = true; talk.mark(.thatsOff) }
-    func leave() { work?.cancel(); ears.stop(); Player.shared.stop(); Player.shared.resume(); if !talk.records.isEmpty { Kept.add(talk) } }
+    func leave() { work?.cancel(); ears.stop(); Player.shared.stop(); Player.shared.resume(); guard !talk.records.isEmpty else { return }; Kept.add(talk)
+        // What stays with them is worked out once the learner is out of the talk. Until then nobody else opens one.
+        let talk = talk; Remembered.work = Task { do { try await talk.remember(); Remembered.home = talk.home } catch { print("not remembered: \(error)") }; Remembered.work = nil }
+    }
 }
 
 struct TalkingView: View {
@@ -153,6 +154,16 @@ struct TalkingView: View {
         isTyping = false; isWriting = false; let t = text; text = ""; guard !t.isEmpty else { return talking.goOn() }
         let isNepali = t.unicodeScalars.contains { (0x900...0x97F).contains($0.value) }, l = t.lowercased()
         talking.send(isNepali || l.contains("how do") || l.hasSuffix("?") ? t : "How do you say \"\(t)\"?")
+    }
+}
+
+/// What the family remembers of the learner, on this iPhone. The learner can wipe it on the You page.
+@MainActor enum Remembered {
+    static var work: Task<Void, Never>?
+    private static let file = URL.applicationSupportDirectory.appending(path: "home.json")
+    static var home: Home {
+        get { (try? Data(contentsOf: file)).flatMap { try? JSONDecoder().decode(Home.self, from: $0) } ?? Home() }
+        set { try? FileManager.default.createDirectory(at: file.deletingLastPathComponent(), withIntermediateDirectories: true); try? JSONEncoder().encode(newValue).write(to: file, options: .atomic) }
     }
 }
 

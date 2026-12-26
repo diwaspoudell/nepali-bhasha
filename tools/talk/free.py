@@ -9,7 +9,7 @@ import check  # noqa: E402
 
 PEOPLE = json.loads((HERE.parent.parent / "design/talk/people.json").read_text(encoding="utf-8"))
 SAYS = {"2m": "You say तिमी to them, with तिमी endings (आऊ, खायौ, गर न, तिम्रो), never तपाईं or हजुर.", "2h": "You say तपाईं to them, with respectful endings (आउनुस्, खानुभयो, गर्नुस् न), never तिमी."}
-VERSION = "talk-2"
+VERSION = "talk-3"
 
 
 def ask(messages, port=0, **k):
@@ -17,15 +17,16 @@ def ask(messages, port=0, **k):
     r = urllib.request.Request(f"http://127.0.0.1:{port}", json.dumps({"messages": messages, **k}).encode()); return json.loads(urllib.request.urlopen(r, timeout=300).read())
 
 
-def brief(p, talk, note=""):
-    said = " ".join(m["content"] for m in talk); left = [t for t, w in p["true"] if not re.search(w, said)]
-    return f'{p["who"]} You are {p["how"]}.\n{SAYS[p["says"]]} {p["others"]}\n{PEOPLE["rules"]}\n\nTrue today, only if it fits: {" ".join(left)}' + (f"\n\nRight now: {note}" if note else "")
+def brief(p, mind=None):
+    """Who they are, and what's in their head (agent.mind): today, what they want, what was told in earlier talks."""
+    m = mind or {}; part = lambda head, k: f"\n\n{head}\n" + "\n".join("- " + x for x in m[k]) if m.get(k) else ""
+    return f'{p["who"]} You are {p["how"]}. {" ".join(p["always"])}\n{p["others"]}\n{PEOPLE["rules"]}' + (f'\n\nIt\'s {m["when"]}.' if m.get("when") else "") + part("Your day today. Tell it only if it fits, and one thing at a time:", "day") + part("On your mind these days:", "wants") + part("From your earlier talks with them, all still true. Don't tell it again as if it were new, ask how it went:", "kept") + part("What you heard at home:", "heard") + (f'\n\nA hint, only if it fits what they just said: {m["aim"]}' if m.get("aim") else "")
 
 
-def reply(who, talk, lex, level="", tries=3, port=0):
+def reply(who, talk, lex, level="", tries=3, port=0, mind=None):
     """What they mean and what to answer, in English (two.plan). Then a few ways to say that at home; check.py throws out the faulty ones and the model picks among the rest."""
     import two
-    pl = two.plan(who, talk, level, port); all_, ms = [], pl["ms"]
+    pl = two.plan(who, talk, level, port, mind=mind); all_, ms = [], pl["ms"]
     for i in range(tries):
         t, m = two.said(who, talk, pl["en"], level, port, .2 if i == 0 else .9, i + 7 * len(talk)); ms += m
         if t in [x["text"] for x in all_]: continue
