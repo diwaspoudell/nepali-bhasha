@@ -1,0 +1,372 @@
+{
+ "_note": "What could honestly be sourced in this run: 36 pairs, 0 unscripted. Every pair is from a public written page (reported phone talk, poem, play or story) and is marked so in 'kind'; none has a minute because none is a recording. Unscripted family vlogs/interviews exist on YouTube (e.g. Lone Valley family vlogs, Bini Vlogs) but their captions could not be opened here: the caption-fetch command needed an approval that timed out, and it was not retried. AI-generated Nepali dialogue corpora on Hugging Face were found and deliberately not used — they are not how anybody talks. Do not treat this file as the 150/60 the job asks for.",
+ "counts": {
+  "pairs": 36,
+  "unscripted": 0,
+  "reported": 5,
+  "written": 2,
+  "scripted": 29
+ },
+ "pairs": [
+  {
+   "a": "खाना खायौ?",
+   "b": "भर्खर खाँदै छु।",
+   "who": "mother to grown son, by phone",
+   "address": "timi",
+   "about": "food",
+   "opens": true,
+   "kind": "reported",
+   "source": "समयको सहरमा समयविहीन मान्छे, samudra-pari.com (written piece reporting a mother's phone call; no minute)"
+  },
+  {
+   "a": "धेरै गाह्रो छ कि क्या हो काम?",
+   "b": "छैन, बानी परिसक्यो।",
+   "who": "mother to grown son, by phone",
+   "address": "timi",
+   "about": "work",
+   "opens": false,
+   "kind": "reported",
+   "source": "समयको सहरमा समयविहीन मान्छे, samudra-pari.com (written piece reporting a mother's phone call; no minute)"
+  },
+  {
+   "a": "खाना खायौ?",
+   "b": "अ खाए।",
+   "who": "mother to grown son, by phone",
+   "address": "timi",
+   "about": "food",
+   "opens": true,
+   "kind": "reported",
+   "source": "पत्रकार की आमा, meropathshala.blogspot.com 2015 (written piece reporting his mother's phone calls; no minute)"
+  },
+  {
+   "a": "विहानै जान्छस्, साँझ पनि ढिला कोठामा आउछस्। खाना खाएर सुत्ने तर, नखाई सुत्नु हुदैन।",
+   "b": "(he listens; the piece says she says this every call)",
+   "who": "mother to grown son, by phone",
+   "address": "ta",
+   "about": "food and sleep",
+   "opens": false,
+   "kind": "reported",
+   "source": "पत्रकार की आमा, meropathshala.blogspot.com 2015 (written piece reporting his mother's phone calls; no minute)"
+  },
+  {
+   "a": "घरमा आउने कहिले हो?",
+   "b": "आर्सिवाद थाप्न दशैमा आन्छु आमा।",
+   "who": "mother to grown son, by phone",
+   "address": "timi",
+   "about": "coming home",
+   "opens": false,
+   "kind": "reported",
+   "source": "पत्रकार की आमा, meropathshala.blogspot.com 2015 (written piece reporting his mother's phone calls; no minute)"
+  },
+  {
+   "a": "आमा म आइपुगेँ है।",
+   "b": "खाना खायौ बाबु?",
+   "who": "grown son to mother, by phone",
+   "address": "timi",
+   "about": "arrival and food",
+   "opens": true,
+   "kind": "written",
+   "source": "क्यानाडाको पहिलो रात, m.nepaltouch.com (written poem; no minute)"
+  },
+  {
+   "a": "खाना खायौ बाबु?",
+   "b": "खाएँ आमा।",
+   "who": "mother to grown son, by phone",
+   "address": "timi",
+   "about": "food",
+   "opens": false,
+   "kind": "written",
+   "source": "क्यानाडाको पहिलो रात, m.nepaltouch.com (written poem; no minute)"
+  },
+  {
+   "a": "मदर माने के रे?",
+   "b": "आमा।",
+   "who": "father to small son",
+   "address": "ta",
+   "about": "words",
+   "opens": false,
+   "kind": "scripted",
+   "source": "मसान, गोपालप्रसाद रिमाल, nepaliarchives.org (play, scripted; no minute)"
+  },
+  {
+   "a": "यो किताब कैल्हे पढ्ने?",
+   "b": "भोलिपर्सि।",
+   "who": "small son to father",
+   "address": "timi",
+   "about": "book",
+   "opens": false,
+   "kind": "scripted",
+   "source": "मसान, गोपालप्रसाद रिमाल, nepaliarchives.org (play, scripted; no minute)"
+  },
+  {
+   "a": "आमा खै त?",
+   "b": "आमा! आमा!",
+   "who": "father to small son",
+   "address": "ta",
+   "about": "where mother is",
+   "opens": false,
+   "kind": "scripted",
+   "source": "मसान, गोपालप्रसाद रिमाल, nepaliarchives.org (play, scripted; no minute)"
+  },
+  {
+   "a": "बिहे पक्का भो।",
+   "b": "छिः छिः! यो कुरो तिम्रो टाउकोमा कल्ले हालिदियो फेरि?",
+   "who": "wife to husband",
+   "address": "timi",
+   "about": "marriage",
+   "opens": true,
+   "kind": "scripted",
+   "source": "मसान, गोपालप्रसाद रिमाल, nepaliarchives.org (play, scripted; no minute)"
+  },
+  {
+   "a": "भोटु छैन?",
+   "b": "त्यसमा तपाईंको अंश छैन।",
+   "who": "husband to wife",
+   "address": "tapai",
+   "about": "child",
+   "opens": false,
+   "kind": "scripted",
+   "source": "मसान, गोपालप्रसाद रिमाल, nepaliarchives.org (play, scripted; no minute)"
+  },
+  {
+   "a": "ए कान्छी उठ्, झिसमिसेमै नुहाएर आउनुपर्छ, कति सुतेको। उठ्।",
+   "b": "पख्नुस् न आमा, एकछिन् त सुत्न दिनुस्।",
+   "who": "mother to daughter, waking her",
+   "address": "ta",
+   "about": "waking",
+   "opens": true,
+   "kind": "scripted",
+   "source": "छाउपडी (नाटक), school.angels.edu.np 2020 (school play, scripted; no minute)"
+  },
+  {
+   "a": "अँहँ, आज नुहाएर चोखिने दिन हो। पँधेरामा भिड हुन्छ, अहिले नुहाएर आइ हाल्।",
+   "b": "(she goes)",
+   "who": "mother to daughter",
+   "address": "ta",
+   "about": "washing",
+   "opens": false,
+   "kind": "scripted",
+   "source": "छाउपडी (नाटक), school.angels.edu.np 2020 (school play, scripted; no minute)"
+  },
+  {
+   "a": "दिदी, आज त हामीसँगै बसेर भात खाने है।",
+   "b": "हुन्छ नि।",
+   "who": "younger sister to elder sister",
+   "address": "timi",
+   "about": "food",
+   "opens": true,
+   "kind": "scripted",
+   "source": "छाउपडी (नाटक), school.angels.edu.np 2020 (school play, scripted; no minute)"
+  },
+  {
+   "a": "ल ल, छिटो गरेर घाँस काटेर आऊ, खाना खाएर स्कुल जान ढिला हुन्छ।",
+   "b": "(they go)",
+   "who": "mother to daughters",
+   "address": "timi",
+   "about": "grass and school",
+   "opens": false,
+   "kind": "scripted",
+   "source": "छाउपडी (नाटक), school.angels.edu.np 2020 (school play, scripted; no minute)"
+  },
+  {
+   "a": "आमा, मलाई त ज्वरो आएको जस्तो भएको छ।",
+   "b": "अँ हो त, तेरो शरीर त तातिएको छ। पख्, म तेरो बालाई भनेर एउटा सिटामोल दिन्छु।",
+   "who": "daughter to mother",
+   "address": "ta",
+   "about": "fever",
+   "opens": true,
+   "kind": "scripted",
+   "source": "छाउपडी (नाटक), school.angels.edu.np 2020 (school play, scripted; no minute)"
+  },
+  {
+   "a": "आमा, मलाई भोक लागेको छ, खाना दिनुस् न।",
+   "b": "(mother feeds her)",
+   "who": "daughter to mother",
+   "address": "tapai",
+   "about": "food",
+   "opens": true,
+   "kind": "scripted",
+   "source": "छाउपडी (नाटक), school.angels.edu.np 2020 (school play, scripted; no minute)"
+  },
+  {
+   "a": "आमा, आजदेखि त म त्यहाँ बस्दिनँ है।",
+   "b": "नबसेर हुन्छ? हामी पनि बसेको हो। पाप लाग्छ।",
+   "who": "daughter to mother",
+   "address": "timi",
+   "about": "sleeping out",
+   "opens": false,
+   "kind": "scripted",
+   "source": "छाउपडी (नाटक), school.angels.edu.np 2020 (school play, scripted; no minute)"
+  },
+  {
+   "a": "ए कान्छी, आज किन नउठेकी यति बेलासम्म?",
+   "b": "आमा, म त उठ्नै नसक्ने गरेर ज्वरो आको छ।",
+   "who": "mother to daughter, waking her",
+   "address": "ta",
+   "about": "waking, ill",
+   "opens": true,
+   "kind": "scripted",
+   "source": "छाउपडी (नाटक), school.angels.edu.np 2020 (school play, scripted; no minute)"
+  },
+  {
+   "a": "आमा, तपाईंलाई के भयो?",
+   "b": "केही पनि भाको छैन।",
+   "who": "grown daughter to mother",
+   "address": "tapai",
+   "about": "how she is",
+   "opens": true,
+   "kind": "scripted",
+   "source": "सीमान्तकृत आवाजहरू (नाटक), archive.sahityapost.com (play, scripted; no minute)"
+  },
+  {
+   "a": "अनि किन आँगनमा एक्लै टोलाएर बसिरहनु भाको त आमा?",
+   "b": "त्यतिकै। बस्नु मन लागेर।",
+   "who": "grown daughter to mother",
+   "address": "tapai",
+   "about": "sitting alone",
+   "opens": false,
+   "kind": "scripted",
+   "source": "सीमान्तकृत आवाजहरू (नाटक), archive.sahityapost.com (play, scripted; no minute)"
+  },
+  {
+   "a": "नमस्ते हजुरआमा!",
+   "b": "मैले त चिनिनँ नानीहरूलाई! को हौ? किन आयौ?",
+   "who": "visitors to grandmother (not living together)",
+   "address": "timi",
+   "about": "arrival",
+   "opens": true,
+   "kind": "scripted",
+   "source": "छोरो खाने हजुरआमा, पुण्य खरेल, samakalinsahitya.com 2019 (story, scripted; no minute)"
+  },
+  {
+   "a": "घरमा अरु हुनुहुन्न?",
+   "b": "बुहारी घाँस काट्न गकी होली!",
+   "who": "visitor to grandmother",
+   "address": "tapai",
+   "about": "who is home",
+   "opens": false,
+   "kind": "scripted",
+   "source": "छोरो खाने हजुरआमा, पुण्य खरेल, samakalinsahitya.com 2019 (story, scripted; no minute)"
+  },
+  {
+   "a": "अनि छोरा चाहिं?",
+   "b": "छोरो त माथ्थि!",
+   "who": "visitor to grandmother",
+   "address": "timi",
+   "about": "son",
+   "opens": false,
+   "kind": "scripted",
+   "source": "छोरो खाने हजुरआमा, पुण्य खरेल, samakalinsahitya.com 2019 (story, scripted; no minute)"
+  },
+  {
+   "a": "हेर् छोरा, अब तैंले बिहे गर्नुपर्छ।",
+   "b": "आमा, हेर, आजसम्म मैले तिम्रो प्रत्येक कुरा पालन गर्दै आएको छु।",
+   "who": "mother to grown son",
+   "address": "ta",
+   "about": "marriage",
+   "opens": true,
+   "kind": "scripted",
+   "source": "छोराबुहारी, राजनारायण प्रधान, nai.com.np (story, scripted; no minute)"
+  },
+  {
+   "a": "तँ त्यो आइमाईसँग त्यति सारै मर्छस् भने ठीक छ, त्यसैलाई बिहे गर्। तर तिमीहरु तल्लो तलामा अलग्गै बस्नू, त्यहीं पकाएर खानू।",
+   "b": "(he embraces her)",
+   "who": "mother to grown son and his wife-to-be",
+   "address": "ta",
+   "about": "where they will live",
+   "opens": false,
+   "kind": "scripted",
+   "source": "छोराबुहारी, राजनारायण प्रधान, nai.com.np (story, scripted; no minute)"
+  },
+  {
+   "a": "उता जा, सार्की! यहाँ चेप्रे नपार्।",
+   "b": "(he marries her quietly)",
+   "who": "mother to grown son",
+   "address": "ta",
+   "about": "anger",
+   "opens": false,
+   "kind": "scripted",
+   "source": "छोराबुहारी, राजनारायण प्रधान, nai.com.np (story, scripted; no minute)"
+  },
+  {
+   "a": "भोलि उर्वशीको जन्मदिन हो। उसलाई यो साडी देऊ र बुहारी भनेर बोलाऊ।",
+   "b": "यो साडी उता लैजा।",
+   "who": "grown son to mother",
+   "address": "timi",
+   "about": "birthday sari",
+   "opens": false,
+   "kind": "scripted",
+   "source": "छोराबुहारी, राजनारायण प्रधान, nai.com.np (story, scripted; no minute)"
+  },
+  {
+   "a": "साँझको भान्छा विशेष बनाउँछु, छिट्टै घर आऊ।",
+   "b": "(she comes home at half past eight)",
+   "who": "mother-in-law to son's wife, morning",
+   "address": "timi",
+   "about": "evening food",
+   "opens": true,
+   "kind": "scripted",
+   "source": "आयाम, बिना थिङ, quoted on learnyeti.com / nebians.consica.com.np class-10 notes (story, scripted; no minute)"
+  },
+  {
+   "a": "तिमीले जागिर वा व्यवसाय गर्नुपर्छ याङ्जी।",
+   "b": "(she applies)",
+   "who": "mother-in-law to son's wife",
+   "address": "timi",
+   "about": "work",
+   "opens": false,
+   "kind": "scripted",
+   "source": "आयाम, बिना थिङ, quoted on learnyeti.com / nebians.consica.com.np class-10 notes (story, scripted; no minute)"
+  },
+  {
+   "a": "ल, जाऊँनि त। यही शनिबार दिउँसो खान जाऊँला है, घुमौँला पनि।",
+   "b": "(she waits for Saturday)",
+   "who": "father to small daughter",
+   "address": "timi",
+   "about": "ice cream",
+   "opens": false,
+   "kind": "scripted",
+   "source": "अबोध, class-7 story quoted on pragyapath.com (scripted; no minute)"
+  },
+  {
+   "a": "आज कुन बार हो आमा?",
+   "b": "आज बिहीबार। किन र, आज एकाबिहानै बार सोधेकी?",
+   "who": "small daughter to mother, waking",
+   "address": "timi",
+   "about": "day of week",
+   "opens": true,
+   "kind": "scripted",
+   "source": "अबोध, class-7 story quoted on pragyapath.com (scripted; no minute)"
+  },
+  {
+   "a": "भोलि के बार हो नि?",
+   "b": "भोलि शनिबार। किन र उमा?",
+   "who": "mother to small daughter",
+   "address": "timi",
+   "about": "day of week",
+   "opens": false,
+   "kind": "scripted",
+   "source": "अबोध, class-7 story quoted on pragyapath.com (scripted; no minute)"
+  },
+  {
+   "a": "आमा! म तपाईंको छोरै समानको मान्छे। मलाई तिमी भन्नुस न है?",
+   "b": "मैले नजन्माए पनि तिमी मेरो छोरै सरह छौ बाबु।",
+   "who": "traveller to older woman (not family)",
+   "address": "tapai",
+   "about": "how to address him",
+   "opens": false,
+   "kind": "scripted",
+   "source": "छातीको आगो, quickkhabar.com (story, scripted; no minute)"
+  },
+  {
+   "a": "भित्र को हुनुहुन्छ, पानी खान दिनुस् न।",
+   "b": "पिढीमा बस्नुस बाबु चकटिमा।",
+   "who": "traveller at the door (not family)",
+   "address": "tapai",
+   "about": "water",
+   "opens": true,
+   "kind": "scripted",
+   "source": "छातीको आगो, quickkhabar.com (story, scripted; no minute)"
+  }
+ ]
+}
