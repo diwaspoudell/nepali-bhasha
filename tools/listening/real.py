@@ -216,7 +216,7 @@ def candidates(recording, pool):
     words = len(recording["text"].split())
     mine = catching.plain(recording["text"])
     similar = []
-    for spread in range(0, 12):
+    for spread in range(0, 100):
         similar = [t for t in pool
                    if abs(len(t.split()) - words) <= spread
                    and catching.plain(t) != mine]
