@@ -112,10 +112,11 @@ actor Talker: Mind {
     private var now: Conversation?, before: Conversation?
     func rest() { now?.close(); before?.close(); now = nil; before = nil; engine = nil }
 
-    private func open(_ r: Request, _ messages: some Sequence<Part>, seed: Int) async throws -> Conversation {
+    private func open(_ r: Request, _ messages: [Part], seed: Int) async throws -> Conversation {
         try await wake(); try Task.checkCancellation(); guard let engine else { throw Trouble.noModel }
         let how = try SamplerConfig(topK: r.warmth == 0 ? 1 : 64, topP: 0.95, temperature: Float(max(r.warmth, 0.01)), seed: seed)
-        return try await engine.createConversation(with: ConversationConfig(systemMessage: Message(r.system, role: .system), initialMessages: messages.map { Message($0.text, role: $0.fromModel ? .model : .user) }, samplerConfig: how))
+        let all = messages.map { Message($0.text, role: $0.fromModel ? .model : .user) }
+        return try await engine.createConversation(with: ConversationConfig(systemMessage: Message(r.system, role: .system), initialMessages: all, samplerConfig: how))
     }
     func load(_ r: Request) async throws { now?.close(); before?.close(); before = nil; now = nil; now = try await open(r, r.messages, seed: 5) }
     nonisolated func say(_ text: String, most: Int, again: Bool) -> AsyncThrowingStream<String, any Error> {
@@ -132,7 +133,7 @@ actor Talker: Mind {
     }
 
     func write(_ r: Request, seed: Int) async throws -> String {
-        let c = try await open(r, r.messages.dropLast(), seed: seed); defer { c.close() }
+        let c = try await open(r, Array(r.messages.dropLast()), seed: seed); defer { c.close() }
         var out = ""
         for try await m in c.sendMessageStream(Message(r.messages.last!.text), maxOutputTokens: r.most) { out += m.toString }
         return out
