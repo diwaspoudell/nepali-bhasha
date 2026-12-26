@@ -107,18 +107,20 @@ struct Licences: View {
 struct Memories: View {
     @State private var home = Remembered.home
     @State private var asks: String?
-    private let names = ["aama": "Aama", "buwa": "Buwa"]
+    @Environment(Store.self) private var store
+    /// The word the learner gave for them. Nobody gets a word that wasn't given.
+    private func name(_ who: String) -> String { if let r = store.family.kin[who == "buwa" ? "father" : "mother"]?.callword()?.ro { return r.prefix(1).uppercased() + r.dropFirst() }; return (who == "buwa" ? "The man at the table" : "The woman in the kitchen") }
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 26) {
                 Text("What they remember").font(.largeTitle.weight(.bold)).accessibilityAddTraits(.isHeader)
                 Text("They keep this between your free talks, on this iPhone. Each of them knows only what you told them, or what the other one passed on.").opacity(0.9).fixedSize(horizontal: false, vertical: true)
-                ForEach(names.keys.sorted(), id: \.self) { who in
+                ForEach(home.members.keys.sorted(), id: \.self) { who in
                     if let m = home.members[who], !m.kept.isEmpty {
                         VStack(alignment: .leading, spacing: 12) {
-                            Text(names[who]!).font(.title2.weight(.bold)).accessibilityAddTraits(.isHeader)
+                            Text(name(who)).font(.title2.weight(.bold)).accessibilityAddTraits(.isHeader)
                             ForEach(Array(m.kept.reversed().enumerated()), id: \.offset) { _, k in VStack(alignment: .leading, spacing: 2) { Text(k.byLearner ? "You said" : "They said").font(.footnote).opacity(0.8); Text(k.english).fixedSize(horizontal: false, vertical: true) }.accessibilityElement(children: .combine) }
-                            Button("Make \(names[who]!) forget") { asks = who }.font(.body.weight(.semibold)).frame(minHeight: 44)
+                            Button("Make them forget") { asks = who }.font(.body.weight(.semibold)).frame(minHeight: 44)
                         }
                     }
                 }

@@ -172,7 +172,7 @@ public final class TalkRules: @unchecked Sendable { // nothing here changes once
     private func told(_ talk: [TalkTurn]) -> [String] { isLost(talk.last?.text ?? "") ? [] : talk.compactMap(\.english).filter { !$0.isEmpty }.suffix(8) }
 
     /// Who this person is to the learner: age, role, for the brief, for the wording.
-    func bond(_ who: String, _ m: Head) -> [String] { file.bonds[m.bond ?? (who == "buwa" ? "partner's father" : "partner's mother")] ?? file.bonds[""]! }
+    func bond(_ who: String, _ m: Head) -> [String] { file.bonds[m.bond ?? who] ?? file.bonds[""]! }
     func filled(_ who: String, _ t: String, _ m: Head) -> String {
         let b = bond(who, m); var t = t.replacing("{age}", with: b[0]).replacing("{role}", with: b[1]).replacing("{bond}", with: b[2])
         for (k, v) in file.calls { t = t.replacing("{\(k)}", with: m.calls[k] ?? v) }

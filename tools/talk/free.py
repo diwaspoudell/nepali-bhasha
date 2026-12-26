@@ -19,7 +19,7 @@ def ask(messages, port=0, **k):
 
 def kin(who, mind=None):
     """Who this person is to the learner, as the learner said it: (age, role, for the brief, for the wording) and the words used in this family."""
-    m = mind or {}; b = PEOPLE["bonds"]; k = b.get(m.get("bond", {"aama": "partner's mother", "buwa": "partner's father"}[who]), b[""]); return k, {**PEOPLE["calls"], **m.get("calls", {})}
+    m = mind or {}; b = PEOPLE["bonds"]; k = b.get(m.get("bond") or who, b[""]); return k, {**PEOPLE["calls"], **m.get("calls", {})}
 
 
 def filled(who, t, mind=None):

@@ -2131,6 +2131,30 @@
   },
   {
    "role": "user",
+   "content": "मेरो मोबाइल हरायो।"
+  },
+  {
+   "role": "assistant",
+   "content": "They mean: I lost my phone\nI answer: Lost it? Where did you have it last?"
+  },
+  {
+   "role": "user",
+   "content": "म त नाच्न सिक्दै छु।"
+  },
+  {
+   "role": "assistant",
+   "content": "They mean: I'm learning to dance\nI answer: You? Then you'll dance at the next wedding!"
+  },
+  {
+   "role": "user",
+   "content": "आज त केही गर्न मन छैन।"
+  },
+  {
+   "role": "assistant",
+   "content": "They mean: I don't feel like doing anything today\nI answer: Then leave it. The work won't run away."
+  },
+  {
+   "role": "user",
    "content": "म... कपडा किन्छ आज"
   },
   {
@@ -2391,6 +2415,30 @@
      },
      {
       "role": "user",
+      "content": "मेरो मोबाइल हरायो।"
+     },
+     {
+      "role": "assistant",
+      "content": "They mean: I lost my phone\nI answer: Lost it? Where did you have it last?"
+     },
+     {
+      "role": "user",
+      "content": "म त नाच्न सिक्दै छु।"
+     },
+     {
+      "role": "assistant",
+      "content": "They mean: I'm learning to dance\nI answer: You? Then you'll dance at the next wedding!"
+     },
+     {
+      "role": "user",
+      "content": "आज त केही गर्न मन छैन।"
+     },
+     {
+      "role": "assistant",
+      "content": "They mean: I don't feel like doing anything today\nI answer: Then leave it. The work won't run away."
+     },
+     {
+      "role": "user",
       "content": "म... कपडा किन्छ आज"
      },
      {
@@ -2430,6 +2478,30 @@
      {
       "role": "assistant",
       "content": "They mean: when did you learn to cook\nI answer: I must have been ten. My mother taught me."
+     },
+     {
+      "role": "user",
+      "content": "मेरो मोबाइल हरायो।"
+     },
+     {
+      "role": "assistant",
+      "content": "They mean: I lost my phone\nI answer: Lost it? Where did you have it last?"
+     },
+     {
+      "role": "user",
+      "content": "म त नाच्न सिक्दै छु।"
+     },
+     {
+      "role": "assistant",
+      "content": "They mean: I'm learning to dance\nI answer: You? Then you'll dance at the next wedding!"
+     },
+     {
+      "role": "user",
+      "content": "आज त केही गर्न मन छैन।"
+     },
+     {
+      "role": "assistant",
+      "content": "They mean: I don't feel like doing anything today\nI answer: Then leave it. The work won't run away."
      },
      {
       "role": "user",
@@ -2504,6 +2576,30 @@
      {
       "role": "assistant",
       "content": "They mean: when did you learn to cook\nI answer: I must have been ten. My mother taught me."
+     },
+     {
+      "role": "user",
+      "content": "मेरो मोबाइल हरायो।"
+     },
+     {
+      "role": "assistant",
+      "content": "They mean: I lost my phone\nI answer: Lost it? Where did you have it last?"
+     },
+     {
+      "role": "user",
+      "content": "म त नाच्न सिक्दै छु।"
+     },
+     {
+      "role": "assistant",
+      "content": "They mean: I'm learning to dance\nI answer: You? Then you'll dance at the next wedding!"
+     },
+     {
+      "role": "user",
+      "content": "आज त केही गर्न मन छैन।"
+     },
+     {
+      "role": "assistant",
+      "content": "They mean: I don't feel like doing anything today\nI answer: Then leave it. The work won't run away."
      },
      {
       "role": "user",
@@ -3127,6 +3223,30 @@
      },
      {
       "role": "user",
+      "content": "मेरो मोबाइल हरायो।"
+     },
+     {
+      "role": "assistant",
+      "content": "They mean: I lost my phone\nI answer: Lost it? Where did you have it last?"
+     },
+     {
+      "role": "user",
+      "content": "म त नाच्न सिक्दै छु।"
+     },
+     {
+      "role": "assistant",
+      "content": "They mean: I'm learning to dance\nI answer: You? Then you'll dance at the next wedding!"
+     },
+     {
+      "role": "user",
+      "content": "आज त केही गर्न मन छैन।"
+     },
+     {
+      "role": "assistant",
+      "content": "They mean: I don't feel like doing anything today\nI answer: Then leave it. The work won't run away."
+     },
+     {
+      "role": "user",
       "content": "म... कपडा किन्छ आज"
      },
      {
@@ -3166,6 +3286,30 @@
      {
       "role": "assistant",
       "content": "They mean: when did you learn to cook\nI answer: I must have been ten. My mother taught me."
+     },
+     {
+      "role": "user",
+      "content": "मेरो मोबाइल हरायो।"
+     },
+     {
+      "role": "assistant",
+      "content": "They mean: I lost my phone\nI answer: Lost it? Where did you have it last?"
+     },
+     {
+      "role": "user",
+      "content": "म त नाच्न सिक्दै छु।"
+     },
+     {
+      "role": "assistant",
+      "content": "They mean: I'm learning to dance\nI answer: You? Then you'll dance at the next wedding!"
+     },
+     {
+      "role": "user",
+      "content": "आज त केही गर्न मन छैन।"
+     },
+     {
+      "role": "assistant",
+      "content": "They mean: I don't feel like doing anything today\nI answer: Then leave it. The work won't run away."
      },
      {
       "role": "user",
@@ -3240,6 +3384,30 @@
      {
       "role": "assistant",
       "content": "They mean: when did you learn to cook\nI answer: I must have been ten. My mother taught me."
+     },
+     {
+      "role": "user",
+      "content": "मेरो मोबाइल हरायो।"
+     },
+     {
+      "role": "assistant",
+      "content": "They mean: I lost my phone\nI answer: Lost it? Where did you have it last?"
+     },
+     {
+      "role": "user",
+      "content": "म त नाच्न सिक्दै छु।"
+     },
+     {
+      "role": "assistant",
+      "content": "They mean: I'm learning to dance\nI answer: You? Then you'll dance at the next wedding!"
+     },
+     {
+      "role": "user",
+      "content": "आज त केही गर्न मन छैन।"
+     },
+     {
+      "role": "assistant",
+      "content": "They mean: I don't feel like doing anything today\nI answer: Then leave it. The work won't run away."
      },
      {
       "role": "user",
@@ -3863,6 +4031,30 @@
      },
      {
       "role": "user",
+      "content": "साथीले घर किन्यो रे।"
+     },
+     {
+      "role": "assistant",
+      "content": "They mean: they say a friend bought a house\nI answer: A house! Where? They must have saved for years."
+     },
+     {
+      "role": "user",
+      "content": "मैले त झ्याल फुटाएँ।"
+     },
+     {
+      "role": "assistant",
+      "content": "They mean: I broke the window\nI answer: The big one? Did you cut your hand?"
+     },
+     {
+      "role": "user",
+      "content": "म भलिबल खेल्न जान्छु।"
+     },
+     {
+      "role": "assistant",
+      "content": "They mean: I'm going to play volleyball\nI answer: At your age I could jump too. Ask my knees now."
+     },
+     {
+      "role": "user",
       "content": "म... किताब किन्छ आज"
      },
      {
@@ -3902,6 +4094,30 @@
      {
       "role": "assistant",
       "content": "They mean: were the roads like this before too\nI answer: There were no cars at all! We walked to school, two hours."
+     },
+     {
+      "role": "user",
+      "content": "साथीले घर किन्यो रे।"
+     },
+     {
+      "role": "assistant",
+      "content": "They mean: they say a friend bought a house\nI answer: A house! Where? They must have saved for years."
+     },
+     {
+      "role": "user",
+      "content": "मैले त झ्याल फुटाएँ।"
+     },
+     {
+      "role": "assistant",
+      "content": "They mean: I broke the window\nI answer: The big one? Did you cut your hand?"
+     },
+     {
+      "role": "user",
+      "content": "म भलिबल खेल्न जान्छु।"
+     },
+     {
+      "role": "assistant",
+      "content": "They mean: I'm going to play volleyball\nI answer: At your age I could jump too. Ask my knees now."
      },
      {
       "role": "user",
@@ -3976,6 +4192,30 @@
      {
       "role": "assistant",
       "content": "They mean: were the roads like this before too\nI answer: There were no cars at all! We walked to school, two hours."
+     },
+     {
+      "role": "user",
+      "content": "साथीले घर किन्यो रे।"
+     },
+     {
+      "role": "assistant",
+      "content": "They mean: they say a friend bought a house\nI answer: A house! Where? They must have saved for years."
+     },
+     {
+      "role": "user",
+      "content": "मैले त झ्याल फुटाएँ।"
+     },
+     {
+      "role": "assistant",
+      "content": "They mean: I broke the window\nI answer: The big one? Did you cut your hand?"
+     },
+     {
+      "role": "user",
+      "content": "म भलिबल खेल्न जान्छु।"
+     },
+     {
+      "role": "assistant",
+      "content": "They mean: I'm going to play volleyball\nI answer: At your age I could jump too. Ask my knees now."
      },
      {
       "role": "user",
@@ -4598,6 +4838,30 @@
      },
      {
       "role": "user",
+      "content": "मेरो मोबाइल हरायो।"
+     },
+     {
+      "role": "assistant",
+      "content": "They mean: I lost my phone\nI answer: Lost it? Where did you have it last?"
+     },
+     {
+      "role": "user",
+      "content": "म त नाच्न सिक्दै छु।"
+     },
+     {
+      "role": "assistant",
+      "content": "They mean: I'm learning to dance\nI answer: You? Then you'll dance at the next wedding!"
+     },
+     {
+      "role": "user",
+      "content": "आज त केही गर्न मन छैन।"
+     },
+     {
+      "role": "assistant",
+      "content": "They mean: I don't feel like doing anything today\nI answer: Then leave it. The work won't run away."
+     },
+     {
+      "role": "user",
       "content": "म... कपडा किन्छ आज"
      },
      {
@@ -4637,6 +4901,30 @@
      {
       "role": "assistant",
       "content": "They mean: when did you learn to cook\nI answer: I must have been ten. My mother taught me."
+     },
+     {
+      "role": "user",
+      "content": "मेरो मोबाइल हरायो।"
+     },
+     {
+      "role": "assistant",
+      "content": "They mean: I lost my phone\nI answer: Lost it? Where did you have it last?"
+     },
+     {
+      "role": "user",
+      "content": "म त नाच्न सिक्दै छु।"
+     },
+     {
+      "role": "assistant",
+      "content": "They mean: I'm learning to dance\nI answer: You? Then you'll dance at the next wedding!"
+     },
+     {
+      "role": "user",
+      "content": "आज त केही गर्न मन छैन।"
+     },
+     {
+      "role": "assistant",
+      "content": "They mean: I don't feel like doing anything today\nI answer: Then leave it. The work won't run away."
      },
      {
       "role": "user",
@@ -4711,6 +4999,30 @@
      {
       "role": "assistant",
       "content": "They mean: when did you learn to cook\nI answer: I must have been ten. My mother taught me."
+     },
+     {
+      "role": "user",
+      "content": "मेरो मोबाइल हरायो।"
+     },
+     {
+      "role": "assistant",
+      "content": "They mean: I lost my phone\nI answer: Lost it? Where did you have it last?"
+     },
+     {
+      "role": "user",
+      "content": "म त नाच्न सिक्दै छु।"
+     },
+     {
+      "role": "assistant",
+      "content": "They mean: I'm learning to dance\nI answer: You? Then you'll dance at the next wedding!"
+     },
+     {
+      "role": "user",
+      "content": "आज त केही गर्न मन छैन।"
+     },
+     {
+      "role": "assistant",
+      "content": "They mean: I don't feel like doing anything today\nI answer: Then leave it. The work won't run away."
      },
      {
       "role": "user",
@@ -5328,6 +5640,30 @@
      },
      {
       "role": "user",
+      "content": "मेरो मोबाइल हरायो।"
+     },
+     {
+      "role": "assistant",
+      "content": "They mean: I lost my phone\nI answer: Lost it? Where did you have it last?"
+     },
+     {
+      "role": "user",
+      "content": "म त नाच्न सिक्दै छु।"
+     },
+     {
+      "role": "assistant",
+      "content": "They mean: I'm learning to dance\nI answer: You? Then you'll dance at the next wedding!"
+     },
+     {
+      "role": "user",
+      "content": "आज त केही गर्न मन छैन।"
+     },
+     {
+      "role": "assistant",
+      "content": "They mean: I don't feel like doing anything today\nI answer: Then leave it. The work won't run away."
+     },
+     {
+      "role": "user",
       "content": "म... कपडा किन्छ आज"
      },
      {
@@ -5367,6 +5703,30 @@
      {
       "role": "assistant",
       "content": "They mean: when did you learn to cook\nI answer: I must have been ten. My mother taught me."
+     },
+     {
+      "role": "user",
+      "content": "मेरो मोबाइल हरायो।"
+     },
+     {
+      "role": "assistant",
+      "content": "They mean: I lost my phone\nI answer: Lost it? Where did you have it last?"
+     },
+     {
+      "role": "user",
+      "content": "म त नाच्न सिक्दै छु।"
+     },
+     {
+      "role": "assistant",
+      "content": "They mean: I'm learning to dance\nI answer: You? Then you'll dance at the next wedding!"
+     },
+     {
+      "role": "user",
+      "content": "आज त केही गर्न मन छैन।"
+     },
+     {
+      "role": "assistant",
+      "content": "They mean: I don't feel like doing anything today\nI answer: Then leave it. The work won't run away."
      },
      {
       "role": "user",
@@ -5441,6 +5801,30 @@
      {
       "role": "assistant",
       "content": "They mean: when did you learn to cook\nI answer: I must have been ten. My mother taught me."
+     },
+     {
+      "role": "user",
+      "content": "मेरो मोबाइल हरायो।"
+     },
+     {
+      "role": "assistant",
+      "content": "They mean: I lost my phone\nI answer: Lost it? Where did you have it last?"
+     },
+     {
+      "role": "user",
+      "content": "म त नाच्न सिक्दै छु।"
+     },
+     {
+      "role": "assistant",
+      "content": "They mean: I'm learning to dance\nI answer: You? Then you'll dance at the next wedding!"
+     },
+     {
+      "role": "user",
+      "content": "आज त केही गर्न मन छैन।"
+     },
+     {
+      "role": "assistant",
+      "content": "They mean: I don't feel like doing anything today\nI answer: Then leave it. The work won't run away."
      },
      {
       "role": "user",
@@ -6006,6 +6390,30 @@
      },
      {
       "role": "user",
+      "content": "मेरो मोबाइल हरायो।"
+     },
+     {
+      "role": "assistant",
+      "content": "They mean: I lost my phone\nI answer: Lost it? Where did you have it last?"
+     },
+     {
+      "role": "user",
+      "content": "म त नाच्न सिक्दै छु।"
+     },
+     {
+      "role": "assistant",
+      "content": "They mean: I'm learning to dance\nI answer: You? Then you'll dance at the next wedding!"
+     },
+     {
+      "role": "user",
+      "content": "आज त केही गर्न मन छैन।"
+     },
+     {
+      "role": "assistant",
+      "content": "They mean: I don't feel like doing anything today\nI answer: Then leave it. The work won't run away."
+     },
+     {
+      "role": "user",
       "content": "म... कपडा किन्छ आज"
      },
      {
@@ -6045,6 +6453,30 @@
      {
       "role": "assistant",
       "content": "They mean: when did you learn to cook\nI answer: I must have been ten. My mother taught me."
+     },
+     {
+      "role": "user",
+      "content": "मेरो मोबाइल हरायो।"
+     },
+     {
+      "role": "assistant",
+      "content": "They mean: I lost my phone\nI answer: Lost it? Where did you have it last?"
+     },
+     {
+      "role": "user",
+      "content": "म त नाच्न सिक्दै छु।"
+     },
+     {
+      "role": "assistant",
+      "content": "They mean: I'm learning to dance\nI answer: You? Then you'll dance at the next wedding!"
+     },
+     {
+      "role": "user",
+      "content": "आज त केही गर्न मन छैन।"
+     },
+     {
+      "role": "assistant",
+      "content": "They mean: I don't feel like doing anything today\nI answer: Then leave it. The work won't run away."
      },
      {
       "role": "user",
@@ -6119,6 +6551,30 @@
      {
       "role": "assistant",
       "content": "They mean: when did you learn to cook\nI answer: I must have been ten. My mother taught me."
+     },
+     {
+      "role": "user",
+      "content": "मेरो मोबाइल हरायो।"
+     },
+     {
+      "role": "assistant",
+      "content": "They mean: I lost my phone\nI answer: Lost it? Where did you have it last?"
+     },
+     {
+      "role": "user",
+      "content": "म त नाच्न सिक्दै छु।"
+     },
+     {
+      "role": "assistant",
+      "content": "They mean: I'm learning to dance\nI answer: You? Then you'll dance at the next wedding!"
+     },
+     {
+      "role": "user",
+      "content": "आज त केही गर्न मन छैन।"
+     },
+     {
+      "role": "assistant",
+      "content": "They mean: I don't feel like doing anything today\nI answer: Then leave it. The work won't run away."
      },
      {
       "role": "user",
@@ -6740,6 +7196,30 @@
      },
      {
       "role": "user",
+      "content": "साथीले घर किन्यो रे।"
+     },
+     {
+      "role": "assistant",
+      "content": "They mean: they say a friend bought a house\nI answer: A house! Where? They must have saved for years."
+     },
+     {
+      "role": "user",
+      "content": "मैले त झ्याल फुटाएँ।"
+     },
+     {
+      "role": "assistant",
+      "content": "They mean: I broke the window\nI answer: The big one? Did you cut your hand?"
+     },
+     {
+      "role": "user",
+      "content": "म भलिबल खेल्न जान्छु।"
+     },
+     {
+      "role": "assistant",
+      "content": "They mean: I'm going to play volleyball\nI answer: At your age I could jump too. Ask my knees now."
+     },
+     {
+      "role": "user",
       "content": "म... किताब किन्छ आज"
      },
      {
@@ -6779,6 +7259,30 @@
      {
       "role": "assistant",
       "content": "They mean: were the roads like this before too\nI answer: There were no cars at all! We walked to school, two hours."
+     },
+     {
+      "role": "user",
+      "content": "साथीले घर किन्यो रे।"
+     },
+     {
+      "role": "assistant",
+      "content": "They mean: they say a friend bought a house\nI answer: A house! Where? They must have saved for years."
+     },
+     {
+      "role": "user",
+      "content": "मैले त झ्याल फुटाएँ।"
+     },
+     {
+      "role": "assistant",
+      "content": "They mean: I broke the window\nI answer: The big one? Did you cut your hand?"
+     },
+     {
+      "role": "user",
+      "content": "म भलिबल खेल्न जान्छु।"
+     },
+     {
+      "role": "assistant",
+      "content": "They mean: I'm going to play volleyball\nI answer: At your age I could jump too. Ask my knees now."
      },
      {
       "role": "user",
@@ -6853,6 +7357,30 @@
      {
       "role": "assistant",
       "content": "They mean: were the roads like this before too\nI answer: There were no cars at all! We walked to school, two hours."
+     },
+     {
+      "role": "user",
+      "content": "साथीले घर किन्यो रे।"
+     },
+     {
+      "role": "assistant",
+      "content": "They mean: they say a friend bought a house\nI answer: A house! Where? They must have saved for years."
+     },
+     {
+      "role": "user",
+      "content": "मैले त झ्याल फुटाएँ।"
+     },
+     {
+      "role": "assistant",
+      "content": "They mean: I broke the window\nI answer: The big one? Did you cut your hand?"
+     },
+     {
+      "role": "user",
+      "content": "म भलिबल खेल्न जान्छु।"
+     },
+     {
+      "role": "assistant",
+      "content": "They mean: I'm going to play volleyball\nI answer: At your age I could jump too. Ask my knees now."
      },
      {
       "role": "user",

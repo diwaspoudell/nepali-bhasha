@@ -31,6 +31,18 @@
      "They mean: when did you learn to cook\nI answer: I must have been ten. My mother taught me."
     ],
     [
+     "मेरो मोबाइल हरायो।",
+     "They mean: I lost my phone\nI answer: Lost it? Where did you have it last?"
+    ],
+    [
+     "म त नाच्न सिक्दै छु।",
+     "They mean: I'm learning to dance\nI answer: You? Then you'll dance at the next wedding!"
+    ],
+    [
+     "आज त केही गर्न मन छैन।",
+     "They mean: I don't feel like doing anything today\nI answer: Then leave it. The work won't run away."
+    ],
+    [
      "म... कपडा किन्छ आज",
      "They mean: I bought clothes today (a learner, small slip)\nI answer: You bought clothes? Show me!"
     ]
@@ -64,6 +76,18 @@
     [
      "पहिले पनि बाटो यस्तै थियो?",
      "They mean: were the roads like this before too\nI answer: There were no cars at all! We walked to school, two hours."
+    ],
+    [
+     "साथीले घर किन्यो रे।",
+     "They mean: they say a friend bought a house\nI answer: A house! Where? They must have saved for years."
+    ],
+    [
+     "मैले त झ्याल फुटाएँ।",
+     "They mean: I broke the window\nI answer: The big one? Did you cut your hand?"
+    ],
+    [
+     "म भलिबल खेल्न जान्छु।",
+     "They mean: I'm going to play volleyball\nI answer: At your age I could jump too. Ask my knees now."
     ],
     [
      "म... किताब किन्छ आज",
@@ -151,6 +175,18 @@
   "buwa": "Buwa"
  },
  "bonds": {
+  "aama": [
+   "58",
+   "mother",
+   "married to your child, and you love them like your own",
+   "their grown child's wife or husband"
+  ],
+  "buwa": [
+   "63",
+   "father",
+   "married to your child, and you like them a lot",
+   "their grown child's wife or husband"
+  ],
   "partner's mother": [
    "58",
    "mother",
