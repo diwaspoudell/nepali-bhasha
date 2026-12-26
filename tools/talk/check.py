@@ -101,6 +101,7 @@ def check(reply, talk, says, lex, en=""):
         if len(q) > 1 and q[0] in ("म", plain("मैले")) and not re.search(r"[,]", s):
             v = next((x for x in reversed(q) if tags(x) and x not in ("न", "नि")), None); t = tags(v) if v else set()
             if t and not t & {"1", "1p", "x", "imp"} : out.append((3, "म with " + v))
+        if says == "2m" and re.search(r"नु न\s*$", s.strip()): out.append((1, "not an order: " + s.strip().split()[-2]))      # जाऊ न, जानुस् न or जानु है, never जानु न
         if len(q) > 1 and LATER.search(" ".join(q)):                                                # भोलि बनाऊ is an order; at home it's बनाउनु है
             v = next((x for x in reversed(WORD.findall(s)) if tags(x) and x not in ("न", "नि", "है")), None)
             if v and "2m" in tags(v) and ("imp" in tags(v) or v[-1] in "ऊउ"): out.append((1, "an order for later: " + v))
@@ -109,7 +110,7 @@ def check(reply, talk, says, lex, en=""):
             if t and not t & {"2m", "x", "imp"} and v != plain("होला"): out.append((3, "तिमी with " + v))
     for a, b in zip(re.split(r"(?<=[.?!])\s+", en), [x for x in re.split(r"[।?!]", reply) if x.strip()]):
         q = [w for w in WORD.findall(b) if tags(w) and plain(w) not in ("न", "नि", "त")]; t = tags(q[-1]) if q else set()
-        if re.match(r"I('ll|'m|'d|'ve)? ", a) and t and t <= {"3l", "3m", "2m", "2l", "3h", "2h"} and not re.search("|".join(plain(x) for x in ("मलाई", "मेर", "हाम")), plain(b)): out.append((3, "not about me: " + q[-1]))
+        if re.match(r"I('ll|'m|'d|'ve)? ", a) and t and t <= {"3l", "3m", "2m", "2l", "3h", "2h"} and not re.match(r"(छ|छैन|थियो|थिएन)$", q[-1]) and not re.search("|".join(plain(x) for x in ("मलाई", "मेर", "हाम")), plain(b)): out.append((3, "not about me: " + q[-1]))
     small = SMALL; me = set(ps) - small
     for old in mine[-6:]:
         o = {plain(w) for w in WORD.findall(old)} - small

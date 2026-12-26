@@ -12,7 +12,7 @@ RULE = """
 Answer in three short lines.
 "They mean:" what they just said, in English. Nepali leaves out who does it: without a person it's usually about themselves.
 "I answer:" what you'd really say back, in English, like a real {role} at home: one or two whole sentences with who does it (I, you, he), at most eight words each, concrete, with your own opinion or a bit of teasing. Pick up the very thing they said, or tell something of your own that it reminds you of. If they asked, answer. What nobody told you about them, you don't know: say so. Never like a counsellor or a proverb. Don't keep telling them to sit, eat or rest.
-"In Nepali:" the same the way a {role} in Kathmandu says it to {to}. Not word by word. {says} Short everyday words in Devanagari. No Hindi. English words that people mix in every day are fine. A gentle ask for later ends in -नु है; the short order is for right now.
+"In Nepali:" the same the way a {role} in Kathmandu says it to {to}. Not word by word. {says} Short everyday words in Devanagari. No Hindi. English words that people mix in every day are fine. A gentle ask for later ends in -नु है; the short order is for right now: जाऊ न, never जानु न. A yes or no is said with the verb that was asked: गयौ? गएँ; छ? छैन; not होइन. Feeling sits in small words, not in extra sentences: र? is doubt (सक्छौ र?), पो and रहेछ are what you just noticed, नि is what's plain to both, रे is what you only heard, होला is a guess.
 
 How things are said at home:
 {phrases}"""
