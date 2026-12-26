@@ -23,7 +23,7 @@ HEAD = {"when": "Saturday, 26 December, evening", "day": ["You saw a kite on the
 W(R / "Core/Tests/NepaliCoreTests/Fixtures/talk.json", {
     "sounds": [[l, sounds.say(l), sounds.latin(l)] for l in dict.fromkeys(lines)],
     "plain": [[l, plain(l)] for l in lines[:40]],
-    "english": [[w, english.key(w)] for w in "टेन्सन बिजी विकेन्ड ब्याट्री मोबाइल फेसबुक म्यासेज अपोइन्टमेन्ट कंप्युटर क्लास सिँगिङ ऐन एयरपोर्ट ट्याक्सीमा रेस्टुरेन्ट".split()], "teach": "\n".join(agent.told_lines("aama", talks[0]["talk"][:8])),
+    "english": [[w, english.key(w)] for w in "टेन्सन बिजी विकेन्ड ब्याट्री मोबाइल फेसबुक म्यासेज अपोइन्टमेन्ट कंप्युटर क्लास सिँगिङ ऐन एयरपोर्ट ट्याक्सीमा रेस्टुरेन्ट".split()], "reading": one.reading("aama", talks[0]["talk"][:9], "", HEAD), "teach": "\n".join(agent.told_lines("aama", talks[0]["talk"][:8])),
     "talks": [{"who": d["who"], "level": d["level"], "turns": [{k: m.get(k) for k in ("role", "content", "means", "en")} for m in d["talk"]], "faults": [{"at": i, "weight": sum(w for w, _ in f), "what": [y for _, y in f]} for f, i in faults(d)],
                "notes": [one.note(d["talk"][:i + 1], None, ["You told them (yesterday): x"] if i == 2 else ()) for i, m in enumerate(d["talk"]) if m["role"] == "user"]} for d in talks]})
 print("words.txt", len(lex), "words;", len(lines), "lines compared")
