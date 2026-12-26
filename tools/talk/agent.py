@@ -34,16 +34,21 @@ def who_is(who, home=None):
     p = free.PEOPLE[who]; return f'{free.filled(who, p["who"], (home or {}).get("kin", {}).get(who))} You are {p["how"]}. {" ".join(p["always"])} These days: {" ".join(p["wants"])}'
 
 
-DAY = "\n\nIt's {when}. Write three small, ordinary things of your day today, in simple English, one a line, at most eight words each, each starting with \"You\". What you did, saw, or are busy with. They have to fit everything above, the time of day and the season in Kathmandu. No big news, nobody ill, nothing about the person you talk to.{old}"
+DAY = "\n\nIt's {when}. What happened to you today? Write two small, ordinary things, in simple English, one a line, eight to twelve words each, each starting with \"I\", as you would tell it. The first is about {a}, the second about {b}. Say exactly what happened, with who or what, so that somebody could ask about it. They have to fit who you are and the season in Kathmandu. No big news, nobody ill, nothing about the person you talk to."
+
+
+def drawn(who, now):
+    """What this day is about. Worked out from the date alone, so that nothing has to be kept, and the same doesn't come back for sixteen days."""
+    a = free.PEOPLE["areas"]; n = now.toordinal() * 2 + (7 if who == "buwa" else 0); return a[n * 5 % len(a)], a[(n + 1) * 5 % len(a)]
 
 
 def day(home, who, now, port=0):
     """What's true for this person today. It's thought up once, then it stays so."""
     me = home.setdefault(who, {"kept": [], "days": {}, "talks": 0}); k = now.date().isoformat()
     if k not in me["days"]:
-        old = [l for d in sorted(me["days"])[-4:] for l in me["days"][d]]
-        r = free.ask([{"role": "system", "content": who_is(who, home) + DAY.format(when=when(now), old=" Other than on the days before: " + " ".join(old) if old else "")}, {"role": "user", "content": "Your day."}], port, temperature=.9, seed=now.toordinal() + len(who), max_tokens=90)
-        me["days"][k] = [l for l in lines(r["text"], 3) if l.startswith("You")]
+        a, b = drawn(who, now)
+        r = free.ask([{"role": "system", "content": who_is(who, home) + DAY.format(when=when(now), a=a, b=b)}, {"role": "user", "content": "Your day."}], port, temperature=.9, seed=now.toordinal() + len(who), max_tokens=90)
+        me["days"][k] = [l for l in lines(r["text"], 2, 18) if l.startswith("I ")]
     return me["days"][k]
 
 

@@ -29,7 +29,7 @@ def filled(who, t, mind=None):
 def brief(who, mind=None):
     """Who they are, and what's in their head (agent.mind): today, what they want, what was told in earlier talks."""
     p = PEOPLE[who]; m = mind or {}; part = lambda head, k: f"\n\n{head}\n" + "\n".join("- " + x for x in m[k]) if m.get(k) else ""
-    return f'{filled(who, p["who"], m)} You are {p["how"]}. {" ".join(p["always"])}\n{filled(who, p["others"], m)}\n{PEOPLE["rules"]}' + (f'\n\nIt\'s {m["when"]}.' if m.get("when") else "") + part("Your day today. Tell it only if it fits, and one thing at a time:", "day") + part("On your mind these days:", "wants") + part("From your earlier talks with them, all still true. Don't tell it again as if it were new, ask how it went:", "kept") + part("What you heard at home:", "heard") + (f'\n\nA hint, only if it fits what they just said: {m["aim"]}' if m.get("aim") else "")
+    return f'{filled(who, p["who"], m)} You are {p["how"]}. {" ".join(p["always"])}\n{filled(who, p["others"], m)}\n{PEOPLE["rules"]}' + (f'\n\nIt\'s {m["when"]}.' if m.get("when") else "") + part("Your day today, in your words. Tell it only if it fits, and one thing at a time:", "day") + part("On your mind these days:", "wants") + part("From your earlier talks with them, all still true. Don't tell it again as if it were new, ask how it went:", "kept") + part("What you heard at home:", "heard") + (f'\n\nA hint, only if it fits what they just said: {m["aim"]}' if m.get("aim") else "")
 
 
 def reply(who, talk, lex, level="", tries=3, port=0, mind=None):

@@ -46,11 +46,17 @@ public struct Household: Codable, Sendable, Equatable {
     /// What to ask the model for this person's day. Nil when today is already thought up: then it stays so.
     func dayRequest(_ who: String, _ now: Date, _ r: TalkRules, _ c: Calendar) -> Request? {
         let m = members[who] ?? Member(); guard m.days[Self.key(now, c)] == nil else { return nil }
-        let old = m.days.keys.sorted().suffix(4).flatMap { m.days[$0]! }
-        return Request(system: r.whoIs(who, me(who)) + r.file.day.replacing("{when}", with: Self.when(now, c)).replacing("{old}", with: old.isEmpty ? "" : " Other than on the days before: " + old.joined(separator: " ")), messages: [Part("Your day.")], warmth: 0.9, most: 90)
+        let (a, b) = Self.drawn(who, now, r, c)
+        return Request(system: r.whoIs(who, me(who)) + r.file.day.replacing("{when}", with: Self.when(now, c)).replacing("{a}", with: a).replacing("{b}", with: b), messages: [Part("Your day.")], warmth: 0.9, most: 90)
+    }
+    /// What this day is about: two things out of all that a day can be about, worked out from the date alone. What happened, the model makes up.
+    static func drawn(_ who: String, _ now: Date, _ r: TalkRules, _ c: Calendar) -> (String, String) {
+        let p = c.dateComponents([.year, .month, .day], from: now); var g = Calendar(identifier: .gregorian); g.timeZone = TimeZone(identifier: "UTC")!
+        let days = 730_486 + g.dateComponents([.day], from: Date(timeIntervalSinceReferenceDate: 0), to: g.date(from: DateComponents(year: p.year, month: p.month, day: p.day))!).day! // counted from the year 1, as Python does
+        let a = r.file.areas, n = days * 2 + (who == "buwa" ? 7 : 0); return (a[n * 5 % a.count], a[(n + 1) * 5 % a.count])
     }
     mutating func keepDay(_ who: String, _ text: String, _ now: Date, _ c: Calendar) {
-        let all = text.split(separator: "\n").map { String($0.drop { $0.isWhitespace || $0.isNumber || "-*•.)".contains($0) }).trimmingCharacters(in: .whitespaces) }.filter { (3...16).contains($0.split(separator: " ").count) }.prefix(3).filter { $0.hasPrefix("You") }
+        let all = text.split(separator: "\n").map { String($0.drop { $0.isWhitespace || $0.isNumber || "-*•.)".contains($0) }).trimmingCharacters(in: .whitespaces) }.filter { (3...18).contains($0.split(separator: " ").count) }.prefix(2).filter { $0.hasPrefix("I ") }
         var m = members[who] ?? Member(); m.days[Self.key(now, c)] = Array(all); while m.days.count > 14 { m.days[m.days.keys.min()!] = nil }; members[who] = m
     }
 
