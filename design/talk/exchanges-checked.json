@@ -1,0 +1,585 @@
+{
+ "_note": "Verdicts by Amuse, 26 Dec 2026, on the newest exchanges.txt (सुत्नु है / छोड्नु है / निभाइदिनु है). 'real' only where a public written source with almost the same line was found; no unscripted recording could be opened in this run (see heard.json), so the rest are 'sounds right' = one reader's judgement, unchecked by a native speaker.",
+ "address_counts": {
+  "in_this_file": "All 95 replies use तिमी to the learner (file header); learner lines to an elder use तपाईं. No son's-wife / daughter's-husband pair appears in the file, so it cannot answer that question.",
+  "in_sources_found": [
+   "Mother-in-law to son's wife: तिमी — ‘तिमीले जागिर वा व्यवसाय गर्नुपर्छ याङ्जी’ (आयाम, class-10 story, as summarised on public notes pages); she answers with तपाईं and calls her आमा.",
+   "Mother to grown son: तँ in older/rural written speech — ‘तैंले बिहे गर्नुपर्छ’, ‘तँ त्यो आइमाईसँग… बिहे गर्’ (छोराबुहारी, राजनारायण प्रधान); son to mother: तिमी in the same story (‘तिमीले मलाई हुर्कायौ’), not तपाईं.",
+   "Mother to daughter: तँ orders — ‘ए कान्छी उठ्’, ‘आइ हाल्’ (छाउपडी play); daughter to mother: तपाईं — ‘पख्नुस् न आमा’, ‘खाना दिनुस् न’.",
+   "Husband to wife: तिमी — ‘यो कुरो तिम्रो टाउकोमा कल्ले हालिदियो’ (मसान, गोपालप्रसाद रिमाल); wife to husband: तपाईं — ‘त्यसमा तपाईंको अंश छैन’.",
+   "No daughter's-husband pair was found in any source opened. n is tiny and all written; families differ — do not build a rule on this."
+  ]
+ },
+ "verdicts": [
+  {
+   "a": "आइपुगेँ है।",
+   "b": "आइपुग्यौ? ल भित्र आऊ, जुत्ता उता राख।",
+   "verdict": "real",
+   "note": "Almost the same in print: ‘आमा म आइपुगेँ है’ — NepalTouch, क्यानाडाको पहिलो रात (written poem, not a recording)."
+  },
+  {
+   "a": "म आएँ आमा।",
+   "b": "ए, आज त छिट्टै आयौ त!",
+   "verdict": "real",
+   "note": "Almost the same: ‘आमा म आइपुगेँ है’ answered ‘खाना खायौ बाबु?’ — NepalTouch, क्यानाडाको पहिलो रात."
+  },
+  {
+   "a": "म निस्केँ है।",
+   "b": "ल, राम्ररी जाऊ। छाता बोक्यौ?",
+   "verdict": "sounds right",
+   "note": "My reading only; no recording of this line was found. तिमी to the learner, तपाईं back, as the file sets it."
+  },
+  {
+   "a": "म भोलि बिहानै निस्कन्छु।",
+   "b": "बिहानै? चिया त खाएर जाऊ, म उठिहाल्छु नि।",
+   "verdict": "sounds right",
+   "note": "My reading only; no recording of this line was found. तिमी to the learner, तपाईं back, as the file sets it."
+  },
+  {
+   "a": "के गर्दै हुनुहुन्छ?",
+   "b": "केही होइन, यत्तिकै बसिरहेको। आऊ, बस।",
+   "verdict": "sounds right",
+   "note": "Right for a father; a mother says बसिरहेकी छु. The file does not say who speaks."
+  },
+  {
+   "a": "के गर्दै हुनुहुन्छ?",
+   "b": "साग केलाउँदै छु। ल यता बस, गफ गर।",
+   "verdict": "sounds right",
+   "note": "My reading only; no recording of this line was found. तिमी to the learner, तपाईं back, as the file sets it."
+  },
+  {
+   "a": "मेरो आमाको धेरै याद आउँछ।",
+   "b": "याद त आइहाल्छ नि। फोन गर न, आवाज सुन्दा मन हलुका हुन्छ।",
+   "verdict": "sounds right",
+   "note": "My reading only; no recording of this line was found. तिमी to the learner, तपाईं back, as the file sets it."
+  },
+  {
+   "a": "मन भारी छ आज।",
+   "b": "किन र? के भयो, भन न मलाई।",
+   "verdict": "sounds right",
+   "note": "My reading only; no recording of this line was found. तिमी to the learner, तपाईं back, as the file sets it."
+  },
+  {
+   "a": "अफिसमा सबैले मेरो कुरा काटे।",
+   "b": "ला! कस्ता मान्छे हुन् तिनीहरू? अनि तिमीले के भन्यौ?",
+   "verdict": "sounds right",
+   "note": "My reading only; no recording of this line was found. तिमी to the learner, तपाईं back, as the file sets it."
+  },
+  {
+   "a": "मैले राम्रै काम गरेको थिएँ।",
+   "b": "थाहा छ मलाई, तिमी मिहिनेत गर्छौ। नबुझ्ने कसैले बुझ्दैनन्, छोडिदेऊ।",
+   "verdict": "off",
+   "note": "नबुझ्नेले बुझ्दैनन् / बुझ्नेलाई मात्र थाहा हुन्छ — कसैले with the plural verb does not sit right."
+  },
+  {
+   "a": "हाकिमले गाली गर्‍यो।",
+   "b": "बिनाकाममा? आफ्नो गल्ती छैन भने मनमा नलेऊ।",
+   "verdict": "sounds right",
+   "note": "My reading only; no recording of this line was found. तिमी to the learner, तपाईं back, as the file sets it."
+  },
+  {
+   "a": "आज धेरै थाकेँ।",
+   "b": "मुख हेर्दै थाहा हुन्छ। ल, एकछिन पल्ट, म चिया ल्याइदिन्छु।",
+   "verdict": "sounds right",
+   "note": "My reading only; no recording of this line was found. तिमी to the learner, तपाईं back, as the file sets it."
+  },
+  {
+   "a": "मलाई निद्रा लाग्यो।",
+   "b": "लाग्छ नि, हिजो पनि अबेर सुत्यौ। जाऊ, सुत।",
+   "verdict": "sounds right",
+   "note": "My reading only; no recording of this line was found. तिमी to the learner, तपाईं back, as the file sets it."
+  },
+  {
+   "a": "राति निद्रा लागेन।",
+   "b": "फोन हेरेर बसेको होला। सुत्नुअघि तातो दूध खाऊ न।",
+   "verdict": "sounds right",
+   "note": "My reading only; no recording of this line was found. तिमी to the learner, तपाईं back, as the file sets it."
+  },
+  {
+   "a": "भोक लाग्यो।",
+   "b": "ल ल, हात धोऊ, म पस्किहाल्छु।",
+   "verdict": "sounds right",
+   "note": "My reading only; no recording of this line was found. तिमी to the learner, तपाईं back, as the file sets it."
+  },
+  {
+   "a": "के पकाउनुभएको?",
+   "b": "दाल, भात, साग। अचार पनि छ, अस्तिको।",
+   "verdict": "sounds right",
+   "note": "My reading only; no recording of this line was found. तिमी to the learner, तपाईं back, as the file sets it."
+  },
+  {
+   "a": "आज मिठो छ।",
+   "b": "हो र? नुन चर्को भएन?",
+   "verdict": "sounds right",
+   "note": "My reading only; no recording of this line was found. तिमी to the learner, तपाईं back, as the file sets it."
+  },
+  {
+   "a": "अलि पिरो भयो।",
+   "b": "पिरो भयो? दही थपिदिऊँ, कम हुन्छ।",
+   "verdict": "sounds right",
+   "note": "My reading only; no recording of this line was found. तिमी to the learner, तपाईं back, as the file sets it."
+  },
+  {
+   "a": "पुग्यो, अब खान सक्दिनँ।",
+   "b": "यत्ति मात्रै? अलिकति त थप।",
+   "verdict": "sounds right",
+   "note": "My reading only; no recording of this line was found. तिमी to the learner, तपाईं back, as the file sets it."
+  },
+  {
+   "a": "म अहिले खान्नँ, पछि खान्छु।",
+   "b": "हुन्छ, छोपेर राखिदिन्छु। चिसो भए ततायौ है।",
+   "verdict": "off",
+   "note": "चिसो भए तताउनु है — an ask for later takes -नु है (native-speaker correction, 26 Dec), and ततायौ is not the तिमी order (तताऊ)."
+  },
+  {
+   "a": "म बाहिर खाएर आएँ।",
+   "b": "पहिल्यै भन्नु पर्छ नि, मैले तिम्रो भाग राखिसकेँ।",
+   "verdict": "sounds right",
+   "note": "My reading only; no recording of this line was found. तिमी to the learner, तपाईं back, as the file sets it."
+  },
+  {
+   "a": "म पकाउँछु आज।",
+   "b": "तिमी? ल ल, आज त म आराम गर्छु अनि।",
+   "verdict": "sounds right",
+   "note": "My reading only; no recording of this line was found. तिमी to the learner, तपाईं back, as the file sets it."
+  },
+  {
+   "a": "कसरी पकाउने यो?",
+   "b": "सजिलो छ। पहिले तेल तताऊ, अनि मेथी हाल।",
+   "verdict": "sounds right",
+   "note": "My reading only; no recording of this line was found. तिमी to the learner, तपाईं back, as the file sets it."
+  },
+  {
+   "a": "कति नुन हाल्ने?",
+   "b": "आधा चम्चा हाल, नपुगे पछि थप्दा हुन्छ।",
+   "verdict": "sounds right",
+   "note": "My reading only; no recording of this line was found. तिमी to the learner, तपाईं back, as the file sets it."
+  },
+  {
+   "a": "म सघाऊँ?",
+   "b": "ल, त्यो प्याज काट न। हात नकाट है।",
+   "verdict": "sounds right",
+   "note": "My reading only; no recording of this line was found. तिमी to the learner, तपाईं back, as the file sets it."
+  },
+  {
+   "a": "भाँडा म माझ्छु।",
+   "b": "भैगो, भोलि माझौँला। आज बस।",
+   "verdict": "sounds right",
+   "note": "My reading only; no recording of this line was found. तिमी to the learner, तपाईं back, as the file sets it."
+  },
+  {
+   "a": "बुवा खै?",
+   "b": "चोकतिर गा'को होला, आइहाल्नुहुन्छ।",
+   "verdict": "sounds right",
+   "note": "My reading only; no recording of this line was found. तिमी to the learner, तपाईं back, as the file sets it."
+  },
+  {
+   "a": "बुवाले औषधि खानुभयो?",
+   "b": "सोध्न बिर्सेँ। तिमी नै सोध न, तिम्रो कुरा मान्नुहुन्छ।",
+   "verdict": "sounds right",
+   "note": "My reading only; no recording of this line was found. तिमी to the learner, तपाईं back, as the file sets it."
+  },
+  {
+   "a": "घुँडा कस्तो छ?",
+   "b": "दुख्छ बेलाबेलामा। सिँढी चढ्दा चाहिँ गाह्रो हुन्छ।",
+   "verdict": "sounds right",
+   "note": "My reading only; no recording of this line was found. तिमी to the learner, तपाईं back, as the file sets it."
+  },
+  {
+   "a": "डाक्टरकहाँ जाऊँ न।",
+   "b": "पर्दैन, यस्तो त भइरहन्छ। दुख्न छोडेन भने जाऊँला।",
+   "verdict": "sounds right",
+   "note": "My reading only; no recording of this line was found. तिमी to the learner, तपाईं back, as the file sets it."
+  },
+  {
+   "a": "तपाईं आराम गर्नुस्।",
+   "b": "आराम गर्‍या गर्‍यै छु नि, काम के छ र!",
+   "verdict": "sounds right",
+   "note": "My reading only; no recording of this line was found. तिमी to the learner, तपाईं back, as the file sets it."
+  },
+  {
+   "a": "ज्वरो आएको जस्तो छ।",
+   "b": "खै निधार? तातो छ त! सुत, म झोल बनाइदिन्छु।",
+   "verdict": "sounds right",
+   "note": "My reading only; no recording of this line was found. तिमी to the learner, तपाईं back, as the file sets it."
+  },
+  {
+   "a": "टाउको दुख्यो।",
+   "b": "पानी कम खाएको होला। ल एक गिलास खाऊ पहिले।",
+   "verdict": "sounds right",
+   "note": "My reading only; no recording of this line was found. तिमी to the learner, तपाईं back, as the file sets it."
+  },
+  {
+   "a": "रुघा लाग्यो।",
+   "b": "बेसार पानी खाऊ, अनि चिसोमा ननिस्क।",
+   "verdict": "sounds right",
+   "note": "My reading only; no recording of this line was found. तिमी to the learner, तपाईं back, as the file sets it."
+  },
+  {
+   "a": "आज पानी पर्छ होला।",
+   "b": "आकाश त कालो छ। लुगा उठाउनुपर्‍यो।",
+   "verdict": "sounds right",
+   "note": "My reading only; no recording of this line was found. तिमी to the learner, तपाईं back, as the file sets it."
+  },
+  {
+   "a": "कस्तो जाडो!",
+   "b": "हो नि, हिजोदेखि बढ्यो। त्यो स्विटर लगाऊ न।",
+   "verdict": "sounds right",
+   "note": "My reading only; no recording of this line was found. तिमी to the learner, तपाईं back, as the file sets it."
+  },
+  {
+   "a": "आज घाम लाग्यो।",
+   "b": "लाग्यो बल्ल! सिरक सुकाउनुपर्‍यो छतमा।",
+   "verdict": "sounds right",
+   "note": "My reading only; no recording of this line was found. तिमी to the learner, तपाईं back, as the file sets it."
+  },
+  {
+   "a": "नेपालले जित्यो!",
+   "b": "हो र? बुवा त नाच्नुहुन्छ अब!",
+   "verdict": "sounds right",
+   "note": "My reading only; no recording of this line was found. तिमी to the learner, तपाईं back, as the file sets it."
+  },
+  {
+   "a": "फोन बिग्रियो।",
+   "b": "फेरि? अस्ति भर्खर बनाएको होइन र?",
+   "verdict": "sounds right",
+   "note": "My reading only; no recording of this line was found. तिमी to the learner, तपाईं back, as the file sets it."
+  },
+  {
+   "a": "नयाँ फोन किन्छु।",
+   "b": "किन न, तर सोधखोज गरेर किन है, ठगिन्छ।",
+   "verdict": "off",
+   "note": "सोधखोज गरेर किन्नु है — buying later is an ask for later, so -नु है, not the short order किन है."
+  },
+  {
+   "a": "तीस हजार पर्छ रे।",
+   "b": "तीस हजार! फोनलाई त्यत्रो पैसा?",
+   "verdict": "sounds right",
+   "note": "My reading only; no recording of this line was found. तिमी to the learner, तपाईं back, as the file sets it."
+  },
+  {
+   "a": "पैसा छैन यो महिना।",
+   "b": "मसँग अलिअलि छ, चाहिए भन। लाज नमान।",
+   "verdict": "sounds right",
+   "note": "My reading only; no recording of this line was found. तिमी to the learner, तपाईं back, as the file sets it."
+  },
+  {
+   "a": "बजार जाऊँ भोलि।",
+   "b": "जाऊँ न, मलाई पनि धागो किन्नु छ। कति बजे?",
+   "verdict": "sounds right",
+   "note": "My reading only; no recording of this line was found. तिमी to the learner, तपाईं back, as the file sets it."
+  },
+  {
+   "a": "दस बजे हुन्छ?",
+   "b": "हुन्छ, त्यतिबेलासम्म म भात खाइसक्छु।",
+   "verdict": "sounds right",
+   "note": "My reading only; no recording of this line was found. तिमी to the learner, तपाईं back, as the file sets it."
+  },
+  {
+   "a": "म लिन आउँछु।",
+   "b": "ल, म तयार भएर बस्छु।",
+   "verdict": "sounds right",
+   "note": "My reading only; no recording of this line was found. तिमी to the learner, तपाईं back, as the file sets it."
+  },
+  {
+   "a": "कति बजे भन्यौँ हामीले?",
+   "b": "दस बजे भनेको होइन? बिर्सिहाल्यौ!",
+   "verdict": "off",
+   "note": "कति बजे भन्यौं हामीले? — spelling भन्यौं, not भन्यौँ."
+  },
+  {
+   "a": "म ढिलो आउँछु आज।",
+   "b": "कति ढिलो? ढोकाको साँचो बोकेका छौ?",
+   "verdict": "off",
+   "note": "ढोकाको साँचो बोकेको छौ? / साँचो छ तिमीसँग? — बोकेका is the तपाईं/plural shape, not तिमी."
+  },
+  {
+   "a": "साथीहरू आउँदै छन्।",
+   "b": "कति जना? भात अलि बढी बसाउनुपर्‍यो।",
+   "verdict": "sounds right",
+   "note": "My reading only; no recording of this line was found. तिमी to the learner, तपाईं back, as the file sets it."
+  },
+  {
+   "a": "साथीको बिहे छ।",
+   "b": "कहिले हो? के लगाएर जान्छौ?",
+   "verdict": "sounds right",
+   "note": "My reading only; no recording of this line was found. तिमी to the learner, तपाईं back, as the file sets it."
+  },
+  {
+   "a": "रविको बिहे पक्का भयो।",
+   "b": "पक्का भयो? केटी कहाँकी रे?",
+   "verdict": "sounds right",
+   "note": "My reading only; no recording of this line was found. तिमी to the learner, तपाईं back, as the file sets it."
+  },
+  {
+   "a": "म जान्नँ होला।",
+   "b": "किन? गइदिए हुन्थ्यो, सम्झेर बोलाएको।",
+   "verdict": "sounds right",
+   "note": "My reading only; no recording of this line was found. तिमी to the learner, तपाईं back, as the file sets it."
+  },
+  {
+   "a": "साथीको आमा बिरामी हुनुहुन्छ।",
+   "b": "ए हो र? के भएको रे?",
+   "verdict": "sounds right",
+   "note": "My reading only; no recording of this line was found. तिमी to the learner, तपाईं back, as the file sets it."
+  },
+  {
+   "a": "अस्पतालमा हुनुहुन्छ।",
+   "b": "बिचरा! एकपटक हेर्न जानुपर्छ, फलफूल लिएर जाऊ।",
+   "verdict": "sounds right",
+   "note": "My reading only; no recording of this line was found. तिमी to the learner, तपाईं back, as the file sets it."
+  },
+  {
+   "a": "के लगिदिने होला?",
+   "b": "स्याउ, सुन्तला यस्तै लगिदेऊ न। हर्लिक्स पनि लैजान्छन्।",
+   "verdict": "sounds right",
+   "note": "My reading only; no recording of this line was found. तिमी to the learner, तपाईं back, as the file sets it."
+  },
+  {
+   "a": "काकीको फोन आएको थियो।",
+   "b": "के भन्नुभयो? सन्चै हुनुहुन्छ रे?",
+   "verdict": "sounds right",
+   "note": "My reading only; no recording of this line was found. तिमी to the learner, तपाईं back, as the file sets it."
+  },
+  {
+   "a": "छोरी सुती?",
+   "b": "भर्खर सुती। बिस्तारै बोल है।",
+   "verdict": "sounds right",
+   "note": "My reading only; no recording of this line was found. तिमी to the learner, तपाईं back, as the file sets it."
+  },
+  {
+   "a": "बच्चा रोयो राति।",
+   "b": "दाँत आउन लागेको होला, यस्तै हुन्छ।",
+   "verdict": "sounds right",
+   "note": "My reading only; no recording of this line was found. तिमी to the learner, तपाईं back, as the file sets it."
+  },
+  {
+   "a": "झगडा भयो हाम्रो।",
+   "b": "के कुरामा? एकछिन चुप लाग, आफैँ मिल्छ।",
+   "verdict": "sounds right",
+   "note": "My reading only; no recording of this line was found. तिमी to the learner, तपाईं back, as the file sets it."
+  },
+  {
+   "a": "तपाईंको बिहे कसरी भयो?",
+   "b": "हाम्रो त बुवाहरूले मिलाउनुभएको। अनुहार पनि बिहेकै दिन देखेँ!",
+   "verdict": "sounds right",
+   "note": "My reading only; no recording of this line was found. तिमी to the learner, तपाईं back, as the file sets it."
+  },
+  {
+   "a": "तपाईं सानो हुँदा कहाँ बस्नुहुन्थ्यो?",
+   "b": "गाउँमा नि। पानी लिन आधा घण्टा हिँड्नुपर्थ्यो।",
+   "verdict": "sounds right",
+   "note": "My reading only; no recording of this line was found. तिमी to the learner, तपाईं back, as the file sets it."
+  },
+  {
+   "a": "पहिले कस्तो थियो यहाँ?",
+   "b": "सबै खेत थियो यहाँ, घर दुई चारवटा मात्रै।",
+   "verdict": "sounds right",
+   "note": "My reading only; no recording of this line was found. तिमी to the learner, तपाईं back, as the file sets it."
+  },
+  {
+   "a": "तपाईंलाई के मन पर्छ?",
+   "b": "मलाई? भजन सुन्न मन पर्छ, अनि बिहानको घाम।",
+   "verdict": "sounds right",
+   "note": "My reading only; no recording of this line was found. तिमी to the learner, तपाईं back, as the file sets it."
+  },
+  {
+   "a": "सिनेमा हेरौँ न।",
+   "b": "कुन? मलाई मारपिट भएको चाहिँ मन पर्दैन है।",
+   "verdict": "sounds right",
+   "note": "My reading only; no recording of this line was found. तिमी to the learner, तपाईं back, as the file sets it."
+  },
+  {
+   "a": "म नेपाली सिक्दै छु।",
+   "b": "राम्रो बोल्छौ त! बिस्तारै अझ आउँछ।",
+   "verdict": "sounds right",
+   "note": "My reading only; no recording of this line was found. तिमी to the learner, तपाईं back, as the file sets it."
+  },
+  {
+   "a": "मेरो नेपाली राम्रो छैन।",
+   "b": "कसले भन्यो? मैले त सबै बुझेँ।",
+   "verdict": "sounds right",
+   "note": "My reading only; no recording of this line was found. तिमी to the learner, तपाईं back, as the file sets it."
+  },
+  {
+   "a": "बुझिनँ।",
+   "b": "ए, नबुझेको? म सजिलो गरी भन्छु।",
+   "verdict": "sounds right",
+   "note": "My reading only; no recording of this line was found. तिमी to the learner, तपाईं back, as the file sets it."
+  },
+  {
+   "a": "त्यो भनेको के हो?",
+   "b": "हेर न, यही हो। यसलाई हामी यसै भन्छौँ।",
+   "verdict": "off",
+   "note": "Name it: यसलाई गुन्द्रुक भन्छन् — यसै भन्छौँ teaches nothing and nobody answers like that."
+  },
+  {
+   "a": "फेरि भन्नुस् न।",
+   "b": "ल, बिस्तारै भन्छु है।",
+   "verdict": "sounds right",
+   "note": "My reading only; no recording of this line was found. तिमी to the learner, तपाईं back, as the file sets it."
+  },
+  {
+   "a": "के भन्ने थाहा छैन।",
+   "b": "केही छैन, अंग्रेजीमा भन, म बुझिहाल्छु।",
+   "verdict": "sounds right",
+   "note": "My reading only; no recording of this line was found. तिमी to the learner, तपाईं back, as the file sets it."
+  },
+  {
+   "a": "हाहाहा",
+   "b": "के हाँसेको? मलाई पनि भन न!",
+   "verdict": "sounds right",
+   "note": "My reading only; no recording of this line was found. तिमी to the learner, तपाईं back, as the file sets it."
+  },
+  {
+   "a": "हो।",
+   "b": "हो नि, मैले भनेकै थिएँ त।",
+   "verdict": "sounds right",
+   "note": "My reading only; no recording of this line was found. तिमी to the learner, तपाईं back, as the file sets it."
+  },
+  {
+   "a": "होइन।",
+   "b": "होइन? अनि के त?",
+   "verdict": "sounds right",
+   "note": "My reading only; no recording of this line was found. तिमी to the learner, तपाईं back, as the file sets it."
+  },
+  {
+   "a": "थाहा छैन।",
+   "b": "थाहा नभए पनि भैगो, पछि सोधौँला।",
+   "verdict": "sounds right",
+   "note": "My reading only; no recording of this line was found. तिमी to the learner, तपाईं back, as the file sets it."
+  },
+  {
+   "a": "हुन्छ।",
+   "b": "ल त, त्यसै गरौँ।",
+   "verdict": "sounds right",
+   "note": "My reading only; no recording of this line was found. तिमी to the learner, तपाईं back, as the file sets it."
+  },
+  {
+   "a": "केही छैन।",
+   "b": "केही छैन भन्छौ, अनुहार त अर्कै छ।",
+   "verdict": "sounds right",
+   "note": "My reading only; no recording of this line was found. तिमी to the learner, तपाईं back, as the file sets it."
+  },
+  {
+   "a": "भोलि बिदा हो।",
+   "b": "हो त! भोलि अबेरसम्म सुत्नु है।",
+   "verdict": "sounds right",
+   "note": "Newest text judged: -नु है for tomorrow is the form a native speaker corrected us to (26 Dec)."
+  },
+  {
+   "a": "भोलि म घरमै बस्छु।",
+   "b": "ल राम्रो भयो, सँगै खाजा खाऔँला।",
+   "verdict": "sounds right",
+   "note": "My reading only; no recording of this line was found. तिमी to the learner, तपाईं back, as the file sets it."
+  },
+  {
+   "a": "के गरौँ त?",
+   "b": "एकछिन पर्ख न, हतार नगर। बुवालाई पनि सोधौँ।",
+   "verdict": "sounds right",
+   "note": "My reading only; no recording of this line was found. तिमी to the learner, तपाईं back, as the file sets it."
+  },
+  {
+   "a": "गुन्द्रुक के हो?",
+   "b": "साग सुकाएर बनाएको, अलि अमिलो हुन्छ। चाख त!",
+   "verdict": "sounds right",
+   "note": "My reading only; no recording of this line was found. तिमी to the learner, तपाईं back, as the file sets it."
+  },
+  {
+   "a": "मलाई मन पर्दैन यो।",
+   "b": "मन परेन? ठिकै छ, अर्को केही बनाइदिउँला।",
+   "verdict": "sounds right",
+   "note": "My reading only; no recording of this line was found. तिमी to the learner, तपाईं back, as the file sets it."
+  },
+  {
+   "a": "दसैँमा के गर्ने?",
+   "b": "टीका थाप्ने, मासु खाने, अनि तास खेल्ने!",
+   "verdict": "sounds right",
+   "note": "My reading only; no recording of this line was found. तिमी to the learner, तपाईं back, as the file sets it."
+  },
+  {
+   "a": "टिकट महँगो छ।",
+   "b": "दसैँमा त्यस्तै हो। अलि अगाडि काटे सस्तो हुन्छ।",
+   "verdict": "sounds right",
+   "note": "My reading only; no recording of this line was found. तिमी to the learner, तपाईं back, as the file sets it."
+  },
+  {
+   "a": "म मोटाएँ।",
+   "b": "कहाँ मोटाउनु, मुख भरिएको मात्रै हो।",
+   "verdict": "sounds right",
+   "note": "My reading only; no recording of this line was found. तिमी to the learner, तपाईं back, as the file sets it."
+  },
+  {
+   "a": "कपडा कस्तो छ?",
+   "b": "सुहायो तिमीलाई! रातो रंग खुल्छ।",
+   "verdict": "sounds right",
+   "note": "My reading only; no recording of this line was found. तिमी to the learner, तपाईं back, as the file sets it."
+  },
+  {
+   "a": "कपाल काटेँ।",
+   "b": "ए, चिनिनँ त! राम्रो देखियो।",
+   "verdict": "sounds right",
+   "note": "My reading only; no recording of this line was found. तिमी to the learner, तपाईं back, as the file sets it."
+  },
+  {
+   "a": "जागिर छोड्न मन छ।",
+   "b": "किन? अर्को पाएर मात्रै छोड्नु है, बुझ्यौ?",
+   "verdict": "sounds right",
+   "note": "Newest text judged: -नु है for a later leaving, as corrected 26 Dec."
+  },
+  {
+   "a": "नयाँ जागिर पाएँ!",
+   "b": "साँच्चै? ला, बधाई छ! मिठाई खुवाऊ अब।",
+   "verdict": "sounds right",
+   "note": "My reading only; no recording of this line was found. तिमी to the learner, तपाईं back, as the file sets it."
+  },
+  {
+   "a": "परीक्षा बिग्रियो।",
+   "b": "बिग्रियो? अर्कोपटक राम्रो हुन्छ, मन नदुखाऊ।",
+   "verdict": "sounds right",
+   "note": "My reading only; no recording of this line was found. तिमी to the learner, तपाईं back, as the file sets it."
+  },
+  {
+   "a": "बत्ती गयो।",
+   "b": "फेरि गयो? मैनबत्ती त्यहीँ दराजमा छ।",
+   "verdict": "sounds right",
+   "note": "My reading only; no recording of this line was found. तिमी to the learner, तपाईं back, as the file sets it."
+  },
+  {
+   "a": "पानी आएन धारामा।",
+   "b": "बिहानै गयो। ड्रममा छ, त्यही चलाऊ।",
+   "verdict": "sounds right",
+   "note": "My reading only; no recording of this line was found. तिमी to the learner, तपाईं back, as the file sets it."
+  },
+  {
+   "a": "बाटोमा धेरै जाम थियो।",
+   "b": "सधैँको कुरा हो। आज त झन् शुक्रबार।",
+   "verdict": "sounds right",
+   "note": "My reading only; no recording of this line was found. तिमी to the learner, तपाईं back, as the file sets it."
+  },
+  {
+   "a": "म सुत्न जान्छु।",
+   "b": "ल जाऊ। बत्ती निभाइदिनु है।",
+   "verdict": "sounds right",
+   "note": "Newest text judged: -नु है, as corrected 26 Dec."
+  },
+  {
+   "a": "म एकछिनमा आउँछु।",
+   "b": "ल आऊ, चिया सेलाउँछ नि।",
+   "verdict": "sounds right",
+   "note": "My reading only; no recording of this line was found. तिमी to the learner, तपाईं back, as the file sets it."
+  },
+  {
+   "a": "फूल कति राम्रो!",
+   "b": "आफैँ फुलेको हो, मैले त पानी मात्रै हालेँ।",
+   "verdict": "sounds right",
+   "note": "My reading only; no recording of this line was found. तिमी to the learner, तपाईं back, as the file sets it."
+  },
+  {
+   "a": "यो साग तपाईंले रोप्नुभएको?",
+   "b": "हो नि, छतमै फलेको। विष हालेको छैन।",
+   "verdict": "sounds right",
+   "note": "My reading only; no recording of this line was found. तिमी to the learner, तपाईं back, as the file sets it."
+  }
+ ]
+}

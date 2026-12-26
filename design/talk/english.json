@@ -1,0 +1,133 @@
+{
+ "_note": "English words inside Nepali sentences, from the same written sources plus two public studies. Speaker counts are counts in the sources opened, not in Nepal. Ages are rough and only where the source shows them. The 100-sentence count could not be done on recordings (see heard.json); what stands here is the count on the 72 sentences of heard.json, split by older/younger speaker where known, and it is too small and too written to quote as a rate.",
+ "words": [
+  {
+   "word": "फोन",
+   "speakers_in_sources": 3,
+   "line": "नेपालबाट आमा वा आफन्तको फोन हुन्छ।",
+   "age": "adult son abroad; mother older",
+   "source": "समयको सहरमा समयविहीन मान्छे, samudra-pari.com (written piece reporting a mother's phone call; no minute)"
+  },
+  {
+   "word": "मोबाइल",
+   "speakers_in_sources": 1,
+   "line": "खाना तताउँदै गर्दा मोबाइलको घण्टी बज्छ।",
+   "age": "adult",
+   "source": "समयको सहरमा समयविहीन मान्छे, samudra-pari.com (written piece reporting a mother's phone call; no minute)"
+  },
+  {
+   "word": "टिभि",
+   "speakers_in_sources": 2,
+   "line": "तपाईंहरूको टिभि छ नि? / आमा चुपचाप टिभीको रिमोट थिचिरहेकी हुन्छिन्।",
+   "age": "older grandmother; mother-in-law about 49",
+   "source": "छोरो खाने हजुरआमा, पुण्य खरेल, samakalinsahitya.com 2019 (story, scripted; no minute) ; आयाम, बिना थिङ, quoted on learnyeti.com / nebians.consica.com.np class-10 notes (story, scripted; no minute)"
+  },
+  {
+   "word": "रिमोट",
+   "speakers_in_sources": 1,
+   "line": "टिभीको रिमोट थिचिरहेकी हुन्छिन्।",
+   "age": "about 49",
+   "source": "आयाम, बिना थिङ, quoted on learnyeti.com / nebians.consica.com.np class-10 notes (story, scripted; no minute)"
+  },
+  {
+   "word": "क्यामेरा / ट्रिपोड",
+   "speakers_in_sources": 1,
+   "line": "राजनले दुईवटा ‘ट्रिपोड’मा दुईवटा क्यामेरा मिलाए।",
+   "age": "young man",
+   "source": "छोरो खाने हजुरआमा, पुण्य खरेल, samakalinsahitya.com 2019 (story, scripted; no minute)"
+  },
+  {
+   "word": "स्कुल",
+   "speakers_in_sources": 1,
+   "line": "खाना खाएर स्कुल जान ढिला हुन्छ।",
+   "age": "mother, adult",
+   "source": "छाउपडी (नाटक), school.angels.edu.np 2020 (school play, scripted; no minute)"
+  },
+  {
+   "word": "सिटामोल",
+   "speakers_in_sources": 1,
+   "line": "एउटा सिटामोल दिन्छु।",
+   "age": "mother, adult",
+   "source": "छाउपडी (नाटक), school.angels.edu.np 2020 (school play, scripted; no minute)"
+  },
+  {
+   "word": "अफिस / डिनर / जन्मदिन",
+   "speakers_in_sources": 1,
+   "line": "कार्यालय, रेस्टुराँमा डिनर, जन्मदिन (आयाम notes; डिनर is the English word, कार्यालय/जन्मदिन are not)",
+   "age": "young working woman",
+   "source": "आयाम, बिना थिङ, quoted on learnyeti.com / nebians.consica.com.np class-10 notes (story, scripted; no minute)"
+  },
+  {
+   "word": "इन्टरनेट, क्याफे, क्यारेक्टर, एटिट्युड",
+   "speakers_in_sources": 1,
+   "line": "Internet sahit Gallery cafe hos… / Malai buba mamuko attitude thik lagena (पाल्पसा क्याफे, quoted in a TU thesis on code-mixing)",
+   "age": "young, urban, in a novel",
+   "source": "elibrary.tucl.edu.np thesis chapter on code-mixing in Palpasa Café"
+  },
+  {
+   "word": "ब्युटी पार्लर, कन्फ्युज, कम्प्युटर, लोकल बस",
+   "speakers_in_sources": 0,
+   "line": "Listed as everyday mixed words in the same thesis; no home sentence quoted",
+   "age": "—",
+   "source": "elibrary.tucl.edu.np thesis chapter"
+  }
+ ],
+ "nepali_word_wins": [
+  {
+   "english": "market",
+   "nepali": "बजार",
+   "proof": "बजार जाऊँ भोलि is our own line (unchecked); no मार्केट in any source opened"
+  },
+  {
+   "english": "home/house",
+   "nepali": "घर",
+   "proof": "घरमा आउने कहिले हो? / छिट्टै घर आऊ in heard.json"
+  },
+  {
+   "english": "food",
+   "nepali": "खाना / भात",
+   "proof": "खाना खायौ? in three sources; भात खाने है in छाउपडी"
+  },
+  {
+   "english": "water",
+   "nepali": "पानी",
+   "proof": "पानी खान दिनुस् न (छातीको आगो)"
+  },
+  {
+   "english": "tea",
+   "nepali": "चिया",
+   "proof": "no टी in any source opened; चिया is the course word (unchecked here)"
+  },
+  {
+   "english": "mother",
+   "nepali": "आमा",
+   "proof": "आमा in every source; ममी once in the Palpसा quote (‘buba mamuko’), young urban novel speech"
+  },
+  {
+   "english": "road",
+   "nepali": "बाटो",
+   "proof": "no रोड in any source opened"
+  },
+  {
+   "english": "money",
+   "nepali": "पैसा",
+   "proof": "no मनी in any source opened"
+  },
+  {
+   "english": "work",
+   "nepali": "काम",
+   "proof": "धेरै गाह्रो छ कि क्या हो काम? (reported phone talk)"
+  },
+  {
+   "english": "book",
+   "nepali": "किताब",
+   "proof": "यो किताब कैल्हे पढ्ने? (मसान)"
+  }
+ ],
+ "per_100_sentences": {
+  "basis": "72 sentences in heard.json (written/scripted/reported, not recordings)",
+  "older_speakers": "not counted — too few, and written",
+  "younger_speakers": "not counted — too few, and written",
+  "note": "A real count needs the recordings this run could not open. Studies found say English mixing is dominated by nouns and rises with education/urban work (Gurung 2018 thesis abstract, academia.edu; TU code-mixing thesis), but neither gives a home per-100 rate to quote."
+ }
+}
