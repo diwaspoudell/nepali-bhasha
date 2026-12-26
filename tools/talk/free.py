@@ -12,7 +12,8 @@ SAYS = {"2m": "You say तिमी to them, with तिमी endings (आऊ, 
 VERSION = "talk-1"
 
 
-def ask(messages, port=8101, **k):
+def ask(messages, port=0, **k):
+    port = int(os.environ.get("PORT", port or 8101))
     r = urllib.request.Request(f"http://127.0.0.1:{port}", json.dumps({"messages": messages, **k}).encode()); return json.loads(urllib.request.urlopen(r, timeout=300).read())
 
 
@@ -21,25 +22,23 @@ def brief(p, talk, note=""):
     return f'{p["who"]} You are {p["how"]}.\n{SAYS[p["says"]]} {p["others"]}\n{PEOPLE["rules"]}\n\nTrue today, only if it fits: {" ".join(left)}' + (f"\n\nRight now: {note}" if note else "")
 
 
-def reply(p, talk, lex, note="", tries=4, port=8101):
-    """The first reply with nothing wrong, or the one with the least. talk ends with the learner's line."""
-    like = [m for a, b in p["like"] for m in ({"role": "user", "content": a}, {"role": "assistant", "content": b})]; best, all_ = None, []
+def reply(who, talk, lex, level="", tries=3, port=0):
+    """What they mean and what to answer, in English (two.plan). Then how it's said at home, up to `tries` times until check.py finds nothing."""
+    import two
+    pl = two.plan(who, talk, level, port); best, all_ = None, []
     for i in range(tries):
-        r = ask([{"role": "system", "content": brief(p, talk, note)}, *like, *talk[-24:]], port, temperature=.4 if i == 0 else .7, seed=i + 7 * len(talk))
-        t = r["text"].strip().split("\n")[0]; f = check.check(t, talk[:-1], p["says"], lex); w = sum(x for x, _ in f); all_.append({"text": t, "faults": [y for _, y in f], "ms": r["ms"]})
-        if best is None or w < best[0]: best = (w, len(all_) - 1)
+        t, ms = two.said(who, talk, pl["en"], level, port, .3 if i == 0 else .8, i + 7 * len(talk)); f = check.check(t, talk[:-1], PEOPLE[who]["says"], lex); w = sum(x for x, _ in f); all_.append({"text": t, "faults": [y for _, y in f], "ms": ms})
+        if best is None or w < best[0]: best = (w, i)
         if w == 0: break
-    return {**all_[best[1]], "tries": all_}
+    return {**all_[best[1]], **{k: pl[k] for k in ("means", "en")}, "plan_ms": pl["ms"], "tries": all_}
 
 
 def main(who, state, *lines):
-    p, f = PEOPLE[who], pathlib.Path(state); lex = check.load(os.environ.get("WORDS", "/tmp/talk/lex.json")); talk = json.loads(f.read_text(encoding="utf-8")) if f.exists() else []
+    f = pathlib.Path(state); lex = check.load(os.environ.get("WORDS", "/tmp/talk/lex.json")); d = json.loads(f.read_text(encoding="utf-8")) if f.exists() else {"who": who, "level": os.environ.get("LEVEL", ""), "talk": []}
     for l in lines:
-        talk.append({"role": "user", "content": l}); r = reply(p, talk, lex); talk.append({"role": "assistant", "content": r["text"]})
-        print(f"  you: {l}\n  {who}: {r['text']}   [{len(r['tries'])}, {sum(t['ms'] for t in r['tries'])} ms{', ' + '; '.join(r['faults']) if r['faults'] else ''}]")
-        for t in r["tries"]:
-            if t["text"] != r["text"]: print("        x", t["text"], t["faults"])
-    f.write_text(json.dumps(talk, ensure_ascii=False, indent=1), encoding="utf-8")
+        d["talk"].append({"role": "user", "content": l}); r = reply(who, d["talk"], lex, d["level"]); d["talk"].append({"role": "assistant", "content": r["text"], "means": r["means"], "en": r["en"], "faults": r["faults"], "tries": len(r["tries"])})
+        f.write_text(json.dumps(d, ensure_ascii=False, indent=1), encoding="utf-8")
+        print(f"  you: {l}  ({r['means']})\n  {who}: {r['text']}  ({r['en']})  [{len(r['tries'])}, {r['plan_ms'] + sum(t['ms'] for t in r['tries'])} ms{', ' + '; '.join(r['faults']) if r['faults'] else ''}]", flush=True)
 
 
 if __name__ == "__main__": main(*sys.argv[1:])

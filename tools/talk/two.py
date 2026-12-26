@@ -1,0 +1,74 @@
+"""Two steps: first what to answer, in English, from the whole talk. Then how it's said at home, with the lines from phrases.txt nearest to it in front."""
+import collections, math, pathlib, re, sys
+sys.path.insert(0, str(pathlib.Path(__file__).parent))
+import free
+from words import plain
+HERE = pathlib.Path(__file__).resolve().parent
+P = [tuple(x.strip() for x in l.split("|")) for l in (HERE.parent.parent / "design/talk/phrases.txt").read_text(encoding="utf-8").splitlines() if l and l[0] != "#"]
+G = [tuple(x.strip() for x in l.split("|")) for l in (HERE.parent.parent / "design/talk/glossary.txt").read_text(encoding="utf-8").splitlines() if l and l[0] != "#"]
+STEM = lambda w: re.sub(r"(ing|ed|es|s|'s|'ll|'re)$", "", w) or w
+bag = lambda s: {STEM(w) for w in re.findall(r"[a-z']+", s.lower())}
+B = [bag(a) for a, _ in P]; D = collections.Counter(w for b in B for w in b); W = lambda w: math.log(1 + len(B) / (1 + D[w]))
+
+
+def near(en, n=10):
+    got = []
+    for s in [x for x in re.split(r"(?<=[.?!])\s+", en) if x]:
+        q = bag(s); r = sorted(range(len(P)), key=lambda i: -sum(W(w) for w in q & B[i]) / math.sqrt((sum(W(w) for w in B[i]) or 1) * (sum(W(w) for w in q) or 1))); got += [i for i in r[:max(3, n // 2)] if i not in got]
+    return [P[i] for i in got[:n]]
+
+
+
+def words_in(ne):
+    """The hard words of what the learner said, with their meaning."""
+    ws = [plain(w) for w in re.findall(r"[\u0900-\u0963\u0970-\u097f\u200d]+", ne)]; return [(a, b) for a, b in G if any(w == plain(a) or len(plain(a)) > 3 and w.startswith(plain(a)) for w in ws) or " " in a and plain(a) in " ".join(ws)]
+
+
+def words_for(en):
+    """Which Nepali word to use for the things in an English sentence."""
+    q = bag(en); return [(a, b) for a, b in G if any(bag(x) and bag(x) <= q for x in b.split("(")[0].split(","))][:8]
+
+
+PLAN = """
+
+Don't write Nepali now. Write two lines in English. "They mean:" what they just said, in English. Then "I answer:" what you'd really say back, like a real {0} at home: short, one or two sentences, warm, concrete, with your own opinion, a small detail or a bit of teasing. If they asked something, answer it. If they told you news, react to it. Ask back only when you really want to know. Move the talk on: don't keep telling them to sit, eat or rest."""
+SHOW = {"aama": [("आमा, आज अफिसमा झगडा भयो।", "They mean: there was a fight at the office today\nI answer: Oh no, with whom? What happened?"), ("हाकिमसँग। सानो कुरामा रिसाउनुभयो।", "They mean: with the boss, he got angry over something small\nI answer: He'll have forgotten it by tomorrow. Don't take it to heart."), ("तपाईंले कहिले सिक्नुभयो पकाउन?", "They mean: when did you learn to cook\nI answer: I must have been ten. My mother taught me."), ("म... कपडा किन्छ आज", "They mean: I bought clothes today (a learner, small slip)\nI answer: You bought clothes? Show me!")],
+        "buwa": [("बुवा, के पढ्दै हुनुहुन्छ?", "They mean: what are you reading\nI answer: The same old paper. Nothing new in it."), ("म आज ढिलो आउँछु।", "They mean: I'll be late today\nI answer: Why, a lot of work? Just don't forget the key."), ("पहिले पनि बाटो यस्तै थियो?", "They mean: were the roads like this before too\nI answer: There were no cars at all! We walked to school, two hours."), ("म... किताब किन्छ आज", "They mean: I bought a book today (a learner, small slip)\nI answer: You bought a book? Which one?")]}
+SAY = "You say in Nepali, the way it's spoken at home in Kathmandu, what you're given in English. Not word by word: what a {who} would really say there to {to}. {says} Short, everyday words, Devanagari only, no Hindi, no English."
+TO = {"aama": ("mother", "her grown child's wife or husband"), "buwa": ("father", "his grown child's wife or husband")}
+
+
+DULL = bag("you i me it is are the a to and that this not do don't of in for so well oh yes no we he she they have has be good just with your my on at")
+LEVELS = {"": "", "beginner": "\nThey are learning Nepali and know only a few words. Use very short, easy sentences. When they get stuck or ask for a word, give them the word and go on. When they slip, say it back the right way inside your answer, without correcting them."}
+
+
+def plan(who, talk, level="", port=0, t=.4, seed=5):
+    p = free.PEOPLE[who]; s = free.brief(p, talk)
+    for x in ("Devanagari only, no Hindi, no English, no bookish words. ", "Talk exactly like the person in the talk so far: everyday spoken Nepali, short. "): s = s.replace(x, "")
+    full = talk; old = [m["en"] for m in talk if m.get("en")][-8:]; talk = [{"role": m["role"], "content": f"They mean: {m['means']}\nI answer: {m['en']}" if m.get("means") else m["content"]} for m in talk]
+    hard = words_in(talk[-1]["content"])
+    if hard: s += "\n\nWords in what they just said: " + "; ".join(f"{a} = {b}" for a, b in hard)
+    if old: s += "\n\nYou already said this, so say something new and never offer the same thing twice: " + " / ".join(old)
+    def again(en): return any(len(bag(en) & bag(o) - DULL) >= .5 * max(1, len(bag(en) - DULL)) for o in old)
+    r = free.ask([{"role": "system", "content": s + LEVELS[level] + PLAN.format(TO[who][0])}, *[m for q, x in SHOW[who] for m in ({"role": "user", "content": q}, {"role": "assistant", "content": x})], *talk[-24:]], port, temperature=t, seed=seed, max_tokens=80)
+    means, _, en = r["text"].strip().partition("I answer:"); en = en.strip().split("\n")[0]
+    if (again(en) or not en) and seed == 5: b = plan(who, full, level, port, .9, 6); return {**b, "ms": b["ms"] + r["ms"], "again": en}
+    return {"means": means.replace("They mean:", "").strip(), "en": en, "ms": r["ms"]}
+
+
+def said(who, talk, en, level="", port=0, t=.4, seed=5):
+    p = free.PEOPLE[who]; m = [{"role": "system", "content": SAY.format(who=TO[who][0], to=TO[who][1], says=free.SAYS[p["says"]]) + (" They're a beginner: very short, easy words." if level else "") + "\n\nThe talk just now: " + " / ".join(x["content"] for x in talk[-3:]) + ("\n\nWords: " + "; ".join(f"{b} = {a}" for a, b in words_for(en)) if words_for(en) else "")}]
+    for a, b in near(en)[::-1]: m += [{"role": "user", "content": a}, {"role": "assistant", "content": b}]
+    r = free.ask(m + [{"role": "user", "content": en}], port, temperature=t, seed=seed, max_tokens=70); return r["text"].strip().split("\n")[0], r["ms"]
+
+
+def step(who, talk):
+    a = plan(who, talk); t, ms = said(who, talk, a["en"]); return {**a, "t": t, "ms": a["ms"] + ms}
+
+
+if __name__ == "__main__":
+    import check, json
+    f, a, b, o = sys.argv[1], int(sys.argv[2]), int(sys.argv[3]), open(sys.argv[4], "w"); lex = check.load("/tmp/talk/lex.json")
+    for i, (who, ls) in list(enumerate(json.loads((HERE / f).read_text())))[a:b]:
+        talk = [{"role": "user" if j % 2 == 0 else "assistant", "content": x} for j, x in enumerate(ls)]; r = step(who, talk)
+        o.write(json.dumps({"i": i, "you": ls[-1], **{k: r[k] for k in ("t", "en", "means", "ms")}, "f": [y for _, y in check.check(r["t"], talk[:-1], free.PEOPLE[who]["says"], lex)]}, ensure_ascii=False) + "\n"); o.flush()
