@@ -242,3 +242,33 @@
 बेलाबेलामा | now and then
 दालभात | food, meal, dinner
 खाजा | something small to eat
+एक जना | one person
+दुई | two
+तीन | three
+चार | four
+पाँच | five
+छ वटा | six
+सात | seven
+आठ | eight
+नौ | nine
+दश | ten
+बाह्र | twelve
+पन्ध्र | fifteen
+बीस | twenty
+पच्चीस | twenty-five
+तीस | thirty
+चालीस | forty
+पचास | fifty
+साठी | sixty
+सय | hundred
+हजार | thousand
+गणित | maths
+विद्यार्थी | student, students
+स्कुल | school
+घण्टा | hour, hours
+वर्ष | year, years
+महिना | month
+हप्ता | week
+ब्याट्री | battery
+बिल | bill
+खबर | news (something that happened)

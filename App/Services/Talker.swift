@@ -1,6 +1,8 @@
 import CryptoKit
 import Foundation
+#if canImport(LiteRTLM)
 import LiteRTLM
+#endif
 import NepaliCore
 import UIKit
 
@@ -84,6 +86,7 @@ private final class Fetch: NSObject, URLSessionDownloadDelegate, @unchecked Send
     }
 }
 
+#if canImport(LiteRTLM)
 /// Google's Gemma 4 E4B on this iPhone. It makes up what the people in a free talk say. No network, no account.
 actor Talker: Mind {
     static let shared = Talker()
@@ -111,3 +114,7 @@ actor Talker: Mind {
         return out
     }
 }
+#else
+/// Google's runtime doesn't run on the simulator of an Intel Mac, so a build for that one goes without it.
+actor Talker: Mind { static let shared = Talker(); enum Trouble: Error { case noModel }; func wake() async throws { throw Trouble.noModel }; func rest() {}; func write(_: Request, seed: Int) async throws -> String { throw Trouble.noModel } }
+#endif

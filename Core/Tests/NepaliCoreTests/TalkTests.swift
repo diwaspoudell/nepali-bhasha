@@ -4,10 +4,10 @@ import Testing
 
 /// The app has to say, ask and throw out the same as tools/talk, where the talks were tried.
 struct TalkTests {
-    struct Line: Decodable { var role, content: String; var means, en: String? }
+    struct Row: Decodable { var role, content: String; var means, en: String? }
     struct Msg: Decodable { var role, content: String }
     struct Wrong: Decodable { var at, weight: Int; var what: [String] }
-    struct Talk: Decodable { var who, level: String; var turns: [Line], faults: [Wrong], plans: [[Msg]], says: [[Msg]] }
+    struct Talk: Decodable { var who, level: String; var turns: [Row], faults: [Wrong], plans: [[Msg]], says: [[Msg]] }
     struct File: Decodable { var sounds, plain: [[String]]; var talks: [Talk] }
     let f = try! JSONDecoder().decode(File.self, from: Data(contentsOf: Bundle.module.url(forResource: "talk", withExtension: "json", subdirectory: "Fixtures")!)), rules = TalkRules.shared
     private func turns(_ t: Talk) -> [TalkTurn] { t.turns.map { $0.role == "user" ? TalkTurn(learner: $0.content) : TalkTurn(reply: $0.content, means: $0.means ?? "", english: $0.en ?? "") } }

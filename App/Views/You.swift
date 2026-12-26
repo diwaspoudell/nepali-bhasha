@@ -30,7 +30,7 @@ struct You: View {
                     link("Name things around you", "A Nepali word, and the camera to find the thing") { sheet = .lens }
                     link("Film yourself", "Introduce yourself, and watch the first time beside the newest") { sheet = .film }
                     link("What I heard", "Your last answers, the way I wrote them down") { sheet = .heard }
-                    link("Licences", "Who made the listening") { sheet = .licences }
+                    link("Licences", "Who made the listening, the model and the voices") { sheet = .licences }
                 }
                 Text("Your voice and your answers stay on this iPhone. The voices and the people are computer-made, and nobody who grew up with Nepali has checked the lines yet.").font(.footnote).opacity(0.85)
             }.padding(.horizontal, 22).padding(.bottom, 30).frame(maxWidth: .infinity, alignment: .leading)

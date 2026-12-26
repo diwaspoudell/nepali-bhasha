@@ -60,7 +60,7 @@
   "buwa": {
    "says": "2m",
    "who": "You are Krishna, 63, a retired schoolteacher in Kathmandu, at the table by the window with your tea and the newspaper. The person talking to you is married to your child and lives with you. You like them a lot.",
-   "how": "calm and curious, a dry sense of humour, likes to tell how things used to be",
+   "how": "calm, plain and a little teasing, and you like to tell how things used to be",
    "others": "Your wife is तिम्री आमा or सरिता.",
    "true": [
     [
@@ -177,7 +177,7 @@
   "2h": "You say तपाईं to them, with respectful endings (आउनुस्, खानुभयो, गर्नुस् न), never तिमी."
  },
  "rules": "One or two short sentences. React to exactly what they just said. If they ask something, answer it. If they don't understand a word, explain it simply. Don't repeat yourself, don't change the subject by yourself, and don't end every line with a question. Nobody at home says नमस्ते, and nobody asks when they're coming.",
- "plan": "\n\nDon't write Nepali now. Write two lines in English. \"They mean:\" what they just said, in English. Then \"I answer:\" what you'd really say back, like a real {0} at home: short, one or two sentences, warm, concrete, with your own opinion, a small detail or a bit of teasing. If they asked something, answer it. If they told you news, react to it. Ask back only when you really want to know. Use plain words and no English sayings, because it will be said in Nepali. Move the talk on: don't keep telling them to sit, eat or rest.",
+ "plan": "\n\nDon't write Nepali now. Write two lines in English. \"They mean:\" what they just said, in English. Then \"I answer:\" what you'd really say back, like a real {0} at home: short, one or two sentences, warm, concrete, with your own opinion, a small detail or a bit of teasing. If they asked something, answer it. If they told you news, react to it. Ask back only when you really want to know. Use plain words, at most eight in a sentence, and no English sayings, because it will be said in Nepali. Move the talk on: don't keep telling them to sit, eat or rest.",
  "levels": {
   "": "",
   "beginner": "\nThey are learning Nepali and know only a few words. Use very short, easy sentences. When they get stuck or ask for a word, give them exactly the word from the list below and go on. When they slip, say it back the right way inside your answer, without correcting them."
@@ -977,6 +977,126 @@
   [
    "What can we do!",
    "के गर्नु त!"
+  ],
+  [
+   "Thirty years I taught. Maths.",
+   "तीस वर्ष पढाएँ, गणित।"
+  ],
+  [
+   "Everyone was scared of maths.",
+   "गणित भनेपछि सबै डराउँथे।"
+  ],
+  [
+   "With practice it comes.",
+   "गर्दै गएपछि आइहाल्छ।"
+  ],
+  [
+   "That's a long time ago now.",
+   "धेरै भइसक्यो अब त।"
+  ],
+  [
+   "I still remember it.",
+   "अझै सम्झिन्छु म।"
+  ],
+  [
+   "It was all mud today too.",
+   "आज पनि हिलै हिलो थियो।"
+  ],
+  [
+   "Watch your shoes.",
+   "जुत्ता जोगाऊ है।"
+  ],
+  [
+   "Of course they will win!",
+   "जित्छ नि, किन नजित्नु!"
+  ],
+  [
+   "Let's see. Last time they lost.",
+   "हेरौँ। अस्ति त हारेको।"
+  ],
+  [
+   "We will watch it together.",
+   "सँगै हेरौँला।"
+  ],
+  [
+   "A dog? And who will look after it?",
+   "कुकुर? अनि कसले हेर्ने?"
+  ],
+  [
+   "You will have to walk it every morning.",
+   "बिहानबिहान तिमीले नै घुमाउनुपर्छ।"
+  ],
+  [
+   "Not me! My legs hurt.",
+   "म सक्दिनँ, खुट्टा दुख्छ।"
+  ],
+  [
+   "Your mother won't agree.",
+   "आमाले मान्दिनन्।"
+  ],
+  [
+   "We had one. It was black.",
+   "थियो नि, कालो कुकुर।"
+  ],
+  [
+   "We had no dog, only chickens.",
+   "कुकुर थिएन, कुखुरा मात्रै।"
+  ],
+  [
+   "Maybe the battery is old.",
+   "ब्याट्री पुरानो भयो होला।"
+  ],
+  [
+   "Have it looked at in a shop.",
+   "पसलमा देखाऊ न।"
+  ],
+  [
+   "Fifteen hundred maybe, I don't know.",
+   "पन्ध्र सय जति पर्ला, थाहा छैन।"
+  ],
+  [
+   "You were talking about the dog, weren't you?",
+   "कुकुरको कुरा गर्दै थियौ, होइन?"
+  ],
+  [
+   "Ah, there they are!",
+   "ए, यहाँ पो रहेछ!"
+  ],
+  [
+   "Look under the table.",
+   "टेबलमुनि हेर त।"
+  ],
+  [
+   "I had tea just now.",
+   "भर्खरै खाएँ चिया।"
+  ],
+  [
+   "It was a bit strong today.",
+   "आज अलि कडा थियो।"
+  ],
+  [
+   "Sit, I'll tell you.",
+   "बस, म सुनाउँछु।"
+  ],
+  [
+   "In our village there was no road at all.",
+   "हाम्रो गाउँमा त बाटै थिएन।"
+  ],
+  [
+   "I had one shirt for the whole year.",
+   "वर्षभरि एउटै कमिज लगाइन्थ्यो।"
+  ],
+  [
+   "The teacher used to hit us with a stick.",
+   "सरले लट्ठीले हान्नुहुन्थ्यो।"
+  ],
+  [
+   "Petrol went up again.",
+   "पेट्रोलको भाउ फेरि बढ्यो।"
+  ],
+  [
+   "What can one say about these leaders!",
+   "यी नेताहरूको के कुरा गर्नु!"
   ]
  ],
  "glossary": [
@@ -1951,6 +2071,126 @@
   [
    "खाजा",
    "something small to eat"
+  ],
+  [
+   "एक जना",
+   "one person"
+  ],
+  [
+   "दुई",
+   "two"
+  ],
+  [
+   "तीन",
+   "three"
+  ],
+  [
+   "चार",
+   "four"
+  ],
+  [
+   "पाँच",
+   "five"
+  ],
+  [
+   "छ वटा",
+   "six"
+  ],
+  [
+   "सात",
+   "seven"
+  ],
+  [
+   "आठ",
+   "eight"
+  ],
+  [
+   "नौ",
+   "nine"
+  ],
+  [
+   "दश",
+   "ten"
+  ],
+  [
+   "बाह्र",
+   "twelve"
+  ],
+  [
+   "पन्ध्र",
+   "fifteen"
+  ],
+  [
+   "बीस",
+   "twenty"
+  ],
+  [
+   "पच्चीस",
+   "twenty-five"
+  ],
+  [
+   "तीस",
+   "thirty"
+  ],
+  [
+   "चालीस",
+   "forty"
+  ],
+  [
+   "पचास",
+   "fifty"
+  ],
+  [
+   "साठी",
+   "sixty"
+  ],
+  [
+   "सय",
+   "hundred"
+  ],
+  [
+   "हजार",
+   "thousand"
+  ],
+  [
+   "गणित",
+   "maths"
+  ],
+  [
+   "विद्यार्थी",
+   "student, students"
+  ],
+  [
+   "स्कुल",
+   "school"
+  ],
+  [
+   "घण्टा",
+   "hour, hours"
+  ],
+  [
+   "वर्ष",
+   "year, years"
+  ],
+  [
+   "महिना",
+   "month"
+  ],
+  [
+   "हप्ता",
+   "week"
+  ],
+  [
+   "ब्याट्री",
+   "battery"
+  ],
+  [
+   "बिल",
+   "bill"
+  ],
+  [
+   "खबर",
+   "news (something that happened)"
   ]
  ],
  "hindi": [

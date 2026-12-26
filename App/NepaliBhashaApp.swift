@@ -9,7 +9,7 @@ struct NepaliBhashaApp: App {
 
 /// Which screen is showing. The app opens on the first visit, and after that on the scene that comes next.
 struct Root: View {
-    private enum Screen { case scene(Playing), noticed, questions, home([Standing.Offer]), you, page(String) }
+    private enum Screen { case scene(Playing), ready, talk(Talking), noticed, questions, home([Standing.Offer]), you, page(String) }
     @Environment(Store.self) private var store
     @State private var screen: Screen?
     @State private var chooser = Chooser()
@@ -20,9 +20,11 @@ struct Root: View {
             switch screen {
             case nil: Color.clear
             case .scene(let p): SceneView(playing: p, leave: { p.leave(); home() }).id(p.id).transition(.comes)
+            case .ready: GettingReady(on: talk, back: home).transition(.comes)
+            case .talk(let t): TalkingView(talking: t) { t.leave(); home() }.id(t.id).transition(.comes)
             case .noticed: Noticed { store.family.wish.asked.isEmpty ? show(.questions) : home() }.transition(.comes)
             case .questions: Questions { chooser.think(store.family); home() }.transition(.comes)
-            case .home(let o): Home(offers: o, play: { play($0) }, you: { show(.you) }).transition(.comes)
+            case .home(let o): Home(offers: o, play: { play($0) }, talk: { Supplies.shared.state == .ready ? talk() : show(.ready) }, you: { show(.you) }).transition(.comes)
             case .you: You(again: { play(nil) }, done: { chooser.think(store.family); home() }).transition(.comes)
             case .page(let p): if p == "understood" { Understood() } else if p == "heard" { Heard().foregroundStyle(Color.cream) } else { NavigationStack { Trial() } }
             }
@@ -39,8 +41,16 @@ struct Root: View {
         show(.scene(p)); Autopilot.play(p)
         p.start(s) { all in if s == nil { store.updateWidget(); show(.noticed) } else if all { store.updateWidget(); show(.you) } else { home() } }
     }
+    /// Free talk, each time with the other one of the two.
+    private func talk() {
+        let all = TalkRules.shared.places, n = UserDefaults.standard.integer(forKey: "talks"); UserDefaults.standard.set(n + 1, forKey: "talks")
+        let t = Talking(all[n % all.count], isNew: store.family.standing.rows().count < 5); show(.talk(t)); t.start()
+    }
     private func go(_ to: String) {
-        switch to { case "home": home(); case "visit": play(nil); case "you": show(.you); case "questions": show(.questions); case "noticed": show(.noticed)
+        switch to { case "home": home(); case "visit": play(nil); case "you": show(.you); case "questions": show(.questions); case "noticed": show(.noticed); case "ready": show(.ready)
+        #if DEBUG
+        case "talk": if let t = Autopilot.talk() { show(.talk(t)); t.start() }
+        #endif
         default: if let s = Situations.shared[to] { play(s) } else { show(.page(to)) } }
     }
 }

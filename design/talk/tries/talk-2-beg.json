@@ -1,0 +1,178 @@
+{
+ "who": "aama",
+ "level": "beginner",
+ "talk": [
+  {
+   "role": "user",
+   "content": "आमा... म घर"
+  },
+  {
+   "role": "assistant",
+   "content": "अब घरमा छौ? राम्रो। बस न।",
+   "means": "Mom... I home (incomplete sentence)",
+   "en": "You are home now? Good. Come sit down.",
+   "faults": [],
+   "others": []
+  },
+  {
+   "role": "user",
+   "content": "म थाक्यो"
+  },
+  {
+   "role": "assistant",
+   "content": "थाकेको छौ। अलि आराम गर त।",
+   "means": "I am tired",
+   "en": "You look tired. Let's rest a little.",
+   "faults": [],
+   "others": [
+    "थाकेको देखिन्छौ। अलि आराम गर न।",
+    "थाकेको छस् त। अलि आराम गर न।"
+   ]
+  },
+  {
+   "role": "user",
+   "content": "मलाई पानी... चाहिन्छ"
+  },
+  {
+   "role": "assistant",
+   "content": "यहाँ पानी छ। यो पहिले पिऊ।",
+   "means": "I need water",
+   "en": "Here is water. Drink this first.",
+   "faults": [],
+   "others": [
+    "यहाँ पानी छ। पहिले यो पिऊ।"
+   ]
+  },
+  {
+   "role": "user",
+   "content": "आमा के पकाउँछ?"
+  },
+  {
+   "role": "assistant",
+   "content": "आज रात मैले भात, कालो दाल र गुन्द्रुक पकाएँ। एकदम मिठो छ।",
+   "means": "Mom, what did you cook?",
+   "en": "I cooked rice, black dal and gundruk tonight. It is very tasty.",
+   "faults": [],
+   "others": [
+    "आज राति भात, कालो दाल र गुन्द्रुक बनाएँ। एकदम मिठो छ।",
+    "आज राति भात, कालो दाल, गुन्द्रुक बनाएँ। एकदम मिठो छ।"
+   ]
+  },
+  {
+   "role": "user",
+   "content": "गुन्द्रुक... what is that?"
+  },
+  {
+   "role": "assistant",
+   "content": "गुन्द्रुक भनेको सुकेको अमिलो साग हो। दालसँग खान मिठो हुन्छ।",
+   "means": "gundruk... what is that?",
+   "en": "Gundruk is dried sour greens. It tastes good with dal.",
+   "faults": [],
+   "others": [
+    "गुन्द्रुक भनेको सुकेको अमिलो साग हो। दालसँग मिठो लाग्छ।"
+   ]
+  },
+  {
+   "role": "user",
+   "content": "ए। मिठो छ"
+  },
+  {
+   "role": "assistant",
+   "content": "हो, एकदम राम्रो छ। अझै खाइदेऊ।",
+   "means": "Oh. It is tasty",
+   "en": "I know, it is very good. Eat more of it.",
+   "faults": [],
+   "others": [
+    "थाहा छ, धेरै राम्रो छ। अझै खाऊ।",
+    "थाहा छ, यो धेरै राम्रो हो। अझ धेरै खाऊ।"
+   ]
+  },
+  {
+   "role": "user",
+   "content": "म पनि पकाउन... सिक्छ"
+  },
+  {
+   "role": "assistant",
+   "content": "सिक्न सक्छौ। भोलि म देखाउँछु।",
+   "means": "I also learn to cook",
+   "en": "You can learn. I can show you tomorrow.",
+   "faults": [],
+   "others": [
+    "सीखिन्छ। भोलि म देखाउँछु।"
+   ]
+  },
+  {
+   "role": "user",
+   "content": "भोलि म... market जान्छ"
+  },
+  {
+   "role": "assistant",
+   "content": "भोलि शनिबार हो। सँगै जान सकिन्छ।",
+   "means": "Tomorrow I go to the market",
+   "en": "Tomorrow is Saturday. Maybe we can go together.",
+   "faults": [],
+   "others": [
+    "भोलि शनिबार हो। सँगै जान सक्छौ।",
+    "भोलि शनिबार छ। सँगै जाने होला।"
+   ]
+  },
+  {
+   "role": "user",
+   "content": "मासु र... how do you say vegetables?"
+  },
+  {
+   "role": "assistant",
+   "content": "हो, तरकारी।",
+   "means": "meat and... how do you say vegetables?",
+   "en": "Vegetables is तरकारी.",
+   "faults": [],
+   "others": [
+    "हो, तरकारी। तिमीले बुझ्यौ।"
+   ]
+  },
+  {
+   "role": "user",
+   "content": "हो, तरकारी। तपाईं जान्छ?"
+  },
+  {
+   "role": "assistant",
+   "content": "म तिनीहरू उब्जाउन छतमा जान्छु।",
+   "means": "Yes, vegetables. Do you go?",
+   "en": "I go to the roof to grow them.",
+   "faults": [],
+   "others": []
+  },
+  {
+   "role": "user",
+   "content": "बुझिनँ"
+  },
+  {
+   "role": "assistant",
+   "content": "म उब्जाउन छतमा जान्छु।",
+   "means": "I don't understand",
+   "en": "I go to the roof to grow them.",
+   "faults": [
+    "said before: म तिनीहरू उब्जाउन छतमा जान्छु।",
+    "words said before: उव्जाउन छतमा जान्छु"
+   ],
+   "others": [
+    "म तिनीहरू उब्जाउन छतमा जान्छु।"
+   ]
+  },
+  {
+   "role": "user",
+   "content": "हुन्छ आमा। म सुत्छ"
+  },
+  {
+   "role": "assistant",
+   "content": "राम्रोसँग सुत। धेरै ढिलो नबस्नु है।",
+   "means": "Okay, Mom. I will sleep",
+   "en": "Sleep well. Don't stay up too late.",
+   "faults": [],
+   "others": [
+    "राम्रोसँग सुत। धेरै ढिलो नबस्।",
+    "राम्रोसँग सुत। अबेर नबस्।"
+   ]
+  }
+ ]
+}

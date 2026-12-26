@@ -23,6 +23,19 @@ import SwiftUI
         if kind == "fluent" { return Meaning.shared.kinds[m.turn]?.last.map { .meant($0, said: "their own words") } ?? right } // whatever kind of answer the course doesn't teach there
         return switch kind { case "quick": right; case "silent": .nothing; case "slow": m.tip != nil ? (tries % 2 == 0 ? right : .unplaced(said: "other words")) : plays == 1 && m.names[m.wanted[0]] != "namaste" ? .out : tries < 2 ? .other : right; default: m.tip != nil || tries > 1 ? right : .out }
     }
+    /// A free talk without the model, so that its screens can be looked at: what it would say is written here.
+    private actor Written: Mind {
+        private var n = 0
+        private let all = ["They mean: I'm home\nI answer: You look tired. Sit down for a bit.", "थाकेको देखिन्छौ। एकछिन बस न।", "", "", "They mean: what did you do today\nI answer: I watered the plants on the roof. The tomatoes are ripe already.", "छतमा बिरुवामा पानी हालेँ। गोलभेँडा पाकिसकेछ।", "", ""]
+        func write(_ r: Request, seed: Int) async throws -> String { defer { n += 1 }; try await Task.sleep(for: .milliseconds(150)); return r.most == 3 ? "A" : all[n % all.count] }
+    }
+    static func talk() -> Talking? {
+        guard kind != nil else { return nil }
+        let t = Talking(TalkRules.shared.places[0], isNew: kind != "fluent", mind: Written()); var lines = ["म आइपुगेँ", "आज के गर्नुभयो त?"]
+        t.stand = { await rest(0.6); await photo("talk-listening"); guard !lines.isEmpty else { await rest(0.5); times["finished"] = 1; try? Data().write(to: folder.appending(path: "finished")); try? await Task.sleep(for: .seconds(600)); return nil }; return lines.removeFirst() }
+        Task { await rest(0.4); await photo("talk-start") }
+        return t
+    }
     static func play(_ p: Playing) {
         guard let kind else { return }
         p.isFast = env["LIVE"] == nil; plays += 1; let me = plays; var tries: [String: Int] = [:]
@@ -69,7 +82,7 @@ import SwiftUI
             store.family { f in for (l, w) in [("namaste", Happened.alone), ("fine", .alone), ("ate", .helped), ("busy", .meant), ("tasty", .built)] { f.standing.note(l, w, in: "first") }; f.standing.finish("first", isFirst: true); f.standing.note("namaste", .alone, in: "shop"); f.standing.finish("tea"); f.hasVisited = true; f.kin["mother"] = Relation(who: "grandmother", word: "bajai"); f.change { $0.pick("grandmother", in: .people); $0.pick("food and cooking", in: .wants) } }
             go("noticed"); await rest(1.5); await photo("noticed"); go("home"); await rest(1.6); await photo("home")
         }
-        go("you"); await rest(1.6); await photo("you"); go("understood"); await rest(1.6); await photo("understood"); go("heard"); await rest(1.6); await photo("heard")
+        go("ready"); await rest(1.4); await photo("ready"); go("you"); await rest(1.6); await photo("you"); go("understood"); await rest(1.6); await photo("understood"); go("heard"); await rest(1.6); await photo("heard")
         times["finished"] = 1; try? Data().write(to: folder.appending(path: "finished"))
     }
     /// The app's own drawing of its window, for a Mac whose simulator can't be photographed from outside.
@@ -81,7 +94,7 @@ import SwiftUI
     private static var folder: URL { URL(filePath: env["SHOTS"] ?? NSTemporaryDirectory(), directoryHint: .isDirectory) }
     private static func photo(_ s: String) async {
         times[s, default: 0] += 1 // each kind of screen a few times is enough
-        guard env["SHOTS"] != nil, times[s]! < 3, number < Int(env["MOST"] ?? "40")! || ["noticed", "home", "you", "understood", "heard", "questions"].contains(s) else { return }
+        guard env["SHOTS"] != nil, times[s]! < 3, number < Int(env["MOST"] ?? "40")! || ["noticed", "home", "you", "understood", "heard", "questions", "ready"].contains(s) else { return }
         number += 1; let n = "\(String(format: "%02d", number))-\(s)", f = folder.appending(path: "want-\(n)"); try? mine()?.write(to: folder.appending(path: "mine-\(n).jpg")); try? Data().write(to: f)
         for _ in 0..<600 where FileManager.default.fileExists(atPath: f.path) { await rest(0.1) }
     }

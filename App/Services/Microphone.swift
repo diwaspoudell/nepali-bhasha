@@ -39,6 +39,14 @@ final class Microphone {
         if !wasStopped, let r { Lately.shared.add(r, to: m, seconds: seconds, loudest: loudest) }
         return r
     }
+    /// Whatever they said, written down. Empty when nobody spoke, nil when there's no microphone to use.
+    func words() async -> String? {
+        guard state == .idle || state == .off else { return nil }
+        guard await AVAudioApplication.requestRecordPermission() else { state = .off; return nil }
+        guard await Listener.shared.wake(), let sound = await listen() else { state = .idle; return nil }
+        state = .thinking; defer { state = .idle }; if sound.isEmpty { return "" }
+        return await Task.detached(priority: .userInitiated) { await Listener.shared.trace(of: sound)?.said ?? "" }.value
+    }
     /// One line's worth of sound. It always comes back: empty when stopped, nil when the microphone gives nothing at all,
     /// which happens when the camera or a call has just had it.
     func listen() async -> [Float]? {

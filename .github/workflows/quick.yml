@@ -28,6 +28,19 @@ jobs:
       - run: tar -cf app.tar -C build/Build Products
       - uses: actions/upload-artifact@v4
         with: { name: app, path: app.tar, retention-days: 1, compression-level: 1 }
+  # With Google's runtime in it, which an Intel Mac can't use: does the app build for an iPhone, and does the runtime stay away from the network?
+  iphone:
+    runs-on: macos-26
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo xcode-select -s "$(ls -d /Applications/Xcode_26*.app | sort -V | tail -1)"; bash ci/xcodegen.sh
+      - name: Build for an iPhone
+        run: |
+          set -o pipefail
+          GIT_LFS_SKIP_SMUDGE=1 xcodebuild build -project NepaliBhasha.xcodeproj -scheme NepaliBhasha -destination 'generic/platform=iOS' -derivedDataPath build CODE_SIGNING_ALLOWED=NO > build.log 2>&1 || { grep -E -A12 'error|Undefined symbols' build.log | grep -vE '^    (cd|export|/)' | sed 's|.*/nepali-bhasha/||' | sort -u | head -60 | tee errors; echo "::error::$(paste -sd '~' errors | head -c 7000)"; exit 1; }
+          A=$(ls -d build/Build/Products/*-iphoneos/NepaliBhasha.app); du -sh "$A" "$A"/Frameworks/*; otool -L "$A"/Frameworks/CLiteRTLM.framework/CLiteRTLM | head -20
+          nm -u "$A"/Frameworks/CLiteRTLM.framework/CLiteRTLM | grep -E 'NSURLSession|NSURLConnection|nw_connection|CFNetwork|_getaddrinfo|_connect$|_socket$' || echo "nothing of the network in it"
   # the tests and each set of pictures on a Mac of their own, at the same time
   tests:
     needs: build

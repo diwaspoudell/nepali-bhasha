@@ -3,7 +3,7 @@ import SwiftUI
 
 /// Between scenes: the one that comes next, why it's that one, and how much may be new in it. Nothing here counts days or calls anyone back.
 struct Home: View {
-    let offers: [Standing.Offer], play: (Situation) -> Void, you: () -> Void
+    let offers: [Standing.Offer], play: (Situation) -> Void, talk: () -> Void, you: () -> Void
     @Environment(Store.self) private var store
     @State private var reel = Reel()
     @State private var skipped = 0
@@ -31,6 +31,7 @@ struct Home: View {
             Text(store.family.standing.why(offer)).fixedSize(horizontal: false, vertical: true)
             Pace { skipped = 0 }.padding(.top, 2)
             Button("Go in") { play(s) }.buttonStyle(BigButton()).padding(.top, 2)
+            Button("Just talk, about anything", action: talk).buttonStyle(BigButton(quiet: true))
             if offers.count > 1 { Button("Somewhere else") { skipped += 1 }.font(.body.weight(.semibold)).frame(maxWidth: .infinity, minHeight: 44) }
         }.frame(maxWidth: .infinity, alignment: .leading).padding(.horizontal, 22).padding(.bottom, 12)
     }

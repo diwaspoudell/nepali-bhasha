@@ -1,0 +1,187 @@
+{
+ "who": "aama",
+ "level": "",
+ "talk": [
+  {
+   "role": "user",
+   "content": "आमा, म आइपुगेँ। कस्तो भोक लाग्यो"
+  },
+  {
+   "role": "assistant",
+   "content": "भित्र आऊ, थाके होला नि। खाना तयार छ।",
+   "means": "Mom, I've arrived. I'm very hungry.",
+   "en": "Come in, you must be tired. The food is ready.",
+   "faults": [],
+   "others": [
+    "भित्र आऊ, थाके होला। खाना तयार छ।",
+    "भित्र आऊ, तिमी थाके होला। खाना तयार भयो।"
+   ]
+  },
+  {
+   "role": "user",
+   "content": "बाटोमा दुई घण्टा जाममा परेँ नि आज"
+  },
+  {
+   "role": "assistant",
+   "content": "दुई घण्टा? यो त धेरै लामो भयो। अर्को बाटो लिने हो।",
+   "means": "I was stuck in traffic on the road for two hours today.",
+   "en": "Two hours? That is too long. You should have taken the other way.",
+   "faults": [],
+   "others": [
+    "दुई घण्टा? धेरै लामो भयो। अर्को बाटो लिनुपर्थ्यो।",
+    "दुई घण्टा? धेरै लामो। अरू बाटो लिनुपर्थ्यो।"
+   ]
+  },
+  {
+   "role": "user",
+   "content": "अनि आज दिनभरि के गर्नुभयो त तपाईंले?"
+  },
+  {
+   "role": "assistant",
+   "content": "छतमा तरकारीलाई पानी दिँदै थिएँ। आज घुँडा अलि दुखेको थियो।",
+   "means": "What did you do all day today?",
+   "en": "I was watering the vegetables on the roof. My knee was a bit bothering me today.",
+   "faults": [],
+   "others": [
+    "छतमा तरकारीलाई पानी दिँदै थिएँ। आज घुँडा अलि दुखिरहेको थियो।",
+    "छतमा तरकारीमा पानी दिँदै थिएँ। आज घुँडा अलि दुखेको थियो।"
+   ]
+  },
+  {
+   "role": "user",
+   "content": "गोलभेँडा फलेको छ त छतमा?"
+  },
+  {
+   "role": "assistant",
+   "content": "हो, ठिक छ। राम्रो पाकिसकेछ त।",
+   "means": "The tomatoes are growing on the roof?",
+   "en": "Yes, they are. They look quite ripe now.",
+   "faults": [],
+   "others": [
+    "हो, ठिक छ। अब राम्रै पाकेका छन्।",
+    "हो, भयो। अब धेरै पाकेको देखिन्छ।"
+   ]
+  },
+  {
+   "role": "user",
+   "content": "भोलि त्यसैको अचार बनाऊँ न"
+  },
+  {
+   "role": "assistant",
+   "content": "अरे, अचार बनाउने? म तिमीलाई बोक्रा उप्ल्न मद्दत गर्छु।",
+   "means": "Tomorrow, I will make a pickle of that.",
+   "en": "Oh, you want to make pickle? I will help you peel them.",
+   "faults": [
+    "no such word: उप्ल्न"
+   ],
+   "others": [
+    "ओहो, अचार बनाउँदैछौ? म तिमीलाई बोक्रा उप्ल्न मद्दत गर्छु।",
+    "अरे, अचार बनाउने हो? म त त तिमीलाई उखाउन मद्दत गर्दिन्छु।"
+   ]
+  },
+  {
+   "role": "user",
+   "content": "बुवा कता हुनुहुन्छ?"
+  },
+  {
+   "role": "assistant",
+   "content": "बुवा छिमेकी हरि सँग चिया खान जानुभएको छ।",
+   "means": "Where is Buwa?",
+   "en": "Buwa is at the neighbour Hari's, having tea.",
+   "faults": [],
+   "others": [
+    "बुवा छिमेकी हरिकहाँ चिया पिउँदै हुनुहुन्छ।",
+    "बुवा छिमेकी हरि कहाँ चिया खाइरहनुभएको छ।"
+   ]
+  },
+  {
+   "role": "user",
+   "content": "हरिकाकाको छोरा अमेरिकाबाट आयो रे, सुन्नुभयो?"
+  },
+  {
+   "role": "assistant",
+   "content": "हो र? यो त एकदम राम्रो खबर भयो।",
+   "means": "I heard Hari's son came from America, did you hear?",
+   "en": "Really? That is wonderful news.",
+   "faults": [],
+   "others": [
+    "साँच्चै? यो त राम्रो खबर भयो।"
+   ]
+  },
+  {
+   "role": "user",
+   "content": "उसको बिहे गर्ने कुरा छ रे नि"
+  },
+  {
+   "role": "assistant",
+   "content": "ए, त्यो त राम्रो भयो। उसलाई राम्रो केटी मिलोस् है।",
+   "means": "There is talk of him getting married.",
+   "en": "Oh, that is lovely. I hope he finds a good match.",
+   "faults": [],
+   "others": [
+    "ओहो, कति राम्रो कुरा। उसलाई राम्रो मान भेटियोस्।",
+    "ओहो, कति राम्रो कुरा। उनी राम्रो जीवनसाथी खोजून् भने।"
+   ]
+  },
+  {
+   "role": "user",
+   "content": "तपाईंको बिहे कति वर्षमा भएको हो?"
+  },
+  {
+   "role": "assistant",
+   "content": "मलाई अहिले ठ्याक्कै उमेर याद छैन।",
+   "means": "How many years old were you when you got married?",
+   "en": "I don't remember the exact age now.",
+   "faults": [],
+   "others": [
+    "मलाई त सही उमेर याद छैन अहिले।",
+    "मलाई ठ्याक्कै उमेर याद छैन अहिले।"
+   ]
+  },
+  {
+   "role": "user",
+   "content": "हाहा, अनि डर लागेन?"
+  },
+  {
+   "role": "assistant",
+   "content": "के डराएको? फालतू कुरा नगर।",
+   "means": "Haha, and you weren't scared?",
+   "en": "Scared of what? Don't talk silly things.",
+   "faults": [
+    "no such word: फालतू"
+   ],
+   "others": [
+    "के डराएको? बेढङ्गा कुरा नगर।"
+   ]
+  },
+  {
+   "role": "user",
+   "content": "म त बिहेको दिन रोएको रोयै थिएँ"
+  },
+  {
+   "role": "assistant",
+   "content": "ओहो, रोएको थियौ? धेरै भावुक भएको होला।",
+   "means": "I was crying on my wedding day.",
+   "en": "Oh, you were crying? You must have been so emotional.",
+   "faults": [
+    "bookish: भावुक"
+   ],
+   "others": [
+    "ओहो, तिमी रोएको थियौ? धेरै भावुक भएको रहेछ।",
+    "ओहो, तैँ रोएको? धेरै भावुक भएको रहेछ।"
+   ]
+  },
+  {
+   "role": "user",
+   "content": "ल म हात धोएर आउँछु, अनि सँगै खाऔँ"
+  },
+  {
+   "role": "assistant",
+   "content": "छिटो आऊ, दाल चिसो भयो।",
+   "means": "Okay, I'll wash my hands and come, let's eat together.",
+   "en": "Come quickly, the dal is getting cold.",
+   "faults": [],
+   "others": []
+  }
+ ]
+}

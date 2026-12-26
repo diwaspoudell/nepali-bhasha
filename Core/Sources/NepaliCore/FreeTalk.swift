@@ -23,7 +23,9 @@ public struct Record: Codable, Sendable, Equatable {
 /// A talk that nobody wrote beforehand. The person answers what was just said, remembers the talk and follows it anywhere.
 @MainActor public final class FreeTalk {
     public struct Reply: Sendable, Equatable { public var line: Line, faults: [Fault] }
-    public let place: Place, level: String
+    public let place: Place
+    /// Empty, or "beginner": then they keep to short, easy sentences.
+    public var level: String
     public private(set) var turns: [TalkTurn] = [], records: [Record] = []
     private let mind: any Mind, rules: TalkRules
     /// How long a reply may take before no further way of saying it is tried.
