@@ -14,13 +14,13 @@ Nor is what a free talk is made from (`talk.json`, `words.txt`): it stands in `d
 | --- | ---: |
 | course list (`course.json`) | 4959 |
 | earlier lessons (`content.json`, `things.json`, `answers.json`) | 3276 |
-| neither | 1224 |
+| neither | 1226 |
 
 Course and earlier include a line with the learner's own word for a
 relative in the place the list gives for it. Spaces, commas and the full stop
 don't make a line different; everything else does.
 
-## Neither list: 335 lines
+## Neither list: 337 lines
 
 Every line that stands in neither list, once, with everywhere it stands.
 "Seen or heard" is by where it stands: a screen, the app or the course code
@@ -121,6 +121,7 @@ word) can stand here and still be the one people hear.
 | गर्न | neither | `Core/Sources/NepaliCore/Resources/pieces.txt:127` |
 | गर्ने | neither | `Core/Sources/NepaliCore/Resources/pieces.txt:153` |
 | गा | neither | `Core/Sources/NepaliCore/Resources/pieces.txt:151` |
+| गिटार? मलाई बजाएर सुनाउनु है! | seen | `App/Services/Autopilot.swift:108` |
 | घरमा | neither | `Core/Tests/NepaliCoreTests/Fixtures/scenes.json:1` |
 | ङ | neither | `Core/Sources/NepaliCore/Resources/pieces.txt:225` |
 | चार सय पचास। | heard | `Core/Sources/NepaliCore/Resources/voices.json:1`<br>`Core/Sources/NepaliCore/Resources/voices.json:1`<br>`Core/Sources/NepaliCore/Resources/voices.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/scenes.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/scenes.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/scenes.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/scenes.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/scenes.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/scenes.json:1`<br>`design/mockup/voice.js:1`<br>`design/mockup/voice.js:1`<br>`design/mockup/voice.js:1` |
@@ -229,6 +230,7 @@ word) can stand here and still be the one people hear.
 | भएको | neither | `Core/Sources/NepaliCore/Resources/pieces.txt:109` |
 | भने | neither | `Core/Sources/NepaliCore/Resources/pieces.txt:156` |
 | भोलि म एउटा गितार किन्न जाँदै छु | seen | `App/Services/Autopilot.swift:49` |
+| भोलि म गितार किन्न जान्छु | seen | `App/Services/Autopilot.swift:108` |
 | म आइपुगेँ | seen | `App/Services/Autopilot.swift:39` |
 | म ठिकै छु, हजुरलाई नि | neither | `Core/Tests/NepaliCoreTests/PlaythroughTests.swift:73` |
 | मलाई नेपाली राम्ररी आउँछ। | heard | `Core/Sources/NepaliCore/Resources/voices.json:1`<br>`Core/Sources/NepaliCore/Resources/voices.json:1`<br>`design/mockup/voice.js:1`<br>`design/mockup/voice.js:1` |

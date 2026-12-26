@@ -27,7 +27,7 @@ struct Root: View {
             case .questions: Questions { chooser.think(store.family); home() }.transition(.comes)
             case .home(let o): Home(offers: o, play: { play($0) }, talk: { Supplies.shared.state == .ready ? talk() : show(.ready) }, you: { show(.you) }).transition(.comes)
             case .you: You(again: { play(nil) }, done: { chooser.think(store.family); home() }).transition(.comes)
-            case .page(let p): if p == "understood" { Understood() } else if p == "heard" { Heard().foregroundStyle(Color.cream) } else { NavigationStack { Trial() } }
+            case .page(let p): if p == "understood" { Understood() } else if p == "heard" { Heard().foregroundStyle(Color.cream) } else if p == "remembered" { Memories().foregroundStyle(Color.cream) } else if p == "quick" { Quick().foregroundStyle(Color.cream) } else { NavigationStack { Trial() } }
             }
         }
         .onChange(of: store.family.standing.speed) { if case .home = screen { home() } }
@@ -53,6 +53,7 @@ struct Root: View {
     private func go(_ to: String) {
         switch to { case "home": home(); case "visit": play(nil); case "you": show(.you); case "questions": show(.questions); case "noticed": show(.noticed); case "ready": show(.ready)
         #if DEBUG
+        case "who": show(.who(TalkRules.shared.places[1]))
         case "talk": if let t = Autopilot.talk() { show(.talk(t)); t.start() }
         #endif
         default: if let s = Situations.shared[to] { play(s) } else { show(.page(to)) } }

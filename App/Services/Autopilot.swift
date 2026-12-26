@@ -102,6 +102,13 @@ import SwiftUI
             go("noticed"); await rest(1.5); await photo("noticed"); go("home"); await rest(1.6); await photo("home")
         }
         go("ready"); await rest(1.4); await photo("ready"); go("you"); await rest(1.6); await photo("you"); go("understood"); await rest(1.6); await photo("understood"); go("heard"); await rest(1.6); await photo("heard")
+        // Two free talks that were never held, so that there's something to show.
+        let kept = { (b: Bool, t: String) in #"{"byLearner":\#(b),"english":"\#(t)","day":"2026-12-26"}"# }
+        let home = #"{"members":{"aama":{"kept":[\#(kept(true, "Bought a guitar, it was a bit expensive.")),\#(kept(false, "The milk boiled over while I was on the phone."))],"days":{},"talks":1}},"family":[],"bonds":{},"calls":{},"owed":[]}"#
+        let turn = { (ms: Int) in #"{"heard":"भोलि म गितार किन्न जान्छु","means":"I'm going to buy a guitar","plan":"A guitar? Play for me!","reply":"गिटार? मलाई बजाएर सुनाउनु है!","ms":\#(ms + 900),"tries":1,"check":[],"signs":[],"first":\#(ms),"sound":\#(ms + 200),"pause":700}"# }
+        if let h = try? JSONDecoder().decode(Household.self, from: Data(home.utf8)) { Remembered.home = h }
+        Kept.put(Data(#"[{"app":"0","model":"m","prompt":"p","person":"aama","goal":"g","level":"","turns":[\#(turn(1300)),\#(turn(2100))],"sent":false}]"#.utf8))
+        for x in ["who", "remembered", "quick"] { go(x); await rest(1.4); await photo(x) }
         times["finished"] = 1; try? Data().write(to: folder.appending(path: "finished"))
     }
     /// The app's own drawing of its window, for a Mac whose simulator can't be photographed from outside.
@@ -113,7 +120,7 @@ import SwiftUI
     private static var folder: URL { URL(filePath: env["SHOTS"] ?? NSTemporaryDirectory(), directoryHint: .isDirectory) }
     private static func photo(_ s: String) async {
         times[s, default: 0] += 1 // each kind of screen a few times is enough
-        guard env["SHOTS"] != nil, times[s]! < 3, number < Int(env["MOST"] ?? "40")! || ["noticed", "home", "you", "understood", "heard", "questions", "ready"].contains(s) else { return }
+        guard env["SHOTS"] != nil, times[s]! < 3, number < Int(env["MOST"] ?? "40")! || ["noticed", "home", "you", "understood", "heard", "questions", "ready", "who", "remembered", "quick"].contains(s) else { return }
         number += 1; let n = "\(String(format: "%02d", number))-\(s)", f = folder.appending(path: "want-\(n)"); try? mine()?.write(to: folder.appending(path: "mine-\(n).jpg")); try? Data().write(to: f)
         for _ in 0..<600 where FileManager.default.fileExists(atPath: f.path) { await rest(0.1) }
     }

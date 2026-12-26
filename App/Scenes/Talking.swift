@@ -204,6 +204,9 @@ struct TalkingView: View {
 enum Kept {
     struct Talk: Codable { var app: String, model: String, prompt: String, person: String, goal: String, level: String, turns: [Record], sent: Bool }
     private static let file = URL.applicationSupportDirectory.appending(path: "talks.json")
+    #if DEBUG
+    static func put(_ d: Data) { try? d.write(to: file) }
+    #endif
     static var all: [Talk] { (try? Data(contentsOf: file)).flatMap { try? JSONDecoder().decode([Talk].self, from: $0) } ?? [] }
     @MainActor static func add(_ t: FreeTalk) {
         let app = Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String ?? ""
