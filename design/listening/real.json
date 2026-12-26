@@ -1,0 +1,509 @@
+{
+ "made": "2026-12-26 22:56 UTC",
+ "model_sha256": "d0ebb2298f49af137296169a9b2e7511e0aae62a780649a941ec7e10d2071513",
+ "limits": {
+  "wanted": 2.5,
+  "others": 1.75
+ },
+ "collections": {
+  "fleurs": {
+   "label": "FLEURS, Nepali test",
+   "licence": "CC BY 4.0",
+   "model_seen": "can't tell",
+   "recordings": 120,
+   "speakers_labelled": 0
+  },
+  "slr54": {
+   "label": "OpenSLR SLR54, one zip of sixteen",
+   "licence": "Attribution-ShareAlike 4.0 International",
+   "model_seen": "can't tell",
+   "recordings": 615,
+   "speakers_labelled": 352
+  },
+  "slr43": {
+   "label": "OpenSLR SLR43",
+   "licence": "Attribution-ShareAlike 4.0 (CC BY-SA 4.0)",
+   "model_seen": "can't tell",
+   "recordings": 107,
+   "speakers_labelled": 18
+  }
+ },
+ "counts": {
+  "fleurs / behind / nearly": {
+   "passed": 115,
+   "of": 120,
+   "nothing": 5
+  },
+  "fleurs / behind / nearly (one word)": {
+   "passed": 50,
+   "of": 52,
+   "nothing": 2
+  },
+  "fleurs / behind / nearly (verb ending)": {
+   "passed": 65,
+   "of": 68,
+   "nothing": 3
+  },
+  "fleurs / behind / right": {
+   "right": 115,
+   "of": 120,
+   "nothing": 5
+  },
+  "fleurs / behind / scene": {
+   "nothing": 120,
+   "of": 120
+  },
+  "fleurs / behind / wrong": {
+   "nothing": 120,
+   "of": 120
+  },
+  "fleurs / quiet / nearly": {
+   "passed": 120,
+   "of": 120
+  },
+  "fleurs / quiet / nearly (one word)": {
+   "passed": 52,
+   "of": 52
+  },
+  "fleurs / quiet / nearly (verb ending)": {
+   "passed": 68,
+   "of": 68
+  },
+  "fleurs / quiet / right": {
+   "right": 120,
+   "of": 120
+  },
+  "fleurs / quiet / scene": {
+   "nothing": 120,
+   "of": 120
+  },
+  "fleurs / quiet / wrong": {
+   "nothing": 120,
+   "of": 120
+  },
+  "fleurs / male / behind / nearly": {
+   "passed": 115,
+   "of": 120,
+   "nothing": 5
+  },
+  "fleurs / male / behind / right": {
+   "right": 115,
+   "of": 120,
+   "nothing": 5
+  },
+  "fleurs / male / behind / scene": {
+   "nothing": 120,
+   "of": 120
+  },
+  "fleurs / male / behind / wrong": {
+   "nothing": 120,
+   "of": 120
+  },
+  "fleurs / male / quiet / nearly": {
+   "passed": 120,
+   "of": 120
+  },
+  "fleurs / male / quiet / right": {
+   "right": 120,
+   "of": 120
+  },
+  "fleurs / male / quiet / scene": {
+   "nothing": 120,
+   "of": 120
+  },
+  "fleurs / male / quiet / wrong": {
+   "nothing": 120,
+   "of": 120
+  },
+  "fleurs / more words / behind / nearly": {
+   "passed": 115,
+   "of": 120,
+   "nothing": 5
+  },
+  "fleurs / more words / behind / right": {
+   "right": 115,
+   "of": 120,
+   "nothing": 5
+  },
+  "fleurs / more words / behind / scene": {
+   "nothing": 120,
+   "of": 120
+  },
+  "fleurs / more words / behind / wrong": {
+   "nothing": 120,
+   "of": 120
+  },
+  "fleurs / more words / quiet / nearly": {
+   "passed": 120,
+   "of": 120
+  },
+  "fleurs / more words / quiet / right": {
+   "right": 120,
+   "of": 120
+  },
+  "fleurs / more words / quiet / scene": {
+   "nothing": 120,
+   "of": 120
+  },
+  "fleurs / more words / quiet / wrong": {
+   "nothing": 120,
+   "of": 120
+  },
+  "slr43 / behind / nearly": {
+   "passed": 99,
+   "of": 107,
+   "nothing": 8
+  },
+  "slr43 / behind / nearly (one word)": {
+   "passed": 34,
+   "of": 42,
+   "nothing": 8
+  },
+  "slr43 / behind / nearly (verb ending)": {
+   "passed": 65,
+   "of": 65
+  },
+  "slr43 / behind / right": {
+   "right": 105,
+   "of": 107,
+   "nothing": 2
+  },
+  "slr43 / behind / scene": {
+   "nothing": 107,
+   "of": 107
+  },
+  "slr43 / behind / wrong": {
+   "nothing": 107,
+   "of": 107
+  },
+  "slr43 / quiet / nearly": {
+   "passed": 99,
+   "of": 107,
+   "nothing": 8
+  },
+  "slr43 / quiet / nearly (one word)": {
+   "passed": 34,
+   "of": 42,
+   "nothing": 8
+  },
+  "slr43 / quiet / nearly (verb ending)": {
+   "passed": 65,
+   "of": 65
+  },
+  "slr43 / quiet / right": {
+   "right": 105,
+   "of": 107,
+   "nothing": 2
+  },
+  "slr43 / quiet / scene": {
+   "nothing": 107,
+   "of": 107
+  },
+  "slr43 / quiet / wrong": {
+   "nothing": 107,
+   "of": 107
+  },
+  "slr43 / 2-3 words / behind / nearly": {
+   "passed": 1,
+   "of": 4,
+   "nothing": 3
+  },
+  "slr43 / 2-3 words / behind / right": {
+   "right": 4,
+   "of": 4
+  },
+  "slr43 / 2-3 words / behind / scene": {
+   "nothing": 4,
+   "of": 4
+  },
+  "slr43 / 2-3 words / behind / wrong": {
+   "nothing": 4,
+   "of": 4
+  },
+  "slr43 / 2-3 words / quiet / nearly": {
+   "passed": 1,
+   "of": 4,
+   "nothing": 3
+  },
+  "slr43 / 2-3 words / quiet / right": {
+   "right": 4,
+   "of": 4
+  },
+  "slr43 / 2-3 words / quiet / scene": {
+   "nothing": 4,
+   "of": 4
+  },
+  "slr43 / 2-3 words / quiet / wrong": {
+   "nothing": 4,
+   "of": 4
+  },
+  "slr43 / female / behind / nearly": {
+   "passed": 99,
+   "of": 107,
+   "nothing": 8
+  },
+  "slr43 / female / behind / right": {
+   "right": 105,
+   "of": 107,
+   "nothing": 2
+  },
+  "slr43 / female / behind / scene": {
+   "nothing": 107,
+   "of": 107
+  },
+  "slr43 / female / behind / wrong": {
+   "nothing": 107,
+   "of": 107
+  },
+  "slr43 / female / quiet / nearly": {
+   "passed": 99,
+   "of": 107,
+   "nothing": 8
+  },
+  "slr43 / female / quiet / right": {
+   "right": 105,
+   "of": 107,
+   "nothing": 2
+  },
+  "slr43 / female / quiet / scene": {
+   "nothing": 107,
+   "of": 107
+  },
+  "slr43 / female / quiet / wrong": {
+   "nothing": 107,
+   "of": 107
+  },
+  "slr43 / more words / behind / nearly": {
+   "passed": 98,
+   "of": 103,
+   "nothing": 5
+  },
+  "slr43 / more words / behind / right": {
+   "right": 101,
+   "of": 103,
+   "nothing": 2
+  },
+  "slr43 / more words / behind / scene": {
+   "nothing": 103,
+   "of": 103
+  },
+  "slr43 / more words / behind / wrong": {
+   "nothing": 103,
+   "of": 103
+  },
+  "slr43 / more words / quiet / nearly": {
+   "passed": 98,
+   "of": 103,
+   "nothing": 5
+  },
+  "slr43 / more words / quiet / right": {
+   "right": 101,
+   "of": 103,
+   "nothing": 2
+  },
+  "slr43 / more words / quiet / scene": {
+   "nothing": 103,
+   "of": 103
+  },
+  "slr43 / more words / quiet / wrong": {
+   "nothing": 103,
+   "of": 103
+  },
+  "slr54 / behind / nearly": {
+   "passed": 311,
+   "of": 615,
+   "nothing": 304
+  },
+  "slr54 / behind / nearly (one word)": {
+   "nothing": 295,
+   "of": 499,
+   "passed": 204
+  },
+  "slr54 / behind / nearly (verb ending)": {
+   "passed": 107,
+   "of": 116,
+   "nothing": 9
+  },
+  "slr54 / behind / right": {
+   "right": 586,
+   "of": 615,
+   "nothing": 29
+  },
+  "slr54 / behind / scene": {
+   "nothing": 615,
+   "of": 615
+  },
+  "slr54 / behind / wrong": {
+   "nothing": 615,
+   "of": 615
+  },
+  "slr54 / quiet / nearly": {
+   "passed": 283,
+   "of": 615,
+   "nothing": 332
+  },
+  "slr54 / quiet / nearly (one word)": {
+   "nothing": 326,
+   "of": 499,
+   "passed": 173
+  },
+  "slr54 / quiet / nearly (verb ending)": {
+   "passed": 110,
+   "of": 116,
+   "nothing": 6
+  },
+  "slr54 / quiet / right": {
+   "right": 615,
+   "of": 615
+  },
+  "slr54 / quiet / scene": {
+   "nothing": 615,
+   "of": 615
+  },
+  "slr54 / quiet / wrong": {
+   "nothing": 615,
+   "of": 615
+  },
+  "slr54 / 1 word / behind / nearly": {
+   "nothing": 14,
+   "of": 15,
+   "passed": 1
+  },
+  "slr54 / 1 word / behind / right": {
+   "nothing": 4,
+   "of": 15,
+   "right": 11
+  },
+  "slr54 / 1 word / behind / scene": {
+   "nothing": 15,
+   "of": 15
+  },
+  "slr54 / 1 word / behind / wrong": {
+   "nothing": 15,
+   "of": 15
+  },
+  "slr54 / 1 word / quiet / nearly": {
+   "nothing": 14,
+   "of": 15,
+   "passed": 1
+  },
+  "slr54 / 1 word / quiet / right": {
+   "right": 15,
+   "of": 15
+  },
+  "slr54 / 1 word / quiet / scene": {
+   "nothing": 15,
+   "of": 15
+  },
+  "slr54 / 1 word / quiet / wrong": {
+   "nothing": 15,
+   "of": 15
+  },
+  "slr54 / 2-3 words / behind / nearly": {
+   "nothing": 258,
+   "of": 400,
+   "passed": 142
+  },
+  "slr54 / 2-3 words / behind / right": {
+   "right": 378,
+   "of": 400,
+   "nothing": 22
+  },
+  "slr54 / 2-3 words / behind / scene": {
+   "nothing": 400,
+   "of": 400
+  },
+  "slr54 / 2-3 words / behind / wrong": {
+   "nothing": 400,
+   "of": 400
+  },
+  "slr54 / 2-3 words / quiet / nearly": {
+   "nothing": 280,
+   "of": 400,
+   "passed": 120
+  },
+  "slr54 / 2-3 words / quiet / right": {
+   "right": 400,
+   "of": 400
+  },
+  "slr54 / 2-3 words / quiet / scene": {
+   "nothing": 400,
+   "of": 400
+  },
+  "slr54 / 2-3 words / quiet / wrong": {
+   "nothing": 400,
+   "of": 400
+  },
+  "slr54 / more words / behind / nearly": {
+   "passed": 168,
+   "of": 200,
+   "nothing": 32
+  },
+  "slr54 / more words / behind / right": {
+   "right": 197,
+   "of": 200,
+   "nothing": 3
+  },
+  "slr54 / more words / behind / scene": {
+   "nothing": 200,
+   "of": 200
+  },
+  "slr54 / more words / behind / wrong": {
+   "nothing": 200,
+   "of": 200
+  },
+  "slr54 / more words / quiet / nearly": {
+   "passed": 162,
+   "of": 200,
+   "nothing": 38
+  },
+  "slr54 / more words / quiet / right": {
+   "right": 200,
+   "of": 200
+  },
+  "slr54 / more words / quiet / scene": {
+   "nothing": 200,
+   "of": 200
+  },
+  "slr54 / more words / quiet / wrong": {
+   "nothing": 200,
+   "of": 200
+  },
+  "slr54 / unknown / behind / nearly": {
+   "passed": 311,
+   "of": 615,
+   "nothing": 304
+  },
+  "slr54 / unknown / behind / right": {
+   "right": 586,
+   "of": 615,
+   "nothing": 29
+  },
+  "slr54 / unknown / behind / scene": {
+   "nothing": 615,
+   "of": 615
+  },
+  "slr54 / unknown / behind / wrong": {
+   "nothing": 615,
+   "of": 615
+  },
+  "slr54 / unknown / quiet / nearly": {
+   "passed": 283,
+   "of": 615,
+   "nothing": 332
+  },
+  "slr54 / unknown / quiet / right": {
+   "right": 615,
+   "of": 615
+  },
+  "slr54 / unknown / quiet / scene": {
+   "nothing": 615,
+   "of": 615
+  },
+  "slr54 / unknown / quiet / wrong": {
+   "nothing": 615,
+   "of": 615
+  }
+ },
+ "wrong_lines_that_passed": []
+}
