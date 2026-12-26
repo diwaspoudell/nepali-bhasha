@@ -32,7 +32,7 @@ def who_is(who):
     p = free.PEOPLE[who]; return f'{p["who"]} You are {p["how"]}. {" ".join(p["always"])} These days: {" ".join(p["wants"])}'
 
 
-DAY = "\n\nIt's {when}. Write three small, ordinary things of your day today, in simple English, one a line, at most ten words each, each starting with \"You\". What you did, saw, or are busy with. They have to fit everything above, the time of day and the season in Kathmandu. No big news, nobody ill, nothing about the person you talk to.{old}"
+DAY = "\n\nIt's {when}. Write three small, ordinary things of your day today, in simple English, one a line, at most eight words each, each starting with \"You\". What you did, saw, or are busy with. They have to fit everything above, the time of day and the season in Kathmandu. No big news, nobody ill, nothing about the person you talk to.{old}"
 
 
 def day(home, who, now, port=0):
@@ -55,7 +55,7 @@ def mind(home, who, now, talk, aim="", port=0):
             "kept": [f'{"They told you" if k["by"] == "them" else "You told them"} ({ago(k["day"], now)}): {k["en"]}' for k in near + kept[-6:]], "heard": [f'{NAME[f["from"]]} told you ({ago(f["day"], now)}): {f["en"]}' for f in heard if fresh(f["en"])], "aim": aim}
 
 
-REMEMBER = "\n\nBelow is a talk you just had. Which few things would you still know next week? Write at most five lines in simple English, at most twelve words each, only what was really said:\n\"They: ...\" for what they told you about their own life.\n\"I: ...\" for what you told them about yourself or promised.\nNo greetings, no food offered, no feelings about the talk."
+REMEMBER = "\n\nBelow is a talk you just had. Which few things would you still know next week? Write at most five lines in simple English, at most twelve words each, only what was really said:\n\"They: ...\" for what they told you about their own life.\n\"I: ...\" for what you told them about yourself or promised.\nWrite \"they\" for the person, never he or she. Say when, if it was about a day. No greetings, no food offered, no feelings about the talk."
 PASS = "You are {me} in a Nepali family. Which of these things, that {them} told you, would you naturally mention to {other} at home? Not what they asked you to keep to yourself, and not what's private or embarrassing. Answer with the numbers only, or \"none\"."
 
 

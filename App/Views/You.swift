@@ -6,7 +6,7 @@ struct You: View {
     let again: () -> Void, done: () -> Void
     @Environment(Store.self) private var store
     @State private var sheet: Sheet?
-    private enum Sheet: Identifiable, Hashable { case kin(String), wants, understood, lens, film, heard, licences; var id: Self { self } }
+    private enum Sheet: Identifiable, Hashable { case kin(String), wants, understood, lens, film, heard, remembered, licences; var id: Self { self } }
     private let c = Situations.shared, course = Course.shared
     private var f: Family { store.family }
 
@@ -30,6 +30,7 @@ struct You: View {
                     link("Name things around you", "A Nepali word, and the camera to find the thing") { sheet = .lens }
                     link("Film yourself", "Introduce yourself, and watch the first time beside the newest") { sheet = .film }
                     link("What I heard", "Your last answers, the way I wrote them down") { sheet = .heard }
+                    if !Remembered.home.isEmpty { link("What they remember", "From your free talks. You can make them forget") { sheet = .remembered } }
                     link("Licences", "Who made the listening, the model and the voices") { sheet = .licences }
                 }
                 Text("Your voice and your answers stay on this iPhone. The voices and the people are computer-made, and nobody who grew up with Nepali has checked the lines yet.").font(.footnote).opacity(0.85)
@@ -45,6 +46,7 @@ struct You: View {
             case .lens: framed { Lens() }
             case .film: framed { Rehearse() }
             case .heard: framed { Heard() }
+            case .remembered: framed { Memories() }
             case .licences: NavigationStack { Licences().toolbar { ToolbarItem(placement: .confirmationAction) { Button("Done") { sheet = nil } } } }.preferredColorScheme(.dark)
             }
         }
@@ -98,5 +100,31 @@ struct Licences: View {
     var body: some View {
         ScrollView { Text(Self.text).font(.footnote).textSelection(.enabled).frame(maxWidth: .infinity, alignment: .leading).padding(20) }
             .background(Color("Night")).navigationTitle("Licences").navigationBarTitleDisplayMode(.inline)
+    }
+}
+
+/// What each of them remembers of the free talks, word for word as they keep it, and the way to wipe it.
+struct Memories: View {
+    @State private var home = Remembered.home
+    @State private var asks: String?
+    private let names = ["aama": "Aama", "buwa": "Buwa"]
+    var body: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 26) {
+                Text("What they remember").font(.largeTitle.weight(.bold)).accessibilityAddTraits(.isHeader)
+                Text("They keep this between your free talks, on this iPhone. Each of them knows only what you told them, or what the other one passed on.").opacity(0.9).fixedSize(horizontal: false, vertical: true)
+                ForEach(names.keys.sorted(), id: \.self) { who in
+                    if let m = home.members[who], !m.kept.isEmpty {
+                        VStack(alignment: .leading, spacing: 12) {
+                            Text(names[who]!).font(.title2.weight(.bold)).accessibilityAddTraits(.isHeader)
+                            ForEach(Array(m.kept.reversed().enumerated()), id: \.offset) { _, k in VStack(alignment: .leading, spacing: 2) { Text(k.byLearner ? "You said" : "They said").font(.footnote).opacity(0.8); Text(k.english).fixedSize(horizontal: false, vertical: true) }.accessibilityElement(children: .combine) }
+                            Button("Make \(names[who]!) forget") { asks = who }.font(.body.weight(.semibold)).frame(minHeight: 44)
+                        }
+                    }
+                }
+                if home.isEmpty { Text("Nothing yet.") }
+            }.padding(.horizontal, 22).padding(.bottom, 30).frame(maxWidth: .infinity, alignment: .leading)
+        }
+        .confirmationDialog("They'll start over with you, as if you had just met.", isPresented: Binding { asks != nil } set: { if !$0 { asks = nil } }, titleVisibility: .visible) { Button("Forget", role: .destructive) { if let asks { home.forget(asks); Remembered.home = home } } }
     }
 }

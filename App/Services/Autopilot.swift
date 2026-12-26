@@ -25,9 +25,12 @@ import SwiftUI
     }
     /// A free talk without the model, so that its screens can be looked at: what it would say is written here.
     private actor Written: Mind {
-        private var n = 0
-        private let all = ["They mean: I'm home\nI answer: You look tired. Sit down for a bit.", "थाकेको देखिन्छौ। एकछिन बस न।", "", "", "They mean: what did you do today\nI answer: I watered the plants on the roof. The tomatoes are ripe already.", "छतमा बिरुवामा पानी हालेँ। गोलभेँडा पाकिसकेछ।", "", ""]
-        func write(_ r: Request, seed: Int) async throws -> String { defer { n += 1 }; try await Task.sleep(for: .milliseconds(150)); return r.most == 3 ? "A" : all[n % all.count] }
+        private var n = -1
+        private let all = [("nothing yet", "The wind was cold on the roof today.", "आज छतमा चिसो हावा थियो।"), ("I'm home", "You look tired. Sit down for a bit.", "थाकेको देखिन्छौ। एकछिन बस न।"), ("what did you do today", "I watered the plants. The tomatoes are ripe already.", "बिरुवामा पानी हालेँ। गोलभेँडा पाकिसकेछ।")]
+        func write(_ r: Request, seed: Int) async throws -> String {
+            try await Task.sleep(for: .milliseconds(150))
+            switch r.most { case 3: return "A"; case 80: n += 1; return "They mean: \(all[n % 3].0)\nI answer: \(all[n % 3].1)"; case 90: return "You watered the plants."; case 70: return all[max(0, n) % 3].2; default: return "" }
+        }
     }
     static func talk() -> Talking? {
         guard kind != nil else { return nil }
