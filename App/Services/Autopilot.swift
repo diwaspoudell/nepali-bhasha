@@ -2,7 +2,7 @@ import NepaliCore
 import SwiftUI
 
 #if DEBUG
-/// Plays the app by itself so that every screen can be photographed. BOT is who's playing: quick, some (help first), slow (hardly follows), muted, or silent.
+/// Plays the app by itself so that every screen can be photographed. BOT is who's playing: quick, some (help first), slow (hardly follows), muted, silent, or fluent (answers in other words).
 /// SCENE is where it starts: visit, pages, or a scene's name. SHOTS is a folder on the Mac: it asks for a picture by writing a file there, and waits until it's gone.
 @MainActor enum Autopilot {
     private static let env = ProcessInfo.processInfo.environment
@@ -20,14 +20,15 @@ import SwiftUI
     }
     private static func answers(_ m: Moment, _ tries: Int) -> Caught {
         let right = Caught.line(m.names[m.wanted[0]]!, isBuilt: false)
-        return switch kind { case "quick": right; case "silent": .nothing; case "slow": m.tip != nil ? (tries % 2 == 0 ? right : .unclear) : plays == 1 && m.names[m.wanted[0]] != "namaste" ? .out : tries < 2 ? .other : right; default: m.tip != nil || tries > 1 ? right : .out }
+        if kind == "fluent" { return Meaning.shared.kinds[m.turn]?.last.map { .meant($0, said: "their own words") } ?? right } // whatever kind of answer the course doesn't teach there
+        return switch kind { case "quick": right; case "silent": .nothing; case "slow": m.tip != nil ? (tries % 2 == 0 ? right : .unplaced(said: "other words")) : plays == 1 && m.names[m.wanted[0]] != "namaste" ? .out : tries < 2 ? .other : right; default: m.tip != nil || tries > 1 ? right : .out }
     }
     static func play(_ p: Playing) {
         guard let kind else { return }
         p.isFast = env["LIVE"] == nil; plays += 1; let me = plays; var tries: [String: Int] = [:]
         if kind == "muted", !p.isMuted, me > 1 { p.quiet(true) }
         p.stand = { m in
-            await rest(0.3); await photo("\(me)-listening-\(m.names[m.wanted[0]]!)"); tries[m.wanted[0], default: 0] += 1; await rest(0.1); return answers(m, tries[m.wanted[0]]!)
+            await rest(0.3); await photo("\(me)-listening-\(m.names[m.wanted[0]]!)"); tries[m.wanted[0], default: 0] += 1; await rest(0.1); let a = answers(m, tries[m.wanted[0]]!); Lately.shared.add(a, to: m, seconds: 2.4, loudest: 0.08); return a
         }
         Task {
             var last = ""; let began = Date.now
@@ -68,7 +69,7 @@ import SwiftUI
             store.family { f in for (l, w) in [("namaste", Happened.alone), ("fine", .alone), ("ate", .helped), ("busy", .meant), ("tasty", .built)] { f.standing.note(l, w, in: "first") }; f.standing.finish("first", isFirst: true); f.standing.note("namaste", .alone, in: "shop"); f.standing.finish("tea"); f.hasVisited = true; f.kin["mother"] = Relation(who: "grandmother", word: "bajai"); f.change { $0.pick("grandmother", in: .people); $0.pick("food and cooking", in: .wants) } }
             go("noticed"); await rest(1.5); await photo("noticed"); go("home"); await rest(1.6); await photo("home")
         }
-        go("you"); await rest(1.6); await photo("you"); go("understood"); await rest(1.6); await photo("understood")
+        go("you"); await rest(1.6); await photo("you"); go("understood"); await rest(1.6); await photo("understood"); go("heard"); await rest(1.6); await photo("heard")
         times["finished"] = 1; try? Data().write(to: folder.appending(path: "finished"))
     }
     /// The app's own drawing of its window, for a Mac whose simulator can't be photographed from outside.
@@ -80,7 +81,7 @@ import SwiftUI
     private static var folder: URL { URL(filePath: env["SHOTS"] ?? NSTemporaryDirectory(), directoryHint: .isDirectory) }
     private static func photo(_ s: String) async {
         times[s, default: 0] += 1 // each kind of screen a few times is enough
-        guard env["SHOTS"] != nil, times[s]! < 3, number < Int(env["MOST"] ?? "40")! || ["noticed", "home", "you", "understood", "questions"].contains(s) else { return }
+        guard env["SHOTS"] != nil, times[s]! < 3, number < Int(env["MOST"] ?? "40")! || ["noticed", "home", "you", "understood", "heard", "questions"].contains(s) else { return }
         number += 1; let n = "\(String(format: "%02d", number))-\(s)", f = folder.appending(path: "want-\(n)"); try? mine()?.write(to: folder.appending(path: "mine-\(n).jpg")); try? Data().write(to: f)
         for _ in 0..<600 where FileManager.default.fileExists(atPath: f.path) { await rest(0.1) }
     }

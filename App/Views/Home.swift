@@ -63,7 +63,7 @@ struct Noticed: View {
                 ScrollView {
                     VStack(alignment: .leading, spacing: 18) { Text(store.family.standing.headline()).font(.largeTitle.weight(.bold)).fixedSize(horizontal: false, vertical: true).accessibilityAddTraits(.isHeader); Abilities() }.frame(maxWidth: .infinity, alignment: .leading).padding(.top, 40)
                 }.scrollBounceBehavior(.basedOnSize).defaultScrollAnchor(.bottom, for: .alignment)
-                Text("I go by which line you said. I can't judge your accent.").font(.footnote).opacity(0.85).frame(maxWidth: .infinity, alignment: .leading).padding(.vertical, 12)
+                Text("When you talk, I go by what you meant, in whatever words. I can't judge your accent.").font(.footnote).opacity(0.85).frame(maxWidth: .infinity, alignment: .leading).padding(.vertical, 12)
                 Button("Go on", action: on).buttonStyle(BigButton())
             }.padding(.horizontal, 22).padding(.bottom, 12)
         }

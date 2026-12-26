@@ -6,14 +6,14 @@ struct You: View {
     let again: () -> Void, done: () -> Void
     @Environment(Store.self) private var store
     @State private var sheet: Sheet?
-    private enum Sheet: Identifiable, Hashable { case kin(String), wants, understood, lens, film, licences; var id: Self { self } }
+    private enum Sheet: Identifiable, Hashable { case kin(String), wants, understood, lens, film, heard, licences; var id: Self { self } }
     private let c = Situations.shared, course = Course.shared
     private var f: Family { store.family }
 
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 30) {
-                part("What you can do") { Abilities(); Text("I go by which line you said. I can't judge your accent.").font(.footnote).opacity(0.85).padding(.top, 14) }
+                part("What you can do") { Abilities(); Text("When you talk, I go by what you meant, in whatever words. I can't judge your accent.").font(.footnote).opacity(0.85).padding(.top, 14) }
                 part("How much is new each time") { Pace(); link("I know more than this", "Sit down with him again. What you answer on your own counts at once.", go: again).padding(.top, 8) }
                 if !said.isEmpty { part("What you say") { ForEach(said, id: \.0) { id, l in row(id, l) } } }
                 part("Your people") {
@@ -29,6 +29,7 @@ struct You: View {
                 part("Beside the scenes") {
                     link("Name things around you", "A Nepali word, and the camera to find the thing") { sheet = .lens }
                     link("Film yourself", "Introduce yourself, and watch the first time beside the newest") { sheet = .film }
+                    link("What I heard", "Your last answers, the way I wrote them down") { sheet = .heard }
                     link("Licences", "Who made the listening") { sheet = .licences }
                 }
                 Text("Your voice and your answers stay on this iPhone. The voices and the people are computer-made, and nobody who grew up with Nepali has checked the lines yet.").font(.footnote).opacity(0.85)
@@ -43,12 +44,13 @@ struct You: View {
             case .understood: Understood().preferredColorScheme(.dark)
             case .lens: framed { Lens() }
             case .film: framed { Rehearse() }
+            case .heard: framed { Heard() }
             case .licences: NavigationStack { Licences().toolbar { ToolbarItem(placement: .confirmationAction) { Button("Done") { sheet = nil } } } }.preferredColorScheme(.dark)
             }
         }
     }
     /// The lines they have said, the surest first.
-    private var said: [(String, Line)] { c.lines.filter { f.standing.at($0.key) > 1 }.sorted { (-f.standing.at($0.key), $0.key) < (-f.standing.at($1.key), $1.key) }.map { ($0.key, $0.value) } }
+    private var said: [(String, Line)] { c.lines.filter { f.standing.at($0.key) > 1 && !f.otherwise.contains($0.key) }.sorted { (-f.standing.at($0.key), $0.key) < (-f.standing.at($1.key), $1.key) }.map { ($0.key, $0.value) } }
     private func row(_ id: String, _ l: Line) -> some View {
         Button { Task { await Player.shared.say(l.ne) } } label: {
             HStack(spacing: 12) {
@@ -68,6 +70,25 @@ struct You: View {
     private func framed(@ViewBuilder _ inside: () -> some View) -> some View {
         VStack(alignment: .trailing, spacing: 0) { Button("Done") { sheet = nil }.font(.body.weight(.semibold)).frame(minWidth: 60, minHeight: 44).padding(.horizontal, 14); inside().frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top) }
             .foregroundStyle(Color.cream).background(Color("Night")).preferredColorScheme(.dark)
+    }
+}
+
+/// The last answers as the listening wrote them down. Its spelling is a machine's.
+struct Heard: View {
+    var body: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 0) {
+                Text("What I heard").font(.title2.weight(.bold)).padding(.bottom, 8).accessibilityAddTraits(.isHeader)
+                Text(Lately.shared.all.isEmpty ? "Nothing yet. Answer someone aloud, then look here." : "The newest first. The spelling is mine, not yours, and it's gone when you close the app.").font(.footnote).opacity(0.88).padding(.bottom, 14)
+                ForEach(Lately.shared.all) { a in
+                    VStack(alignment: .leading, spacing: 3) {
+                        Text(a.to).font(.footnote).opacity(0.88)
+                        if !a.said.isEmpty { Text(a.said).font(.nepali(22)).fixedSize(horizontal: false, vertical: true) }
+                        Text("\(a.note). \(a.seconds, format: .number.precision(.fractionLength(1))) seconds, loudness \(Int((a.loudest * 1000).rounded()))").font(.footnote).opacity(0.88)
+                    }.padding(.vertical, 12).frame(maxWidth: .infinity, alignment: .leading).overlay(alignment: .top) { Color.cream.opacity(0.22).frame(height: 0.5) }
+                }
+            }.padding(22)
+        }.accessibilityIdentifier("heard")
     }
 }
 

@@ -29,7 +29,7 @@
  "e": {"by":"an older man, an older woman, a child","in":["first","tea","paper","child"],"source":"course, lesson 3","spoken":null,"small":null,"checked":false},
  "okay": {"by":"an older man, an older woman","in":["first","paper","ill"],"source":"course, lesson 1","spoken":null,"small":null,"checked":false},
  "fine": {"by":"an older woman, an older man, a child","in":["tea","paper","child"],"source":"course, lesson 1","spoken":null,"small":null,"checked":false},
- "eat": {"by":"an older woman","in":["dinner"],"source":"course, lesson 2","spoken":null,"small":null,"checked":false},
+ "eat": {"by":"an older man, an older woman","in":["first","dinner","paper"],"source":"course, lesson 2","spoken":null,"small":null,"checked":false},
  "hot": {"by":"an older woman","in":["dinner"],"source":"course, lesson 7; course, the dinner visit","spoken":null,"small":null,"checked":false},
  "more": {"by":"an older woman","in":["dinner"],"source":"course, the dinner visit","spoken":null,"small":null,"checked":false},
  "little": {"by":"an older woman","in":["dinner"],"source":"course, the dinner visit","spoken":null,"small":null,"checked":false},
@@ -46,7 +46,9 @@
  "nice": {"by":"a shopkeeper","in":["shop"],"source":"course, lesson 6","spoken":null,"small":null,"checked":false},
  "piro": {"by":"a shopkeeper","in":["shop"],"source":"course, lesson 7","spoken":null,"small":null,"checked":false},
  "right": {"by":"a shopkeeper","in":["shop"],"source":"course, lesson 3; course, lesson 7","spoken":null,"small":null,"checked":false},
- "name": {"by":"a shopkeeper","in":["shop"],"source":"course, lesson 6","spoken":null,"small":null,"checked":false}
+ "name": {"by":"a shopkeeper","in":["shop"],"source":"course, lesson 6","spoken":null,"small":null,"checked":false},
+ "oh": {"by":"an older man, an older woman","in":["first","tea","paper"],"source":"course, lesson 9","spoken":null,"small":null,"checked":false},
+ "me": {"by":"an older man, an older woman","in":["first","paper"],"source":"course, lesson 2","spoken":null,"small":null,"checked":false}
 },
 "scenes": {
  "first": {"why":"Finds out where someone stands without a test","source":"design/scenes/README.md"},

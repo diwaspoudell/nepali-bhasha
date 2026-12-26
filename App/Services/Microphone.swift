@@ -2,7 +2,7 @@ import AVFoundation
 import NepaliCore
 import Observation
 
-/// Listens to one line and works out which it was. The sound never leaves the iPhone and isn't kept.
+/// Listens to one answer and works out what was meant. The sound never leaves the iPhone and isn't kept.
 @MainActor @Observable
 final class Microphone {
     enum State: Equatable { case idle, listening, thinking, off }
@@ -19,26 +19,31 @@ final class Microphone {
     @ObservationIgnored private var turn = 0
     @ObservationIgnored private var isStopped = false
     @ObservationIgnored private var hasSound = false
+    @ObservationIgnored private var loudest = 0.0
 
-    init(silence: Duration = .seconds(3), longest: Duration = .seconds(12), open: @escaping Opener = Microphone.iPhone) { self.silence = silence; self.longest = longest; opener = open }
+    init(silence: Duration = .seconds(3), longest: Duration = .seconds(23), open: @escaping Opener = Microphone.iPhone) { self.silence = silence; self.longest = longest; opener = open }
 
-    /// Which line was it? Nil when there is no microphone to use, or no listening model, so the line is put together instead.
+    /// What did they mean, in whatever words? Nil when there is no microphone to use, or no listening model, so the line is put together instead.
     func hear(_ m: Moment) async -> Caught? {
         guard state == .idle || state == .off else { return nil }
         guard await AVAudioApplication.requestRecordPermission() else { state = .off; return nil }
         guard await Listener.shared.wake() else { return nil }
+        let began = Date.now
         guard let sound = await listen() else { state = .idle; return nil }
+        let seconds = Date.now.timeIntervalSince(began), wasStopped = isStopped
         state = .thinking; defer { state = .idle }
-        return await Task.detached(priority: .userInitiated) { () -> Caught? in
-            guard Ear.shape(of: sound) != nil else { return .nothing }
-            return await Listener.shared.trace(of: sound).map { m.caught(Catching.judge($0, wanted: m.wanted[0], among: m.names.keys)) }
+        let r = await Task.detached(priority: .userInitiated) { () -> Caught? in
+            guard !sound.isEmpty else { return .nothing }
+            return await Listener.shared.trace(of: sound).map { m.caught($0) }
         }.value
+        if !wasStopped, let r { Lately.shared.add(r, to: m, seconds: seconds, loudest: loudest) }
+        return r
     }
     /// One line's worth of sound. It always comes back: empty when stopped, nil when the microphone gives nothing at all,
     /// which happens when the camera or a call has just had it.
     func listen() async -> [Float]? {
-        state = .listening; turn += 1; isStopped = false; hasSound = false; let me = turn
-        close = await opener { [weak self] l, done in Task { @MainActor in guard let self, self.turn == me else { return }; self.hasSound = true; self.level = min(1, l * 9); if let done { self.end(done) } } }
+        state = .listening; turn += 1; isStopped = false; hasSound = false; loudest = 0; let me = turn
+        close = await opener { [weak self] l, done in Task { @MainActor in guard let self, self.turn == me else { return }; self.hasSound = true; self.level = min(1, l * 9); self.loudest = max(self.loudest, l); if let done { self.end(done) } } }
         guard close != nil else { return nil }
         if isStopped { end([]); return [] }
         let watch = Task {
@@ -79,6 +84,17 @@ final class Microphone {
     }
 }
 
+/// What the listening wrote down for the last answers, so that whoever tries the app can see where it went wrong. It's gone when the app closes, and no sound is in it.
+@MainActor @Observable final class Lately {
+    struct Answer: Identifiable { let id = UUID(); var to: String, said: String, note: String, seconds: Double, loudest: Double }
+    static let shared = Lately()
+    private(set) var all: [Answer] = []
+    func add(_ c: Caught, to m: Moment, seconds: Double, loudest: Double) {
+        let (said, note): (String, String) = switch c { case .meant(_, let s): (s, "Understood"); case .unplaced(let s): (s, m.turn == "free" ? "Heard" : "Heard, and couldn't place it"); default: ("", "Heard nobody") }
+        all.insert(Answer(to: m.page.theirs?.en ?? m.page.cue, said: said, note: note, seconds: seconds, loudest: loudest), at: 0); all = Array(all.prefix(40))
+    }
+}
+
 final class Resampler {
     private let converter: AVAudioConverter, out: AVAudioFormat
     init?(from: AVAudioFormat) {
@@ -108,7 +124,7 @@ private final class EarTap: @unchecked Sendable {
             sound += x
             let l = Double(x.reduce(0) { $0 + $1 * $1 } / Float(x.count)).squareRoot()
             done = end.add(l, seconds: Double(x.count) / Ear.rate)
-            tell(l, done ? sound : nil)
+            tell(l, done ? sound : nil) // also when it seemed that nobody spoke: a very quiet or very even voice can seem so, and the model writes nothing down for a room without one
         }
     }
 }

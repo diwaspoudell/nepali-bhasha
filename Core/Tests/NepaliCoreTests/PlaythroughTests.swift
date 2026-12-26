@@ -65,13 +65,54 @@ import Testing
     }
     /// Noise all the time: it goes on, and nothing is said about the learner.
     @Test func noiseCountsForNothing() async throws {
-        let s = Player2({ _, _ in .unclear }, press: fits), f = try await run(s) { try await $0.visit() }
+        let s = Player2({ _, _ in .unplaced(said: "हावा") }, press: fits), f = try await run(s) { try await $0.visit() }
         #expect(f.standing.lines.values.allSatisfy { $0.lost == 0 && $0.slips == 0 && $0.said == 0 } && s.words.contains("That's on me"))
+    }
+    /// What build 20 couldn't do. Whoever speaks Nepali answers in their own words, and every scene goes to its end with nobody asking twice and nothing whispered.
+    @Test func afluentSpeakerIsNeverStopped() async throws {
+        let say = ["namaste": "नमस्कार हजुर", "well": "म ठिकै छु, हजुरलाई नि", "ate": "छैन, अझै खाएको छैन", "work": "आज त बिदा हो", "did": "दिनभरि घरमै बसेँ", "how": "हजुरलाई कस्तो छ", "eat": "हजुर पनि खानुस् न", "hot": "अलि पिरो रहेछ", "more": "अलिकति दिनुस् न", "little": "अब त सक्दिनँ", "speak": "अलिअलि बोल्छु", "piro": "त्यति धेरै पिरो मन पर्दैन", "ill": "ए, के भयो आमा", "med": "सिटामोल खानुभयो", "take": "औषधि खाएर आराम गर्नुस् है", "helo": "हाई नानी", "doing": "के गरेर बसेकी", "playing": "कुन गेम हो यो", "tea": "यो त मेरो चिया हो"]
+        func own(_ m: Moment, _: Int) -> Caught { let x = say[m.turn] ?? ""; return Meaning.shared.kind(of: x, in: m.turn).map { .meant($0, said: x) } ?? .unplaced(said: x) }
+        let s = Player2(own), f = try await run(s) { try await $0.visit(); for x in self.c.list { try await $0.play(x) } }
+        #expect(s.moments.allSatisfy { $0.tip == nil }, "someone whispered"); #expect(!s.words.contains("don't have an answer")); #expect(!s.words.contains("place it") && !s.words.contains("says it again"))
+        #expect(!s.moments.contains { $0.turn == "little" }, "she got a yes, so she doesn't ask twice"); #expect(f.standing.lines.values.allSatisfy { $0.slips == 0 && $0.lost == 0 })
+        #expect(s.spoken.contains { $0.role == .father && $0.line == "ल, खाना खाऊ।" }, "he hears that they haven't eaten")
+        for x in s.spoken where x.role != .you && x.role != .passenger { #expect(Voices.shared.clip(x.line, only: x.role) != nil, "\(x.role) has no recording of \(x.line)") }
+    }
+    /// The line is on the screen from the start, and they say something else that makes sense: that's their own. Saying the line after it is help.
+    @Test func ownWordsBesideAWhisperedLineCountAsAlone() async throws {
+        let own = Player2({ m, _ in m.turn == "ill" ? .meant("care", said: "डाक्टरकहाँ जाने हो") : self.right(m, 1) }), f = try await run(own) { try await $0.play(c["ill"]!) }
+        #expect(own.moments.contains { $0.turn == "ill" && $0.tip != nil } && f.standing.at("what") == 3)
+        let after = Player2({ m, _ in m.turn == "ill" ? .meant("askwhat", said: "एके भयो") : self.right(m, 1) }), g = try await run(after) { try await $0.play(c["ill"]!) }; #expect(g.standing.at("what") == 2)
+    }
+    /// "Not well" is an answer, and he asks what's wrong and waits. The turn counts, and nobody is told that they say "I'm well".
+    @Test func anotherTrueAnswerCountsWithoutClaimingTheLine() async throws {
+        let s = Player2({ m, _ in m.turn == "well" ? .meant("notwell", said: "सन्चै छैन") : m.turn == "free" ? .unplaced(said: "टाउको दुख्यो") : self.right(m, 1) }), f = try await run(s) { try await $0.visit() }
+        #expect(s.moments.contains { $0.turn == "free" } && f.standing.at("fine") == 3 && f.otherwise == ["fine"] && s.spoken.contains { $0.line == "ए, के भयो?" })
+        let g = try await run(Player2(right), f) { try await $0.visit() }; #expect(g.otherwise.isEmpty)
+        let h = try await run(Player2({ m, _ in m.turn == "well" ? .meant("fine", said: "ठिकै छु") : self.right(m, 1) }), f) { try await $0.visit() }; #expect(h.otherwise.isEmpty)
+    }
+    /// They said something we couldn't place and are quiet the second time. It goes on, with no quiz and nothing whispered.
+    @Test func quietAfterOurMissIsNoTest() async throws {
+        let s = Player2({ m, n in n == 1 ? .unplaced(said: "हावा") : .nothing }), f = try await run(s) { try await $0.visit() }
+        #expect(!s.words.contains("What would you do?") && s.moments.allSatisfy { $0.tip == nil || $0.turn == "namaste" } && f.standing.lines.values.allSatisfy { $0.lost == 0 && $0.slips == 0 })
+    }
+    /// She's offered food and says no: she presses her a little, as people do. Asking about medicine at once saves the next turn.
+    @Test func theReactionFitsAndTheSceneFollows() async throws {
+        let no = Player2({ m, _ in m.turn == "eat" ? .meant("no", said: "अहिले खान्नँ") : self.right(m, 1) }); _ = try await run(no) { try await $0.play(c["dinner"]!) }
+        #expect(no.spoken.dropFirst().first { $0.role == .mother }?.line == "अलिकति!")
+        let med = Player2({ m, _ in m.turn == "ill" ? .meant("askmed", said: "औषधि खानुभयो") : self.right(m, 1) }), f = try await run(med) { try await $0.play(c["ill"]!) }
+        #expect(!med.moments.contains { $0.turn == "med" } && med.moments.contains { $0.turn == "take" } && f.standing.at("med") == 3 && f.standing.at("what") < 2)
+    }
+    /// Someone talks in long sentences that nobody here can place: it goes on at once, with a small word, and the record says nothing.
+    @Test func whatCannotBePlacedStopsNobody() async throws {
+        let s = Player2({ _, _ in .unplaced(said: "मेरो दाइको गाडी बाटोमा बिग्रियो नि") }), f = try await run(s) { try await $0.visit() }
+        #expect(s.moments.count == c.first.turns.count + 1 && f.standing.lines.values.allSatisfy { $0.said == 0 && $0.slips == 0 && $0.lost == 0 } && s.words.contains("That's on me") && !s.words.contains("What would you do?"))
+        let t = Player2({ _, _ in .unplaced(said: "हावा") }); _ = try await run(t) { try await $0.visit() }; #expect(t.moments.count <= c.first.turns.count * 2 + 1, "asked more than twice")
     }
     /// Six kinds of people through every scene, twenty times, with nothing on the screen or in the air that isn't theirs or the course's.
     @Test func everySceneCanBePlayedByAnyone() async throws {
         let have = Set(c.theirs.values.map(\.ne) + c.lines.values.map(\.ne) + Sight.all.map(\.ne))
-        for (k, hears) in ([right, { m, n in n < 2 ? .other : self.right(m, n) }, { _, _ in .nothing }, { _, n in n % 2 == 0 ? .unclear : .other }, { m, n in m.tip == nil ? .out : self.right(m, n) }, { m, _ in m.reads(Item.split(m.wanted[0])).map { .line($0, isBuilt: true) } ?? .other }] as [(Moment, Int) -> Caught]).enumerated() {
+        for (k, hears) in ([right, { m, n in n < 2 ? .other : self.right(m, n) }, { _, _ in .nothing }, { _, n in n % 2 == 0 ? .unplaced(said: "हावा") : .other }, { m, n in m.tip == nil ? .out : self.right(m, n) }, { m, _ in m.reads(Item.split(m.wanted[0])).map { .line($0, isBuilt: true) } ?? .other }] as [(Moment, Int) -> Caught]).enumerated() {
             var f = Family(); var all = Set<String>()
             f = try await run(Player2(hears, press: fits), f) { try await $0.visit() }
             for i in 0..<20 {

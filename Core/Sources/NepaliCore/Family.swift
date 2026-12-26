@@ -13,6 +13,8 @@ public struct Family: Codable, Equatable, Sendable {
     public var standing = Standing(), hasVisited = false
     /// Who the people in the scenes are in their own family, by voice. Asked the first time that someone turns up, never assumed.
     public var kin: [String: Relation] = [:]
+    /// Lines whose turn they answered with something else that's true for them, like "not yet". The turn counts, and the line isn't shown as one they say.
+    public var otherwise: Set<String> = []
     /// They answer silently, by putting the line together.
     public var isQuiet = false
     public init() {}
@@ -21,7 +23,7 @@ public struct Family: Codable, Equatable, Sendable {
         wish = try c.decodeIfPresent(Wish.self, forKey: .wish) ?? Wish(); callword = try c.decodeIfPresent(String.self, forKey: .callword); passed = try c.decodeIfPresent([Int].self, forKey: .passed) ?? []
         practice = try c.decodeIfPresent(Practice.self, forKey: .practice) ?? Practice()
         standing = try c.decodeIfPresent(Standing.self, forKey: .standing) ?? Standing(); hasVisited = try c.decodeIfPresent(Bool.self, forKey: .hasVisited) ?? false
-        kin = try c.decodeIfPresent([String: Relation].self, forKey: .kin) ?? [:]; isQuiet = try c.decodeIfPresent(Bool.self, forKey: .isQuiet) ?? false
+        kin = try c.decodeIfPresent([String: Relation].self, forKey: .kin) ?? [:]; otherwise = try c.decodeIfPresent(Set<String>.self, forKey: .otherwise) ?? []; isQuiet = try c.decodeIfPresent(Bool.self, forKey: .isQuiet) ?? false
     }
     public func word(in c: Course = .shared) -> Callword? { Callword(callword, for: c.relative(wish.lead?.who)) }
 

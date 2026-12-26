@@ -98,10 +98,10 @@ private struct Low: View {
             VStack(spacing: 4) { ForEach(o.filter { $0.style != .chip }) { x in if x.style == .big { Button(x.label) { playing.press(x.id) }.buttonStyle(BigButton()) } else { link(x.label, x.id) } } }
         case .say(let m):
             whisper(m); Button { playing.press("go") } label: { Label("Answer", systemImage: "mic.fill") }.buttonStyle(BigButton())
-            if let t = m.out { link(t, "out") }; note("Your voice stays on this iPhone.")
+            if let t = m.out { link(t, "out") }; note(m.tip == nil ? "Your voice stays on this iPhone." : "Your own words are fine too. Your voice stays on this iPhone.")
         case .listening(let m):
             whisper(m); HangingLine(level: playing.ears.level)
-            if let t = m.out { link(t, "out") } else { note(playing.stand != nil || playing.ears.state == .listening ? "Listening" : "One moment") }
+            if let t = m.out { link(t, "out") } else { note(playing.stand != nil || playing.ears.state == .listening ? (m.tip == nil ? "Listening" : "Listening. Your own words are fine too.") : "One moment") }
         case .build(let m): whisper(m); building(m)
         case .who(let w): Who(they: w.they, short: short) { playing.met($0) }
         case .camera:

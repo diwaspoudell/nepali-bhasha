@@ -19,6 +19,10 @@ public struct Situation: Decodable, Sendable, Identifiable, Equatable {
         public var grave: Bool
         /// The learner shows something with the camera.
         public var camera: Bool
+        /// What they say to each kind of answer, where it isn't `back`. `sad`: kinds that nobody smiles about. `skip`: kinds that settle the next turn too. `asks`: kinds that they ask back about, and wait. `as`: which of the course's lines a kind counts for.
+        public var re: [String: String], sad: [String], skip: [String], asks: [String], `as`: [String: String]
+        /// Where Meaning keeps the kinds of answer that make sense here.
+        public var meaning: String { camera ? say[0] : them ?? say[0] }
     }
     public var id: String, title: String, where_: String, who: Who
     /// How much there is to follow, and whether the learner answers (1) or leads (3).

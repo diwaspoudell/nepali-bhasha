@@ -1,18 +1,24 @@
 import Foundation
 
-/// Decides when someone has finished speaking, from how loud each short stretch of sound is.
+/// Decides when someone has finished speaking, from how loud each short stretch of sound is. Everything is measured against the room and the speaker's own voice:
+/// build 20 went by fixed numbers, so it stopped a quiet voice after four seconds, called a very quiet one silence, and took a pause for breath for the end.
+/// tools/meaning/pauses.py tries it on sentences with pauses, from loud to a phone held far away.
 public struct Endpoint: Sendable {
-    private var peak = 0.0, quiet = 0.0, heard = 0.0, room = 1.0
+    private var peak = 0.0, room = 1.0, quiet = 0.0, heard = 0.0, spoken = 0.0
     public init() {}
+    /// Whether anyone has said anything so far.
+    public var hasVoice: Bool { spoken > 0.12 }
 
-    /// Someone who starts at once has no quiet room to measure, so the room never counts for more than half the loudest sound.
     /// Give it the loudness of the next stretch and how long it lasted. True when it's time to stop.
     public mutating func add(_ level: Double, seconds: Double) -> Bool {
         heard += seconds
-        if heard < 0.3 { room = min(room, level) }
-        peak = max(peak, level)
-        quiet = level > max(0.012, min(room * 2.5, peak * 0.5), peak * 0.16) ? 0 : quiet + seconds
-        return (peak > 0.02 && quiet > 0.8 && heard > 0.9) || heard > 7 || (peak < 0.02 && heard > 4)
+        // the room is the quietest it has been, and it may slowly get louder
+        room = heard < 0.5 || level < room ? min(room, level) : min(max(room, 0.00001) * pow(1.01, seconds / 0.046), level)
+        peak = max(peak * pow(0.998, seconds / 0.046), level)
+        let line = max(0.0008, peak > room * 5 ? min(room * 2, peak * 0.4) : room * 2.5, peak * 0.1)
+        if level > line { spoken += seconds; quiet = 0 } else { quiet += seconds }
+        // whoever is telling something longer gets a longer pause, and nobody is stopped while they've just begun
+        return hasVoice && quiet > (spoken > 2.5 ? 1.7 : 1.3) || heard > 20 || !hasVoice && heard > 6 && quiet > 0.3
     }
 }
 
