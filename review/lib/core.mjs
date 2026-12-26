@@ -14,6 +14,7 @@ const SIGNS = ["repeated", "didnt_understand", "silent", "thats_off"];
 const MAX_BYTES = 40 * 1024;
 const MAX_TURNS = 80;
 const MAX_PER_DAY = 60;
+const TALK_PATH = /^talks\/[A-Za-z0-9._-]+\/\d{4}-\d{2}-\d{2}-[A-Za-z0-9]+\.json$/;
 export const OWNER_MARKS_TO_PROVE_JUDGE = 50;
 
 const isObj = (v) => typeof v === "object" && v !== null && !Array.isArray(v);
@@ -38,11 +39,13 @@ function anyPrivate(value) {
 }
 
 function validTurn(t) {
-  if (!isObj(t) || !onlyKeys(t, ["heard", "means", "plan", "reply", "ms", "tries", "check", "signs"])) return false;
+  if (!isObj(t) || !onlyKeys(t, ["heard", "means", "plan", "reply", "ms", "tries", "check", "signs", "first", "sound", "pause", "aim"])) return false;
   if (!isStr(t.heard, 1000) || !isStr(t.reply, 1000)) return false;
   if (t.means !== undefined && !isStr(t.means, 1000)) return false;
   if (t.plan !== undefined && !isStr(t.plan, 1000)) return false;
   if (t.ms !== undefined && !(typeof t.ms === "number" && t.ms >= 0 && t.ms <= 600000)) return false;
+  for (const k of ["first", "sound", "pause"]) if (t[k] !== undefined && !(typeof t[k] === "number" && t[k] >= 0 && t[k] <= 600000)) return false;
+  if (t.aim !== undefined && !isStr(t.aim, 300)) return false;
   if (t.tries !== undefined && !(Number.isInteger(t.tries) && t.tries >= 0 && t.tries <= 20)) return false;
   if (t.check !== undefined && !(Array.isArray(t.check) && t.check.length <= 20 && t.check.every((c) => isStr(c, 200)))) return false;
   if (t.signs !== undefined && !(Array.isArray(t.signs) && t.signs.every((s) => SIGNS.includes(s)))) return false;
@@ -108,7 +111,9 @@ function keyMatches(given, expected) {
 // answer 404 on the production host.
 function onProductionHost(host, env) {
   const prod = (env.VERCEL_PROJECT_PRODUCTION_URL || "").replace(/^https?:\/\//, "").replace(/\/.*$/, "");
-  return Boolean(prod && host && host.toLowerCase() === prod.toLowerCase());
+  // Fails closed: on Vercel without a known production address nothing can be read at all.
+  if (!prod || !host) return Boolean(env.VERCEL);
+  return host.toLowerCase() === prod.toLowerCase();
 }
 
 async function postTalk(req, { store, env, now }) {
@@ -151,6 +156,16 @@ async function getTalks({ store }) {
         owner = {};
       }
     }
+    // What a judge said later, apart from the talk itself: the newest judging counts.
+    const judgedRaw = await store.get(`judged/${path.slice("talks/".length)}`);
+    if (judgedRaw) {
+      try {
+        const judge = JSON.parse(judgedRaw).judge;
+        if (validJudge(judge, talk.turns.length)) talk.judge = judge;
+      } catch {
+        // an unreadable verdict is no verdict
+      }
+    }
     // Judge and owner verdicts stay apart, side by side, never merged.
     talks.push({ id: path, ...talk, owner });
   }
@@ -167,7 +182,7 @@ async function postMark(req, { store, now }) {
     return refuse(400, "not_json");
   }
   if (!isObj(mark) || !onlyKeys(mark, ["talk", "turn", "verdict", "instead"])) return refuse(400, "not_a_mark");
-  if (!isStr(mark.talk, 200) || !/^talks\/[A-Za-z0-9._-]+\/\d{4}-\d{2}-\d{2}-[A-Za-z0-9]+\.json$/.test(mark.talk)) {
+  if (!isStr(mark.talk, 200) || !TALK_PATH.test(mark.talk)) {
     return refuse(400, "not_a_mark");
   }
   if (!Number.isInteger(mark.turn) || mark.turn < 0) return refuse(400, "not_a_mark");
@@ -201,6 +216,24 @@ async function postMark(req, { store, now }) {
   return json(200, { ok: true, owner: marks });
 }
 
+// A talk is judged after it came in, by a model that didn't write it. Its verdicts never touch the owner's marks.
+async function postJudge(req, { store, now }) {
+  if (Buffer.byteLength(req.body || "", "utf8") > MAX_BYTES) return refuse(413, "too_big");
+  let given;
+  try {
+    given = JSON.parse(req.body);
+  } catch {
+    return refuse(400, "not_json");
+  }
+  if (!isObj(given) || !onlyKeys(given, ["talk", "judge"]) || !isStr(given.talk, 200) || !TALK_PATH.test(given.talk)) return refuse(400, "not_a_judging");
+  const raw = await store.get(given.talk);
+  if (!raw) return refuse(404, "no_such_talk");
+  const turns = JSON.parse(raw).turns || [];
+  if (!validJudge(given.judge, turns.length) || anyPrivate(given.judge)) return refuse(400, "not_a_judging");
+  await store.put(`judged/${given.talk.slice("talks/".length)}`, JSON.stringify({ talk: given.talk, judge: given.judge, at: now.toISOString() }));
+  return json(200, { ok: true });
+}
+
 export async function handle(route, req, ctx) {
   const { env } = ctx;
   try {
@@ -221,6 +254,10 @@ export async function handle(route, req, ctx) {
     if (route === "mark") {
       if (req.method !== "POST") return refuse(405, "write_only");
       return await postMark(req, ctx);
+    }
+    if (route === "judge") {
+      if (req.method !== "POST") return refuse(405, "write_only");
+      return await postJudge(req, ctx);
     }
     return refuse(404, "not_found");
   } catch {

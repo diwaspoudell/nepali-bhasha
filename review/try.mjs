@@ -17,7 +17,7 @@ const env = {
   REVIEW_STORE_DIR: dir,
 };
 const store = getStore(env);
-const routes = { "/": "page", "/api/talk": "talk", "/api/talks": "talks", "/api/mark": "mark" };
+const routes = { "/": "page", "/api/talk": "talk", "/api/talks": "talks", "/api/mark": "mark", "/api/judge": "judge" };
 
 const server = http.createServer(async (req, res) => {
   const route = routes[new URL(req.url, "http://x").pathname];
@@ -138,7 +138,7 @@ try {
     readBack.status === 405 && !readBack.text.includes("Made-up reply"), `got ${readBack.status}`);
 
   // The reading side: 404 on the production host, there on a protected one.
-  for (const [method, pathName] of [["GET", "/"], ["GET", "/api/talks"], ["POST", "/api/mark"]]) {
+  for (const [method, pathName] of [["GET", "/"], ["GET", "/api/talks"], ["POST", "/api/mark"], ["POST", "/api/judge"]]) {
     const r = await call(method, pathName,
       { host: env.VERCEL_PROJECT_PRODUCTION_URL, body: method === "POST" ? {} : undefined });
     check(`${method} ${pathName} is 404 on the production host`, r.status === 404, `got ${r.status}`);
@@ -184,6 +184,17 @@ try {
     marked.owner["2"].verdict === "wrong" &&
     judgeCall(marked.judge.turns[2].points) === "wrong" &&
     judgeCall(marked.judge.turns[0].points) === "right");
+
+  // A judge comes later, and never touches the owner's marks.
+  const verdict = { ...marked.judge, model: "a later judge", version: "judge-2" };
+  r = await call("POST", "/api/judge", { body: { talk: first.id, judge: verdict } });
+  const again = (await call("GET", "/api/talks")).json.talks.find((t) => t.id === first.id);
+  check("a later judging takes the place of the first, the owner's mark stays",
+    r.status === 200 && again.judge.version === "judge-2" && again.owner["2"].verdict === "wrong", `got ${r.status}`);
+  r = await call("POST", "/api/judge", { body: { talk: first.id, judge: { ...verdict, turns: verdict.turns.slice(1) } } });
+  check("judging refused: not one verdict per reply", r.status === 400, `got ${r.status}`);
+  check("on Vercel, without a known production address, nothing is read",
+    (await handle("talks", { method: "GET", host: "x.vercel.app", headers: {}, body: "" }, { store, env: { VERCEL: "1" }, now: new Date() })).status === 404);
 
   // 60 a day: seed the folder to the cap, the next talk is refused.
   const today = new Date().toISOString().slice(0, 10);
