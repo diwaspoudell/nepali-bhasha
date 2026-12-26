@@ -90,7 +90,7 @@ public final class TalkRules: @unchecked Sendable { // nothing here changes once
     /// Whom a verb form speaks of, also for a verb with a helper. Empty when it's no verb form we know.
     func tags(_ plainWord: String) -> Tags {
         if plainWord.isEmpty { return [] }
-        if let t = forms[plainWord] { return t }
+        if let t = forms[plainWord] ?? forms[plainWord + "\u{94D}"] { return t } // also गरिस for गरिस्
         let w = Array(plainWord.unicodeScalars), text = { (a: ArraySlice<Unicode.Scalar>) in var s = String.UnicodeScalarView(); s.append(contentsOf: a); return String(s) }
         let isStem = { (a: ArraySlice<Unicode.Scalar>) -> Bool in
             var b = a; while let l = b.last, l == "ि" || l == "्" || l == "इ" { b = b.dropLast() }
@@ -188,7 +188,7 @@ public final class TalkRules: @unchecked Sendable { // nothing here changes once
         if let last = talk.last(where: { !($0.english ?? "").isEmpty })?.english, isLost(line) { out.append("They didn't understand your last line, \"\(last)\". Say it again, shorter and easier, nothing new.") }
         if line == file.enter { out.append("You speak first: one thing of your day, or what they told you last time. At most seven words. Not \"come in\", not \"sit\".") }
         if !hard.isEmpty { out.append(hard.map { "\($0[0]) = \($0[1])" }.joined(separator: "; ")) }
-        if !recall.isEmpty { out.append("You remember: " + recall.joined(separator: " / ")) }
+        if !recall.isEmpty { out.append("What you remember, use only what this line is about: " + recall.joined(separator: " / ")) }
         if !aim.isEmpty { out.append("Hint: " + aim) }
         return out.isEmpty ? "" : "\n(\(out.joined(separator: " ")))"
     }

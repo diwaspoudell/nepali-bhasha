@@ -17,6 +17,7 @@ def tags(w):
     w = plain(w)
     if not w: return set()
     if w in FORMS: return FORMS[w]
+    if w + "्" in FORMS: return FORMS[w + "्"]                               # गरिस for गरिस्
     b = w[1:] if w[0] == "न" and len(w) > 4 else w
     for h in HELPS:
         i = b.find(h, 1)

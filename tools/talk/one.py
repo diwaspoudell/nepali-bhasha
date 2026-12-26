@@ -41,7 +41,7 @@ def note(talk, mind=None, recall=()):
     if last and two.LOST.search(l): out.append(f'They didn\'t understand your last line, "{last}". Say it again, shorter and easier, nothing new.')
     if l == two.ENTER: out.append("You speak first: one thing of your day, or what they told you last time. At most seven words. Not \"come in\", not \"sit\".")
     if w: out.append("; ".join(f"{a} = {b}" for a, b in w))
-    if recall: out.append("You remember: " + " / ".join(recall))
+    if recall: out.append("What you remember, use only what this line is about: " + " / ".join(recall))
     if mind and mind.get("aim"): out.append("Hint: " + mind["aim"])
     return f"\n({' '.join(out)})" if out else ""
 
