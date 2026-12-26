@@ -133,7 +133,7 @@ public struct Standing: Codable, Equatable, Sendable {
             return Offer(id: x.s.id, fresh: x.n, isOver: x.isOver, reason: r.0, about: r.1) }
     }
     /// The question a scene ends on: never one they have already answered, as long as there's another.
-    public func question(_ s: Situation) -> String? { s.open.first { at(Situations.answers[$0] ?? "") < 2 } ?? s.open.last }
+    public func question(_ s: Situation) -> String? { s.open.first { at(Situations.answers[$0] ?? "") < 2 } }
     /// They follow this question already, and only haven't answered it yet.
     public func follows(question q: String) -> Bool { at(Situations.answers[q] ?? "") > 0 }
 

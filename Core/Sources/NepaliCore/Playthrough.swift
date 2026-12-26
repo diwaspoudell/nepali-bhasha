@@ -229,7 +229,7 @@ public enum Caught: Equatable, Sendable {
             else { stage.show(Page(theirs: them, isMeant: true, text: "That one's for later.")); try await stage.pause(1.5) }
             if climb!.step(isRight ? .meant : .lost).stop { break }
         }
-        let eat = c.theirs["eat"]!, knows = me.at("okay") > 2, p = Page(theirs: eat, text: "There's food, and you're staying for it. Say all right.")
+        let eat = c.theirs["eat"]!, knows = me.at("okay") > 2 || me.kind(c) == .quick, p = Page(theirs: eat, text: "There's food, and you're staying for it. Say all right.")
         look(.glad, 1.1); stage.show(p); try await stage.speak(eat.ne, scene.who.voice, slowly: false); try await stage.pause(0.4)
         switch try await stage.answer(moment(["okay"], p, tip: knows ? nil : mine("okay"), out: "Just nod", turn: "eat")) {
         case .line("okay", let isBuilt): note("okay", isBuilt ? .built : knows ? .alone : .helped)

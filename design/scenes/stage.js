@@ -12,7 +12,7 @@ const STAGE = (() => {
     offer: { can: "answer when someone serves you", lines: [["okay"], ["full"]], needs: ["ate"] },
     taste: { can: "praise the food", lines: [["tasty"]], needs: ["ate"] },
     like: { can: "say what you like", lines: [["like", "nothot"]], needs: ["ate"] },
-    learning: { can: "say you're learning Nepali", lines: [["learning"]], needs: ["ate"] },
+    learning: { can: "say you're learning Nepali", lines: [["learning"]], needs: ["askwell"] },
     name: { can: "say what something is", lines: [["tea"]], needs: ["ate"] },
     care: { can: "help someone who isn't well", lines: [["what"], ["med"], ["take"]], needs: ["ate"] },
     kid: { can: "chat with a child", lines: [["hikid"], ["doing"], ["playing"]], needs: ["ate"] },
