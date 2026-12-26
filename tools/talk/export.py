@@ -16,8 +16,8 @@ if os.environ.get("WORDS"):
     keys = english.keys(); (C / "english.txt").write_text("\n".join(sorted(keys)) + "\n", encoding="utf-8"); check.KEYS = keys
     lex = check.load(os.environ["WORDS"], english=keys); (C / "words.txt").write_text("\n".join(w + (f"\t{sum(BITS[t] for t in check.FORMS[w]):x}" if w in check.FORMS else "") for w in sorted(lex) if w and " " not in w) + "\n", encoding="utf-8")
 lex = {l.split("\t")[0] for l in (C / "words.txt").read_text(encoding="utf-8").splitlines()}
-lines = [b for _, b in two.P] + [r for f in sorted((R / "design/talk/tries").glob("*.json")) for m in json.loads(f.read_text(encoding="utf-8"))["talk"] if m["role"] == "assistant" for r in [m["content"], *m.get("others", [])]]
-talks = [json.loads(f.read_text(encoding="utf-8")) for f in sorted((R / "design/talk/tries").glob("*.json"))]
+lines = [b for _, b in two.P] + [r for f in sorted((R / "design/talk/tries").glob("talk-*.json")) for m in json.loads(f.read_text(encoding="utf-8"))["talk"] if m["role"] == "assistant" for r in [m["content"], *m.get("others", [])]]
+talks = [json.loads(f.read_text(encoding="utf-8")) for f in sorted((R / "design/talk/tries").glob("talk-*.json"))]
 def faults(d): return [[check.check(m["content"], d["talk"][:i], "2m", lex), i] for i, m in enumerate(d["talk"]) if m["role"] == "assistant"]
 HEAD = {"when": "Saturday, 26 December, evening", "day": ["You saw a kite on the roof."], "wants": ["You want to repair the radio."], "kept": ["They told you (yesterday): They bought a guitar."], "heard": ["Buwa told you (2 days ago): They have a new office."], "aim": "ask about yesterday"}
 W(R / "Core/Tests/NepaliCoreTests/Fixtures/talk.json", {

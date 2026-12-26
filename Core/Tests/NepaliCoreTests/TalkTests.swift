@@ -87,6 +87,7 @@ struct TalkTests {
         #expect(hers.kept.first == "They told you (yesterday): They bought a guitar."); #expect(hers.day.isEmpty); #expect(hers.heard.isEmpty)
         #expect(his.kept.isEmpty); #expect(his.heard == ["Aama told you (yesterday): They bought a guitar."]); #expect(!rules.planning("buwa", [], head: his).system.contains("afraid"))
         #expect(home.dayRequest("aama", d2, rules, c)!.system.contains("Other than on the days before: You dried chillies.")); #expect(home.dayRequest("aama", d1, rules, c) == nil)
+        var later = home; #expect(later.keep("aama", "They sold the guitar they bought.\nI: My knee aches.", d2, rules, c) == ["sold the guitar they bought."]); #expect(later.members["aama"]?.kept.map(\.english) == ["They are afraid of the boss.", "My sister may visit.", "sold the guitar they bought.", "My knee aches."])
         var h = home; h.forget("aama"); #expect(h.isEmpty); #expect(FreeTalk(buwa, home: h, mind: m).home == h)
         #expect(try JSONDecoder().decode(Home.self, from: JSONEncoder().encode(home)) == home)
     }

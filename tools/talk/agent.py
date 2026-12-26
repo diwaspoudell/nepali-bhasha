@@ -55,7 +55,7 @@ def mind(home, who, now, talk, aim="", port=0):
             "kept": [f'{"They told you" if k["by"] == "them" else "You told them"} ({ago(k["day"], now)}): {k["en"]}' for k in near + kept[-6:]], "heard": [f'{NAME[f["from"]]} told you ({ago(f["day"], now)}): {f["en"]}' for f in heard if fresh(f["en"])], "aim": aim}
 
 
-REMEMBER = "\n\nBelow is a talk you just had. Which few things would you still know next week? Write at most five lines in simple English, at most twelve words each, only what was really said:\n\"They: ...\" for what they told you about their own life.\n\"I: ...\" for what you told them about yourself or promised.\nWrite \"they\" for the person, never he or she. Say when, if it was about a day. No greetings, no food offered, no feelings about the talk."
+REMEMBER = "\n\nBelow is a talk you just had. Which few things would you still know next week? Write at most five lines in simple English, at most twelve words each, only what was really said, each starting with \"They:\" or \"I:\":\n\"They: ...\" for what they told you about their own life.\n\"I: ...\" for what you told them about yourself or promised.\nWrite \"they\" for the person, never he or she. Say when, if it was about a day. No greetings, no food offered, no feelings about the talk."
 PASS = "You are {me} in a Nepali family. Which of these things, that {them} told you, would you naturally mention to {other} at home? Not what they asked you to keep to yourself, and not what's private or embarrassing. Answer with the numbers only, or \"none\"."
 
 
@@ -64,8 +64,10 @@ def remember(home, who, talk, now, port=0):
     me = home[who]; said = "\n".join(x for m in talk if m["role"] == "assistant" for x in ([f'They: {m["means"]}'] if m.get("means") else []) + [f'I: {m["en"]}'])
     r = free.ask([{"role": "system", "content": who_is(who) + REMEMBER}, {"role": "user", "content": said}], port, temperature=.2, seed=3, max_tokens=130); new = []
     for l in r["text"].split("\n"):
-        m = re.match(r"\W*(They|I):\s*(.+)", l.strip())
-        if m and not any(same(m[2], k["en"]) for k in me["kept"] + new): new.append({"by": "them" if m[1] == "They" else "you", "en": m[2].strip(), "day": now.date().isoformat()})
+        m = re.match(r"\W*(They|I)\b[:\s]*(.+)", l.strip())
+        if m and not any(same(m[2], k["en"]) for k in new):
+            me["kept"] = [k for k in me["kept"] if not (same(m[2], k["en"]) or same(k["en"], m[2]))]     # what's newer takes the place of what it's about: was buying, has bought
+            new.append({"by": "them" if m[1] == "They" else "you", "en": m[2].strip(), "day": now.date().isoformat()})
     new = new[:5]; me["kept"] = (me["kept"] + new)[-KEEP:]; me["talks"] += 1
     theirs = [k for k in new if k["by"] == "them"]
     if theirs:

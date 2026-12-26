@@ -68,9 +68,12 @@ public struct Home: Codable, Sendable, Equatable {
     mutating func keep(_ who: String, _ text: String, _ now: Date, _ r: TalkRules, _ c: Calendar) -> [String] {
         var m = members[who] ?? Member(), new: [Kept] = []
         for l in text.split(separator: "\n") {
-            let l = l.drop { !$0.isLetter }; let isLearner = l.hasPrefix("They:"); guard isLearner || l.hasPrefix("I:") else { continue }
-            let t = l.dropFirst(isLearner ? 5 : 2).trimmingCharacters(in: .whitespaces)
-            if !t.isEmpty, new.count < 5, !(m.kept + new).contains(where: { r.isSame(t, $0.english) }) { new.append(Kept(byLearner: isLearner, english: t, day: Self.key(now, c))) }
+            let l = l.drop { !$0.isLetter }; let first = l.prefix { $0.isLetter }, isLearner = first == "They"; guard isLearner || first == "I" else { continue }
+            let t = String(l.dropFirst(first.count).drop { $0 == ":" || $0.isWhitespace }).trimmingCharacters(in: .whitespaces)
+            if !t.isEmpty, new.count < 5, !new.contains(where: { r.isSame(t, $0.english) }) {
+                m.kept.removeAll { r.isSame(t, $0.english) || r.isSame($0.english, t) } // what's newer takes the place of what it's about: was buying, has bought
+                new.append(Kept(byLearner: isLearner, english: t, day: Self.key(now, c)))
+            }
         }
         m.kept = Array((m.kept + new).suffix(Self.most)); m.talks += 1; members[who] = m
         return new.filter(\.byLearner).map(\.english)
