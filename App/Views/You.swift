@@ -138,12 +138,17 @@ struct Quick: View {
     private let all = Kept.all.flatMap { $0.turns.reversed() }.filter { $0.first != nil }
     private func s(_ ms: Int?) -> String { ms.map { String(format: "%.1f s", Double($0) / 1000) } ?? "–" }
     private func middle(_ x: [Int]) -> Int? { x.isEmpty ? nil : x.sorted()[x.count / 2] }
+    /// Everything as text, for the learner to send to whoever should look at it. Nothing goes anywhere by itself.
+    private var written: String {
+        Kept.all.map { t in "\(t.person), build \(t.app), \(t.prompt)\n" + t.turns.map { r in "You: \(r.heard)\nThey: \(r.reply)\n   meant: \(r.means); answered: \(r.plan); heard after \(s(gap(r))), written in \(s(r.ms))\(r.check.isEmpty ? "" : "; " + r.check.joined(separator: ", "))\(r.signs.isEmpty ? "" : "; " + r.signs.map(\.rawValue).joined(separator: ", "))" }.joined(separator: "\n") }.joined(separator: "\n\n")
+    }
     private func gap(_ r: Record) -> Int? { r.sound.map { $0 + (r.pause ?? 0) } }
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 20) {
                 Text("How quick they were").font(.largeTitle.weight(.bold)).accessibilityAddTraits(.isHeader)
                 Text("Half of the answers could be heard \(s(middle(all.compactMap(gap)))) after you stopped talking, or sooner.").font(.title3.weight(.semibold)).fixedSize(horizontal: false, vertical: true)
+                ShareLink("Send these talks", item: written).font(.body.weight(.semibold)).frame(minHeight: 44)
                 Text("Slowest \(s(all.compactMap(gap).max())). \(all.count) answers. \(Talker.room)").font(.footnote).opacity(0.88)
                 ForEach(Array(all.enumerated()), id: \.offset) { _, r in
                     VStack(alignment: .leading, spacing: 2) {
