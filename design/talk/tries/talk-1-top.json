@@ -1,0 +1,154 @@
+{
+ "who": "buwa",
+ "level": "",
+ "talk": [
+  {
+   "role": "user",
+   "content": "बुवा, चिया खानुभयो?"
+  },
+  {
+   "role": "assistant",
+   "content": "हो, म त चिया खाइहालेँ। आज अलि कडा थियो।",
+   "means": "Dad, did you have tea?",
+   "en": "Yes, I just finished my tea. It was quite strong today.",
+   "faults": [],
+   "tries": 1
+  },
+  {
+   "role": "user",
+   "content": "आज त पानीले बाटो हिलै हिलो रहेछ"
+  },
+  {
+   "role": "assistant",
+   "content": "धेरै पानी पर्दा सधैँ फोहोर हुन्छ। हिँड्दा ध्यान दिनुपर्छ।",
+   "means": "The road is all muddy with the rain today",
+   "en": "It always gets messy when it rains heavily. You need to be careful walking.",
+   "faults": [],
+   "tries": 1
+  },
+  {
+   "role": "user",
+   "content": "बुवा, तपाईंले कति वर्ष पढाउनुभयो?"
+  },
+  {
+   "role": "assistant",
+   "content": "ती तीस वर्ष, स्कुलमा सबै वर्ष। जीवन जस्तै लाग्यो।",
+   "means": "Dad, how many years did you teach?",
+   "en": "Thirty years, all those years in the school. It felt like a lifetime.",
+   "faults": [],
+   "tries": 1
+  },
+  {
+   "role": "user",
+   "content": "मलाई त गणित देख्दै डर लाग्थ्यो"
+  },
+  {
+   "role": "assistant",
+   "content": "डर त एउटा बानी मात्र हो, थाहा छ नि। अभ्यास गर्दा गाह्रो कुरा सजिलो हुन्छ।",
+   "means": "I used to be scared of math",
+   "en": "Fear is just a habit, you know. Practice makes the difficult things easy.",
+   "faults": [],
+   "tries": 1
+  },
+  {
+   "role": "user",
+   "content": "नेपालले आज जित्ला त?"
+  },
+  {
+   "role": "assistant",
+   "content": "आशा गर्छु! पछि हरि सँग बोलाउँछु।",
+   "means": "Will Nepal win today?",
+   "en": "I hope so! I'll be shouting for them at Hari's later.",
+   "faults": [],
+   "tries": 1
+  },
+  {
+   "role": "user",
+   "content": "मेरो साथीले एउटा कुकुर दिन्छु भन्दैछ, पालौँ?"
+  },
+  {
+   "role": "assistant",
+   "content": "कुकुर हो, साँच्चै? तर सार्िताका जुत्ता सबै नखाई ध्यान राख्नु है।",
+   "means": "My friend said he will give me a dog, should I keep it?",
+   "en": "A dog, really? Just make sure it doesn't chew up all of Sarita's slippers.",
+   "faults": [
+    "no such word: सार्िताका"
+   ],
+   "tries": 3
+  },
+  {
+   "role": "user",
+   "content": "अनि घुमाउन को लैजाने?"
+  },
+  {
+   "role": "assistant",
+   "content": "खाली फुर्सद हुँदा निकाल। तर राम्ररी खुवाउनु है।",
+   "means": "And who will take it out for walks?",
+   "en": "You can take it out when you are free. Just make sure you feed it properly.",
+   "faults": [],
+   "tries": 2
+  },
+  {
+   "role": "user",
+   "content": "गाउँमा तपाईंको कुकुर थियो?"
+  },
+  {
+   "role": "assistant",
+   "content": "होइन, त्यो बेला हामीसँग कुकुर थिएन। मुख्यतया कुखुरा थिए।",
+   "means": "Did you have a dog in the village?",
+   "en": "No, we didn't have a dog then. We had chickens, mostly.",
+   "faults": [],
+   "tries": 1
+  },
+  {
+   "role": "user",
+   "content": "बुवा, मेरो फोनमा अचेल चार्जै टिक्दैन"
+  },
+  {
+   "role": "assistant",
+   "content": "सायद नयाँ ब्याट्री चाहिन्छ। राति चार्जमा राखेर हेर।",
+   "means": "Dad, my phone doesn't hold a charge these days",
+   "en": "Maybe it needs a new battery. Try leaving it on the charger overnight.",
+   "faults": [],
+   "tries": 1
+  },
+  {
+   "role": "user",
+   "content": "कति पर्छ होला ब्याट्री फेर्न?"
+  },
+  {
+   "role": "assistant",
+   "content": "ठीक मूल्य कति होला, मलाई थाहा छैन। पहिले पसलमा सोध।",
+   "means": "How much will it cost to change the battery?",
+   "en": "I don't know the exact price. You should ask the repair shop first.",
+   "faults": [],
+   "tries": 1
+  },
+  {
+   "role": "user",
+   "content": "अनि मैले अघि कुन जनावर पाल्ने कुरा गरेको?"
+  },
+  {
+   "role": "assistant",
+   "content": "कुकुरको कुरा गर्दा, सरिताको सामानमा ध्यान दिनु है।",
+   "means": "And what animal did I mention keeping earlier?",
+   "en": "You mentioned a dog. Just be careful with Sarita's belongings.",
+   "faults": [],
+   "tries": 1
+  },
+  {
+   "role": "user",
+   "content": "ल बुवा, म चस्मा खोजिदिन्छु"
+  },
+  {
+   "role": "assistant",
+   "content": "धन्यवाद, प्यारो। म त घरमै कही हराउँछु यी।",
+   "means": "Okay Dad, I will find your glasses",
+   "en": "Thank you, dear. I always lose them somewhere in the house.",
+   "faults": [
+    "bookish: धन्यवाद"
+   ],
+   "tries": 3
+  }
+ ]
+}

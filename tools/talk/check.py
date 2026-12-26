@@ -30,21 +30,29 @@ def tags(w):
 
 
 HINDI = {plain(w) for w in "हाँ चाय हम हमे हमें अच्छा बहुत नहीं मुझे तुम तुम्हारा आप आपको क्यों और लेकिन बेटा पैसे अभी थोड़ा थोडा ठीकहै सब्जी रोटीयाँ मेरेको कैसे जाओ करो खाओ पीयो पिओ आओ बैठो सुनो मत जल्दी सिर्फ वो ये उनको कल परसो बोलो देखो रहा रही रहे था थी है। की में से का".split()} - {plain("से"), plain("का"), plain("कि")}
-BOOK = {plain(w) for w in "अत्यन्त अवश्य कृपया धन्यवाद स्वागत प्रसन्न यद्यपि तथापि आवश्यकता उपलब्ध सम्पूर्ण विश्राम भोजन निवास प्रिय पुत्र पुत्री स्वादिष्ट सहायता पश्चात्".split()}
+BOOK = {plain(w) for w in "अत्यन्त अवश्य कृपया धन्यवाद स्वागत प्रसन्न यद्यपि तथापि आवश्यकता उपलब्ध सम्पूर्ण विश्राम भोजन निवास प्रिय पुत्र पुत्री स्वादिष्ट सहायता पश्चात् थकित अस्तव्यस्त भावुक महसुस प्रयोग अवस्था समस्या व्यस्त चिन्तित हेरचाह सुनिश्चित अनुभव प्रशंसा उत्तम सुन्दर शुभ रात्री साहस".split()}
 WORD = re.compile(r"[\u0900-\u0963\u0970-\u097f\u200d\u200c'’]+")
 
 
-def load(lexicon, least=15):
-    d = json.loads(pathlib.Path(lexicon).read_text(encoding="utf-8")); return {plain(w) for w, n in d.items() if n >= least} | set(FORMS) | {plain(w) for w in EXTRA}
+def load(lexicon, least=40):
+    """The words of the app's own list, or of a new count from lexicon.py; there, what's only a known word with an ending is left out."""
+    if str(lexicon).endswith(".txt"): return {l.split("\t")[0] for l in pathlib.Path(lexicon).read_text(encoding="utf-8").splitlines()}
+    d = json.loads(pathlib.Path(lexicon).read_text(encoding="utf-8")); base = {plain(w) for w, n in d.items() if n >= least}; ends = [plain(x) for x in TAILS]; must = set(FORMS) | {plain(w) for w in EXTRA}; both = base | must
+    return {w for w in base if len(w) > 1 and not any(w.endswith(t) and len(w) > len(t) + 3 and w[:-len(t)] in both for t in ends)} | must
 
 
-EXTRA = """हाहा हाहाहा आहा अँ नि है रे क्या त लु ल ला अनि ए ओहो अरे हस् हस हजुर उता यता भान्सा करेसा छत गुन्द्रुक ढिँडो मस्यौरा आलुतामा सेलरोटी कोठी डोको नाम्लो पिँढी अहिल्यै भरे सबेरै बेलुका एकछिन अलिकति अलिअलि जम्मै कता कताबाट बरु खुब साह्रै कस्तरी यसरी त्यसरी उसरी कहाँको मुला धेरैजसो सधैँ चिसो तातो नुनिलो टर्रो बासी सागपात दाल-भात भनिस्यो नभनेको आँट घुँडा कम्मर पेटमा मुख मुखले लाटा लाटो लाटी मोरो मोरी छोरो छोरी नातिनी नाति बुहारी जुवाइँ ज्वाइँ सासू ससुरा दिदी बहिनी भाइ दाइ काका काकी मामा माइजू फुपू सानिमा ठूलीआमा ठूलोबुवा हजुरबुवा हजुरआमा""".split()
+EXTRA = """म र न त छ ल ए ऊ हाहा हाहाहा आहा अँ नि है रे क्या त लु ल ला अनि ए ओहो अरे हस् हस हजुर उता यता भान्सा करेसा छत गुन्द्रुक ढिँडो मस्यौरा आलुतामा सेलरोटी कोठी डोको नाम्लो पिँढी अहिल्यै भरे सबेरै बेलुका एकछिन अलिकति अलिअलि जम्मै कता कताबाट बरु खुब साह्रै कस्तरी यसरी त्यसरी उसरी कहाँको मुला धेरैजसो सधैँ चिसो तातो नुनिलो टर्रो बासी सागपात दाल-भात भनिस्यो नभनेको आँट घुँडा कम्मर पेटमा मुख मुखले लाटा लाटो लाटी मोरो मोरी छोरो छोरी नातिनी नाति बुहारी जुवाइँ ज्वाइँ सासू ससुरा दिदी बहिनी भाइ दाइ काका काकी मामा माइजू फुपू सानिमा ठूलीआमा ठूलोबुवा हजुरबुवा हजुरआमा""".split()
+
+
+TAILS = ("लाई", "ले", "को", "का", "की", "मा", "बाट", "सँग", "हरू", "हरूको", "पनि", "नै", "तिर", "भन्दा", "जस्तो", "सम्म", "मै", "कै", "लाइ")
+THIRD = "|".join(plain(x) for x in "बुवा आमा दाइ दिदि काका काकि उहा हजुरवुवा हजुरआमा ससुर सासु गुरु डाक्टर मामा माइजु फुपु हरि वहा".split())
+SMALL = {plain(w) for w in "म त नि है न अनि तिमी तिम्रो मेरो छ हो के पनि यो त्यो अलि भयो गर ल मलाई तिमीलाई हुन्छ".split()}
 
 
 def known(w, lex):
     w = plain(w)
     if w in lex or tags(w): return True
-    for s in ("लाई", "ले", "को", "का", "की", "मा", "बाट", "सँग", "हरू", "हरूको", "पनि", "नै", "तिर", "भन्दा", "जस्तो", "सम्म", "मै", "कै", "लाइ"):
+    for s in TAILS:
         s = plain(s)
         if w.endswith(s) and len(w) > len(s) + 1 and w[:-len(s)] in lex: return True
     return False
@@ -55,12 +63,12 @@ def check(reply, talk, says, lex):
     if not ps: return [(9, "empty")]
     if re.search(r"[A-Za-z\u0980-\u0fff\u0600-\u06ff\u4e00-\u9fff*#\[\]]", reply): out.append((5, "not Nepali letters"))
     out += [(4, "Hindi: " + w) for w, p in zip(ws, ps) if p in HINDI]
-    out += [(2, "bookish: " + w) for w, p in zip(ws, ps) if p in BOOK]
+    out += [(2, "bookish: " + w) for w, p in zip(ws, ps) if any(p.startswith(b) for b in BOOK)]
     out += [(3, "no such word: " + w) for w in ws if not known(w, lex)]
     if len(ps) > 18: out.append((2, "long"))
     out += [(3, "said twice: " + a) for a, b in zip(ps, ps[1:]) if a == b and len(a) < 3]
     # how the learner is addressed. तपाईं forms also speak of someone respected, so they only count when no such person is in the sentence
-    third = re.search("बुवा|आमा|दाइ|दिदि|काका|काकि|उहा|हजुरवुवा|हजुरआमा|ससुर|सासु|गुरु|डाक्टर|मामा|माइजु|फुपु|हरि|वहा", " ".join(ps))
+    third = re.search(THIRD, " ".join(ps))
     if says == "2m":
         if re.search(plain("तपाईं"), " ".join(ps)) or plain("हजुर") in ps: out.append((4, "says तपाईं"))
         for w, p in zip(ws, ps):
@@ -80,12 +88,14 @@ def check(reply, talk, says, lex):
             if t and not t & {"1", "1p", "x", "imp"} : out.append((3, "म with " + v))
         if len(q) > 1 and q[0] in (plain("तिमी"), plain("तिमीले")):
             v = next((x for x in reversed(q) if tags(x) and x not in ("न", "नि", "त")), None); t = tags(v) if v else set()
-            if t and not t & {"2m", "x", "imp"}: out.append((3, "तिमी with " + v))
-    small = {plain(w) for w in "म त नि है न अनि तिमी तिम्रो मेरो छ हो के पनि यो त्यो अलि भयो गर ल मलाई तिमीलाई हुन्छ".split()}
-    me = set(ps) - small
+            if t and not t & {"2m", "x", "imp"} and v != plain("होला"): out.append((3, "तिमी with " + v))
+    small = SMALL; me = set(ps) - small
     for old in mine[-6:]:
         o = {plain(w) for w in WORD.findall(old)} - small
         if me and len(me & o) / len(me) > .6 and len(me & o) > 1: out.append((4, "said before: " + old)); break
+    runs = lambda q: {" ".join(q[i:i + 3]) for i in range(len(q) - 2)}
+    seen = runs(ps) & {r for m in mine[-8:] for r in runs([plain(w) for w in WORD.findall(m)])}
+    if seen: out.append((3, "words said before: " + sorted(seen)[0]))
     if mine and reply.strip() in mine: out.append((6, "the same again"))
     if reply.rstrip().endswith("?") and len(mine) > 1 and all(m.rstrip().endswith("?") for m in mine[-2:]): out.append((2, "third question in a row"))
     return out
