@@ -71,10 +71,13 @@ public struct Household: Codable, Sendable, Equatable {
     private func told(_ k: Kept, _ now: Date, _ c: Calendar) -> String { "\(k.byLearner ? "They told you" : "You told them") (\(Self.ago(k.day, now, c))): \(k.english)" }
     /// What comes back to them because of the line just said: what's nearest to it, and what the learner told lately when the line looks back.
     func recall(_ who: String, _ now: Date, _ talk: [TalkTurn], _ r: TalkRules, _ c: Calendar) -> [String] {
-        let l = talk.last?.text ?? "", line = r.meaning(([l] + r.words(in: l).map { $0[1] } + talk.compactMap(\.english).filter { !$0.isEmpty }.suffix(2)).joined(separator: " ")), kept = members[who]?.kept ?? []
-        var got = r.looksBack(l) ? Array(kept.filter(\.byLearner).suffix(4)) : []
-        let near = kept.enumerated().map { ($0, $1, TalkRules.bag($1.english).intersection(line).count) }.sorted { $0.2 == $1.2 ? $0.0 < $1.0 : $0.2 > $1.2 }.prefix(2)
-        for n in near where n.2 > 0 && !got.contains(n.1) { got.append(n.1) }
+        let l = talk.last?.text ?? "", kept = members[who]?.kept ?? []
+        let lately: [String] = talk.compactMap(\.english).filter { !$0.isEmpty }.suffix(2), words: [String] = r.words(in: l).map { $0[1] }
+        let line = r.meaning(([l] + words + lately).joined(separator: " "))
+        var got: [Kept] = r.looksBack(l) ? Array(kept.filter(\.byLearner).suffix(4)) : []
+        let score: [Int] = kept.map { TalkRules.bag($0.english).intersection(line).count }
+        let order: [Int] = kept.indices.sorted { a, b in score[a] == score[b] ? a < b : score[a] > score[b] }
+        for i in order.prefix(2) where score[i] > 0 && !got.contains(kept[i]) { got.append(kept[i]) }
         return got.map { told($0, now, c) }
     }
     private func me(_ who: String) -> Head { Head(bond: bonds[who], calls: calls) }
