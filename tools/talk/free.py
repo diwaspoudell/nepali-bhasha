@@ -9,7 +9,7 @@ import check  # noqa: E402
 
 PEOPLE = json.loads((HERE.parent.parent / "design/talk/people.json").read_text(encoding="utf-8"))
 SAYS = {"2m": "You say तिमी to them, with तिमी endings (आऊ, खायौ, गर न, तिम्रो), never तपाईं or हजुर.", "2h": "You say तपाईं to them, with respectful endings (आउनुस्, खानुभयो, गर्नुस् न), never तिमी."}
-VERSION = "talk-3"
+VERSION = "talk-4"
 
 
 def ask(messages, port=0, **k):
