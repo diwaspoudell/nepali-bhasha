@@ -147,7 +147,7 @@ public enum Caught: Equatable, Sendable {
                 return try await after(t, what, kind)
             case .line(let id, let isBuilt) where want.contains(id) || t.say.contains(id):
                 let what: Happened = isBuilt ? .built : tip != nil ? .helped : isSecond ? .second : .alone
-                note(id, what); return try await after(t, what, Meaning.shared.kind(of: c.lines[id]!.ne, in: t.meaning))
+                note(id, what); if family.otherwise.contains(id) { keep { $0.otherwise.remove(id) } }; return try await after(t, what, Meaning.shared.kind(of: c.lines[id]!.ne, in: t.meaning))
             case .unplaced(let said): // it says nothing about them, good or bad. People ask again once, and whoever talks in whole sentences isn't stopped at all. Nor is anyone who greets back, whatever it was
                 misses += 1; let isOver = misses > 1 || said.split(separator: " ").count > 3 || t.meaning == "helo"
                 stage.show(bar(isKnown, tip != nil && !isOver ? "I heard “\(said)”. Once more, if you like." : "I heard “\(said)”, and I can't place it. That's on me.")); try await stage.pause(1.5)

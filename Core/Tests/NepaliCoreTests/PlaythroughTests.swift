@@ -88,7 +88,7 @@ import Testing
     @Test func anotherTrueAnswerCountsWithoutClaimingTheLine() async throws {
         let s = Player2({ m, _ in m.turn == "well" ? .meant("notwell", said: "सन्चै छैन") : m.turn == "free" ? .unplaced(said: "टाउको दुख्यो") : self.right(m, 1) }), f = try await run(s) { try await $0.visit() }
         #expect(s.moments.contains { $0.turn == "free" } && f.standing.at("fine") == 3 && f.otherwise == ["fine"] && s.spoken.contains { $0.line == "ए, के भयो?" })
-        let g = try await run(Player2(right), f) { try await $0.visit() }; #expect(g.otherwise == ["fine"]) // a line put in by a test isn't a meaning
+        let g = try await run(Player2(right), f) { try await $0.visit() }; #expect(g.otherwise.isEmpty)
         let h = try await run(Player2({ m, _ in m.turn == "well" ? .meant("fine", said: "ठिकै छु") : self.right(m, 1) }), f) { try await $0.visit() }; #expect(h.otherwise.isEmpty)
     }
     /// They said something we couldn't place and are quiet the second time. It goes on, with no quiz and nothing whispered.
