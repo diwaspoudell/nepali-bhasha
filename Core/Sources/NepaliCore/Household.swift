@@ -89,7 +89,7 @@ public struct Household: Codable, Sendable, Equatable {
         for l in text.split(separator: "\n") {
             let l = l.drop { !$0.isLetter }; let first = l.prefix { $0.isLetter }, isLearner = first == "They"; guard isLearner || first == "I" else { continue }
             let t = String(l.dropFirst(first.count).drop { $0 == ":" || $0.isWhitespace }).trimmingCharacters(in: .whitespaces)
-            if !t.isEmpty, new.count < 5, !new.contains(where: { r.isSame(t, $0.english) }) {
+            if !t.isEmpty, !t.lowercased().hasPrefix("asked"), !t.lowercased().hasPrefix("they asked"), new.count < 5, !new.contains(where: { r.isSame(t, $0.english) }) {
                 m.kept.removeAll { r.isSame(t, $0.english) || r.isSame($0.english, t) } // what's newer takes the place of what it's about: was buying, has bought
                 new.append(Kept(byLearner: isLearner, english: t, day: Self.key(now, c)))
             }
