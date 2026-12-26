@@ -58,7 +58,7 @@ TURNS = [
     ("well", "fine", r"सन्चै (छ|छु|हुनुहुन्छ)|ठिकै छ|सबै ठिक"),
     ("ate", "yes", r"खाना खा(एँ|यो|इसक)"),
     ("ate", "notyet", r"खाना खा(एको|को) छैन|अहिलेसम्म खा(एको|को) छैन"),
-    ("eat", "ok", r"^(हुन्छ|हस्|ल)"),
+    ("eat", "ok", r"^(हुन्छ|हस्|ल)([ ,।]|$)"),
     ("more", "no", r"पुग्यो|अघाएँ|पेट भरियो"),
     ("speak", "learning", r"नेपाली (सिक्दै|सिकिरहेको|सिक्न)"),
     ("ill", "care", r"औषधि खा|आराम गर|डाक्टर"),
@@ -259,8 +259,8 @@ def main():
     only = int(sys.argv[sys.argv.index("--only") + 1]) if "--only" in sys.argv else None
     folder.mkdir(parents=True, exist_ok=True)
     fetch(folder)
-    stretches = choose(pool(folder))
     everyone = pool(folder)
+    stretches = choose(everyone)
     rng = random.Random(SEED + 1)
     others = {}
     for s in stretches:
@@ -375,6 +375,7 @@ def main():
         row("two / conversation", "two / conversation"),
         row("women", "female"),
         row("men", "male"),
+        row("gender marked other", "other"),
         "",
         f"Speakers: {len(speakers)} people, at most {PER_SPEAKER} "
         "stretches from one person. Stretches by archive: " +
