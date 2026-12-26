@@ -160,9 +160,9 @@ def recordings(folder):
     for line in index.read_text(encoding="utf-8").splitlines():
         cols = line.split("\t")
         if len(cols) >= 2 and cols[0] in wavs and clean(cols[1]):
-            by_speaker[cols[0].split("_")[0]].append(
+            by_speaker[cols[0].split("_")[1]].append(
                 {"collection": "slr43", "id": cols[0],
-                 "speaker": cols[0].split("_")[0], "gender": "female",
+                 "speaker": cols[0].split("_")[1], "gender": "female",
                  "text": cols[1].strip(), "path": str(wavs[cols[0]])})
     for speaker in sorted(by_speaker):
         group = sorted(by_speaker[speaker], key=lambda r: r["id"])
