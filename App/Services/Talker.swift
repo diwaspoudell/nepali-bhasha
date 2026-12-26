@@ -4,6 +4,7 @@ import Foundation
 import LiteRTLM
 #endif
 import NepaliCore
+import os
 import UIKit
 
 /// What a free talk needs beside the app: the model that makes up what they say, and the two voices. 3.6 GB, so it only comes when someone asks for it.
