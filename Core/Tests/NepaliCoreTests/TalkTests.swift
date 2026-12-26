@@ -36,7 +36,7 @@ struct TalkTests {
         #expect(!rules.faults("अब बस।", after: []).contains { $0.what.hasPrefix("an order") })
     }
     @Test func theSameRepliesAreThrownOut() {
-        for t in f.talks { let all = turns(t); for w in t.faults { let got = rules.faults(all[w.at].text, after: Array(all[..<w.at])); #expect(got.map(\.what) == w.what, "\(all[w.at].text)"); #expect(got.map(\.weight).reduce(0, +) == w.weight) } }
+        for t in f.talks { let all = turns(t); for w in t.faults { let got = rules.faults(all[w.at].text, after: Array(all[..<w.at]), english: all[w.at].english ?? ""); #expect(got.map(\.what) == w.what, "\(all[w.at].text)"); #expect(got.map(\.weight).reduce(0, +) == w.weight) } }
     }
     @Test func anAnswerIsReadWhileItsWritten() {
         #expect(rules.read("They mean: I'm tired\nI answer: Sit down.\nIn Nepali: बस न।\nMore").nepali == "बस न।"); #expect(rules.read("They mean: I'm ti").english == ""); #expect(rules.read("Frost on the greens.\nIn Nepali: ओस पर्यो।").english == "Frost on the greens.")

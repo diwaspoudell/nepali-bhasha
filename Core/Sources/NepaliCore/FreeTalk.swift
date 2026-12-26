@@ -88,12 +88,12 @@ public struct Record: Codable, Sendable, Equatable {
                 var text = ""; tries += 1; let again = isLoose; isLoose = true
                 for try await t in mind.say(heard + (asked.note ?? "") + (i > 0 ? " (Say it another way.)" : ""), most: 130, again: again) {
                     text = t; let r = rules.read(t); guard spoken == nil, let s = TalkRules.first(of: r.nepali, isWhole: false) else { continue }
-                    let f = rules.faults(s, after: old, says: says); if weight(f) >= 3 { break }
+                    let f = rules.faults(s, after: old, says: says, english: r.english); if weight(f) >= 3 { break }
                     spoken = s; at = passed(); first(Line(ne: s, ro: Sounds.latin(s), en: r.english))
                 }
                 try Task.checkCancellation(); var r = rules.read(text); guard !r.nepali.isEmpty else { continue }
-                var f = rules.faults(r.nepali, after: old, says: says)
-                if let spoken, weight(f) >= 3 { r.nepali = spoken; f = rules.faults(spoken, after: old, says: says) } // what's wrong stands in the rest: that isn't said
+                var f = rules.faults(r.nepali, after: old, says: says, english: r.english)
+                if let spoken, weight(f) >= 3 { r.nepali = spoken; f = rules.faults(spoken, after: old, says: says, english: r.english) } // what's wrong stands in the rest: that isn't said
                 if best == nil || weight(f) < weight(best!.faults) { best = (r.means, r.english, r.nepali, f) }
             }
             guard let b = best else { throw Trouble.nothingToSay }

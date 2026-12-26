@@ -18,9 +18,14 @@ What was told to one stays with that one, unless they'd mention it at home: then
 
 ## How an answer comes about
 
-1. In English: what did they mean, and what would I say? The whole talk is kept in English beside the Nepali, because the model thinks better there.
-2. In Nepali, up to three ways, with the ten nearest things family says in front (`phrases.txt`, **unchecked**).
-3. The check throws out what's wrong. It only ever rejects, it never writes. Among the rest the model picks.
+In one step, because a gap of several seconds breaks a talk however good the Nepali is (`tools/talk/one.py`, in the app `Talk.swift` and `FreeTalk.swift`):
+
+1. Before the talk the model reads everything that stays: the person, their memory, sixty things said at home, examples. That's kept, so that each turn it only reads the new line.
+2. In a pause of half a second it begins to answer, before it's sure that the learner is done. If they go on, that answer is dropped.
+3. It writes what it would say in English, then the same in Nepali, then what it took the learner to mean. The first Nepali sentence is checked and spoken as soon as it's there.
+4. The check only ever rejects, it never writes. A heavy fault has the answer written once more. A fault after the first sentence: the rest isn't said.
+
+The earlier way took three steps (`two.py`: plan in English, three ways to say it, pick one). It was four times slower and no better.
 
 | Part | Where |
 | --- | --- |

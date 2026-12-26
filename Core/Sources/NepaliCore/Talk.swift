@@ -140,6 +140,12 @@ public final class TalkRules: @unchecked Sendable { // nothing here changes once
 
     // MARK: - What the model is given
 
+    static func sentences(_ s: String) -> [String] {
+        var out: [String] = [], now = "", wasEnd = false
+        for c in s { if c.isWhitespace, wasEnd { if !now.isEmpty { out.append(now) }; now = ""; continue }; now.append(c); wasEnd = ".?!".contains(c) }
+        if !now.isEmpty { out.append(now) }
+        return out
+    }
     /// The harder words of what the learner said, with their meaning.
     func words(in nepali: String) -> [[String]] {
         let ws = Self.nepali(nepali, marks: false).map(Self.plain), line = ws.joined(separator: " ")
@@ -208,7 +214,7 @@ public final class TalkRules: @unchecked Sendable { // nothing here changes once
     // MARK: - What's wrong with a reply
 
     /// Nothing found isn't the same as good Nepali.
-    public func faults(_ reply: String, after talk: [TalkTurn], says: String = "2m") -> [Fault] {
+    public func faults(_ reply: String, after talk: [TalkTurn], says: String = "2m", english: String = "") -> [Fault] {
         let ws = Self.nepali(reply), ps = ws.map(Self.plain), mine = talk.filter { !$0.isLearner }.map(\.text); var out: [Fault] = []
         let add = { (w: Int, t: String) in out.append(Fault(weight: w, what: t)) }
         if ps.isEmpty { return [Fault(weight: 9, what: "empty")] }
@@ -239,6 +245,11 @@ public final class TalkRules: @unchecked Sendable { // nothing here changes once
                 let t = tags(Self.plain(v)); if t.contains(.timi), t.contains(.order) || v.hasSuffix(scalars: "ऊ") || v.hasSuffix(scalars: "उ") { add(1, "an order for later: " + v) }
             }
             if [Self.plain("तिमी"), Self.plain("तिमीले")].contains(q[0]), let v = verb(["न", "नि", "त"]), tags(v).isDisjoint(with: [.timi, .nobody, .order]), v != Self.plain("होला") { add(3, "तिमी with " + v) }
+        }
+        // When the English is about the speaker, the Nepali has to be too: सुनिनँ, not सुनेन.
+        for (a, b) in zip(Self.sentences(english), reply.split(whereSeparator: { "।?!".contains($0) }).filter({ !$0.allSatisfy(\.isWhitespace) })) where ["I ", "I'll ", "I'm ", "I'd ", "I've "].contains(where: { a.hasPrefix($0) }) {
+            guard let v = Self.nepali(String(b)).reversed().first(where: { let p = Self.plain($0); return !["न", "नि", "त"].contains(p) && !self.tags(p).isEmpty }) else { continue }
+            let t = tags(Self.plain(v)), l = Self.plain(String(b)); if t.isDisjoint(with: [.i, .we, .order, .nobody]), !["मलाई", "मेर", "हाम"].contains(where: { l.contains(Self.plain($0)) }) { add(3, "not about me: " + v) }
         }
         let me = Set(ps).subtracting(small)
         for old in mine.suffix(6) {

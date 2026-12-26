@@ -71,7 +71,8 @@ def is_english(w):
     return key(w) in KEYS or any(w.endswith(t) and len(w) > len(t) + 2 and key(w[:-len(t)]) in KEYS for t in TAILS)
 
 
-def check(reply, talk, says, lex):
+def check(reply, talk, says, lex, en=""):
+    """en: what the reply should say, in English. When that's about the speaker, the Nepali has to be too: सुनिनँ, not सुनेन."""
     ws = WORD.findall(reply); ps = [plain(w) for w in ws]; out = []; mine = [m["content"] for m in talk if m["role"] == "assistant"]
     if not ps: return [(9, "empty")]
     if re.search(r"[A-Za-z\u0980-\u0fff\u0600-\u06ff\u4e00-\u9fff*#\[\]]", reply): out.append((5, "not Nepali letters"))
@@ -105,6 +106,9 @@ def check(reply, talk, says, lex):
         if len(q) > 1 and q[0] in (plain("तिमी"), plain("तिमीले")):
             v = next((x for x in reversed(q) if tags(x) and x not in ("न", "नि", "त")), None); t = tags(v) if v else set()
             if t and not t & {"2m", "x", "imp"} and v != plain("होला"): out.append((3, "तिमी with " + v))
+    for a, b in zip(re.split(r"(?<=[.?!])\s+", en), [x for x in re.split(r"[।?!]", reply) if x.strip()]):
+        q = [w for w in WORD.findall(b) if tags(w) and plain(w) not in ("न", "नि", "त")]; t = tags(q[-1]) if q else set()
+        if re.match(r"I('ll|'m|'d|'ve)? ", a) and t and t <= {"3l", "3m", "2m", "2l", "3h", "2h"} and not re.search("|".join(plain(x) for x in ("मलाई", "मेर", "हाम")), plain(b)): out.append((3, "not about me: " + q[-1]))
     small = SMALL; me = set(ps) - small
     for old in mine[-6:]:
         o = {plain(w) for w in WORD.findall(old)} - small

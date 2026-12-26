@@ -1,0 +1,489 @@
+{
+ "buwa": {
+  "kept": [
+   {
+    "by": "them",
+    "en": "Scooter broke down on the road.",
+    "day": "2026-12-26"
+   },
+   {
+    "by": "you",
+    "en": "We used bicycles in my time.",
+    "day": "2026-12-26"
+   },
+   {
+    "by": "them",
+    "en": "Will call the garage.",
+    "day": "2026-12-26"
+   },
+   {
+    "by": "you",
+    "en": "Tell them to hurry.",
+    "day": "2026-12-26"
+   },
+   {
+    "by": "them",
+    "en": "Asked about my reading.",
+    "day": "2026-12-26"
+   },
+   {
+    "by": "them",
+    "en": "Scooter is fixed.",
+    "day": "2026-12-28"
+   },
+   {
+    "by": "you",
+    "en": "Hope Nepal wins match.",
+    "day": "2026-12-28"
+   },
+   {
+    "by": "them",
+    "en": "Dog is barking outside.",
+    "day": "2026-12-28"
+   },
+   {
+    "by": "you",
+    "en": "Be careful on the way.",
+    "day": "2026-12-28"
+   },
+   {
+    "by": "them",
+    "en": "Leaving now.",
+    "day": "2026-12-28"
+   }
+  ],
+  "days": {
+   "2026-12-26": [
+    "You fixed old radio circuits.",
+    "You thought of Gorkha hills.",
+    "You watched fading December sun."
+   ],
+   "2026-12-28": [
+    "You dusted old radio parts.",
+    "You dreamed of Gorkha hills.",
+    "You watched weak December sun."
+   ]
+  },
+  "talks": 2
+ },
+ "family": [
+  {
+   "from": "buwa",
+   "en": "Scooter broke down on the road.",
+   "day": "2026-12-26"
+  },
+  {
+   "from": "aama",
+   "en": "Sister had a daughter today.",
+   "day": "2026-12-27"
+  },
+  {
+   "from": "buwa",
+   "en": "Scooter is fixed.",
+   "day": "2026-12-28"
+  }
+ ],
+ "visits": [
+  {
+   "who": "buwa",
+   "at": "2026-12-26T18:00",
+   "talk": [
+    {
+     "role": "assistant",
+     "content": "घाम बिस्तारै डुब्दै थियो।",
+     "en": "The sun was setting slowly.",
+     "faults": []
+    },
+    {
+     "role": "user",
+     "content": "बुवा, के पढ्दै हुनुहुन्छ?",
+     "note": ""
+    },
+    {
+     "role": "assistant",
+     "content": "पुरानो पत्रिका मात्र पढ्दै छु। खासै के छैन।",
+     "means": "what are you reading",
+     "en": "Just the old newspaper. Nothing exciting.",
+     "faults": [],
+     "ms": 4080,
+     "tokens": [
+      2359,
+      38
+     ],
+     "others": []
+    },
+    {
+     "role": "user",
+     "content": "मेरो स्कुटर बिग्रियो नि बाटोमै",
+     "note": "\n(बाटो = road, way)"
+    },
+    {
+     "role": "assistant",
+     "content": "ओहो! तिमी कहाँ अड्किएको छौ?",
+     "means": "my scooter broke down on the road",
+     "en": "Oh dear! Where exactly are you stuck?",
+     "faults": [],
+     "ms": 4856,
+     "tokens": [
+      2428,
+      39
+     ],
+     "others": []
+    },
+    {
+     "role": "user",
+     "content": "ब्रेकले काम गर्दैन",
+     "note": ""
+    },
+    {
+     "role": "assistant",
+     "content": "त्यो त समस्या भयो। तिमीलाई मेकानिक चाहिन्छ।",
+     "means": "the brakes don't work",
+     "en": "That's a problem. You need a mechanic.",
+     "faults": [
+      "bookish: समस्या"
+     ],
+     "ms": 3719,
+     "tokens": [
+      2483,
+      43
+     ],
+     "others": []
+    },
+    {
+     "role": "user",
+     "content": "ग्यारेजमा कति लाग्ला?",
+     "note": ""
+    },
+    {
+     "role": "assistant",
+     "content": "थाहा छैन। सायद केही हजार रुपैयाँ लाग्ला।",
+     "means": "how much will it cost at the garage",
+     "en": "I don't know. Maybe a few thousand rupees.",
+     "faults": [],
+     "ms": 4345,
+     "tokens": [
+      2546,
+      47
+     ],
+     "others": []
+    },
+    {
+     "role": "user",
+     "content": "तपाईंको पालामा के चढ्नुहुन्थ्यो?",
+     "note": ""
+    },
+    {
+     "role": "assistant",
+     "content": "हामी साइकल चलाउँथ्यौँ, सजिलो चीजहरू।",
+     "means": "what did you ride in your time",
+     "en": "We used bicycles, simple things.",
+     "faults": [],
+     "ms": 3581,
+     "tokens": [
+      2617,
+      40
+     ],
+     "others": []
+    },
+    {
+     "role": "user",
+     "content": "ल म फोन गर्छु ग्यारेजमा",
+     "note": ""
+    },
+    {
+     "role": "assistant",
+     "content": "फोन गर र उनीहरूलाई छिटो भन्नु।",
+     "means": "I'll call the garage",
+     "en": "Call them and tell them to hurry.",
+     "faults": [],
+     "ms": 3412,
+     "tokens": [
+      2676,
+      39
+     ],
+     "others": []
+    }
+   ]
+  },
+  {
+   "who": "aama",
+   "at": "2026-12-27T19:00",
+   "talk": [
+    {
+     "role": "assistant",
+     "content": "घाम त धेरै चर्को थियो।",
+     "en": "The sun was quite strong today.",
+     "faults": []
+    },
+    {
+     "role": "user",
+     "content": "आमा, एउटा कुरा भनूँ? बुवालाई चाहिँ नभन्नुस् है",
+     "note": "\n(कुरा = thing, matter, talk)"
+    },
+    {
+     "role": "assistant",
+     "content": "हुन्छ, भन। बुवालाई भन्दैन।",
+     "means": "Can I tell you something? Don't tell Dad, okay?",
+     "en": "Okay, tell me. I won't tell him.",
+     "faults": [],
+     "ms": 21243,
+     "tokens": [
+      2402,
+      49
+     ],
+     "others": []
+    },
+    {
+     "role": "user",
+     "content": "म जागिर छोड्ने विचारमा छु",
+     "note": "\n(जागिर = job)"
+    },
+    {
+     "role": "assistant",
+     "content": "राम्ररी सोचेर गर। नयाँ राम्रो हुन्छ।",
+     "means": "I am thinking of quitting my job",
+     "en": "Think carefully. A new one is better.",
+     "faults": [],
+     "ms": 8265,
+     "tokens": [
+      2477,
+      41
+     ],
+     "others": []
+    },
+    {
+     "role": "user",
+     "content": "डर त लाग्छ नि",
+     "note": "\n(डर = fear)"
+    },
+    {
+     "role": "assistant",
+     "content": "डराउनु पर्दैन। सबै भइहाल्छ नि।",
+     "means": "I am scared",
+     "en": "Don't be afraid. Everything happens.",
+     "faults": [],
+     "ms": 3825,
+     "tokens": [
+      2540,
+      38
+     ],
+     "others": []
+    },
+    {
+     "role": "user",
+     "content": "अनि मेरो दिदीको छोरी भयो नि आज!",
+     "note": "\n(दिदी = older sister; छोरी = daughter)"
+    },
+    {
+     "role": "assistant",
+     "content": "ओहो, तिम्रो परिवारलाई धेरै बधाई छ!",
+     "means": "My sister had a daughter today!",
+     "en": "Oh, congratulations to your family!",
+     "faults": [],
+     "ms": 8443,
+     "tokens": [
+      2614,
+      39
+     ],
+     "others": [
+      "ओहो, कति राम्रो! बधाई छ उनको!"
+     ]
+    },
+    {
+     "role": "user",
+     "content": "नाम त राखेको छैन अझै",
+     "note": ""
+    },
+    {
+     "role": "assistant",
+     "content": "अलि पर्ख। राम्रो नाम आउँछ।",
+     "means": "A name hasn't been given yet",
+     "en": "Wait a little longer. A good name will come.",
+     "faults": [],
+     "ms": 4075,
+     "tokens": [
+      2672,
+      42
+     ],
+     "others": []
+    },
+    {
+     "role": "user",
+     "content": "ल, भोलि हस्पिटल जाऔँ है सँगै",
+     "note": "\n(भोलि = tomorrow)"
+    },
+    {
+     "role": "assistant",
+     "content": "हुन्छ, म बिहान तयार हुन्छु।",
+     "means": "Let's go to the hospital together tomorrow",
+     "en": "Okay, I will be ready in the morning.",
+     "faults": [],
+     "ms": 3886,
+     "tokens": [
+      2746,
+      39
+     ],
+     "others": []
+    }
+   ]
+  },
+  {
+   "who": "buwa",
+   "at": "2026-12-28T08:00",
+   "talk": [
+    {
+     "role": "assistant",
+     "content": "यो समय घाम कमजोर छ।",
+     "en": "The sun is weak this time of year.",
+     "faults": []
+    },
+    {
+     "role": "user",
+     "content": "बुवा, आमाले केही भन्नुभयो?",
+     "note": ""
+    },
+    {
+     "role": "assistant",
+     "content": "आमाले दिदीको छोरी भएको भन्नुभयो।",
+     "means": "what did mother say",
+     "en": "She said the sister had a daughter.",
+     "faults": [],
+     "ms": 4025,
+     "tokens": [
+      2491,
+      37
+     ],
+     "others": []
+    },
+    {
+     "role": "user",
+     "content": "मेरो काम कस्तो चल्दैछ भन्ने सुन्नुभयो?",
+     "note": ""
+    },
+    {
+     "role": "assistant",
+     "content": "खासै सुनेन। राम्रो खबर सुनाऊ।",
+     "means": "did you hear how my work is going",
+     "en": "Not really. Tell me the good news.",
+     "faults": [],
+     "ms": 3884,
+     "tokens": [
+      2553,
+      39
+     ],
+     "others": []
+    },
+    {
+     "role": "user",
+     "content": "स्कुटर त बन्यो नि",
+     "note": ""
+    },
+    {
+     "role": "assistant",
+     "content": "राम्रो भयो। ग्यारेजलाई भन है।",
+     "means": "the scooter is fixed",
+     "en": "Good. Tell the garage they did well.",
+     "faults": [],
+     "ms": 3539,
+     "tokens": [
+      2609,
+      37
+     ],
+     "others": []
+    },
+    {
+     "role": "user",
+     "content": "आज बेलुका क्रिकेट छ रे",
+     "note": "\n(बेलुका = evening)"
+    },
+    {
+     "role": "assistant",
+     "content": "आशा छ नेपालले यो खेल जित्छ।",
+     "means": "there is cricket this evening",
+     "en": "I hope Nepal wins this match.",
+     "faults": [],
+     "ms": 3149,
+     "tokens": [
+      2669,
+      33
+     ],
+     "others": []
+    },
+    {
+     "role": "user",
+     "content": "बाहिर कुकुर किन भुकेको?",
+     "note": "\n(कुकुर = dog)"
+    },
+    {
+     "role": "assistant",
+     "content": "सायद केही राम्रो सुँघिरहेको होला।",
+     "means": "why is the dog barking outside",
+     "en": "Perhaps it smells something good.",
+     "faults": [],
+     "ms": 3381,
+     "tokens": [
+      2729,
+      37
+     ],
+     "others": []
+    },
+    {
+     "role": "user",
+     "content": "ल म गएँ है",
+     "note": ""
+    },
+    {
+     "role": "assistant",
+     "content": "राम्ररी जानु है।",
+     "means": "okay, I'm leaving",
+     "en": "Be careful on the way.",
+     "faults": [],
+     "ms": 2623,
+     "tokens": [
+      2781,
+      30
+     ],
+     "others": []
+    }
+   ]
+  }
+ ],
+ "aama": {
+  "kept": [
+   {
+    "by": "them",
+    "en": "Thinking of quitting their job.",
+    "day": "2026-12-27"
+   },
+   {
+    "by": "them",
+    "en": "Sister had a daughter today.",
+    "day": "2026-12-27"
+   },
+   {
+    "by": "you",
+    "en": "Will be ready in the morning.",
+    "day": "2026-12-27"
+   },
+   {
+    "by": "them",
+    "en": "Let's go to the hospital tomorrow.",
+    "day": "2026-12-27"
+   },
+   {
+    "by": "you",
+    "en": "Will wait for a good name.",
+    "day": "2026-12-27"
+   }
+  ],
+  "days": {
+   "2026-12-27": [
+    "You tended roof veggies today.",
+    "You cooked warm dinner for everyone.",
+    "You watched the cold Kathmandu evening."
+   ]
+  },
+  "talks": 1
+ }
+}

@@ -5,7 +5,7 @@ import os, pathlib, re, sys
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
 import free, two
 
-ORDER = os.environ.get("ORDER", "men"); STYLE = int(os.environ.get("STYLE", "60"))
+ORDER = os.environ.get("ORDER", "enm"); STYLE = int(os.environ.get("STYLE", "60"))
 HEAD = {"m": "They mean:", "e": "I answer:", "n": "In Nepali:"}
 RULE = """
 
@@ -68,6 +68,6 @@ def reply(who, talk, lex, level="", tries=2, port=0, mind=None):
     ms, all_ = 0, []
     for i in range(tries):
         r = free.ask(reading(who, talk, level, mind), port, temperature=.4 if i == 0 else .8, seed=5 + i + len(talk), max_tokens=130); ms += r["ms"]; p = parse(r["text"])
-        f = check.check(p["text"], [] if two.LOST.search(talk[-1]["content"]) else talk[:-1], free.PEOPLE[who]["says"], lex); all_.append({**p, "faults": [y for _, y in f], "w": sum(x for x, _ in f), "out": r.get("out"), "in": r.get("in")})
+        f = check.check(p["text"], [] if two.LOST.search(talk[-1]["content"]) else talk[:-1], free.PEOPLE[who]["says"], lex, p["en"]); all_.append({**p, "faults": [y for _, y in f], "w": sum(x for x, _ in f), "out": r.get("out"), "in": r.get("in")})
         if all_[-1]["w"] < 3 and p["en"]: break
     b = min(all_, key=lambda x: x["w"]); return {**b, "ms": ms, "tries": all_}

@@ -1,0 +1,495 @@
+{
+ "aama": {
+  "kept": [
+   {
+    "by": "them",
+    "en": "Boss gives tension at new office.",
+    "day": "2026-12-26"
+   },
+   {
+    "by": "you",
+    "en": "I saw cold Kathmandu evening today.",
+    "day": "2026-12-26"
+   },
+   {
+    "by": "them",
+    "en": "Tomorrow they will buy a guitar.",
+    "day": "2026-12-26"
+   },
+   {
+    "by": "you",
+    "en": "I will wake them up at six.",
+    "day": "2026-12-26"
+   },
+   {
+    "by": "them",
+    "en": "They are going to sleep now.",
+    "day": "2026-12-26"
+   },
+   {
+    "by": "them",
+    "en": "Bought the guitar yesterday.",
+    "day": "2026-12-27"
+   },
+   {
+    "by": "them",
+    "en": "Boss did not come to office.",
+    "day": "2026-12-27"
+   },
+   {
+    "by": "you",
+    "en": "Knee is stiff because of cold.",
+    "day": "2026-12-27"
+   },
+   {
+    "by": "them",
+    "en": "Friend can keep cat next week.",
+    "day": "2026-12-27"
+   },
+   {
+    "by": "them",
+    "en": "Will bring friend's cat tomorrow.",
+    "day": "2026-12-30"
+   },
+   {
+    "by": "you",
+    "en": "Keep cat inside if it is clean.",
+    "day": "2026-12-30"
+   },
+   {
+    "by": "them",
+    "en": "Cat only eats fish.",
+    "day": "2026-12-30"
+   },
+   {
+    "by": "you",
+    "en": "Aunt has not called yet.",
+    "day": "2026-12-30"
+   },
+   {
+    "by": "them",
+    "en": "Going to office, is late.",
+    "day": "2026-12-30"
+   }
+  ],
+  "days": {
+   "2026-12-26": [
+    "You chopped greens for dinner.",
+    "You saw the cold Kathmandu evening.",
+    "You planned Pokhara trip ideas."
+   ],
+   "2026-12-27": [
+    "You warmed the soup for supper.",
+    "You watched the cold clouds drift.",
+    "You counted roof tomato growth."
+   ],
+   "2026-12-30": [
+    "You chopped winter greens this morning.",
+    "You warmed soup for the family.",
+    "You counted roof tomato growth again."
+   ]
+  },
+  "talks": 3
+ },
+ "family": [
+  {
+   "from": "aama",
+   "en": "Tomorrow they will buy a guitar.",
+   "day": "2026-12-26"
+  },
+  {
+   "from": "aama",
+   "en": "Boss did not come to office.",
+   "day": "2026-12-27"
+  },
+  {
+   "from": "aama",
+   "en": "Going to office, is late.",
+   "day": "2026-12-30"
+  }
+ ],
+ "visits": [
+  {
+   "who": "aama",
+   "at": "2026-12-26T19:10",
+   "talk": [
+    {
+     "role": "assistant",
+     "content": "साग काटेको छ खानाको लागि।",
+     "en": "Greens were chopped for dinner.",
+     "faults": []
+    },
+    {
+     "role": "user",
+     "content": "आमा, म आइपुगेँ। आज त एकदम थाकेँ",
+     "note": ""
+    },
+    {
+     "role": "assistant",
+     "content": "थाकेको देखिन्छौ। भित्र आऊ, अलि आराम गर।",
+     "means": "I arrived, I am very tired today",
+     "en": "You look tired. Come in and rest a bit.",
+     "faults": [],
+     "ms": 4936,
+     "tokens": [
+      2357,
+      48
+     ],
+     "others": []
+    },
+    {
+     "role": "user",
+     "content": "नयाँ अफिसमा काम सुरु गरेको नि, हाकिम अलि टेन्सन दिने खालको छ",
+     "note": "\n(हाकिम = boss; नयाँ = new)"
+    },
+    {
+     "role": "assistant",
+     "content": "काममा होला नि, के आत्तिएको।",
+     "means": "since I started work in the new office, the boss is a bit of a tension-giving type",
+     "en": "He must be busy with work. Why worry?",
+     "faults": [],
+     "ms": 7417,
+     "tokens": [
+      2449,
+      51
+     ],
+     "others": []
+    },
+    {
+     "role": "user",
+     "content": "अनि तपाईंले आज के गर्नुभयो?",
+     "note": ""
+    },
+    {
+     "role": "assistant",
+     "content": "चिसो काठमाडौं साँझ हेरेँ।",
+     "means": "what did you do today?",
+     "en": "Saw the cold Kathmandu evening.",
+     "faults": [],
+     "ms": 2923,
+     "tokens": [
+      2519,
+      33
+     ],
+     "others": []
+    },
+    {
+     "role": "user",
+     "content": "भोलि म एउटा गितार किन्न जाँदै छु",
+     "note": "\n(भोलि = tomorrow)"
+    },
+    {
+     "role": "assistant",
+     "content": "गिटार? अब धेरै अभ्यास गर्नुपर्छ।",
+     "means": "tomorrow I am going to buy a guitar",
+     "en": "A guitar? You must practice a lot then.",
+     "faults": [],
+     "ms": 4195,
+     "tokens": [
+      2585,
+      43
+     ],
+     "others": []
+    },
+    {
+     "role": "user",
+     "content": "बजाउन त आउँदैन, सिक्ने हो",
+     "note": ""
+    },
+    {
+     "role": "assistant",
+     "content": "सिक्छौ नि! बिस्तारै गर।",
+     "means": "I can't play, I'm going to learn",
+     "en": "You will learn! Just take it slow.",
+     "faults": [],
+     "ms": 5617,
+     "tokens": [
+      2649,
+      43
+     ],
+     "others": []
+    },
+    {
+     "role": "user",
+     "content": "भोलि बिहान मलाई उठाइदिनुस् न, छ बजे",
+     "note": "\n(भोलि = tomorrow)"
+    },
+    {
+     "role": "assistant",
+     "content": "छ बजे? म तिमीलाई उठाउँछु।",
+     "means": "wake me up tomorrow morning at six",
+     "en": "Six o'clock? I'll wake you up then.",
+     "faults": [],
+     "ms": 5033,
+     "tokens": [
+      2726,
+      42
+     ],
+     "others": []
+    },
+    {
+     "role": "user",
+     "content": "ल म सुत्न गएँ",
+     "note": ""
+    },
+    {
+     "role": "assistant",
+     "content": "राम्ररी सुत। ढिलो नउठ।",
+     "means": "I'm going to sleep",
+     "en": "Sleep well. Don't stay up too late.",
+     "faults": [],
+     "ms": 4242,
+     "tokens": [
+      2784,
+      40
+     ],
+     "others": []
+    }
+   ]
+  },
+  {
+   "who": "aama",
+   "at": "2026-12-27T18:30",
+   "talk": [
+    {
+     "role": "assistant",
+     "content": "बादलहरू बग्दै थिए, अब सुप तयार छ।",
+     "en": "Clouds drifting, soup is ready now.",
+     "faults": []
+    },
+    {
+     "role": "user",
+     "content": "आमा, के गर्दै हुनुहुन्छ?",
+     "note": ""
+    },
+    {
+     "role": "assistant",
+     "content": "छतमा टमाटर गन्दै थिएँ।",
+     "means": "what are you doing",
+     "en": "Counting the tomatoes on the roof.",
+     "faults": [],
+     "ms": 7300,
+     "tokens": [
+      2467,
+      31
+     ],
+     "others": [
+      "बादलहरू हेर्दै थिएँ।"
+     ]
+    },
+    {
+     "role": "user",
+     "content": "हिजो मैले के किन्ने भनेको थिएँ, सम्झना छ?",
+     "note": "\n(सम्झना = memory, missing someone; हिजो = yesterday)"
+    },
+    {
+     "role": "assistant",
+     "content": "गिटार, हो। भोलि किन्ने हो?",
+     "means": "do you remember what I said I was going to buy yesterday?",
+     "en": "A guitar, yes. Will you buy it tomorrow?",
+     "faults": [],
+     "ms": 5913,
+     "tokens": [
+      2540,
+      48
+     ],
+     "others": []
+    },
+    {
+     "role": "user",
+     "content": "हो, किनेँ नि। अलि महँगो पर्‍यो",
+     "note": "\n(महँगो = expensive)"
+    },
+    {
+     "role": "assistant",
+     "content": "हुन्छ, हुन्छ। कमायौ नि त।",
+     "means": "I bought it. It was a bit expensive.",
+     "en": "Oh, that's okay. You earned it after all.",
+     "faults": [],
+     "ms": 10331,
+     "tokens": [
+      2621,
+      44
+     ],
+     "others": [
+      "अहो, दुःख लाग्यो। राम्रो छ कि छैन?"
+     ]
+    },
+    {
+     "role": "user",
+     "content": "अनि तपाईंको घुँडा कस्तो छ?",
+     "note": "\n(घुँडा = knee)"
+    },
+    {
+     "role": "assistant",
+     "content": "अलि कडा छ आज, चिसोले टोकेको छ।",
+     "means": "how is your knee?",
+     "en": "A little stiff today, the cold is biting.",
+     "faults": [],
+     "ms": 4232,
+     "tokens": [
+      2693,
+      41
+     ],
+     "others": []
+    },
+    {
+     "role": "user",
+     "content": "अफिसमा आज हाकिम आएनन्, रिल्याक्स भयो",
+     "note": "\n(हाकिम = boss)"
+    },
+    {
+     "role": "assistant",
+     "content": "राम्रो खबर। यो समय आराम गर।",
+     "means": "the boss didn't come to the office today, so I relaxed.",
+     "en": "That is good news. Take this time to rest.",
+     "faults": [],
+     "ms": 5472,
+     "tokens": [
+      2766,
+      46
+     ],
+     "others": []
+    },
+    {
+     "role": "user",
+     "content": "अर्को हप्ता साथीको बिरालो हाम्रोमा राख्न मिल्छ?",
+     "note": "\n(बिरालो = cat; साथी = friend; हप्ता = week)"
+    },
+    {
+     "role": "assistant",
+     "content": "सफा छ भने हुन्छ। भित्र राख्नु है।",
+     "means": "can my friend keep their cat at our place next week?",
+     "en": "If it's clean, sure. Just keep it inside.",
+     "faults": [],
+     "ms": 5232,
+     "tokens": [
+      2856,
+      49
+     ],
+     "others": []
+    }
+   ]
+  },
+  {
+   "who": "aama",
+   "at": "2026-12-30T07:40",
+   "talk": [
+    {
+     "role": "assistant",
+     "content": "छतको टमाटर राम्ररी बढ्दैछ।",
+     "en": "Roof tomatoes are growing well today.",
+     "faults": []
+    },
+    {
+     "role": "user",
+     "content": "आमा, चिया छ?",
+     "note": "\n(चिया = tea You remember: You told them (4 days ago): I saw cold Kathmandu evening today.)"
+    },
+    {
+     "role": "assistant",
+     "content": "छ, तातो छ। बिस्तारै पिऊ।",
+     "means": "Do you have tea?",
+     "en": "Yes, it's hot. Drink it slowly.",
+     "faults": [],
+     "ms": 4417,
+     "tokens": [
+      2508,
+      40
+     ],
+     "others": []
+    },
+    {
+     "role": "user",
+     "content": "आज मौसम कस्तो छ बाहिर?",
+     "note": "\n(You remember: You told them (4 days ago): I saw cold Kathmandu evening today.)"
+    },
+    {
+     "role": "assistant",
+     "content": "आज अलि चिसो छ।",
+     "means": "How is the weather outside today?",
+     "en": "It's a bit chilly today.",
+     "faults": [],
+     "ms": 3700,
+     "tokens": [
+      2586,
+      33
+     ],
+     "others": []
+    },
+    {
+     "role": "user",
+     "content": "साथीको बिरालो भोलि ल्याउँछु है",
+     "note": "\n(बिरालो = cat; साथी = friend; भोलि = tomorrow You remember: You told them (4 days ago): I saw cold Kathmandu evening today. / They told you (4 days ago): Tomorrow they will buy a guitar.)"
+    },
+    {
+     "role": "assistant",
+     "content": "ठीक छ, सफा भए भित्र राख्नु है।",
+     "means": "I will bring my friend's cat tomorrow",
+     "en": "Okay, just keep it inside if it's clean.",
+     "faults": [],
+     "ms": 5566,
+     "tokens": [
+      2693,
+      45
+     ],
+     "others": []
+    },
+    {
+     "role": "user",
+     "content": "त्यसले माछा मात्र खान्छ रे",
+     "note": "\n(माछा = fish You remember: You told them (4 days ago): I saw cold Kathmandu evening today.)"
+    },
+    {
+     "role": "assistant",
+     "content": "माछा राम्रो छ, तर राम्रो खाना चाहिन्छ।",
+     "means": "He says it only eats fish",
+     "en": "Fish is good, but it needs good food.",
+     "faults": [],
+     "ms": 4479,
+     "tokens": [
+      2782,
+      40
+     ],
+     "others": []
+    },
+    {
+     "role": "user",
+     "content": "फुपूले फोन गर्नुभयो?",
+     "note": "\n(फुपू = father's sister)"
+    },
+    {
+     "role": "assistant",
+     "content": "छैन, अझै फोन आएन।",
+     "means": "Did your aunt call?",
+     "en": "No, she hasn't called yet.",
+     "faults": [],
+     "ms": 3782,
+     "tokens": [
+      2851,
+      34
+     ],
+     "others": []
+    },
+    {
+     "role": "user",
+     "content": "ल म अफिस लागेँ, लेट भयो",
+     "note": ""
+    },
+    {
+     "role": "assistant",
+     "content": "राम्ररी जानु है।",
+     "means": "I'm going to the office, I'm late",
+     "en": "Be careful on the way back.",
+     "faults": [],
+     "ms": 3700,
+     "tokens": [
+      2905,
+      37
+     ],
+     "others": []
+    }
+   ]
+  }
+ ]
+}

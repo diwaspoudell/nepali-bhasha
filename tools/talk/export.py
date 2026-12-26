@@ -18,7 +18,7 @@ if os.environ.get("WORDS"):
 lex = {l.split("\t")[0] for l in (C / "words.txt").read_text(encoding="utf-8").splitlines()}
 lines = [b for _, b in two.P] + [r for f in sorted((R / "design/talk/tries").glob("talk-*.json")) for m in json.loads(f.read_text(encoding="utf-8"))["talk"] if m["role"] == "assistant" for r in [m["content"], *m.get("others", [])]]
 talks = [json.loads(f.read_text(encoding="utf-8")) for f in sorted((R / "design/talk/tries").glob("talk-*.json"))]
-def faults(d): return [[check.check(m["content"], d["talk"][:i], "2m", lex), i] for i, m in enumerate(d["talk"]) if m["role"] == "assistant"]
+def faults(d): return [[check.check(m["content"], d["talk"][:i], "2m", lex, m.get("en") or ""), i] for i, m in enumerate(d["talk"]) if m["role"] == "assistant"]
 HEAD = {"when": "Saturday, 26 December, evening", "day": ["You saw a kite on the roof."], "wants": ["You want to repair the radio."], "kept": ["They told you (yesterday): They bought a guitar."], "heard": ["Buwa told you (2 days ago): They have a new office."], "aim": "ask about yesterday", "bond": "my mother", "calls": {"aama": "मामु"}}
 W(R / "Core/Tests/NepaliCoreTests/Fixtures/talk.json", {
     "sounds": [[l, sounds.say(l), sounds.latin(l)] for l in dict.fromkeys(lines)],
