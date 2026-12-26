@@ -99,13 +99,20 @@ actor Talker: Mind {
         if engine != nil { return }
         guard Supplies.isHere else { throw Trouble.noModel }
         let cache = Supplies.folder.appending(path: "cache", directoryHint: .isDirectory); try? FileManager.default.createDirectory(at: cache, withIntermediateDirectories: true)
-        #if targetEnvironment(simulator)
-        let on = Backend.cpu()
-        #else
-        let on = Backend.gpu
+        // The quickest way first. Where a phone won't have it, the next one, so that a talk is slow at worst.
+        var ways: [(String, Backend, Bool)] = [("processor", .cpu(), true)]
+        #if !targetEnvironment(simulator)
+        ways = [("graphics chip", .gpu, true), ("graphics chip, one word at a time", .gpu, false), ("processor", .cpu(), false)]
         #endif
-        let e = Engine(engineConfig: try EngineConfig(modelPath: Supplies.file(Supplies.parts[0].name).path, backend: on, maxNumTokens: 4096, cacheDir: cache.path, speculativeDecodingConfig: SpeculativeDecodingConfig(mode: .adaptive)))
-        try await e.initialize(); engine = e
+        var why: (any Error)?
+        for (name, on, ahead) in ways {
+            do {
+                let file = Supplies.file(Supplies.parts[0].name).path
+                let e = Engine(engineConfig: ahead ? try EngineConfig(modelPath: file, backend: on, maxNumTokens: 4096, cacheDir: cache.path, speculativeDecodingConfig: SpeculativeDecodingConfig(mode: .adaptive)) : try EngineConfig(modelPath: file, backend: on, maxNumTokens: 4096, cacheDir: cache.path))
+                try await e.initialize(); engine = e; UserDefaults.standard.set(name, forKey: "talker"); why = nil; break
+            } catch { try Task.checkCancellation(); print("the model didn't open on the \(name): \(error)"); why = error }
+        }
+        if let why { throw why }
         if watch == nil { watch = Task { for await _ in NotificationCenter.default.notifications(named: UIApplication.didEnterBackgroundNotification).map({ _ in true }) { rest() } } } // iOS closes an app that holds this much in the background
     }
     /// The talk that's going on, and how it was before the last line, in case the answer to that doesn't count.
@@ -146,5 +153,5 @@ actor Talker: Mind { static let shared = Talker(); enum Trouble: Error { case no
 
 extension Talker {
     /// How much room is left for the app beside the model, for whoever tries it.
-    nonisolated static var room: String { "Memory left: \(os_proc_available_memory() / 1_048_576) MB." }
+    nonisolated static var room: String { "Memory left: \(os_proc_available_memory() / 1_048_576) MB. " + (UserDefaults.standard.string(forKey: "talker").map { "Runs on the \($0)." } ?? "") }
 }
