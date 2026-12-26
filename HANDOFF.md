@@ -1,6 +1,6 @@
 # Handoff
 
-Last updated: 25 December 2026. Rules and plan: `AGENTS.md`.
+Last updated: 26 December 2026. Rules and plan: `AGENTS.md`.
 
 ## Working on now
 
@@ -8,7 +8,7 @@ Keep this true at every push. Who, what, which branch, the very next step.
 
 | Who | What | Branch | Next step |
 | --- | --- | --- | --- |
-| Claude | **First of all: whoever speaks Nepali gets through every scene in their own words.** The owner tried build 20 as a fluent speaker: it only took exact replies | `scenes-app` | The app goes by the meaning now, see "Understanding any answer". Built, tests green and pictures looked at (commit 9991ec3). Reviewed by Amuse and repaired (bff5044). Next: real voices as the test, and the owner is asked about an upload. **Not in `ios-app` until then** |
+| Claude | **First of all: whoever speaks Nepali gets through every scene in their own words.** The owner tried build 20 as a fluent speaker: it only took exact replies | `scenes-app` | The app goes by the meaning now, see "Understanding any answer". Built, tests green and pictures looked at (commit 9991ec3). Reviewed by Amuse and repaired (bff5044). In `ios-app` (e19bc5d), and **build 21 is on TestFlight for the owner alone since 26 December, 13:50 UTC**, with their yes. The next upload needs a new yes. Next: the owner tries it aloud, and real voices as the test |
 | Claude | The setup questions as native screens | `scenes-app` | They come after the first visit (`App/Views/AboutYou.swift`). The page with twelve calls is gone. Still to see: answers being tapped, and Apple's model, which no simulator on GitHub has |
 | Claude | **The scenes are in the app, in place of the old lessons.** The owner agreed to them on 25 December: the shape of a lesson is settled | `scenes-app`, merged into `new-start` | Done: build 20 holds the scenes and is on TestFlight for the owner alone, since 25 December, 22:43 UTC (commit 699a685). The next upload needs a new yes, and so does a Nepali line that isn't in the course. Now the owner tries it on a real iPhone. After that, in this order and nothing new: the listening on real people's recordings, a scene for a situation that a learner describes, lessons 13 to 24 |
 | Claude | Dropped: the family call as the shape of a lesson. Nothing is deleted | `family-call-app` | The scenes take its place. Its sound, its film and its silent answers go into them |
@@ -53,7 +53,7 @@ save has to open, and they may come back as a later course. Their screens are in
   the main thread, and `Microphone.listen` always comes back. In build 17 and later. Only a real iPhone can show that it's gone.
 - **What Nepali iOS offers an app** (looked at on simulators on 25 December): no Nepali voice, no Nepali speech recognition, and Apple's model has neither Nepali nor Hindi. So voices and listening come
   with the app.
-- Builds 18 (old lessons) and 20 (the scenes) are on TestFlight for the owner alone. Every further upload needs a new yes.
+- Builds 18 (old lessons), 20 (the scenes) and 21 (any wording) are on TestFlight for the owner alone. Every further upload needs a new yes.
 
 ## Understanding any answer
 
@@ -203,7 +203,7 @@ The owner chose on 25 December to try a small model on the iPhone, once the firs
 
 ## Waiting on the owner
 
-- Trying build 20 on a real iPhone: the first visit aloud, the child scene with its camera and whether anything freezes after it, a wish in the owner's own words, leaving the app in the middle of a line.
+- Trying build 21 on a real iPhone: the first visit aloud, the child scene with its camera and whether anything freezes after it, a wish in the owner's own words, leaving the app in the middle of a line.
 - If an upload waits long for a Mac while later jobs get one, it's stuck: cancel the run and re-run its failed jobs.
   Uploading again: start the workflow **TestFlight** on `ios-app` from the owner's account; tick `check` to only ask Apple whether the
   setup is right. It's for the owner alone; other testers, a public link or the App Store need their yes first.
