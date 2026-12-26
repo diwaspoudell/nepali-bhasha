@@ -47,7 +47,7 @@ Is there too much salt? | नुन चर्को भयो कि?
 Have a little more. | अलिकति थप न।
 Only that much? | यत्ति मात्रै?
 I'll keep some for you. | तिम्रो भाग राखिदिन्छु।
-Warm it up if it's cold. | चिसो भए ततायौ है।
+Warm it up if it's cold. | चिसो भए तताउनु है।
 Eat before it gets cold. | सेलाउन नपाई खाऊ।
 Have you eaten? | खाना खायौ?
 Will you have tea? | चिया खान्छौ?
