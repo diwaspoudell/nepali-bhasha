@@ -60,7 +60,7 @@ public struct Household: Codable, Sendable, Equatable {
     func head(_ who: String, _ now: Date, _ r: TalkRules, _ c: Calendar) -> Head {
         let m = members[who] ?? Member()
         return Head(when: Self.when(now, c), day: m.days[Self.key(now, c)] ?? [], wants: r.people[who]!.wants, kept: m.kept.suffix(6).map { told($0, now, c) },
-                    heard: family.filter { $0.from != who }.suffix(3).map { "\(r.file.names[$0.from]!) told you (\(Self.ago($0.day, now, c))): \($0.english)" }, bond: bonds[who], calls: calls)
+                    heard: family.filter { $0.from != who }.suffix(3).map { "\(r.file.names[$0.from]!) told you (\(Self.ago($0.day, now, c))) about the person you talk to now: \($0.english)" }, bond: bonds[who], calls: calls)
     }
     private func told(_ k: Kept, _ now: Date, _ c: Calendar) -> String { "\(k.byLearner ? "They told you" : "You told them") (\(Self.ago(k.day, now, c))): \(k.english)" }
     /// What comes back to them because of the line just said: older things that aren't in their head anyway.

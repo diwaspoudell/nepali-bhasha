@@ -96,7 +96,7 @@ struct TalkTests {
         #expect(home.members["aama"]?.days["2026-12-26"] == ["You dried chillies.", "You swept the yard."]); #expect(home.members["aama"]?.kept.count == 3); #expect(home.family.map(\.english) == ["They bought a guitar."])
         let hers = home.head("aama", d2, rules, c), his = home.head("buwa", d2, rules, c)
         #expect(hers.kept.first == "They told you (yesterday): They bought a guitar."); #expect(hers.day.isEmpty); #expect(hers.heard.isEmpty)
-        #expect(his.kept.isEmpty); #expect(his.heard == ["Aama told you (yesterday): They bought a guitar."]); #expect(!rules.loaded("buwa", [], head: his).system.contains("afraid"))
+        #expect(his.kept.isEmpty); #expect(his.heard == ["Aama told you (yesterday) about the person you talk to now: They bought a guitar."]); #expect(!rules.loaded("buwa", [], head: his).system.contains("afraid"))
         #expect(home.dayRequest("aama", d2, rules, c)!.system.contains("Other than on the days before: You dried chillies.")); #expect(home.dayRequest("aama", d1, rules, c) == nil)
         var later = home; #expect(later.keep("aama", "They sold the guitar they bought.\nI: My knee aches.", d2, rules, c) == ["sold the guitar they bought."]); #expect(later.members["aama"]?.kept.map(\.english) == ["They are afraid of the boss.", "My sister may visit.", "sold the guitar they bought.", "My knee aches."])
         for i in 0..<8 { _ = later.keep("aama", "They: Plan number\(["one", "two", "three", "four", "five", "six", "seven", "eight"][i]) \(["cat", "dog", "bus", "tea", "sun", "pen", "cup", "hat"][i]).", d2, rules, c) }

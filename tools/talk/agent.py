@@ -54,7 +54,7 @@ def mind(home, who, now, talk, aim="", port=0):
     heard = [f for f in home.get("family", []) if f["from"] != who][-3:]
     fresh = lambda s: not any(same(s, e) for e in en)
     return {"when": when(now), "day": [x for x in day(home, who, now, port) if fresh(x)], "always": free.PEOPLE[who]["always"], "wants": [w for w in free.PEOPLE[who]["wants"] if fresh(w)],
-            "kept": [f'{"They told you" if k["by"] == "them" else "You told them"} ({ago(k["day"], now)}): {k["en"]}' for k in near + kept[-6:]], "heard": [f'{NAME[f["from"]]} told you ({ago(f["day"], now)}): {f["en"]}' for f in heard if fresh(f["en"])], "aim": aim, **home.get("kin", {}).get(who, {})}
+            "kept": [f'{"They told you" if k["by"] == "them" else "You told them"} ({ago(k["day"], now)}): {k["en"]}' for k in near + kept[-6:]], "heard": [f'{NAME[f["from"]]} told you ({ago(f["day"], now)}) about the person you talk to now: {f["en"]}' for f in heard if fresh(f["en"])], "aim": aim, **home.get("kin", {}).get(who, {})}
 
 
 def recall(home, who, now, talk):
