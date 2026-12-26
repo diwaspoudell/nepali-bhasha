@@ -8,6 +8,7 @@ struct Home: View {
     @State private var reel = Reel()
     @State private var skipped = 0
     private let c = Situations.shared
+    private var isReady: Bool { Supplies.shared.state == .ready }
     private var offer: Standing.Offer { offers[skipped % offers.count] }
 
     var body: some View {
@@ -30,8 +31,10 @@ struct Home: View {
             Text(s.where_).opacity(0.9).fixedSize(horizontal: false, vertical: true)
             Text(store.family.standing.why(offer)).fixedSize(horizontal: false, vertical: true)
             Pace { skipped = 0 }.padding(.top, 2)
-            Button("Go in") { play(s) }.buttonStyle(BigButton()).padding(.top, 2)
-            Button("Just talk, about anything", action: talk).buttonStyle(BigButton(quiet: true))
+            // The owner wants to talk, not to play lines: once they can answer by themselves, that comes first.
+            if isReady { Button("Just talk, about anything", action: talk).buttonStyle(BigButton()).padding(.top, 2) }
+            Button(isReady ? "Play this scene" : "Go in") { play(s) }.buttonStyle(BigButton(quiet: isReady)).padding(.top, isReady ? 0 : 2)
+            if !isReady { Button("Just talk, about anything", action: talk).buttonStyle(BigButton(quiet: true)) }
             if offers.count > 1 { Button("Somewhere else") { skipped += 1 }.font(.body.weight(.semibold)).frame(maxWidth: .infinity, minHeight: 44) }
         }.frame(maxWidth: .infinity, alignment: .leading).padding(.horizontal, 22).padding(.bottom, 12)
     }
