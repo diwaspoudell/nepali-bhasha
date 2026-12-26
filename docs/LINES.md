@@ -8,6 +8,7 @@ Every piece of Nepali writing in `App`, `Widget`, `Shared`, `Core`,
 a line in a list and the same line on a screen are two pieces. A line put
 together from parts keeps a `{…}` where a part is filled in at run time. What the listening may
 only hear (`Meaning.swift`, `meaning.json`, `ways.json`) isn't counted: the app never says or shows it.
+Nor is what a free talk is made from (`talk.json`, `words.txt`): it stands in `design/talk`, unchecked, and the model makes up its own lines from it.
 
 | Where it comes from | Pieces |
 | --- | ---: |
