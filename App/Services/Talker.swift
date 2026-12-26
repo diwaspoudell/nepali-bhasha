@@ -99,7 +99,12 @@ actor Talker: Mind {
         if engine != nil { return }
         guard Supplies.isHere else { throw Trouble.noModel }
         let cache = Supplies.folder.appending(path: "cache", directoryHint: .isDirectory); try? FileManager.default.createDirectory(at: cache, withIntermediateDirectories: true)
-        let e = Engine(engineConfig: try EngineConfig(modelPath: Supplies.file(Supplies.parts[0].name).path, backend: .gpu, maxNumTokens: 4096, cacheDir: cache.path, speculativeDecodingConfig: SpeculativeDecodingConfig(mode: .adaptive)))
+        #if targetEnvironment(simulator)
+        let on = Backend.cpu()
+        #else
+        let on = Backend.gpu
+        #endif
+        let e = Engine(engineConfig: try EngineConfig(modelPath: Supplies.file(Supplies.parts[0].name).path, backend: on, maxNumTokens: 4096, cacheDir: cache.path, speculativeDecodingConfig: SpeculativeDecodingConfig(mode: .adaptive)))
         try await e.initialize(); engine = e
         if watch == nil { watch = Task { for await _ in NotificationCenter.default.notifications(named: UIApplication.didEnterBackgroundNotification).map({ _ in true }) { rest() } } } // iOS closes an app that holds this much in the background
     }

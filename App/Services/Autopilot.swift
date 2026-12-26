@@ -16,7 +16,7 @@ import SwiftUI
         guard kind != nil else { return }
         go = g; store = s; Player.shared.isSilent = env["LIVE"] == nil
         let from = env["SCENE"] ?? "visit"
-        if from == "pages" { go("home"); Task { await pages() } } else { go(from) }
+        if from == "real" { go("home"); Task { await real() } } else if from == "pages" { go("home"); Task { await pages() } } else { go(from) }
     }
     private static func answers(_ m: Moment, _ tries: Int) -> Caught {
         let right = Caught.line(m.names[m.wanted[0]]!, isBuilt: false)
@@ -40,6 +40,20 @@ import SwiftUI
         t.stand = { await rest(0.6); await photo("talk-listening"); guard !lines.isEmpty else { await rest(0.5); times["finished"] = 1; try? Data().write(to: folder.appending(path: "finished")); try? await Task.sleep(for: .seconds(600)); return nil }; return lines.removeFirst() }
         Task { await rest(0.4); await photo("talk-start") }
         return t
+    }
+    /// The whole thing with the real model: fetch it, talk, remember, talk again. Only for a Mac with Apple's own chip. No microphone: what the learner says is written here.
+    private static func real() async {
+        func note(_ s: String) { number += 1; tell(s) }
+        let s = Supplies.shared, a = Date.now; s.fetch(); while s.state != .ready { if case .stopped(let w) = s.state { note("fetching stopped: \(w)"); break }; await rest(1) }
+        note("fetched in \(Int(Date.now.timeIntervalSince(a))) s. \(Talker.room)")
+        for lines in [["आमा, म आइपुगेँ। आज अफिसमा धेरै बिजी थिएँ", "भोलि म एउटा गितार किन्न जाँदै छु", "तपाईंले आज के गर्नुभयो?", "बुझिनँ", "How do I say \"expensive\"?", "ल म सुत्न गएँ"], ["हिजो मैले के किन्ने भनेको थिएँ, सम्झना छ?", "हो, अलि महँगो पर्‍यो"]] {
+            var left = lines, isOver = false; let t = Talking(TalkRules.shared.places[0], isNew: false, kin: ["mother": Relation(who: "my mother", word: "aama")])
+            t.stand = { if left.isEmpty { isOver = true; try? await Task.sleep(for: .seconds(3600)); return nil }; return left.removeFirst() }
+            let b = Date.now; t.start(); while !isOver, Date.now.timeIntervalSince(b) < 900 { if case .stuck(let w) = t.state { note("stuck: \(w)"); break }; await rest(0.5) }
+            note("began with \(t.first ?? "nothing"), over after \(Int(Date.now.timeIntervalSince(b))) s, \(Talker.room)"); t.leave(); while Remembered.work != nil { await rest(0.5) }
+        }
+        let e = JSONEncoder(); e.outputFormatting = [.prettyPrinted, .withoutEscapingSlashes]; for x in [try? e.encode(Kept.all), try? e.encode(Remembered.home)] { if let x { note(String(decoding: x, as: UTF8.self)) } }
+        await rest(0.5); try? Data().write(to: folder.appending(path: "finished"))
     }
     static func play(_ p: Playing) {
         guard let kind else { return }

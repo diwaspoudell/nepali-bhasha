@@ -22,6 +22,8 @@ import SwiftUI
     /// A test run answers by itself.
     @ObservationIgnored var stand: (() async -> String?)?
     var records: [Record] { talk.records }
+    /// What they began with.
+    var first: String? { talk.turns.first?.text }
 
     init(_ p: Place, isNew: Bool, kin: [String: Relation] = [:], mind: any Mind = Talker.shared) {
         self.kin = kin;
