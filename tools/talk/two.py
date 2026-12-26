@@ -63,7 +63,7 @@ def planning(who, talk, level=""):
     s, old = cut(free.brief(free.PEOPLE[who], talk)), told(talk); hard = words_in(talk[-1]["content"]) + words_for(talk[-1]["content"]); last = next((m["en"] for m in reversed(talk) if m.get("en")), "")
     if last and LOST.search(talk[-1]["content"]): s += AGAIN.format(last)
     if hard: s += "\n\nWords in what they just said: " + "; ".join(f"{a} = {b}" for a, b in hard)
-    if old: s += "\n\nYou already said this, so say something new and never offer the same thing twice: " + " / ".join(old)
+    if old: s += "\n\nYou already said this, so say something new, start another way, and never offer the same thing twice: " + " / ".join(old)
     show = [m for q, x in SHOW[who] for m in ({"role": "user", "content": q}, {"role": "assistant", "content": x})]
     return [{"role": "system", "content": s + LEVELS[level] + PLAN.format(TO[who][0])}, *show, *[{"role": m["role"], "content": f"They mean: {m['means']}\nI answer: {m['en']}" if m.get("means") else m["content"]} for m in talk[-24:]]]
 

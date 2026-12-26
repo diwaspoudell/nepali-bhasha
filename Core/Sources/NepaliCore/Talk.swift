@@ -157,7 +157,7 @@ public final class TalkRules: @unchecked Sendable { // nothing here changes once
         if let last = talk.last(where: { !($0.english ?? "").isEmpty })?.english, isLost(line) { s += file.again.replacing("{0}", with: last) }
         let hard = words(in: line) + words(for: line), old = told(talk)
         if !hard.isEmpty { s += "\n\nWords in what they just said: " + hard.map { "\($0[0]) = \($0[1])" }.joined(separator: "; ") }
-        if !old.isEmpty { s += "\n\nYou already said this, so say something new and never offer the same thing twice: " + old.joined(separator: " / ") }
+        if !old.isEmpty { s += "\n\nYou already said this, so say something new, start another way, and never offer the same thing twice: " + old.joined(separator: " / ") }
         s += file.levels[level]! + file.plan.replacing("{0}", with: p.role)
         let show = p.show.flatMap { [Part($0[0]), Part($0[1], fromModel: true)] }
         let before = talk.suffix(24).map { t in t.isLearner ? Part(t.text) : Part("They mean: \(t.means ?? "")\nI answer: \(t.english ?? "")", fromModel: true) }

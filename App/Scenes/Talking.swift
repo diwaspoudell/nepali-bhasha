@@ -61,7 +61,8 @@ import SwiftUI
     private func say(_ l: Line, slowly: Bool = false) async throws {
         line = l; state = .speaking; isTalking = true; defer { isTalking = false }
         let role: Voices.Role = place.person == "buwa" ? .father : .mother
-        if slowly || !(await Player.shared.say(l.ne, as: role)) { if let v = await Speaker.shared.say(l.ne, as: role, slowly: slowly) { await Player.shared.say(v.sound, rate: v.rate) } }
+        let wasRecorded = slowly ? false : await Player.shared.say(l.ne, as: role)
+        if !wasRecorded { if let v = await Speaker.shared.say(l.ne, as: role, slowly: slowly) { await Player.shared.say(v.sound, rate: v.rate) } }
         try Task.checkCancellation(); try await Task.sleep(for: .milliseconds(150))
     }
 

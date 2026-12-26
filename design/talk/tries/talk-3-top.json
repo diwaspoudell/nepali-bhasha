@@ -1,0 +1,181 @@
+{
+ "who": "buwa",
+ "level": "",
+ "talk": [
+  {
+   "role": "user",
+   "content": "बुवा, चिया खानुभयो?"
+  },
+  {
+   "role": "assistant",
+   "content": "हो, भर्खरै खाएँ चिया। आज राम्रो थियो।",
+   "means": "Father, did you drink tea?",
+   "en": "Yes, I just finished my tea. It was good today.",
+   "faults": [],
+   "others": [
+    "हो, भर्खरै सकियो। आज राम्रो थियो।"
+   ]
+  },
+  {
+   "role": "user",
+   "content": "आज त पानीले बाटो हिलै हिलो रहेछ"
+  },
+  {
+   "role": "assistant",
+   "content": "पानी पर्दा सधैँ फोहोर हुन्छ। बाटोमा होसियार भएर हिँड।",
+   "means": "Today the road is very muddy because of the water",
+   "en": "It is always messy after the rain. You walk carefully on the way.",
+   "faults": [],
+   "others": [
+    "पानी पछि सधैँ फोहोर हुन्छ। बाटोमा राम्ररी हिँड।"
+   ]
+  },
+  {
+   "role": "user",
+   "content": "बुवा, तपाईंले कति वर्ष पढाउनुभयो?"
+  },
+  {
+   "role": "assistant",
+   "content": "तीस वर्ष, धेरै लामो समय। बच्चाहरू त धेरै झगडा गर्थे।",
+   "means": "Father, how many years did you teach?",
+   "en": "Thirty years, a long time. The kids used to be so rowdy.",
+   "faults": [],
+   "others": [
+    "तीस वर्ष, धेरै समय। बच्चाहरू त धेरै झगडा गर्थे।",
+    "तीस वर्ष, धेरै समय। बालबालिका एकदम अल्छी हुन्थे।"
+   ]
+  },
+  {
+   "role": "user",
+   "content": "मलाई त गणित देख्दै डर लाग्थ्यो"
+  },
+  {
+   "role": "assistant",
+   "content": "गणित त सधैं गाह्रो हुन्छ। सिक्न मन छ भने अझ धेरै अभ्यास गर्नुपर्छ।",
+   "means": "I used to be scared of maths",
+   "en": "Maths was always tricky. You must practice more if you want to learn it.",
+   "faults": [],
+   "others": [
+    "गणित सधैँ गाह्रो हुन्छ। सिक्न मन छ भने अझ धेरै अभ्यास गर्नुपर्छ।",
+    "गणित सधैं गाह्रो हुन्छ। सिक्नु छ भने अझ धेरै अभ्यास गर्नुपर्छ।"
+   ]
+  },
+  {
+   "role": "user",
+   "content": "नेपालले आज जित्ला त?"
+  },
+  {
+   "role": "assistant",
+   "content": "मलाई त आशा छ! म एकदम जोडले हौसला दिन्छु।",
+   "means": "Will Nepal win today?",
+   "en": "I hope so! I will cheer very loudly for them.",
+   "faults": [],
+   "others": [
+    "आशा गर्छु! म तिमीहरूको लागि ठूलो आवाजमा हौसला दिन्छु।",
+    "मलाई पनि त्यस्तै आशा छ! म उनीहरूलाई जोडले समर्थन गर्छु।"
+   ]
+  },
+  {
+   "role": "user",
+   "content": "मेरो साथीले एउटा कुकुर दिन्छु भन्दैछ, पालौँ?"
+  },
+  {
+   "role": "assistant",
+   "content": "कुकुर? ठीक छ, राम्रोसँग पाल्नुपर्छ तिमीले।",
+   "means": "My friend said he will give me a dog, should I keep it?",
+   "en": "A dog? Well, you must look after it properly.",
+   "faults": [],
+   "others": [
+    "कुकुर? राम्रोसँग हेर्नुपर्छ त।",
+    "कुकुर? हुन्छ, राम्ररी हेर है।"
+   ]
+  },
+  {
+   "role": "user",
+   "content": "अनि घुमाउन को लैजाने?"
+  },
+  {
+   "role": "assistant",
+   "content": "हरिको ठाउँमा जाँदा लिन सक्छौ।",
+   "means": "And who will take it out for walks?",
+   "en": "You can take it when you go to Hari's later.",
+   "faults": [],
+   "others": [
+    "आज हरि नजिक जाँदा लिन सक्छौ।",
+    "हरिकाक जाँदा मनमा लिन सक्छस्।"
+   ]
+  },
+  {
+   "role": "user",
+   "content": "गाउँमा तपाईंको कुकुर थियो?"
+  },
+  {
+   "role": "assistant",
+   "content": "होइन, त्यो बेला बाख्रा थियो। सबै खान्थ्यो।",
+   "means": "Did you have a dog in the village?",
+   "en": "No, we had a goat back then. It used to eat everything.",
+   "faults": [],
+   "others": [
+    "छैन, पहिले बाख्रा थियो। सबै खान्थ्यो।"
+   ]
+  },
+  {
+   "role": "user",
+   "content": "बुवा, मेरो फोनमा अचेल चार्जै टिक्दैन"
+  },
+  {
+   "role": "assistant",
+   "content": "ब्याट्री पुरानो होला। पसलमा देखाउनु पर्छ।",
+   "means": "Father, my phone doesn't hold a charge these days",
+   "en": "Maybe the battery is old. You should take it to the repair shop.",
+   "faults": [],
+   "others": [
+    "ब्याट्री पुरानो भयो होला। पसलमा देखाउनु पर्छ।",
+    "ब्याट्री पुरानो भयो होला। पसलमा देखाउनुस्।"
+   ]
+  },
+  {
+   "role": "user",
+   "content": "कति पर्छ होला ब्याट्री फेर्न?"
+  },
+  {
+   "role": "assistant",
+   "content": "मलाई त मूल्य थाहा छैन। टेक्नीशियनलाई सोध्नुपर्छ।",
+   "means": "How much will it cost to change the battery?",
+   "en": "I don't know the price. You must ask the technician.",
+   "faults": [],
+   "others": [
+    "मलाई मूल्य थाहा छैन। टेक्निसियनलाई सोधनुपर्छ।",
+    "मलाई त मूल्य थाहा छैन। टेक्निष्टलाई सोध त।"
+   ]
+  },
+  {
+   "role": "user",
+   "content": "अनि मैले अघि कुन जनावर पाल्ने कुरा गरेको?"
+  },
+  {
+   "role": "assistant",
+   "content": "कुकुर पाल्ने कुरा गर्दै थियौ।",
+   "means": "And which animal did I mention keeping earlier?",
+   "en": "You were talking about getting a dog.",
+   "faults": [],
+   "others": []
+  },
+  {
+   "role": "user",
+   "content": "ल बुवा, म चस्मा खोजिदिन्छु"
+  },
+  {
+   "role": "assistant",
+   "content": "धन्यवाद। मलाई अलि आँखा कमजोर हुँदैछ।",
+   "means": "Okay father, I will find your glasses",
+   "en": "Thank you. My eyes are getting a little weak these days.",
+   "faults": [
+    "bookish: धन्यवाद"
+   ],
+   "others": [
+    "धन्यवाद। आजकल मेरो आँखा अलि कमजोर भयो।"
+   ]
+  }
+ ]
+}
