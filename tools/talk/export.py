@@ -19,7 +19,7 @@ lines = [b for _, b in two.P] + [r for f in sorted((R / "design/talk/tries").glo
 talks = [json.loads(f.read_text(encoding="utf-8")) for f in sorted((R / "design/talk/tries").glob("*.json"))]
 def faults(d): return [[check.check(m["content"], d["talk"][:i], "2m", lex), i] for i, m in enumerate(d["talk"]) if m["role"] == "assistant"]
 W(R / "Core/Tests/NepaliCoreTests/Fixtures/talk.json", {
-    "sounds": [[l, sounds.say(l)] for l in dict.fromkeys(lines)],
+    "sounds": [[l, sounds.say(l), sounds.latin(l)] for l in dict.fromkeys(lines)],
     "plain": [[l, plain(l)] for l in lines[:40]],
     "talks": [{"who": d["who"], "level": d["level"], "turns": [{k: m.get(k) for k in ("role", "content", "means", "en")} for m in d["talk"]], "faults": [{"at": i, "weight": sum(w for w, _ in f), "what": [y for _, y in f]} for f, i in faults(d)],
                "plans": [two.planning(d["who"], d["talk"][:i], d["level"]) for i in (1, 9, 23) if i <= len(d["talk"])], "says": [two.saying(d["who"], d["talk"][:i], d["talk"][i]["en"], d["level"]) for i in (1, 9, 23) if i < len(d["talk"])]} for d in talks]})

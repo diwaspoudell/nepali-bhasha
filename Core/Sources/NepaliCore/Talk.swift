@@ -13,10 +13,10 @@ public struct Turn: Codable, Sendable, Equatable {
 }
 
 /// One message to the model. `fromModel` is its own part of the examples and the talk so far.
-public struct Said: Codable, Sendable, Equatable { public var fromModel: Bool, text: String; public init(_ text: String, fromModel: Bool = false) { self.text = text; self.fromModel = fromModel } }
+public struct Part: Codable, Sendable, Equatable { public var fromModel: Bool, text: String; public init(_ text: String, fromModel: Bool = false) { self.text = text; self.fromModel = fromModel } }
 
 /// What goes to the model for one answer.
-public struct Request: Sendable, Equatable { public var system: String, messages: [Said], warmth: Double, most: Int }
+public struct Request: Sendable, Equatable { public var system: String, messages: [Part], warmth: Double, most: Int }
 
 public struct Fault: Codable, Sendable, Equatable { public var weight: Int, what: String }
 
@@ -158,8 +158,8 @@ public final class TalkRules: @unchecked Sendable { // nothing here changes once
         if !hard.isEmpty { s += "\n\nWords in what they just said: " + hard.map { "\($0[0]) = \($0[1])" }.joined(separator: "; ") }
         if !old.isEmpty { s += "\n\nYou already said this, so say something new and never offer the same thing twice: " + old.joined(separator: " / ") }
         s += file.levels[level]! + file.plan.replacing("{0}", with: p.role)
-        let show = p.show.flatMap { [Said($0[0]), Said($0[1], fromModel: true)] }
-        let before = talk.suffix(24).map { t in t.isLearner ? Said(t.text) : Said("They mean: \(t.means ?? "")\nI answer: \(t.english ?? "")", fromModel: true) }
+        let show = p.show.flatMap { [Part($0[0]), Part($0[1], fromModel: true)] }
+        let before = talk.suffix(24).map { t in t.isLearner ? Part(t.text) : Part("They mean: \(t.means ?? "")\nI answer: \(t.english ?? "")", fromModel: true) }
         return Request(system: s, messages: show + before, warmth: 0.4, most: 80)
     }
     /// What came back: what they meant, and the answer. Nil when the model didn't keep to the form.
@@ -178,12 +178,12 @@ public final class TalkRules: @unchecked Sendable { // nothing here changes once
         let p = file.people[who]!; var use = words(for: english); for w in words(for: talk.last?.text ?? "") where !use.contains(w) { use.append(w) }
         var s = file.say.replacing("{who}", with: p.role).replacing("{to}", with: p.to).replacing("{says}", with: file.says[p.says]!) + (level.isEmpty ? "" : file.easy) + "\n\nThe talk just now: " + talk.suffix(3).map(\.text).joined(separator: " / ")
         if !use.isEmpty { s += "\n\nWords: " + use.map { "\($0[1]) = \($0[0])" }.joined(separator: "; ") }
-        return Request(system: s, messages: near(english).reversed().flatMap { [Said($0[0]), Said($0[1], fromModel: true)] } + [Said(english)], warmth: 0.2, most: 70)
+        return Request(system: s, messages: near(english).reversed().flatMap { [Part($0[0]), Part($0[1], fromModel: true)] } + [Part(english)], warmth: 0.2, most: 70)
     }
     /// Third step: which of these would really be said? The model answers with a letter.
     public func picking(_ who: String, _ english: String, _ ways: [String]) -> Request {
         let p = file.people[who]!
-        return Request(system: file.pick.replacing("{who}", with: p.role).replacing("{to}", with: p.to), messages: [Said(english + "\n" + ways.enumerated().map { "\(Character(Unicode.Scalar(65 + UInt8($0)))). \($1)" }.joined(separator: "\n"))], warmth: 0, most: 3)
+        return Request(system: file.pick.replacing("{who}", with: p.role).replacing("{to}", with: p.to), messages: [Part(english + "\n" + ways.enumerated().map { "\(Character(Unicode.Scalar(65 + UInt8($0)))). \($1)" }.joined(separator: "\n"))], warmth: 0, most: 3)
     }
 
     // MARK: - What's wrong with a reply

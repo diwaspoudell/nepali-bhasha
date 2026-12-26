@@ -15,7 +15,7 @@ struct TalkTests {
         #expect(r.system == m[0].content); #expect(r.messages.map(\.text) == m.dropFirst().map(\.content)); #expect(r.messages.map(\.fromModel) == m.dropFirst().map { $0.role == "assistant" })
     }
 
-    @Test func soundsAreTheSame() { for x in f.sounds { #expect(Sounds.say(x[0]) == x[1], "\(x[0])") } }
+    @Test func soundsAreTheSame() { for x in f.sounds { #expect(Sounds.say(x[0]) == x[1], "\(x[0])"); #expect(Sounds.latin(x[0]) == x[2], "\(x[0])") } }
     @Test func spellingIsTheSame() { for x in f.plain { #expect(TalkRules.plain(x[0]) == x[1]) } }
     @Test func whatTheModelIsGivenIsTheSame() {
         for t in f.talks {
@@ -31,7 +31,7 @@ struct TalkTests {
         let p = TalkRules.plan(from: "They mean: I'm tired\nI answer: Sit down for a bit.\nMore")
         #expect(p?.means == "I'm tired"); #expect(p?.english == "Sit down for a bit."); #expect(TalkRules.plan(from: "थाहा छैन") == nil); #expect(TalkRules.plan(from: "I answer:") == nil)
     }
-    /// The owner's own words: nobody says namaste to family, and nobody keeps asking when someone comes.
+    /// Nobody says namaste to family, and nobody keeps asking when someone comes.
     @Test func nobodyGreetsFamilyLikeATextbook() {
         for p in rules.file.phrases { #expect(!p[1].contains("नमस्ते")); #expect(!p[1].contains("कहिले आउ")) }
     }
