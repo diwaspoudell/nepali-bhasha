@@ -86,7 +86,7 @@ import Testing
             }
         }
         var isDone = false; let p = Playing(store: a); p.isFast = true; p.start(Situations.shared["tea"]) { _ in isDone = true }; await run(p) { isDone }
-        #expect(isDone && a.family.kin["mother"]?.word == "kaki" && a.family.standing.seen == ["tea"] && a.family.standing.level("hello") == 2, "\(a.family.standing)")
+        #expect(isDone && a.family.kin.isEmpty && a.family.standing.seen == ["tea"] && a.family.standing.level("ate") == 2, "\(a.family.standing)")
         let q = Playing(store: a); q.isFast = true; var called = false; q.start(Situations.shared["paper"]) { _ in called = true }; await run(q) { if case .build = q.panel { true } else { false } }
         q.leave(); try await Task.sleep(for: .milliseconds(200)); #expect(!called && a.family.standing.seen == ["tea"])
     }

@@ -4,18 +4,18 @@ const STAGE = (() => {
   // What the course wants people to be able to do, the lines it takes (one of each group), and what has to be there first
   const CAN = {
     hello: { can: "say hello", lines: [["namaste"]], needs: [] },
-    well: { can: "say how you are", lines: [["fine"]], needs: ["hello"] },
-    askwell: { can: "ask how someone is", lines: [["how"]], needs: ["hello"] },
-    ate: { can: "say you've eaten", lines: [["ate"]], needs: ["well"] },
+    well: { can: "say how you are", lines: [["fine"]], needs: ["ate"] },
+    askwell: { can: "ask how someone is", lines: [["how"]], needs: ["ate"] },
+    ate: { can: "say you've eaten", lines: [["ate"]], needs: [] },
     day: { can: "talk about your day", lines: [["busy"]], needs: ["ate"] },
     past: { can: "say what you did", lines: [["out"]], needs: ["day"] },
     offer: { can: "answer when someone serves you", lines: [["okay"], ["full"]], needs: ["ate"] },
     taste: { can: "praise the food", lines: [["tasty"]], needs: ["ate"] },
     like: { can: "say what you like", lines: [["like", "nothot"]], needs: ["ate"] },
-    learning: { can: "say you're learning Nepali", lines: [["learning"]], needs: ["well"] },
-    name: { can: "say what something is", lines: [["tea"]], needs: ["well"] },
-    care: { can: "help someone who isn't well", lines: [["what"], ["med"], ["take"]], needs: ["well"] },
-    kid: { can: "chat with a child", lines: [["hikid"], ["doing"], ["playing"]], needs: ["well"] },
+    learning: { can: "say you're learning Nepali", lines: [["learning"]], needs: ["ate"] },
+    name: { can: "say what something is", lines: [["tea"]], needs: ["ate"] },
+    care: { can: "help someone who isn't well", lines: [["what"], ["med"], ["take"]], needs: ["ate"] },
+    kid: { can: "chat with a child", lines: [["hikid"], ["doing"], ["playing"]], needs: ["ate"] },
   };
   const home = {}; for (const [id, c] of Object.entries(CAN)) for (const x of c.lines.flat()) home[x] = id; // which ability a line belongs to
   const SPEED = { relaxed: 2, steady: 3, fast: 5 }; // new lines in one scene. A judgement, no study gives a number
@@ -44,7 +44,7 @@ const STAGE = (() => {
   const fresh = (r, s) => new Set(s.turns.filter(t => Math.max(...t.say.map(k => at(r.l[k]))) < 2).map(t => t.say[0])).size;
   // How much someone follows and how much they say decide two different things: how much there is to follow in the scene, and whether
   // they answer or have to lead. Both on a scale of one to three
-  const ears = r => { const n = Object.keys(CAN).filter(id => follows(r, id)).length; return n < 2 ? 1 : n < 5 ? 2 : 3; }, mouth = r => { const n = Object.keys(CAN).filter(id => level(r, id) > 2).length; return n < 2 ? 1 : n < 4 ? 2 : 3; };
+  const ears = r => { const n = Object.keys(CAN).filter(id => follows(r, id)).length; return n < 2 ? 1 : n < 4 ? 2 : 3; }, mouth = r => { const n = Object.keys(CAN).filter(id => level(r, id) > 2).length; return n < 2 ? 1 : n < 4 ? 2 : 3; };
   function next(r, scenes) { const max = SPEED[r.speed], last = r.seen.at(-1);
     const all = scenes.map(s => { const ids = [...new Set(s.turns.map(t => home[t.say[0]]))], open = ids.filter(id => level(r, id) < 2), mute = ids.filter(id => level(r, id) == 1), move = ids.filter(id => level(r, id) == 3 && !CAN[id].lines.flat().some(k => r.l[k]?.places.includes(s.id))), old = ids.filter(id => fading(r, id)), n = fresh(r, s);
       const ok = open.every(id => CAN[id].needs.every(k => level(r, k) > 0 || ids.includes(k))), times = r.seen.filter(x => x == s.id).length;
@@ -57,7 +57,7 @@ const STAGE = (() => {
   // The first visit gets harder until it's clear where someone stands. Following and speaking are watched apart
   const climb = () => ({ lost: 0, mute: 0, still: 0 });
   const step = (c, what) => { c.still = what == "silent" ? c.still + 1 : 0; if (what == "lost") c.lost++; else if (["alone", "second", "built", "meant", "helped"].includes(what)) c.lost = 0; if (what == "alone" || what == "second" || what == "built") c.mute = 0; else if (what != "silent" && what != "unsure") c.mute++; return { stop: c.lost > 1, listenOnly: c.mute > 1, ask: c.still > 1 }; }; // ask: would they rather answer without talking?
-  const kind = r => { const ids = ["hello", "well", "ate", "day", "past"], f = ids.filter(i => follows(r, i)).length, s = ids.filter(i => level(r, i) > 2).length; return Object.values(r.l).every(x => !x.heard && !x.said && !x.lost) ? "unheard" : ids.some(i => quiet(r, i)) ? "quiet" : f < 2 ? "start" : s >= 4 ? "quick" : f - s > 1 ? "listener" : "some"; }; // only picks the sentence on the screen, never the scene
+  const kind = r => { const ids = ["ate", "well", "day", "past"], f = ids.filter(i => follows(r, i)).length, s = ids.filter(i => level(r, i) > 2).length; return Object.values(r.l).every(x => !x.heard && !x.said && !x.lost) ? "unheard" : ids.some(i => quiet(r, i)) ? "quiet" : f < 2 ? "start" : s >= 3 ? "quick" : f - s > 1 ? "listener" : "some"; }; // only picks the sentence on the screen, never the scene
   return { CAN, SPEED, home, blank, note, at, level, follows, quiet, fading, help, fresh, next, ears, mouth, done, climb, step, kind };
 })();
 if (typeof module != "undefined" && module) module.exports = STAGE;

@@ -19,7 +19,7 @@
     ]
    ],
    "needs": [
-    "hello"
+    "ate"
    ]
   },
   {
@@ -31,7 +31,7 @@
     ]
    ],
    "needs": [
-    "hello"
+    "ate"
    ]
   },
   {
@@ -42,9 +42,7 @@
      "ate"
     ]
    ],
-   "needs": [
-    "well"
-   ]
+   "needs": []
   },
   {
    "id": "day",
@@ -119,7 +117,7 @@
     ]
    ],
    "needs": [
-    "well"
+    "ate"
    ]
   },
   {
@@ -131,7 +129,7 @@
     ]
    ],
    "needs": [
-    "well"
+    "ate"
    ]
   },
   {
@@ -149,7 +147,7 @@
     ]
    ],
    "needs": [
-    "well"
+    "ate"
    ]
   },
   {
@@ -167,7 +165,7 @@
     ]
    ],
    "needs": [
-    "well"
+    "ate"
    ]
   }
  ],
@@ -435,20 +433,25 @@
   },
   "turns": [
    {
-    "them": "namaste",
+    "them": "ate",
     "say": [
-     "namaste"
+     "ate"
     ],
     "means": [
-     "Say hello back",
-     "Say goodbye",
-     "Say thank you"
+     "Say you've eaten",
+     "Say you're tired",
+     "Say it's cold"
     ],
-    "cue": "Say hello to him.",
-    "pic": "rest",
+    "cue": "Say if you've eaten.",
+    "back": "okay",
+    "pic": "ask",
+    "re": {
+     "notyet": "eat",
+     "later": "okay",
+     "back": "me"
+    },
     "grave": false,
     "camera": false,
-    "re": {},
     "sad": [],
     "skip": [],
     "asks": [],
@@ -480,31 +483,6 @@
     "grave": false,
     "camera": false,
     "skip": [],
-    "as": {}
-   },
-   {
-    "them": "ate",
-    "say": [
-     "ate"
-    ],
-    "means": [
-     "Say you've eaten",
-     "Say you're tired",
-     "Say it's cold"
-    ],
-    "cue": "Say if you've eaten.",
-    "back": "okay",
-    "pic": "ask",
-    "re": {
-     "notyet": "eat",
-     "later": "okay",
-     "back": "me"
-    },
-    "grave": false,
-    "camera": false,
-    "sad": [],
-    "skip": [],
-    "asks": [],
     "as": {}
    },
    {
@@ -565,16 +543,13 @@
    "lead": 1,
    "order": 0,
    "open": [
-    "ate",
-    "did",
-    "when"
+    "did"
    ],
    "who": {
     "voice": "mother",
     "they": "she",
     "them": "her"
    },
-   "asks": true,
    "pics": {
     "rest": "v-tea",
     "ask": "v-tea",
@@ -582,19 +557,24 @@
    },
    "turns": [
     {
-     "them": "namaste",
+     "them": "ate",
      "say": [
-      "namaste"
+      "ate"
      ],
-     "cue": "Say hello to her.",
+     "cue": "Say if you've eaten.",
      "means": [
-      "Say hello back",
-      "Say goodbye",
-      "Say thank you"
+      "Say you've eaten",
+      "Say you're tired",
+      "Say it's cold"
      ],
+     "back": "e",
+     "re": {
+      "notyet": "eat",
+      "later": "okay",
+      "back": "me"
+     },
      "grave": false,
      "camera": false,
-     "re": {},
      "sad": [],
      "skip": [],
      "asks": [],
@@ -647,7 +627,8 @@
      "asks": [],
      "as": {}
     }
-   ]
+   ],
+   "asks": false
   },
   {
    "id": "paper",
@@ -657,9 +638,7 @@
    "lead": 1,
    "order": 1,
    "open": [
-    "work",
-    "did",
-    "when"
+    "did"
    ],
    "like": "first",
    "who": {
@@ -667,59 +646,12 @@
     "they": "he",
     "them": "him"
    },
-   "asks": true,
    "pics": {
     "rest": "f-tea",
     "ask": "f-tea",
     "glad": "f-tea"
    },
    "turns": [
-    {
-     "them": "namaste",
-     "say": [
-      "namaste"
-     ],
-     "cue": "Say hello to him.",
-     "means": [
-      "Say hello back",
-      "Say goodbye",
-      "Say thank you"
-     ],
-     "grave": false,
-     "camera": false,
-     "re": {},
-     "sad": [],
-     "skip": [],
-     "asks": [],
-     "as": {}
-    },
-    {
-     "them": "well",
-     "say": [
-      "fine"
-     ],
-     "cue": "Say how you are.",
-     "means": [
-      "Say you're well",
-      "Say your name",
-      "Say you're hungry"
-     ],
-     "back": "e",
-     "re": {
-      "back": "fine",
-      "notwell": "oh"
-     },
-     "sad": [
-      "notwell"
-     ],
-     "asks": [
-      "notwell"
-     ],
-     "grave": false,
-     "camera": false,
-     "skip": [],
-     "as": {}
-    },
     {
      "them": "ate",
      "say": [
@@ -736,6 +668,28 @@
       "notyet": "eat",
       "later": "okay",
       "back": "me"
+     },
+     "grave": false,
+     "camera": false,
+     "sad": [],
+     "skip": [],
+     "asks": [],
+     "as": {}
+    },
+    {
+     "them": "work",
+     "say": [
+      "busy"
+     ],
+     "cue": "Say if there's a lot of work.",
+     "means": [
+      "Say it's been a lot of work",
+      "Say you're coming soon",
+      "Say you don't like it"
+     ],
+     "back": "e",
+     "re": {
+      "back": ""
      },
      "grave": false,
      "camera": false,
@@ -766,7 +720,8 @@
      "asks": [],
      "as": {}
     }
-   ]
+   ],
+   "asks": false
   },
   {
    "id": "dinner",
@@ -776,15 +731,13 @@
    "lead": 1,
    "order": 2,
    "open": [
-    "did",
-    "when"
+    "did"
    ],
    "who": {
     "voice": "mother",
     "they": "she",
     "them": "her"
    },
-   "asks": true,
    "pics": {
     "rest": "v-dine",
     "ask": "v-serve",
@@ -886,7 +839,8 @@
      "asks": [],
      "as": {}
     }
-   ]
+   ],
+   "asks": false
   },
   {
    "id": "shop",
@@ -989,14 +943,13 @@
    "lead": 3,
    "order": 4,
    "open": [
-    "when"
+    "ate"
    ],
    "who": {
     "voice": "mother",
     "they": "she",
     "them": "her"
    },
-   "asks": true,
    "pics": {
     "rest": "v-ill",
     "ask": "v-ill",
@@ -1073,7 +1026,8 @@
      "asks": [],
      "as": {}
     }
-   ]
+   ],
+   "asks": false
   },
   {
    "id": "child",

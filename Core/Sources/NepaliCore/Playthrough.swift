@@ -229,11 +229,11 @@ public enum Caught: Equatable, Sendable {
             else { stage.show(Page(theirs: them, isMeant: true, text: "That one's for later.")); try await stage.pause(1.5) }
             if climb!.step(isRight ? .meant : .lost).stop { break }
         }
-        let bye = c.theirs["namaste"]!, knows = me.level("hello", c) > 2, p = Page(theirs: bye, text: "That's him saying goodbye. The same word does.")
-        look(.glad, 1.1); stage.show(p); try await stage.speak(bye.ne, scene.who.voice, slowly: false); try await stage.pause(0.4)
-        switch try await stage.answer(moment(["namaste"], p, tip: knows ? nil : mine("namaste"), out: "Just wave", turn: "namaste")) {
-        case .line("namaste", let isBuilt): note("namaste", isBuilt ? .built : knows ? .alone : .helped)
-        case .meant: note("namaste", knows ? .alone : .helped)
+        let eat = c.theirs["eat"]!, knows = me.at("okay") > 2, p = Page(theirs: eat, text: "There's food, and you're staying for it. Say all right.")
+        look(.glad, 1.1); stage.show(p); try await stage.speak(eat.ne, scene.who.voice, slowly: false); try await stage.pause(0.4)
+        switch try await stage.answer(moment(["okay"], p, tip: knows ? nil : mine("okay"), out: "Just nod", turn: "eat")) {
+        case .line("okay", let isBuilt): note("okay", isBuilt ? .built : knows ? .alone : .helped)
+        case .meant: note("okay", knows ? .alone : .helped)
         default: break
         }
         keep { $0.standing.finish("first", isFirst: true); $0.hasVisited = true }; stage.away(true); try await stage.pause(0.3)

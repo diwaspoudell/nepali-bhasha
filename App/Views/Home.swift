@@ -78,7 +78,7 @@ struct Abilities: View {
     var body: some View {
         let rows = store.family.standing.rows()
         VStack(alignment: .leading, spacing: 16) {
-            if rows.isEmpty { Text("We'll find out together, starting with hello.") }
+            if rows.isEmpty { Text("We'll find out together.") }
             ForEach(rows) { r in VStack(alignment: .leading, spacing: 3) { Text(r.text).font(.body.weight(.medium)); Text(r.note).font(.footnote).opacity(0.85) }.accessibilityElement(children: .combine) }
         }
     }

@@ -31,17 +31,17 @@ import Testing
     private func run(_ s: Player2, _ f: Family = Family(), _ work: (Playthrough) async throws -> Void) async throws -> Family { let r = Playthrough(f, stage: s); var saved = f; r.save = { saved = $0 }; try await work(r); #expect(saved == r.family, "something wasn't kept"); return r.family }
 
     @Test func aBeginnerIsLetGoEarlyAndStartsInTheKitchen() async throws {
-        let s = Player2({ m, _ in self.want(m) == "namaste" ? .line("namaste", isBuilt: false) : m.tip == nil ? .out : .line(self.want(m), isBuilt: false) }) { p, _ in p.cue == "What would you do?" ? "lost" : nil }
+        let s = Player2({ m, _ in self.want(m) == "ate" ? .line("ate", isBuilt: false) : m.tip == nil ? .out : .line(self.want(m), isBuilt: false) }) { p, _ in p.cue == "What would you do?" ? "lost" : nil }
         let f = try await run(s) { try await $0.visit() }
-        #expect(f.hasVisited && f.standing.kind() == .some && f.standing.level("hello") == 3 && f.standing.level("well") == 2 && f.standing.level("day") == 0 && f.standing.next()[0].id == "tea")
+        #expect(f.hasVisited && f.standing.kind() == .some && f.standing.level("ate") == 3 && f.standing.level("well") == 2 && f.standing.level("day") == 0 && f.standing.next()[0].id == "tea")
         #expect(!s.spoken.contains { $0.line == "हिजो के गर्‍यौ?" }, "he goes on asking although nothing got through")
     }
-    @Test func someoneQuickHearsAllFiveAndSkipsTheBeginning() async throws {
+    @Test func someoneQuickHearsAllOfItAndSkipsTheBeginning() async throws {
         let f = try await run(Player2(right)) { try await $0.visit() }
         #expect(f.standing.kind() == .quick && !["tea", "paper"].contains(f.standing.next()[0].id) && f.standing.n == 1 && f.standing.seen.isEmpty)
     }
     @Test func whoeverFollowsWithoutSpeakingIsOnlyAskedWhatWasMeant() async throws {
-        let s = Player2({ m, _ in self.want(m) == "namaste" || m.tip != nil ? .line(self.want(m), isBuilt: false) : .out }, press: fits)
+        let s = Player2({ m, _ in self.want(m) == "ate" || m.tip != nil ? .line(self.want(m), isBuilt: false) : .out }, press: fits)
         let f = try await run(s) { try await $0.visit() }
         #expect(f.standing.kind() == .listener && s.moments.count < 9 && f.standing.next()[0].id == "dinner")
     }
@@ -75,7 +75,7 @@ import Testing
         let s = Player2(own), f = try await run(s) { try await $0.visit(); for x in self.c.list { try await $0.play(x) } }
         #expect(s.moments.allSatisfy { $0.tip == nil }, "someone whispered"); #expect(!s.words.contains("don't have an answer")); #expect(!s.words.contains("place it") && !s.words.contains("says it again"))
         #expect(!s.moments.contains { $0.turn == "little" }, "she got a yes, so she doesn't ask twice"); #expect(f.standing.lines.values.allSatisfy { $0.slips == 0 && $0.lost == 0 })
-        #expect(s.spoken.contains { $0.role == .father && $0.line == "ल, खाना खाऊ।" }, "he hears that they haven't eaten")
+        #expect(s.spoken.count { $0.role == .father && $0.line == "ल, खाना खाऊ।" } > 1, "he hears that they haven't eaten")
         for x in s.spoken where x.role != .you && x.role != .passenger { #expect(Voices.shared.clip(x.line, only: x.role) != nil, "\(x.role) has no recording of \(x.line)") }
     }
     /// The line is on the screen from the start, and they say something else that makes sense: that's their own. Saying the line after it is help.
@@ -94,7 +94,12 @@ import Testing
     /// They said something we couldn't place and are quiet the second time. It goes on, with no quiz and nothing whispered.
     @Test func quietAfterOurMissIsNoTest() async throws {
         let s = Player2({ m, n in n == 1 ? .unplaced(said: "हावा") : .nothing }), f = try await run(s) { try await $0.visit() }
-        #expect(!s.words.contains("What would you do?") && s.moments.allSatisfy { $0.tip == nil || $0.turn == "namaste" } && f.standing.lines.values.allSatisfy { $0.lost == 0 && $0.slips == 0 })
+        #expect(!s.words.contains("What would you do?") && s.moments.allSatisfy { $0.tip == nil || $0.turn == "eat" } && f.standing.lines.values.allSatisfy { $0.lost == 0 && $0.slips == 0 })
+    }
+    /// The owner: "no one says namaste to family and constantly ask when are you coming".
+    @Test func atHomeNobodySaysNamasteOrAsksWhenYouAreComing() async throws {
+        let s = Player2(right); _ = try await run(s) { try await $0.visit(); for x in self.c.list where x.id != "shop" { try await $0.play(x) } }
+        #expect(!s.spoken.contains { $0.line.hasPrefix("नमस्ते") || $0.line.contains("कहिले आउ") } && !s.moments.contains { self.want($0) == "namaste" })
     }
     /// She's offered food and says no: she presses her a little, as people do. Asking about medicine at once saves the next turn.
     @Test func theReactionFitsAndTheSceneFollows() async throws {
@@ -126,12 +131,14 @@ import Testing
             #expect(all.count > 2, "learner \(k) only ever sees \(all)")
         }
     }
+    /// Nobody says namaste at home. This is for a relative they don't live with, and no scene has one yet.
     @Test func helloGoesWithTheirOwnWordAndNobodyElses() async throws {
-        let s = Player2(right); var f = try await run(s) { try await $0.play(c["tea"]!) }
+        func greets(_ id: String) -> Situation { var x = c[id]!; x.asks = true; x.turns = [c["shop"]!.turns[0]] + x.turns; return x }
+        let s = Player2(right); var f = try await run(s) { try await $0.play(greets("tea")) }
         #expect(s.asked == 1 && s.moments[0].wanted == ["नमस्ते ममी।"] && f.kin["mother"]?.word == "mami")
-        let p = Player2(right); p.kin = Relation(who: "uncle", word: "Ramesh Ji"); f = try await run(p, f) { try await $0.play(c["paper"]!) }
+        let p = Player2(right); p.kin = Relation(who: "uncle", word: "Ramesh Ji"); f = try await run(p, f) { try await $0.play(greets("paper")) }
         #expect(p.moments[0].wanted == ["नमस्ते Ramesh Ji."] && !p.spoken.contains { $0.line.contains("ममी") } && Set(p.moments[0].names.filter { $0.value == "namaste" }.keys) == ["नमस्ते Ramesh Ji.", "नमस्ते।"])
-        let n = Player2(right); n.kin = Relation(who: "nobody"); _ = try await run(n) { try await $0.play(c["tea"]!) }; #expect(n.moments[0].wanted == ["नमस्ते।"])
+        let n = Player2(right); n.kin = Relation(who: "nobody"); _ = try await run(n) { try await $0.play(greets("tea")) }; #expect(n.moments[0].wanted == ["नमस्ते।"])
         let x = Player2(right); _ = try await run(x, f) { try await $0.play(c["shop"]!) }; #expect(x.asked == 0 && x.moments[0].wanted == ["नमस्ते।"], "a stranger gets a relative's word")
     }
     /// With the camera the word is what stands in front of them, and any other word is wrong.

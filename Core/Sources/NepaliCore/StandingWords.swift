@@ -8,7 +8,7 @@ public extension Standing {
     func headline(_ c: Situations = .shared) -> String {
         switch kind(c) {
         case .unheard: "I haven't heard you yet, and that's fine."
-        case .start: level("hello", c) > 2 ? "You can say hello. It starts there." : "You start at the very beginning."
+        case .start: level("ate", c) > 2 ? "You can say you've eaten. It starts there." : "You start at the very beginning."
         case .listener: "You follow more than you say."
         case .quick: "You held your own the whole time."
         case .some: "You have a good start."
