@@ -1,0 +1,22 @@
+# Makes the version for real iPhones with the Xcode that uploads use, with no account and no keys, and uploads nothing.
+# So that a merge into ios-app holds no surprise. Runs when ci/archive.txt changes.
+name: Archive
+on:
+  push:
+    branches: [free-talk]
+    paths: [ci/archive.txt]
+permissions:
+  contents: read
+concurrency:
+  group: archive-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  archive:
+    runs-on: xcode-27
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          sudo xcode-select -s "$(ls -d /Applications/Xcode_27*.app | grep -viE 'beta|candidate' | sort -V | tail -1)"; xcodebuild -version | head -1
+          bash ci/archive.sh "$RUNNER_TEMP/app.xcarchive" 1
+          A="$RUNNER_TEMP/app.xcarchive/Products/Applications/NepaliBhasha.app"; du -sh "$A"/* | sort -h | tail -12; ls "$A/Frameworks" 2> /dev/null; codesign -d --entitlements - "$A" 2> /dev/null | tr -c '[:print:]\n' ' ' | tail -12
