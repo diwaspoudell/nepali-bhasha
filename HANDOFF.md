@@ -8,7 +8,7 @@ Keep this true at every push. Who, what, which branch, the very next step.
 
 | Who | What | Branch | Next step |
 | --- | --- | --- | --- |
-| Claude | **First of all: whoever speaks Nepali gets through every scene in their own words.** The owner tried build 20 as a fluent speaker: it only took exact replies | `scenes-app` | The app goes by the meaning now, see "Understanding any answer". Built, tests green and pictures looked at (commit 9991ec3). Next: a review by Amuse, real voices as the test, and the owner is asked about an upload. **Not in `ios-app` until then** |
+| Claude | **First of all: whoever speaks Nepali gets through every scene in their own words.** The owner tried build 20 as a fluent speaker: it only took exact replies | `scenes-app` | The app goes by the meaning now, see "Understanding any answer". Built, tests green and pictures looked at (commit 9991ec3). Reviewed by Amuse and repaired (bff5044). Next: real voices as the test, and the owner is asked about an upload. **Not in `ios-app` until then** |
 | Claude | The setup questions as native screens | `scenes-app` | They come after the first visit (`App/Views/AboutYou.swift`). The page with twelve calls is gone. Still to see: answers being tapped, and Apple's model, which no simulator on GitHub has |
 | Claude | **The scenes are in the app, in place of the old lessons.** The owner agreed to them on 25 December: the shape of a lesson is settled | `scenes-app`, merged into `new-start` | Done: build 20 holds the scenes and is on TestFlight for the owner alone, since 25 December, 22:43 UTC (commit 699a685). The next upload needs a new yes, and so does a Nepali line that isn't in the course. Now the owner tries it on a real iPhone. After that, in this order and nothing new: the listening on real people's recordings, a scene for a situation that a learner describes, lessons 13 to 24 |
 | Claude | Dropped: the family call as the shape of a lesson. Nothing is deleted | `family-call-app` | The scenes take its place. Its sound, its film and its silent answers go into them |
@@ -60,7 +60,7 @@ save has to open, and they may come back as a later course. Their screens are in
 Since 25 December the scenes no longer ask which line it was. The plan and its targets: `design/meaning/PLAN.md`.
 - The model writes down what it hears (`Trace.said`). `Meaning.swift` in `Core` turns that into a kind of answer (eaten, not yet, asks back) with the stems and rules of `Resources/meaning.json`: first as written, then with words that are
   nearly a known one, last by the sound of the ways in `ways.json`, which are never shown or said. `tools/meaning/meaning.py` does the same in Python, and `MeaningTests` compares the two. **After any change to the rules: `python3 tools/meaning/meaning.py --fixtures`.**
-- What the person says back to each kind is `re` in `design/scenes/scenes.js`, with `sad`, `skip` and `as`. Any answer that makes sense counts as said alone. What nobody can place is asked again once if it was short, then the scene goes on, and the record says nothing.
+- What the person says back to each kind is `re` in `design/scenes/scenes.js`, with `sad`, `skip` and `as`. Any answer that makes sense counts as said alone. What nobody can place is asked again once if it was short, then the scene goes on, and the record says nothing. `asks`: they ask back and wait. Another true answer ("not yet") counts for the turn, and `Family.otherwise` keeps the line out of what they're told they say.
 - **Numbers**, always on answers the rules had never seen, nearly all made up by Amuse. The rules were improved on each set after it was counted, so neither is a test any more:
 
   | Answers | Written words | A computer voice, quiet | With voices behind | Taken, though it makes no sense |
@@ -69,8 +69,8 @@ Since 25 December the scenes no longer ask which line it was. The plan and its t
   | First set, 380 (`design/meaning/heard.json`) | 95 of 100 | 85 | 76 | 5 |
   | Second set, 190 (`heard-2.json`) | 95 of 100 | 88 | 79 | 6 |
 
-  The kind was right in 78 of 100 of the second set. Our mark was 90 and 85. **No real person has been measured yet.** What isn't placed still goes on, so nobody is stopped by it.
-- **The end of a turn** is `Endpoint` in `Listening.swift`: 1.3 seconds of quiet, up to 15 in all, relative to the room. Build 20 waited 0.8 and stopped at 7, which cut 6 of 10 longer sentences short in `tools/meaning/pauses.py`.
+  The kind was right in 78 of 100 of the second set. Our mark was 90 and 85. **No real person has been measured yet.** Amuse's review with what's still open: `docs/REVIEW-MEANING.md`. What isn't placed still goes on, so nobody is stopped by it.
+- **The end of a turn** is `Endpoint` in `Listening.swift`: 1.3 seconds of quiet (1.7 in a longer answer), up to 20 in all, relative to the room. Every recording goes to the model, which writes nothing down for noise. Build 20 waited 0.8 and stopped at 7, which cut 6 of 10 longer sentences short in `tools/meaning/pauses.py`.
 - In the app, You > What I heard shows the last answers as they were written down, until the app closes.
 - New recordings by the same voices: Piper's ne_NP-google-medium (mother speaker 15, pitch up 1.14; the learner's own lines 8, 1.12; the whisper 3, 1.08) and ne_NP-chitwan-medium (father, 1.18). Several tries of each line, and the listening model picks the clearest.
 
