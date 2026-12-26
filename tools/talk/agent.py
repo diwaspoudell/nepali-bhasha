@@ -95,7 +95,7 @@ def remember(home, who, talk, now, port=0):
 
 
 TEACH = """You are the teacher of someone who learns to speak Nepali. You don't talk to them; you read their talk with {name} and quietly give {name} one small aim for the next turns. What this learner can do: {can}. Words they learned lately: {words}.
-Answer with one line in English, at most fifteen words, starting with "Aim:". For example: ask about something they did yesterday; use the word for tomorrow once; speak slower and shorter; let them tell more. If the talk goes well by itself, answer "Aim: none"."""
+Answer with one line in English, at most fifteen words, starting with "Aim:". For example: use the word for tomorrow once; say back what they meant, the right way, inside your answer; use a word of theirs again in another sentence; speak shorter. Nothing that {name} has already asked or said. If the talk goes well by itself, answer "Aim: none"."""
 
 
 def told_lines(who, talk): return [f'{"Learner" if m["role"] == "user" else NAME[who]}: {m["content"]}' + (f' ({m["en"]})' if m.get("en") else "") for m in talk[-6:]]
@@ -130,8 +130,8 @@ def visit(home, who, now, said, lex, level="", can="talks in whole sentences", p
     day(home, who, now, port); once = mind(home, who, now, [], port=port); head = (lambda t, a="": {**once, "aim": a}) if REPLY is one.reply else (lambda t, a="": mind(home, who, now, t, a, port)); talk = [{"role": "user", "content": two.ENTER}]; r = opener(who, talk, lex, level, port, head(talk)) if REPLY is one.reply else REPLY(who, talk, lex, level, port=port, mind=head(talk)); show(f"-- {when(now)}\n  {who}: {r['text']}  ({r['en']})  {'; '.join(r['faults'])}")
     talk = [{"role": "assistant", "content": r["text"], "en": r["en"], "faults": r["faults"]}]; hint = ""
     for l in said:
-        talk.append({"role": "user", "content": l}); talk[-1]["note"] = one.note(talk, head(talk, hint), recall(home, who, now, talk)); r = REPLY(who, talk, lex, level, port=port, mind=head(talk, hint)); talk.append({"role": "assistant", "content": r["text"], "means": r["means"], "en": r["en"], "faults": r["faults"], "ms": r["ms"], "tokens": [r.get("in"), r.get("out")], "others": [t["text"] for t in r["tries"] if t["text"] != r["text"]], **({"aim": hint} if hint else {})})
-        show(f"  you: {l}  ({r['means']})\n  {who}: {r['text']}  ({r['en']})  [{r['ms']} ms{', ' + '; '.join(r['faults']) if r['faults'] else ''}]" + (f"  aim: {hint}" if hint else ""))
+        talk.append({"role": "user", "content": l}); talk[-1]["note"] = one.note(talk, head(talk, hint), recall(home, who, now, talk)); r = REPLY(who, talk, lex, level, port=port, mind=head(talk, hint)); talk.append({"role": "assistant", "content": r["text"], "means": r["means"], "en": r["en"], "faults": r["faults"], "ms": r["ms"], "tokens": [r.get("in"), r.get("out")], "others": [t["text"] for t in r["tries"] if t["text"] != r["text"]], **({"aim": hint} if hint else {})}); used, hint = hint, ""
+        show(f"  you: {l}  ({r['means']})\n  {who}: {r['text']}  ({r['en']})  [{r['ms']} ms{', ' + '; '.join(r['faults']) if r['faults'] else ''}]" + (f"  aim: {used}" if used else ""))
         if teacher and len(talk) % 4 == 1: hint = aim(who, talk, can, port=port)
     new = remember(home, who, talk, now, port); show("  keeps: " + " / ".join(f'{k["by"]}: {k["en"]}' for k in new) + "\n  family: " + " / ".join(f'{f["from"]}: {f["en"]}' for f in home.get("family", [])))
     return talk
