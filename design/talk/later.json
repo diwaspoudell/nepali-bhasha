@@ -1,0 +1,84 @@
+{
+ "_note": "12 real asks/promises for later from the same written sources; the job asks for 25 from recordings, which could not be opened in this run (see heard.json). The short order IS used for later in written speech — छिट्टै घर आऊ (evening), साडी देऊ (tomorrow), पर्खि बस है (coming days) — by a mother-in-law, a grown son to his mother, and a father in a song. That sits against the native-speaker correction that a mother's ask about tomorrow is बनाउनु है, not बनाऊ है: written/story speech may be looser or older than today's spoken ask, and none of these three is a mother asking a child to cook tomorrow. No -नु है, -नु ल or -नुहोला ask was found in any source opened; -नु without है appears once (ल्याइदिनु, children to father).",
+ "counts": {
+  "asks": 12,
+  "short_order_for_later": 5,
+  "nu_hai": 0,
+  "nu_la": 0,
+  "nuhola": 0
+ },
+ "asks": [
+  {
+   "line": "साँझको भान्छा विशेष बनाउँछु, छिट्टै घर आऊ।",
+   "form": "short order आऊ (no है)",
+   "who": "mother-in-law to son's wife, in the morning, about the evening",
+   "source": "आयाम, बिना थिङ, quoted on learnyeti.com / nebians.consica.com.np class-10 notes (story, scripted; no minute)"
+  },
+  {
+   "line": "भोलि उर्वशीको जन्मदिन हो। उसलाई यो साडी देऊ र बुहारी भनेर बोलाऊ।",
+   "form": "short orders देऊ / बोलाऊ for tomorrow",
+   "who": "grown son to mother",
+   "source": "छोराबुहारी, राजनारायण प्रधान, nai.com.np (story, scripted; no minute)"
+  },
+  {
+   "line": "तिमीहरु तल्लो तलामा अलग्गै बस्नू, त्यहीं पकाएर खानू।",
+   "form": "-नू (long order) for how things are to be from now on",
+   "who": "mother to grown son and his wife",
+   "source": "छोराबुहारी, राजनारायण प्रधान, nai.com.np (story, scripted; no minute)"
+  },
+  {
+   "line": "गुडिया ल्याइदिनु, मिठाई ल्याइदिनु।",
+   "form": "-नु (no है)",
+   "who": "small children to father away from home (song)",
+   "source": "भोलि आउँछु भनेर, राकेश ओली, rakeshwoliofficial.blogspot.com (song verses, scripted; no minute)"
+  },
+  {
+   "line": "अब केही दिन पर्खि बस है मेरा लालावाला।",
+   "form": "short order बस + है, for the coming days",
+   "who": "father away to his children (song)",
+   "source": "भोलि आउँछु भनेर, राकेश ओली, rakeshwoliofficial.blogspot.com (song verses, scripted; no minute)"
+  },
+  {
+   "line": "पिर चिन्ता केही नमाने, घरमा बसे है मेरै भरमा।",
+   "form": "बसे है (old short form + है)",
+   "who": "father away to family (song)",
+   "source": "भोलि आउँछु भनेर, राकेश ओली, rakeshwoliofficial.blogspot.com (song verses, scripted; no minute)"
+  },
+  {
+   "line": "छिटै फर्की आउँछु म, बसे है बालबच्चा सियारी।",
+   "form": "बसे है",
+   "who": "husband away to wife (song)",
+   "source": "भोलि आउँछु भनेर, राकेश ओली, rakeshwoliofficial.blogspot.com (song verses, scripted; no minute)"
+  },
+  {
+   "line": "मलाई तिमी भन्नुस न है?",
+   "form": "-नुस् न है (तपाईं order softened), from now on",
+   "who": "traveller to older woman",
+   "source": "छातीको आगो, quickkhabar.com (story, scripted; no minute)"
+  },
+  {
+   "line": "तँलाई उम्केपछि स्वास्थ चौकीमा लैजाउँला।",
+   "form": "-औँला promise, not an ask",
+   "who": "mother to daughter",
+   "source": "छाउपडी (नाटक), school.angels.edu.np 2020 (school play, scripted; no minute)"
+  },
+  {
+   "line": "यही शनिबार दिउँसो खान जाऊँला है।",
+   "form": "-औँला है promise",
+   "who": "father to small daughter",
+   "source": "अबोध, class-7 story quoted on pragyapath.com (scripted; no minute)"
+  },
+  {
+   "line": "दिउँसो आइसक्रिम खान जाऊँला है।",
+   "form": "-औँला है promise, later today",
+   "who": "father to small daughter",
+   "source": "अबोध, class-7 story quoted on pragyapath.com (scripted; no minute)"
+  },
+  {
+   "line": "यो किताब कैल्हे पढ्ने? — भोलिपर्सि।",
+   "form": "no verb: a day named, nothing asked",
+   "who": "father to small son",
+   "source": "मसान, गोपालप्रसाद रिमाल, nepaliarchives.org (play, scripted; no minute)"
+  }
+ ]
+}
