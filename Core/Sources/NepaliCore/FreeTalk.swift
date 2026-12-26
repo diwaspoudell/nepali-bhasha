@@ -43,7 +43,7 @@ public struct Record: Codable, Sendable, Equatable {
     public init(_ place: Place, level: String = "", home: Household = Household(), mind: any Mind, rules: TalkRules = .shared, calendar: Calendar = .current, now: @escaping @Sendable () -> Date = { Date() }) { self.place = place; self.level = level; self.home = home; self.mind = mind; self.rules = rules; self.calendar = calendar; self.now = now }
 
     /// What the family knows by now, before the talk begins.
-    public func remind(_ h: Home) { if turns.isEmpty { home = h } }
+    public func remind(_ h: Household) { if turns.isEmpty { home = h } }
     /// They speak first, with a line that's already there.
     public func open(_ line: Line) { turns.append(TalkTurn(reply: line.ne, means: "", english: line.en)) }
     /// They speak first, with something of their day or of the last talk. Falls back on a line of the place.
