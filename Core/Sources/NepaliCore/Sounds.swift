@@ -6,7 +6,7 @@ public enum Sounds {
     private static let consonants: [Unicode.Scalar: String] = ["क": "k", "ख": "kʰ", "ग": "ɡ", "घ": "ɡʰ", "ङ": "ŋ", "च": "c", "छ": "cʰ", "ज": "ɟ", "झ": "ɟʰ", "ञ": "n", "ट": "ʈ", "ठ": "ʈʰ", "ड": "ɖ", "ढ": "ɖʰ", "ण": "n", "त": "t", "थ": "tʰ", "द": "d", "ध": "dʰ", "न": "n", "प": "p", "फ": "pʰ", "ब": "b", "भ": "bʰ", "म": "m", "य": "j", "र": "ɾ", "ल": "l", "व": "w", "श": "s", "ष": "s", "स": "s", "ह": "h"]
     private static let vowels: [Unicode.Scalar: String] = ["अ": "ə", "आ": "aː", "इ": "ɪ", "ई": "iː", "उ": "ʊ", "ऊ": "uː", "ऋ": "ɾɪ", "ए": "eː", "ऐ": "ɛː", "ओ": "oː", "औ": "ɔː", "ऑ": "ɔː", "\u{93E}": "aː", "\u{93F}": "ɪ", "\u{940}": "iː", "\u{941}": "ʊ", "\u{942}": "uː", "\u{943}": "ɾɪ", "\u{947}": "eː", "\u{948}": "ɛː", "\u{94B}": "oː", "\u{94C}": "ɔː", "\u{949}": "ɔː"]
     private static let numbers = ["शून्य", "एक", "दुई", "तीन", "चार", "पाँच", "छ", "सात", "आठ", "नौ", "दश"]
-    private struct Piece { var onset: String, vowel: String?, nose: Character? }
+    private struct Piece { var onset: String, vowel: String?; var nose: Character? = nil }
 
     private static func pieces(_ w: [Unicode.Scalar]) -> [Piece] {
         var out: [Piece] = [], i = 0

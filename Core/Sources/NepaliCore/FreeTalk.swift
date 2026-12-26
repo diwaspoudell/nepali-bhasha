@@ -51,7 +51,7 @@ public struct Record: Codable, Sendable, Equatable {
             for i in 0..<3 where i == 0 || clock.now - start < patience || ways.allSatisfy({ !$0.1.isEmpty }) {
                 var r = rules.saying(who, talk, english, level: level); if i > 0 { r.warmth = 0.9 }
                 let t = try await mind.write(r, seed: seed * 10 + i).trimmingCharacters(in: .whitespacesAndNewlines).split(separator: "\n").first.map(String.init) ?? ""
-                if !t.isEmpty, !ways.contains(where: { $0.0 == t }) { ways.append((t, rules.faults(t, after: before, says: rules.people[who]!.says))) }
+                if !t.isEmpty, !ways.contains(where: { $0.0 == t }) { ways.append((t, rules.faults(t, after: rules.isLost(heard) ? [] : before, says: rules.people[who]!.says))) }
             }
             let weight = { (f: [Fault]) in f.map(\.weight).reduce(0, +) }
             guard let least = ways.map({ weight($0.1) }).min() else { throw Trouble.nothingToSay }

@@ -29,7 +29,7 @@ def reply(who, talk, lex, level="", tries=3, port=0):
     for i in range(tries):
         t, m = two.said(who, talk, pl["en"], level, port, .2 if i == 0 else .9, i + 7 * len(talk)); ms += m
         if t in [x["text"] for x in all_]: continue
-        f = check.check(t, talk[:-1], PEOPLE[who]["says"], lex); all_.append({"text": t, "faults": [y for _, y in f], "w": sum(x for x, _ in f)})
+        f = check.check(t, [] if two.LOST.search(talk[-1]["content"]) else talk[:-1], PEOPLE[who]["says"], lex); all_.append({"text": t, "faults": [y for _, y in f], "w": sum(x for x, _ in f)})
     least = min(x["w"] for x in all_); best = [x for x in all_ if x["w"] == least]; i, m = two.pick(who, pl["en"], [x["text"] for x in best], port)
     return {**best[i], **{k: pl[k] for k in ("means", "en")}, "ms": ms + m, "tries": all_}
 
