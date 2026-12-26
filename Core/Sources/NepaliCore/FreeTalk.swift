@@ -59,18 +59,23 @@ public struct Record: Codable, Sendable, Equatable {
     public func open(_ line: Line) { turns.append(TalkTurn(reply: line.ne, means: "", english: line.en)) }
     /// They speak first, with something of their day or of the last talk. Falls back on a line of the place.
     public func begin() async throws -> Line {
-        let who = place.person
+        let who = place.person; if !home.owed.isEmpty { _ = try? await remember() } // of a talk that the app was closed after
         if let r = home.dayRequest(who, now(), rules, calendar) { let t = try await mind.write(r, seed: Int(now().timeIntervalSince1970 / 86400) + who.count); home.keepDay(who, t, now(), calendar) }
         try await load(); do { let l = try await answer(rules.file.enter).line; turns.removeAll(where: \.isLearner); records = []; return l }
         catch let e as Trouble { _ = e; let l = place.opens.randomElement()!; open(l); return l }
     }
     /// Between turns, while they speak or the learner thinks: the teacher looks at the talk.
     public func look() async throws { guard turns.count >= 5, turns.count % 4 == 1 else { return }; aim = Household.aim(from: try await mind.write(Household.aimRequest(place.person, turns, can: can, words: words, rules), seed: 1)) }
+    /// The talk is over. It's owed to their memory until `remember` has gone through it, also when the app is closed in between.
+    public func close() -> Household { if turns.contains(where: \.isLearner) { home.owe(place.person, turns, now()) }; return home }
     /// After the talk: what stays with this person, and what they'd tell at home.
-    public func remember() async throws {
-        guard turns.contains(where: \.isLearner) else { return }; let who = place.person
-        let told = home.keep(who, try await mind.write(home.rememberRequest(who, turns, rules), seed: 3), now(), rules, calendar)
-        if !told.isEmpty { home.pass(who, told, try await mind.write(Household.passRequest(who, told, rules), seed: 3), now(), calendar) }
+    public func remember() async throws -> Household {
+        while let o = home.owed.first {
+            var h = home; let told = h.keep(o.who, try await mind.write(h.rememberRequest(o.who, o.turns, rules), seed: 3), o.at, rules, calendar)
+            if !told.isEmpty { h.pass(o.who, told, try await mind.write(Household.passRequest(o.who, told, rules), seed: 3), o.at, calendar) }
+            h.paid(); home = h
+        }
+        return home
     }
 
     private func load() async throws { isLoose = false; try await mind.load(rules.loaded(place.person, Array(turns[from...]), level: level, head: home.head(place.person, now(), rules, calendar))) }

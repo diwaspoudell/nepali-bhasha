@@ -39,7 +39,7 @@ import SwiftUI
                 for (v, who) in [("mother", "aama"), ("father", "buwa")] { h.bonds[who] = kin[v]?.who; h.calls[who] = kin[v]?.callword()?.ne }
                 talk.remind(h)
                 if let t = mind as? Talker { async let a: Void = t.wake(); async let b = Listener.shared.wake(); _ = await b; try await a }
-                try await say(try await talk.begin()); Remembered.home = talk.home
+                let l = try await talk.begin(); Remembered.home = talk.home; try await say(l)
                 while !Task.isCancelled { try await turn() }
             } catch is CancellationError {} catch { print("the talk stopped: \(error)"); state = .stuck(mind is Talker && !Supplies.isHere ? "What this talk needs isn't on this iPhone any more." : "The model didn't open. Closing other apps often helps, because it needs a lot of room.") }
         }
@@ -107,8 +107,9 @@ import SwiftUI
     /// This reply wasn't something a person would say.
     func off() { isOff = true; talk.mark(.thatsOff) }
     func leave() { work?.cancel(); guess?.work?.cancel(); saying?.cancel(); ears.stop(); Player.shared.stop(); Player.shared.resume(); guard !talk.records.isEmpty else { return }; Kept.add(talk)
-        // What stays with them is worked out once the learner is out of the talk. Until then nobody else opens one.
-        let talk = talk; Remembered.work = Task { do { try await talk.remember(); Remembered.home = talk.home } catch { print("not remembered: \(error)") }; Remembered.work = nil }
+        // What stays with them is worked out once the learner is out of the talk. Until then nobody else opens one. If the app is closed before, it's done at the start of the next talk.
+        let talk = talk, was = guess?.work; Remembered.home = talk.close()
+        Remembered.work = Task { _ = try? await was?.value; do { Remembered.home = try await talk.remember() } catch { print("not remembered yet: \(error)") }; Remembered.work = nil }
     }
 }
 

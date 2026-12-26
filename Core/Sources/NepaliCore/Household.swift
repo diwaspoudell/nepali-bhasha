@@ -18,11 +18,16 @@ public struct Household: Codable, Sendable, Equatable {
     /// Said by the learner, never guessed: who each person is to them, and what they call each other. Set by the app before a talk.
     public var bonds: [String: String] = [:], calls: [String: String] = [:]
     public private(set) var members: [String: Member] = [:], family: [Passed] = []
+    /// Talks that are over and that nobody has gone through yet.
+    public struct Owed: Codable, Sendable, Equatable { public var who: String, turns: [TalkTurn], at: Date }
+    public private(set) var owed: [Owed] = []
+    mutating func owe(_ who: String, _ t: [TalkTurn], _ at: Date) { owed = (owed + [Owed(who: who, turns: Array(t.suffix(40)), at: at)]).suffix(3) }
+    mutating func paid() { owed.removeFirst() }
     static let most = 40
     public init() {}
     public var isEmpty: Bool { members.values.allSatisfy(\.kept.isEmpty) && family.isEmpty }
     /// The learner wants this person to forget, or everybody. What was passed on from them goes too.
-    public mutating func forget(_ who: String? = nil) { if let who { members[who] = nil; family.removeAll { $0.from == who } } else { members = [:]; family = [] } }
+    public mutating func forget(_ who: String? = nil) { if let who { members[who] = nil; family.removeAll { $0.from == who }; owed.removeAll { $0.who == who } } else { members = [:]; family = []; owed = [] } }
 
     static func key(_ d: Date, _ c: Calendar) -> String { let p = c.dateComponents([.year, .month, .day], from: d); return String(format: "%04d-%02d-%02d", p.year!, p.month!, p.day!) }
     static func when(_ d: Date, _ c: Calendar) -> String {

@@ -92,7 +92,7 @@ struct TalkTests {
         let m = Told(["You dried chillies.\n- You swept the yard.\nBuwa slept.", said("It's cold on the roof.", "छतमा चिसो छ।", means: "nothing yet"), said("Play something.", "ल बजाऊ त।", means: "I bought a guitar"), "They: They bought a guitar.\nThey: They are afraid of the boss.\nI: My sister may visit.", "1"])
         let t = FreeTalk(aama, mind: m, calendar: c, now: { d1 })
         #expect(try await t.begin().en == "It's cold on the roof."); #expect(t.turns.count == 1); #expect(t.records.isEmpty)
-        _ = try await t.answer("मैले गितार किनेँ"); try await t.remember(); let home = t.home
+        _ = try await t.answer("मैले गितार किनेँ"); _ = t.close(); #expect(t.home.owed.count == 1); let home = try await t.remember(); #expect(home.owed.isEmpty)
         #expect(home.members["aama"]?.days["2026-12-26"] == ["You dried chillies.", "You swept the yard."]); #expect(home.members["aama"]?.kept.count == 3); #expect(home.family.map(\.english) == ["They bought a guitar."])
         let hers = home.head("aama", d2, rules, c), his = home.head("buwa", d2, rules, c)
         #expect(hers.kept.first == "They told you (yesterday): They bought a guitar."); #expect(hers.day.isEmpty); #expect(hers.heard.isEmpty)
