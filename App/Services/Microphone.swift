@@ -22,7 +22,8 @@ final class Microphone {
     @ObservationIgnored private var isStopped = false
     @ObservationIgnored private var hasSound = false
     @ObservationIgnored private var loudest = 0.0
-    @ObservationIgnored private var early: (([Float]) -> Void)?, lastVoice = Date.now
+    @ObservationIgnored private var early: (([Float]) -> Void)?
+    @ObservationIgnored private var lastVoice = Date.now
     /// How long ago the learner's voice stopped, when the last words were there.
     @ObservationIgnored private(set) var pause: Double?
 

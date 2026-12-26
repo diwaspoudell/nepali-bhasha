@@ -47,7 +47,8 @@ import SwiftUI
     /// An answer to what was heard, perhaps before it's sure that this was all they wanted to say. Its first sentence waits until that's sure.
     private final class Answer { let to: String; var first: Line?, work: Task<FreeTalk.Reply, any Error>?; init(_ t: String) { to = t } }
     @ObservationIgnored private var guess: Answer?
-    @ObservationIgnored private var heardAt = ContinuousClock.now, sounded: Int?
+    @ObservationIgnored private var heardAt = ContinuousClock.now
+    @ObservationIgnored private var sounded: Int?
     @ObservationIgnored private var saying: Task<Void, any Error>?
     @ObservationIgnored private var isSure = false
 

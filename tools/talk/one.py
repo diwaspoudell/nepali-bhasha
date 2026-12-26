@@ -67,7 +67,7 @@ def reply(who, talk, lex, level="", tries=2, port=0, mind=None):
     import check
     ms, all_ = 0, []
     for i in range(tries):
-        r = free.ask(reading(who, talk, level, mind), port, temperature=.4 if i == 0 else .8, seed=5 + i + len(talk), max_tokens=130); ms += r["ms"]; p = parse(r["text"])
+        r = free.ask(reading(who, talk, level, mind), port, temperature=.4 if i == 0 else .8, seed=5 + i + len(talk) + 100 * int(os.environ.get("SEED", "0")), max_tokens=130); ms += r["ms"]; p = parse(r["text"])
         f = check.check(p["text"], [] if two.LOST.search(talk[-1]["content"]) else talk[:-1], free.PEOPLE[who]["says"], lex, p["en"]); all_.append({**p, "faults": [y for _, y in f], "w": sum(x for x, _ in f), "out": r.get("out"), "in": r.get("in")})
         if all_[-1]["w"] < 3 and p["en"]: break
     b = min(all_, key=lambda x: x["w"]); return {**b, "ms": ms, "tries": all_}
