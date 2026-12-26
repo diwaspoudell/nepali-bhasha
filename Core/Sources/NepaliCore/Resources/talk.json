@@ -110,6 +110,68 @@
    ]
   }
  },
+ "places": [
+  {
+   "id": "kitchen",
+   "person": "aama",
+   "title": "In her kitchen",
+   "where": "She's cooking, and you've just come home.",
+   "goal": "Find out what she did today, and tell her about your day.",
+   "picture": "v-tea",
+   "opens": [
+    {
+     "ne": "आइपुग्यौ? ल भित्र आऊ।",
+     "ro": "āipugyau? la bhitra āū",
+     "en": "You're here? Come on in."
+    },
+    {
+     "ne": "आज किन ढिलो?",
+     "ro": "āja kina ḍhilo?",
+     "en": "Why so late today?"
+    },
+    {
+     "ne": "बास्ना आयो? अनुमान गर त, के हो।",
+     "ro": "bāsnā āyo? anumān gara ta, ke ho",
+     "en": "Smell that? Guess what it is."
+    },
+    {
+     "ne": "थाकेको देखिन्छौ। के भयो आज?",
+     "ro": "thākeko dekhinchhau. ke bhayo āja?",
+     "en": "You look tired. What happened today?"
+    }
+   ]
+  },
+  {
+   "id": "paper",
+   "person": "buwa",
+   "title": "He puts the paper down",
+   "where": "The table by the window. He has tea and time.",
+   "goal": "Get him to tell you something from when he was young.",
+   "picture": "f-tea",
+   "opens": [
+    {
+     "ne": "ए, बस न। चिया खान्छौ?",
+     "ro": "e, basa na. chiyā khānchhau?",
+     "en": "Oh, sit down. Will you have tea?"
+    },
+    {
+     "ne": "हेर न, फेरि पेट्रोलको भाउ बढ्यो रे।",
+     "ro": "hera na, pheri peṭrolko bhāu baḍhyo re",
+     "en": "Look at this, they say petrol has gone up again."
+    },
+    {
+     "ne": "मेरो चस्मा देख्यौ कतै?",
+     "ro": "mero chasmā dekhyau katai?",
+     "en": "Have you seen my glasses anywhere?"
+    },
+    {
+     "ne": "आज त घाम राम्रो लाग्यो है?",
+     "ro": "āja ta ghām rāmro lāgyo hai?",
+     "en": "Nice sun today, isn't it?"
+    }
+   ]
+  }
+ ],
  "says": {
   "2m": "You say तिमी to them, with तिमी endings (आऊ, खायौ, गर न, तिम्रो), never तपाईं or हजुर.",
   "2h": "You say तपाईं to them, with respectful endings (आउनुस्, खानुभयो, गर्नुस् न), never तिमी."

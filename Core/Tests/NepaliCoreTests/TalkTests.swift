@@ -10,7 +10,7 @@ struct TalkTests {
     struct Talk: Decodable { var who, level: String; var turns: [Line], faults: [Wrong], plans: [[Msg]], says: [[Msg]] }
     struct File: Decodable { var sounds, plain: [[String]]; var talks: [Talk] }
     let f = try! JSONDecoder().decode(File.self, from: Data(contentsOf: Bundle.module.url(forResource: "talk", withExtension: "json", subdirectory: "Fixtures")!)), rules = TalkRules.shared
-    private func turns(_ t: Talk) -> [Turn] { t.turns.map { $0.role == "user" ? Turn(learner: $0.content) : Turn(reply: $0.content, means: $0.means ?? "", english: $0.en ?? "") } }
+    private func turns(_ t: Talk) -> [TalkTurn] { t.turns.map { $0.role == "user" ? TalkTurn(learner: $0.content) : TalkTurn(reply: $0.content, means: $0.means ?? "", english: $0.en ?? "") } }
     private func same(_ r: Request, _ m: [Msg]) {
         #expect(r.system == m[0].content); #expect(r.messages.map(\.text) == m.dropFirst().map(\.content)); #expect(r.messages.map(\.fromModel) == m.dropFirst().map { $0.role == "assistant" })
     }
@@ -31,8 +31,34 @@ struct TalkTests {
         let p = TalkRules.plan(from: "They mean: I'm tired\nI answer: Sit down for a bit.\nMore")
         #expect(p?.means == "I'm tired"); #expect(p?.english == "Sit down for a bit."); #expect(TalkRules.plan(from: "थाहा छैन") == nil); #expect(TalkRules.plan(from: "I answer:") == nil)
     }
+    /// A model that says what it's told to, one thing after the other.
+    actor Told: Mind { var lines: [String], asked: [Request] = []; init(_ l: [String]) { lines = l }; func write(_ r: Request, seed: Int) async throws -> String { asked.append(r); return lines.isEmpty ? "" : lines.removeFirst() } }
+
+    @MainActor @Test func aPoorReplyIsSaidAgainAnotherWay() async throws {
+        let m = Told(["They mean: I'm hungry\nI answer: The food is ready, sit down.", "भोजन तयार छ, बस्नुहोस्।", "ल बस, खाना तयार छ।", "ल बस, खाना तयार छ।"]), t = FreeTalk(rules.places[0], mind: m); t.open(rules.places[0].opens[0])
+        let r = try await t.answer("भोक लाग्यो")
+        #expect(r.line.ne == "ल बस, खाना तयार छ।"); #expect(r.faults.isEmpty); #expect(r.line.en == "The food is ready, sit down."); #expect(t.turns.count == 3)
+        #expect(t.records.last?.tries == 2); #expect(t.records.last?.means == "I'm hungry")
+    }
+    @MainActor @Test func theModelPicksAmongGoodWays() async throws {
+        let m = Told(["They mean: a\nI answer: Come in.", "भित्र आऊ।", "ल भित्र आऊ न।", "आऊ, भित्र बस।", "B"]), t = FreeTalk(rules.places[0], mind: m)
+        #expect(try await t.answer("म आएँ").line.ne == "ल भित्र आऊ न।")
+    }
+    @MainActor @Test func theSameAnswerIsntGivenTwice() async throws {
+        let m = Told(["They mean: x\nI answer: The tomatoes on the roof are red.", "They mean: x\nI answer: Your father found his glasses.", "बुवाले चस्मा भेट्नुभयो।"]), t = FreeTalk(rules.places[0], mind: m); t.open(Line(ne: "छतको गोलभेँडा रातो भयो।", ro: "", en: "The tomatoes on the roof are red."))
+        #expect(try await t.answer("ए").line.en == "Your father found his glasses.")
+    }
+    @MainActor @Test func whenTheModelGivesNothingTheTalkIsAsItWas() async {
+        let t = FreeTalk(rules.places[0], mind: Told([])); t.open(rules.places[0].opens[0])
+        await #expect(throws: (any Error).self) { try await t.answer("के गर्दै हुनुहुन्छ?") }; #expect(t.turns.count == 1); #expect(t.records.isEmpty)
+    }
+    @MainActor @Test func signsLandOnTheReplyBefore() async throws {
+        let ok = ["They mean: x\nI answer: Come in.", "भित्र आऊ।", "भित्र आऊ।", "भित्र आऊ।"], t = FreeTalk(rules.places[0], mind: Told(ok + ["They mean: x\nI answer: Come inside.", "यता आऊ।", "यता आऊ।", "यता आऊ।"]))
+        _ = try await t.answer("म आएँ"); _ = try await t.answer("बुझिनँ"); #expect(t.records[0].signs == [.didntUnderstand]); t.mark(.thatsOff); #expect(t.records[1].signs == [.thatsOff])
+    }
+
     /// Nobody says namaste to family, and nobody keeps asking when someone comes.
     @Test func nobodyGreetsFamilyLikeATextbook() {
-        for p in rules.file.phrases { #expect(!p[1].contains("नमस्ते")); #expect(!p[1].contains("कहिले आउ")) }
+        for l in rules.file.phrases.map({ $0[1] }) + rules.places.flatMap({ $0.opens.map(\.ne) }) { #expect(!l.contains("नमस्ते")); #expect(!l.contains("कहिले आउ")) }
     }
 }

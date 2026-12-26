@@ -2,7 +2,7 @@ import Foundation
 
 /// A free talk with someone in the family. A model on the phone makes up what they say; this file holds everything around it, so that it can be tested without the model:
 /// what the model is given, which reply is thrown out and what goes on the record. tools/talk does the same in Python, and the tests compare the two.
-public struct Turn: Codable, Sendable, Equatable {
+public struct TalkTurn: Codable, Sendable, Equatable {
     public var isLearner: Bool
     /// What was heard or said, in Nepali (a learner may mix in English).
     public var text: String
@@ -22,7 +22,7 @@ public struct Fault: Codable, Sendable, Equatable { public var weight: Int, what
 
 public final class TalkRules: @unchecked Sendable { // nothing here changes once it's read
     public struct Person: Decodable, Sendable { public var says, who, how, others, role, to: String; var `true`: [[String]], show: [[String]] }
-    struct File: Decodable { var version: String, people: [String: Person], says: [String: String], rules, plan, say, easy, pick, lost, again: String, levels: [String: String], dull: [String], phrases, glossary: [[String]], hindi, book, stems, helps, tails: [String], third: String, small, keep: [String] }
+    struct File: Decodable { var version: String, people: [String: Person], places: [Place], says: [String: String], rules, plan, say, easy, pick, lost, again: String, levels: [String: String], dull: [String], phrases, glossary: [[String]], hindi, book, stems, helps, tails: [String], third: String, small, keep: [String] }
     /// Whom a verb form speaks of.
     struct Tags: OptionSet { let rawValue: Int; static let i = Tags(rawValue: 1), we = Tags(rawValue: 2), low = Tags(rawValue: 4), timi = Tags(rawValue: 8), tapai = Tags(rawValue: 16), they = Tags(rawValue: 128), order = Tags(rawValue: 256), nobody = Tags(rawValue: 512) }
 
@@ -33,6 +33,7 @@ public final class TalkRules: @unchecked Sendable { // nothing here changes once
     private let bags: [Set<String>], weight: [String: Double], rare: Double, stems: Set<String>, hindi: Set<String>, small: Set<String>, dull: Set<String>, lost: NSRegularExpression, facts: [String: [(String, NSRegularExpression)]], third: NSRegularExpression
     public var version: String { file.version }
     public var people: [String: Person] { file.people }
+    public var places: [Place] { file.places }
 
     init(_ d: Data, words w: String) throws {
         file = try JSONDecoder().decode(File.self, from: d)
@@ -146,10 +147,10 @@ public final class TalkRules: @unchecked Sendable { // nothing here changes once
         return Array(file.glossary.filter { g in String(g[1].prefix { $0 != "(" }).split(separator: ",").contains { let b = Self.bag(String($0)); return !b.isEmpty && b.isSubset(of: q) } }.prefix(8))
     }
     func isLost(_ line: String) -> Bool { lost.firstMatch(in: line, range: NSRange(line.startIndex..., in: line)) != nil }
-    private func told(_ talk: [Turn]) -> [String] { isLost(talk.last?.text ?? "") ? [] : talk.compactMap(\.english).filter { !$0.isEmpty }.suffix(8) }
+    private func told(_ talk: [TalkTurn]) -> [String] { isLost(talk.last?.text ?? "") ? [] : talk.compactMap(\.english).filter { !$0.isEmpty }.suffix(8) }
 
     /// First step: what did they mean, and what would this person answer? In English, because the model thinks better there, and it keeps the talk apart from the wording.
-    public func planning(_ who: String, _ talk: [Turn], level: String = "") -> Request {
+    public func planning(_ who: String, _ talk: [TalkTurn], level: String = "") -> Request {
         let p = file.people[who]!, all = talk.map(\.text).joined(separator: " "), line = talk.last?.text ?? ""
         let left = facts[who]!.filter { $0.1.firstMatch(in: all, range: NSRange(all.startIndex..., in: all)) == nil }.map(\.0)
         var s = "\(p.who) You are \(p.how).\n\(file.says[p.says]!) \(p.others)\n\(file.rules)\n\nTrue today, only if it fits: \(left.joined(separator: " "))"
@@ -169,12 +170,12 @@ public final class TalkRules: @unchecked Sendable { // nothing here changes once
         return e.isEmpty ? nil : (text[..<r.lowerBound].replacing("They mean:", with: "").trimmingCharacters(in: .whitespacesAndNewlines), e)
     }
     /// Whether this person has said about the same already.
-    public func isAgain(_ english: String, _ talk: [Turn]) -> Bool {
+    public func isAgain(_ english: String, _ talk: [TalkTurn]) -> Bool {
         let q = Self.bag(english).subtracting(dull)
         return told(talk).contains { Double(q.intersection(Self.bag($0).subtracting(dull)).count) >= 0.5 * Double(max(1, q.count)) }
     }
     /// Second step: how that's said at home, with the nearest things family says in front of it.
-    public func saying(_ who: String, _ talk: [Turn], _ english: String, level: String = "") -> Request {
+    public func saying(_ who: String, _ talk: [TalkTurn], _ english: String, level: String = "") -> Request {
         let p = file.people[who]!; var use = words(for: english); for w in words(for: talk.last?.text ?? "") where !use.contains(w) { use.append(w) }
         var s = file.say.replacing("{who}", with: p.role).replacing("{to}", with: p.to).replacing("{says}", with: file.says[p.says]!) + (level.isEmpty ? "" : file.easy) + "\n\nThe talk just now: " + talk.suffix(3).map(\.text).joined(separator: " / ")
         if !use.isEmpty { s += "\n\nWords: " + use.map { "\($0[1]) = \($0[0])" }.joined(separator: "; ") }
@@ -189,7 +190,7 @@ public final class TalkRules: @unchecked Sendable { // nothing here changes once
     // MARK: - What's wrong with a reply
 
     /// Nothing found isn't the same as good Nepali.
-    public func faults(_ reply: String, after talk: [Turn], says: String = "2m") -> [Fault] {
+    public func faults(_ reply: String, after talk: [TalkTurn], says: String = "2m") -> [Fault] {
         let ws = Self.nepali(reply), ps = ws.map(Self.plain), mine = talk.filter { !$0.isLearner }.map(\.text); var out: [Fault] = []
         let add = { (w: Int, t: String) in out.append(Fault(weight: w, what: t)) }
         if ps.isEmpty { return [Fault(weight: 9, what: "empty")] }

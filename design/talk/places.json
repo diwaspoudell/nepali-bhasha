@@ -1,0 +1,6 @@
+[
+ {"id": "kitchen", "person": "aama", "title": "In her kitchen", "where": "She's cooking, and you've just come home.", "goal": "Find out what she did today, and tell her about your day.", "picture": "v-tea", "opens": [
+  ["आइपुग्यौ? ल भित्र आऊ।", "You're here? Come on in."], ["आज किन ढिलो?", "Why so late today?"], ["बास्ना आयो? अनुमान गर त, के हो।", "Smell that? Guess what it is."], ["थाकेको देखिन्छौ। के भयो आज?", "You look tired. What happened today?"]]},
+ {"id": "paper", "person": "buwa", "title": "He puts the paper down", "where": "The table by the window. He has tea and time.", "goal": "Get him to tell you something from when he was young.", "picture": "f-tea", "opens": [
+  ["ए, बस न। चिया खान्छौ?", "Oh, sit down. Will you have tea?"], ["हेर न, फेरि पेट्रोलको भाउ बढ्यो रे।", "Look at this, they say petrol has gone up again."], ["मेरो चस्मा देख्यौ कतै?", "Have you seen my glasses anywhere?"], ["आज त घाम राम्रो लाग्यो है?", "Nice sun today, isn't it?"]]}
+]
