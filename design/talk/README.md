@@ -24,7 +24,7 @@ What was told to one stays with that one, unless they'd mention it at home: then
 
 | Part | Where |
 | --- | --- |
-| The agents | `tools/talk/agent.py`, in the app `Core/…/Home.swift` |
+| The agents | `tools/talk/agent.py`, in the app `Core/…/Household.swift` |
 | An answer | `tools/talk/two.py`, `free.py`, in the app `Talk.swift`, `FreeTalk.swift` |
 | What's wrong with a reply: words that don't exist, Hindi, the wrong form of address, an order for something later, a repeat | `tools/talk/check.py`, `words.py`. English words are normal at home: `english.py` tells them from made-up ones |
 | Do they copy the examples? Run before each build | `tools/talk/copies.py` |

@@ -164,8 +164,8 @@ struct TalkingView: View {
 @MainActor enum Remembered {
     static var work: Task<Void, Never>?
     private static let file = URL.applicationSupportDirectory.appending(path: "home.json")
-    static var home: Home {
-        get { (try? Data(contentsOf: file)).flatMap { try? JSONDecoder().decode(Home.self, from: $0) } ?? Home() }
+    static var home: Household {
+        get { (try? Data(contentsOf: file)).flatMap { try? JSONDecoder().decode(Household.self, from: $0) } ?? Household() }
         set { try? FileManager.default.createDirectory(at: file.deletingLastPathComponent(), withIntermediateDirectories: true); try? JSONEncoder().encode(newValue).write(to: file, options: .atomic) }
     }
 }

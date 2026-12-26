@@ -26,7 +26,7 @@ struct TalkTests {
             for (i, m) in zip(at, t.says) { same(rules.saying(t.who, Array(all[..<i]), all[i].english!, level: t.level, head: head), m) }
         }
     }
-    @Test func theFirstLineIsAskedForInTheSameWay() { same(rules.planning("aama", [TalkTurn(learner: rules.file.enter)], head: head), f.enter); #expect(Home.aimRequest("aama", Array(turns(f.talks[0])[..<8]), can: "", words: [], rules).messages[0].text == f.teach) }
+    @Test func theFirstLineIsAskedForInTheSameWay() { same(rules.planning("aama", [TalkTurn(learner: rules.file.enter)], head: head), f.enter); #expect(Household.aimRequest("aama", Array(turns(f.talks[0])[..<8]), can: "", words: [], rules).messages[0].text == f.teach) }
     @Test func englishWordsSoundTheSame() { for x in f.english { #expect(TalkRules.englishKey(x[0]) == x[1], "\(x[0])") } }
     @Test func everydayEnglishIsLetIn() {
         for l in ["म आज बिजी छु।", "टेन्सनले मरेँ।", "विकेन्डमा मुभी हेरौँ।"] { #expect(rules.faults(l, after: []).allSatisfy { $0.weight < 2 }, "\(l)") }
@@ -89,7 +89,7 @@ struct TalkTests {
         #expect(home.dayRequest("aama", d2, rules, c)!.system.contains("Other than on the days before: You dried chillies.")); #expect(home.dayRequest("aama", d1, rules, c) == nil)
         var later = home; #expect(later.keep("aama", "They sold the guitar they bought.\nI: My knee aches.", d2, rules, c) == ["sold the guitar they bought."]); #expect(later.members["aama"]?.kept.map(\.english) == ["They are afraid of the boss.", "My sister may visit.", "sold the guitar they bought.", "My knee aches."])
         var h = home; h.forget("aama"); #expect(h.isEmpty); #expect(FreeTalk(buwa, home: h, mind: m).home == h)
-        #expect(try JSONDecoder().decode(Home.self, from: JSONEncoder().encode(home)) == home)
+        #expect(try JSONDecoder().decode(Household.self, from: JSONEncoder().encode(home)) == home)
     }
 
     /// Nobody says namaste to family, and nobody keeps asking when someone comes.

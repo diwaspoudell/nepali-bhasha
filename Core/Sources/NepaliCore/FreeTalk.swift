@@ -33,14 +33,14 @@ public struct Record: Codable, Sendable, Equatable {
     /// How long a reply may take before no further way of saying it is tried.
     public var patience: Duration = .seconds(5)
     /// What the family knows. The app keeps it between talks.
-    public private(set) var home: Home
+    public private(set) var home: Household
     /// A small aim from the teacher, who the learner never sees. It's for the next answers, and they follow it only when it fits.
     public private(set) var aim = ""
     /// What the learner can do and which words are new to them, for the teacher.
     public var can = "", words: [String] = []
     private var count = 0; private let now: @Sendable () -> Date, calendar: Calendar
 
-    public init(_ place: Place, level: String = "", home: Home = Home(), mind: any Mind, rules: TalkRules = .shared, calendar: Calendar = .current, now: @escaping @Sendable () -> Date = { Date() }) { self.place = place; self.level = level; self.home = home; self.mind = mind; self.rules = rules; self.calendar = calendar; self.now = now }
+    public init(_ place: Place, level: String = "", home: Household = Household(), mind: any Mind, rules: TalkRules = .shared, calendar: Calendar = .current, now: @escaping @Sendable () -> Date = { Date() }) { self.place = place; self.level = level; self.home = home; self.mind = mind; self.rules = rules; self.calendar = calendar; self.now = now }
 
     /// What the family knows by now, before the talk begins.
     public func remind(_ h: Home) { if turns.isEmpty { home = h } }
@@ -54,12 +54,12 @@ public struct Record: Codable, Sendable, Equatable {
         catch let e as Trouble { _ = e; let l = place.opens.randomElement()!; open(l); return l }
     }
     /// Between turns, while they speak or the learner thinks: the teacher looks at the talk.
-    public func look() async throws { guard turns.count >= 5, turns.count % 4 == 1 else { return }; aim = Home.aim(from: try await mind.write(Home.aimRequest(place.person, turns, can: can, words: words, rules), seed: 1)) }
+    public func look() async throws { guard turns.count >= 5, turns.count % 4 == 1 else { return }; aim = Household.aim(from: try await mind.write(Household.aimRequest(place.person, turns, can: can, words: words, rules), seed: 1)) }
     /// After the talk: what stays with this person, and what they'd tell at home.
     public func remember() async throws {
         guard turns.contains(where: \.isLearner) else { return }; let who = place.person
         let told = home.keep(who, try await mind.write(home.rememberRequest(who, turns, rules), seed: 3), now(), rules, calendar)
-        if !told.isEmpty { home.pass(who, told, try await mind.write(Home.passRequest(who, told, rules), seed: 3), now(), calendar) }
+        if !told.isEmpty { home.pass(who, told, try await mind.write(Household.passRequest(who, told, rules), seed: 3), now(), calendar) }
     }
 
     /// What they say back. The model decides what to answer, says it in up to three ways, and the best way is taken.

@@ -11,7 +11,7 @@ public struct Head: Sendable, Equatable {
 /// Everybody in the family is an agent of their own: a character that lasts, days that differ, and a memory of what they and the learner told each other.
 /// Nobody knows what only somebody else was told. What's fit to pass on goes on the family's one list, with whom it came from. It all stays on this iPhone, and the learner can wipe it.
 /// The same as tools/talk/agent.py, where it was tried.
-public struct Home: Codable, Sendable, Equatable {
+public struct Household: Codable, Sendable, Equatable {
     public struct Kept: Codable, Sendable, Equatable { public var byLearner: Bool, english: String, day: String }
     public struct Member: Codable, Sendable, Equatable { public var kept: [Kept] = [], days: [String: [String]] = [:], talks = 0 }
     public struct Passed: Codable, Sendable, Equatable { public var from: String, english: String, day: String }
