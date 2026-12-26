@@ -10,7 +10,7 @@ HEAD = {"m": "They mean:", "e": "I answer:", "n": "In Nepali:"}
 RULE = """
 
 Answer in three short lines.
-"They mean:" what they just said, in English. Nepali leaves out who does it: without a person it's usually about themselves.
+"They mean:" what they just said, in English. Nepali leaves out who does it: without a person it's usually about themselves; -ऊँ न and -औँ न mean let's.
 "I answer:" what you'd really say back, in English, like a real {role} at home: one or two whole sentences with who does it (I, you, he), at most eight words each, concrete, with your own opinion or a bit of teasing. Pick up the very thing they said, or tell something of your own that it reminds you of. If they asked, answer. What nobody told you about them, you don't know: say so. Never like a counsellor or a proverb. Don't keep telling them to sit, eat or rest.
 "In Nepali:" the same the way a {role} in Kathmandu says it to {to}. Not word by word. {says} Short everyday words in Devanagari. No Hindi. English words that people mix in every day are fine. A gentle ask for later ends in -नु है; the short order is for right now: जाऊ न, never जानु न. A yes or no is said with the verb that was asked: गयौ? गएँ; छ? छैन.
 
@@ -27,7 +27,7 @@ def lines(m, e, n): d = {"m": m, "e": e, "n": n}; return "\n".join(f"{HEAD[k]} {
 
 
 def rule():
-    return RULE if ORDER == "men" else RULE.replace('Answer in three short lines.\n"They mean:" what they just said, in English. Nepali leaves out who does it: without a person it\'s usually about themselves.\n', "Answer in three short lines. Nepali leaves out who does it: without a person it's usually about themselves.\n").replace("\n\nHow things", '\n"They mean:" what they had said, in English.\n\nHow things')
+    return RULE if ORDER == "men" else RULE.replace('Answer in three short lines.\n"They mean:" what they just said, in English. Nepali leaves out who does it: without a person it\'s usually about themselves; -ऊँ न and -औँ न mean let\'s.\n', "Answer in three short lines. Nepali leaves out who does it: without a person it's usually about themselves; -ऊँ न and -औँ न mean let's.\n").replace("\n\nHow things", '\n"They mean:" what they had said, in English.\n\nHow things')
 
 
 def system(who, mind=None, level=""):

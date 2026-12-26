@@ -35,7 +35,7 @@ struct You: View {
                     link("Licences", "Who made the listening, the model and the voices") { sheet = .licences }
                 }
                 Text("Your voice and your answers stay on this iPhone. The voices and the people are computer-made, and nobody who grew up with Nepali has checked the lines yet.").font(.footnote).opacity(0.85)
-            }.padding(.horizontal, 22).padding(.bottom, 30).frame(maxWidth: .infinity, alignment: .leading)
+            }.padding(.horizontal, 22).padding(.top, 26).padding(.bottom, 30).frame(maxWidth: .infinity, alignment: .leading)
         }
         .safeAreaInset(edge: .top) { HStack { Spacer(); Button("Done", action: done).font(.body.weight(.semibold)).frame(minWidth: 60, minHeight: 44) }.padding(.horizontal, 14).background(Color("Night").opacity(0.94)) }
         .foregroundStyle(Color.cream).tint(Color.cream).background(Color("Night")).preferredColorScheme(.dark)
@@ -127,7 +127,7 @@ struct Memories: View {
                     }
                 }
                 if home.isEmpty { Text("Nothing yet.") }
-            }.padding(.horizontal, 22).padding(.bottom, 30).frame(maxWidth: .infinity, alignment: .leading)
+            }.padding(.horizontal, 22).padding(.top, 26).padding(.bottom, 30).frame(maxWidth: .infinity, alignment: .leading)
         }
         .confirmationDialog("They'll start over with you, as if you had just met.", isPresented: Binding { asks != nil } set: { if !$0 { asks = nil } }, titleVisibility: .visible) { Button("Forget", role: .destructive) { if let asks { home.forget(asks); Remembered.home = home } } }
     }
@@ -156,7 +156,7 @@ struct Quick: View {
                         Text("Heard after \(s(gap(r))): \(s(r.pause)) until your words were there, \(s(r.sound)) until the voice. First sentence written in \(s(r.first)), all of it in \(s(r.ms))\(r.tries > 1 ? ", second try" : "").").font(.footnote).opacity(0.88).fixedSize(horizontal: false, vertical: true)
                     }.accessibilityElement(children: .combine)
                 }
-            }.padding(.horizontal, 22).padding(.bottom, 30).frame(maxWidth: .infinity, alignment: .leading)
+            }.padding(.horizontal, 22).padding(.top, 26).padding(.bottom, 30).frame(maxWidth: .infinity, alignment: .leading)
         }
     }
 }
