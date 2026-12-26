@@ -125,16 +125,21 @@ def recordings(folder):
     """The recordings to judge, chosen the same way every time. Each is a
     dict: collection, id, speaker (or None), gender, text, path."""
     out = []
-    # FLEURS test: every clean recording. No speaker labels; gender is given.
+    # FLEURS test: a seeded sample of the clean recordings (the whole test
+    # is long sentences, slow to judge and least like our lines). No
+    # speaker labels; gender is given.
+    fleurs = []
     for line in (folder / "fleurs/test.tsv").read_text(encoding="utf-8").splitlines():
         cols = line.split("\t")
         if len(cols) < 7 or not clean(cols[3]):
             continue
         path = folder / "fleurs/test" / cols[1]
         if path.exists():
-            out.append({"collection": "fleurs", "id": cols[1][:-4], "speaker": None,
-                        "gender": cols[6].lower(), "text": cols[3].strip(),
-                        "path": str(path)})
+            fleurs.append({"collection": "fleurs", "id": cols[1][:-4],
+                           "speaker": None, "gender": cols[6].lower(),
+                           "text": cols[3].strip(), "path": str(path)})
+    random.Random(SEED + 1).shuffle(fleurs)
+    out += sorted(fleurs[:240], key=lambda r: r["id"])
     # SLR54: from the one zip fetched, by length, so one-word and longer
     # phrases are there in numbers the collection itself is short of.
     have = {p.stem: p for p in (folder / "slr54").rglob("*.flac")}
@@ -167,7 +172,7 @@ def recordings(folder):
     for speaker in sorted(by_speaker):
         group = sorted(by_speaker[speaker], key=lambda r: r["id"])
         rng.shuffle(group)
-        out += sorted(group[:24], key=lambda r: r["id"])
+        out += sorted(group[:12], key=lambda r: r["id"])
     return out
 
 
@@ -356,10 +361,10 @@ def main():
         jobs = [(plans[key]["recording"], plans[key]["lines"], plans[key]["behind"])
                 for key in todo]
         with Pool(4, initializer=_start, initargs=(str(folder),)) as pool:
-            for i, (key, heard) in enumerate(pool.imap_unordered(_heard, jobs), 1):
+            for i, (key, heard) in enumerate(pool.imap_unordered(_heard, jobs, chunksize=1), 1):
                 heard["lines"] = plans[key]["lines"]
                 cache[key] = heard
-                if i % 128 == 0 or i == len(jobs):
+                if i % 64 == 0 or i == len(jobs):
                     print(f"{i} of {len(jobs)} recordings heard", flush=True)
                     if not only:
                         cache_path.write_text(json.dumps(cache, ensure_ascii=False),
