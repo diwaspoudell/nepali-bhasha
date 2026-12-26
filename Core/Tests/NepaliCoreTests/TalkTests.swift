@@ -34,26 +34,29 @@ struct TalkTests {
     /// A model that says what it's told to, one thing after the other.
     actor Told: Mind { var lines: [String], asked: [Request] = []; init(_ l: [String]) { lines = l }; func write(_ r: Request, seed: Int) async throws -> String { asked.append(r); return lines.isEmpty ? "" : lines.removeFirst() } }
 
+    /// With time for three tries, however busy the Mac that tests it is.
+    @MainActor private func talk(_ m: any Mind) -> FreeTalk { let t = FreeTalk(rules.places[0], mind: m); t.patience = .seconds(600); return t }
+
     @MainActor @Test func aPoorReplyIsSaidAgainAnotherWay() async throws {
-        let m = Told(["They mean: I'm hungry\nI answer: The food is ready, sit down.", "भोजन तयार छ, बस्नुहोस्।", "ल बस, खाना तयार छ।", "ल बस, खाना तयार छ।"]), t = FreeTalk(rules.places[0], mind: m); t.open(rules.places[0].opens[0])
+        let m = Told(["They mean: I'm hungry\nI answer: The food is ready, sit down.", "भोजन तयार छ, बस्नुहोस्।", "ल बस, खाना तयार छ।", "ल बस, खाना तयार छ।"]), t = talk(m); t.open(rules.places[0].opens[0])
         let r = try await t.answer("भोक लाग्यो")
         #expect(r.line.ne == "ल बस, खाना तयार छ।"); #expect(r.faults.isEmpty); #expect(r.line.en == "The food is ready, sit down."); #expect(t.turns.count == 3)
         #expect(t.records.last?.tries == 2); #expect(t.records.last?.means == "I'm hungry")
     }
     @MainActor @Test func theModelPicksAmongGoodWays() async throws {
-        let m = Told(["They mean: a\nI answer: Come in.", "भित्र आऊ।", "ल भित्र आऊ न।", "आऊ, भित्र बस।", "B"]), t = FreeTalk(rules.places[0], mind: m)
+        let m = Told(["They mean: a\nI answer: Come in.", "भित्र आऊ।", "ल भित्र आऊ न।", "आऊ, भित्र बस।", "B"]), t = talk(m)
         #expect(try await t.answer("म आएँ").line.ne == "ल भित्र आऊ न।")
     }
     @MainActor @Test func theSameAnswerIsntGivenTwice() async throws {
-        let m = Told(["They mean: x\nI answer: The tomatoes on the roof are red.", "They mean: x\nI answer: Your father found his glasses.", "बुवाले चस्मा भेट्नुभयो।"]), t = FreeTalk(rules.places[0], mind: m); t.open(Line(ne: "छतको गोलभेँडा रातो भयो।", ro: "", en: "The tomatoes on the roof are red."))
+        let m = Told(["They mean: x\nI answer: The tomatoes on the roof are red.", "They mean: x\nI answer: Your father found his glasses.", "बुवाले चस्मा भेट्नुभयो।"]), t = talk(m); t.open(Line(ne: "छतको गोलभेँडा रातो भयो।", ro: "", en: "The tomatoes on the roof are red."))
         #expect(try await t.answer("ए").line.en == "Your father found his glasses.")
     }
     @MainActor @Test func whenTheModelGivesNothingTheTalkIsAsItWas() async {
-        let t = FreeTalk(rules.places[0], mind: Told([])); t.open(rules.places[0].opens[0])
+        let t = talk(Told([])); t.open(rules.places[0].opens[0])
         await #expect(throws: (any Error).self) { try await t.answer("के गर्दै हुनुहुन्छ?") }; #expect(t.turns.count == 1); #expect(t.records.isEmpty)
     }
     @MainActor @Test func signsLandOnTheReplyBefore() async throws {
-        let ok = ["They mean: x\nI answer: Come in.", "भित्र आऊ।", "भित्र आऊ।", "भित्र आऊ।"], t = FreeTalk(rules.places[0], mind: Told(ok + ["They mean: x\nI answer: Come inside.", "यता आऊ।", "यता आऊ।", "यता आऊ।"]))
+        let ok = ["They mean: x\nI answer: Come in.", "भित्र आऊ।", "भित्र आऊ।", "भित्र आऊ।"], t = talk(Told(ok + ["They mean: x\nI answer: Come inside.", "यता आऊ।", "यता आऊ।", "यता आऊ।"]))
         _ = try await t.answer("म आएँ"); _ = try await t.answer("बुझिनँ"); #expect(t.records[0].signs == [.didntUnderstand]); t.mark(.thatsOff); #expect(t.records[1].signs == [.thatsOff])
     }
 
