@@ -139,7 +139,7 @@ def recordings(folder):
                            "speaker": None, "gender": cols[6].lower(),
                            "text": cols[3].strip(), "path": str(path)})
     random.Random(SEED + 1).shuffle(fleurs)
-    out += sorted(fleurs[:240], key=lambda r: r["id"])
+    out += sorted(fleurs[:120], key=lambda r: r["id"])
     # SLR54: from the one zip fetched, by length, so one-word and longer
     # phrases are there in numbers the collection itself is short of.
     have = {p.stem: p for p in (folder / "slr54").rglob("*.flac")}
@@ -172,7 +172,7 @@ def recordings(folder):
     for speaker in sorted(by_speaker):
         group = sorted(by_speaker[speaker], key=lambda r: r["id"])
         rng.shuffle(group)
-        out += sorted(group[:12], key=lambda r: r["id"])
+        out += sorted(group[:6], key=lambda r: r["id"])
     return out
 
 
