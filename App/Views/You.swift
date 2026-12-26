@@ -91,7 +91,7 @@ struct Heard: View {
                         Text("\(a.note). \(a.seconds, format: .number.precision(.fractionLength(1))) seconds, loudness \(Int((a.loudest * 1000).rounded()))").font(.footnote).opacity(0.88)
                     }.padding(.vertical, 12).frame(maxWidth: .infinity, alignment: .leading).overlay(alignment: .top) { Color.cream.opacity(0.22).frame(height: 0.5) }
                 }
-            }.padding(22)
+            }.padding(22).frame(maxWidth: .infinity, alignment: .leading)
         }.accessibilityIdentifier("heard")
     }
 }
