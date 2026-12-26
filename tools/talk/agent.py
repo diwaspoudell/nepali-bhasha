@@ -6,7 +6,9 @@ A home is a dictionary, kept as a file: {"aama": {"kept": [{"by": "you"|"them", 
 python3 tools/talk/agent.py <home.json> <person> <2026-12-26T19:10> "line" ...    one visit: they speak first, then answer each line, then remember"""
 import datetime, json, os, pathlib, re, sys
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
-import check, free, two
+import check, free, one, two
+
+REPLY = one.reply if os.environ.get("ONE") else free.reply
 
 KEEP = 40                                                                   # lines of memory for each person
 ALSO = {"aama": "buwa", "buwa": "aama"}
@@ -55,6 +57,12 @@ def mind(home, who, now, talk, aim="", port=0):
             "kept": [f'{"They told you" if k["by"] == "them" else "You told them"} ({ago(k["day"], now)}): {k["en"]}' for k in near + kept[-6:]], "heard": [f'{NAME[f["from"]]} told you ({ago(f["day"], now)}): {f["en"]}' for f in heard if fresh(f["en"])], "aim": aim, **home.get("kin", {}).get(who, {})}
 
 
+def recall(home, who, now, talk):
+    """What comes back to them because of the line just said: older things that aren't in their head anyway (one.py keeps that the same for a whole talk)."""
+    line = two.bag(" ".join([talk[-1]["content"], *[f"{b}" for a, b in two.words_in(talk[-1]["content"])], *[m["en"] for m in talk if m.get("en")][-2:]])) - two.DULL
+    k = sorted(home[who]["kept"][:-6], key=lambda k: -len(two.bag(k["en"]) & line)); return [f'{"They told you" if x["by"] == "them" else "You told them"} ({ago(x["day"], now)}): {x["en"]}' for x in k[:2] if two.bag(x["en"]) & line]
+
+
 REMEMBER = "\n\nBelow is a talk you just had. Which few things would you still know next week? Write at most five lines in simple English, at most twelve words each, only what was really said, each starting with \"They:\" or \"I:\":\n\"They: ...\" for what they told you about their own life.\n\"I: ...\" for what you told them about yourself or promised.\nWrite \"they\" for the person, never he or she. Say when, if it was about a day. No greetings, no food offered, no feelings about the talk."
 PASS = "You are {me} in a Nepali family. Which of these things, that {them} told you, would you naturally mention to {other} at home? Not what they asked you to keep to yourself, and not what's private or embarrassing. Answer with the numbers only, or \"none\"."
 
@@ -91,10 +99,10 @@ def aim(who, talk, can, words=(), port=0):
 
 
 def visit(home, who, now, said, lex, level="", can="talks in whole sentences", port=0, show=print, teacher=False):
-    day(home, who, now, port); talk = [{"role": "user", "content": two.ENTER}]; r = free.reply(who, talk, lex, level, port=port, mind=mind(home, who, now, talk, port=port)); show(f"-- {when(now)}\n  {who}: {r['text']}  ({r['en']})  {'; '.join(r['faults'])}")
+    day(home, who, now, port); once = mind(home, who, now, [], port=port); head = (lambda t, a="": {**once, "aim": a}) if REPLY is one.reply else (lambda t, a="": mind(home, who, now, t, a, port)); talk = [{"role": "user", "content": two.ENTER}]; r = REPLY(who, talk, lex, level, port=port, mind=head(talk)); show(f"-- {when(now)}\n  {who}: {r['text']}  ({r['en']})  {'; '.join(r['faults'])}")
     talk = [{"role": "assistant", "content": r["text"], "en": r["en"], "faults": r["faults"]}]; hint = ""
     for l in said:
-        talk.append({"role": "user", "content": l}); r = free.reply(who, talk, lex, level, port=port, mind=mind(home, who, now, talk, hint, port)); talk.append({"role": "assistant", "content": r["text"], "means": r["means"], "en": r["en"], "faults": r["faults"], "others": [t["text"] for t in r["tries"] if t["text"] != r["text"]], **({"aim": hint} if hint else {})})
+        talk.append({"role": "user", "content": l}); talk[-1]["note"] = one.note(talk, head(talk, hint), recall(home, who, now, talk)); r = REPLY(who, talk, lex, level, port=port, mind=head(talk, hint)); talk.append({"role": "assistant", "content": r["text"], "means": r["means"], "en": r["en"], "faults": r["faults"], "ms": r["ms"], "tokens": [r.get("in"), r.get("out")], "others": [t["text"] for t in r["tries"] if t["text"] != r["text"]], **({"aim": hint} if hint else {})})
         show(f"  you: {l}  ({r['means']})\n  {who}: {r['text']}  ({r['en']})  [{r['ms']} ms{', ' + '; '.join(r['faults']) if r['faults'] else ''}]" + (f"  aim: {hint}" if hint else ""))
         if teacher and len(talk) % 4 == 1: hint = aim(who, talk, can, port=port)
     new = remember(home, who, talk, now, port); show("  keeps: " + " / ".join(f'{k["by"]}: {k["en"]}' for k in new) + "\n  family: " + " / ".join(f'{f["from"]}: {f["en"]}' for f in home.get("family", [])))

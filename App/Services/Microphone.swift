@@ -9,8 +9,10 @@ final class Microphone {
     private(set) var state = State.idle
     /// 0 to 1, for the line that trembles with your voice.
     private(set) var level = 0.0
-    /// Opens the microphone and tells how loud it is, then the whole sound once the speaker has finished. Gives back how to close it, or nil.
-    typealias Opener = @Sendable (@escaping @Sendable (Double, [Float]?) -> Void) async -> (@Sendable () -> Void)?
+    /// What was heard so far, in a short pause that may be the end, or everything, once the speaker has finished.
+    enum Heard: Sendable { case soFar([Float]), all([Float]) }
+    /// Opens the microphone and tells how loud it is, and what it heard when somebody stops. Gives back how to close it, or nil.
+    typealias Opener = @Sendable (@escaping @Sendable (Double, Heard?) -> Void) async -> (@Sendable () -> Void)?
     private let opener: Opener
     private let silence: Duration
     private let longest: Duration
@@ -20,6 +22,9 @@ final class Microphone {
     @ObservationIgnored private var isStopped = false
     @ObservationIgnored private var hasSound = false
     @ObservationIgnored private var loudest = 0.0
+    @ObservationIgnored private var early: (([Float]) -> Void)?, lastVoice = Date.now
+    /// How long ago the learner's voice stopped, when the last words were there.
+    @ObservationIgnored private(set) var pause: Double?
 
     init(silence: Duration = .seconds(3), longest: Duration = .seconds(23), open: @escaping Opener = Microphone.iPhone) { self.silence = silence; self.longest = longest; opener = open }
 
@@ -40,9 +45,12 @@ final class Microphone {
         return r
     }
     /// Whatever they said, written down. Empty when nobody spoke, nil when there's no microphone to use.
-    func words() async -> String? {
+    /// `early` gets the words already in a short pause, so that an answer can be thought about while it's still open whether they go on.
+    func words(early tell: ((String) -> Void)? = nil) async -> String? {
         guard state == .idle || state == .off else { return nil }
         guard await AVAudioApplication.requestRecordPermission() else { state = .off; return nil }
+        if let tell { early = { x in Task { if let w = await Task.detached(priority: .userInitiated, operation: { await Listener.shared.trace(of: x)?.said }).value, !w.isEmpty { tell(w) } } } }
+        defer { early = nil; pause = Date.now.timeIntervalSince(lastVoice) }
         guard await Listener.shared.wake(), let sound = await listen() else { state = .idle; return nil }
         state = .thinking; defer { state = .idle }; if sound.isEmpty { return "" }
         return await Task.detached(priority: .userInitiated) { await Listener.shared.trace(of: sound)?.said ?? "" }.value
@@ -51,7 +59,13 @@ final class Microphone {
     /// which happens when the camera or a call has just had it.
     func listen() async -> [Float]? {
         state = .listening; turn += 1; isStopped = false; hasSound = false; loudest = 0; let me = turn
-        close = await opener { [weak self] l, done in Task { @MainActor in guard let self, self.turn == me else { return }; self.hasSound = true; self.level = min(1, l * 9); self.loudest = max(self.loudest, l); if let done { self.end(done) } } }
+        close = await opener { [weak self] l, heard in
+            Task { @MainActor in
+                guard let self, self.turn == me else { return }
+                self.hasSound = true; self.level = min(1, l * 9); self.loudest = max(self.loudest, l); if l > self.loudest * 0.25 { self.lastVoice = .now }
+                switch heard { case .all(let x): self.end(x); case .soFar(let x): self.early?(x); case nil: break }
+            }
+        }
         guard close != nil else { return nil }
         if isStopped { end([]); return [] }
         let watch = Task {
@@ -122,9 +136,9 @@ final class Resampler {
 
 /// Runs on the audio thread: collects the sound and notices when the speaker has finished.
 private final class EarTap: @unchecked Sendable {
-    private let resampler: Resampler, tell: @Sendable (Double, [Float]?) -> Void
-    private var sound: [Float] = [], end = Endpoint(), done = false
-    init?(from f: AVAudioFormat, tell: @escaping @Sendable (Double, [Float]?) -> Void) { guard let r = Resampler(from: f) else { return nil }; resampler = r; self.tell = tell }
+    private let resampler: Resampler, tell: @Sendable (Double, Microphone.Heard?) -> Void
+    private var sound: [Float] = [], end = Endpoint(), done = false, isPaused = false
+    init?(from f: AVAudioFormat, tell: @escaping @Sendable (Double, Microphone.Heard?) -> Void) { guard let r = Resampler(from: f) else { return nil }; resampler = r; self.tell = tell }
     var block: AVAudioNodeTapBlock {
         { [self] b, _ in
             guard !done else { return }
@@ -132,7 +146,8 @@ private final class EarTap: @unchecked Sendable {
             sound += x
             let l = Double(x.reduce(0) { $0 + $1 * $1 } / Float(x.count)).squareRoot()
             done = end.add(l, seconds: Double(x.count) / Ear.rate)
-            tell(l, done ? sound : nil) // also when it seemed that nobody spoke: a very quiet or very even voice can seem so, and the model writes nothing down for a room without one
+            let may = end.mayBeOver, isNew = may && !isPaused; isPaused = may
+            tell(l, done ? .all(sound) : isNew ? .soFar(sound) : nil) // also when it seemed that nobody spoke: a very quiet or very even voice can seem so, and the model writes nothing down for a room without one
         }
     }
 }

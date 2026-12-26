@@ -51,15 +51,18 @@ public struct Household: Codable, Sendable, Equatable {
 
     // MARK: what they know
 
-    /// Of older talks: the newest lines, and those nearest to what was just said.
-    func head(_ who: String, _ now: Date, _ talk: [TalkTurn], aim: String = "", _ r: TalkRules, _ c: Calendar) -> Head {
-        let m = members[who] ?? Member(), en = talk.compactMap(\.english).filter { !$0.isEmpty }, line = TalkRules.bag(([talk.last?.text ?? ""] + en.suffix(2)).joined(separator: " "))
-        let score = { (k: Kept) in r.meaning(k.english).intersection(line).count }, old = m.kept.dropLast(6)
-        let near = old.enumerated().filter { score($0.1) > 0 }.sorted { a, b in let x = score(a.1), y = score(b.1); return x == y ? a.0 < b.0 : x > y }.prefix(3).map(\.1)
-        let fresh = { (s: String) in !en.contains { r.isSame(s, $0) } }, p = r.people[who]!
-        return Head(when: Self.when(now, c), day: (m.days[Self.key(now, c)] ?? []).filter(fresh), wants: p.wants.filter(fresh),
-                    kept: (near + m.kept.suffix(6)).map { "\($0.byLearner ? "They told you" : "You told them") (\(Self.ago($0.day, now, c))): \($0.english)" },
-                    heard: family.filter { $0.from != who }.suffix(3).filter { fresh($0.english) }.map { "\(r.file.names[$0.from]!) told you (\(Self.ago($0.day, now, c))): \($0.english)" }, aim: aim, bond: bonds[who], calls: calls)
+    /// What's in their head for a whole talk: who, today, what's on their mind, the newest of what was told, and what they heard at home.
+    func head(_ who: String, _ now: Date, _ r: TalkRules, _ c: Calendar) -> Head {
+        let m = members[who] ?? Member()
+        return Head(when: Self.when(now, c), day: m.days[Self.key(now, c)] ?? [], wants: r.people[who]!.wants, kept: m.kept.suffix(6).map { told($0, now, c) },
+                    heard: family.filter { $0.from != who }.suffix(3).map { "\(r.file.names[$0.from]!) told you (\(Self.ago($0.day, now, c))): \($0.english)" }, bond: bonds[who], calls: calls)
+    }
+    private func told(_ k: Kept, _ now: Date, _ c: Calendar) -> String { "\(k.byLearner ? "They told you" : "You told them") (\(Self.ago(k.day, now, c))): \(k.english)" }
+    /// What comes back to them because of the line just said: older things that aren't in their head anyway.
+    func recall(_ who: String, _ now: Date, _ talk: [TalkTurn], _ r: TalkRules, _ c: Calendar) -> [String] {
+        let l = talk.last?.text ?? "", line = r.meaning(([l] + r.words(in: l).map { $0[1] } + talk.compactMap(\.english).filter { !$0.isEmpty }.suffix(2)).joined(separator: " "))
+        let old = (members[who]?.kept ?? []).dropLast(6).enumerated().map { ($0, $1, TalkRules.bag($1.english).intersection(line).count) }
+        return old.sorted { $0.2 == $1.2 ? $0.0 < $1.0 : $0.2 > $1.2 }.prefix(2).filter { $0.2 > 0 }.map { told($0.1, now, c) }
     }
     private func me(_ who: String) -> Head { Head(bond: bonds[who], calls: calls) }
 

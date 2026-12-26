@@ -102,13 +102,31 @@ actor Talker: Mind {
         try await e.initialize(); engine = e
         if watch == nil { watch = Task { for await _ in NotificationCenter.default.notifications(named: UIApplication.didEnterBackgroundNotification).map({ _ in true }) { rest() } } } // iOS closes an app that holds this much in the background
     }
-    func rest() { engine = nil }
+    /// The talk that's going on, and how it was before the last line, in case the answer to that doesn't count.
+    private var now: Conversation?, before: Conversation?
+    func rest() { now?.close(); before?.close(); now = nil; before = nil; engine = nil }
 
-    func write(_ r: Request, seed: Int) async throws -> String {
+    private func open(_ r: Request, _ messages: some Sequence<Part>, seed: Int) async throws -> Conversation {
         try await wake(); try Task.checkCancellation(); guard let engine else { throw Trouble.noModel }
         let how = try SamplerConfig(topK: r.warmth == 0 ? 1 : 64, topP: 0.95, temperature: Float(max(r.warmth, 0.01)), seed: seed)
-        let before = r.messages.dropLast().map { Message($0.text, role: $0.fromModel ? .model : .user) }
-        let c = try await engine.createConversation(with: ConversationConfig(systemMessage: Message(r.system, role: .system), initialMessages: before, samplerConfig: how)); defer { c.close() }
+        return try await engine.createConversation(with: ConversationConfig(systemMessage: Message(r.system, role: .system), initialMessages: messages.map { Message($0.text, role: $0.fromModel ? .model : .user) }, samplerConfig: how))
+    }
+    func load(_ r: Request) async throws { now?.close(); before?.close(); before = nil; now = nil; now = try await open(r, r.messages, seed: 5) }
+    nonisolated func say(_ text: String, most: Int, again: Bool) -> AsyncThrowingStream<String, any Error> {
+        AsyncThrowingStream { c in
+            let t = Task { do { try await self.answer(text, most, again) { c.yield($0) }; c.finish() } catch { c.finish(throwing: error) } }
+            c.onTermination = { _ in t.cancel() }
+        }
+    }
+    private func answer(_ text: String, _ most: Int, _ again: Bool, _ tell: (String) -> Void) async throws {
+        if again, let b = before { now?.close(); now = b; before = nil }
+        guard let c = now, c.isAlive else { throw Trouble.noModel }
+        before?.close(); before = try c.clone(); var out = ""
+        for try await m in c.sendMessageStream(Message(text), maxOutputTokens: most) { try Task.checkCancellation(); let t = m.toString; if !t.isEmpty { out += t; tell(out) } }
+    }
+
+    func write(_ r: Request, seed: Int) async throws -> String {
+        let c = try await open(r, r.messages.dropLast(), seed: seed); defer { c.close() }
         var out = ""
         for try await m in c.sendMessageStream(Message(r.messages.last!.text), maxOutputTokens: r.most) { out += m.toString }
         return out
@@ -116,5 +134,10 @@ actor Talker: Mind {
 }
 #else
 /// Google's runtime doesn't run on the simulator of an Intel Mac, so a build for that one goes without it.
-actor Talker: Mind { static let shared = Talker(); enum Trouble: Error { case noModel }; func wake() async throws { throw Trouble.noModel }; func rest() {}; func write(_: Request, seed: Int) async throws -> String { throw Trouble.noModel } }
+actor Talker: Mind { static let shared = Talker(); enum Trouble: Error { case noModel }; func wake() async throws { throw Trouble.noModel }; func rest() {}; func write(_: Request, seed: Int) async throws -> String { throw Trouble.noModel }; func load(_: Request) async throws { throw Trouble.noModel }; nonisolated func say(_: String, most: Int, again: Bool) -> AsyncThrowingStream<String, any Error> { .init { $0.finish(throwing: Trouble.noModel) } } }
 #endif
+
+extension Talker {
+    /// How much room is left for the app beside the model, for whoever tries it.
+    nonisolated static var room: String { "Memory left: \(os_proc_available_memory() / 1_048_576) MB." }
+}

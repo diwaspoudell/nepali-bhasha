@@ -27,9 +27,11 @@ import SwiftUI
     private actor Written: Mind {
         private var n = -1
         private let all = [("nothing yet", "The wind was cold on the roof today.", "आज छतमा चिसो हावा थियो।"), ("I'm home", "You look tired. Sit down for a bit.", "थाकेको देखिन्छौ। एकछिन बस न।"), ("what did you do today", "I watered the plants. The tomatoes are ripe already.", "बिरुवामा पानी हालेँ। गोलभेँडा पाकिसकेछ।")]
-        func write(_ r: Request, seed: Int) async throws -> String {
-            try await Task.sleep(for: .milliseconds(150))
-            switch r.most { case 3: return "A"; case 80: n += 1; return "They mean: \(all[n % 3].0)\nI answer: \(all[n % 3].1)"; case 90: return "You watered the plants."; case 70: return all[max(0, n) % 3].2; default: return "" }
+        func write(_ r: Request, seed: Int) async throws -> String { r.most == 90 ? "You watered the plants." : "" }
+        func load(_ r: Request) async throws {}
+        private func next() -> String { n += 1; let a = all[n % 3]; return "They mean: \(a.0)\nI answer: \(a.1)\nIn Nepali: \(a.2)" }
+        nonisolated func say(_ text: String, most: Int, again: Bool) -> AsyncThrowingStream<String, any Error> {
+            AsyncThrowingStream { c in Task { let t = await self.next(); for i in stride(from: 20, to: t.count, by: 20) { c.yield(String(t.prefix(i))); try? await Task.sleep(for: .milliseconds(40)) }; c.yield(t); c.finish() } }
         }
     }
     static func talk() -> Talking? {

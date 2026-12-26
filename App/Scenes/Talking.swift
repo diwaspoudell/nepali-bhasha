@@ -42,30 +42,56 @@ import SwiftUI
             } catch is CancellationError {} catch { print("the talk stopped: \(error)"); state = .stuck(mind is Talker && !Supplies.isHere ? "What this talk needs isn't on this iPhone any more." : "The model didn't open. Closing other apps often helps, because it needs a lot of room.") }
         }
     }
+    /// An answer to what was heard, perhaps before it's sure that this was all they wanted to say. Its first sentence waits until that's sure.
+    private final class Answer { let to: String; var first: Line?, work: Task<FreeTalk.Reply, any Error>?; init(_ t: String) { to = t } }
+    @ObservationIgnored private var guess: Answer?
+    @ObservationIgnored private var heardAt = ContinuousClock.now, sounded: Int?
+    @ObservationIgnored private var saying: Task<Void, any Error>?
+    @ObservationIgnored private var isSure = false
+
+    /// They paused for a moment: think of an answer already.
+    private func think(_ t: String) {
+        guard guess?.to != t else { return }; let old = guess, a = Answer(t); guess = a
+        a.work = Task { old?.work?.cancel(); _ = try? await old?.work?.value; try Task.checkCancellation(); return try await talk.answer(t) { l in a.first = l; if isSure, guess === a { begin(l) } } }
+    }
+    /// The first sentence is spoken while the rest is still being written.
+    private func begin(_ l: Line) { guard saying == nil else { return }; saying = Task { try await say(l) } }
+
     private func turn() async throws {
-        guard let said = try await listen(), !said.isEmpty else { return }
-        heard = said; state = .thinking; isOff = false; Player.shared.resume()
-        do { let r = try await talk.answer(said); async let looked: Void = talk.look(); try await say(r.line); try await looked } catch let e as FreeTalk.Trouble { _ = e; state = .waiting("I lost the thread there. Say it again, or in other words.") }
+        isSure = false; guess = nil; saying = nil; sounded = nil
+        guard let said = try await listen(), !said.isEmpty else { guess?.work?.cancel(); _ = try? await guess?.work?.value; return }
+        heard = said; state = .thinking; isOff = false; Player.shared.resume(); heardAt = .now; think(said); isSure = true
+        guard let a = guess, let work = a.work else { return }; if let l = a.first { begin(l) }
+        do {
+            let r = try await withTaskCancellationHandler { try await work.value } onCancel: { work.cancel() }
+            if let first = a.first {
+                begin(first); try await saying?.value; line = r.line
+                let rest = r.line.ne.dropFirst(first.ne.count).trimmingCharacters(in: .whitespaces); if !rest.isEmpty { try await say(Line(ne: rest, ro: "", en: ""), shows: false) }
+            } else { try await say(r.line) }
+            talk.waited(sound: sounded ?? 0, pause: ears.pause.map { Int($0 * 1000) }); try await talk.tidy()
+        } catch let e as FreeTalk.Trouble { _ = e; saying?.cancel(); state = .waiting("I lost the thread there. Say it again, or in other words.") }
     }
     /// The learner's own words, spoken or typed. Nil when it goes round again.
     private func listen() async throws -> String? {
         if let t = typed { typed = nil; return t }
         if case .waiting = state { while case .waiting = state { try await Task.sleep(for: .milliseconds(120)) }; if let t = typed { typed = nil; return t } }
         if let stand { state = .listening; return await stand() }
-        state = .listening; Player.shared.pauseForListening(); let w = await ears.words(); Player.shared.resume(); try Task.checkCancellation()
+        state = .listening; Player.shared.pauseForListening(); let w = await ears.words { [weak self] t in self?.think(t) }; Player.shared.resume(); try Task.checkCancellation()
         if let t = typed { typed = nil; return t }
         if isHeld { isHeld = false; state = .waiting(""); return nil }
         guard let w else { state = .waiting(AVAudioApplication.shared.recordPermission == .denied ? "The microphone is off for this app. You can type, or turn it on in Settings." : "The microphone was busy for a moment."); return nil }
         if w.isEmpty { talk.mark(.silent); state = .waiting("Take your time.") }
         return w
     }
-    private func say(_ l: Line, slowly: Bool = false) async throws {
-        line = l; state = .speaking; isTalking = true; defer { isTalking = false }
+    private func say(_ l: Line, slowly: Bool = false, shows: Bool = true) async throws {
+        if shows { line = l }; state = .speaking; isTalking = true; defer { isTalking = false }
         let role: Voices.Role = place.person == "buwa" ? .father : .mother
-        let wasRecorded = slowly ? false : await Player.shared.say(l.ne, as: role)
-        if !wasRecorded { if let v = await Speaker.shared.say(l.ne, as: role, slowly: slowly) { await Player.shared.say(v.sound, rate: v.rate) } }
+        if !slowly, Player.shared.has(l.ne, as: role) { begun(); await Player.shared.say(l.ne, as: role) }
+        else if let v = await Speaker.shared.say(l.ne, as: role, slowly: slowly) { begun(); await Player.shared.say(v.sound, rate: v.rate) }
         try Task.checkCancellation(); try await Task.sleep(for: .milliseconds(150))
     }
+
+    private func begun() { if sounded == nil { sounded = Int((ContinuousClock.now - heardAt) / .milliseconds(1)) } }
 
     // MARK: what the learner does
 
@@ -78,7 +104,7 @@ import SwiftUI
     private var isWaiting: Bool { if case .waiting = state { true } else { false } }
     /// This reply wasn't something a person would say.
     func off() { isOff = true; talk.mark(.thatsOff) }
-    func leave() { work?.cancel(); ears.stop(); Player.shared.stop(); Player.shared.resume(); guard !talk.records.isEmpty else { return }; Kept.add(talk)
+    func leave() { work?.cancel(); guess?.work?.cancel(); saying?.cancel(); ears.stop(); Player.shared.stop(); Player.shared.resume(); guard !talk.records.isEmpty else { return }; Kept.add(talk)
         // What stays with them is worked out once the learner is out of the talk. Until then nobody else opens one.
         let talk = talk; Remembered.work = Task { do { try await talk.remember(); Remembered.home = talk.home } catch { print("not remembered: \(error)") }; Remembered.work = nil }
     }

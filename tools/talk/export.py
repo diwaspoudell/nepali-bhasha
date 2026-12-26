@@ -4,14 +4,14 @@ Core/Sources/NepaliCore/Resources/words.txt: every word check.py knows, in its p
 Core/Tests/NepaliCoreTests/Fixtures/talk.json: what this side makes of a few talks, so that the app has to give the same."""
 import json, os, pathlib, sys
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
-import agent, check, english, free, sounds, two, words
+import agent, check, english, free, one, sounds, two, words
 from words import plain
 
 R = pathlib.Path(__file__).resolve().parents[2]; C = R / "Core/Sources/NepaliCore/Resources"; W = lambda p, d: p.write_text(json.dumps(d, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 BITS = {t: 1 << i for i, t in enumerate(["1", "1p", "2l", "2m", "2h", "3l", "3m", "3h", "imp", "x"])}
 people = {k: {**{x: v[x] for x in ("says", "who", "how", "others", "always", "wants")}, "show": two.SHOW[k]} for k, v in free.PEOPLE.items() if k in agent.NAME}
-W(C / "talk.json", {"version": free.VERSION, "people": people, "places": [{**p, "opens": [{"ne": a, "ro": sounds.latin(a), "en": b} for a, b in p["opens"]]} for p in json.loads((R / "design/talk/places.json").read_text(encoding="utf-8"))], "says": free.SAYS, "rules": free.PEOPLE["rules"], "plan": two.PLAN, "enter": two.ENTER, "first": two.FIRST, "day": agent.DAY, "remember": agent.REMEMBER, "pass": agent.PASS, "teach": agent.TEACH, "names": agent.NAME, "bonds": free.PEOPLE["bonds"], "calls": free.PEOPLE["calls"], "levels": two.LEVELS, "say": two.SAY, "easy": two.EASY, "pick": two.PICK, "lost": two.LOST.pattern, "again": two.AGAIN, "dull": sorted(two.DULL),
-    "phrases": two.P, "glossary": two.G, "hindi": sorted(check.HINDI), "book": sorted(check.BOOK), "stems": sorted(check.STEMS), "helps": list(check.HELPS), "tails": [plain(x) for x in check.TAILS], "ends": list(check.TAILS), "third": check.THIRD, "later": check.LATER.pattern, "small": sorted(check.SMALL), "keep": sorted(sounds.KEEP)})
+W(C / "talk.json", {"version": free.VERSION, "people": people, "places": [{**p, "opens": [{"ne": a, "ro": sounds.latin(a), "en": b} for a, b in p["opens"]]} for p in json.loads((R / "design/talk/places.json").read_text(encoding="utf-8"))], "says": free.SAYS, "rules": free.PEOPLE["rules"], "one": one.rule(), "order": one.ORDER, "heads": one.HEAD, "style": one.style(), "enter": two.ENTER, "day": agent.DAY, "remember": agent.REMEMBER, "pass": agent.PASS, "teach": agent.TEACH, "names": agent.NAME, "bonds": free.PEOPLE["bonds"], "calls": free.PEOPLE["calls"], "levels": two.LEVELS, "lost": two.LOST.pattern, "dull": sorted(two.DULL),
+    "glossary": two.G, "hindi": sorted(check.HINDI), "book": sorted(check.BOOK), "stems": sorted(check.STEMS), "helps": list(check.HELPS), "tails": [plain(x) for x in check.TAILS], "ends": list(check.TAILS), "third": check.THIRD, "later": check.LATER.pattern, "small": sorted(check.SMALL), "keep": sorted(sounds.KEEP)})
 if os.environ.get("WORDS"):
     keys = english.keys(); (C / "english.txt").write_text("\n".join(sorted(keys)) + "\n", encoding="utf-8"); check.KEYS = keys
     lex = check.load(os.environ["WORDS"], english=keys); (C / "words.txt").write_text("\n".join(w + (f"\t{sum(BITS[t] for t in check.FORMS[w]):x}" if w in check.FORMS else "") for w in sorted(lex) if w and " " not in w) + "\n", encoding="utf-8")
@@ -23,7 +23,7 @@ HEAD = {"when": "Saturday, 26 December, evening", "day": ["You saw a kite on the
 W(R / "Core/Tests/NepaliCoreTests/Fixtures/talk.json", {
     "sounds": [[l, sounds.say(l), sounds.latin(l)] for l in dict.fromkeys(lines)],
     "plain": [[l, plain(l)] for l in lines[:40]],
-    "english": [[w, english.key(w)] for w in "टेन्सन बिजी विकेन्ड ब्याट्री मोबाइल फेसबुक म्यासेज अपोइन्टमेन्ट कंप्युटर क्लास सिँगिङ ऐन एयरपोर्ट ट्याक्सीमा रेस्टुरेन्ट".split()], "enter": two.planning("aama", [{"role": "user", "content": two.ENTER}], "", HEAD), "teach": "\n".join(agent.told_lines("aama", talks[0]["talk"][:8])),
+    "english": [[w, english.key(w)] for w in "टेन्सन बिजी विकेन्ड ब्याट्री मोबाइल फेसबुक म्यासेज अपोइन्टमेन्ट कंप्युटर क्लास सिँगिङ ऐन एयरपोर्ट ट्याक्सीमा रेस्टुरेन्ट".split()], "teach": "\n".join(agent.told_lines("aama", talks[0]["talk"][:8])),
     "talks": [{"who": d["who"], "level": d["level"], "turns": [{k: m.get(k) for k in ("role", "content", "means", "en")} for m in d["talk"]], "faults": [{"at": i, "weight": sum(w for w, _ in f), "what": [y for _, y in f]} for f, i in faults(d)],
-               "plans": [two.planning(d["who"], d["talk"][:i], d["level"], HEAD) for i in (1, 9, 23) if i <= len(d["talk"])], "says": [two.saying(d["who"], d["talk"][:i], d["talk"][i]["en"], d["level"], HEAD) for i in (1, 9, 23) if i < len(d["talk"])]} for d in talks]})
+               "notes": [one.note(d["talk"][:i + 1], None, ["You told them (yesterday): x"] if i == 2 else ()) for i, m in enumerate(d["talk"]) if m["role"] == "user"]} for d in talks]})
 print("words.txt", len(lex), "words;", len(lines), "lines compared")

@@ -1,7 +1,14 @@
 import Foundation
 
-/// The model on the phone, as the talk sees it: something to read, something written back.
-public protocol Mind: Sendable { func write(_ r: Request, seed: Int) async throws -> String }
+/// The model on the phone, as the talk sees it.
+public protocol Mind: Sendable {
+    /// Something to read by itself, something written back.
+    func write(_ r: Request, seed: Int) async throws -> String
+    /// Reads what stays the same for a whole talk, and keeps it ready.
+    func load(_ r: Request) async throws
+    /// The learner's next line in that talk. Gives everything written so far, again and again as it grows. `again`: the last answer doesn't count, as if it had never been asked for.
+    func say(_ text: String, most: Int, again: Bool) -> AsyncThrowingStream<String, any Error>
+}
 
 /// Where a talk happens, and with whom. It's a place and something to find out, not a list of turns.
 public struct Place: Decodable, Sendable, Equatable, Identifiable {
@@ -20,6 +27,8 @@ public struct Record: Codable, Sendable, Equatable {
     public var heard: String, means: String, plan: String, reply: String, ms: Int, tries: Int, check: [String], signs: [Sign]
     /// What the teacher asked for in this turn, if anything.
     public var aim: String?
+    /// How long after the learner's words were there the first sentence was written, and after how long it could be heard, both in thousandths of a second. And how long the pause was before that, in which nothing could begin.
+    public var first: Int?, sound: Int?, pause: Int?
 }
 
 /// A talk that nobody wrote beforehand. The person answers what was just said, remembers the talk and follows it anywhere.
@@ -30,15 +39,17 @@ public struct Record: Codable, Sendable, Equatable {
     public var level: String
     public private(set) var turns: [TalkTurn] = [], records: [Record] = []
     private let mind: any Mind, rules: TalkRules
-    /// How long a reply may take before no further way of saying it is tried.
-    public var patience: Duration = .seconds(5)
     /// What the family knows. The app keeps it between talks.
     public private(set) var home: Household
     /// A small aim from the teacher, who the learner never sees. It's for the next answers, and they follow it only when it fits.
     public private(set) var aim = ""
     /// What the learner can do and which words are new to them, for the teacher.
     public var can = "", words: [String] = []
-    private var count = 0; private let now: @Sendable () -> Date, calendar: Calendar
+    /// The last answer was broken off, so the model has to forget it.
+    private var isLoose = false
+    /// The first turn the model has before it. A long talk gets too long for it, so then it reads the newest ones afresh.
+    private var from = 0; static let most = 24, stays = 9
+    private let now: @Sendable () -> Date, calendar: Calendar
 
     public init(_ place: Place, level: String = "", home: Household = Household(), mind: any Mind, rules: TalkRules = .shared, calendar: Calendar = .current, now: @escaping @Sendable () -> Date = { Date() }) { self.place = place; self.level = level; self.home = home; self.mind = mind; self.rules = rules; self.calendar = calendar; self.now = now }
 
@@ -50,7 +61,7 @@ public struct Record: Codable, Sendable, Equatable {
     public func begin() async throws -> Line {
         let who = place.person
         if let r = home.dayRequest(who, now(), rules, calendar) { let t = try await mind.write(r, seed: Int(now().timeIntervalSince1970 / 86400) + who.count); home.keepDay(who, t, now(), calendar) }
-        do { let l = try await answer(rules.file.enter).line; turns.removeAll(where: \.isLearner); records = []; return l }
+        try await load(); do { let l = try await answer(rules.file.enter).line; turns.removeAll(where: \.isLearner); records = []; return l }
         catch let e as Trouble { _ = e; let l = place.opens.randomElement()!; open(l); return l }
     }
     /// Between turns, while they speak or the learner thinks: the teacher looks at the talk.
@@ -62,37 +73,36 @@ public struct Record: Codable, Sendable, Equatable {
         if !told.isEmpty { home.pass(who, told, try await mind.write(Household.passRequest(who, told, rules), seed: 3), now(), calendar) }
     }
 
-    /// What they say back. The model decides what to answer, says it in up to three ways, and the best way is taken.
-    public func answer(_ heard: String) async throws -> Reply {
-        let clock = ContinuousClock(), start = clock.now, before = turns; count += 1; let seed = count
-        turns.append(TalkTurn(learner: heard)); let talk = turns, who = place.person, head = home.head(who, now(), talk, aim: aim, rules, calendar)
+    private func load() async throws { isLoose = false; try await mind.load(rules.loaded(place.person, Array(turns[from...]), level: level, head: home.head(place.person, now(), rules, calendar))) }
+    /// After a reply, while they still speak: a talk that got long is read again from its newest turns.
+    public func tidy() async throws { guard turns.count - from > Self.most else { return }; from = turns.count - Self.stays; if turns[from].isLearner { from += 1 }; try await load() }
+
+    /// What they say back. Written once, and `first` gets the first sentence as soon as it's there and nothing is wrong with it. Only a heavy fault has it written again.
+    public func answer(_ heard: String, first: (Line) -> Void = { _ in }) async throws -> Reply {
+        let clock = ContinuousClock(), start = clock.now, before = turns, who = place.person, says = rules.people[who]!.says; var asked = TalkTurn(learner: heard)
+        asked.note = rules.note(before + [asked], aim: aim, recall: home.recall(who, now(), before + [asked], rules, calendar)); turns.append(asked)
+        let weight = { (f: [Fault]) in f.map(\.weight).reduce(0, +) }, passed = { Int((clock.now - start) / .milliseconds(1)) }, old = rules.isLost(heard) ? [] : before
         do {
-            var (means, english) = ("", ""), isAgain = true
-            for i in 0..<3 where isAgain {
-                var r = rules.planning(who, talk, level: level, head: head); if i > 0 { r.warmth = 0.9 }
-                guard let p = TalkRules.plan(from: try await mind.write(r, seed: seed * 10 + i)) else { continue }
-                (means, english) = p; isAgain = rules.isAgain(english, talk)
+            var best: (means: String, english: String, nepali: String, faults: [Fault])?, spoken: String?, at: Int?, tries = 0
+            for i in 0..<2 where spoken == nil && (best.map { weight($0.faults) >= 3 } ?? true) {
+                var text = ""; tries += 1; let again = isLoose; isLoose = true
+                for try await t in mind.say(heard + (asked.note ?? "") + (i > 0 ? " (Say it another way.)" : ""), most: 130, again: again) {
+                    text = t; let r = rules.read(t); guard spoken == nil, let s = TalkRules.first(of: r.nepali, isWhole: false) else { continue }
+                    let f = rules.faults(s, after: old, says: says); if weight(f) >= 3 { break }
+                    spoken = s; at = passed(); first(Line(ne: s, ro: Sounds.latin(s), en: r.english))
+                }
+                try Task.checkCancellation(); var r = rules.read(text); guard !r.nepali.isEmpty else { continue }
+                var f = rules.faults(r.nepali, after: old, says: says)
+                if let spoken, weight(f) >= 3 { r.nepali = spoken; f = rules.faults(spoken, after: old, says: says) } // what's wrong stands in the rest: that isn't said
+                if best == nil || weight(f) < weight(best!.faults) { best = (r.means, r.english, r.nepali, f) }
             }
-            guard !english.isEmpty else { throw Trouble.nothingToSay }
-            var ways: [(String, [Fault])] = []
-            for i in 0..<3 where i == 0 || clock.now - start < patience || ways.allSatisfy({ !$0.1.isEmpty }) {
-                var r = rules.saying(who, talk, english, level: level, head: head); if i > 0 { r.warmth = 0.9 }
-                let t = try await mind.write(r, seed: seed * 10 + i).trimmingCharacters(in: .whitespacesAndNewlines).split(separator: "\n").first.map(String.init) ?? ""
-                if !t.isEmpty, !ways.contains(where: { $0.0 == t }) { ways.append((t, rules.faults(t, after: rules.isLost(heard) ? [] : before, says: rules.people[who]!.says))) }
-            }
-            let weight = { (f: [Fault]) in f.map(\.weight).reduce(0, +) }
-            guard let least = ways.map({ weight($0.1) }).min() else { throw Trouble.nothingToSay }
-            let best = ways.filter { weight($0.1) == least }; var pick = 0
-            if best.count > 1, clock.now - start < patience {
-                let a = try await mind.write(rules.picking(who, english, best.map(\.0), head: head), seed: seed).unicodeScalars.first { ("A"..."C").contains($0) }
-                pick = min(best.count - 1, Int((a?.value ?? 65) - 65))
-            }
-            try Task.checkCancellation()
-            let said = best[pick]; turns.append(TalkTurn(reply: said.0, means: means, english: english))
-            let t = clock.now - start; note(heard, means, english, said.0, Int(t / .milliseconds(1)), ways.count, said.1, before)
-            return Reply(line: Line(ne: said.0, ro: Sounds.latin(said.0), en: english), faults: said.1)
+            guard let b = best else { throw Trouble.nothingToSay }
+            isLoose = false; turns.append(TalkTurn(reply: b.nepali, means: b.means, english: b.english)); note(heard, b.means, b.english, b.nepali, passed(), tries, b.faults, before); records[records.count - 1].first = at ?? passed()
+            return Reply(line: Line(ne: b.nepali, ro: Sounds.latin(b.nepali), en: b.english), faults: b.faults)
         } catch { turns = before; throw error }
     }
+    /// How long the learner waited, as the app measured it.
+    public func waited(sound: Int, pause: Int?) { guard let i = records.indices.last else { return }; records[i].sound = sound; records[i].pause = pause }
     public enum Trouble: Error { case nothingToSay }
 
     private func note(_ heard: String, _ means: String, _ plan: String, _ reply: String, _ ms: Int, _ tries: Int, _ f: [Fault], _ before: [TalkTurn]) {

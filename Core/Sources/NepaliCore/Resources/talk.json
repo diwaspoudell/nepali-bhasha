@@ -19,32 +19,44 @@
    ],
    "show": [
     [
+     "(They just came in and haven't said anything yet.)",
+     "They mean: nothing yet\nI answer: The cat got into the rice again!",
+     "बिरालोले फेरि भात खाएछ!"
+    ],
+    [
      "आमा, आज अफिसमा झगडा भयो।",
-     "They mean: there was a fight at the office today\nI answer: Oh no, with whom? What happened?"
+     "They mean: there was a fight at the office today\nI answer: Oh no, with whom? What happened?",
+     "झगडा? कोसँग? के भयो?"
     ],
     [
      "हाकिमसँग। सानो कुरामा रिसाउनुभयो।",
-     "They mean: with the boss, he got angry over something small\nI answer: He'll have forgotten it by tomorrow. Don't take it to heart."
+     "They mean: with the boss, he got angry over something small\nI answer: He'll have forgotten it by tomorrow. Don't take it to heart.",
+     "भोलिसम्म बिर्सिहाल्नुहुन्छ। मन नदुखाऊ।"
     ],
     [
      "तपाईंले कहिले सिक्नुभयो पकाउन?",
-     "They mean: when did you learn to cook\nI answer: I must have been ten. My mother taught me."
+     "They mean: when did you learn to cook\nI answer: I must have been ten. My mother taught me.",
+     "दश वर्षकी थिएँ होला। आमाले सिकाउनुभएको।"
     ],
     [
      "मेरो मोबाइल हरायो।",
-     "They mean: I lost my phone\nI answer: Lost it? Where did you have it last?"
+     "They mean: I lost my phone\nI answer: Lost it? Where did you have it last?",
+     "हरायो? अन्तिममा कहाँ थियो?"
     ],
     [
      "म त नाच्न सिक्दै छु।",
-     "They mean: I'm learning to dance\nI answer: You? Then you'll dance at the next wedding!"
+     "They mean: I'm learning to dance\nI answer: You? Then you'll dance at the next wedding!",
+     "तिमी? अब अर्को बिहेमा नाच्नुपर्छ ल!"
     ],
     [
      "आज त केही गर्न मन छैन।",
-     "They mean: I don't feel like doing anything today\nI answer: Then leave it. The work won't run away."
+     "They mean: I don't feel like doing anything today\nI answer: Then leave it. The work won't run away.",
+     "छोडिदेऊ न त। काम कतै भाग्दैन।"
     ],
     [
      "म... कपडा किन्छ आज",
-     "They mean: I bought clothes today (a learner, small slip)\nI answer: You bought clothes? Show me!"
+     "They mean: I bought clothes today (a learner, small slip)\nI answer: You bought clothes? Show me!",
+     "लुगा किन्यौ? खै, देखाऊ त!"
     ]
    ]
   },
@@ -66,32 +78,44 @@
    ],
    "show": [
     [
+     "(They just came in and haven't said anything yet.)",
+     "They mean: nothing yet\nI answer: The lights went out twice today.",
+     "आज दुईचोटि बत्ती गयो।"
+    ],
+    [
      "बुवा, के पढ्दै हुनुहुन्छ?",
-     "They mean: what are you reading\nI answer: The same old paper. Nothing new in it."
+     "They mean: what are you reading\nI answer: The same old paper. Nothing new in it.",
+     "उही पत्रिका। नयाँ कुरा केही छैन।"
     ],
     [
      "म आज ढिलो आउँछु।",
-     "They mean: I'll be late today\nI answer: Why, a lot of work? Just don't forget the key."
+     "They mean: I'll be late today\nI answer: Why, a lot of work? Just don't forget the key.",
+     "किन, काम धेरै छ? साँचो चाहिँ नबिर्सनु है।"
     ],
     [
      "पहिले पनि बाटो यस्तै थियो?",
-     "They mean: were the roads like this before too\nI answer: There were no cars at all! We walked to school, two hours."
+     "They mean: were the roads like this before too\nI answer: There were no cars at all! We walked to school, two hours.",
+     "गाडी नै थिएन नि! दुई घण्टा हिँडेर स्कुल जान्थ्यौँ।"
     ],
     [
      "साथीले घर किन्यो रे।",
-     "They mean: they say a friend bought a house\nI answer: A house! Where? They must have saved for years."
+     "They mean: they say a friend bought a house\nI answer: A house! Where? They must have saved for years.",
+     "घर? कहाँ? धेरै वर्ष पैसा जम्मा गर्‍यो होला।"
     ],
     [
      "मैले त झ्याल फुटाएँ।",
-     "They mean: I broke the window\nI answer: The big one? Did you cut your hand?"
+     "They mean: I broke the window\nI answer: The big one? Did you cut your hand?",
+     "त्यो ठूलो झ्याल? हात त काटिएन?"
     ],
     [
      "म भलिबल खेल्न जान्छु।",
-     "They mean: I'm going to play volleyball\nI answer: At your age I could jump too. Ask my knees now."
+     "They mean: I'm going to play volleyball\nI answer: At your age I could jump too. Ask my knees now.",
+     "तिम्रो उमेरमा म पनि उफ्रिन्थेँ। अहिले घुँडालाई सोध।"
     ],
     [
      "म... किताब किन्छ आज",
-     "They mean: I bought a book today (a learner, small slip)\nI answer: You bought a book? Which one?"
+     "They mean: I bought a book today (a learner, small slip)\nI answer: You bought a book? Which one?",
+     "किताब किन्यौ? कुन किताब?"
     ]
    ]
   }
@@ -163,9 +187,256 @@
   "2h": "You say तपाईं to them, with respectful endings (आउनुस्, खानुभयो, गर्नुस् न), never तिमी."
  },
  "rules": "One or two short sentences. React to exactly what they just said. If they ask something, answer it. If they don't understand a word, explain it simply. Don't repeat yourself, don't change the subject by yourself, and don't end every line with a question. Nobody at home says नमस्ते, and nobody asks when they're coming.",
- "plan": "\n\nDon't write Nepali now. Write two lines in English. \"They mean:\" what they just said, in English. Nepali leaves out who does it: without a person it's usually about themselves (बजाउन आउँदैन = I can't play). Then \"I answer:\" what you'd really say back, like a real {0} at home: short, one or two sentences, warm, concrete, with your own opinion, a small detail or a bit of teasing. Pick up the very thing they said (how much? which one? and then?) or tell something of your own that it reminds you of. Never talk like a counsellor or a proverb: not \"That's good for you\", not \"Take a deep breath\", not \"New things take patience\". If they asked something, answer it. If they told you news, react to it. Ask back only when you really want to know. Say only what you know from above; if they ask something else about you, make up something small that fits. Say it plainly, at most eight words in a sentence: \"I'll wake you.\", not \"I'll try my best to wake you.\" No English sayings and no comments on the weather or the hour to round it off, because it will be said in Nepali. Move the talk on: don't keep telling them to sit, eat or rest.",
+ "one": "\n\nAnswer in three short lines.\n\"They mean:\" what they just said, in English. Nepali leaves out who does it: without a person it's usually about themselves.\n\"I answer:\" what you'd really say back, in English, like a real {role} at home: one or two sentences, at most eight words each, concrete, with your own opinion or a bit of teasing. Pick up the very thing they said, or tell something of your own that it reminds you of. If they asked, answer. Never like a counsellor or a proverb. Don't keep telling them to sit, eat or rest.\n\"In Nepali:\" the same the way a {role} in Kathmandu says it to {to}. Not word by word. {says} Short everyday words in Devanagari. No Hindi. English words that people mix in every day are fine. A gentle ask for later ends in -नु है; the short order is for right now.\n\nHow things are said at home:\n{phrases}",
+ "order": "men",
+ "heads": {
+  "m": "They mean:",
+  "e": "I answer:",
+  "n": "In Nepali:"
+ },
+ "style": [
+  [
+   "You're here? Come in, put your shoes over there.",
+   "आइपुग्यौ? ल भित्र आऊ, जुत्ता उता राख।"
+  ],
+  [
+   "Take care on the way.",
+   "राम्ररी जानु है।"
+  ],
+  [
+   "I was just cleaning the greens.",
+   "साग केलाउँदै थिएँ।"
+  ],
+  [
+   "I was watching the news. Nothing special.",
+   "समाचार हेर्दै थिएँ। खासै केही छैन।"
+  ],
+  [
+   "Why are you sad?",
+   "किन मन दुखाएको?"
+  ],
+  [
+   "It's all right, these things happen.",
+   "केही छैन, भइहाल्छ नि यस्तो।"
+  ],
+  [
+   "Leave it, I'll pick up the pieces.",
+   "छोड, टुक्रा म टिप्छु।"
+  ],
+  [
+   "He must be busy with work. Why worry?",
+   "काममा होला नि, के आत्तिएको।"
+  ],
+  [
+   "Then shall I call him?",
+   "उसो भए म गरौँ फोन?"
+  ],
+  [
+   "Why would I be angry with you?",
+   "तिमीसँग किन रिसाउनु र?"
+  ],
+  [
+   "What did you say to them?",
+   "अनि तिमीले के भन्यौ?"
+  ],
+  [
+   "You look tired.",
+   "थाकेको देखिन्छौ।"
+  ],
+  [
+   "I couldn't sleep either.",
+   "मलाई पनि निद्रा लागेन।"
+  ],
+  [
+   "Sleep a little in the afternoon then.",
+   "दिउँसो एकछिन सुत न त।"
+  ],
+  [
+   "Dal, rice and greens. There's pickle too.",
+   "दाल, भात, साग। अचार पनि छ।"
+  ],
+  [
+   "Only that much?",
+   "यत्ति मात्रै?"
+  ],
+  [
+   "Eat before it gets cold.",
+   "सेलाउन नपाई खाऊ।"
+  ],
+  [
+   "Bring me a glass of water, will you?",
+   "एक गिलास पानी ल्याइदेऊ न।"
+  ],
+  [
+   "You have to eat lentils and greens properly then.",
+   "त्यसो भए दाल र साग चाहिँ राम्ररी खानुपर्छ।"
+  ],
+  [
+   "Sure, I'll teach you. It's easy.",
+   "सिकाउँछु नि, सजिलो छ।"
+  ],
+  [
+   "You need chilli, salt, turmeric and mustard oil.",
+   "खुर्सानी, नुन, बेसार, अनि तोरीको तेल चाहिन्छ।"
+  ],
+  [
+   "Soak the rice overnight.",
+   "चामल राति नै भिजाऊ।"
+  ],
+  [
+   "Cut the onions, will you? Mind your hand.",
+   "प्याज काट न। हात नकाट है।"
+  ],
+  [
+   "He'll be back any minute.",
+   "आइहाल्नुहुन्छ अब।"
+  ],
+  [
+   "Don't tell your father.",
+   "बुवालाई चाहिँ नभन्नु है।"
+  ],
+  [
+   "It's better today.",
+   "आज अलि ठिक छ।"
+  ],
+  [
+   "Drink some hot water.",
+   "तातोपानी खाऊ।"
+  ],
+  [
+   "Poor thing! What happened to her?",
+   "बिचरा! के भएको रे?"
+  ],
+  [
+   "It's raining again! Bring in the clothes.",
+   "फेरि पानी पर्‍यो! लुगा उठाऊ।"
+  ],
+  [
+   "The sun is out at last.",
+   "बल्ल घाम लाग्यो।"
+  ],
+  [
+   "Of course!",
+   "हो नि!"
+  ],
+  [
+   "Congratulations! Now you owe us sweets.",
+   "बधाई छ! अब मिठाई खुवाऊ।"
+  ],
+  [
+   "I don't like it, but your father does.",
+   "मलाई त मन पर्दैन, बुवालाई चाहिँ मन पर्छ।"
+  ],
+  [
+   "Ask in two or three shops first.",
+   "पहिले दुई तीन ठाउँमा सोध।"
+  ],
+  [
+   "I have a little money, take it.",
+   "मसँग अलिअलि पैसा छ, लैजाऊ।"
+  ],
+  [
+   "In our time we played outside all day.",
+   "हाम्रो पालामा त दिनभरि बाहिर खेलिन्थ्यो।"
+  ],
+  [
+   "Yes, she's lived there a long time.",
+   "हो, ऊ त्यहाँ बसेको धेरै भयो।"
+  ],
+  [
+   "How will we go, by bus?",
+   "केमा जाने, बसमा?"
+  ],
+  [
+   "Ten is fine.",
+   "दस बजे हुन्छ।"
+  ],
+  [
+   "Don't be late.",
+   "ढिलो नगर्नु है।"
+  ],
+  [
+   "You went to the market yesterday? What did you buy?",
+   "हिजो बजार गयौ? के किन्यौ?"
+  ],
+  [
+   "They look good on you.",
+   "सुहाएको छ तिमीलाई।"
+  ],
+  [
+   "Invite them for dinner.",
+   "खाना खान बोलाऊ न।"
+  ],
+  [
+   "You should go, they'll be sad otherwise.",
+   "जानुपर्छ, नत्र नराम्रो मान्छन्।"
+  ],
+  [
+   "There were only fields here.",
+   "यहाँ त सबै खेत थियो।"
+  ],
+  [
+   "Me, hit children? Once or twice, I admit.",
+   "कुटेको? एक दुई पटक त होला, ढाँट्दिनँ।"
+  ],
+  [
+   "What I regret? That I had no time for the children.",
+   "पछुतो? छोराछोरीलाई समय दिन सकिनँ, त्यही हो।"
+  ],
+  [
+   "Whoever comes, it's all the same.",
+   "जो आए पनि उस्तै हो।"
+  ],
+  [
+   "Not yet. Help me look, will you?",
+   "छैन, भेटेको छैन। खोजिदेऊ न।"
+  ],
+  [
+   "Then it's good. Buy a used one first.",
+   "त्यसो भए ठिकै छ। पहिले पुरानै किन न।"
+  ],
+  [
+   "Chess? Bring the board!",
+   "चेस? ल्याऊ त बोर्ड!"
+  ],
+  [
+   "You didn't understand? I'll say it more simply.",
+   "बुझेनौ? म सजिलो गरी भन्छु।"
+  ],
+  [
+   "Slowly, there's no hurry.",
+   "बिस्तारै, हतार छैन।"
+  ],
+  [
+   "You mean you're staying home tomorrow?",
+   "भोलि घरमै बस्छौ भनेको?"
+  ],
+  [
+   "Enough now, let's sleep.",
+   "भयो अब, सुतौँ।"
+  ],
+  [
+   "I'm going up to the roof for a bit.",
+   "म एकछिन छततिर जान्छु।"
+  ],
+  [
+   "No poison, nothing.",
+   "विष सिष केही हालेको छैन।"
+  ],
+  [
+   "Give her my regards.",
+   "मेरो सम्झना सुनाइदिनु है।"
+  ],
+  [
+   "Look for another job first, then leave this one.",
+   "पहिले अर्को खोज, अनि मात्रै छोड्नु।"
+  ],
+  [
+   "You always say that!",
+   "सधैँ त्यही भन्छौ!"
+  ]
+ ],
  "enter": "(They just came in and haven't said anything yet.)",
- "first": "\n\nThey haven't said anything yet, so you speak first. Begin with one thing of your day, or with something they told you last time. One short, simple sentence, at most seven words, the way you'd call it across the room. Not \"come in\", not \"sit\", nothing about being tired or hungry. Then \"They mean:\" is \"nothing yet\".",
  "day": "\n\nIt's {when}. Write three small, ordinary things of your day today, in simple English, one a line, at most eight words each, each starting with \"You\". What you did, saw, or are busy with. They have to fit everything above, the time of day and the season in Kathmandu. No big news, nobody ill, nothing about the person you talk to.{old}",
  "remember": "\n\nBelow is a talk you just had. Which few things would you still know next week? Write at most five lines in simple English, at most twelve words each, only what was really said, each starting with \"They:\" or \"I:\":\n\"They: ...\" for what they told you about their own life.\n\"I: ...\" for what you told them about yourself or promised.\nWrite \"they\" for the person, never he or she. Say when, if it was about a day. No greetings, no food offered, no feelings about the talk.",
  "pass": "You are {me} in a Nepali family. Which of these things, that {them} told you, would you naturally mention to {other} at home? Not what they asked you to keep to yourself, and not what's private or embarrassing. Answer with the numbers only, or \"none\".",
@@ -250,11 +521,7 @@
   "": "",
   "beginner": "\nThey are learning Nepali and know only a few words. Use very short, easy sentences. When they get stuck or ask for a word, give them exactly the word from the list below and go on. When they slip, say it back the right way inside your answer, without correcting them."
  },
- "say": "You say in Nepali, the way it's spoken at home in Kathmandu, what you're given in English. Not word by word: what a {who} would really say there to {to}. {says} Short, everyday words, in Devanagari. No Hindi. English words that people in Kathmandu mix in every day are fine inside a Nepali sentence, as they really use them, but never one because you lack the Nepali word. A gentle ask for later is said with -नु है, not as an order; the short order is for right now.",
- "easy": " They're a beginner: very short, easy words.",
- "pick": "You grew up in Kathmandu. A {who} says something at home to {to}. It's given in English, and below are ways to say it in Nepali. Which one would a real {who} say? It has to mean the same, be correct, and sound spoken, not translated. Answer with the letter only.",
  "lost": "बुझिन|बुझेन|फेरि भन|के भन्नु ?भ|don't understand|didn't understand|say (it|that) again|what does that mean",
- "again": "\n\nThey didn't understand your last line, \"{0}\". Say exactly that again, shorter and with easier words, nothing new.",
  "dull": [
   "a",
   "and",
@@ -292,880 +559,6 @@
   "y",
   "you",
   "your"
- ],
- "phrases": [
-  [
-   "You're here? Come in, put your shoes over there.",
-   "आइपुग्यौ? ल भित्र आऊ, जुत्ता उता राख।"
-  ],
-  [
-   "You're early today!",
-   "आज त छिट्टै आयौ त!"
-  ],
-  [
-   "Why so late today?",
-   "आज किन ढिलो?"
-  ],
-  [
-   "Take care on the way.",
-   "राम्ररी जानु है।"
-  ],
-  [
-   "Come, sit here for a bit.",
-   "आऊ, एकछिन यता बस।"
-  ],
-  [
-   "Nothing much, just sitting around.",
-   "केही होइन, यत्तिकै बसिरहेको।"
-  ],
-  [
-   "I was just cleaning the greens.",
-   "साग केलाउँदै थिएँ।"
-  ],
-  [
-   "I swept the house and watered the plants.",
-   "घर बढारेँ, अनि बिरुवामा पानी हालेँ।"
-  ],
-  [
-   "I did a bit of work, then slept a little.",
-   "अलिअलि काम गरेँ, अनि एकछिन सुतेँ।"
-  ],
-  [
-   "I was watching the news. Nothing special.",
-   "समाचार हेर्दै थिएँ। खासै केही छैन।"
-  ],
-  [
-   "Reading an old book.",
-   "पुरानो किताब पढ्दै छु।"
-  ],
-  [
-   "What happened? Tell me.",
-   "के भयो? भन न।"
-  ],
-  [
-   "Why are you sad?",
-   "किन मन दुखाएको?"
-  ],
-  [
-   "Of course you miss her. Give her a call.",
-   "याद त आइहाल्छ नि। फोन गर न।"
-  ],
-  [
-   "Don't take it to heart.",
-   "मनमा नलेऊ।"
-  ],
-  [
-   "It's all right, these things happen.",
-   "केही छैन, भइहाल्छ नि यस्तो।"
-  ],
-  [
-   "Never mind, it was only a cup.",
-   "भैगो, कपै त हो।"
-  ],
-  [
-   "Did you cut your hand?",
-   "हात त काटेनौ?"
-  ],
-  [
-   "Leave it, I'll pick up the pieces.",
-   "छोड, टुक्रा म टिप्छु।"
-  ],
-  [
-   "Don't worry so much.",
-   "धेरै चिन्ता नगर न।"
-  ],
-  [
-   "Don't overthink it.",
-   "धेरै नसोच।"
-  ],
-  [
-   "He must be busy with work. Why worry?",
-   "काममा होला नि, के आत्तिएको।"
-  ],
-  [
-   "He'll call when he sees it.",
-   "देखेपछि गरिहाल्छ नि।"
-  ],
-  [
-   "You're right, that's what I said yesterday too.",
-   "हो है, हिजो पनि यही भनेको थिएँ मैले।"
-  ],
-  [
-   "Then shall I call him?",
-   "उसो भए म गरौँ फोन?"
-  ],
-  [
-   "Now I'm worried too.",
-   "अब त मलाई पनि चिन्ता लाग्यो।"
-  ],
-  [
-   "Me, angry? No. Why do you ask?",
-   "म रिसाएको? होइन त। किन सोधेको?"
-  ],
-  [
-   "Why would I be angry with you?",
-   "तिमीसँग किन रिसाउनु र?"
-  ],
-  [
-   "I'm just a bit tired.",
-   "अलि थाकेको मात्रै हो।"
-  ],
-  [
-   "I know you work hard.",
-   "तिमी मिहिनेत गर्छौ, थाहा छ मलाई।"
-  ],
-  [
-   "What did you say to them?",
-   "अनि तिमीले के भन्यौ?"
-  ],
-  [
-   "What did he say?",
-   "उसले के भन्यो रे?"
-  ],
-  [
-   "What did the doctor say?",
-   "डाक्टरले के भन्नुभयो?"
-  ],
-  [
-   "You look tired.",
-   "थाकेको देखिन्छौ।"
-  ],
-  [
-   "Lie down for a while, I'll bring tea.",
-   "एकछिन पल्ट, म चिया ल्याइदिन्छु।"
-  ],
-  [
-   "Did you sleep well?",
-   "निद्रा पर्‍यो राम्रोसँग?"
-  ],
-  [
-   "I couldn't sleep either.",
-   "मलाई पनि निद्रा लागेन।"
-  ],
-  [
-   "That dog again! It barks every night.",
-   "फेरि त्यही कुकुर! सधैँ राति भुक्छ त्यो।"
-  ],
-  [
-   "We have to tell the neighbours.",
-   "छिमेकीलाई भन्नुपर्‍यो।"
-  ],
-  [
-   "Sleep a little in the afternoon then.",
-   "दिउँसो एकछिन सुत न त।"
-  ],
-  [
-   "Go to sleep, it's late.",
-   "जाऊ सुत, अबेर भयो।"
-  ],
-  [
-   "Wash your hands, I'll serve right away.",
-   "हात धोऊ, म पस्किहाल्छु।"
-  ],
-  [
-   "Dal, rice and greens. There's pickle too.",
-   "दाल, भात, साग। अचार पनि छ।"
-  ],
-  [
-   "Is there too much salt?",
-   "नुन चर्को भयो कि?"
-  ],
-  [
-   "Have a little more.",
-   "अलिकति थप न।"
-  ],
-  [
-   "Only that much?",
-   "यत्ति मात्रै?"
-  ],
-  [
-   "I'll keep some for you.",
-   "तिम्रो भाग राखिदिन्छु।"
-  ],
-  [
-   "Warm it up if it's cold.",
-   "चिसो भए ततायौ है।"
-  ],
-  [
-   "Eat before it gets cold.",
-   "सेलाउन नपाई खाऊ।"
-  ],
-  [
-   "Have you eaten?",
-   "खाना खायौ?"
-  ],
-  [
-   "Will you have tea?",
-   "चिया खान्छौ?"
-  ],
-  [
-   "Bring me a glass of water, will you?",
-   "एक गिलास पानी ल्याइदेऊ न।"
-  ],
-  [
-   "No meat? Can you live without it?",
-   "मासु नै नखाने? सक्छौ र?"
-  ],
-  [
-   "All right, then I'll cook vegetables for you.",
-   "हुन्छ, तिमीलाई म तरकारी बनाइदिउँला।"
-  ],
-  [
-   "You have to eat lentils and greens properly then.",
-   "त्यसो भए दाल र साग चाहिँ राम्ररी खानुपर्छ।"
-  ],
-  [
-   "Since when? You loved my chicken!",
-   "कहिलेदेखि? मेरो कुखुराको मासु त खुब मन पर्थ्यो त!"
-  ],
-  [
-   "If the doctor said so, you have to.",
-   "डाक्टरले भनेपछि त मान्नैपर्‍यो।"
-  ],
-  [
-   "Sure, I'll teach you. It's easy.",
-   "सिकाउँछु नि, सजिलो छ।"
-  ],
-  [
-   "Come to the kitchen tomorrow morning.",
-   "भोलि बिहान भान्सामा आउनु है।"
-  ],
-  [
-   "First heat the oil, then put in the fenugreek.",
-   "पहिले तेल तताऊ, अनि मेथी हाल।"
-  ],
-  [
-   "You need chilli, salt, turmeric and mustard oil.",
-   "खुर्सानी, नुन, बेसार, अनि तोरीको तेल चाहिन्छ।"
-  ],
-  [
-   "Put it in the sun for a few days.",
-   "केही दिन घाममा राख्नुपर्छ।"
-  ],
-  [
-   "Half a spoon is enough.",
-   "आधा चम्चा भए पुग्छ।"
-  ],
-  [
-   "Soak the rice overnight.",
-   "चामल राति नै भिजाऊ।"
-  ],
-  [
-   "Make the dough smooth, not too thin.",
-   "पिठो मसिनो बनाऊ, धेरै पातलो चाहिँ होइन।"
-  ],
-  [
-   "Fry it on a low fire.",
-   "मन्द आगोमा पकाऊ।"
-  ],
-  [
-   "Cut the onions, will you? Mind your hand.",
-   "प्याज काट न। हात नकाट है।"
-  ],
-  [
-   "It's not ready yet, wait a bit.",
-   "पाकेको छैन अझै, एकछिन पर्ख।"
-  ],
-  [
-   "Your father went to the neighbour's.",
-   "बुवा छिमेकीकहाँ जानुभएको छ।"
-  ],
-  [
-   "He'll be back any minute.",
-   "आइहाल्नुहुन्छ अब।"
-  ],
-  [
-   "He must be chatting somewhere.",
-   "कतै गफ गर्दै बस्नुभयो होला।"
-  ],
-  [
-   "Ask your father, he knows.",
-   "बुवालाई सोध न, उहाँलाई थाहा छ।"
-  ],
-  [
-   "Don't tell your father.",
-   "बुवालाई चाहिँ नभन्नु है।"
-  ],
-  [
-   "My knee? It hurts now and then.",
-   "घुँडा? दुख्छ बेलाबेलामा।"
-  ],
-  [
-   "It hurts when I climb the stairs.",
-   "सिँढी चढ्दा दुख्छ।"
-  ],
-  [
-   "It's better today.",
-   "आज अलि ठिक छ।"
-  ],
-  [
-   "I'm fine, don't worry about me.",
-   "म ठिकै छु, मेरो चिन्ता नगर।"
-  ],
-  [
-   "You've got a fever! Go lie down.",
-   "ज्वरो छ त! जाऊ पल्ट।"
-  ],
-  [
-   "Drink some hot water.",
-   "तातोपानी खाऊ।"
-  ],
-  [
-   "Did you take the medicine?",
-   "औषधि खायौ?"
-  ],
-  [
-   "You should see a doctor.",
-   "डाक्टरलाई देखाउनुपर्छ।"
-  ],
-  [
-   "Poor thing! What happened to her?",
-   "बिचरा! के भएको रे?"
-  ],
-  [
-   "Go and see her once. Take some fruit.",
-   "एकपटक भेटेर आऊ। फलफूल लिएर जाऊ।"
-  ],
-  [
-   "Tell her I asked about her.",
-   "मैले सोधेको छु भनिदेऊ।"
-  ],
-  [
-   "It's raining again! Bring in the clothes.",
-   "फेरि पानी पर्‍यो! लुगा उठाऊ।"
-  ],
-  [
-   "Take an umbrella.",
-   "छाता लिएर जाऊ।"
-  ],
-  [
-   "It's so cold, put on a sweater.",
-   "कस्तो जाडो, स्विटर लगाऊ।"
-  ],
-  [
-   "The sun is out at last.",
-   "बल्ल घाम लाग्यो।"
-  ],
-  [
-   "Really?",
-   "हो र?"
-  ],
-  [
-   "Oh, is that so?",
-   "ए, हो र?"
-  ],
-  [
-   "Of course!",
-   "हो नि!"
-  ],
-  [
-   "What are you saying!",
-   "के भनेको!"
-  ],
-  [
-   "Wow, great!",
-   "ला, कस्तो राम्रो!"
-  ],
-  [
-   "Congratulations! Now you owe us sweets.",
-   "बधाई छ! अब मिठाई खुवाऊ।"
-  ],
-  [
-   "I don't know anything about that.",
-   "मलाई त त्यस्तो केही थाहा हुँदैन।"
-  ],
-  [
-   "I don't understand these new things.",
-   "मलाई यी नयाँ कुरा केही आउँदैन।"
-  ],
-  [
-   "I don't like it, but your father does.",
-   "मलाई त मन पर्दैन, बुवालाई चाहिँ मन पर्छ।"
-  ],
-  [
-   "Again? You only just had it repaired.",
-   "फेरि? अस्ति भर्खर बनाएको होइन?"
-  ],
-  [
-   "That much? It's too expensive!",
-   "त्यति धेरै? साह्रै महँगो!"
-  ],
-  [
-   "Ask in two or three shops first.",
-   "पहिले दुई तीन ठाउँमा सोध।"
-  ],
-  [
-   "Get the old one repaired first.",
-   "पहिले पुरानै बनाएर हेर न।"
-  ],
-  [
-   "If you need it, buy it.",
-   "चाहिने नै हो भने किन न।"
-  ],
-  [
-   "I have a little money, take it.",
-   "मसँग अलिअलि पैसा छ, लैजाऊ।"
-  ],
-  [
-   "Children these days are always on the phone.",
-   "अचेलका केटाकेटी जहिले पनि फोनमै।"
-  ],
-  [
-   "You too, always on the phone!",
-   "तिमी पनि कम छैनौ नि फोन हेर्न!"
-  ],
-  [
-   "In our time we played outside all day.",
-   "हाम्रो पालामा त दिनभरि बाहिर खेलिन्थ्यो।"
-  ],
-  [
-   "Pokhara? Let's go! When?",
-   "पोखरा? जाऊँ न! कहिले?"
-  ],
-  [
-   "My sister is there, we can stay with her.",
-   "मेरी बहिनी त्यहीँ छे, उसैकहाँ बस्न पाइन्छ।"
-  ],
-  [
-   "Yes, she's lived there a long time.",
-   "हो, ऊ त्यहाँ बसेको धेरै भयो।"
-  ],
-  [
-   "I haven't seen her for a long time.",
-   "भेट नभएको धेरै भयो।"
-  ],
-  [
-   "We should buy the tickets early.",
-   "टिकट अगाडि नै काट्नुपर्छ।"
-  ],
-  [
-   "How will we go, by bus?",
-   "केमा जाने, बसमा?"
-  ],
-  [
-   "The road is bad now, isn't it?",
-   "बाटो बिग्रेको छ रे अहिले, होइन?"
-  ],
-  [
-   "What time?",
-   "कति बजे?"
-  ],
-  [
-   "Ten is fine.",
-   "दस बजे हुन्छ।"
-  ],
-  [
-   "We said ten, didn't we? Forgot already?",
-   "दस बजे भनेको होइन? बिर्सिहाल्यौ?"
-  ],
-  [
-   "I'll be ready.",
-   "म तयार भएर बस्छु।"
-  ],
-  [
-   "Don't be late.",
-   "ढिलो नगर्नु है।"
-  ],
-  [
-   "All right, tomorrow then.",
-   "ल ल, भोलि नै गरौँ।"
-  ],
-  [
-   "I also have to buy some things.",
-   "मलाई पनि एक दुईटा कुरा किन्नु छ।"
-  ],
-  [
-   "You went to the market yesterday? What did you buy?",
-   "हिजो बजार गयौ? के किन्यौ?"
-  ],
-  [
-   "You bought shoes? Show me!",
-   "जुत्ता किन्यौ? खै हेरौँ!"
-  ],
-  [
-   "How much were they?",
-   "कतिमा किन्यौ?"
-  ],
-  [
-   "They look good on you.",
-   "सुहाएको छ तिमीलाई।"
-  ],
-  [
-   "Are they the right size?",
-   "खुट्टामा ठिक भयो?"
-  ],
-  [
-   "How many people are coming?",
-   "कति जना आउँदै छन्?"
-  ],
-  [
-   "Invite them for dinner.",
-   "खाना खान बोलाऊ न।"
-  ],
-  [
-   "Whose wedding?",
-   "कसको बिहे?"
-  ],
-  [
-   "What will you wear?",
-   "के लगाउँछौ?"
-  ],
-  [
-   "You should go, they'll be sad otherwise.",
-   "जानुपर्छ, नत्र नराम्रो मान्छन्।"
-  ],
-  [
-   "Our wedding? I saw his face for the first time that day!",
-   "हाम्रो बिहे? मुख पनि त्यही दिन देखेको!"
-  ],
-  [
-   "I was ten. My mother taught me.",
-   "दश वर्षकी थिएँ। आमाले सिकाउनुभएको।"
-  ],
-  [
-   "There were only fields here.",
-   "यहाँ त सबै खेत थियो।"
-  ],
-  [
-   "We walked to school for two hours.",
-   "स्कुल जान दुई घण्टा हिँड्नुपर्थ्यो।"
-  ],
-  [
-   "Life was hard, but it was fun.",
-   "दुःख थियो, तर रमाइलो थियो।"
-  ],
-  [
-   "Me, hit children? Once or twice, I admit.",
-   "कुटेको? एक दुई पटक त होला, ढाँट्दिनँ।"
-  ],
-  [
-   "In those days all teachers did.",
-   "त्यो बेला सबै सरले कुट्थे।"
-  ],
-  [
-   "Now I feel bad about it.",
-   "अहिले सम्झिँदा नराम्रो लाग्छ।"
-  ],
-  [
-   "What I regret? That I had no time for the children.",
-   "पछुतो? छोराछोरीलाई समय दिन सकिनँ, त्यही हो।"
-  ],
-  [
-   "That's a hard question. Let me think.",
-   "गाह्रो कुरा सोध्यौ। एकछिन सोच्न देऊ।"
-  ],
-  [
-   "The government? It changes every year.",
-   "सरकार? त्यो त बर्सेनि फेरिन्छ।"
-  ],
-  [
-   "Whoever comes, it's all the same.",
-   "जो आए पनि उस्तै हो।"
-  ],
-  [
-   "Nothing new, only politics.",
-   "नयाँ केही छैन, त्यही राजनीति।"
-  ],
-  [
-   "Yes, found them! They were on my head.",
-   "भेटेँ! टाउकोमै रहेछ।"
-  ],
-  [
-   "Not yet. Help me look, will you?",
-   "छैन, भेटेको छैन। खोजिदेऊ न।"
-  ],
-  [
-   "Where did I put it?",
-   "कहाँ राखेँ मैले?"
-  ],
-  [
-   "A car? And the petrol?",
-   "गाडी? अनि पेट्रोलको पैसा?"
-  ],
-  [
-   "Then it's good. Buy a used one first.",
-   "त्यसो भए ठिकै छ। पहिले पुरानै किन न।"
-  ],
-  [
-   "Think about it well first.",
-   "राम्ररी सोच पहिले।"
-  ],
-  [
-   "Can you drive?",
-   "चलाउन आउँछ?"
-  ],
-  [
-   "Chess? Bring the board!",
-   "चेस? ल्याऊ त बोर्ड!"
-  ],
-  [
-   "You'll lose again.",
-   "फेरि हार्छौ नि।"
-  ],
-  [
-   "It means newspaper. This one, look.",
-   "अखबार क्या। यही हेर न, मेरो हातमा भएको।"
-  ],
-  [
-   "You didn't understand? I'll say it more simply.",
-   "बुझेनौ? म सजिलो गरी भन्छु।"
-  ],
-  [
-   "Say it in English, I'll understand.",
-   "अंग्रेजीमा भन, म बुझ्छु।"
-  ],
-  [
-   "You speak well!",
-   "राम्रो बोल्छौ त!"
-  ],
-  [
-   "Slowly, there's no hurry.",
-   "बिस्तारै, हतार छैन।"
-  ],
-  [
-   "We say भोलि.",
-   "भोलि भन्छौँ हामी।"
-  ],
-  [
-   "That's what we call it here.",
-   "यहाँ यसै भन्छन्।"
-  ],
-  [
-   "You mean you're staying home tomorrow?",
-   "भोलि घरमै बस्छौ भनेको?"
-  ],
-  [
-   "Good, then we can eat together.",
-   "राम्रो भयो, सँगै खाऔँला।"
-  ],
-  [
-   "What's so funny?",
-   "के हाँसेको?"
-  ],
-  [
-   "Enough now, let's sleep.",
-   "भयो अब, सुतौँ।"
-  ],
-  [
-   "All right, go.",
-   "ल ल, जाऊ।"
-  ],
-  [
-   "Come quickly, the tea gets cold.",
-   "छिटो आऊ, चिया सेलाउँछ।"
-  ],
-  [
-   "I'm going up to the roof for a bit.",
-   "म एकछिन छततिर जान्छु।"
-  ],
-  [
-   "The tomatoes are ripe already.",
-   "गोलभेँडा पाकिसकेछ।"
-  ],
-  [
-   "I grew it myself on the roof.",
-   "छतमै फलाएको, आफैँले।"
-  ],
-  [
-   "No poison, nothing.",
-   "विष सिष केही हालेको छैन।"
-  ],
-  [
-   "Did you call home?",
-   "घरमा फोन गर्‍यौ?"
-  ],
-  [
-   "How is your mother?",
-   "आमा सन्चै हुनुहुन्छ?"
-  ],
-  [
-   "Give her my regards.",
-   "मेरो सम्झना सुनाइदिनु है।"
-  ],
-  [
-   "Has the little one eaten?",
-   "बच्चाले खायो?"
-  ],
-  [
-   "She takes after you.",
-   "तिमीजस्तै छे।"
-  ],
-  [
-   "Look for another job first, then leave this one.",
-   "पहिले अर्को खोज, अनि मात्रै छोड्नु।"
-  ],
-  [
-   "It'll go better next time.",
-   "अर्कोपटक राम्रो हुन्छ।"
-  ],
-  [
-   "I was only teasing.",
-   "जिस्किएको नि।"
-  ],
-  [
-   "You always say that!",
-   "सधैँ त्यही भन्छौ!"
-  ],
-  [
-   "Is that so? I hadn't heard.",
-   "हो र? मैले त सुनेकै थिइनँ।"
-  ],
-  [
-   "Who told you?",
-   "कसले भन्यो?"
-  ],
-  [
-   "I'll tell you a secret.",
-   "एउटा कुरा भनौँ?"
-  ],
-  [
-   "Let's see.",
-   "हेरौँ न।"
-  ],
-  [
-   "As you like.",
-   "तिम्रो खुसी।"
-  ],
-  [
-   "Do it if you want to.",
-   "मन छ भने गर न।"
-  ],
-  [
-   "I think so too.",
-   "मलाई पनि त्यस्तै लाग्छ।"
-  ],
-  [
-   "I don't think so.",
-   "मलाई त त्यस्तो लाग्दैन।"
-  ],
-  [
-   "You're right.",
-   "ठिक भन्यौ।"
-  ],
-  [
-   "What can we do!",
-   "के गर्नु त!"
-  ],
-  [
-   "Thirty years I taught. Maths.",
-   "तीस वर्ष पढाएँ, गणित।"
-  ],
-  [
-   "Everyone was scared of maths.",
-   "गणित भनेपछि सबै डराउँथे।"
-  ],
-  [
-   "With practice it comes.",
-   "गर्दै गएपछि आइहाल्छ।"
-  ],
-  [
-   "That's a long time ago now.",
-   "धेरै भइसक्यो अब त।"
-  ],
-  [
-   "I still remember it.",
-   "अझै सम्झिन्छु म।"
-  ],
-  [
-   "It was all mud today too.",
-   "आज पनि हिलै हिलो थियो।"
-  ],
-  [
-   "Watch your shoes.",
-   "जुत्ता जोगाऊ है।"
-  ],
-  [
-   "Of course they will win!",
-   "जित्छ नि, किन नजित्नु!"
-  ],
-  [
-   "Let's see. Last time they lost.",
-   "हेरौँ। अस्ति त हारेको।"
-  ],
-  [
-   "We will watch it together.",
-   "सँगै हेरौँला।"
-  ],
-  [
-   "A dog? And who will look after it?",
-   "कुकुर? अनि कसले हेर्ने?"
-  ],
-  [
-   "You will have to walk it every morning.",
-   "बिहानबिहान तिमीले नै घुमाउनुपर्छ।"
-  ],
-  [
-   "Not me! My legs hurt.",
-   "म सक्दिनँ, खुट्टा दुख्छ।"
-  ],
-  [
-   "Your mother won't agree.",
-   "आमाले मान्दिनन्।"
-  ],
-  [
-   "We had one. It was black.",
-   "थियो नि, कालो कुकुर।"
-  ],
-  [
-   "We had no dog, only chickens.",
-   "कुकुर थिएन, कुखुरा मात्रै।"
-  ],
-  [
-   "Maybe the battery is old.",
-   "ब्याट्री पुरानो भयो होला।"
-  ],
-  [
-   "Have it looked at in a shop.",
-   "पसलमा देखाऊ न।"
-  ],
-  [
-   "Fifteen hundred maybe, I don't know.",
-   "पन्ध्र सय जति पर्ला, थाहा छैन।"
-  ],
-  [
-   "You were talking about the dog, weren't you?",
-   "कुकुरको कुरा गर्दै थियौ, होइन?"
-  ],
-  [
-   "Ah, there they are!",
-   "ए, यहाँ पो रहेछ!"
-  ],
-  [
-   "Look under the table.",
-   "टेबलमुनि हेर त।"
-  ],
-  [
-   "I had tea just now.",
-   "भर्खरै खाएँ चिया।"
-  ],
-  [
-   "It was a bit strong today.",
-   "आज अलि कडा थियो।"
-  ],
-  [
-   "Sit, I'll tell you.",
-   "बस, म सुनाउँछु।"
-  ],
-  [
-   "In our village there was no road at all.",
-   "हाम्रो गाउँमा त बाटै थिएन।"
-  ],
-  [
-   "I had one shirt for the whole year.",
-   "वर्षभरि एउटै कमिज लगाइन्थ्यो।"
-  ],
-  [
-   "The teacher used to hit us with a stick.",
-   "सरले लट्ठीले हान्नुहुन्थ्यो।"
-  ],
-  [
-   "Petrol went up again.",
-   "पेट्रोलको भाउ फेरि बढ्यो।"
-  ],
-  [
-   "What can one say about these leaders!",
-   "यी नेताहरूको के कुरा गर्नु!"
-  ]
  ],
  "glossary": [
   [

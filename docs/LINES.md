@@ -63,7 +63,7 @@ word) can stand here and still be the one people hear.
 | अलिकति! | seen and heard | `Core/Sources/NepaliCore/Resources/scenes.json:333`<br>`Core/Sources/NepaliCore/Resources/voices.json:1`<br>`Core/Tests/NepaliCoreTests/PlaythroughTests.swift:102`<br>`design/scenes/recorded.json:1`<br>`design/scenes/scenes.js:16` |
 | अहिले खान्नँ | neither | `Core/Tests/NepaliCoreTests/PlaythroughTests.swift:101` |
 | आएको | neither | `Core/Tests/NepaliCoreTests/Fixtures/scenes.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/scenes.json:1` |
-| आज के गर्नुभयो त? | seen | `App/Services/Autopilot.swift:37` |
+| आज के गर्नुभयो त? | seen | `App/Services/Autopilot.swift:39` |
 | आज छतमा चिसो हावा थियो। | seen | `App/Services/Autopilot.swift:29` |
 | आज त बिदा हो | neither | `Core/Tests/NepaliCoreTests/PlaythroughTests.swift:73` |
 | आज धेरै काम छ? | seen and heard | `Core/Sources/NepaliCore/Resources/scenes.json:293`<br>`Core/Sources/NepaliCore/Resources/voices.json:1`<br>`design/scenes/recorded.json:1`<br>`design/scenes/scenes.js:15` |
@@ -226,7 +226,7 @@ word) can stand here and still be the one people hear.
 | भ | seen | `Core/Sources/NepaliCore/Resources/pieces.txt:18`<br>`Core/Sources/NepaliCore/Resources/pieces.txt:195`<br>`design/mockup/course.js:2` |
 | भएको | neither | `Core/Sources/NepaliCore/Resources/pieces.txt:109` |
 | भने | neither | `Core/Sources/NepaliCore/Resources/pieces.txt:156` |
-| म आइपुगेँ | seen | `App/Services/Autopilot.swift:37` |
+| म आइपुगेँ | seen | `App/Services/Autopilot.swift:39` |
 | म ठिकै छु, हजुरलाई नि | neither | `Core/Tests/NepaliCoreTests/PlaythroughTests.swift:73` |
 | मलाई नेपाली राम्ररी आउँछ। | heard | `Core/Sources/NepaliCore/Resources/voices.json:1`<br>`Core/Sources/NepaliCore/Resources/voices.json:1`<br>`design/mockup/voice.js:1`<br>`design/mockup/voice.js:1` |
 | महँगो छ। | heard | `Core/Sources/NepaliCore/Resources/voices.json:1`<br>`Core/Sources/NepaliCore/Resources/voices.json:1`<br>`design/mockup/voice.js:1`<br>`design/mockup/voice.js:1` |

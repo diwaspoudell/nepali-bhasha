@@ -24,6 +24,8 @@ final class Player {
         engine.connect(knocks, to: engine.mainMixerNode, format: low)
     }
 
+    /// Whether there's a recording of this line.
+    func has(_ line: String, as role: Voices.Role) -> Bool { Voices.shared.clip(line, role) != nil }
     /// Returns when the line has been said, or straight away if there is no recording of it or something else is said.
     @discardableResult
     func say(_ line: String, as role: Voices.Role = .you, slowly: Bool = false, way: Way = .near) async -> Bool {
