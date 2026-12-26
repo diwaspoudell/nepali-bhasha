@@ -5970,10 +5970,8 @@
     },
     {
      "at": 23,
-     "weight": 3,
-     "what": [
-      "no such word: दालभात"
-     ]
+     "weight": 0,
+     "what": []
     }
    ],
    "plans": [
