@@ -556,6 +556,7 @@
   "beginner": "\nThey are learning Nepali and know only a few words. Use very short, easy sentences. When they get stuck or ask for a word, give them exactly the word from the list below and go on. When they slip, say it back the right way inside your answer, without correcting them."
  },
  "lost": "बुझिन|बुझेन|फेरि भन|के भन्नु ?भ|don't understand|didn't understand|say (it|that) again|what does that mean",
+ "past": "हिजो|अस्ति|सम्झ|भनेको|भनेकी|बिर्स|yesterday|last time|remember|told you|I said",
  "dull": [
   "a",
   "and",

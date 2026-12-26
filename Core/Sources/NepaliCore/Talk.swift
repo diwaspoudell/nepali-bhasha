@@ -24,7 +24,7 @@ public struct Fault: Codable, Sendable, Equatable { public var weight: Int, what
 
 public final class TalkRules: @unchecked Sendable { // nothing here changes once it's read
     public struct Person: Decodable, Sendable { public var says, who, how, others: String; public var always, wants: [String]; var show: [[String]] }
-    struct File: Decodable { var version: String, people: [String: Person], places: [Place], says, names, calls: [String: String], bonds: [String: [String]], rules, one, order, enter, day, remember, pass, teach, lost: String, heads: [String: String], style: [[String]], areas: [String], levels: [String: String], dull: [String], glossary: [[String]], hindi, book, stems, helps, tails, ends: [String], third, later: String, small, keep: [String] }
+    struct File: Decodable { var version: String, people: [String: Person], places: [Place], says, names, calls: [String: String], bonds: [String: [String]], rules, one, order, enter, day, remember, pass, teach, lost, past: String, heads: [String: String], style: [[String]], areas: [String], levels: [String: String], dull: [String], glossary: [[String]], hindi, book, stems, helps, tails, ends: [String], third, later: String, small, keep: [String] }
     /// Whom a verb form speaks of.
     struct Tags: OptionSet { let rawValue: Int; static let i = Tags(rawValue: 1), we = Tags(rawValue: 2), low = Tags(rawValue: 4), timi = Tags(rawValue: 8), tapai = Tags(rawValue: 16), they = Tags(rawValue: 128), order = Tags(rawValue: 256), nobody = Tags(rawValue: 512) }
 
@@ -33,7 +33,7 @@ public final class TalkRules: @unchecked Sendable { // nothing here changes once
         do { return try TalkRules(Data(contentsOf: Bundle.module(named: "talk")), words: text("words"), english: text("english")) } catch { fatalError("talk.json can't be read: \(error)") }
     }()
     let file: File, forms: [String: Tags], words: Set<String>, english: Set<String>
-    private let stems: Set<String>, hindi: Set<String>, small: Set<String>, dull: Set<String>, lost: NSRegularExpression, third: NSRegularExpression, later: NSRegularExpression
+    private let stems: Set<String>, hindi: Set<String>, small: Set<String>, dull: Set<String>, lost: NSRegularExpression, past: NSRegularExpression, third: NSRegularExpression, later: NSRegularExpression
     public var version: String { file.version }
     public var people: [String: Person] { file.people }
     public var places: [Place] { file.places }
@@ -48,7 +48,7 @@ public final class TalkRules: @unchecked Sendable { // nothing here changes once
         }
         forms = f; words = all
         stems = Set(file.stems); hindi = Set(file.hindi); small = Set(file.small); dull = Set(file.dull)
-        lost = try NSRegularExpression(pattern: file.lost, options: [.caseInsensitive]); third = try NSRegularExpression(pattern: file.third); later = try NSRegularExpression(pattern: file.later)
+        lost = try NSRegularExpression(pattern: file.lost, options: [.caseInsensitive]); past = try NSRegularExpression(pattern: file.past, options: [.caseInsensitive]); third = try NSRegularExpression(pattern: file.third); later = try NSRegularExpression(pattern: file.later)
     }
 
     // MARK: - Words
@@ -156,6 +156,8 @@ public final class TalkRules: @unchecked Sendable { // nothing here changes once
         let q = Self.bag(english)
         return Array(file.glossary.filter { g in String(g[1].prefix { $0 != "(" }).split(separator: ",").contains { let b = Self.bag(String($0)); return !b.isEmpty && b.isSubset(of: q) } }.prefix(8))
     }
+    /// Whether the learner speaks of something from before.
+    func looksBack(_ line: String) -> Bool { past.firstMatch(in: line, range: NSRange(line.startIndex..., in: line)) != nil }
     func isLost(_ line: String) -> Bool { lost.firstMatch(in: line, range: NSRange(line.startIndex..., in: line)) != nil }
     /// Who this person is to the learner: age, role, for the brief, for the wording.
     func bond(_ who: String, _ m: Head) -> [String] { file.bonds[m.bond ?? who] ?? file.bonds[""]! }

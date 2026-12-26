@@ -62,10 +62,14 @@ def mind(home, who, now, talk, aim="", port=0):
             "kept": [f'{"They told you" if k["by"] == "them" else "You told them"} ({ago(k["day"], now)}): {k["en"]}' for k in near + kept[-6:]], "heard": [f'{NAME[f["from"]]} told you ({ago(f["day"], now)}) about the person you talk to now: {f["en"]}' for f in heard if fresh(f["en"])], "aim": aim, **home.get("kin", {}).get(who, {})}
 
 
+PAST = re.compile(r"हिजो|अस्ति|सम्झ|भनेको|भनेकी|बिर्स|yesterday|last time|remember|told you|I said", re.I)
+
+
 def recall(home, who, now, talk):
-    """What comes back to them because of the line just said: older things that aren't in their head anyway (one.py keeps that the same for a whole talk)."""
-    line = two.bag(" ".join([talk[-1]["content"], *[f"{b}" for a, b in two.words_in(talk[-1]["content"])], *[m["en"] for m in talk if m.get("en")][-2:]])) - two.DULL
-    k = sorted(home[who]["kept"][:-6], key=lambda k: -len(two.bag(k["en"]) & line)); return [f'{"They told you" if x["by"] == "them" else "You told them"} ({ago(x["day"], now)}): {x["en"]}' for x in k[:2] if two.bag(x["en"]) & line]
+    """What comes back to them because of the line just said: what's nearest to it, and what the learner told lately when the line looks back."""
+    l = talk[-1]["content"]; line = two.bag(" ".join([l, *[f"{b}" for a, b in two.words_in(l)], *[m["en"] for m in talk if m.get("en")][-2:]])) - two.DULL; kept = home[who]["kept"]
+    got = [k for k in kept if k["by"] == "them"][-4:] if PAST.search(l) else []; got += [k for k in sorted(kept, key=lambda k: -len(two.bag(k["en"]) & line))[:2] if two.bag(k["en"]) & line and k not in got]
+    return [f'{"They told you" if x["by"] == "them" else "You told them"} ({ago(x["day"], now)}): {x["en"]}' for x in got]
 
 
 REMEMBER = "\n\nBelow is a talk you just had. Which few things would you still know next week? Write at most five lines in simple English, at most twelve words each, only what was really said, each starting with \"They:\" or \"I:\":\n\"They: ...\" for what they told you about their own life.\n\"I: ...\" for what you told them about yourself or promised.\nWrite \"they\" for the person, never he or she. Say when, if it was about a day. Not what they only asked. No greetings, no food offered, no feelings about the talk."

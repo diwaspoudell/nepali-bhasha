@@ -102,6 +102,7 @@ struct TalkTests {
         var later = home; #expect(later.keep("aama", "They sold the guitar they bought.\nI: My knee aches.", d2, rules, c) == ["sold the guitar they bought."]); #expect(later.members["aama"]?.kept.map(\.english) == ["They are afraid of the boss.", "My sister may visit.", "sold the guitar they bought.", "My knee aches."])
         for i in 0..<8 { _ = later.keep("aama", "They: Plan number\(["one", "two", "three", "four", "five", "six", "seven", "eight"][i]) \(["cat", "dog", "bus", "tea", "sun", "pen", "cup", "hat"][i]).", d2, rules, c) }
         #expect(later.recall("aama", d2, [TalkTurn(learner: "साथी"), TalkTurn(reply: "x", means: "", english: "The boss?")], rules, c).first == "They told you (yesterday): They are afraid of the boss.")
+        #expect(home.recall("aama", d2, [TalkTurn(learner: "हिजो मैले के भनेको थिएँ?")], rules, c).contains("They told you (yesterday): They bought a guitar."))
         var h = home; h.forget("aama"); #expect(h.isEmpty); #expect(FreeTalk(buwa, home: h, mind: m).home == h)
         #expect(try JSONDecoder().decode(Household.self, from: JSONEncoder().encode(home)) == home)
     }
