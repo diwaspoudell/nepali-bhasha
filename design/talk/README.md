@@ -54,3 +54,15 @@ Nobody says नमस्ते to people they live with. Nobody keeps asking whe
 ## Try it
 
 `python3 tools/talk/serve.py <gemma-4-E4B.gguf> 8101`, then one visit: `python3 tools/talk/agent.py home.json aama 2026-12-26T19:10 "आमा, म आइपुगेँ।"`. Again with the same file and a later day is the next visit. The word list is made by `lexicon.py`.
+
+## 26 December, evening: what made the wording better
+
+Tried on topics that are in no example (`tries/home-5.json`, `home-6.json`), read by Claude only, so **unproven**: 20 of 28 answers natural, Buwa now as good as Aama. Before: 13 or 14 of 19 for Aama, Buwa clearly weaker.
+
+- **Rules in words changed little.** "Say yes or no with the verb" was ignored. Two more examples for each of them did what the rule didn't.
+- **The first line of a talk has time**, so it's read back into English by the model, which isn't told what it was meant to say. What comes back differently, or is called odd, is thrown out, up to three tries. Before: "मीठो बेसार कति किनेँ". Now: "चस्मा फेरि हरायो। कस्तो बानी।"
+- **होइन in front of an answer to a छ? question is left out**: what follows says it all.
+- **Nobody harps on one thing.** Buwa answered everything with his radio. A word they bring up for the third time in four replies, while the learner talks about something else, has the answer written again.
+- **The check threw out real verbs** (पढाउनु, पर्खनु, चुहिनु and some sixty more). It knows them now.
+
+Still off: English turned into Nepali ("मेरो युवावस्थाका"), and now and then an answer in the wrong form of address that the check catches and the second try doesn't mend.

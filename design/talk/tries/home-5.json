@@ -1,0 +1,459 @@
+{
+ "buwa": {
+  "kept": [
+   {
+    "by": "them",
+    "en": "Laptop broke, cannot work now.",
+    "day": "2026-12-26"
+   },
+   {
+    "by": "you",
+    "en": "Maybe Hari can fix it for you.",
+    "day": "2026-12-26"
+   },
+   {
+    "by": "them",
+    "en": "Where are you going this Dashain?",
+    "day": "2026-12-26"
+   },
+   {
+    "by": "you",
+    "en": "Maybe back to Gorkha this year.",
+    "day": "2026-12-26"
+   },
+   {
+    "by": "you",
+    "en": "Will look at the dripping tap later.",
+    "day": "2026-12-26"
+   },
+   {
+    "by": "them",
+    "en": "Needed to borrow some money.",
+    "day": "2026-12-27"
+   },
+   {
+    "by": "you",
+    "en": "Have some savings for you.",
+    "day": "2026-12-27"
+   },
+   {
+    "by": "them",
+    "en": "How to change the bulb.",
+    "day": "2026-12-27"
+   },
+   {
+    "by": "you",
+    "en": "Turn switch, then twist gently.",
+    "day": "2026-12-27"
+   },
+   {
+    "by": "them",
+    "en": "Learning to swim now.",
+    "day": "2026-12-27"
+   }
+  ],
+  "days": {
+   "2026-12-26": [
+    "I found my reading glasses near the puja room after my walk.",
+    "I had too little money for the fancy dry fruit stall today."
+   ],
+   "2026-12-27": [
+    "I saw the big dig near my house this morning.",
+    "I waved at Hari when he walked past my gate."
+   ]
+  },
+  "talks": 2
+ },
+ "family": [
+  {
+   "from": "buwa",
+   "en": "Laptop broke, cannot work now.",
+   "day": "2026-12-26"
+  },
+  {
+   "from": "aama",
+   "en": "Tomorrow is a day off.",
+   "day": "2026-12-26"
+  },
+  {
+   "from": "buwa",
+   "en": "Learning to swim now.",
+   "day": "2026-12-27"
+  }
+ ],
+ "visits": [
+  {
+   "who": "buwa",
+   "at": "2026-12-26T18:40",
+   "talk": [
+    {
+     "role": "assistant",
+     "content": "चस्मा फेरि हरायो। कस्तो बानी।",
+     "en": "Glasses are lost again. Such a habit.",
+     "faults": []
+    },
+    {
+     "role": "user",
+     "content": "बुवा, के हेर्दै हुनुहुन्छ?",
+     "note": ""
+    },
+    {
+     "role": "assistant",
+     "content": "पुरानो क्रिकेट म्याच हेर्दै छु। नेपाल राम्रो खेलिरहेको छ।",
+     "means": "what are you watching",
+     "en": "Just the old cricket match highlights. Nepal is playing well.",
+     "faults": [],
+     "ms": 34168,
+     "tokens": [
+      2559,
+      48
+     ],
+     "others": []
+    },
+    {
+     "role": "user",
+     "content": "छतको धारा चुहिरहेको छ नि",
+     "note": "\n(धारा = tap)"
+    },
+    {
+     "role": "assistant",
+     "content": "टपिरिरहेको छ। म पछि हेर्छु।",
+     "means": "the tap on the roof is dripping",
+     "en": "Yes, it is dripping. I will look at it later.",
+     "faults": [
+      "no such word: टपिरिरहेको"
+     ],
+     "ms": 18992,
+     "tokens": [
+      2633,
+      48
+     ],
+     "others": [
+      "त्यो ट्याप टुटिरहेको छ। म चाँडै पाइप हेर्नु पर्छ।"
+     ]
+    },
+    {
+     "role": "user",
+     "content": "मैले आफैँ बनाउन सक्छु होला",
+     "note": ""
+    },
+    {
+     "role": "assistant",
+     "content": "त्यस्तो सोचेको? त औजार ल्याऊ है।",
+     "means": "I think I can fix it myself",
+     "en": "You think so? Bring me the wrench then.",
+     "faults": [],
+     "ms": 5627,
+     "tokens": [
+      2699,
+      41
+     ],
+     "others": []
+    },
+    {
+     "role": "user",
+     "content": "यसपालि दसैँमा कहाँ जाने?",
+     "note": ""
+    },
+    {
+     "role": "assistant",
+     "content": "सायद गोर्खा जान्छु। त्यहाँको हावा फरक हुन्छ।",
+     "means": "where are you going this Dashain?",
+     "en": "Maybe back to Gorkha. The air there is different.",
+     "faults": [],
+     "ms": 5968,
+     "tokens": [
+      2761,
+      49
+     ],
+     "others": []
+    },
+    {
+     "role": "user",
+     "content": "मेरो ल्यापटप बिग्रियो, अब कसरी काम गर्ने",
+     "note": ""
+    },
+    {
+     "role": "assistant",
+     "content": "नयाँ त महँगो हुन्छ। हरिले मिलाउन सक्छ।",
+     "means": "my laptop broke, how will I work now",
+     "en": "A new one will be expensive. Maybe Hari can fix it.",
+     "faults": [],
+     "ms": 5774,
+     "tokens": [
+      2834,
+      47
+     ],
+     "others": []
+    }
+   ]
+  },
+  {
+   "who": "aama",
+   "at": "2026-12-26T20:10",
+   "talk": [
+    {
+     "role": "assistant",
+     "content": "मीठो बेसार बजारबाट आयो।",
+     "en": "Sweet ginger came from the market.",
+     "faults": []
+    },
+    {
+     "role": "user",
+     "content": "आमा, चश्मा देख्नुभयो मेरो?",
+     "note": "\n(चस्मा = glasses)"
+    },
+    {
+     "role": "assistant",
+     "content": "चस्मा? अन्तिममा कहाँ देख्यौ?",
+     "means": "did you see my glasses",
+     "en": "Glasses? Where did you last see them?",
+     "faults": [],
+     "ms": 34145,
+     "tokens": [
+      2611,
+      37
+     ],
+     "others": []
+    },
+    {
+     "role": "user",
+     "content": "तपाईंले आज फोन चार्ज गर्नुभयो?",
+     "note": ""
+    },
+    {
+     "role": "assistant",
+     "content": "थाहा छैन। तिमी चार्ज गर्‍यौ?",
+     "means": "did you charge your phone today",
+     "en": "I don't know. Did you charge it?",
+     "faults": [],
+     "ms": 5195,
+     "tokens": [
+      2669,
+      40
+     ],
+     "others": []
+    },
+    {
+     "role": "user",
+     "content": "मेरो कपाल काट्न लागेको, छोटो बनाऊँ?",
+     "note": "\n(कपाल = hair)"
+    },
+    {
+     "role": "assistant",
+     "content": "छोटो कपाल? तिमी सानो बच्चा जस्तो देखिन्छौ!",
+     "means": "I'm thinking of cutting my hair short",
+     "en": "Short hair? You'll look like a little child!",
+     "faults": [],
+     "ms": 5690,
+     "tokens": [
+      2741,
+      50
+     ],
+     "others": []
+    },
+    {
+     "role": "user",
+     "content": "दाइसँग झगडा पर्‍यो, बोलेकै छैन",
+     "note": "\n(झगडा = quarrel)"
+    },
+    {
+     "role": "assistant",
+     "content": "झगडा कोसँग? के भयो भन।",
+     "means": "I quarreled with this one, haven't spoken yet",
+     "en": "Quarrel with who? Tell me what happened.",
+     "faults": [],
+     "ms": 11406,
+     "tokens": [
+      2827,
+      45
+     ],
+     "others": [
+      "कोसँग झगडा? अहिले बोल्न जा।"
+     ]
+    },
+    {
+     "role": "user",
+     "content": "जाडोमा नुहाउन मन लाग्दैन",
+     "note": "\n(जाडो = cold weather, winter)"
+    },
+    {
+     "role": "assistant",
+     "content": "जाडोले मेरो घुँडा पनि दुखाइदिन्छ।",
+     "means": "I don't feel like bathing in the cold weather",
+     "en": "Cold makes my knee ache too.",
+     "faults": [],
+     "ms": 6362,
+     "tokens": [
+      2896,
+      43
+     ],
+     "others": []
+    },
+    {
+     "role": "user",
+     "content": "भोलि बिदा हो, कतै घुम्न जाऊँ न",
+     "note": "\n(बिदा = day off, holiday; भोलि = tomorrow)"
+    },
+    {
+     "role": "assistant",
+     "content": "सबै परिवारसँग पोखरा जाउ है!",
+     "means": "tomorrow is a day off, I should go somewhere",
+     "en": "Go to Pokhara with the whole family!",
+     "faults": [],
+     "ms": 4623,
+     "tokens": [
+      2980,
+      40
+     ],
+     "others": []
+    }
+   ]
+  },
+  {
+   "who": "buwa",
+   "at": "2026-12-27T07:10",
+   "talk": [
+    {
+     "role": "assistant",
+     "content": "बिहानको हिँडडुल राम्रो थियो।",
+     "en": "Morning walk was quite pleasant.",
+     "faults": []
+    },
+    {
+     "role": "user",
+     "content": "बुवा, यो बल्ब कसरी फेर्ने?",
+     "note": ""
+    },
+    {
+     "role": "assistant",
+     "content": "स्विच घुमा, अनि बिस्तारै घुमा।",
+     "means": "how do I change this bulb",
+     "en": "Just turn the switch, then twist it gently.",
+     "faults": [
+      "English: घुमा",
+      "English: घुमा"
+     ],
+     "ms": 35714,
+     "tokens": [
+      2695,
+      39
+     ],
+     "others": []
+    },
+    {
+     "role": "user",
+     "content": "तपाईंलाई कुन गीत मन पर्छ?",
+     "note": "\n(गीत = song)"
+    },
+    {
+     "role": "assistant",
+     "content": "पुरानो नेपाली गीत, मेरो युवावस्थाका।",
+     "means": "which song do you like",
+     "en": "Old Nepali songs, the ones from my youth.",
+     "faults": [
+      "no such word: युवावस्थाका"
+     ],
+     "ms": 10441,
+     "tokens": [
+      2762,
+      38
+     ],
+     "others": [
+      "पुरानो नेपाली लोकगीत मन पर्छ। गोर्खाका।"
+     ]
+    },
+    {
+     "role": "user",
+     "content": "म त पौडी खेल्न सिक्दै छु",
+     "note": ""
+    },
+    {
+     "role": "assistant",
+     "content": "राम्रो भयो। पानीले शरीरलाई फाइदा गर्छ।",
+     "means": "I am learning to swim",
+     "en": "Good for you. Water is good for the body.",
+     "faults": [],
+     "ms": 5742,
+     "tokens": [
+      2820,
+      41
+     ],
+     "others": []
+    },
+    {
+     "role": "user",
+     "content": "छिमेकीको कुकुर राति भुक्छ, निद्रा लाग्दैन",
+     "note": "\n(निद्रा = sleep; कुकुर = dog; छिमेकी = neighbour)"
+    },
+    {
+     "role": "assistant",
+     "content": "त्यो पुरानो कुकुर सधैँ भुक्छ।",
+     "means": "the neighbour's dog barks at night, I can't sleep",
+     "en": "That old dog is always barking.",
+     "faults": [],
+     "ms": 6393,
+     "tokens": [
+      2906,
+      47
+     ],
+     "others": []
+    },
+    {
+     "role": "user",
+     "content": "पैसा अलि सापटी चाहिएको थियो",
+     "note": "\n(पैसा = money)"
+    },
+    {
+     "role": "assistant",
+     "content": "कति चाहिन्छ? मसँग केही बचत छ।",
+     "means": "I needed to borrow some money",
+     "en": "How much do you need? I have some savings.",
+     "faults": [],
+     "ms": 5171,
+     "tokens": [
+      2979,
+      40
+     ],
+     "others": []
+    }
+   ]
+  }
+ ],
+ "aama": {
+  "kept": [
+   {
+    "by": "them",
+    "en": "Tomorrow is a day off.",
+    "day": "2026-12-26"
+   },
+   {
+    "by": "you",
+    "en": "Go to Pokhara with the whole family.",
+    "day": "2026-12-26"
+   },
+   {
+    "by": "them",
+    "en": "I am thinking of cutting my hair short.",
+    "day": "2026-12-26"
+   },
+   {
+    "by": "you",
+    "en": "Cold makes my knee ache too.",
+    "day": "2026-12-26"
+   },
+   {
+    "by": "them",
+    "en": "I quarreled with this one.",
+    "day": "2026-12-26"
+   }
+  ],
+  "days": {
+   "2026-12-26": [
+    "I looked at old photos of my younger days this afternoon.",
+    "I bought some sweet ginger from the corner shop this afternoon."
+   ]
+  },
+  "talks": 1
+ }
+}
