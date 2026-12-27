@@ -192,7 +192,7 @@ public final class TalkRules: @unchecked Sendable { // nothing here changes once
         if line == file.enter { out.append("You speak first: one thing of your day, or what they told you last time. At most seven words. Not \"come in\", not \"sit\".") }
         if !hard.isEmpty { out.append(hard.map { "\($0[0]) = \($0[1])" }.joined(separator: "; ")) }
         let few = line == file.enter || isLost(line) ? [] : nearby(line)
-        if !few.isEmpty { out.append(file.near + few.map { "\($0[1]) = \($0[0])" }.joined(separator: " / ")) }
+        if !few.isEmpty { out.append(file.near + few.map { "\($0[0]) = \($0[1])" }.joined(separator: " / ")) }
         if !recall.isEmpty { out.append("What you remember, use only what this line is about: " + recall.joined(separator: " / ")) }
         if !aim.isEmpty { out.append("Hint: " + aim) }
         return out.isEmpty ? "" : "\n(\(out.joined(separator: " ")))"
