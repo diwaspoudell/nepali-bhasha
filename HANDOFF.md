@@ -22,8 +22,16 @@ Keep this true at every push. Who, what, which branch, the very next step.
 Written 27 December 2026. The next build the owner gets is the finished one: **free talk is the app.** No partial uploads. A point is done when its check has a proof written beside it.
 The marks for F2 to F5 are ours, not the owner's. If one can't be reached, say so with the evidence and the choices. Never lower a mark quietly.
 
+**Which model, open since 27 December, 01:53 UTC.** The owner about the 3.6 GB model that the app loads itself: "not the right paradigm .. it should be similar to foundational model". So on paper first: Apple's own
+model on the iPhone thinks, in English, and a small model of ours says it in Nepali. `tools/small/README.md` has what was tried. Judged blind by Amuse on 48 replies: today's version natural in 10 of 16, the same thoughts
+said by the small model 7 of 16, the split with a stand-in for Apple's model 1 of 16. So the small model can learn the wording, and nobody knows yet how Apple's model thinks: it has to be tried on a real Mac or iPhone.
+**Today's version stays until the split beats it. Nothing more is built around the big model, and nothing around the split either.**
+
 | # | What will be true | How we check it | Who | State |
 | --- | --- | --- | --- | --- |
+| F0a | A talk opens every time, also the second time, and right after the last one | Eight talks one after another with the real model on a Mac (`ci/talk.txt`), with the app away for 3 and for 25 seconds in between. What an iPhone does with its memory only the iPhone can show: `Openings` keeps every opening and the memory left, and goes along with "Send these talks" | Claude | the fix is in, the run is going |
+| F0b | Words are read as Nepali speakers say them, not the Hindi way: अब is aba | `tools/talk/heard.py`, part of `node tools/check.mjs`. The list comes from Google's Nepali word list (`tools/talk/said.py`, CC BY 4.0) | Claude | done 27 December. The scenes' recorded lines have to be made again with the new voice |
+| F0c | The voices sound like people from Nepal | The owner's ear, on a blind set of clips | Claude makes it, the owner picks | the clips are made |
 | F1 | The app opens into free talk. First opening: who the two are to you, then the model is fetched (clear size, goes on when the app is closed, picks up where it stopped), then the first talk starts by itself. After that the first page is the people, and a tap is a talk. While it downloads there's a warm-up with set lines that says plainly it isn't the talk. The scenes move to "Practise set lines" under You | A fresh install is played through on three iPhone sizes, pictures looked at. The app is killed in the middle of the download and goes on. Nothing on the way to a talk looks like a talk and isn't one | Claude, reviewed by Amuse (023) | not started |
 | F2 | No opener or filler is worn out. "ए" only where someone really is surprised or has just understood | `tools/talk/fillers.py` over whole talks: "ए" at most once in a talk of ten replies, no opener in more than two of ten, no closing word (नि, है, त) in more than four of ten. In the scenes no bare "ए।" as an answer | Claude | not started |
 | F3 | They sound like family. Aama and Buwa each | **9 of 10 replies natural, and 9 of 10 fit**, judged by Amuse without knowing how they were made, on at least 60 replies in whole talks about topics in no example of ours. Each sealed set of learner lines is used once. It stands at 15 and 28 of 33 | Claude makes it, Amuse writes the sealed talks (021) and judges | 15 of 33 |
@@ -215,8 +223,9 @@ The owner chose on 25 December to try a small model on the iPhone, once the firs
 - **Words for things the camera finds** are weak: 283 of 420 with Nepali voices in quiet, and खाट, झोला, थाल and फूल almost never. In the scene with the child that means "that's on me", and it goes on.
 - Loud rooms: in a quiet room no wrong line was accepted in 544 tries, with loud talk nearby 72 were. Try the iPhone's
   voice processing before trusting it.
-- Apple's Nepali voice on a real iPhone. On 25 December a simulator with Xcode 27.1 gave apps no Nepali voice, dictation, translation or
-  Apple Intelligence (`ci/probe.swift`, workflow Nepali support), so the app keeps its own recordings.
+- Apple's Nepali voice on a real iPhone. On 25 December a simulator with Xcode 27.1 gave apps no Nepali voice, dictation or translation, so the app keeps its own.
+- Apple's model: on 27 December GitHub's Macs (macOS 26 and 27) answered "device not eligible", and its languages hold neither Nepali nor Hindi (`tools/mac`). On a Mac with macOS 27 the command `fm` asks it, once the
+  owner of the Mac has accepted its licence.
 - The dinner moves from तपाईं to तिमी as she warms to you. Ask a native speaker whether a partner's mother would, and a friend's,
   and whether a mother would say `HOME`'s lines to her own grown child.
 - The family words, their spelling and their voices, and whether a visitor should use the family's own word at all.

@@ -1,8 +1,9 @@
 name: Apple's model on a runner
+# The test of tools/mac on GitHub's Macs. They can't run Apple's model, so this shows that it builds, stops with a clear line, and (pretending) goes all the way through.
 on:
   workflow_dispatch:
   push:
-    paths: [ci/probe.swift, .github/workflows/probe.yml]
+    paths: [tools/mac/**, .github/workflows/probe.yml]
 permissions:
   contents: read
 jobs:
@@ -16,6 +17,6 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: |
-          sw_vers; xcodebuild -version; sysctl -n machdep.cpu.brand_string hw.memsize kern.hv_vmm_present
-          ls -l /usr/bin/fm 2>/dev/null && { fm --help | head -30; fm respond "Say hello in one short sentence." || true; }
-          xcrun swiftc -parse-as-library ci/probe.swift -o probe && ./probe
+          sw_vers; xcodebuild -version
+          R=0; bash tools/mac/run.sh || R=$?; test $R = 3
+          bash tools/mac/run.sh pretend && plutil -p tools/mac/results.json | head -40
