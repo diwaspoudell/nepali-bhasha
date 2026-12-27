@@ -90,7 +90,8 @@ public struct Record: Codable, Sendable, Equatable {
         while let o = home.owed.first {
             var h = home; let told = h.keep(o.who, try await mind.write(h.rememberRequest(o.who, o.turns, rules), seed: 3), o.at, rules, calendar)
             if h.hush(o.who, o.turns, o.at, rules, calendar) { h.paid(); home = h; continue } // what they asked to keep quiet stays with this person
-            if !told.isEmpty { h.pass(o.who, told, try await mind.write(Household.passRequest(o.who, told, rules), seed: 3), o.at, calendar) }
+            let free = h.openToAll(o.who, told, rules)
+            if !free.isEmpty { h.pass(o.who, free, try await mind.write(Household.passRequest(o.who, free, rules), seed: 3), o.at, calendar) }
             h.paid(); home = h
         }
         return home

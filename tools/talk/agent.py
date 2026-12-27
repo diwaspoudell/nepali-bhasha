@@ -75,12 +75,20 @@ def recall(home, who, now, talk):
 HUSH = re.compile(r"नभन(?!े)|नसुना|थाहा नदि|थाहा नहोस्|भन्नु ?(हुन्न|हुँदैन|भएन)|भन्नुहुन्न|गोप्य|सेक्रेट|don.?t (tell|let)|do not tell|\bsecret|between (us|you and me)|to yourself|mustn.?t know", re.I)
 
 
+ASKED = "asked you to tell nobody: "
+
+
+def open_to_all(kept, told):
+    """What may be mentioned at home: nothing that shares a word with what they asked to keep quiet, on this day or an earlier one."""
+    quiet = [two.bag(k["en"][len(ASKED):]) - two.DULL for k in kept if k["en"].startswith(ASKED)]; return [t for t in told if not any(q & two.bag(t["en"]) for q in quiet)]
+
+
 def hushed(talk):
     """What they asked to keep quiet. No model is trusted with it: from such a talk nothing is passed on at home."""
     mine = [i for i, m in enumerate(talk) if m["role"] == "user"]
     for n, i in enumerate(mine):
         after = talk[i + 1].get("means") or "" if i + 1 < len(talk) else ""
-        if HUSH.search(talk[i]["content"]) or HUSH.search(after): b = talk[mine[n - 1] + 1].get("means") if n else ""; return "asked you to tell nobody: " + (b or after or "what you talked about")
+        if HUSH.search(talk[i]["content"]) or HUSH.search(after): b = talk[mine[n - 1] + 1].get("means") if n else ""; return ASKED + (b or after or "what you talked about")
     return ""
 
 
@@ -101,7 +109,7 @@ def remember(home, who, talk, now, port=0):
     new = new[:5]
     if quiet: new.append({"by": "them", "en": quiet, "day": now.date().isoformat()})
     me["kept"] = (me["kept"] + new)[-KEEP:]; me["talks"] += 1
-    theirs = [k for k in new if k["by"] == "them"]
+    theirs = open_to_all(me["kept"], [k for k in new if k["by"] == "them"])
     if theirs and not quiet:
         r = free.ask([{"role": "system", "content": PASS.format(me=NAME[who], them="someone younger in the family", other=NAME[ALSO[who]])}, {"role": "user", "content": "\n".join(f"{i + 1}. {k['en']}" for i, k in enumerate(theirs))}], port, temperature=0, max_tokens=12)
         for i in {int(x) for x in re.findall(r"\d", r["text"])}:

@@ -102,6 +102,12 @@ public struct Household: Codable, Sendable, Equatable {
         m.kept = Array((m.kept + new).suffix(Self.most)); m.talks += 1; members[who] = m
         return new.filter(\.byLearner).map(\.english)
     }
+    static let asked = "asked you to tell nobody: "
+    /// What may be mentioned at home: nothing that shares a word with what they asked to keep quiet, on this day or an earlier one.
+    func openToAll(_ who: String, _ told: [String], _ r: TalkRules) -> [String] {
+        let quiet: [Set<String>] = (members[who]?.kept ?? []).filter { $0.english.hasPrefix(Self.asked) }.map { r.meaning(String($0.english.dropFirst(Self.asked.count))) }
+        return told.filter { t in let words = TalkRules.bag(t); return !quiet.contains { !$0.isDisjoint(with: words) } }
+    }
     /// They asked to tell nobody. No model is trusted with that: it's kept as such, and from this talk nothing is passed on at home.
     mutating func hush(_ who: String, _ talk: [TalkTurn], _ now: Date, _ r: TalkRules, _ c: Calendar) -> Bool {
         var before = ""
@@ -109,7 +115,7 @@ public struct Household: Codable, Sendable, Equatable {
             let means: String = i + 1 < talk.count ? talk[i + 1].means ?? "" : ""
             guard r.isHush(t.text) || r.isHush(means) else { before = means; continue }
             let what = [before, means].first { !$0.isEmpty } ?? "what you talked about"
-            members[who, default: Member()].kept.append(Kept(byLearner: true, english: "asked you to tell nobody: " + what, day: Self.key(now, c))); return true
+            members[who, default: Member()].kept.append(Kept(byLearner: true, english: Self.asked + what, day: Self.key(now, c))); return true
         }
         return false
     }
