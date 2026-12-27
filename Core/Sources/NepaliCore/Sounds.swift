@@ -70,6 +70,7 @@ public enum Sounds {
         return isOver(i + 1) || after.contains(t[i + 1]) || (maybe.contains(t[i + 1]) && isOver(i + 2))
     }
 
+    /// A word in the signs the voices were trained with (espeak's for Nepali): ी is i at the end of a word, iː where the weight is and ɪː elsewhere, a vowel through the nose is never long, r before a consonant is rr.
     static func word(_ text: String, order: Bool = false) -> String {
         let s = shape(text, order: order), n = s.count
         let v = s.indices.filter { s[$0].vowel != nil }; if v.isEmpty { return s.map(\.onset).joined() }
@@ -77,10 +78,12 @@ public enum Sounds {
         let main = isHeavy(v[0]) || v.count < 2 || !isHeavy(v[1]) || (v[1] == v.last! && !s[v[1]].vowel!.unicodeScalars.contains("ː")) ? v[0] : v[1]
         var r = ""
         for (i, p) in s.enumerated() {
-            var x = p.vowel ?? ""; if i == main, x == "ə" { x = "ʌ" }
+            var x = p.vowel ?? ""
+            switch x { case "ə": if i == main { x = "ʌ" }; case "iː": if i != main { x = i == n - 1 ? "i" : "ɪː" }; case "uː": if i != main { x = "ʊ" }; case "ʊ": x = "u"; default: break }
             let next = i + 1 < n ? s[i + 1].onset.unicodeScalars.first : nil, isThin = p.nose == "~" || (p.nose == "N" && p.onset.isEmpty && !x.isEmpty && i > 0)
-            if p.nose == "N", !isThin { x += next.map { "pbm".unicodeScalars.contains($0) } == true ? "m" : next.map { "kɡshjɾlw".unicodeScalars.contains($0) } == true ? "ŋ" : "n" } else if isThin, let f = x.unicodeScalars.first { var u = String.UnicodeScalarView(); u.append(f); u.append("\u{303}"); u.append(contentsOf: x.unicodeScalars.dropFirst()); x = String(u) }
-            r += p.onset + (i == main ? "ˈ" : "") + x
+            if p.nose == "N", !isThin { x += next.map { "pbm".unicodeScalars.contains($0) } == true ? "m" : next.map { "kɡshjɾlw".unicodeScalars.contains($0) } == true ? "ŋ" : "n" } else if isThin, let f = x.unicodeScalars.first { var u = String.UnicodeScalarView(); u.append(f); u.append("\u{303}"); x = String(u) }
+            let onset = p.onset == "ɾ" && p.vowel == nil && next != nil && next != "j" ? "rr" : p.onset
+            r += onset + (i == main ? "ˈ" : "") + x
         }
         return r
     }

@@ -75,17 +75,19 @@ def isorder(ts, i):
 
 
 def word(w, order=False):
+    """A word in the voice's own signs. They're the ones the voices were trained with (espeak's for Nepali): ी is i at the end of a word, iː where the weight is and ɪː elsewhere, a vowel through the nose is never long, r before a consonant is rr."""
     s = shape(w, order); n = len(s); v = [i for i in range(n) if s[i][1]]
     if not v: return "".join(x[0] for x in s)
     heavy = lambda i: "ː" in s[i][1] or len(s[i][1]) > 1 or s[i][2] or (i + 1 < n and s[i + 1][1] is None)
     main = v[0] if heavy(v[0]) or len(v) < 2 or not heavy(v[1]) or v[1] == v[-1] and "ː" not in s[v[1]][1] else v[1]
     r = ""
     for i, (o, x, nas) in enumerate(s):
-        if i == main: r += "" if o else ""; x = "ʌ" if x == "ə" else x
+        x = {"ə": "ʌ" if i == main else "ə", "iː": "iː" if i == main else "i" if i == n - 1 else "ɪː", "uː": "uː" if i == main else "ʊ", "ʊ": "u"}.get(x, x)
         nxt = s[i + 1][0] if i + 1 < n else ""
+        if o == "ɾ" and x is None and nxt not in ("", "j"): o = "rr"
         if nas == "N" and o == "" and x and i: nas = "~"
         if nas == "N": x = (x or "") + ("m" if nxt[:1] in ("p", "b", "m") else "ŋ" if nxt[:1] in ("k", "ɡ", "s", "h", "j", "ɾ", "l", "w") else "n")
-        elif nas == "~" and x: x = x[0] + "\u0303" + x[1:]
+        elif nas == "~" and x: x = x[0] + "\u0303"
         r += o + ("ˈ" if i == main else "") + (x or "")
     return r
 

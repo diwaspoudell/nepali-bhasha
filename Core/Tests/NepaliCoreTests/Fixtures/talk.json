@@ -2,7 +2,7 @@
  "sounds": [
   [
    "आइपुग्यौ? ल भित्र आऊ, जुत्ता उता राख।",
-   "ˈaːɪpʊɡjɔː? lˈʌ bʰˈɪtɾə ˈaːuː, ɟˈʊttaː ʊtˈaː ɾˈaːkʰə.",
+   "ˈaːɪpuɡjɔː? lˈʌ bʰˈɪtɾə ˈaːʊ, ɟˈuttaː utˈaː ɾˈaːkʰə.",
    "āipugyau? la bhitra āū, juttā utā rākha"
   ],
   [
@@ -17,42 +17,42 @@
   ],
   [
    "राम्ररी जानु है।",
-   "ɾˈaːmɾəɾiː ɟˈaːnʊ hˈɛː.",
+   "ɾˈaːmɾəɾi ɟˈaːnu hˈɛː.",
    "rāmrarī jānu hai"
   ],
   [
    "आऊ, एकछिन यता बस।",
-   "ˈaːuː, ˈeːkcʰɪn jətˈaː bˈʌsə.",
+   "ˈaːʊ, ˈeːkcʰɪn jətˈaː bˈʌsə.",
    "āū, ekchhin yatā basa"
   ],
   [
    "केही होइन, यत्तिकै बसिरहेको।",
-   "kˈeːhiː hˈoːɪnə, jˈʌttɪkɛː bˈʌsɪɾəheːkoː.",
+   "kˈeːhi hˈoːɪnə, jˈʌttɪkɛː bˈʌsɪɾəheːkoː.",
    "kehī hoina, yattikai basiraheko"
   ],
   [
    "साग केलाउँदै थिएँ।",
-   "sˈaːɡ kˈeːlaːʊ̃dɛː tʰɪˈẽː.",
+   "sˈaːɡ kˈeːlaːũdɛː tʰɪˈẽ.",
    "sāg kelāũdai thiẽ"
   ],
   [
    "घर बढारेँ, अनि बिरुवामा पानी हालेँ।",
-   "ɡʰˈʌɾ bəɖʰˈaːɾẽː, ˈʌnɪ bˈɪɾʊwaːmaː pˈaːniː hˈaːlẽː.",
+   "ɡʰˈʌɾ bəɖʰˈaːɾẽ, ˈʌnɪ bˈɪɾuwaːmaː pˈaːni hˈaːlẽ.",
    "ghar baḍhārẽ, ani biruwāmā pānī hālẽ"
   ],
   [
    "अलिअलि काम गरेँ, अनि एकछिन सुतेँ।",
-   "ˈʌlɪəlɪ kˈaːm ɡəɾˈẽː, ˈʌnɪ ˈeːkcʰɪn sʊtˈẽː.",
+   "ˈʌlɪəlɪ kˈaːm ɡəɾˈẽ, ˈʌnɪ ˈeːkcʰɪn sutˈẽ.",
    "aliali kām garẽ, ani ekchhin sutẽ"
   ],
   [
    "समाचार हेर्दै थिएँ। खासै केही छैन।",
-   "səmˈaːcaːɾ hˈeːɾdɛː tʰɪˈẽː. kʰˈaːsɛː kˈeːhiː cʰˈɛːnə.",
+   "səmˈaːcaːɾ hˈeːrrdɛː tʰɪˈẽ. kʰˈaːsɛː kˈeːhi cʰˈɛːnə.",
    "samāchār herdai thiẽ. khāsai kehī chhaina"
   ],
   [
    "पुरानो किताब पढ्दै छु।",
-   "pʊɾˈaːnoː kɪtˈaːb pˈʌɖʰdɛː cʰˈʊ.",
+   "puɾˈaːnoː kɪtˈaːb pˈʌɖʰdɛː cʰˈu.",
    "purāno kitāb paḍhdai chhu"
   ],
   [
@@ -62,7 +62,7 @@
   ],
   [
    "किन मन दुखाएको?",
-   "kˈɪnə mˈʌn dʊkʰˈaːeːkoː?",
+   "kˈɪnə mˈʌn dukʰˈaːeːkoː?",
    "kina man dukhāeko?"
   ],
   [
@@ -72,12 +72,12 @@
   ],
   [
    "मनमा नलेऊ।",
-   "mˈʌnmaː nəlˈeːuː.",
+   "mˈʌnmaː nəlˈeːʊ.",
    "manmā naleū"
   ],
   [
    "केही छैन, भइहाल्छ नि यस्तो।",
-   "kˈeːhiː cʰˈɛːnə, bʰˈʌɪhaːlcʰə nˈɪ jstˈoː.",
+   "kˈeːhi cʰˈɛːnə, bʰˈʌɪhaːlcʰə nˈɪ jstˈoː.",
    "kehī chhaina, bhaihālchha ni ysto"
   ],
   [
@@ -92,7 +92,7 @@
   ],
   [
    "छोड, टुक्रा म टिप्छु।",
-   "cʰˈoːɖə, ʈˈʊkɾaː mˈʌ ʈˈɪpcʰʊ.",
+   "cʰˈoːɖə, ʈˈukɾaː mˈʌ ʈˈɪpcʰu.",
    "chhoḍa, ṭukrā ma ṭipchhu"
   ],
   [
@@ -117,17 +117,17 @@
   ],
   [
    "हो है, हिजो पनि यही भनेको थिएँ मैले।",
-   "hˈoː hˈɛː, hɪɟˈoː pˈʌnɪ jəhˈiː bʰənˈeːkoː tʰɪˈẽː mˈɛːleː.",
+   "hˈoː hˈɛː, hɪɟˈoː pˈʌnɪ jəhˈiː bʰənˈeːkoː tʰɪˈẽ mˈɛːleː.",
    "ho hai, hijo pani yahī bhaneko thiẽ maile"
   ],
   [
    "उसो भए म गरौँ फोन?",
-   "ʊsˈoː bʰəˈeː mˈʌ ɡəɾˈɔ̃ː pʰˈoːn?",
+   "usˈoː bʰəˈeː mˈʌ ɡəɾˈɔ̃ pʰˈoːn?",
    "uso bhae ma garaũ phon?"
   ],
   [
    "अब त मलाई पनि चिन्ता लाग्यो।",
-   "ˈʌbə tˈʌ məlˈaːiː pˈʌnɪ cˈɪntaː lˈaːɡjoː.",
+   "ˈʌbə tˈʌ məlˈaːi pˈʌnɪ cˈɪntaː lˈaːɡjoː.",
    "aba ta malāī pani chintā lāgyo"
   ],
   [
@@ -137,7 +137,7 @@
   ],
   [
    "तिमीसँग किन रिसाउनु र?",
-   "tɪmˈiːsə̃ɡə kˈɪnə ɾɪsˈaːʊnʊ ɾˈʌ?",
+   "tɪmˈiːsə̃ɡə kˈɪnə ɾɪsˈaːunu ɾˈʌ?",
    "timīsãga kina risāunu ra?"
   ],
   [
@@ -147,7 +147,7 @@
   ],
   [
    "तिमी मिहिनेत गर्छौ, थाहा छ मलाई।",
-   "tɪmˈiː mˈɪhɪneːt ɡˈʌɾcʰɔː, tʰˈaːhaː cʰˈʌ məlˈaːiː.",
+   "tɪmˈiː mˈɪhɪneːt ɡˈʌrrcʰɔː, tʰˈaːhaː cʰˈʌ məlˈaːi.",
    "timī mihinet garchhau, thāhā chha malāī"
   ],
   [
@@ -157,12 +157,12 @@
   ],
   [
    "उसले के भन्यो रे?",
-   "ˈʊsleː kˈeː bʰˈʌnjoː ɾˈeː?",
+   "ˈusleː kˈeː bʰˈʌnjoː ɾˈeː?",
    "usle ke bhanyo re?"
   ],
   [
    "डाक्टरले के भन्नुभयो?",
-   "ɖˈaːkʈəɾleː kˈeː bʰˈʌnnʊbʰəjoː?",
+   "ɖˈaːkʈərrleː kˈeː bʰˈʌnnubʰəjoː?",
    "ḍākṭarle ke bhannubhayo?"
   ],
   [
@@ -172,7 +172,7 @@
   ],
   [
    "एकछिन पल्ट, म चिया ल्याइदिन्छु।",
-   "ˈeːkcʰɪn pˈʌlʈə, mˈʌ cɪjˈaː ljˈaːɪdɪncʰʊ.",
+   "ˈeːkcʰɪn pˈʌlʈə, mˈʌ cɪjˈaː ljˈaːɪdɪncʰu.",
    "ekchhin palṭa, ma chiyā lyāidinchhu"
   ],
   [
@@ -182,32 +182,32 @@
   ],
   [
    "मलाई पनि निद्रा लागेन।",
-   "məlˈaːiː pˈʌnɪ nˈɪdɾaː lˈaːɡeːnə.",
+   "məlˈaːi pˈʌnɪ nˈɪdɾaː lˈaːɡeːnə.",
    "malāī pani nidrā lāgena"
   ],
   [
    "फेरि त्यही कुकुर! सधैँ राति भुक्छ त्यो।",
-   "pʰˈeːɾɪ tjəhˈiː kˈʊkʊɾ! sədʰˈɛ̃ː ɾˈaːtɪ bʰˈʊkcʰə tjˈoː.",
+   "pʰˈeːɾɪ tjəhˈiː kˈukuɾ! sədʰˈɛ̃ ɾˈaːtɪ bʰˈukcʰə tjˈoː.",
    "pheri tyahī kukur! sadhaĩ rāti bhukchha tyo"
   ],
   [
    "छिमेकीलाई भन्नुपर्‍यो।",
-   "cʰɪmˈeːkiːlaːiː bʰˈʌnnʊpəɾjoː.",
+   "cʰɪmˈeːkɪːlaːi bʰˈʌnnupəɾjoː.",
    "chhimekīlāī bhannuparyo"
   ],
   [
    "दिउँसो एकछिन सुत न त।",
-   "dɪˈʊ̃soː ˈeːkcʰɪn sˈʊtə nˈʌ tˈʌ.",
+   "dɪˈũsoː ˈeːkcʰɪn sˈutə nˈʌ tˈʌ.",
    "diũso ekchhin suta na ta"
   ],
   [
    "जाऊ सुत, अबेर भयो।",
-   "ɟˈaːuː sˈʊtə, əbˈeːɾ bʰəjˈoː.",
+   "ɟˈaːʊ sˈutə, əbˈeːɾ bʰəjˈoː.",
    "jāū suta, aber bhayo"
   ],
   [
    "हात धोऊ, म पस्किहाल्छु।",
-   "hˈaːt dʰˈoːuː, mˈʌ pˈʌskɪhaːlcʰʊ.",
+   "hˈaːt dʰˈoːʊ, mˈʌ pˈʌskɪhaːlcʰu.",
    "hāt dhoū, ma paskihālchhu"
   ],
   [
@@ -217,7 +217,7 @@
   ],
   [
    "नुन चर्को भयो कि?",
-   "nˈʊn cˈʌɾkoː bʰəjˈoː kˈɪ?",
+   "nˈun cˈʌrrkoː bʰəjˈoː kˈɪ?",
    "nun charko bhayo ki?"
   ],
   [
@@ -232,17 +232,17 @@
   ],
   [
    "तिम्रो भाग राखिदिन्छु।",
-   "tˈɪmɾoː bʰˈaːɡ ɾˈaːkʰɪdɪncʰʊ.",
+   "tˈɪmɾoː bʰˈaːɡ ɾˈaːkʰɪdɪncʰu.",
    "timro bhāg rākhidinchhu"
   ],
   [
    "चिसो भए तताउनु है।",
-   "cɪsˈoː bʰəˈeː tətˈaːʊnʊ hˈɛː.",
+   "cɪsˈoː bʰəˈeː tətˈaːunu hˈɛː.",
    "chiso bhae tatāunu hai"
   ],
   [
    "सेलाउन नपाई खाऊ।",
-   "sˈeːlaːʊnə nəpˈaːiː kʰˈaːuː.",
+   "sˈeːlaːunə nəpˈaːi kʰˈaːʊ.",
    "selāuna napāī khāū"
   ],
   [
@@ -257,77 +257,77 @@
   ],
   [
    "एक गिलास पानी ल्याइदेऊ न।",
-   "ˈeːk ɡɪlˈaːs pˈaːniː ljˈaːɪdeːuː nˈʌ.",
+   "ˈeːk ɡɪlˈaːs pˈaːni ljˈaːɪdeːʊ nˈʌ.",
    "ek gilās pānī lyāideū na"
   ],
   [
    "मासु नै नखाने? सक्छौ र?",
-   "mˈaːsʊ nˈɛː nəkʰˈaːneː? sˈʌkcʰɔː ɾˈʌ?",
+   "mˈaːsu nˈɛː nəkʰˈaːneː? sˈʌkcʰɔː ɾˈʌ?",
    "māsu nai nakhāne? sakchhau ra?"
   ],
   [
    "हुन्छ, तिमीलाई म तरकारी बनाइदिउँला।",
-   "hˈʊncʰə, tɪmˈiːlaːiː mˈʌ tˈʌɾkaːɾiː bənˈaːɪdɪʊ̃laː.",
+   "hˈuncʰə, tɪmˈiːlaːi mˈʌ tˈʌrrkaːɾi bənˈaːɪdɪũlaː.",
    "hunchha, timīlāī ma tarkārī banāidiũlā"
   ],
   [
    "त्यसो भए दाल र साग चाहिँ राम्ररी खानुपर्छ।",
-   "tjəsˈoː bʰəˈeː dˈaːl ɾˈʌ sˈaːɡ cˈaːhɪ̃ ɾˈaːmɾəɾiː kʰˈaːnʊpəɾcʰə.",
+   "tjəsˈoː bʰəˈeː dˈaːl ɾˈʌ sˈaːɡ cˈaːhɪ̃ ɾˈaːmɾəɾi kʰˈaːnupərrcʰə.",
    "tyaso bhae dāl ra sāg chāhĩ rāmrarī khānuparchha"
   ],
   [
    "कहिलेदेखि? मेरो कुखुराको मासु त खुब मन पर्थ्यो त!",
-   "kˈʌhɪleːdeːkʰɪ? mˈeːɾoː kˈʊkʰʊɾaːkoː mˈaːsʊ tˈʌ kʰˈʊb mˈʌn pˈʌɾtʰjoː tˈʌ!",
+   "kˈʌhɪleːdeːkʰɪ? mˈeːɾoː kˈukʰuɾaːkoː mˈaːsu tˈʌ kʰˈub mˈʌn pˈʌrrtʰjoː tˈʌ!",
    "kahiledekhi? mero kukhurāko māsu ta khub man parthyo ta!"
   ],
   [
    "डाक्टरले भनेपछि त मान्नैपर्‍यो।",
-   "ɖˈaːkʈəɾleː bʰənˈeːpəcʰɪ tˈʌ mˈaːnnɛːpəɾjoː.",
+   "ɖˈaːkʈərrleː bʰənˈeːpəcʰɪ tˈʌ mˈaːnnɛːpəɾjoː.",
    "ḍākṭarle bhanepachhi ta mānnaiparyo"
   ],
   [
    "सिकाउँछु नि, सजिलो छ।",
-   "sɪkˈaːʊ̃cʰʊ nˈɪ, sˈʌɟɪloː cʰˈʌ.",
+   "sɪkˈaːũcʰu nˈɪ, sˈʌɟɪloː cʰˈʌ.",
    "sikāũchhu ni, sajilo chha"
   ],
   [
    "भोलि बिहान भान्सामा आउनु है।",
-   "bʰˈoːlɪ bɪhˈaːnə bʰˈaːnsaːmaː ˈaːʊnʊ hˈɛː.",
+   "bʰˈoːlɪ bɪhˈaːnə bʰˈaːnsaːmaː ˈaːunu hˈɛː.",
    "bholi bihāna bhānsāmā āunu hai"
   ],
   [
    "पहिले तेल तताऊ, अनि मेथी हाल।",
-   "pˈʌhɪleː tˈeːl tətˈaːuː, ˈʌnɪ mˈeːtʰiː hˈaːlə.",
+   "pˈʌhɪleː tˈeːl tətˈaːʊ, ˈʌnɪ mˈeːtʰi hˈaːlə.",
    "pahile tel tatāū, ani methī hāla"
   ],
   [
    "खुर्सानी, नुन, बेसार, अनि तोरीको तेल चाहिन्छ।",
-   "kʰˈʊɾsaːniː, nˈʊn, bˈeːsaːɾ, ˈʌnɪ tˈoːɾiːkoː tˈeːl cˈaːhɪncʰə.",
+   "kʰˈurrsaːni, nˈun, bˈeːsaːɾ, ˈʌnɪ tˈoːɾɪːkoː tˈeːl cˈaːhɪncʰə.",
    "khursānī, nun, besār, ani torīko tel chāhinchha"
   ],
   [
    "केही दिन घाममा राख्नुपर्छ।",
-   "kˈeːhiː dˈɪn ɡʰˈaːmmaː ɾˈaːkʰnʊpəɾcʰə.",
+   "kˈeːhi dˈɪn ɡʰˈaːmmaː ɾˈaːkʰnupərrcʰə.",
    "kehī din ghāmmā rākhnuparchha"
   ],
   [
    "आधा चम्चा भए पुग्छ।",
-   "ˈaːdʰaː cˈʌmcaː bʰəˈeː pˈʊɡcʰə.",
+   "ˈaːdʰaː cˈʌmcaː bʰəˈeː pˈuɡcʰə.",
    "ādhā chamchā bhae pugchha"
   ],
   [
    "चामल राति नै भिजाऊ।",
-   "cˈaːməl ɾˈaːtɪ nˈɛː bʰɪɟˈaːuː.",
+   "cˈaːməl ɾˈaːtɪ nˈɛː bʰɪɟˈaːʊ.",
    "chāmal rāti nai bhijāū"
   ],
   [
    "पिठो मसिनो बनाऊ, धेरै पातलो चाहिँ होइन।",
-   "pɪʈʰˈoː mˈʌsɪnoː bənˈaːuː, dʰˈeːɾɛː pˈaːtəloː cˈaːhɪ̃ hˈoːɪnə.",
+   "pɪʈʰˈoː mˈʌsɪnoː bənˈaːʊ, dʰˈeːɾɛː pˈaːtəloː cˈaːhɪ̃ hˈoːɪnə.",
    "piṭho masino banāū, dherai pātalo chāhĩ hoina"
   ],
   [
    "मन्द आगोमा पकाऊ।",
-   "mˈʌndə ˈaːɡoːmaː pəkˈaːuː.",
+   "mˈʌndə ˈaːɡoːmaː pəkˈaːʊ.",
    "manda āgomā pakāū"
   ],
   [
@@ -337,42 +337,42 @@
   ],
   [
    "पाकेको छैन अझै, एकछिन पर्ख।",
-   "pˈaːkeːkoː cʰˈɛːnə əɟʰˈɛː, ˈeːkcʰɪn pˈʌɾkʰə.",
+   "pˈaːkeːkoː cʰˈɛːnə əɟʰˈɛː, ˈeːkcʰɪn pˈʌrrkʰə.",
    "pākeko chhaina ajhai, ekchhin parkha"
   ],
   [
    "बुवा छिमेकीकहाँ जानुभएको छ।",
-   "bʊbˈaː cʰɪmˈeːkiːkəhãː ɟˈaːnʊbʰəeːkoː cʰˈʌ.",
+   "bubˈaː cʰɪmˈeːkɪːkəhã ɟˈaːnubʰəeːkoː cʰˈʌ.",
    "bubā chhimekīkahā̃ jānubhaeko chha"
   ],
   [
    "आइहाल्नुहुन्छ अब।",
-   "ˈaːɪhaːlnʊhʊncʰə ˈʌbə.",
+   "ˈaːɪhaːlnuhuncʰə ˈʌbə.",
    "āihālnuhunchha aba"
   ],
   [
    "कतै गफ गर्दै बस्नुभयो होला।",
-   "kətˈɛː ɡˈʌpʰ ɡˈʌɾdɛː bˈʌsnʊbʰəjoː hˈoːlaː.",
+   "kətˈɛː ɡˈʌpʰ ɡˈʌrrdɛː bˈʌsnubʰəjoː hˈoːlaː.",
    "katai gaph gardai basnubhayo holā"
   ],
   [
    "बुवालाई सोध न, उहाँलाई थाहा छ।",
-   "bʊbˈaːlaːiː sˈoːdʰə nˈʌ, ʊhˈãːlaːiː tʰˈaːhaː cʰˈʌ.",
+   "bubˈaːlaːi sˈoːdʰə nˈʌ, uhˈãlaːi tʰˈaːhaː cʰˈʌ.",
    "bubālāī sodha na, uhā̃lāī thāhā chha"
   ],
   [
    "बुवालाई चाहिँ नभन्नु है।",
-   "bʊbˈaːlaːiː cˈaːhɪ̃ nəbʰˈʌnnʊ hˈɛː.",
+   "bubˈaːlaːi cˈaːhɪ̃ nəbʰˈʌnnu hˈɛː.",
    "bubālāī chāhĩ nabhannu hai"
   ],
   [
    "घुँडा? दुख्छ बेलाबेलामा।",
-   "ɡʰˈʊ̃ɖaː? dˈʊkʰcʰə bˈeːlaːbeːlaːmaː.",
+   "ɡʰˈũɖaː? dˈukʰcʰə bˈeːlaːbeːlaːmaː.",
    "ghũḍā? dukhchha belābelāmā"
   ],
   [
    "सिँढी चढ्दा दुख्छ।",
-   "sˈɪ̃ɖʰiː cˈʌɖʰdaː dˈʊkʰcʰə.",
+   "sˈɪ̃ɖʰi cˈʌɖʰdaː dˈukʰcʰə.",
    "sĩḍhī chaḍhdā dukhchha"
   ],
   [
@@ -382,17 +382,17 @@
   ],
   [
    "म ठिकै छु, मेरो चिन्ता नगर।",
-   "mˈʌ ʈʰɪkˈɛː cʰˈʊ, mˈeːɾoː cˈɪntaː nˈʌɡəɾə.",
+   "mˈʌ ʈʰɪkˈɛː cʰˈu, mˈeːɾoː cˈɪntaː nˈʌɡəɾə.",
    "ma ṭhikai chhu, mero chintā nagara"
   ],
   [
    "ज्वरो छ त! जाऊ पल्ट।",
-   "ɟwəɾˈoː cʰˈʌ tˈʌ! ɟˈaːuː pˈʌlʈə.",
+   "ɟwəɾˈoː cʰˈʌ tˈʌ! ɟˈaːʊ pˈʌlʈə.",
    "jwaro chha ta! jāū palṭa"
   ],
   [
    "तातोपानी खाऊ।",
-   "tˈaːtoːpaːniː kʰˈaːuː.",
+   "tˈaːtoːpaːni kʰˈaːʊ.",
    "tātopānī khāū"
   ],
   [
@@ -402,7 +402,7 @@
   ],
   [
    "डाक्टरलाई देखाउनुपर्छ।",
-   "ɖˈaːkʈəɾlaːiː dˈeːkʰaːʊnʊpəɾcʰə.",
+   "ɖˈaːkʈərrlaːi dˈeːkʰaːunupərrcʰə.",
    "ḍākṭarlāī dekhāunuparchha"
   ],
   [
@@ -412,27 +412,27 @@
   ],
   [
    "एकपटक भेटेर आऊ। फलफूल लिएर जाऊ।",
-   "ˈeːkpəʈək bʰˈeːʈeːɾə ˈaːuː. pʰˈʌlpʰuːl lɪˈeːɾə ɟˈaːuː.",
+   "ˈeːkpəʈək bʰˈeːʈeːɾə ˈaːʊ. pʰˈʌlpʰʊl lɪˈeːɾə ɟˈaːʊ.",
    "ekpaṭak bheṭera āū. phalphūl liera jāū"
   ],
   [
    "मैले सोधेको छु भनिदेऊ।",
-   "mˈɛːleː sˈoːdʰeːkoː cʰˈʊ bʰˈʌnɪdeːuː.",
+   "mˈɛːleː sˈoːdʰeːkoː cʰˈu bʰˈʌnɪdeːʊ.",
    "maile sodheko chhu bhanideū"
   ],
   [
    "फेरि पानी पर्‍यो! लुगा उठाऊ।",
-   "pʰˈeːɾɪ pˈaːniː pˈʌɾjoː! lʊɡˈaː ʊʈʰˈaːuː.",
+   "pʰˈeːɾɪ pˈaːni pˈʌɾjoː! luɡˈaː uʈʰˈaːʊ.",
    "pheri pānī paryo! lugā uṭhāū"
   ],
   [
    "छाता लिएर जाऊ।",
-   "cʰˈaːtaː lɪˈeːɾə ɟˈaːuː.",
+   "cʰˈaːtaː lɪˈeːɾə ɟˈaːʊ.",
    "chhātā liera jāū"
   ],
   [
    "कस्तो जाडो, स्विटर लगाऊ।",
-   "kˈʌstoː ɟˈaːɖoː, swˈɪʈəɾ ləɡˈaːuː.",
+   "kˈʌstoː ɟˈaːɖoː, swˈɪʈəɾ ləɡˈaːʊ.",
    "kasto jāḍo, swiṭar lagāū"
   ],
   [
@@ -467,27 +467,27 @@
   ],
   [
    "बधाई छ! अब मिठाई खुवाऊ।",
-   "bədʰˈaːiː cʰˈʌ! ˈʌbə mɪʈʰˈaːiː kʰʊwˈaːuː.",
+   "bədʰˈaːi cʰˈʌ! ˈʌbə mɪʈʰˈaːi kʰuwˈaːʊ.",
    "badhāī chha! aba miṭhāī khuwāū"
   ],
   [
    "मलाई त त्यस्तो केही थाहा हुँदैन।",
-   "məlˈaːiː tˈʌ tjˈʌstoː kˈeːhiː tʰˈaːhaː hˈʊ̃dɛːnə.",
+   "məlˈaːi tˈʌ tjˈʌstoː kˈeːhi tʰˈaːhaː hˈũdɛːnə.",
    "malāī ta tyasto kehī thāhā hũdaina"
   ],
   [
    "मलाई यी नयाँ कुरा केही आउँदैन।",
-   "məlˈaːiː jˈiː nəjˈãː kʊɾˈaː kˈeːhiː ˈaːʊ̃dɛːnə.",
+   "məlˈaːi jˈiː nəjˈã kuɾˈaː kˈeːhi ˈaːũdɛːnə.",
    "malāī yī nayā̃ kurā kehī āũdaina"
   ],
   [
    "मलाई त मन पर्दैन, बुवालाई चाहिँ मन पर्छ।",
-   "məlˈaːiː tˈʌ mˈʌn pˈʌɾdɛːnə, bʊbˈaːlaːiː cˈaːhɪ̃ mˈʌn pˈʌɾcʰə.",
+   "məlˈaːi tˈʌ mˈʌn pˈʌrrdɛːnə, bubˈaːlaːi cˈaːhɪ̃ mˈʌn pˈʌrrcʰə.",
    "malāī ta man pardaina, bubālāī chāhĩ man parchha"
   ],
   [
    "फेरि? अस्ति भर्खर बनाएको होइन?",
-   "pʰˈeːɾɪ? ˈʌstɪ bʰˈʌɾkʰəɾ bənˈaːeːkoː hˈoːɪnə?",
+   "pʰˈeːɾɪ? ˈʌstɪ bʰˈʌrrkʰəɾ bənˈaːeːkoː hˈoːɪnə?",
    "pheri? asti bharkhar banāeko hoina?"
   ],
   [
@@ -497,12 +497,12 @@
   ],
   [
    "पहिले दुई तीन ठाउँमा सोध।",
-   "pˈʌhɪleː dʊˈiː tˈiːn ʈʰˈaːʊ̃maː sˈoːdʰə.",
+   "pˈʌhɪleː duˈiː tˈiːn ʈʰˈaːũmaː sˈoːdʰə.",
    "pahile duī tīn ṭhāũmā sodha"
   ],
   [
    "पहिले पुरानै बनाएर हेर न।",
-   "pˈʌhɪleː pʊɾˈaːnɛː bənˈaːeːɾə hˈeːɾə nˈʌ.",
+   "pˈʌhɪleː puɾˈaːnɛː bənˈaːeːɾə hˈeːɾə nˈʌ.",
    "pahile purānai banāera hera na"
   ],
   [
@@ -512,17 +512,17 @@
   ],
   [
    "मसँग अलिअलि पैसा छ, लैजाऊ।",
-   "məsˈʌ̃ɡə ˈʌlɪəlɪ pˈɛːsaː cʰˈʌ, lˈɛːɟaːuː.",
+   "məsˈʌ̃ɡə ˈʌlɪəlɪ pˈɛːsaː cʰˈʌ, lˈɛːɟaːʊ.",
    "masãga aliali paisā chha, laijāū"
   ],
   [
    "अचेलका केटाकेटी जहिले पनि फोनमै।",
-   "əcˈeːlkaː kˈeːʈaːkeːʈiː ɟˈʌhɪleː pˈʌnɪ pʰˈoːnmɛː.",
+   "əcˈeːlkaː kˈeːʈaːkeːʈi ɟˈʌhɪleː pˈʌnɪ pʰˈoːnmɛː.",
    "achelkā keṭākeṭī jahile pani phonmai"
   ],
   [
    "तिमी पनि कम छैनौ नि फोन हेर्न!",
-   "tɪmˈiː pˈʌnɪ kˈʌm cʰˈɛːnɔː nˈɪ pʰˈoːn hˈeːɾnə!",
+   "tɪmˈiː pˈʌnɪ kˈʌm cʰˈɛːnɔː nˈɪ pʰˈoːn hˈeːrrnə!",
    "timī pani kam chhainau ni phon herna!"
   ],
   [
@@ -532,17 +532,17 @@
   ],
   [
    "पोखरा? जाऊँ न! कहिले?",
-   "pˈoːkʰəɾaː? ɟˈaːũː nˈʌ! kˈʌhɪleː?",
+   "pˈoːkʰəɾaː? ɟˈaːʊ̃ nˈʌ! kˈʌhɪleː?",
    "pokharā? jāū̃ na! kahile?"
   ],
   [
    "मेरी बहिनी त्यहीँ छे, उसैकहाँ बस्न पाइन्छ।",
-   "mˈeːɾiː bˈʌhɪniː tjəhˈĩː cʰˈeː, ʊsˈɛːkəhãː bˈʌsnə pˈaːɪncʰə.",
+   "mˈeːɾi bˈʌhɪni tjəhˈĩ cʰˈeː, usˈɛːkəhã bˈʌsnə pˈaːɪncʰə.",
    "merī bahinī tyahī̃ chhe, usaikahā̃ basna pāinchha"
   ],
   [
    "हो, ऊ त्यहाँ बसेको धेरै भयो।",
-   "hˈoː, ˈuː tjəhˈãː bəsˈeːkoː dʰˈeːɾɛː bʰəjˈoː.",
+   "hˈoː, ˈuː tjəhˈã bəsˈeːkoː dʰˈeːɾɛː bʰəjˈoː.",
    "ho, ū tyahā̃ baseko dherai bhayo"
   ],
   [
@@ -552,7 +552,7 @@
   ],
   [
    "टिकट अगाडि नै काट्नुपर्छ।",
-   "ʈˈɪkəʈ əɡˈaːɖɪ nˈɛː kˈaːʈnʊpəɾcʰə.",
+   "ʈˈɪkəʈ əɡˈaːɖɪ nˈɛː kˈaːʈnupərrcʰə.",
    "ṭikaṭ agāḍi nai kāṭnuparchha"
   ],
   [
@@ -572,32 +572,32 @@
   ],
   [
    "दस बजे हुन्छ।",
-   "dˈʌs bəɟˈeː hˈʊncʰə.",
+   "dˈʌs bəɟˈeː hˈuncʰə.",
    "das baje hunchha"
   ],
   [
    "दस बजे भनेको होइन? बिर्सिहाल्यौ?",
-   "dˈʌs bəɟˈeː bʰənˈeːkoː hˈoːɪnə? bˈɪɾsɪhaːljɔː?",
+   "dˈʌs bəɟˈeː bʰənˈeːkoː hˈoːɪnə? bˈɪrrsɪhaːljɔː?",
    "das baje bhaneko hoina? birsihālyau?"
   ],
   [
    "म तयार भएर बस्छु।",
-   "mˈʌ təjˈaːɾ bʰəˈeːɾə bˈʌscʰʊ.",
+   "mˈʌ təjˈaːɾ bʰəˈeːɾə bˈʌscʰu.",
    "ma tayār bhaera baschhu"
   ],
   [
    "ढिलो नगर्नु है।",
-   "ɖʰɪlˈoː nəɡˈʌɾnʊ hˈɛː.",
+   "ɖʰɪlˈoː nəɡˈʌrrnu hˈɛː.",
    "ḍhilo nagarnu hai"
   ],
   [
    "ल ल, भोलि नै गरौँ।",
-   "lˈʌ lˈʌ, bʰˈoːlɪ nˈɛː ɡəɾˈɔ̃ː.",
+   "lˈʌ lˈʌ, bʰˈoːlɪ nˈɛː ɡəɾˈɔ̃.",
    "la la, bholi nai garaũ"
   ],
   [
    "मलाई पनि एक दुईटा कुरा किन्नु छ।",
-   "məlˈaːiː pˈʌnɪ ˈeːk dʊˈiːʈaː kʊɾˈaː kˈɪnnʊ cʰˈʌ.",
+   "məlˈaːi pˈʌnɪ ˈeːk duˈiːʈaː kuɾˈaː kˈɪnnu cʰˈʌ.",
    "malāī pani ek duīṭā kurā kinnu chha"
   ],
   [
@@ -607,7 +607,7 @@
   ],
   [
    "जुत्ता किन्यौ? खै हेरौँ!",
-   "ɟˈʊttaː kˈɪnjɔː? kʰˈɛː hˈeːɾɔ̃ː!",
+   "ɟˈuttaː kˈɪnjɔː? kʰˈɛː hˈeːɾɔ̃!",
    "juttā kinyau? khai heraũ!"
   ],
   [
@@ -617,22 +617,22 @@
   ],
   [
    "सुहाएको छ तिमीलाई।",
-   "sʊhˈaːeːkoː cʰˈʌ tɪmˈiːlaːiː.",
+   "suhˈaːeːkoː cʰˈʌ tɪmˈiːlaːi.",
    "suhāeko chha timīlāī"
   ],
   [
    "खुट्टामा ठिक भयो?",
-   "kʰˈʊʈʈaːmaː ʈʰˈɪk bʰəjˈoː?",
+   "kʰˈuʈʈaːmaː ʈʰˈɪk bʰəjˈoː?",
    "khuṭṭāmā ṭhik bhayo?"
   ],
   [
    "कति जना आउँदै छन्?",
-   "kˈʌtɪ ɟənˈaː ˈaːʊ̃dɛː cʰˈʌn?",
+   "kˈʌtɪ ɟənˈaː ˈaːũdɛː cʰˈʌn?",
    "kati janā āũdai chhan?"
   ],
   [
    "खाना खान बोलाऊ न।",
-   "kʰˈaːnaː kʰˈaːnə bˈoːlaːuː nˈʌ.",
+   "kʰˈaːnaː kʰˈaːnə bˈoːlaːʊ nˈʌ.",
    "khānā khāna bolāū na"
   ],
   [
@@ -642,47 +642,47 @@
   ],
   [
    "के लगाउँछौ?",
-   "kˈeː ləɡˈaːʊ̃cʰɔː?",
+   "kˈeː ləɡˈaːũcʰɔː?",
    "ke lagāũchhau?"
   ],
   [
    "जानुपर्छ, नत्र नराम्रो मान्छन्।",
-   "ɟˈaːnʊpəɾcʰə, nˈʌtɾə nəɾˈaːmɾoː mˈaːncʰən.",
+   "ɟˈaːnupərrcʰə, nˈʌtɾə nəɾˈaːmɾoː mˈaːncʰən.",
    "jānuparchha, natra narāmro mānchhan"
   ],
   [
    "हाम्रो बिहे? मुख पनि त्यही दिन देखेको!",
-   "hˈaːmɾoː bɪhˈeː? mˈʊkʰ pˈʌnɪ tjəhˈiː dˈɪnə dˈeːkʰeːkoː!",
+   "hˈaːmɾoː bɪhˈeː? mˈukʰ pˈʌnɪ tjəhˈiː dˈɪnə dˈeːkʰeːkoː!",
    "hāmro bihe? mukh pani tyahī dina dekheko!"
   ],
   [
    "दश वर्षकी थिएँ। आमाले सिकाउनुभएको।",
-   "dˈʌs bˈʌɾsəkiː tʰɪˈẽː. ˈaːmaːleː sɪkˈaːʊnʊbʰəeːkoː.",
+   "dˈʌs bˈʌrrsəki tʰɪˈẽ. ˈaːmaːleː sɪkˈaːunubʰəeːkoː.",
    "das barsakī thiẽ. āmāle sikāunubhaeko"
   ],
   [
    "यहाँ त सबै खेत थियो।",
-   "jəhˈãː tˈʌ səbˈɛː kʰˈeːt tʰɪjˈoː.",
+   "jəhˈã tˈʌ səbˈɛː kʰˈeːt tʰɪjˈoː.",
    "yahā̃ ta sabai khet thiyo"
   ],
   [
    "स्कुल जान दुई घण्टा हिँड्नुपर्थ्यो।",
-   "skˈʊl ɟˈaːnə dʊˈiː ɡʰˈʌnʈaː hˈɪ̃ɖnʊpəɾtʰjoː.",
+   "skˈul ɟˈaːnə duˈiː ɡʰˈʌnʈaː hˈɪ̃ɖnupərrtʰjoː.",
    "skul jāna duī ghanṭā hĩḍnuparthyo"
   ],
   [
    "दुःख थियो, तर रमाइलो थियो।",
-   "dˈʊkʰə tʰɪjˈoː, tˈʌɾə ɾəmˈaːɪloː tʰɪjˈoː.",
+   "dˈukʰə tʰɪjˈoː, tˈʌɾə ɾəmˈaːɪloː tʰɪjˈoː.",
    "dukha thiyo, tara ramāilo thiyo"
   ],
   [
    "कुटेको? एक दुई पटक त होला, ढाँट्दिनँ।",
-   "kʊʈˈeːkoː? ˈeːk dʊˈiː pˈʌʈək tˈʌ hˈoːlaː, ɖʰˈãːʈdɪnə̃.",
+   "kuʈˈeːkoː? ˈeːk duˈiː pˈʌʈək tˈʌ hˈoːlaː, ɖʰˈãʈdɪnə̃.",
    "kuṭeko? ek duī paṭak ta holā, ḍhā̃ṭdinã"
   ],
   [
    "त्यो बेला सबै सरले कुट्थे।",
-   "tjˈoː bˈeːlaː səbˈɛː sˈʌɾleː kˈʊʈtʰeː.",
+   "tjˈoː bˈeːlaː səbˈɛː sˈʌrrleː kˈuʈtʰeː.",
    "tyo belā sabai sarle kuṭthe"
   ],
   [
@@ -692,72 +692,72 @@
   ],
   [
    "पछुतो? छोराछोरीलाई समय दिन सकिनँ, त्यही हो।",
-   "pˈʌcʰʊtoː? cʰˈoːɾaːcʰoːɾiːlaːiː sˈʌməjə dˈɪnə sˈʌkɪnə̃, tjəhˈiː hˈoː.",
+   "pˈʌcʰutoː? cʰˈoːɾaːcʰoːɾɪːlaːi sˈʌməjə dˈɪnə sˈʌkɪnə̃, tjəhˈiː hˈoː.",
    "pachhuto? chhorāchhorīlāī samaya dina sakinã, tyahī ho"
   ],
   [
    "गाह्रो कुरा सोध्यौ। एकछिन सोच्न देऊ।",
-   "ɡˈaːhɾoː kʊɾˈaː sˈoːdʰjɔː. ˈeːkcʰɪn sˈoːcnə dˈeːuː.",
+   "ɡˈaːhɾoː kuɾˈaː sˈoːdʰjɔː. ˈeːkcʰɪn sˈoːcnə dˈeːʊ.",
    "gāhro kurā sodhyau. ekchhin sochna deū"
   ],
   [
    "सरकार? त्यो त बर्सेनि फेरिन्छ।",
-   "sˈʌɾkaːɾ? tjˈoː tˈʌ bˈʌɾseːnɪ pʰˈeːɾɪncʰə.",
+   "sˈʌrrkaːɾ? tjˈoː tˈʌ bˈʌrrseːnɪ pʰˈeːɾɪncʰə.",
    "sarkār? tyo ta barseni pherinchha"
   ],
   [
    "जो आए पनि उस्तै हो।",
-   "ɟˈoː ˈaːeː pˈʌnɪ ˈʊstɛː hˈoː.",
+   "ɟˈoː ˈaːeː pˈʌnɪ ˈustɛː hˈoː.",
    "jo āe pani ustai ho"
   ],
   [
    "नयाँ केही छैन, त्यही राजनीति।",
-   "nəjˈãː kˈeːhiː cʰˈɛːnə, tjəhˈiː ɾˈaːɟniːtɪ.",
+   "nəjˈã kˈeːhi cʰˈɛːnə, tjəhˈiː ɾˈaːɟnɪːtɪ.",
    "nayā̃ kehī chhaina, tyahī rājnīti"
   ],
   [
    "भेटेँ! टाउकोमै रहेछ।",
-   "bʰˈeːʈẽː! ʈˈaːʊkoːmɛː ɾəhˈeːcʰə.",
+   "bʰˈeːʈẽ! ʈˈaːukoːmɛː ɾəhˈeːcʰə.",
    "bheṭẽ! ṭāukomai rahechha"
   ],
   [
    "छैन, भेटेको छैन। खोजिदेऊ न।",
-   "cʰˈɛːnə, bʰˈeːʈeːkoː cʰˈɛːnə. kʰˈoːɟɪdeːuː nˈʌ.",
+   "cʰˈɛːnə, bʰˈeːʈeːkoː cʰˈɛːnə. kʰˈoːɟɪdeːʊ nˈʌ.",
    "chhaina, bheṭeko chhaina. khojideū na"
   ],
   [
    "कहाँ राखेँ मैले?",
-   "kəhˈãː ɾˈaːkʰẽː mˈɛːleː?",
+   "kəhˈã ɾˈaːkʰẽ mˈɛːleː?",
    "kahā̃ rākhẽ maile?"
   ],
   [
    "गाडी? अनि पेट्रोलको पैसा?",
-   "ɡˈaːɖiː? ˈʌnɪ pˈeːʈɾoːlkoː pˈɛːsaː?",
+   "ɡˈaːɖi? ˈʌnɪ pˈeːʈɾoːlkoː pˈɛːsaː?",
    "gāḍī? ani peṭrolko paisā?"
   ],
   [
    "त्यसो भए ठिकै छ। पहिले पुरानै किन न।",
-   "tjəsˈoː bʰəˈeː ʈʰɪkˈɛː cʰˈʌ. pˈʌhɪleː pʊɾˈaːnɛː kˈɪnə nˈʌ.",
+   "tjəsˈoː bʰəˈeː ʈʰɪkˈɛː cʰˈʌ. pˈʌhɪleː puɾˈaːnɛː kˈɪnə nˈʌ.",
    "tyaso bhae ṭhikai chha. pahile purānai kina na"
   ],
   [
    "राम्ररी सोच पहिले।",
-   "ɾˈaːmɾəɾiː sˈoːc pˈʌhɪleː.",
+   "ɾˈaːmɾəɾi sˈoːc pˈʌhɪleː.",
    "rāmrarī soch pahile"
   ],
   [
    "चलाउन आउँछ?",
-   "cəlˈaːʊnə ˈaːʊ̃cʰə?",
+   "cəlˈaːunə ˈaːũcʰə?",
    "chalāuna āũchha?"
   ],
   [
    "चेस? ल्याऊ त बोर्ड!",
-   "cˈeːs? ljˈaːuː tˈʌ bˈoːɾɖ!",
+   "cˈeːs? ljˈaːʊ tˈʌ bˈoːrrɖ!",
    "ches? lyāū ta borḍ!"
   ],
   [
    "फेरि हार्छौ नि।",
-   "pʰˈeːɾɪ hˈaːɾcʰɔː nˈɪ.",
+   "pʰˈeːɾɪ hˈaːrrcʰɔː nˈɪ.",
    "pheri hārchhau ni"
   ],
   [
@@ -767,12 +767,12 @@
   ],
   [
    "बुझेनौ? म सजिलो गरी भन्छु।",
-   "bʊɟʰˈeːnɔː? mˈʌ sˈʌɟɪloː ɡəɾˈiː bʰˈʌncʰʊ.",
+   "buɟʰˈeːnɔː? mˈʌ sˈʌɟɪloː ɡəɾˈiː bʰˈʌncʰu.",
    "bujhenau? ma sajilo garī bhanchhu"
   ],
   [
    "अंग्रेजीमा भन, म बुझ्छु।",
-   "ˈʌŋɡɾeːɟiːmaː bʰˈʌnə, mˈʌ bˈʊɟʰcʰʊ.",
+   "ˈʌŋɡɾeːɟɪːmaː bʰˈʌnə, mˈʌ bˈuɟʰcʰu.",
    "angrejīmā bhana, ma bujhchhu"
   ],
   [
@@ -787,77 +787,77 @@
   ],
   [
    "भोलि भन्छौँ हामी।",
-   "bʰˈoːlɪ bʰˈʌncʰɔ̃ː hˈaːmiː.",
+   "bʰˈoːlɪ bʰˈʌncʰɔ̃ hˈaːmi.",
    "bholi bhanchhaũ hāmī"
   ],
   [
    "यहाँ यसै भन्छन्।",
-   "jəhˈãː jəsˈɛː bʰˈʌncʰən.",
+   "jəhˈã jəsˈɛː bʰˈʌncʰən.",
    "yahā̃ yasai bhanchhan"
   ],
   [
    "भोलि घरमै बस्छौ भनेको?",
-   "bʰˈoːlɪ ɡʰˈʌɾmɛː bˈʌscʰɔː bʰənˈeːkoː?",
+   "bʰˈoːlɪ ɡʰˈʌrrmɛː bˈʌscʰɔː bʰənˈeːkoː?",
    "bholi gharmai baschhau bhaneko?"
   ],
   [
    "राम्रो भयो, सँगै खाऔँला।",
-   "ɾˈaːmɾoː bʰəjˈoː, sˈʌ̃ɡɛː kʰˈaːɔ̃ːlaː.",
+   "ɾˈaːmɾoː bʰəjˈoː, sˈʌ̃ɡɛː kʰˈaːɔ̃laː.",
    "rāmro bhayo, sãgai khāaũlā"
   ],
   [
    "के हाँसेको?",
-   "kˈeː hˈãːseːkoː?",
+   "kˈeː hˈãseːkoː?",
    "ke hā̃seko?"
   ],
   [
    "भयो अब, सुतौँ।",
-   "bʰəjˈoː ˈʌbə, sʊtˈɔ̃ː.",
+   "bʰəjˈoː ˈʌbə, sutˈɔ̃.",
    "bhayo aba, sutaũ"
   ],
   [
    "ल ल, जाऊ।",
-   "lˈʌ lˈʌ, ɟˈaːuː.",
+   "lˈʌ lˈʌ, ɟˈaːʊ.",
    "la la, jāū"
   ],
   [
    "छिटो आऊ, चिया सेलाउँछ।",
-   "cʰɪʈˈoː ˈaːuː, cɪjˈaː sˈeːlaːʊ̃cʰə.",
+   "cʰɪʈˈoː ˈaːʊ, cɪjˈaː sˈeːlaːũcʰə.",
    "chhiṭo āū, chiyā selāũchha"
   ],
   [
    "म एकछिन छततिर जान्छु।",
-   "mˈʌ ˈeːkcʰɪn cʰˈʌttɪɾə ɟˈaːncʰʊ.",
+   "mˈʌ ˈeːkcʰɪn cʰˈʌttɪɾə ɟˈaːncʰu.",
    "ma ekchhin chhattira jānchhu"
   ],
   [
    "गोलभेँडा पाकिसकेछ।",
-   "ɡˈoːlbʰẽːɖaː pˈaːkɪsəkeːcʰə.",
+   "ɡˈoːlbʰẽɖaː pˈaːkɪsəkeːcʰə.",
    "golbhẽḍā pākisakechha"
   ],
   [
    "छतमै फलाएको, आफैँले।",
-   "cʰˈʌtmɛː pʰəlˈaːeːkoː, ˈaːpʰɛ̃ːleː.",
+   "cʰˈʌtmɛː pʰəlˈaːeːkoː, ˈaːpʰɛ̃leː.",
    "chhatmai phalāeko, āphaĩle"
   ],
   [
    "विष सिष केही हालेको छैन।",
-   "bˈɪs sˈɪs kˈeːhiː hˈaːleːkoː cʰˈɛːnə.",
+   "bˈɪs sˈɪs kˈeːhi hˈaːleːkoː cʰˈɛːnə.",
    "bis sis kehī hāleko chhaina"
   ],
   [
    "घरमा फोन गर्‍यौ?",
-   "ɡʰˈʌɾmaː pʰˈoːn ɡˈʌɾjɔː?",
+   "ɡʰˈʌrrmaː pʰˈoːn ɡˈʌɾjɔː?",
    "gharmā phon garyau?"
   ],
   [
    "आमा सन्चै हुनुहुन्छ?",
-   "ˈaːmaː sˈʌncɛː hˈʊnʊhʊncʰə?",
+   "ˈaːmaː sˈʌncɛː hˈunuhuncʰə?",
    "āmā sanchai hunuhunchha?"
   ],
   [
    "मेरो सम्झना सुनाइदिनु है।",
-   "mˈeːɾoː sˈʌmɟʰənaː sʊnˈaːɪdɪnʊ hˈɛː.",
+   "mˈeːɾoː sˈʌmɟʰənaː sunˈaːɪdɪnu hˈɛː.",
    "mero samjhanā sunāidinu hai"
   ],
   [
@@ -872,12 +872,12 @@
   ],
   [
    "पहिले अर्को खोज, अनि मात्रै छोड्नु।",
-   "pˈʌhɪleː ˈʌɾkoː kʰˈoːɟ, ˈʌnɪ mˈaːtɾɛː cʰˈoːɖnʊ.",
+   "pˈʌhɪleː ˈʌrrkoː kʰˈoːɟ, ˈʌnɪ mˈaːtɾɛː cʰˈoːɖnu.",
    "pahile arko khoj, ani mātrai chhoḍnu"
   ],
   [
    "अर्कोपटक राम्रो हुन्छ।",
-   "ˈʌɾkoːpəʈək ɾˈaːmɾoː hˈʊncʰə.",
+   "ˈʌrrkoːpəʈək ɾˈaːmɾoː hˈuncʰə.",
    "arkopaṭak rāmro hunchha"
   ],
   [
@@ -887,12 +887,12 @@
   ],
   [
    "सधैँ त्यही भन्छौ!",
-   "sədʰˈɛ̃ː tjəhˈiː bʰˈʌncʰɔː!",
+   "sədʰˈɛ̃ tjəhˈiː bʰˈʌncʰɔː!",
    "sadhaĩ tyahī bhanchhau!"
   ],
   [
    "हो र? मैले त सुनेकै थिइनँ।",
-   "hˈoː ɾˈʌ? mˈɛːleː tˈʌ sʊnˈeːkɛː tʰˈɪɪnə̃.",
+   "hˈoː ɾˈʌ? mˈɛːleː tˈʌ sunˈeːkɛː tʰˈɪɪnə̃.",
    "ho ra? maile ta sunekai thiinã"
   ],
   [
@@ -902,17 +902,17 @@
   ],
   [
    "एउटा कुरा भनौँ?",
-   "ˈeːʊʈaː kʊɾˈaː bʰənˈɔ̃ː?",
+   "ˈeːuʈaː kuɾˈaː bʰənˈɔ̃?",
    "euṭā kurā bhanaũ?"
   ],
   [
    "हेरौँ न।",
-   "hˈeːɾɔ̃ː nˈʌ.",
+   "hˈeːɾɔ̃ nˈʌ.",
    "heraũ na"
   ],
   [
    "तिम्रो खुसी।",
-   "tˈɪmɾoː kʰʊsˈiː.",
+   "tˈɪmɾoː kʰusˈiː.",
    "timro khusī"
   ],
   [
@@ -922,12 +922,12 @@
   ],
   [
    "मलाई पनि त्यस्तै लाग्छ।",
-   "məlˈaːiː pˈʌnɪ tjˈʌstɛː lˈaːɡcʰə.",
+   "məlˈaːi pˈʌnɪ tjˈʌstɛː lˈaːɡcʰə.",
    "malāī pani tyastai lāgchha"
   ],
   [
    "मलाई त त्यस्तो लाग्दैन।",
-   "məlˈaːiː tˈʌ tjˈʌstoː lˈaːɡdɛːnə.",
+   "məlˈaːi tˈʌ tjˈʌstoː lˈaːɡdɛːnə.",
    "malāī ta tyasto lāgdaina"
   ],
   [
@@ -937,22 +937,22 @@
   ],
   [
    "के गर्नु त!",
-   "kˈeː ɡˈʌɾnʊ tˈʌ!",
+   "kˈeː ɡˈʌrrnu tˈʌ!",
    "ke garnu ta!"
   ],
   [
    "तीस वर्ष पढाएँ, गणित।",
-   "tˈiːs bˈʌɾsə pəɖʰˈaːẽː, ɡˈʌnɪt.",
+   "tˈiːs bˈʌrrsə pəɖʰˈaːẽ, ɡˈʌnɪt.",
    "tīs barsa paḍhāẽ, ganit"
   ],
   [
    "गणित भनेपछि सबै डराउँथे।",
-   "ɡˈʌnɪt bʰənˈeːpəcʰɪ səbˈɛː ɖəɾˈaːʊ̃tʰeː.",
+   "ɡˈʌnɪt bʰənˈeːpəcʰɪ səbˈɛː ɖəɾˈaːũtʰeː.",
    "ganit bhanepachhi sabai ḍarāũthe"
   ],
   [
    "गर्दै गएपछि आइहाल्छ।",
-   "ɡˈʌɾdɛː ɡəˈeːpəcʰɪ ˈaːɪhaːlcʰə.",
+   "ɡˈʌrrdɛː ɡəˈeːpəcʰɪ ˈaːɪhaːlcʰə.",
    "gardai gaepachhi āihālchha"
   ],
   [
@@ -962,7 +962,7 @@
   ],
   [
    "अझै सम्झिन्छु म।",
-   "əɟʰˈɛː sˈʌmɟʰɪncʰʊ mˈʌ.",
+   "əɟʰˈɛː sˈʌmɟʰɪncʰu mˈʌ.",
    "ajhai samjhinchhu ma"
   ],
   [
@@ -972,37 +972,37 @@
   ],
   [
    "जुत्ता जोगाऊ है।",
-   "ɟˈʊttaː ɟˈoːɡaːuː hˈɛː.",
+   "ɟˈuttaː ɟˈoːɡaːʊ hˈɛː.",
    "juttā jogāū hai"
   ],
   [
    "जित्छ नि, किन नजित्नु!",
-   "ɟˈɪtcʰə nˈɪ, kˈɪnə nəɟˈɪtnʊ!",
+   "ɟˈɪtcʰə nˈɪ, kˈɪnə nəɟˈɪtnu!",
    "jitchha ni, kina najitnu!"
   ],
   [
    "हेरौँ। अस्ति त हारेको।",
-   "hˈeːɾɔ̃ː. ˈʌstɪ tˈʌ hˈaːɾeːkoː.",
+   "hˈeːɾɔ̃. ˈʌstɪ tˈʌ hˈaːɾeːkoː.",
    "heraũ. asti ta hāreko"
   ],
   [
    "सँगै हेरौँला।",
-   "sˈʌ̃ɡɛː hˈeːɾɔ̃ːlaː.",
+   "sˈʌ̃ɡɛː hˈeːɾɔ̃laː.",
    "sãgai heraũlā"
   ],
   [
    "कुकुर? अनि कसले हेर्ने?",
-   "kˈʊkʊɾ? ˈʌnɪ kˈʌsleː hˈeːɾneː?",
+   "kˈukuɾ? ˈʌnɪ kˈʌsleː hˈeːrrneː?",
    "kukur? ani kasle herne?"
   ],
   [
    "बिहानबिहान तिमीले नै घुमाउनुपर्छ।",
-   "bɪhˈaːnəbɪhaːn tɪmˈiːleː nˈɛː ɡʰʊmˈaːʊnʊpəɾcʰə.",
+   "bɪhˈaːnəbɪhaːn tɪmˈiːleː nˈɛː ɡʰumˈaːunupərrcʰə.",
    "bihānabihān timīle nai ghumāunuparchha"
   ],
   [
    "म सक्दिनँ, खुट्टा दुख्छ।",
-   "mˈʌ sˈʌkdɪnə̃, kʰˈʊʈʈaː dˈʊkʰcʰə.",
+   "mˈʌ sˈʌkdɪnə̃, kʰˈuʈʈaː dˈukʰcʰə.",
    "ma sakdinã, khuṭṭā dukhchha"
   ],
   [
@@ -1012,47 +1012,47 @@
   ],
   [
    "थियो नि, कालो कुकुर।",
-   "tʰɪjˈoː nˈɪ, kˈaːloː kˈʊkʊɾ.",
+   "tʰɪjˈoː nˈɪ, kˈaːloː kˈukuɾ.",
    "thiyo ni, kālo kukur"
   ],
   [
    "कुकुर थिएन, कुखुरा मात्रै।",
-   "kˈʊkʊɾ tʰɪˈeːnə, kˈʊkʰʊɾaː mˈaːtɾɛː.",
+   "kˈukuɾ tʰɪˈeːnə, kˈukʰuɾaː mˈaːtɾɛː.",
    "kukur thiena, kukhurā mātrai"
   ],
   [
    "ब्याट्री पुरानो भयो होला।",
-   "bjˈaːʈɾiː pʊɾˈaːnoː bʰəjˈoː hˈoːlaː.",
+   "bjˈaːʈɾi puɾˈaːnoː bʰəjˈoː hˈoːlaː.",
    "byāṭrī purāno bhayo holā"
   ],
   [
    "पसलमा देखाऊ न।",
-   "pəsˈʌlmaː dˈeːkʰaːuː nˈʌ.",
+   "pəsˈʌlmaː dˈeːkʰaːʊ nˈʌ.",
    "pasalmā dekhāū na"
   ],
   [
    "पन्ध्र सय जति पर्ला, थाहा छैन।",
-   "pˈʌndʰɾə sˈʌjə ɟˈʌtɪ pˈʌɾlaː, tʰˈaːhaː cʰˈɛːnə.",
+   "pˈʌndʰɾə sˈʌjə ɟˈʌtɪ pˈʌrrlaː, tʰˈaːhaː cʰˈɛːnə.",
    "pandhra saya jati parlā, thāhā chhaina"
   ],
   [
    "कुकुरको कुरा गर्दै थियौ, होइन?",
-   "kʊkˈʊɾkoː kʊɾˈaː ɡˈʌɾdɛː tʰɪjˈɔː, hˈoːɪnə?",
+   "kukˈurrkoː kuɾˈaː ɡˈʌrrdɛː tʰɪjˈɔː, hˈoːɪnə?",
    "kukurko kurā gardai thiyau, hoina?"
   ],
   [
    "ए, यहाँ पो रहेछ!",
-   "ˈeː, jəhˈãː pˈoː ɾəhˈeːcʰə!",
+   "ˈeː, jəhˈã pˈoː ɾəhˈeːcʰə!",
    "e, yahā̃ po rahechha!"
   ],
   [
    "टेबलमुनि हेर त।",
-   "ʈˈeːbəlmʊnɪ hˈeːɾə tˈʌ.",
+   "ʈˈeːbəlmunɪ hˈeːɾə tˈʌ.",
    "ṭebalmuni hera ta"
   ],
   [
    "भर्खरै खाएँ चिया।",
-   "bʰˈʌɾkʰəɾɛː kʰˈaːẽː cɪjˈaː.",
+   "bʰˈʌrrkʰəɾɛː kʰˈaːẽ cɪjˈaː.",
    "bharkharai khāẽ chiyā"
   ],
   [
@@ -1062,37 +1062,37 @@
   ],
   [
    "बस, म सुनाउँछु।",
-   "bˈʌsə, mˈʌ sʊnˈaːʊ̃cʰʊ.",
+   "bˈʌsə, mˈʌ sunˈaːũcʰu.",
    "basa, ma sunāũchhu"
   ],
   [
    "हाम्रो गाउँमा त बाटै थिएन।",
-   "hˈaːmɾoː ɡˈaːʊ̃maː tˈʌ bˈaːʈɛː tʰɪˈeːnə.",
+   "hˈaːmɾoː ɡˈaːũmaː tˈʌ bˈaːʈɛː tʰɪˈeːnə.",
    "hāmro gāũmā ta bāṭai thiena"
   ],
   [
    "वर्षभरि एउटै कमिज लगाइन्थ्यो।",
-   "bˈʌɾsəbʰəɾɪ ˈeːʊʈɛː kˈʌmɪɟ ləɡˈaːɪntʰjoː.",
+   "bˈʌrrsəbʰəɾɪ ˈeːuʈɛː kˈʌmɪɟ ləɡˈaːɪntʰjoː.",
    "barsabhari euṭai kamij lagāinthyo"
   ],
   [
    "सरले लट्ठीले हान्नुहुन्थ्यो।",
-   "sˈʌɾleː lˈʌʈʈʰiːleː hˈaːnnʊhʊntʰjoː.",
+   "sˈʌrrleː lˈʌʈʈʰɪːleː hˈaːnnuhuntʰjoː.",
    "sarle laṭṭhīle hānnuhunthyo"
   ],
   [
    "पेट्रोलको भाउ फेरि बढ्यो।",
-   "pˈeːʈɾoːlkoː bʰˈaːʊ pʰˈeːɾɪ bˈʌɖʰjoː.",
+   "pˈeːʈɾoːlkoː bʰˈaːu pʰˈeːɾɪ bˈʌɖʰjoː.",
    "peṭrolko bhāu pheri baḍhyo"
   ],
   [
    "यी नेताहरूको के कुरा गर्नु!",
-   "jˈiː nˈeːtaːhəɾuːkoː kˈeː kʊɾˈaː ɡˈʌɾnʊ!",
+   "jˈiː nˈeːtaːhəɾʊkoː kˈeː kuɾˈaː ɡˈʌrrnu!",
    "yī netāharūko ke kurā garnu!"
   ],
   [
    "अब घरमा छौ। राम्रो।",
-   "ˈʌbə ɡʰˈʌɾmaː cʰˈɔː. ɾˈaːmɾoː.",
+   "ˈʌbə ɡʰˈʌrrmaː cʰˈɔː. ɾˈaːmɾoː.",
    "aba gharmā chhau. rāmro"
   ],
   [
@@ -1102,37 +1102,37 @@
   ],
   [
    "ल, तिम्रो लागि पानी। पिऊ।",
-   "lˈʌ, tˈɪmɾoː lˈaːɡɪ pˈaːniː. pɪˈuː.",
+   "lˈʌ, tˈɪmɾoː lˈaːɡɪ pˈaːni. pɪˈuː.",
    "la, timro lāgi pānī. piū"
   ],
   [
    "भात, कालो दाल, गुन्द्रुक बनाएँ। एकदम मिठो छ।",
-   "bʰˈaːt, kˈaːloː dˈaːl, ɡˈʊndɾʊk bənˈaːẽː. ˈeːkdəm mɪʈʰˈoː cʰˈʌ.",
+   "bʰˈaːt, kˈaːloː dˈaːl, ɡˈundɾuk bənˈaːẽ. ˈeːkdəm mɪʈʰˈoː cʰˈʌ.",
    "bhāt, kālo dāl, gundruk banāẽ. ekdam miṭho chha"
   ],
   [
    "गुन्द्रुक भनेको सुकेको अमिलो साग हो। एकदम स्वस्थ हुन्छ।",
-   "ɡˈʊndɾʊk bʰənˈeːkoː sʊkˈeːkoː ˈʌmɪloː sˈaːɡ hˈoː. ˈeːkdəm swˈʌstʰə hˈʊncʰə.",
+   "ɡˈundɾuk bʰənˈeːkoː sukˈeːkoː ˈʌmɪloː sˈaːɡ hˈoː. ˈeːkdəm swˈʌstʰə hˈuncʰə.",
    "gundruk bhaneko sukeko amilo sāg ho. ekdam swastha hunchha"
   ],
   [
    "थाहा छ, यो मेरो राम्रो खाना हो। अलि बढी खाऊ।",
-   "tʰˈaːhaː cʰˈʌ, jˈoː mˈeːɾoː ɾˈaːmɾoː kʰˈaːnaː hˈoː. ˈʌlɪ bəɖʰˈiː kʰˈaːuː.",
+   "tʰˈaːhaː cʰˈʌ, jˈoː mˈeːɾoː ɾˈaːmɾoː kʰˈaːnaː hˈoː. ˈʌlɪ bəɖʰˈiː kʰˈaːʊ.",
    "thāhā chha, yo mero rāmro khānā ho. ali baḍhī khāū"
   ],
   [
    "भोलि तिमी पकाउने। म हेर्छु।",
-   "bʰˈoːlɪ tɪmˈiː pəkˈaːʊneː. mˈʌ hˈeːɾcʰʊ.",
+   "bʰˈoːlɪ tɪmˈiː pəkˈaːuneː. mˈʌ hˈeːrrcʰu.",
    "bholi timī pakāune. ma herchhu"
   ],
   [
    "ए, भोलि बजार जाँदैछौ? बाटोमा ध्यान दे।",
-   "ˈeː, bʰˈoːlɪ bəɟˈaːɾ ɟˈãːdɛːcʰɔː? bˈaːʈoːmaː dʰjˈaːn dˈeː.",
+   "ˈeː, bʰˈoːlɪ bəɟˈaːɾ ɟˈãdɛːcʰɔː? bˈaːʈoːmaː dʰjˈaːn dˈeː.",
    "e, bholi bajār jā̃daichhau? bāṭomā dhyān de"
   ],
   [
    "तरकारी 'सबजी' हुन्छ। म छतमा केही फलाएको छु।",
-   "tˈʌɾkaːɾiː sˈʌbəɟiː hˈʊncʰə. mˈʌ cʰˈʌtmaː kˈeːhiː pʰəlˈaːeːkoː cʰˈʊ.",
+   "tˈʌrrkaːɾi sˈʌbəɟi hˈuncʰə. mˈʌ cʰˈʌtmaː kˈeːhi pʰəlˈaːeːkoː cʰˈu.",
    "tarkārī sabajī hunchha. ma chhatmā kehī phalāeko chhu"
   ],
   [
@@ -1142,42 +1142,42 @@
   ],
   [
    "के स्पष्ट छैन? फेरि सोध्न भन्छु।",
-   "kˈeː spˈʌsʈə cʰˈɛːnə? pʰˈeːɾɪ sˈoːdʰnə bʰˈʌncʰʊ.",
+   "kˈeː spˈʌsʈə cʰˈɛːnə? pʰˈeːɾɪ sˈoːdʰnə bʰˈʌncʰu.",
    "ke spasṭa chhaina? pheri sodhna bhanchhu"
   ],
   [
    "अनि राम्रोसँग सुत। धेरै ढिलो नबस्।",
-   "ˈʌnɪ ɾˈaːmɾoːsə̃ɡə sˈʊtə. dʰˈeːɾɛː ɖʰɪlˈoː nˈʌbəs.",
+   "ˈʌnɪ ɾˈaːmɾoːsə̃ɡə sˈutə. dʰˈeːɾɛː ɖʰɪlˈoː nˈʌbəs.",
    "ani rāmrosãga suta. dherai ḍhilo nabas"
   ],
   [
    "छिटो भित्र आऊ। भात र दाल तयार छ, बस।",
-   "cʰɪʈˈoː bʰˈɪtɾə ˈaːuː. bʰˈaːt ɾˈʌ dˈaːl təjˈaːɾ cʰˈʌ, bˈʌsə.",
+   "cʰɪʈˈoː bʰˈɪtɾə ˈaːʊ. bʰˈaːt ɾˈʌ dˈaːl təjˈaːɾ cʰˈʌ, bˈʌsə.",
    "chhiṭo bhitra āū. bhāt ra dāl tayār chha, basa"
   ],
   [
    "दुई घण्टा? तिमी त थाकेको होला। आऊ, केही बेर बस।",
-   "dʊˈiː ɡʰˈʌnʈaː? tɪmˈiː tˈʌ tʰˈaːkeːkoː hˈoːlaː. ˈaːuː, kˈeːhiː bˈeːɾ bˈʌsə.",
+   "duˈiː ɡʰˈʌnʈaː? tɪmˈiː tˈʌ tʰˈaːkeːkoː hˈoːlaː. ˈaːʊ, kˈeːhi bˈeːɾ bˈʌsə.",
    "duī ghanṭā? timī ta thākeko holā. āū, kehī ber basa"
   ],
   [
    "छतमा तरकारीलाई पानी दिँदै थिएँ। धेरै तातो थियो।",
-   "cʰˈʌtmaː tˈʌɾkaːɾiːlaːiː pˈaːniː dˈɪ̃dɛː tʰɪˈẽː. dʰˈeːɾɛː tˈaːtoː tʰɪjˈoː.",
+   "cʰˈʌtmaː tˈʌrrkaːɾɪːlaːi pˈaːni dˈɪ̃dɛː tʰɪˈẽ. dʰˈeːɾɛː tˈaːtoː tʰɪjˈoː.",
    "chhatmā tarkārīlāī pānī dĩdai thiẽ. dherai tāto thiyo"
   ],
   [
    "हो, राम्ररी पाकेका छन्। धेरै रातो देखिएका छन्।",
-   "hˈoː, ɾˈaːmɾəɾiː pˈaːkeːkaː cʰˈʌn. dʰˈeːɾɛː ɾˈaːtoː dˈeːkʰɪeːkaː cʰˈʌn.",
+   "hˈoː, ɾˈaːmɾəɾi pˈaːkeːkaː cʰˈʌn. dʰˈeːɾɛː ɾˈaːtoː dˈeːkʰɪeːkaː cʰˈʌn.",
    "ho, rāmrarī pākekā chhan. dherai rāto dekhiekā chhan"
   ],
   [
    "साँच्चै? एकदम पिरो बनाऊ है। मलाई तिम्रो अचार धेरै मन पर्छ।",
-   "sˈãːccɛː? ˈeːkdəm pɪɾˈoː bənˈaːuː hˈɛː. məlˈaːiː tˈɪmɾoː əcˈaːɾ dʰˈeːɾɛː mˈʌn pˈʌɾcʰə.",
+   "sˈãccɛː? ˈeːkdəm pɪɾˈoː bənˈaːʊ hˈɛː. məlˈaːi tˈɪmɾoː əcˈaːɾ dʰˈeːɾɛː mˈʌn pˈʌrrcʰə.",
    "sā̃chchai? ekdam piro banāū hai. malāī timro achār dherai man parchha"
   ],
   [
    "बुवा छिमेकी हरि कहाँ चिया खान जानुभएको छ।",
-   "bʊbˈaː cʰɪmˈeːkiː hˈʌɾɪ kəhˈãː cɪjˈaː kʰˈaːnə ɟˈaːnʊbʰəeːkoː cʰˈʌ.",
+   "bubˈaː cʰɪmˈeːki hˈʌɾɪ kəhˈã cɪjˈaː kʰˈaːnə ɟˈaːnubʰəeːkoː cʰˈʌ.",
    "bubā chhimekī hari kahā̃ chiyā khāna jānubhaeko chha"
   ],
   [
@@ -1187,92 +1187,92 @@
   ],
   [
    "उसको लागि त एकदम राम्रो खबर भयो।",
-   "ˈʊskoː lˈaːɡɪ tˈʌ ˈeːkdəm ɾˈaːmɾoː kʰˈʌbəɾ bʰəjˈoː.",
+   "ˈuskoː lˈaːɡɪ tˈʌ ˈeːkdəm ɾˈaːmɾoː kʰˈʌbəɾ bʰəjˈoː.",
    "usko lāgi ta ekdam rāmro khabar bhayo"
   ],
   [
    "म सानैमा बिहे गरेँ।",
-   "mˈʌ sˈaːnɛːmaː bɪhˈeː ɡəɾˈẽː.",
+   "mˈʌ sˈaːnɛːmaː bɪhˈeː ɡəɾˈẽ.",
    "ma sānaimā bihe garẽ"
   ],
   [
    "हो नि, खुसी थिएँ।",
-   "hˈoː nˈɪ, kʰʊsˈiː tʰɪˈẽː.",
+   "hˈoː nˈɪ, kʰusˈiː tʰɪˈẽ.",
    "ho ni, khusī thiẽ"
   ],
   [
    "तिमी त एकदम भावुक भएको रहेछौ।",
-   "tɪmˈiː tˈʌ ˈeːkdəm bʰˈaːbʊk bʰəˈeːkoː ɾəhˈeːcʰɔː.",
+   "tɪmˈiː tˈʌ ˈeːkdəm bʰˈaːbuk bʰəˈeːkoː ɾəhˈeːcʰɔː.",
    "timī ta ekdam bhābuk bhaeko rahechhau"
   ],
   [
    "ल, अब छिटो गर। म यहाँ पर्खिरहेकी छु।",
-   "lˈʌ, ˈʌbə cʰɪʈˈoː ɡˈʌɾə. mˈʌ jəhˈãː pˈʌɾkʰɪɾəheːkiː cʰˈʊ.",
+   "lˈʌ, ˈʌbə cʰɪʈˈoː ɡˈʌɾə. mˈʌ jəhˈã pˈʌrrkʰɪɾəheːki cʰˈu.",
    "la, aba chhiṭo gara. ma yahā̃ parkhirahekī chhu"
   ],
   [
    "हो, म त चिया खाइहालेँ। आज अलि कडा थियो।",
-   "hˈoː, mˈʌ tˈʌ cɪjˈaː kʰˈaːɪhaːlẽː. ˈaːɟə ˈʌlɪ kəɖˈaː tʰɪjˈoː.",
+   "hˈoː, mˈʌ tˈʌ cɪjˈaː kʰˈaːɪhaːlẽ. ˈaːɟə ˈʌlɪ kəɖˈaː tʰɪjˈoː.",
    "ho, ma ta chiyā khāihālẽ. āja ali kaḍā thiyo"
   ],
   [
    "धेरै पानी पर्दा सधैँ फोहोर हुन्छ। हिँड्दा ध्यान दिनुपर्छ।",
-   "dʰˈeːɾɛː pˈaːniː pˈʌɾdaː sədʰˈɛ̃ː pʰˈoːhoːɾ hˈʊncʰə. hˈɪ̃ɖdaː dʰjˈaːn dˈɪnʊpəɾcʰə.",
+   "dʰˈeːɾɛː pˈaːni pˈʌrrdaː sədʰˈɛ̃ pʰˈoːhoːɾ hˈuncʰə. hˈɪ̃ɖdaː dʰjˈaːn dˈɪnupərrcʰə.",
    "dherai pānī pardā sadhaĩ phohor hunchha. hĩḍdā dhyān dinuparchha"
   ],
   [
    "ती तीस वर्ष, स्कुलमा सबै वर्ष। जीवन जस्तै लाग्यो।",
-   "tˈiː tˈiːs bˈʌɾsə, skˈʊlmaː səbˈɛː bˈʌɾsə. ɟˈiːbən ɟˈʌstɛː lˈaːɡjoː.",
+   "tˈiː tˈiːs bˈʌrrsə, skˈulmaː səbˈɛː bˈʌrrsə. ɟˈiːbən ɟˈʌstɛː lˈaːɡjoː.",
    "tī tīs barsa, skulmā sabai barsa. jīban jastai lāgyo"
   ],
   [
    "डर त एउटा बानी मात्र हो, थाहा छ नि। अभ्यास गर्दा गाह्रो कुरा सजिलो हुन्छ।",
-   "ɖˈʌɾ tˈʌ ˈeːʊʈaː bˈaːniː mˈaːtɾə hˈoː, tʰˈaːhaː cʰˈʌ nˈɪ. ˈʌbʰjaːs ɡˈʌɾdaː ɡˈaːhɾoː kʊɾˈaː sˈʌɟɪloː hˈʊncʰə.",
+   "ɖˈʌɾ tˈʌ ˈeːuʈaː bˈaːni mˈaːtɾə hˈoː, tʰˈaːhaː cʰˈʌ nˈɪ. ˈʌbʰjaːs ɡˈʌrrdaː ɡˈaːhɾoː kuɾˈaː sˈʌɟɪloː hˈuncʰə.",
    "ḍar ta euṭā bānī mātra ho, thāhā chha ni. abhyās gardā gāhro kurā sajilo hunchha"
   ],
   [
    "आशा गर्छु! पछि हरि सँग बोलाउँछु।",
-   "ˈaːsaː ɡˈʌɾcʰʊ! pˈʌcʰɪ hˈʌɾɪ sˈʌ̃ɡə bˈoːlaːʊ̃cʰʊ.",
+   "ˈaːsaː ɡˈʌrrcʰu! pˈʌcʰɪ hˈʌɾɪ sˈʌ̃ɡə bˈoːlaːũcʰu.",
    "āsā garchhu! pachhi hari sãga bolāũchhu"
   ],
   [
    "कुकुर हो, साँच्चै? तर सार्िताका जुत्ता सबै नखाई ध्यान राख्नु है।",
-   "kˈʊkʊɾ hˈoː, sˈãːccɛː? tˈʌɾə sˈaːɾɪtaːkaː ɟˈʊttaː səbˈɛː nəkʰˈaːiː dʰjˈaːn ɾˈaːkʰnʊ hˈɛː.",
+   "kˈukuɾ hˈoː, sˈãccɛː? tˈʌɾə sˈaːɾɪtaːkaː ɟˈuttaː səbˈɛː nəkʰˈaːi dʰjˈaːn ɾˈaːkʰnu hˈɛː.",
    "kukur ho, sā̃chchai? tara sāritākā juttā sabai nakhāī dhyān rākhnu hai"
   ],
   [
    "खाली फुर्सद हुँदा निकाल। तर राम्ररी खुवाउनु है।",
-   "kʰˈaːliː pʰˈʊɾsəd hˈʊ̃daː nɪkˈaːlə. tˈʌɾə ɾˈaːmɾəɾiː kʰʊwˈaːʊnʊ hˈɛː.",
+   "kʰˈaːli pʰˈurrsəd hˈũdaː nɪkˈaːlə. tˈʌɾə ɾˈaːmɾəɾi kʰuwˈaːunu hˈɛː.",
    "khālī phursad hũdā nikāla. tara rāmrarī khuwāunu hai"
   ],
   [
    "होइन, त्यो बेला हामीसँग कुकुर थिएन। मुख्यतया कुखुरा थिए।",
-   "hˈoːɪnə, tjˈoː bˈeːlaː hˈaːmiːsə̃ɡə kˈʊkʊɾ tʰɪˈeːnə. mˈʊkʰjətəjaː kˈʊkʰʊɾaː tʰɪˈeː.",
+   "hˈoːɪnə, tjˈoː bˈeːlaː hˈaːmɪːsə̃ɡə kˈukuɾ tʰɪˈeːnə. mˈukʰjətəjaː kˈukʰuɾaː tʰɪˈeː.",
    "hoina, tyo belā hāmīsãga kukur thiena. mukhyatayā kukhurā thie"
   ],
   [
    "सायद नयाँ ब्याट्री चाहिन्छ। राति चार्जमा राखेर हेर।",
-   "sˈaːjəd nəjˈãː bjˈaːʈɾiː cˈaːhɪncʰə. ɾˈaːtɪ cˈaːɾɟmaː ɾˈaːkʰeːɾə hˈeːɾə.",
+   "sˈaːjəd nəjˈã bjˈaːʈɾi cˈaːhɪncʰə. ɾˈaːtɪ cˈaːrrɟmaː ɾˈaːkʰeːɾə hˈeːɾə.",
    "sāyad nayā̃ byāṭrī chāhinchha. rāti chārjmā rākhera hera"
   ],
   [
    "ठीक मूल्य कति होला, मलाई थाहा छैन। पहिले पसलमा सोध।",
-   "ʈʰˈiːk mˈuːljə kˈʌtɪ hˈoːlaː, məlˈaːiː tʰˈaːhaː cʰˈɛːnə. pˈʌhɪleː pəsˈʌlmaː sˈoːdʰə.",
+   "ʈʰˈiːk mˈuːljə kˈʌtɪ hˈoːlaː, məlˈaːi tʰˈaːhaː cʰˈɛːnə. pˈʌhɪleː pəsˈʌlmaː sˈoːdʰə.",
    "ṭhīk mūlya kati holā, malāī thāhā chhaina. pahile pasalmā sodha"
   ],
   [
    "कुकुरको कुरा गर्दा, सरिताको सामानमा ध्यान दिनु है।",
-   "kʊkˈʊɾkoː kʊɾˈaː ɡˈʌɾdaː, sˈʌɾɪtaːkoː sˈaːmaːnmaː dʰjˈaːn dˈɪnʊ hˈɛː.",
+   "kukˈurrkoː kuɾˈaː ɡˈʌrrdaː, sˈʌɾɪtaːkoː sˈaːmaːnmaː dʰjˈaːn dˈɪnu hˈɛː.",
    "kukurko kurā gardā, saritāko sāmānmā dhyān dinu hai"
   ],
   [
    "धन्यवाद, प्यारो। म त घरमै कही हराउँछु यी।",
-   "dʰˈʌnjəbaːd, pjˈaːɾoː. mˈʌ tˈʌ ɡʰˈʌɾmɛː kəhˈiː həɾˈaːʊ̃cʰʊ jˈiː.",
+   "dʰˈʌnjəbaːd, pjˈaːɾoː. mˈʌ tˈʌ ɡʰˈʌrrmɛː kəhˈiː həɾˈaːũcʰu jˈiː.",
    "dhanyabād, pyāro. ma ta gharmai kahī harāũchhu yī"
   ],
   [
    "अब घरमा छौ? राम्रो। बस न।",
-   "ˈʌbə ɡʰˈʌɾmaː cʰˈɔː? ɾˈaːmɾoː. bˈʌsə nˈʌ.",
+   "ˈʌbə ɡʰˈʌrrmaː cʰˈɔː? ɾˈaːmɾoː. bˈʌsə nˈʌ.",
    "aba gharmā chhau? rāmro. basa na"
   ],
   [
@@ -1292,62 +1292,62 @@
   ],
   [
    "यहाँ पानी छ। यो पहिले पिऊ।",
-   "jəhˈãː pˈaːniː cʰˈʌ. jˈoː pˈʌhɪleː pɪˈuː.",
+   "jəhˈã pˈaːni cʰˈʌ. jˈoː pˈʌhɪleː pɪˈuː.",
    "yahā̃ pānī chha. yo pahile piū"
   ],
   [
    "यहाँ पानी छ। पहिले यो पिऊ।",
-   "jəhˈãː pˈaːniː cʰˈʌ. pˈʌhɪleː jˈoː pɪˈuː.",
+   "jəhˈã pˈaːni cʰˈʌ. pˈʌhɪleː jˈoː pɪˈuː.",
    "yahā̃ pānī chha. pahile yo piū"
   ],
   [
    "आज रात मैले भात, कालो दाल र गुन्द्रुक पकाएँ। एकदम मिठो छ।",
-   "ˈaːɟə ɾˈaːt mˈɛːleː bʰˈaːt, kˈaːloː dˈaːl ɾˈʌ ɡˈʊndɾʊk pəkˈaːẽː. ˈeːkdəm mɪʈʰˈoː cʰˈʌ.",
+   "ˈaːɟə ɾˈaːt mˈɛːleː bʰˈaːt, kˈaːloː dˈaːl ɾˈʌ ɡˈundɾuk pəkˈaːẽ. ˈeːkdəm mɪʈʰˈoː cʰˈʌ.",
    "āja rāt maile bhāt, kālo dāl ra gundruk pakāẽ. ekdam miṭho chha"
   ],
   [
    "आज राति भात, कालो दाल र गुन्द्रुक बनाएँ। एकदम मिठो छ।",
-   "ˈaːɟə ɾˈaːtɪ bʰˈaːt, kˈaːloː dˈaːl ɾˈʌ ɡˈʊndɾʊk bənˈaːẽː. ˈeːkdəm mɪʈʰˈoː cʰˈʌ.",
+   "ˈaːɟə ɾˈaːtɪ bʰˈaːt, kˈaːloː dˈaːl ɾˈʌ ɡˈundɾuk bənˈaːẽ. ˈeːkdəm mɪʈʰˈoː cʰˈʌ.",
    "āja rāti bhāt, kālo dāl ra gundruk banāẽ. ekdam miṭho chha"
   ],
   [
    "आज राति भात, कालो दाल, गुन्द्रुक बनाएँ। एकदम मिठो छ।",
-   "ˈaːɟə ɾˈaːtɪ bʰˈaːt, kˈaːloː dˈaːl, ɡˈʊndɾʊk bənˈaːẽː. ˈeːkdəm mɪʈʰˈoː cʰˈʌ.",
+   "ˈaːɟə ɾˈaːtɪ bʰˈaːt, kˈaːloː dˈaːl, ɡˈundɾuk bənˈaːẽ. ˈeːkdəm mɪʈʰˈoː cʰˈʌ.",
    "āja rāti bhāt, kālo dāl, gundruk banāẽ. ekdam miṭho chha"
   ],
   [
    "गुन्द्रुक भनेको सुकेको अमिलो साग हो। दालसँग खान मिठो हुन्छ।",
-   "ɡˈʊndɾʊk bʰənˈeːkoː sʊkˈeːkoː ˈʌmɪloː sˈaːɡ hˈoː. dˈaːlsə̃ɡə kʰˈaːnə mɪʈʰˈoː hˈʊncʰə.",
+   "ɡˈundɾuk bʰənˈeːkoː sukˈeːkoː ˈʌmɪloː sˈaːɡ hˈoː. dˈaːlsə̃ɡə kʰˈaːnə mɪʈʰˈoː hˈuncʰə.",
    "gundruk bhaneko sukeko amilo sāg ho. dālsãga khāna miṭho hunchha"
   ],
   [
    "गुन्द्रुक भनेको सुकेको अमिलो साग हो। दालसँग मिठो लाग्छ।",
-   "ɡˈʊndɾʊk bʰənˈeːkoː sʊkˈeːkoː ˈʌmɪloː sˈaːɡ hˈoː. dˈaːlsə̃ɡə mɪʈʰˈoː lˈaːɡcʰə.",
+   "ɡˈundɾuk bʰənˈeːkoː sukˈeːkoː ˈʌmɪloː sˈaːɡ hˈoː. dˈaːlsə̃ɡə mɪʈʰˈoː lˈaːɡcʰə.",
    "gundruk bhaneko sukeko amilo sāg ho. dālsãga miṭho lāgchha"
   ],
   [
    "हो, एकदम राम्रो छ। अझै खाइदेऊ।",
-   "hˈoː, ˈeːkdəm ɾˈaːmɾoː cʰˈʌ. əɟʰˈɛː kʰˈaːɪdeːuː.",
+   "hˈoː, ˈeːkdəm ɾˈaːmɾoː cʰˈʌ. əɟʰˈɛː kʰˈaːɪdeːʊ.",
    "ho, ekdam rāmro chha. ajhai khāideū"
   ],
   [
    "थाहा छ, धेरै राम्रो छ। अझै खाऊ।",
-   "tʰˈaːhaː cʰˈʌ, dʰˈeːɾɛː ɾˈaːmɾoː cʰˈʌ. əɟʰˈɛː kʰˈaːuː.",
+   "tʰˈaːhaː cʰˈʌ, dʰˈeːɾɛː ɾˈaːmɾoː cʰˈʌ. əɟʰˈɛː kʰˈaːʊ.",
    "thāhā chha, dherai rāmro chha. ajhai khāū"
   ],
   [
    "थाहा छ, यो धेरै राम्रो हो। अझ धेरै खाऊ।",
-   "tʰˈaːhaː cʰˈʌ, jˈoː dʰˈeːɾɛː ɾˈaːmɾoː hˈoː. ˈʌɟʰə dʰˈeːɾɛː kʰˈaːuː.",
+   "tʰˈaːhaː cʰˈʌ, jˈoː dʰˈeːɾɛː ɾˈaːmɾoː hˈoː. ˈʌɟʰə dʰˈeːɾɛː kʰˈaːʊ.",
    "thāhā chha, yo dherai rāmro ho. ajha dherai khāū"
   ],
   [
    "सिक्न सक्छौ। भोलि म देखाउँछु।",
-   "sˈɪknə sˈʌkcʰɔː. bʰˈoːlɪ mˈʌ dˈeːkʰaːʊ̃cʰʊ.",
+   "sˈɪknə sˈʌkcʰɔː. bʰˈoːlɪ mˈʌ dˈeːkʰaːũcʰu.",
    "sikna sakchhau. bholi ma dekhāũchhu"
   ],
   [
    "सीखिन्छ। भोलि म देखाउँछु।",
-   "sˈiːkʰɪncʰə. bʰˈoːlɪ mˈʌ dˈeːkʰaːʊ̃cʰʊ.",
+   "sˈiːkʰɪncʰə. bʰˈoːlɪ mˈʌ dˈeːkʰaːũcʰu.",
    "sīkhinchha. bholi ma dekhāũchhu"
   ],
   [
@@ -1367,82 +1367,82 @@
   ],
   [
    "हो, तरकारी।",
-   "hˈoː, tˈʌɾkaːɾiː.",
+   "hˈoː, tˈʌrrkaːɾi.",
    "ho, tarkārī"
   ],
   [
    "हो, तरकारी। तिमीले बुझ्यौ।",
-   "hˈoː, tˈʌɾkaːɾiː. tɪmˈiːleː bˈʊɟʰjɔː.",
+   "hˈoː, tˈʌrrkaːɾi. tɪmˈiːleː bˈuɟʰjɔː.",
    "ho, tarkārī. timīle bujhyau"
   ],
   [
    "म तिनीहरू उब्जाउन छतमा जान्छु।",
-   "mˈʌ tɪnˈiːhəɾuː ˈʊbɟaːʊnə cʰˈʌtmaː ɟˈaːncʰʊ.",
+   "mˈʌ tɪnˈiːhəɾʊ ˈubɟaːunə cʰˈʌtmaː ɟˈaːncʰu.",
    "ma tinīharū ubjāuna chhatmā jānchhu"
   ],
   [
    "म उब्जाउन छतमा जान्छु।",
-   "mˈʌ ˈʊbɟaːʊnə cʰˈʌtmaː ɟˈaːncʰʊ.",
+   "mˈʌ ˈubɟaːunə cʰˈʌtmaː ɟˈaːncʰu.",
    "ma ubjāuna chhatmā jānchhu"
   ],
   [
    "राम्रोसँग सुत। धेरै ढिलो नबस्नु है।",
-   "ɾˈaːmɾoːsə̃ɡə sˈʊtə. dʰˈeːɾɛː ɖʰɪlˈoː nəbˈʌsnʊ hˈɛː.",
+   "ɾˈaːmɾoːsə̃ɡə sˈutə. dʰˈeːɾɛː ɖʰɪlˈoː nəbˈʌsnu hˈɛː.",
    "rāmrosãga suta. dherai ḍhilo nabasnu hai"
   ],
   [
    "राम्रोसँग सुत। धेरै ढिलो नबस्।",
-   "ɾˈaːmɾoːsə̃ɡə sˈʊtə. dʰˈeːɾɛː ɖʰɪlˈoː nˈʌbəs.",
+   "ɾˈaːmɾoːsə̃ɡə sˈutə. dʰˈeːɾɛː ɖʰɪlˈoː nˈʌbəs.",
    "rāmrosãga suta. dherai ḍhilo nabas"
   ],
   [
    "राम्रोसँग सुत। अबेर नबस्।",
-   "ɾˈaːmɾoːsə̃ɡə sˈʊtə. əbˈeːɾ nˈʌbəs.",
+   "ɾˈaːmɾoːsə̃ɡə sˈutə. əbˈeːɾ nˈʌbəs.",
    "rāmrosãga suta. aber nabas"
   ],
   [
    "भित्र आऊ, थाके होला नि। खाना तयार छ।",
-   "bʰˈɪtɾə ˈaːuː, tʰˈaːkeː hˈoːlaː nˈɪ. kʰˈaːnaː təjˈaːɾ cʰˈʌ.",
+   "bʰˈɪtɾə ˈaːʊ, tʰˈaːkeː hˈoːlaː nˈɪ. kʰˈaːnaː təjˈaːɾ cʰˈʌ.",
    "bhitra āū, thāke holā ni. khānā tayār chha"
   ],
   [
    "भित्र आऊ, थाके होला। खाना तयार छ।",
-   "bʰˈɪtɾə ˈaːuː, tʰˈaːkeː hˈoːlaː. kʰˈaːnaː təjˈaːɾ cʰˈʌ.",
+   "bʰˈɪtɾə ˈaːʊ, tʰˈaːkeː hˈoːlaː. kʰˈaːnaː təjˈaːɾ cʰˈʌ.",
    "bhitra āū, thāke holā. khānā tayār chha"
   ],
   [
    "भित्र आऊ, तिमी थाके होला। खाना तयार भयो।",
-   "bʰˈɪtɾə ˈaːuː, tɪmˈiː tʰˈaːkeː hˈoːlaː. kʰˈaːnaː təjˈaːɾ bʰəjˈoː.",
+   "bʰˈɪtɾə ˈaːʊ, tɪmˈiː tʰˈaːkeː hˈoːlaː. kʰˈaːnaː təjˈaːɾ bʰəjˈoː.",
    "bhitra āū, timī thāke holā. khānā tayār bhayo"
   ],
   [
    "दुई घण्टा? यो त धेरै लामो भयो। अर्को बाटो लिने हो।",
-   "dʊˈiː ɡʰˈʌnʈaː? jˈoː tˈʌ dʰˈeːɾɛː lˈaːmoː bʰəjˈoː. ˈʌɾkoː bˈaːʈoː lɪnˈeː hˈoː.",
+   "duˈiː ɡʰˈʌnʈaː? jˈoː tˈʌ dʰˈeːɾɛː lˈaːmoː bʰəjˈoː. ˈʌrrkoː bˈaːʈoː lɪnˈeː hˈoː.",
    "duī ghanṭā? yo ta dherai lāmo bhayo. arko bāṭo line ho"
   ],
   [
    "दुई घण्टा? धेरै लामो भयो। अर्को बाटो लिनुपर्थ्यो।",
-   "dʊˈiː ɡʰˈʌnʈaː? dʰˈeːɾɛː lˈaːmoː bʰəjˈoː. ˈʌɾkoː bˈaːʈoː lˈɪnʊpəɾtʰjoː.",
+   "duˈiː ɡʰˈʌnʈaː? dʰˈeːɾɛː lˈaːmoː bʰəjˈoː. ˈʌrrkoː bˈaːʈoː lˈɪnupərrtʰjoː.",
    "duī ghanṭā? dherai lāmo bhayo. arko bāṭo linuparthyo"
   ],
   [
    "दुई घण्टा? धेरै लामो। अरू बाटो लिनुपर्थ्यो।",
-   "dʊˈiː ɡʰˈʌnʈaː? dʰˈeːɾɛː lˈaːmoː. əɾˈuː bˈaːʈoː lˈɪnʊpəɾtʰjoː.",
+   "duˈiː ɡʰˈʌnʈaː? dʰˈeːɾɛː lˈaːmoː. əɾˈuː bˈaːʈoː lˈɪnupərrtʰjoː.",
    "duī ghanṭā? dherai lāmo. arū bāṭo linuparthyo"
   ],
   [
    "छतमा तरकारीलाई पानी दिँदै थिएँ। आज घुँडा अलि दुखेको थियो।",
-   "cʰˈʌtmaː tˈʌɾkaːɾiːlaːiː pˈaːniː dˈɪ̃dɛː tʰɪˈẽː. ˈaːɟə ɡʰˈʊ̃ɖaː ˈʌlɪ dʊkʰˈeːkoː tʰɪjˈoː.",
+   "cʰˈʌtmaː tˈʌrrkaːɾɪːlaːi pˈaːni dˈɪ̃dɛː tʰɪˈẽ. ˈaːɟə ɡʰˈũɖaː ˈʌlɪ dukʰˈeːkoː tʰɪjˈoː.",
    "chhatmā tarkārīlāī pānī dĩdai thiẽ. āja ghũḍā ali dukheko thiyo"
   ],
   [
    "छतमा तरकारीलाई पानी दिँदै थिएँ। आज घुँडा अलि दुखिरहेको थियो।",
-   "cʰˈʌtmaː tˈʌɾkaːɾiːlaːiː pˈaːniː dˈɪ̃dɛː tʰɪˈẽː. ˈaːɟə ɡʰˈʊ̃ɖaː ˈʌlɪ dˈʊkʰɪɾəheːkoː tʰɪjˈoː.",
+   "cʰˈʌtmaː tˈʌrrkaːɾɪːlaːi pˈaːni dˈɪ̃dɛː tʰɪˈẽ. ˈaːɟə ɡʰˈũɖaː ˈʌlɪ dˈukʰɪɾəheːkoː tʰɪjˈoː.",
    "chhatmā tarkārīlāī pānī dĩdai thiẽ. āja ghũḍā ali dukhiraheko thiyo"
   ],
   [
    "छतमा तरकारीमा पानी दिँदै थिएँ। आज घुँडा अलि दुखेको थियो।",
-   "cʰˈʌtmaː tˈʌɾkaːɾiːmaː pˈaːniː dˈɪ̃dɛː tʰɪˈẽː. ˈaːɟə ɡʰˈʊ̃ɖaː ˈʌlɪ dʊkʰˈeːkoː tʰɪjˈoː.",
+   "cʰˈʌtmaː tˈʌrrkaːɾɪːmaː pˈaːni dˈɪ̃dɛː tʰɪˈẽ. ˈaːɟə ɡʰˈũɖaː ˈʌlɪ dukʰˈeːkoː tʰɪjˈoː.",
    "chhatmā tarkārīmā pānī dĩdai thiẽ. āja ghũḍā ali dukheko thiyo"
   ],
   [
@@ -1462,32 +1462,32 @@
   ],
   [
    "अरे, अचार बनाउने? म तिमीलाई बोक्रा उप्ल्न मद्दत गर्छु।",
-   "əɾˈeː, əcˈaːɾ bənˈaːʊneː? mˈʌ tɪmˈiːlaːiː bˈoːkɾaː ˈʊplnə mˈʌddət ɡˈʌɾcʰʊ.",
+   "əɾˈeː, əcˈaːɾ bənˈaːuneː? mˈʌ tɪmˈiːlaːi bˈoːkɾaː ˈuplnə mˈʌddət ɡˈʌrrcʰu.",
    "are, achār banāune? ma timīlāī bokrā uplna maddat garchhu"
   ],
   [
    "ओहो, अचार बनाउँदैछौ? म तिमीलाई बोक्रा उप्ल्न मद्दत गर्छु।",
-   "ˈoːhoː, əcˈaːɾ bənˈaːʊ̃dɛːcʰɔː? mˈʌ tɪmˈiːlaːiː bˈoːkɾaː ˈʊplnə mˈʌddət ɡˈʌɾcʰʊ.",
+   "ˈoːhoː, əcˈaːɾ bənˈaːũdɛːcʰɔː? mˈʌ tɪmˈiːlaːi bˈoːkɾaː ˈuplnə mˈʌddət ɡˈʌrrcʰu.",
    "oho, achār banāũdaichhau? ma timīlāī bokrā uplna maddat garchhu"
   ],
   [
    "अरे, अचार बनाउने हो? म त त तिमीलाई उखाउन मद्दत गर्दिन्छु।",
-   "əɾˈeː, əcˈaːɾ bənˈaːʊneː hˈoː? mˈʌ tˈʌ tˈʌ tɪmˈiːlaːiː ʊkʰˈaːʊnə mˈʌddət ɡˈʌɾdɪncʰʊ.",
+   "əɾˈeː, əcˈaːɾ bənˈaːuneː hˈoː? mˈʌ tˈʌ tˈʌ tɪmˈiːlaːi ukʰˈaːunə mˈʌddət ɡˈʌrrdɪncʰu.",
    "are, achār banāune ho? ma ta ta timīlāī ukhāuna maddat gardinchhu"
   ],
   [
    "बुवा छिमेकी हरि सँग चिया खान जानुभएको छ।",
-   "bʊbˈaː cʰɪmˈeːkiː hˈʌɾɪ sˈʌ̃ɡə cɪjˈaː kʰˈaːnə ɟˈaːnʊbʰəeːkoː cʰˈʌ.",
+   "bubˈaː cʰɪmˈeːki hˈʌɾɪ sˈʌ̃ɡə cɪjˈaː kʰˈaːnə ɟˈaːnubʰəeːkoː cʰˈʌ.",
    "bubā chhimekī hari sãga chiyā khāna jānubhaeko chha"
   ],
   [
    "बुवा छिमेकी हरिकहाँ चिया पिउँदै हुनुहुन्छ।",
-   "bʊbˈaː cʰɪmˈeːkiː hˈʌɾɪkəhãː cɪjˈaː pɪˈʊ̃dɛː hˈʊnʊhʊncʰə.",
+   "bubˈaː cʰɪmˈeːki hˈʌɾɪkəhã cɪjˈaː pɪˈũdɛː hˈunuhuncʰə.",
    "bubā chhimekī harikahā̃ chiyā piũdai hunuhunchha"
   ],
   [
    "बुवा छिमेकी हरि कहाँ चिया खाइरहनुभएको छ।",
-   "bʊbˈaː cʰɪmˈeːkiː hˈʌɾɪ kəhˈãː cɪjˈaː kʰˈaːɪɾəhənʊbʰəeːkoː cʰˈʌ.",
+   "bubˈaː cʰɪmˈeːki hˈʌɾɪ kəhˈã cɪjˈaː kʰˈaːɪɾəhənubʰəeːkoː cʰˈʌ.",
    "bubā chhimekī hari kahā̃ chiyā khāirahanubhaeko chha"
   ],
   [
@@ -1497,112 +1497,112 @@
   ],
   [
    "साँच्चै? यो त राम्रो खबर भयो।",
-   "sˈãːccɛː? jˈoː tˈʌ ɾˈaːmɾoː kʰˈʌbəɾ bʰəjˈoː.",
+   "sˈãccɛː? jˈoː tˈʌ ɾˈaːmɾoː kʰˈʌbəɾ bʰəjˈoː.",
    "sā̃chchai? yo ta rāmro khabar bhayo"
   ],
   [
    "ए, त्यो त राम्रो भयो। उसलाई राम्रो केटी मिलोस् है।",
-   "ˈeː, tjˈoː tˈʌ ɾˈaːmɾoː bʰəjˈoː. ˈʊslaːiː ɾˈaːmɾoː kˈeːʈiː mɪlˈoːs hˈɛː.",
+   "ˈeː, tjˈoː tˈʌ ɾˈaːmɾoː bʰəjˈoː. ˈuslaːi ɾˈaːmɾoː kˈeːʈi mɪlˈoːs hˈɛː.",
    "e, tyo ta rāmro bhayo. uslāī rāmro keṭī milos hai"
   ],
   [
    "ओहो, कति राम्रो कुरा। उसलाई राम्रो मान भेटियोस्।",
-   "ˈoːhoː, kˈʌtɪ ɾˈaːmɾoː kʊɾˈaː. ˈʊslaːiː ɾˈaːmɾoː mˈaːn bʰˈeːʈɪjoːs.",
+   "ˈoːhoː, kˈʌtɪ ɾˈaːmɾoː kuɾˈaː. ˈuslaːi ɾˈaːmɾoː mˈaːn bʰˈeːʈɪjoːs.",
    "oho, kati rāmro kurā. uslāī rāmro mān bheṭiyos"
   ],
   [
    "ओहो, कति राम्रो कुरा। उनी राम्रो जीवनसाथी खोजून् भने।",
-   "ˈoːhoː, kˈʌtɪ ɾˈaːmɾoː kʊɾˈaː. ʊnˈiː ɾˈaːmɾoː ɟˈiːwənəsaːtʰiː kʰˈoːɟuːn bʰənˈeː.",
+   "ˈoːhoː, kˈʌtɪ ɾˈaːmɾoː kuɾˈaː. unˈiː ɾˈaːmɾoː ɟˈiːwənəsaːtʰi kʰˈoːɟʊn bʰənˈeː.",
    "oho, kati rāmro kurā. unī rāmro jīwanasāthī khojūn bhane"
   ],
   [
    "मलाई अहिले ठ्याक्कै उमेर याद छैन।",
-   "məlˈaːiː ˈʌhɪleː ʈʰjˈaːkkɛː ʊmˈeːɾ jˈaːd cʰˈɛːnə.",
+   "məlˈaːi ˈʌhɪleː ʈʰjˈaːkkɛː umˈeːɾ jˈaːd cʰˈɛːnə.",
    "malāī ahile ṭhyākkai umer yād chhaina"
   ],
   [
    "मलाई त सही उमेर याद छैन अहिले।",
-   "məlˈaːiː tˈʌ səhˈiː ʊmˈeːɾ jˈaːd cʰˈɛːnə ˈʌhɪleː.",
+   "məlˈaːi tˈʌ səhˈiː umˈeːɾ jˈaːd cʰˈɛːnə ˈʌhɪleː.",
    "malāī ta sahī umer yād chhaina ahile"
   ],
   [
    "मलाई ठ्याक्कै उमेर याद छैन अहिले।",
-   "məlˈaːiː ʈʰjˈaːkkɛː ʊmˈeːɾ jˈaːd cʰˈɛːnə ˈʌhɪleː.",
+   "məlˈaːi ʈʰjˈaːkkɛː umˈeːɾ jˈaːd cʰˈɛːnə ˈʌhɪleː.",
    "malāī ṭhyākkai umer yād chhaina ahile"
   ],
   [
    "के डराएको? फालतू कुरा नगर।",
-   "kˈeː ɖəɾˈaːeːkoː? pʰˈaːlətuː kʊɾˈaː nˈʌɡəɾə.",
+   "kˈeː ɖəɾˈaːeːkoː? pʰˈaːlətʊ kuɾˈaː nˈʌɡəɾə.",
    "ke ḍarāeko? phālatū kurā nagara"
   ],
   [
    "के डराएको? बेढङ्गा कुरा नगर।",
-   "kˈeː ɖəɾˈaːeːkoː? bˈeːɖʰəŋɡaː kʊɾˈaː nˈʌɡəɾə.",
+   "kˈeː ɖəɾˈaːeːkoː? bˈeːɖʰəŋɡaː kuɾˈaː nˈʌɡəɾə.",
    "ke ḍarāeko? beḍhanggā kurā nagara"
   ],
   [
    "ओहो, रोएको थियौ? धेरै भावुक भएको होला।",
-   "ˈoːhoː, ɾˈoːeːkoː tʰɪjˈɔː? dʰˈeːɾɛː bʰˈaːbʊk bʰəˈeːkoː hˈoːlaː.",
+   "ˈoːhoː, ɾˈoːeːkoː tʰɪjˈɔː? dʰˈeːɾɛː bʰˈaːbuk bʰəˈeːkoː hˈoːlaː.",
    "oho, roeko thiyau? dherai bhābuk bhaeko holā"
   ],
   [
    "ओहो, तिमी रोएको थियौ? धेरै भावुक भएको रहेछ।",
-   "ˈoːhoː, tɪmˈiː ɾˈoːeːkoː tʰɪjˈɔː? dʰˈeːɾɛː bʰˈaːbʊk bʰəˈeːkoː ɾəhˈeːcʰə.",
+   "ˈoːhoː, tɪmˈiː ɾˈoːeːkoː tʰɪjˈɔː? dʰˈeːɾɛː bʰˈaːbuk bʰəˈeːkoː ɾəhˈeːcʰə.",
    "oho, timī roeko thiyau? dherai bhābuk bhaeko rahechha"
   ],
   [
    "ओहो, तैँ रोएको? धेरै भावुक भएको रहेछ।",
-   "ˈoːhoː, tˈɛ̃ː ɾˈoːeːkoː? dʰˈeːɾɛː bʰˈaːbʊk bʰəˈeːkoː ɾəhˈeːcʰə.",
+   "ˈoːhoː, tˈɛ̃ ɾˈoːeːkoː? dʰˈeːɾɛː bʰˈaːbuk bʰəˈeːkoː ɾəhˈeːcʰə.",
    "oho, taĩ roeko? dherai bhābuk bhaeko rahechha"
   ],
   [
    "छिटो आऊ, दाल चिसो भयो।",
-   "cʰɪʈˈoː ˈaːuː, dˈaːl cɪsˈoː bʰəjˈoː.",
+   "cʰɪʈˈoː ˈaːʊ, dˈaːl cɪsˈoː bʰəjˈoː.",
    "chhiṭo āū, dāl chiso bhayo"
   ],
   [
    "आऊ, बस। मैले भात, कालो दाल, गुन्द्रुक बनाएको छु।",
-   "ˈaːuː, bˈʌsə. mˈɛːleː bʰˈaːt, kˈaːloː dˈaːl, ɡˈʊndɾʊk bənˈaːeːkoː cʰˈʊ.",
+   "ˈaːʊ, bˈʌsə. mˈɛːleː bʰˈaːt, kˈaːloː dˈaːl, ɡˈundɾuk bənˈaːeːkoː cʰˈu.",
    "āū, basa. maile bhāt, kālo dāl, gundruk banāeko chhu"
   ],
   [
    "आऊ, बस। भात, कालो दाल, अनि गुन्द्रुक बनाएँ।",
-   "ˈaːuː, bˈʌsə. bʰˈaːt, kˈaːloː dˈaːl, ˈʌnɪ ɡˈʊndɾʊk bənˈaːẽː.",
+   "ˈaːʊ, bˈʌsə. bʰˈaːt, kˈaːloː dˈaːl, ˈʌnɪ ɡˈundɾuk bənˈaːẽ.",
    "āū, basa. bhāt, kālo dāl, ani gundruk banāẽ"
   ],
   [
    "आऊ, यता बस। भात बनाएँ, कालो दाल, अनि गुन्द्रुक।",
-   "ˈaːuː, jətˈaː bˈʌsə. bʰˈaːt bənˈaːẽː, kˈaːloː dˈaːl, ˈʌnɪ ɡˈʊndɾʊk.",
+   "ˈaːʊ, jətˈaː bˈʌsə. bʰˈaːt bənˈaːẽ, kˈaːloː dˈaːl, ˈʌnɪ ɡˈundɾuk.",
    "āū, yatā basa. bhāt banāẽ, kālo dāl, ani gundruk"
   ],
   [
    "ए, थाकेको होला। पहिले हात धोऊ आऊ।",
-   "ˈeː, tʰˈaːkeːkoː hˈoːlaː. pˈʌhɪleː hˈaːt dʰˈoːuː ˈaːuː.",
+   "ˈeː, tʰˈaːkeːkoː hˈoːlaː. pˈʌhɪleː hˈaːt dʰˈoːʊ ˈaːʊ.",
    "e, thākeko holā. pahile hāt dhoū āū"
   ],
   [
    "ए, त्यो त धेरै थकाइ लाग्ला। पहिले हात धुन आऊ।",
-   "ˈeː, tjˈoː tˈʌ dʰˈeːɾɛː tʰəkˈaːɪ lˈaːɡlaː. pˈʌhɪleː hˈaːt dʰˈʊn ˈaːuː.",
+   "ˈeː, tjˈoː tˈʌ dʰˈeːɾɛː tʰəkˈaːɪ lˈaːɡlaː. pˈʌhɪleː hˈaːt dʰˈun ˈaːʊ.",
    "e, tyo ta dherai thakāi lāglā. pahile hāt dhun āū"
   ],
   [
    "ए, कति गाह्रो भएको होला। पहिले हात धोएर आऊ।",
-   "ˈeː, kˈʌtɪ ɡˈaːhɾoː bʰəˈeːkoː hˈoːlaː. pˈʌhɪleː hˈaːt dʰˈoːeːɾə ˈaːuː.",
+   "ˈeː, kˈʌtɪ ɡˈaːhɾoː bʰəˈeːkoː hˈoːlaː. pˈʌhɪleː hˈaːt dʰˈoːeːɾə ˈaːʊ.",
    "e, kati gāhro bhaeko holā. pahile hāt dhoera āū"
   ],
   [
    "छतको तरकारीमा पानी हालेँ। यसलाई हेर चाहिन्छ।",
-   "cʰˈʌtkoː tˈʌɾkaːɾiːmaː pˈaːniː hˈaːlẽː. jˈʌslaːiː hˈeːɾə cˈaːhɪncʰə.",
+   "cʰˈʌtkoː tˈʌrrkaːɾɪːmaː pˈaːni hˈaːlẽ. jˈʌslaːi hˈeːɾə cˈaːhɪncʰə.",
    "chhatko tarkārīmā pānī hālẽ. yaslāī hera chāhinchha"
   ],
   [
    "छतको तरकारीलाई पानी हालेँ। यसलाई हेरिरहनुपर्छ।",
-   "cʰˈʌtkoː tˈʌɾkaːɾiːlaːiː pˈaːniː hˈaːlẽː. jˈʌslaːiː hˈeːɾɪɾəhənʊpəɾcʰə.",
+   "cʰˈʌtkoː tˈʌrrkaːɾɪːlaːi pˈaːni hˈaːlẽ. jˈʌslaːi hˈeːɾɪɾəhənupərrcʰə.",
    "chhatko tarkārīlāī pānī hālẽ. yaslāī herirahanuparchha"
   ],
   [
    "छतको तरकारीलाई पानी हालेँ। यसलाई हेर गर्नुपर्छ।",
-   "cʰˈʌtkoː tˈʌɾkaːɾiːlaːiː pˈaːniː hˈaːlẽː. jˈʌslaːiː hˈeːɾə ɡˈʌɾnʊpəɾcʰə.",
+   "cʰˈʌtkoː tˈʌrrkaːɾɪːlaːi pˈaːni hˈaːlẽ. jˈʌslaːi hˈeːɾə ɡˈʌrrnupərrcʰə.",
    "chhatko tarkārīlāī pānī hālẽ. yaslāī hera garnuparchha"
   ],
   [
@@ -1617,82 +1617,82 @@
   ],
   [
    "हो, राम्रोसँग हुर्कदैछन्। अब यति रातो भयो।",
-   "hˈoː, ɾˈaːmɾoːsə̃ɡə hˈʊɾkədɛːcʰən. ˈʌbə jˈʌtɪ ɾˈaːtoː bʰəjˈoː.",
+   "hˈoː, ɾˈaːmɾoːsə̃ɡə hˈurrkədɛːcʰən. ˈʌbə jˈʌtɪ ɾˈaːtoː bʰəjˈoː.",
    "ho, rāmrosãga hurkadaichhan. aba yati rāto bhayo"
   ],
   [
    "तिमीले बनाउन सक्छौ। पछि म मद्दत गर्दिन्छु।",
-   "tɪmˈiːleː bənˈaːʊnə sˈʌkcʰɔː. pˈʌcʰɪ mˈʌ mˈʌddət ɡˈʌɾdɪncʰʊ.",
+   "tɪmˈiːleː bənˈaːunə sˈʌkcʰɔː. pˈʌcʰɪ mˈʌ mˈʌddət ɡˈʌrrdɪncʰu.",
    "timīle banāuna sakchhau. pachhi ma maddat gardinchhu"
   ],
   [
    "तिमी बनाउन सक्छौ। पछि म मद्दत गर्छु।",
-   "tɪmˈiː bənˈaːʊnə sˈʌkcʰɔː. pˈʌcʰɪ mˈʌ mˈʌddət ɡˈʌɾcʰʊ.",
+   "tɪmˈiː bənˈaːunə sˈʌkcʰɔː. pˈʌcʰɪ mˈʌ mˈʌddət ɡˈʌrrcʰu.",
    "timī banāuna sakchhau. pachhi ma maddat garchhu"
   ],
   [
    "तँ बनाउन सक्छस्। पछि म मद्दत गर्छु।",
-   "tˈʌ̃ bənˈaːʊnə sˈʌkcʰəs. pˈʌcʰɪ mˈʌ mˈʌddət ɡˈʌɾcʰʊ.",
+   "tˈʌ̃ bənˈaːunə sˈʌkcʰəs. pˈʌcʰɪ mˈʌ mˈʌddət ɡˈʌrrcʰu.",
    "tã banāuna sakchhas. pachhi ma maddat garchhu"
   ],
   [
    "बुवा छिमेकी हरि सँग चिया खाँदै हुनुहुन्छ।",
-   "bʊbˈaː cʰɪmˈeːkiː hˈʌɾɪ sˈʌ̃ɡə cɪjˈaː kʰˈãːdɛː hˈʊnʊhʊncʰə.",
+   "bubˈaː cʰɪmˈeːki hˈʌɾɪ sˈʌ̃ɡə cɪjˈaː kʰˈãdɛː hˈunuhuncʰə.",
    "bubā chhimekī hari sãga chiyā khā̃dai hunuhunchha"
   ],
   [
    "बुवा छिमेकी हरि कहाँ चिया खाएर हुनुहुन्छ।",
-   "bʊbˈaː cʰɪmˈeːkiː hˈʌɾɪ kəhˈãː cɪjˈaː kʰˈaːeːɾə hˈʊnʊhʊncʰə.",
+   "bubˈaː cʰɪmˈeːki hˈʌɾɪ kəhˈã cɪjˈaː kʰˈaːeːɾə hˈunuhuncʰə.",
    "bubā chhimekī hari kahā̃ chiyā khāera hunuhunchha"
   ],
   [
    "साँच्चै? त्यो राम्रो खबर हो।",
-   "sˈãːccɛː? tjˈoː ɾˈaːmɾoː kʰˈʌbəɾ hˈoː.",
+   "sˈãccɛː? tjˈoː ɾˈaːmɾoː kʰˈʌbəɾ hˈoː.",
    "sā̃chchai? tyo rāmro khabar ho"
   ],
   [
    "ओहो, यो त निकै राम्रो खबर भयो। म उसको लागि खुसी छु।",
-   "ˈoːhoː, jˈoː tˈʌ nɪkˈɛː ɾˈaːmɾoː kʰˈʌbəɾ bʰəjˈoː. mˈʌ ˈʊskoː lˈaːɡɪ kʰʊsˈiː cʰˈʊ.",
+   "ˈoːhoː, jˈoː tˈʌ nɪkˈɛː ɾˈaːmɾoː kʰˈʌbəɾ bʰəjˈoː. mˈʌ ˈuskoː lˈaːɡɪ kʰusˈiː cʰˈu.",
    "oho, yo ta nikai rāmro khabar bhayo. ma usko lāgi khusī chhu"
   ],
   [
    "ओहो, यो त एकदम राम्रो खबर भयो। म त उसको लागि खुसी छु।",
-   "ˈoːhoː, jˈoː tˈʌ ˈeːkdəm ɾˈaːmɾoː kʰˈʌbəɾ bʰəjˈoː. mˈʌ tˈʌ ˈʊskoː lˈaːɡɪ kʰʊsˈiː cʰˈʊ.",
+   "ˈoːhoː, jˈoː tˈʌ ˈeːkdəm ɾˈaːmɾoː kʰˈʌbəɾ bʰəjˈoː. mˈʌ tˈʌ ˈuskoː lˈaːɡɪ kʰusˈiː cʰˈu.",
    "oho, yo ta ekdam rāmro khabar bhayo. ma ta usko lāgi khusī chhu"
   ],
   [
    "ए, यो त राम्रो खबर भयो। मलाई त उसको लागि खुसी लाग्यो।",
-   "ˈeː, jˈoː tˈʌ ɾˈaːmɾoː kʰˈʌbəɾ bʰəjˈoː. məlˈaːiː tˈʌ ˈʊskoː lˈaːɡɪ kʰʊsˈiː lˈaːɡjoː.",
+   "ˈeː, jˈoː tˈʌ ɾˈaːmɾoː kʰˈʌbəɾ bʰəjˈoː. məlˈaːi tˈʌ ˈuskoː lˈaːɡɪ kʰusˈiː lˈaːɡjoː.",
    "e, yo ta rāmro khabar bhayo. malāī ta usko lāgi khusī lāgyo"
   ],
   [
    "म त सानै हुँदा बिहे गरेकी थिएँ। धेरै पहिलेको कुरा हो।",
-   "mˈʌ tˈʌ sˈaːnɛː hˈʊ̃daː bɪhˈeː ɡəɾˈeːkiː tʰɪˈẽː. dʰˈeːɾɛː pˈʌhɪleːkoː kʊɾˈaː hˈoː.",
+   "mˈʌ tˈʌ sˈaːnɛː hˈũdaː bɪhˈeː ɡəɾˈeːki tʰɪˈẽ. dʰˈeːɾɛː pˈʌhɪleːkoː kuɾˈaː hˈoː.",
    "ma ta sānai hũdā bihe garekī thiẽ. dherai pahileko kurā ho"
   ],
   [
    "म सानो हुँदा बिहे गरेँ। धेरै पहिलेको कुरा हो।",
-   "mˈʌ sˈaːnoː hˈʊ̃daː bɪhˈeː ɡəɾˈẽː. dʰˈeːɾɛː pˈʌhɪleːkoː kʊɾˈaː hˈoː.",
+   "mˈʌ sˈaːnoː hˈũdaː bɪhˈeː ɡəɾˈẽ. dʰˈeːɾɛː pˈʌhɪleːkoː kuɾˈaː hˈoː.",
    "ma sāno hũdā bihe garẽ. dherai pahileko kurā ho"
   ],
   [
    "सानै उमेरमा बिहे गरेको थिएँ। धेरै पहिलेको कुरा हो।",
-   "sˈaːnɛː ʊmˈeːɾmaː bɪhˈeː ɡəɾˈeːkoː tʰɪˈẽː. dʰˈeːɾɛː pˈʌhɪleːkoː kʊɾˈaː hˈoː.",
+   "sˈaːnɛː umˈeːrrmaː bɪhˈeː ɡəɾˈeːkoː tʰɪˈẽ. dʰˈeːɾɛː pˈʌhɪleːkoː kuɾˈaː hˈoː.",
    "sānai umermā bihe gareko thiẽ. dherai pahileko kurā ho"
   ],
   [
    "केको? मूर्ख नबन्नु।",
-   "kˈeːkoː? mˈuːɾkʰə nəbˈʌnnʊ.",
+   "kˈeːkoː? mˈuːrrkʰə nəbˈʌnnu.",
    "keko? mūrkha nabannu"
   ],
   [
    "केको? मूर्ख नबन।",
-   "kˈeːkoː? mˈuːɾkʰə nˈʌbənə.",
+   "kˈeːkoː? mˈuːrrkʰə nˈʌbənə.",
    "keko? mūrkha nabana"
   ],
   [
    "केको? मूर्ख नगर।",
-   "kˈeːkoː? mˈuːɾkʰə nˈʌɡəɾə.",
+   "kˈeːkoː? mˈuːrrkʰə nˈʌɡəɾə.",
    "keko? mūrkha nagara"
   ],
   [
@@ -1712,112 +1712,112 @@
   ],
   [
    "हो, राम्ररी हात धोऊ। दालभात तयार भयो।",
-   "hˈoː, ɾˈaːmɾəɾiː hˈaːt dʰˈoːuː. dˈaːlbʰaːt təjˈaːɾ bʰəjˈoː.",
+   "hˈoː, ɾˈaːmɾəɾi hˈaːt dʰˈoːʊ. dˈaːlbʰaːt təjˈaːɾ bʰəjˈoː.",
    "ho, rāmrarī hāt dhoū. dālbhāt tayār bhayo"
   ],
   [
    "हो, राम्ररी हात धुन। दालभात तयार छ।",
-   "hˈoː, ɾˈaːmɾəɾiː hˈaːt dʰˈʊn. dˈaːlbʰaːt təjˈaːɾ cʰˈʌ.",
+   "hˈoː, ɾˈaːmɾəɾi hˈaːt dʰˈun. dˈaːlbʰaːt təjˈaːɾ cʰˈʌ.",
    "ho, rāmrarī hāt dhun. dālbhāt tayār chha"
   ],
   [
    "हो, राम्रोसँग हात धुन। दालभात तयार भयो।",
-   "hˈoː, ɾˈaːmɾoːsə̃ɡə hˈaːt dʰˈʊn. dˈaːlbʰaːt təjˈaːɾ bʰəjˈoː.",
+   "hˈoː, ɾˈaːmɾoːsə̃ɡə hˈaːt dʰˈun. dˈaːlbʰaːt təjˈaːɾ bʰəjˈoː.",
    "ho, rāmrosãga hāt dhun. dālbhāt tayār bhayo"
   ],
   [
    "हो, भर्खरै खाएँ चिया। आज राम्रो थियो।",
-   "hˈoː, bʰˈʌɾkʰəɾɛː kʰˈaːẽː cɪjˈaː. ˈaːɟə ɾˈaːmɾoː tʰɪjˈoː.",
+   "hˈoː, bʰˈʌrrkʰəɾɛː kʰˈaːẽ cɪjˈaː. ˈaːɟə ɾˈaːmɾoː tʰɪjˈoː.",
    "ho, bharkharai khāẽ chiyā. āja rāmro thiyo"
   ],
   [
    "हो, भर्खरै सकियो। आज राम्रो थियो।",
-   "hˈoː, bʰˈʌɾkʰəɾɛː sˈʌkɪjoː. ˈaːɟə ɾˈaːmɾoː tʰɪjˈoː.",
+   "hˈoː, bʰˈʌrrkʰəɾɛː sˈʌkɪjoː. ˈaːɟə ɾˈaːmɾoː tʰɪjˈoː.",
    "ho, bharkharai sakiyo. āja rāmro thiyo"
   ],
   [
    "पानी पर्दा सधैँ फोहोर हुन्छ। बाटोमा होसियार भएर हिँड।",
-   "pˈaːniː pˈʌɾdaː sədʰˈɛ̃ː pʰˈoːhoːɾ hˈʊncʰə. bˈaːʈoːmaː hˈoːsɪjaːɾ bʰəˈeːɾə hˈɪ̃ɖə.",
+   "pˈaːni pˈʌrrdaː sədʰˈɛ̃ pʰˈoːhoːɾ hˈuncʰə. bˈaːʈoːmaː hˈoːsɪjaːɾ bʰəˈeːɾə hˈɪ̃ɖə.",
    "pānī pardā sadhaĩ phohor hunchha. bāṭomā hosiyār bhaera hĩḍa"
   ],
   [
    "पानी पछि सधैँ फोहोर हुन्छ। बाटोमा राम्ररी हिँड।",
-   "pˈaːniː pˈʌcʰɪ sədʰˈɛ̃ː pʰˈoːhoːɾ hˈʊncʰə. bˈaːʈoːmaː ɾˈaːmɾəɾiː hˈɪ̃ɖə.",
+   "pˈaːni pˈʌcʰɪ sədʰˈɛ̃ pʰˈoːhoːɾ hˈuncʰə. bˈaːʈoːmaː ɾˈaːmɾəɾi hˈɪ̃ɖə.",
    "pānī pachhi sadhaĩ phohor hunchha. bāṭomā rāmrarī hĩḍa"
   ],
   [
    "तीस वर्ष, धेरै लामो समय। बच्चाहरू त धेरै झगडा गर्थे।",
-   "tˈiːs bˈʌɾsə, dʰˈeːɾɛː lˈaːmoː sˈʌməjə. bˈʌccaːhəɾuː tˈʌ dʰˈeːɾɛː ɟʰˈʌɡəɖaː ɡˈʌɾtʰeː.",
+   "tˈiːs bˈʌrrsə, dʰˈeːɾɛː lˈaːmoː sˈʌməjə. bˈʌccaːhəɾʊ tˈʌ dʰˈeːɾɛː ɟʰˈʌɡəɖaː ɡˈʌrrtʰeː.",
    "tīs barsa, dherai lāmo samaya. bachchāharū ta dherai jhagaḍā garthe"
   ],
   [
    "तीस वर्ष, धेरै समय। बच्चाहरू त धेरै झगडा गर्थे।",
-   "tˈiːs bˈʌɾsə, dʰˈeːɾɛː sˈʌməjə. bˈʌccaːhəɾuː tˈʌ dʰˈeːɾɛː ɟʰˈʌɡəɖaː ɡˈʌɾtʰeː.",
+   "tˈiːs bˈʌrrsə, dʰˈeːɾɛː sˈʌməjə. bˈʌccaːhəɾʊ tˈʌ dʰˈeːɾɛː ɟʰˈʌɡəɖaː ɡˈʌrrtʰeː.",
    "tīs barsa, dherai samaya. bachchāharū ta dherai jhagaḍā garthe"
   ],
   [
    "तीस वर्ष, धेरै समय। बालबालिका एकदम अल्छी हुन्थे।",
-   "tˈiːs bˈʌɾsə, dʰˈeːɾɛː sˈʌməjə. bˈaːlbaːlɪkaː ˈeːkdəm ˈʌlcʰiː hˈʊntʰeː.",
+   "tˈiːs bˈʌrrsə, dʰˈeːɾɛː sˈʌməjə. bˈaːlbaːlɪkaː ˈeːkdəm ˈʌlcʰi hˈuntʰeː.",
    "tīs barsa, dherai samaya. bālbālikā ekdam alchhī hunthe"
   ],
   [
    "गणित त सधैं गाह्रो हुन्छ। सिक्न मन छ भने अझ धेरै अभ्यास गर्नुपर्छ।",
-   "ɡˈʌnɪt tˈʌ sədʰˈɛ̃ː ɡˈaːhɾoː hˈʊncʰə. sˈɪknə mˈʌn cʰˈʌ bʰənˈeː ˈʌɟʰə dʰˈeːɾɛː ˈʌbʰjaːs ɡˈʌɾnʊpəɾcʰə.",
+   "ɡˈʌnɪt tˈʌ sədʰˈɛ̃ ɡˈaːhɾoː hˈuncʰə. sˈɪknə mˈʌn cʰˈʌ bʰənˈeː ˈʌɟʰə dʰˈeːɾɛː ˈʌbʰjaːs ɡˈʌrrnupərrcʰə.",
    "ganit ta sadhaĩ gāhro hunchha. sikna man chha bhane ajha dherai abhyās garnuparchha"
   ],
   [
    "गणित सधैँ गाह्रो हुन्छ। सिक्न मन छ भने अझ धेरै अभ्यास गर्नुपर्छ।",
-   "ɡˈʌnɪt sədʰˈɛ̃ː ɡˈaːhɾoː hˈʊncʰə. sˈɪknə mˈʌn cʰˈʌ bʰənˈeː ˈʌɟʰə dʰˈeːɾɛː ˈʌbʰjaːs ɡˈʌɾnʊpəɾcʰə.",
+   "ɡˈʌnɪt sədʰˈɛ̃ ɡˈaːhɾoː hˈuncʰə. sˈɪknə mˈʌn cʰˈʌ bʰənˈeː ˈʌɟʰə dʰˈeːɾɛː ˈʌbʰjaːs ɡˈʌrrnupərrcʰə.",
    "ganit sadhaĩ gāhro hunchha. sikna man chha bhane ajha dherai abhyās garnuparchha"
   ],
   [
    "गणित सधैं गाह्रो हुन्छ। सिक्नु छ भने अझ धेरै अभ्यास गर्नुपर्छ।",
-   "ɡˈʌnɪt sədʰˈɛ̃ː ɡˈaːhɾoː hˈʊncʰə. sˈɪknʊ cʰˈʌ bʰənˈeː ˈʌɟʰə dʰˈeːɾɛː ˈʌbʰjaːs ɡˈʌɾnʊpəɾcʰə.",
+   "ɡˈʌnɪt sədʰˈɛ̃ ɡˈaːhɾoː hˈuncʰə. sˈɪknu cʰˈʌ bʰənˈeː ˈʌɟʰə dʰˈeːɾɛː ˈʌbʰjaːs ɡˈʌrrnupərrcʰə.",
    "ganit sadhaĩ gāhro hunchha. siknu chha bhane ajha dherai abhyās garnuparchha"
   ],
   [
    "मलाई त आशा छ! म एकदम जोडले हौसला दिन्छु।",
-   "məlˈaːiː tˈʌ ˈaːsaː cʰˈʌ! mˈʌ ˈeːkdəm ɟˈoːɖleː hˈɔːsəlaː dˈɪncʰʊ.",
+   "məlˈaːi tˈʌ ˈaːsaː cʰˈʌ! mˈʌ ˈeːkdəm ɟˈoːɖleː hˈɔːsəlaː dˈɪncʰu.",
    "malāī ta āsā chha! ma ekdam joḍle hausalā dinchhu"
   ],
   [
    "आशा गर्छु! म तिमीहरूको लागि ठूलो आवाजमा हौसला दिन्छु।",
-   "ˈaːsaː ɡˈʌɾcʰʊ! mˈʌ tɪmˈiːhəɾuːkoː lˈaːɡɪ ʈʰˈuːloː ˈaːwaːɟmaː hˈɔːsəlaː dˈɪncʰʊ.",
+   "ˈaːsaː ɡˈʌrrcʰu! mˈʌ tɪmˈiːhəɾʊkoː lˈaːɡɪ ʈʰˈuːloː ˈaːwaːɟmaː hˈɔːsəlaː dˈɪncʰu.",
    "āsā garchhu! ma timīharūko lāgi ṭhūlo āwājmā hausalā dinchhu"
   ],
   [
    "मलाई पनि त्यस्तै आशा छ! म उनीहरूलाई जोडले समर्थन गर्छु।",
-   "məlˈaːiː pˈʌnɪ tjˈʌstɛː ˈaːsaː cʰˈʌ! mˈʌ ʊnˈiːhəɾuːlaːiː ɟˈoːɖleː səmˈʌɾtʰən ɡˈʌɾcʰʊ.",
+   "məlˈaːi pˈʌnɪ tjˈʌstɛː ˈaːsaː cʰˈʌ! mˈʌ unˈiːhəɾʊlaːi ɟˈoːɖleː səmˈʌrrtʰən ɡˈʌrrcʰu.",
    "malāī pani tyastai āsā chha! ma unīharūlāī joḍle samarthan garchhu"
   ],
   [
    "कुकुर? ठीक छ, राम्रोसँग पाल्नुपर्छ तिमीले।",
-   "kˈʊkʊɾ? ʈʰˈiːk cʰˈʌ, ɾˈaːmɾoːsə̃ɡə pˈaːlnʊpəɾcʰə tɪmˈiːleː.",
+   "kˈukuɾ? ʈʰˈiːk cʰˈʌ, ɾˈaːmɾoːsə̃ɡə pˈaːlnupərrcʰə tɪmˈiːleː.",
    "kukur? ṭhīk chha, rāmrosãga pālnuparchha timīle"
   ],
   [
    "कुकुर? राम्रोसँग हेर्नुपर्छ त।",
-   "kˈʊkʊɾ? ɾˈaːmɾoːsə̃ɡə hˈeːɾnʊpəɾcʰə tˈʌ.",
+   "kˈukuɾ? ɾˈaːmɾoːsə̃ɡə hˈeːrrnupərrcʰə tˈʌ.",
    "kukur? rāmrosãga hernuparchha ta"
   ],
   [
    "कुकुर? हुन्छ, राम्ररी हेर है।",
-   "kˈʊkʊɾ? hˈʊncʰə, ɾˈaːmɾəɾiː hˈeːɾə hˈɛː.",
+   "kˈukuɾ? hˈuncʰə, ɾˈaːmɾəɾi hˈeːɾə hˈɛː.",
    "kukur? hunchha, rāmrarī hera hai"
   ],
   [
    "हरिको ठाउँमा जाँदा लिन सक्छौ।",
-   "hˈʌɾɪkoː ʈʰˈaːʊ̃maː ɟˈãːdaː lˈɪnə sˈʌkcʰɔː.",
+   "hˈʌɾɪkoː ʈʰˈaːũmaː ɟˈãdaː lˈɪnə sˈʌkcʰɔː.",
    "hariko ṭhāũmā jā̃dā lina sakchhau"
   ],
   [
    "आज हरि नजिक जाँदा लिन सक्छौ।",
-   "ˈaːɟə hˈʌɾɪ nˈʌɟɪk ɟˈãːdaː lˈɪnə sˈʌkcʰɔː.",
+   "ˈaːɟə hˈʌɾɪ nˈʌɟɪk ɟˈãdaː lˈɪnə sˈʌkcʰɔː.",
    "āja hari najik jā̃dā lina sakchhau"
   ],
   [
    "हरिकाक जाँदा मनमा लिन सक्छस्।",
-   "hˈʌɾɪkaːk ɟˈãːdaː mˈʌnmaː lˈɪnə sˈʌkcʰəs.",
+   "hˈʌɾɪkaːk ɟˈãdaː mˈʌnmaː lˈɪnə sˈʌkcʰəs.",
    "harikāk jā̃dā manmā lina sakchhas"
   ],
   [
@@ -1832,82 +1832,82 @@
   ],
   [
    "ब्याट्री पुरानो होला। पसलमा देखाउनु पर्छ।",
-   "bjˈaːʈɾiː pʊɾˈaːnoː hˈoːlaː. pəsˈʌlmaː dˈeːkʰaːʊnʊ pˈʌɾcʰə.",
+   "bjˈaːʈɾi puɾˈaːnoː hˈoːlaː. pəsˈʌlmaː dˈeːkʰaːunu pˈʌrrcʰə.",
    "byāṭrī purāno holā. pasalmā dekhāunu parchha"
   ],
   [
    "ब्याट्री पुरानो भयो होला। पसलमा देखाउनु पर्छ।",
-   "bjˈaːʈɾiː pʊɾˈaːnoː bʰəjˈoː hˈoːlaː. pəsˈʌlmaː dˈeːkʰaːʊnʊ pˈʌɾcʰə.",
+   "bjˈaːʈɾi puɾˈaːnoː bʰəjˈoː hˈoːlaː. pəsˈʌlmaː dˈeːkʰaːunu pˈʌrrcʰə.",
    "byāṭrī purāno bhayo holā. pasalmā dekhāunu parchha"
   ],
   [
    "ब्याट्री पुरानो भयो होला। पसलमा देखाउनुस्।",
-   "bjˈaːʈɾiː pʊɾˈaːnoː bʰəjˈoː hˈoːlaː. pəsˈʌlmaː dˈeːkʰaːʊnʊs.",
+   "bjˈaːʈɾi puɾˈaːnoː bʰəjˈoː hˈoːlaː. pəsˈʌlmaː dˈeːkʰaːunus.",
    "byāṭrī purāno bhayo holā. pasalmā dekhāunus"
   ],
   [
    "मलाई त मूल्य थाहा छैन। टेक्नीशियनलाई सोध्नुपर्छ।",
-   "məlˈaːiː tˈʌ mˈuːljə tʰˈaːhaː cʰˈɛːnə. ʈˈeːkniːsɪjənlaːiː sˈoːdʰnʊpəɾcʰə.",
+   "məlˈaːi tˈʌ mˈuːljə tʰˈaːhaː cʰˈɛːnə. ʈˈeːknɪːsɪjənlaːi sˈoːdʰnupərrcʰə.",
    "malāī ta mūlya thāhā chhaina. ṭeknīsiyanlāī sodhnuparchha"
   ],
   [
    "मलाई मूल्य थाहा छैन। टेक्निसियनलाई सोधनुपर्छ।",
-   "məlˈaːiː mˈuːljə tʰˈaːhaː cʰˈɛːnə. ʈˈeːknɪsɪjənlaːiː sˈoːdʰənʊpəɾcʰə.",
+   "məlˈaːi mˈuːljə tʰˈaːhaː cʰˈɛːnə. ʈˈeːknɪsɪjənlaːi sˈoːdʰənupərrcʰə.",
    "malāī mūlya thāhā chhaina. ṭeknisiyanlāī sodhanuparchha"
   ],
   [
    "मलाई त मूल्य थाहा छैन। टेक्निष्टलाई सोध त।",
-   "məlˈaːiː tˈʌ mˈuːljə tʰˈaːhaː cʰˈɛːnə. ʈˈeːknɪsʈəlaːiː sˈoːdʰə tˈʌ.",
+   "məlˈaːi tˈʌ mˈuːljə tʰˈaːhaː cʰˈɛːnə. ʈˈeːknɪsʈəlaːi sˈoːdʰə tˈʌ.",
    "malāī ta mūlya thāhā chhaina. ṭeknisṭalāī sodha ta"
   ],
   [
    "कुकुर पाल्ने कुरा गर्दै थियौ।",
-   "kˈʊkʊɾ pˈaːlneː kʊɾˈaː ɡˈʌɾdɛː tʰɪjˈɔː.",
+   "kˈukuɾ pˈaːlneː kuɾˈaː ɡˈʌrrdɛː tʰɪjˈɔː.",
    "kukur pālne kurā gardai thiyau"
   ],
   [
    "धन्यवाद। मलाई अलि आँखा कमजोर हुँदैछ।",
-   "dʰˈʌnjəbaːd. məlˈaːiː ˈʌlɪ ˈãːkʰaː kˈʌmɟoːɾ hˈʊ̃dɛːcʰə.",
+   "dʰˈʌnjəbaːd. məlˈaːi ˈʌlɪ ˈãkʰaː kˈʌmɟoːɾ hˈũdɛːcʰə.",
    "dhanyabād. malāī ali ā̃khā kamjor hũdaichha"
   ],
   [
    "धन्यवाद। आजकल मेरो आँखा अलि कमजोर भयो।",
-   "dʰˈʌnjəbaːd. ˈaːɟkəl mˈeːɾoː ˈãːkʰaː ˈʌlɪ kˈʌmɟoːɾ bʰəjˈoː.",
+   "dʰˈʌnjəbaːd. ˈaːɟkəl mˈeːɾoː ˈãkʰaː ˈʌlɪ kˈʌmɟoːɾ bʰəjˈoː.",
    "dhanyabād. ājkal mero ā̃khā ali kamjor bhayo"
   ],
   [
    "छत फेरि चुहियो।",
-   "cʰˈʌt pʰˈeːɾɪ cˈʊhɪjoː.",
+   "cʰˈʌt pʰˈeːɾɪ cˈuhɪjoː.",
    "chhat pheri chuhiyo"
   ],
   [
    "पानी टपटप चुहिरहेको छ, तल बाल्टिन थाप त।",
-   "pˈaːniː ʈˈʌpəʈəp cˈʊhɪɾəheːkoː cʰˈʌ, tˈʌlə bˈaːlʈɪn tʰˈaːpə tˈʌ.",
+   "pˈaːni ʈˈʌpəʈəp cˈuhɪɾəheːkoː cʰˈʌ, tˈʌlə bˈaːlʈɪn tʰˈaːpə tˈʌ.",
    "pānī ṭapaṭap chuhiraheko chha, tala bālṭin thāpa ta"
   ],
   [
    "धारा राम्ररी बन्दै हुँदैन।",
-   "dʰˈaːɾaː ɾˈaːmɾəɾiː bˈʌndɛː hˈʊ̃dɛːnə.",
+   "dʰˈaːɾaː ɾˈaːmɾəɾi bˈʌndɛː hˈũdɛːnə.",
    "dhārā rāmrarī bandai hũdaina"
   ],
   [
    "ट्याङ्की रित्तो छ, पानी छैन।",
-   "ʈjˈaːŋkiː ɾˈɪttoː cʰˈʌ, pˈaːniː cʰˈɛːnə.",
+   "ʈjˈaːŋki ɾˈɪttoː cʰˈʌ, pˈaːni cʰˈɛːnə.",
    "ṭyāngkī ritto chha, pānī chhaina"
   ],
   [
    "भोलि बिहान पानी आउँछ, ड्रम भर्नुपर्छ।",
-   "bʰˈoːlɪ bɪhˈaːnə pˈaːniː ˈaːʊ̃cʰə, ɖɾˈʌm bʰˈʌɾnʊpəɾcʰə.",
+   "bʰˈoːlɪ bɪhˈaːnə pˈaːni ˈaːũcʰə, ɖɾˈʌm bʰˈʌrrnupərrcʰə.",
    "bholi bihāna pānī āũchha, ḍram bharnuparchha"
   ],
   [
    "म पछि हेरिदिन्छु।",
-   "mˈʌ pˈʌcʰɪ hˈeːɾɪdɪncʰʊ.",
+   "mˈʌ pˈʌcʰɪ hˈeːɾɪdɪncʰu.",
    "ma pachhi heridinchhu"
   ],
   [
    "प्लम्बर बोलाउनुपर्छ।",
-   "plˈʌmbəɾ bˈoːlaːʊnʊpəɾcʰə.",
+   "plˈʌmbəɾ bˈoːlaːunupərrcʰə.",
    "plambar bolāunuparchha"
   ],
   [
@@ -1922,7 +1922,7 @@
   ],
   [
    "फेरि बत्ती गयो।",
-   "pʰˈeːɾɪ bˈʌttiː ɡəjˈoː.",
+   "pʰˈeːɾɪ bˈʌtti ɡəjˈoː.",
    "pheri battī gayo"
   ],
   [
@@ -1932,52 +1932,52 @@
   ],
   [
    "बल्ब बिस्तारै घुमाऊ, निस्किन्छ।",
-   "bˈʌlb bˈɪstaːɾɛː ɡʰʊmˈaːuː, nˈɪskɪncʰə.",
+   "bˈʌlb bˈɪstaːɾɛː ɡʰumˈaːʊ, nˈɪskɪncʰə.",
    "balb bistārai ghumāū, niskinchha"
   ],
   [
    "बल्ब फ्युज भएछ, दराजमा नयाँ छ।",
-   "bˈʌlb pʰjˈʊɟ bʰəˈeːcʰə, dəɾˈaːɟmaː nəjˈãː cʰˈʌ.",
+   "bˈʌlb pʰjˈuɟ bʰəˈeːcʰə, dəɾˈaːɟmaː nəjˈã cʰˈʌ.",
    "balb phyuj bhaechha, darājmā nayā̃ chha"
   ],
   [
    "बत्ती बालेकै ठिक छ, ननिभाऊ।",
-   "bˈʌttiː bˈaːleːkɛː ʈʰˈɪk cʰˈʌ, nˈʌnɪbʰaːuː.",
+   "bˈʌtti bˈaːleːkɛː ʈʰˈɪk cʰˈʌ, nˈʌnɪbʰaːʊ.",
    "battī bālekai ṭhik chha, nanibhāū"
   ],
   [
    "जाँदा बत्ती निभाइदिनु है।",
-   "ɟˈãːdaː bˈʌttiː nɪbʰˈaːɪdɪnʊ hˈɛː.",
+   "ɟˈãdaː bˈʌtti nɪbʰˈaːɪdɪnu hˈɛː.",
    "jā̃dā battī nibhāidinu hai"
   ],
   [
    "टर्च कता राखेँ मैले?",
-   "ʈˈʌɾc kətˈaː ɾˈaːkʰẽː mˈɛːleː?",
+   "ʈˈʌrrc kətˈaː ɾˈaːkʰẽ mˈɛːleː?",
    "ṭarch katā rākhẽ maile?"
   ],
   [
    "यो महिना बत्तीको बिल धेरै आयो।",
-   "jˈoː mˈʌhɪnaː bˈʌttiːkoː bˈɪl dʰˈeːɾɛː ˈaːjoː.",
+   "jˈoː mˈʌhɪnaː bˈʌttɪːkoː bˈɪl dʰˈeːɾɛː ˈaːjoː.",
    "yo mahinā battīko bil dherai āyo"
   ],
   [
    "पेचकस ल्याऊ त, बाकसमा छ।",
-   "pˈeːcəkəs ljˈaːuː tˈʌ, bˈaːkəsmaː cʰˈʌ.",
+   "pˈeːcəkəs ljˈaːʊ tˈʌ, bˈaːkəsmaː cʰˈʌ.",
    "pechakas lyāū ta, bākasmā chha"
   ],
   [
    "आफैँ बनाउने? वाह!",
-   "ˈaːpʰɛ̃ː bənˈaːʊneː? wˈaːh!",
+   "ˈaːpʰɛ̃ bənˈaːuneː? wˈaːh!",
    "āphaĩ banāune? wāh!"
   ],
   [
    "एकछिन यो समाऊ त।",
-   "ˈeːkcʰɪn jˈoː səmˈaːuː tˈʌ.",
+   "ˈeːkcʰɪn jˈoː səmˈaːʊ tˈʌ.",
    "ekchhin yo samāū ta"
   ],
   [
    "हातमै भाँचियो।",
-   "hˈaːtmɛː bʰˈãːcɪjoː.",
+   "hˈaːtmɛː bʰˈãcɪjoː.",
    "hātmai bhā̃chiyo"
   ],
   [
@@ -1987,7 +1987,7 @@
   ],
   [
    "कुनाको हरिले सस्तोमा बनाइदिन्छ।",
-   "kʊnˈaːkoː hˈʌɾɪleː sˈʌstoːmaː bənˈaːɪdɪncʰə.",
+   "kunˈaːkoː hˈʌɾɪleː sˈʌstoːmaː bənˈaːɪdɪncʰə.",
    "kunāko harile sastomā banāidinchha"
   ],
   [
@@ -1997,7 +1997,7 @@
   ],
   [
    "घरीघरी खुस्किन्छ।",
-   "ɡʰəɾˈiːɡʰəɾiː kʰˈʊskɪncʰə.",
+   "ɡʰəɾˈiːɡʰəɾi kʰˈuskɪncʰə.",
    "gharīgharī khuskinchha"
   ],
   [
@@ -2007,12 +2007,12 @@
   ],
   [
    "मेरो फोनको चार्ज सकियो।",
-   "mˈeːɾoː pʰˈoːnkoː cˈaːɾɟ sˈʌkɪjoː.",
+   "mˈeːɾoː pʰˈoːnkoː cˈaːrrɟ sˈʌkɪjoː.",
    "mero phonko chārj sakiyo"
   ],
   [
    "चार्जमा राख्यौ?",
-   "cˈaːɾɟmaː ɾˈaːkʰjɔː?",
+   "cˈaːrrɟmaː ɾˈaːkʰjɔː?",
    "chārjmā rākhyau?"
   ],
   [
@@ -2032,7 +2032,7 @@
   ],
   [
    "कसैले फोन गर्छ अनि काट्छ।",
-   "kəsˈɛːleː pʰˈoːn ɡˈʌɾcʰə ˈʌnɪ kˈaːʈcʰə.",
+   "kəsˈɛːleː pʰˈoːn ɡˈʌrrcʰə ˈʌnɪ kˈaːʈcʰə.",
    "kasaile phon garchha ani kāṭchha"
   ],
   [
@@ -2042,12 +2042,12 @@
   ],
   [
    "यो फोटो कसरी पठाउने?",
-   "jˈoː pʰˈoːʈoː kˈʌsəɾiː pəʈʰˈaːʊneː?",
+   "jˈoː pʰˈoːʈoː kˈʌsəɾi pəʈʰˈaːuneː?",
    "yo phoṭo kasarī paṭhāune?"
   ],
   [
    "नयाँ त महँगो पर्छ।",
-   "nəjˈãː tˈʌ məhˈʌ̃ɡoː pˈʌɾcʰə.",
+   "nəjˈã tˈʌ məhˈʌ̃ɡoː pˈʌrrcʰə.",
    "nayā̃ ta mahãgo parchha"
   ],
   [
@@ -2057,27 +2057,27 @@
   ],
   [
    "के थिचेछु कुन्नि, सबै हरायो।",
-   "kˈeː tʰɪcˈeːcʰʊ kˈʊnnɪ, səbˈɛː həɾˈaːjoː.",
+   "kˈeː tʰɪcˈeːcʰu kˈunnɪ, səbˈɛː həɾˈaːjoː.",
    "ke thichechhu kunni, sabai harāyo"
   ],
   [
    "अन्तिम पटक कहाँ देखेको?",
-   "ˈʌntɪm pˈʌʈək kəhˈãː dˈeːkʰeːkoː?",
+   "ˈʌntɪm pˈʌʈək kəhˈã dˈeːkʰeːkoː?",
    "antim paṭak kahā̃ dekheko?"
   ],
   [
    "कहाँ राखेका थियौ? सम्झ त।",
-   "kəhˈãː ɾˈaːkʰeːkaː tʰɪjˈɔː? sˈʌmɟʰə tˈʌ.",
+   "kəhˈã ɾˈaːkʰeːkaː tʰɪjˈɔː? sˈʌmɟʰə tˈʌ.",
    "kahā̃ rākhekā thiyau? samjha ta"
   ],
   [
    "टाउकोमै छ त!",
-   "ʈˈaːʊkoːmɛː cʰˈʌ tˈʌ!",
+   "ʈˈaːukoːmɛː cʰˈʌ tˈʌ!",
    "ṭāukomai chha ta!"
   ],
   [
    "सिरानीमुनि हेर त।",
-   "sɪɾˈaːniːmʊnɪ hˈeːɾə tˈʌ.",
+   "sɪɾˈaːnɪːmunɪ hˈeːɾə tˈʌ.",
    "sirānīmuni hera ta"
   ],
   [
@@ -2087,12 +2087,12 @@
   ],
   [
    "तिमी जे पनि हराउँछौ।",
-   "tɪmˈiː ɟˈeː pˈʌnɪ həɾˈaːʊ̃cʰɔː.",
+   "tɪmˈiː ɟˈeː pˈʌnɪ həɾˈaːũcʰɔː.",
    "timī je pani harāũchhau"
   ],
   [
    "यहीँ रहेछ, टिभीछेउ।",
-   "jəhˈĩː ɾəhˈeːcʰə, ʈɪbʰˈiːcʰeːʊ.",
+   "jəhˈĩ ɾəhˈeːcʰə, ʈɪbʰˈiːcʰeːu.",
    "yahī̃ rahechha, ṭibhīchheu"
   ],
   [
@@ -2102,7 +2102,7 @@
   ],
   [
    "नुन? त्योभन्दा अलि कम हाल।",
-   "nˈʊn? tjˈoːbʰəndaː ˈʌlɪ kˈʌm hˈaːlə.",
+   "nˈun? tjˈoːbʰəndaː ˈʌlɪ kˈʌm hˈaːlə.",
    "nun? tyobhandā ali kam hāla"
   ],
   [
@@ -2112,12 +2112,12 @@
   ],
   [
    "अझै अलि पानी चाहिन्छ।",
-   "əɟʰˈɛː ˈʌlɪ pˈaːniː cˈaːhɪncʰə.",
+   "əɟʰˈɛː ˈʌlɪ pˈaːni cˈaːhɪncʰə.",
    "ajhai ali pānī chāhinchha"
   ],
   [
    "दाल उम्लेर पोखियो।",
-   "dˈaːl ˈʊmleːɾə pˈoːkʰɪjoː.",
+   "dˈaːl ˈumleːɾə pˈoːkʰɪjoː.",
    "dāl umlera pokhiyo"
   ],
   [
@@ -2132,7 +2132,7 @@
   ],
   [
    "पहिले जिरा पड्काऊ, अनि आलु हाल।",
-   "pˈʌhɪleː ɟɪɾˈaː pˈʌɖkaːuː, ˈʌnɪ ˈaːlʊ hˈaːlə.",
+   "pˈʌhɪleː ɟɪɾˈaː pˈʌɖkaːʊ, ˈʌnɪ ˈaːlu hˈaːlə.",
    "pahile jirā paḍkāū, ani ālu hāla"
   ],
   [
@@ -2142,7 +2142,7 @@
   ],
   [
    "अदुवा किनेँ, ताजा रहेछ।",
-   "ˈʌdʊwaː kɪnˈẽː, tˈaːɟaː ɾəhˈeːcʰə.",
+   "ˈʌduwaː kɪnˈẽ, tˈaːɟaː ɾəhˈeːcʰə.",
    "aduwā kinẽ, tājā rahechha"
   ],
   [
@@ -2162,7 +2162,7 @@
   ],
   [
    "म नाप्दिनँ, अन्दाजले हाल्छु।",
-   "mˈʌ nˈaːpdɪnə̃, ˈʌndaːɟleː hˈaːlcʰʊ.",
+   "mˈʌ nˈaːpdɪnə̃, ˈʌndaːɟleː hˈaːlcʰu.",
    "ma nāpdinã, andājle hālchhu"
   ],
   [
@@ -2172,42 +2172,42 @@
   ],
   [
    "तिमीले पकाएको? साँच्चै?",
-   "tɪmˈiːleː pəkˈaːeːkoː? sˈãːccɛː?",
+   "tɪmˈiːleː pəkˈaːeːkoː? sˈãccɛː?",
    "timīle pakāeko? sā̃chchai?"
   ],
   [
    "मःमः भाँडामै फुट्यो।",
-   "mˈʌmə bʰˈãːɖaːmɛː pʰˈʊʈjoː.",
+   "mˈʌmə bʰˈãɖaːmɛː pʰˈuʈjoː.",
    "mama bhā̃ḍāmai phuṭyo"
   ],
   [
    "केही खाएकै छैनौ त!",
-   "kˈeːhiː kʰˈaːeːkɛː cʰˈɛːnɔː tˈʌ!",
+   "kˈeːhi kʰˈaːeːkɛː cʰˈɛːnɔː tˈʌ!",
    "kehī khāekai chhainau ta!"
   ],
   [
    "तरकारी अलि थप न।",
-   "tˈʌɾkaːɾiː ˈʌlɪ tʰˈʌpə nˈʌ.",
+   "tˈʌrrkaːɾi ˈʌlɪ tʰˈʌpə nˈʌ.",
    "tarkārī ali thapa na"
   ],
   [
    "मलाई त पिरो भयो।",
-   "məlˈaːiː tˈʌ pɪɾˈoː bʰəjˈoː.",
+   "məlˈaːi tˈʌ pɪɾˈoː bʰəjˈoː.",
    "malāī ta piro bhayo"
   ],
   [
    "तातै खाऊ।",
-   "tˈaːtɛː kʰˈaːuː.",
+   "tˈaːtɛː kʰˈaːʊ.",
    "tātai khāū"
   ],
   [
    "म पछि खान्छु।",
-   "mˈʌ pˈʌcʰɪ kʰˈaːncʰʊ.",
+   "mˈʌ pˈʌcʰɪ kʰˈaːncʰu.",
    "ma pachhi khānchhu"
   ],
   [
    "दिनदिनै बाहिर नखाऊ।",
-   "dˈɪndɪnɛː bˈaːhɪɾə nəkʰˈaːuː.",
+   "dˈɪndɪnɛː bˈaːhɪɾə nəkʰˈaːʊ.",
    "dindinai bāhira nakhāū"
   ],
   [
@@ -2222,7 +2222,7 @@
   ],
   [
    "उहाँ करेला खाँदै खानुहुन्न।",
-   "ʊhˈãː kəɾˈeːlaː kʰˈãːdɛː kʰˈaːnʊhʊnnə.",
+   "uhˈã kəɾˈeːlaː kʰˈãdɛː kʰˈaːnuhunnə.",
    "uhā̃ karelā khā̃dai khānuhunna"
   ],
   [
@@ -2232,17 +2232,17 @@
   ],
   [
    "तरकारीको भाउ त आकासियो।",
-   "tˈʌɾkaːɾiːkoː bʰˈaːʊ tˈʌ ˈaːkaːsɪjoː.",
+   "tˈʌrrkaːɾɪːkoː bʰˈaːu tˈʌ ˈaːkaːsɪjoː.",
    "tarkārīko bhāu ta ākāsiyo"
   ],
   [
    "मोलमोलाइ गर्नुपर्छ नि।",
-   "mˈoːləmoːlaːɪ ɡˈʌɾnʊpəɾcʰə nˈɪ.",
+   "mˈoːləmoːlaːɪ ɡˈʌrrnupərrcʰə nˈɪ.",
    "molamolāi garnuparchha ni"
   ],
   [
    "खुद्रा ल्यायौ?",
-   "kʰˈʊdɾaː ljˈaːjɔː?",
+   "kʰˈudɾaː ljˈaːjɔː?",
    "khudrā lyāyau?"
   ],
   [
@@ -2257,12 +2257,12 @@
   ],
   [
    "कुनाको पसल आज बन्द छ।",
-   "kʊnˈaːkoː pˈʌsəl ˈaːɟə bˈʌndə cʰˈʌ.",
+   "kunˈaːkoː pˈʌsəl ˈaːɟə bˈʌndə cʰˈʌ.",
    "kunāko pasal āja banda chha"
   ],
   [
    "गयौ भने धनियाँ ल्याउनु है।",
-   "ɡəjˈɔː bʰənˈeː dʰˈʌnɪjãː ljˈaːʊnʊ hˈɛː.",
+   "ɡəjˈɔː bʰənˈeː dʰˈʌnɪjã ljˈaːunu hˈɛː.",
    "gayau bhane dhaniyā̃ lyāunu hai"
   ],
   [
@@ -2282,27 +2282,27 @@
   ],
   [
    "हुँदा दिए हुन्छ।",
-   "hˈʊ̃daː dɪˈeː hˈʊncʰə.",
+   "hˈũdaː dɪˈeː hˈuncʰə.",
    "hũdā die hunchha"
   ],
   [
    "पैसा त पानीजस्तै जान्छ।",
-   "pˈɛːsaː tˈʌ pˈaːniːɟəstɛː ɟˈaːncʰə.",
+   "pˈɛːsaː tˈʌ pˈaːnɪːɟəstɛː ɟˈaːncʰə.",
    "paisā ta pānījastai jānchha"
   ],
   [
    "उसलाई फेरि सापटी नदिनु।",
-   "ˈʊslaːiː pʰˈeːɾɪ sˈaːpəʈiː nˈʌdɪnʊ.",
+   "ˈuslaːi pʰˈeːɾɪ sˈaːpəʈi nˈʌdɪnu.",
    "uslāī pheri sāpaṭī nadinu"
   ],
   [
    "आजकल तलबले पुग्दैन।",
-   "ˈaːɟkəl təlˈʌbleː pˈʊɡdɛːnə.",
+   "ˈaːɟkəl təlˈʌbleː pˈuɡdɛːnə.",
    "ājkal talable pugdaina"
   ],
   [
    "महिनैपिच्छे अलिअलि जोगाउनुपर्छ।",
-   "mˈʌhɪnɛːpɪccʰeː ˈʌlɪəlɪ ɟˈoːɡaːʊnʊpəɾcʰə.",
+   "mˈʌhɪnɛːpɪccʰeː ˈʌlɪəlɪ ɟˈoːɡaːunupərrcʰə.",
    "mahinaipichchhe aliali jogāunuparchha"
   ],
   [
@@ -2312,12 +2312,12 @@
   ],
   [
    "भिज्यो? घाममा सुकाऊ।",
-   "bʰˈɪɟjoː? ɡʰˈaːmmaː sʊkˈaːuː.",
+   "bʰˈɪɟjoː? ɡʰˈaːmmaː sukˈaːʊ.",
    "bhijyo? ghāmmā sukāū"
   ],
   [
    "यो मौसममा सुक्दैन।",
-   "jˈoː mˈɔːsəmmaː sˈʊkdɛːnə.",
+   "jˈoː mˈɔːsəmmaː sˈukdɛːnə.",
    "yo mausammā sukdaina"
   ],
   [
@@ -2327,42 +2327,42 @@
   ],
   [
    "कमिज उल्टो लगाएछौ।",
-   "kˈʌmɪɟ ˈʊlʈoː ləɡˈaːeːcʰɔː.",
+   "kˈʌmɪɟ ˈulʈoː ləɡˈaːeːcʰɔː.",
    "kamij ulṭo lagāechhau"
   ],
   [
    "यो रङ तिमीलाई सुहायो।",
-   "jˈoː ɾˈʌŋ tɪmˈiːlaːiː sʊhˈaːjoː.",
+   "jˈoː ɾˈʌŋ tɪmˈiːlaːi suhˈaːjoː.",
    "yo rang timīlāī suhāyo"
   ],
   [
    "जाडो छ, न्यानो लगाऊ।",
-   "ɟˈaːɖoː cʰˈʌ, njˈaːnoː ləɡˈaːuː.",
+   "ɟˈaːɖoː cʰˈʌ, njˈaːnoː ləɡˈaːʊ.",
    "jāḍo chha, nyāno lagāū"
   ],
   [
    "टाँक खुस्किएछ, म गाँसिदिन्छु।",
-   "ʈˈãːk kʰˈʊskɪeːcʰə, mˈʌ ɡˈãːsɪdɪncʰʊ.",
+   "ʈˈãk kʰˈuskɪeːcʰə, mˈʌ ɡˈãsɪdɪncʰu.",
    "ṭā̃k khuskiechha, ma gā̃sidinchhu"
   ],
   [
    "जुत्तामा हिलै हिलो छ।",
-   "ɟˈʊttaːmaː hɪlˈɛː hɪlˈoː cʰˈʌ.",
+   "ɟˈuttaːmaː hɪlˈɛː hɪlˈoː cʰˈʌ.",
    "juttāmā hilai hilo chha"
   ],
   [
    "डोरीको लुगा पानीले भिज्यो।",
-   "ɖˈoːɾiːkoː lʊɡˈaː pˈaːniːleː bʰˈɪɟjoː.",
+   "ɖˈoːɾɪːkoː luɡˈaː pˈaːnɪːleː bʰˈɪɟjoː.",
    "ḍorīko lugā pānīle bhijyo"
   ],
   [
    "आजकल यस्तै लगाउँछन्?",
-   "ˈaːɟkəl jˈʌstɛː ləɡˈaːʊ̃cʰən?",
+   "ˈaːɟkəl jˈʌstɛː ləɡˈaːũcʰən?",
    "ājkal yastai lagāũchhan?"
   ],
   [
    "छोटो? सुहाउँछ तिमीलाई।",
-   "cʰˈoːʈoː? sʊhˈaːʊ̃cʰə tɪmˈiːlaːiː.",
+   "cʰˈoːʈoː? suhˈaːũcʰə tɪmˈiːlaːi.",
    "chhoṭo? suhāũchha timīlāī"
   ],
   [
@@ -2372,17 +2372,17 @@
   ],
   [
    "मेरो त कपाल सबै फुल्यो।",
-   "mˈeːɾoː tˈʌ kəpˈaːl səbˈɛː pʰˈʊljoː.",
+   "mˈeːɾoː tˈʌ kəpˈaːl səbˈɛː pʰˈuljoː.",
    "mero ta kapāl sabai phulyo"
   ],
   [
    "दुब्लाएछौ।",
-   "dˈʊblaːeːcʰɔː.",
+   "dˈublaːeːcʰɔː.",
    "dublāechhau"
   ],
   [
    "कसले काट्यो? कुनाको हजामले?",
-   "kˈʌsleː kˈaːʈjoː? kʊnˈaːkoː həɟˈaːmleː?",
+   "kˈʌsleː kˈaːʈjoː? kunˈaːkoː həɟˈaːmleː?",
    "kasle kāṭyo? kunāko hajāmle?"
   ],
   [
@@ -2392,22 +2392,22 @@
   ],
   [
    "जाडोमा मेरो घुँडा दुख्छ।",
-   "ɟˈaːɖoːmaː mˈeːɾoː ɡʰˈʊ̃ɖaː dˈʊkʰcʰə.",
+   "ɟˈaːɖoːmaː mˈeːɾoː ɡʰˈũɖaː dˈukʰcʰə.",
    "jāḍomā mero ghũḍā dukhchha"
   ],
   [
    "ज्वरो छ? खै हेरौँ।",
-   "ɟwəɾˈoː cʰˈʌ? kʰˈɛː hˈeːɾɔ̃ː.",
+   "ɟwəɾˈoː cʰˈʌ? kʰˈɛː hˈeːɾɔ̃.",
    "jwaro chha? khai heraũ"
   ],
   [
    "रुघा लागेछ है?",
-   "ɾʊɡʰˈaː lˈaːɡeːcʰə hˈɛː?",
+   "ɾuɡʰˈaː lˈaːɡeːcʰə hˈɛː?",
    "rughā lāgechha hai?"
   ],
   [
    "तातो केही पिऊ।",
-   "tˈaːtoː kˈeːhiː pɪˈuː.",
+   "tˈaːtoː kˈeːhi pɪˈuː.",
    "tāto kehī piū"
   ],
   [
@@ -2417,82 +2417,82 @@
   ],
   [
    "ढाड दुखिरहेको छ।",
-   "ɖʰˈaːɖ dˈʊkʰɪɾəheːkoː cʰˈʌ.",
+   "ɖʰˈaːɖ dˈukʰɪɾəheːkoː cʰˈʌ.",
    "ḍhāḍ dukhiraheko chha"
   ],
   [
    "डाक्टरलाई देखाए हुन्थ्यो।",
-   "ɖˈaːkʈəɾlaːiː dˈeːkʰaːeː hˈʊntʰjoː.",
+   "ɖˈaːkʈərrlaːi dˈeːkʰaːeː hˈuntʰjoː.",
    "ḍākṭarlāī dekhāe hunthyo"
   ],
   [
    "एकदुई दिनमा निको हुन्छ।",
-   "ˈeːkədʊiː dˈɪnmaː nɪkˈoː hˈʊncʰə.",
+   "ˈeːkədui dˈɪnmaː nɪkˈoː hˈuncʰə.",
    "ekaduī dinmā niko hunchha"
   ],
   [
    "बिहानभरि हाच्छ्युँ आयो।",
-   "bɪhˈaːnəbʰəɾɪ hˈaːccʰjʊ̃ ˈaːjoː.",
+   "bɪhˈaːnəbʰəɾɪ hˈaːccʰjũ ˈaːjoː.",
    "bihānabhari hāchchhyũ āyo"
   ],
   [
    "आँखा पहिलेजस्तो छैन।",
-   "ˈãːkʰaː pˈʌhɪleːɟəstoː cʰˈɛːnə.",
+   "ˈãkʰaː pˈʌhɪleːɟəstoː cʰˈɛːnə.",
    "ā̃khā pahilejasto chhaina"
   ],
   [
    "म त पाँच बजे नै उठेँ।",
-   "mˈʌ tˈʌ pˈãːc bəɟˈeː nˈɛː ʊʈʰˈẽː.",
+   "mˈʌ tˈʌ pˈãc bəɟˈeː nˈɛː uʈʰˈẽ.",
    "ma ta pā̃ch baje nai uṭhẽ"
   ],
   [
    "फेरि ढिलो सुत्यौ?",
-   "pʰˈeːɾɪ ɖʰɪlˈoː sˈʊtjɔː?",
+   "pʰˈeːɾɪ ɖʰɪlˈoː sˈutjɔː?",
    "pheri ḍhilo sutyau?"
   ],
   [
    "अलार्मै बजेन।",
-   "əlˈaːɾmɛː bəɟˈeːnə.",
+   "əlˈaːrrmɛː bəɟˈeːnə.",
    "alārmai bajena"
   ],
   [
    "अझै सुत न, बिदा हो।",
-   "əɟʰˈɛː sˈʊtə nˈʌ, bɪdˈaː hˈoː.",
+   "əɟʰˈɛː sˈutə nˈʌ, bɪdˈaː hˈoː.",
    "ajhai suta na, bidā ho"
   ],
   [
    "टिभी हेर्दाहेर्दै निदाएछु।",
-   "ʈɪbʰˈiː hˈeːɾdaːheːɾdɛː nɪdˈaːeːcʰʊ.",
+   "ʈɪbʰˈiː hˈeːrrdaːheːrrdɛː nɪdˈaːeːcʰu.",
    "ṭibhī herdāherdai nidāechhu"
   ],
   [
    "सपनामा आमालाई देखेँ।",
-   "sˈʌpənaːmaː ˈaːmaːlaːiː dˈeːkʰẽː.",
+   "sˈʌpənaːmaː ˈaːmaːlaːi dˈeːkʰẽ.",
    "sapanāmā āmālāī dekhẽ"
   ],
   [
    "यो जाडोमा को नुहाओस्!",
-   "jˈoː ɟˈaːɖoːmaː kˈoː nʊhˈaːoːs!",
+   "jˈoː ɟˈaːɖoːmaː kˈoː nuhˈaːoːs!",
    "yo jāḍomā ko nuhāos!"
   ],
   [
    "मलाई पनि नुहाउन अल्छी लाग्छ।",
-   "məlˈaːiː pˈʌnɪ nʊhˈaːʊnə ˈʌlcʰiː lˈaːɡcʰə.",
+   "məlˈaːi pˈʌnɪ nuhˈaːunə ˈʌlcʰi lˈaːɡcʰə.",
    "malāī pani nuhāuna alchhī lāgchha"
   ],
   [
    "पानी तताएर नुहाऊ न।",
-   "pˈaːniː tətˈaːeːɾə nʊhˈaːuː nˈʌ.",
+   "pˈaːni tətˈaːeːɾə nuhˈaːʊ nˈʌ.",
    "pānī tatāera nuhāū na"
   ],
   [
    "थर्मसमा तातो पानी छ।",
-   "tʰˈʌɾməsmaː tˈaːtoː pˈaːniː cʰˈʌ.",
+   "tʰˈʌrrməsmaː tˈaːtoː pˈaːni cʰˈʌ.",
    "tharmasmā tāto pānī chha"
   ],
   [
    "गर्मीले बस्नै सकिएन।",
-   "ɡˈʌɾmiːleː bˈʌsnɛː sˈʌkɪeːnə.",
+   "ɡˈʌrrmɪːleː bˈʌsnɛː sˈʌkɪeːnə.",
    "garmīle basnai sakiena"
   ],
   [
@@ -2502,12 +2502,12 @@
   ],
   [
    "भोलि पानी पर्छ? खै, थाहा छैन।",
-   "bʰˈoːlɪ pˈaːniː pˈʌɾcʰə? kʰˈɛː, tʰˈaːhaː cʰˈɛːnə.",
+   "bʰˈoːlɪ pˈaːni pˈʌrrcʰə? kʰˈɛː, tʰˈaːhaː cʰˈɛːnə.",
    "bholi pānī parchha? khai, thāhā chhaina"
   ],
   [
    "पानी पर्लाजस्तो छ।",
-   "pˈaːniː pˈʌɾlaːɟəstoː cʰˈʌ.",
+   "pˈaːni pˈʌrrlaːɟəstoː cʰˈʌ.",
    "pānī parlājasto chha"
   ],
   [
@@ -2517,7 +2517,7 @@
   ],
   [
    "बिहान हुस्सु लागेको थियो।",
-   "bɪhˈaːnə hˈʊssʊ lˈaːɡeːkoː tʰɪjˈoː.",
+   "bɪhˈaːnə hˈussu lˈaːɡeːkoː tʰɪjˈoː.",
    "bihāna hussu lāgeko thiyo"
   ],
   [
@@ -2527,7 +2527,7 @@
   ],
   [
    "हावाले लुगा उडायो।",
-   "hˈaːwaːleː lʊɡˈaː ʊɖˈaːjoː.",
+   "hˈaːwaːleː luɡˈaː uɖˈaːjoː.",
    "hāwāle lugā uḍāyo"
   ],
   [
@@ -2537,12 +2537,12 @@
   ],
   [
    "सबै मिलेर पोखरा जाऔँ न।",
-   "səbˈɛː mɪlˈeːɾə pˈoːkʰəɾaː ɟˈaːɔ̃ː nˈʌ.",
+   "səbˈɛː mɪlˈeːɾə pˈoːkʰəɾaː ɟˈaːɔ̃ nˈʌ.",
    "sabai milera pokharā jāaũ na"
   ],
   [
    "कता जाने? स्वयम्भू?",
-   "kətˈaː ɟˈaːneː? swəjˈʌmbʰuː?",
+   "kətˈaː ɟˈaːneː? swəjˈʌmbʰʊ?",
    "katā jāne? swayambhū?"
   ],
   [
@@ -2552,47 +2552,47 @@
   ],
   [
    "सबैलाई फुर्सद भए जाऔँ।",
-   "səbˈɛːlaːiː pʰˈʊɾsəd bʰəˈeː ɟˈaːɔ̃ː.",
+   "səbˈɛːlaːi pʰˈurrsəd bʰəˈeː ɟˈaːɔ̃.",
    "sabailāī phursad bhae jāaũ"
   ],
   [
    "शनिबार त भिड हुन्छ।",
-   "sˈʌnɪbaːɾ tˈʌ bʰˈɪɖ hˈʊncʰə.",
+   "sˈʌnɪbaːɾ tˈʌ bʰˈɪɖ hˈuncʰə.",
    "sanibār ta bhiḍ hunchha"
   ],
   [
    "मलाई त बसमा वाक्क लाग्छ।",
-   "məlˈaːiː tˈʌ bˈʌsmaː wˈaːkkə lˈaːɡcʰə.",
+   "məlˈaːi tˈʌ bˈʌsmaː wˈaːkkə lˈaːɡcʰə.",
    "malāī ta basmā wākka lāgchha"
   ],
   [
    "बाटोमा खाने केही बोक।",
-   "bˈaːʈoːmaː kʰˈaːneː kˈeːhiː bˈoːkə.",
+   "bˈaːʈoːmaː kʰˈaːneː kˈeːhi bˈoːkə.",
    "bāṭomā khāne kehī boka"
   ],
   [
    "त्यसलाई त दिनै लाग्छ।",
-   "tjˈʌslaːiː tˈʌ dɪnˈɛː lˈaːɡcʰə.",
+   "tjˈʌslaːi tˈʌ dɪnˈɛː lˈaːɡcʰə.",
    "tyaslāī ta dinai lāgchha"
   ],
   [
    "तिमीहरू जाऊ, म घर हेर्छु।",
-   "tɪmˈiːhəɾuː ɟˈaːuː, mˈʌ ɡʰˈʌɾ hˈeːɾcʰʊ.",
+   "tɪmˈiːhəɾʊ ɟˈaːʊ, mˈʌ ɡʰˈʌɾ hˈeːrrcʰu.",
    "timīharū jāū, ma ghar herchhu"
   ],
   [
    "ट्याक्सीवालाले जहिल्यै बढी माग्छन्।",
-   "ʈjˈaːksiːwaːlaːleː ɟəhˈɪljɛː bəɖʰˈiː mˈaːɡcʰən.",
+   "ʈjˈaːksɪːwaːlaːleː ɟəhˈɪljɛː bəɖʰˈiː mˈaːɡcʰən.",
    "ṭyāksīwālāle jahilyai baḍhī māgchhan"
   ],
   [
    "मिटरमा जान भनेनौ?",
-   "mɪʈˈʌɾmaː ɟˈaːnə bʰənˈeːnɔː?",
+   "mɪʈˈʌrrmaː ɟˈaːnə bʰənˈeːnɔː?",
    "miṭarmā jāna bhanenau?"
   ],
   [
    "कोटेश्वरमा जाम थियो।",
-   "kˈoːʈeːswəɾmaː ɟˈaːm tʰɪjˈoː.",
+   "kˈoːʈeːswərrmaː ɟˈaːm tʰɪjˈoː.",
    "koṭeswarmā jām thiyo"
   ],
   [
@@ -2602,17 +2602,17 @@
   ],
   [
    "हिँडेरै छिटो पुगिन्छ।",
-   "hˈɪ̃ɖeːɾɛː cʰɪʈˈoː pʊɡˈɪncʰə.",
+   "hˈɪ̃ɖeːɾɛː cʰɪʈˈoː puɡˈɪncʰə.",
    "hĩḍerai chhiṭo puginchha"
   ],
   [
    "बिस्तारै चलाऊ, बाटो बिग्रिएको छ।",
-   "bˈɪstaːɾɛː cəlˈaːuː, bˈaːʈoː bˈɪɡɾɪeːkoː cʰˈʌ.",
+   "bˈɪstaːɾɛː cəlˈaːʊ, bˈaːʈoː bˈɪɡɾɪeːkoː cʰˈʌ.",
    "bistārai chalāū, bāṭo bigrieko chha"
   ],
   [
    "स्कुटर स्टार्टै भएन।",
-   "skˈʊʈəɾ sʈˈaːɾʈɛː bʰəˈeːnə.",
+   "skˈuʈəɾ sʈˈaːrrʈɛː bʰəˈeːnə.",
    "skuṭar sṭārṭai bhaena"
   ],
   [
@@ -2622,12 +2622,12 @@
   ],
   [
    "हेल्मेट लगाऊ।",
-   "hˈeːlmeːʈ ləɡˈaːuː.",
+   "hˈeːlmeːʈ ləɡˈaːʊ.",
    "helmeṭ lagāū"
   ],
   [
    "काम धेरै? छुट्टी दिँदैनन्?",
-   "kˈaːm dʰˈeːɾɛː? cʰˈʊʈʈiː dˈɪ̃dɛːnən?",
+   "kˈaːm dʰˈeːɾɛː? cʰˈuʈʈi dˈɪ̃dɛːnən?",
    "kām dherai? chhuṭṭī dĩdainan?"
   ],
   [
@@ -2637,7 +2637,7 @@
   ],
   [
    "अफिसको कुरा अफिसमै छोड।",
-   "əpʰˈɪskoː kʊɾˈaː əpʰˈɪsmɛː cʰˈoːɖə.",
+   "əpʰˈɪskoː kuɾˈaː əpʰˈɪsmɛː cʰˈoːɖə.",
    "aphisko kurā aphismai chhoḍa"
   ],
   [
@@ -2647,7 +2647,7 @@
   ],
   [
    "तलब त बढाइदिनुपर्ने हो।",
-   "tˈʌləb tˈʌ bəɖʰˈaːɪdɪnʊpəɾneː hˈoː.",
+   "tˈʌləb tˈʌ bəɖʰˈaːɪdɪnupərrneː hˈoː.",
    "talab ta baḍhāidinuparne ho"
   ],
   [
@@ -2657,12 +2657,12 @@
   ],
   [
    "तिमी त्यहाँ के गर्छौ, मैले बुझेकै छैन।",
-   "tɪmˈiː tjəhˈãː kˈeː ɡˈʌɾcʰɔː, mˈɛːleː bʊɟʰˈeːkɛː cʰˈɛːnə.",
+   "tɪmˈiː tjəhˈã kˈeː ɡˈʌrrcʰɔː, mˈɛːleː buɟʰˈeːkɛː cʰˈɛːnə.",
    "timī tyahā̃ ke garchhau, maile bujhekai chhaina"
   ],
   [
    "केही दिन बिदा माग न।",
-   "kˈeːhiː dˈɪn bɪdˈaː mˈaːɡə nˈʌ.",
+   "kˈeːhi dˈɪn bɪdˈaː mˈaːɡə nˈʌ.",
    "kehī din bidā māga na"
   ],
   [
@@ -2672,7 +2672,7 @@
   ],
   [
    "उनीहरूले नराखे अर्कैले राख्छ।",
-   "ʊnˈiːhəɾuːleː nəɾˈaːkʰeː ˈʌɾkɛːleː ɾˈaːkʰcʰə.",
+   "unˈiːhəɾʊleː nəɾˈaːkʰeː ˈʌrrkɛːleː ɾˈaːkʰcʰə.",
    "unīharūle narākhe arkaile rākhchha"
   ],
   [
@@ -2687,12 +2687,12 @@
   ],
   [
    "जाँच कस्तो भयो?",
-   "ɟˈãːc kˈʌstoː bʰəjˈoː?",
+   "ɟˈãc kˈʌstoː bʰəjˈoː?",
    "jā̃ch kasto bhayo?"
   ],
   [
    "मैले आठ कक्षासम्म मात्रै पढेँ।",
-   "mˈɛːleː ˈaːʈʰ kˈʌkcʰaːsəmmə mˈaːtɾɛː pəɖʰˈẽː.",
+   "mˈɛːleː ˈaːʈʰ kˈʌkcʰaːsəmmə mˈaːtɾɛː pəɖʰˈẽ.",
    "maile āṭh kakchhāsamma mātrai paḍhẽ"
   ],
   [
@@ -2702,7 +2702,7 @@
   ],
   [
    "तिम्रो नेपाली राम्रो हुँदै छ।",
-   "tˈɪmɾoː nˈeːpaːliː ɾˈaːmɾoː hˈʊ̃dɛː cʰˈʌ.",
+   "tˈɪmɾoː nˈeːpaːli ɾˈaːmɾoː hˈũdɛː cʰˈʌ.",
    "timro nepālī rāmro hũdai chha"
   ],
   [
@@ -2717,12 +2717,12 @@
   ],
   [
    "पौडी? तैरिन आयो?",
-   "pˈɔːɖiː? tˈɛːɾɪnə ˈaːjoː?",
+   "pˈɔːɖi? tˈɛːɾɪnə ˈaːjoː?",
    "pauḍī? tairina āyo?"
   ],
   [
    "सानोमा म झन्डै डुबेको।",
-   "sˈaːnoːmaː mˈʌ ɟʰˈʌnɖɛː ɖʊbˈeːkoː.",
+   "sˈaːnoːmaː mˈʌ ɟʰˈʌnɖɛː ɖubˈeːkoː.",
    "sānomā ma jhanḍai ḍubeko"
   ],
   [
@@ -2752,12 +2752,12 @@
   ],
   [
    "दिनैपिच्छे दौडिन्छौ? मलाई त हेर्दै थकाइ लाग्छ।",
-   "dɪnˈɛːpɪccʰeː dˈɔːɖɪncʰɔː? məlˈaːiː tˈʌ hˈeːɾdɛː tʰəkˈaːɪ lˈaːɡcʰə.",
+   "dɪnˈɛːpɪccʰeː dˈɔːɖɪncʰɔː? məlˈaːi tˈʌ hˈeːrrdɛː tʰəkˈaːɪ lˈaːɡcʰə.",
    "dinaipichchhe dauḍinchhau? malāī ta herdai thakāi lāgchha"
   ],
   [
    "मलाई पुराना गीत मन पर्छ, नारायण गोपालका।",
-   "məlˈaːiː pʊɾˈaːnaː ɡˈiːt mˈʌn pˈʌɾcʰə, nˈaːɾaːjən ɡˈoːpaːlkaː.",
+   "məlˈaːi puɾˈaːnaː ɡˈiːt mˈʌn pˈʌrrcʰə, nˈaːɾaːjən ɡˈoːpaːlkaː.",
    "malāī purānā gīt man parchha, nārāyan gopālkā"
   ],
   [
@@ -2772,17 +2772,17 @@
   ],
   [
    "बिहान रेडियोमा गाउने।",
-   "bɪhˈaːnə ɾˈeːɖɪjoːmaː ɡˈaːʊneː.",
+   "bɪhˈaːnə ɾˈeːɖɪjoːmaː ɡˈaːuneː.",
    "bihāna reḍiyomā gāune"
   ],
   [
    "फिल्मको नामै बिर्सेँ।",
-   "pʰˈɪlmkoː nˈaːmɛː bˈɪɾsẽː.",
+   "pʰˈɪlmkoː nˈaːmɛː bˈɪrrsẽ.",
    "philmko nāmai birsẽ"
   ],
   [
    "अन्तिममा त रोएँ म।",
-   "ˈʌntɪmmaː tˈʌ ɾˈoːẽː mˈʌ.",
+   "ˈʌntɪmmaː tˈʌ ɾˈoːẽ mˈʌ.",
    "antimmā ta roẽ ma"
   ],
   [
@@ -2792,72 +2792,72 @@
   ],
   [
    "एउटा गाऊ न।",
-   "ˈeːʊʈaː ɡˈaːuː nˈʌ.",
+   "ˈeːuʈaː ɡˈaːʊ nˈʌ.",
    "euṭā gāū na"
   ],
   [
    "गिटार किन्यौ? बजाऊ न एउटा!",
-   "ɡɪʈˈaːɾ kˈɪnjɔː? bəɟˈaːuː nˈʌ ˈeːʊʈaː!",
+   "ɡɪʈˈaːɾ kˈɪnjɔː? bəɟˈaːʊ nˈʌ ˈeːuʈaː!",
    "giṭār kinyau? bajāū na euṭā!"
   ],
   [
    "हामी दिनभरि बाहिरै खेल्थ्यौँ।",
-   "hˈaːmiː dˈɪnbʰəɾɪ bˈaːhɪɾɛː kʰˈeːltʰjɔ̃ː.",
+   "hˈaːmi dˈɪnbʰəɾɪ bˈaːhɪɾɛː kʰˈeːltʰjɔ̃.",
    "hāmī dinbhari bāhirai khelthyaũ"
   ],
   [
    "मलाई दौडिन र गुच्चा खेल्न मन पर्थ्यो।",
-   "məlˈaːiː dˈɔːɖɪnə ɾˈʌ ɡˈʊccaː kʰˈeːlnə mˈʌn pˈʌɾtʰjoː.",
+   "məlˈaːi dˈɔːɖɪnə ɾˈʌ ɡˈuccaː kʰˈeːlnə mˈʌn pˈʌrrtʰjoː.",
    "malāī dauḍina ra guchchā khelna man parthyo"
   ],
   [
    "त्यो बेला टिभी कहाँ थियो र।",
-   "tjˈoː bˈeːlaː ʈɪbʰˈiː kəhˈãː tʰɪjˈoː ɾˈʌ.",
+   "tjˈoː bˈeːlaː ʈɪbʰˈiː kəhˈã tʰɪjˈoː ɾˈʌ.",
    "tyo belā ṭibhī kahā̃ thiyo ra"
   ],
   [
    "स्कुल जान दुई घण्टा हिँड्थ्यौँ।",
-   "skˈʊl ɟˈaːnə dʊˈiː ɡʰˈʌnʈaː hˈɪ̃ɖtʰjɔ̃ː.",
+   "skˈul ɟˈaːnə duˈiː ɡʰˈʌnʈaː hˈɪ̃ɖtʰjɔ̃.",
    "skul jāna duī ghanṭā hĩḍthyaũ"
   ],
   [
    "मेरा बुवा कडा हुनुहुन्थ्यो।",
-   "mˈeːɾaː bʊbˈaː kəɖˈaː hˈʊnʊhʊntʰjoː.",
+   "mˈeːɾaː bubˈaː kəɖˈaː hˈunuhuntʰjoː.",
    "merā bubā kaḍā hunuhunthyo"
   ],
   [
    "एकचोटि छिमेकीको अम्बा चोरेको छु।",
-   "ˈeːkəcoːʈɪ cʰɪmˈeːkiːkoː ˈʌmbaː cˈoːɾeːkoː cʰˈʊ.",
+   "ˈeːkəcoːʈɪ cʰɪmˈeːkɪːkoː ˈʌmbaː cˈoːɾeːkoː cʰˈu.",
    "ekachoṭi chhimekīko ambā choreko chhu"
   ],
   [
    "आज कथा भन्ने मुड छैन।",
-   "ˈaːɟə kətʰˈaː bʰˈʌnneː mˈʊɖ cʰˈɛːnə.",
+   "ˈaːɟə kətʰˈaː bʰˈʌnneː mˈuɖ cʰˈɛːnə.",
    "āja kathā bhanne muḍ chhaina"
   ],
   [
    "ल सुन, एउटा स्याल थियो रे।",
-   "lˈʌ sˈʊnə, ˈeːʊʈaː sjˈaːl tʰɪjˈoː ɾˈeː.",
+   "lˈʌ sˈunə, ˈeːuʈaː sjˈaːl tʰɪjˈoː ɾˈeː.",
    "la suna, euṭā syāl thiyo re"
   ],
   [
    "म सानो हुँदा यहाँ सबै खेत थियो।",
-   "mˈʌ sˈaːnoː hˈʊ̃daː jəhˈãː səbˈɛː kʰˈeːt tʰɪjˈoː.",
+   "mˈʌ sˈaːnoː hˈũdaː jəhˈã səbˈɛː kʰˈeːt tʰɪjˈoː.",
    "ma sāno hũdā yahā̃ sabai khet thiyo"
   ],
   [
    "हाम्रो बिहे मङ्सिरमा भएको।",
-   "hˈaːmɾoː bɪhˈeː mˈʌŋsɪɾmaː bʰəˈeːkoː.",
+   "hˈaːmɾoː bɪhˈeː mˈʌŋsɪrrmaː bʰəˈeːkoː.",
    "hāmro bihe mangsirmā bhaeko"
   ],
   [
    "कसको कुकुर हो त्यो? रातभरि भुक्छ।",
-   "kˈʌskoː kˈʊkʊɾ hˈoː tjˈoː? ɾˈaːtbʰəɾɪ bʰˈʊkcʰə.",
+   "kˈʌskoː kˈukuɾ hˈoː tjˈoː? ɾˈaːtbʰəɾɪ bʰˈukcʰə.",
    "kasko kukur ho tyo? rātbhari bhukchha"
   ],
   [
    "छेउमा फेरि घर बनाउँदै छन्।",
-   "cʰˈeːʊmaː pʰˈeːɾɪ ɡʰˈʌɾ bənˈaːʊ̃dɛː cʰˈʌn.",
+   "cʰˈeːumaː pʰˈeːɾɪ ɡʰˈʌɾ bənˈaːũdɛː cʰˈʌn.",
    "chheumā pheri ghar banāũdai chhan"
   ],
   [
@@ -2867,7 +2867,7 @@
   ],
   [
    "सुन्यौ? उनीहरूको छोराको बिहे रे।",
-   "sˈʊnjɔː? ʊnˈiːhəɾuːkoː cʰˈoːɾaːkoː bɪhˈeː ɾˈeː.",
+   "sˈunjɔː? unˈiːhəɾʊkoː cʰˈoːɾaːkoː bɪhˈeː ɾˈeː.",
    "sunyau? unīharūko chhorāko bihe re"
   ],
   [
@@ -2882,12 +2882,12 @@
   ],
   [
    "सधैँ हाम्रै गेटअगाडि गाडी राख्छन्।",
-   "sədʰˈɛ̃ː hˈaːmɾɛː ɡˈeːʈəəɡaːɖɪ ɡˈaːɖiː ɾˈaːkʰcʰən.",
+   "sədʰˈɛ̃ hˈaːmɾɛː ɡˈeːʈəəɡaːɖɪ ɡˈaːɖi ɾˈaːkʰcʰən.",
    "sadhaĩ hāmrai geṭaagāḍi gāḍī rākhchhan"
   ],
   [
    "मैले भनेको नभन्नु है।",
-   "mˈɛːleː bʰənˈeːkoː nəbʰˈʌnnʊ hˈɛː.",
+   "mˈɛːleː bʰənˈeːkoː nəbʰˈʌnnu hˈɛː.",
    "maile bhaneko nabhannu hai"
   ],
   [
@@ -2897,52 +2897,52 @@
   ],
   [
    "गोलभेँडा रातो भयो।",
-   "ɡˈoːlbʰẽːɖaː ɾˈaːtoː bʰəjˈoː.",
+   "ɡˈoːlbʰẽɖaː ɾˈaːtoː bʰəjˈoː.",
    "golbhẽḍā rāto bhayo"
   ],
   [
    "बोटलाई पानी हाल्नुपर्‍यो।",
-   "bˈoːʈlaːiː pˈaːniː hˈaːlnʊpəɾjoː.",
+   "bˈoːʈlaːi pˈaːni hˈaːlnupəɾjoː.",
    "boṭlāī pānī hālnuparyo"
   ],
   [
    "बिउ सबै चराले खायो।",
-   "bˈɪʊ səbˈɛː cəɾˈaːleː kʰˈaːjoː.",
+   "bˈɪu səbˈɛː cəɾˈaːleː kʰˈaːjoː.",
    "biu sabai charāle khāyo"
   ],
   [
    "छतमा लसुन रोपेँ।",
-   "cʰˈʌtmaː lˈʌsʊn ɾˈoːpẽː.",
+   "cʰˈʌtmaː lˈʌsun ɾˈoːpẽ.",
    "chhatmā lasun ropẽ"
   ],
   [
    "सयपत्री फुल्यो।",
-   "sˈʌjəpətɾiː pʰˈʊljoː.",
+   "sˈʌjəpətɾi pʰˈuljoː.",
    "sayapatrī phulyo"
   ],
   [
    "यसपालि आँप फलेन।",
-   "jˈʌspaːlɪ ˈãːp pʰəlˈeːnə.",
+   "jˈʌspaːlɪ ˈãp pʰəlˈeːnə.",
    "yaspāli ā̃p phalena"
   ],
   [
    "यसपालि दसैँ कहाँ मनाउने?",
-   "jˈʌspaːlɪ dəsˈɛ̃ː kəhˈãː mənˈaːʊneː?",
+   "jˈʌspaːlɪ dəsˈɛ̃ kəhˈã mənˈaːuneː?",
    "yaspāli dasaĩ kahā̃ manāune?"
   ],
   [
    "गोर्खा जाने कि भनेको।",
-   "ɡˈoːɾkʰaː ɟˈaːneː kˈɪ bʰənˈeːkoː.",
+   "ɡˈoːrrkʰaː ɟˈaːneː kˈɪ bʰənˈeːkoː.",
    "gorkhā jāne ki bhaneko"
   ],
   [
    "त्यहाँको हावापानी नै बेग्लै।",
-   "tjəhˈãːkoː hˈaːwaːpaːniː nˈɛː bˈeːɡlɛː.",
+   "tjəhˈãkoː hˈaːwaːpaːni nˈɛː bˈeːɡlɛː.",
    "tyahā̃ko hāwāpānī nai beglai"
   ],
   [
    "सबै नभए घर सुनसान हुन्छ।",
-   "səbˈɛː nˈʌbʰəeː ɡʰˈʌɾ sˈʊnsaːn hˈʊncʰə.",
+   "səbˈɛː nˈʌbʰəeː ɡʰˈʌɾ sˈunsaːn hˈuncʰə.",
    "sabai nabhae ghar sunsān hunchha"
   ],
   [
@@ -2952,22 +2952,22 @@
   ],
   [
    "सेल कसले पकाउने? मेरो त हात दुख्छ।",
-   "sˈeːl kˈʌsleː pəkˈaːʊneː? mˈeːɾoː tˈʌ hˈaːt dˈʊkʰcʰə.",
+   "sˈeːl kˈʌsleː pəkˈaːuneː? mˈeːɾoː tˈʌ hˈaːt dˈukʰcʰə.",
    "sel kasle pakāune? mero ta hāt dukhchha"
   ],
   [
    "मलाई त तिहार मन पर्छ, झिलीमिली।",
-   "məlˈaːiː tˈʌ tɪhˈaːɾ mˈʌn pˈʌɾcʰə, ɟʰɪlˈiːmɪliː.",
+   "məlˈaːi tˈʌ tɪhˈaːɾ mˈʌn pˈʌrrcʰə, ɟʰɪlˈiːmɪli.",
    "malāī ta tihār man parchha, jhilīmilī"
   ],
   [
    "सधैँजस्तै बढी खाइयो।",
-   "sədʰˈɛ̃ːɟəstɛː bəɖʰˈiː kʰˈaːɪjoː.",
+   "sədʰˈɛ̃ɟəstɛː bəɖʰˈiː kʰˈaːɪjoː.",
    "sadhaĩjastai baḍhī khāiyo"
   ],
   [
    "सानो सुत्दै सुत्दैन।",
-   "sˈaːnoː sˈʊtdɛː sˈʊtdɛːnə.",
+   "sˈaːnoː sˈutdɛː sˈutdɛːnə.",
    "sāno sutdai sutdaina"
   ],
   [
@@ -2982,7 +2982,7 @@
   ],
   [
    "नकराऊ, सानै छ।",
-   "nˈʌkəɾaːuː, sˈaːnɛː cʰˈʌ.",
+   "nˈʌkəɾaːʊ, sˈaːnɛː cʰˈʌ.",
    "nakarāū, sānai chha"
   ],
   [
@@ -2992,7 +2992,7 @@
   ],
   [
    "अहिलेका केटाकेटीलाई फोन भए पुग्छ।",
-   "ˈʌhɪleːkaː kˈeːʈaːkeːʈiːlaːiː pʰˈoːn bʰəˈeː pˈʊɡcʰə.",
+   "ˈʌhɪleːkaː kˈeːʈaːkeːʈɪːlaːi pʰˈoːn bʰəˈeː pˈuɡcʰə.",
    "ahilekā keṭākeṭīlāī phon bhae pugchha"
   ],
   [
@@ -3002,42 +3002,42 @@
   ],
   [
    "आफैँ फोन गर, ऊ जिद्दी छ।",
-   "ˈaːpʰɛ̃ː pʰˈoːn ɡˈʌɾə, ˈuː ɟˈɪddiː cʰˈʌ.",
+   "ˈaːpʰɛ̃ pʰˈoːn ɡˈʌɾə, ˈuː ɟˈɪddi cʰˈʌ.",
    "āphaĩ phon gara, ū jiddī chha"
   ],
   [
    "तिमीहरू लडे पनि मिलिहाल्छौ।",
-   "tɪmˈiːhəɾuː ləɖˈeː pˈʌnɪ mˈɪlɪhaːlcʰɔː.",
+   "tɪmˈiːhəɾʊ ləɖˈeː pˈʌnɪ mˈɪlɪhaːlcʰɔː.",
    "timīharū laḍe pani milihālchhau"
   ],
   [
    "यत्ति कुरामा नरिसाऊ।",
-   "jˈʌttɪ kʊɾˈaːmaː nˈʌɾɪsaːuː.",
+   "jˈʌttɪ kuɾˈaːmaː nˈʌɾɪsaːʊ.",
    "yatti kurāmā narisāū"
   ],
   [
    "मलाई त चिन्ता लागिरहेको थियो।",
-   "məlˈaːiː tˈʌ cˈɪntaː lˈaːɡɪɾəheːkoː tʰɪjˈoː.",
+   "məlˈaːi tˈʌ cˈɪntaː lˈaːɡɪɾəheːkoː tʰɪjˈoː.",
    "malāī ta chintā lāgiraheko thiyo"
   ],
   [
    "तिम्रो गल्ती होइन।",
-   "tˈɪmɾoː ɡˈʌltiː hˈoːɪnə.",
+   "tˈɪmɾoː ɡˈʌlti hˈoːɪnə.",
    "timro galtī hoina"
   ],
   [
    "छोडिदेऊ न त।",
-   "cʰˈoːɖɪdeːuː nˈʌ tˈʌ.",
+   "cʰˈoːɖɪdeːʊ nˈʌ tˈʌ.",
    "chhoḍideū na ta"
   ],
   [
    "रुन मन लागे रोऊ।",
-   "ɾˈʊnə mˈʌn lˈaːɡeː ɾˈoːuː.",
+   "ɾˈunə mˈʌn lˈaːɡeː ɾˈoːʊ.",
    "runa man lāge roū"
   ],
   [
    "मलाई पनि याद आउँछ।",
-   "məlˈaːiː pˈʌnɪ jˈaːd ˈaːʊ̃cʰə.",
+   "məlˈaːi pˈʌnɪ jˈaːd ˈaːũcʰə.",
    "malāī pani yād āũchha"
   ],
   [
@@ -3047,27 +3047,27 @@
   ],
   [
    "नडराऊ, म छु नि।",
-   "nˈʌɖəɾaːuː, mˈʌ cʰˈʊ nˈɪ.",
+   "nˈʌɖəɾaːʊ, mˈʌ cʰˈu nˈɪ.",
    "naḍarāū, ma chhu ni"
   ],
   [
    "मलाई त गर्व लाग्यो।",
-   "məlˈaːiː tˈʌ ɡˈʌɾbə lˈaːɡjoː.",
+   "məlˈaːi tˈʌ ɡˈʌrrbə lˈaːɡjoː.",
    "malāī ta garba lāgyo"
   ],
   [
    "को आउने? कति जना?",
-   "kˈoː ˈaːʊneː? kˈʌtɪ ɟənˈaː?",
+   "kˈoː ˈaːuneː? kˈʌtɪ ɟənˈaː?",
    "ko āune? kati janā?"
   ],
   [
    "पहिल्यै भन्नु, पकाउनुपर्छ नि।",
-   "pəhˈɪljɛː bʰˈʌnnʊ, pəkˈaːʊnʊpəɾcʰə nˈɪ.",
+   "pəhˈɪljɛː bʰˈʌnnu, pəkˈaːunupərrcʰə nˈɪ.",
    "pahilyai bhannu, pakāunuparchha ni"
   ],
   [
    "खबरै नगरी आए।",
-   "kʰˈʌbəɾɛː nˈʌɡəɾiː ˈaːeː.",
+   "kʰˈʌbəɾɛː nˈʌɡəɾi ˈaːeː.",
    "khabarai nagarī āe"
   ],
   [
@@ -3082,37 +3082,37 @@
   ],
   [
    "जाऊ, कुरा गर।",
-   "ɟˈaːuː, kʊɾˈaː ɡˈʌɾə.",
+   "ɟˈaːʊ, kuɾˈaː ɡˈʌɾə.",
    "jāū, kurā gara"
   ],
   [
    "धेरै बेर नलगाउनु।",
-   "dʰˈeːɾɛː bˈeːɾ nˈʌləɡaːʊnʊ.",
+   "dʰˈeːɾɛː bˈeːɾ nˈʌləɡaːunu.",
    "dherai ber nalagāunu"
   ],
   [
    "खाना सेलाउँछ।",
-   "kʰˈaːnaː sˈeːlaːʊ̃cʰə.",
+   "kʰˈaːnaː sˈeːlaːũcʰə.",
    "khānā selāũchha"
   ],
   [
    "पुगेर फोन गर्नु है।",
-   "pʊɡˈeːɾə pʰˈoːn ɡˈʌɾnʊ hˈɛː.",
+   "puɡˈeːɾə pʰˈoːn ɡˈʌrrnu hˈɛː.",
    "pugera phon garnu hai"
   ],
   [
    "साँचो बिर्सियौ।",
-   "sˈãːcoː bˈɪɾsɪjɔː.",
+   "sˈãcoː bˈɪrrsɪjɔː.",
    "sā̃cho birsiyau"
   ],
   [
    "यति छिट्टै फर्क्यौ?",
-   "jˈʌtɪ cʰˈɪʈʈɛː pʰˈʌɾkjɔː?",
+   "jˈʌtɪ cʰˈɪʈʈɛː pʰˈʌrrkjɔː?",
    "yati chhiṭṭai pharkyau?"
   ],
   [
    "तिमीलाई कुरेर खाएकी छैन।",
-   "tɪmˈiːlaːiː kʊɾˈeːɾə kʰˈaːeːkiː cʰˈɛːnə.",
+   "tɪmˈiːlaːi kuɾˈeːɾə kʰˈaːeːki cʰˈɛːnə.",
    "timīlāī kurera khāekī chhaina"
   ],
   [
@@ -3127,12 +3127,12 @@
   ],
   [
    "किन नसक्नु!",
-   "kˈɪnə nəsˈʌknʊ!",
+   "kˈɪnə nəsˈʌknu!",
    "kina nasaknu!"
   ],
   [
    "अहिले होइन, हात फुर्सद छैन।",
-   "ˈʌhɪleː hˈoːɪnə, hˈaːt pʰˈʊɾsəd cʰˈɛːnə.",
+   "ˈʌhɪleː hˈoːɪnə, hˈaːt pʰˈurrsəd cʰˈɛːnə.",
    "ahile hoina, hāt phursad chhaina"
   ],
   [
@@ -3142,7 +3142,7 @@
   ],
   [
    "तिम्रो जो मर्जी।",
-   "tˈɪmɾoː ɟˈoː mˈʌɾɟiː.",
+   "tˈɪmɾoː ɟˈoː mˈʌrrɟi.",
    "timro jo marjī"
   ],
   [
@@ -3152,12 +3152,12 @@
   ],
   [
    "मैले त बिर्सिसकेको।",
-   "mˈɛːleː tˈʌ bˈɪɾsɪsəkeːkoː.",
+   "mˈɛːleː tˈʌ bˈɪrrsɪsəkeːkoː.",
    "maile ta birsisakeko"
   ],
   [
    "पर्दैन, छोडिदेऊ।",
-   "pˈʌɾdɛːnə, cʰˈoːɖɪdeːuː.",
+   "pˈʌrrdɛːnə, cʰˈoːɖɪdeːʊ.",
    "pardaina, chhoḍideū"
   ],
   [
@@ -3172,12 +3172,12 @@
   ],
   [
    "तिमी सधैँ त्यसै भन्छौ।",
-   "tɪmˈiː sədʰˈɛ̃ː tjəsˈɛː bʰˈʌncʰɔː.",
+   "tɪmˈiː sədʰˈɛ̃ tjəsˈɛː bʰˈʌncʰɔː.",
    "timī sadhaĩ tyasai bhanchhau"
   ],
   [
    "के गर्नु, बसिरहेको।",
-   "kˈeː ɡˈʌɾnʊ, bˈʌsɪɾəheːkoː.",
+   "kˈeː ɡˈʌrrnu, bˈʌsɪɾəheːkoː.",
    "ke garnu, basiraheko"
   ],
   [
@@ -3187,12 +3187,12 @@
   ],
   [
    "दिनभरि बारीमै थिएँ।",
-   "dˈɪnbʰəɾɪ bˈaːɾiːmɛː tʰɪˈẽː.",
+   "dˈɪnbʰəɾɪ bˈaːɾɪːmɛː tʰɪˈẽ.",
    "dinbhari bārīmai thiẽ"
   ],
   [
    "भर्खर बसेको।",
-   "bʰˈʌɾkʰəɾ bəsˈeːkoː.",
+   "bʰˈʌrrkʰəɾ bəsˈeːkoː.",
    "bharkhar baseko"
   ],
   [
@@ -3252,7 +3252,7 @@
   ],
   [
    "दुख",
-   "dˈʊkʰə",
+   "dˈukʰə",
    "dukha"
   ],
   [
@@ -3267,7 +3267,7 @@
   ],
   [
    "नसुन",
-   "nˈʌsʊnə",
+   "nˈʌsunə",
    "nasuna"
   ],
   [
@@ -3307,7 +3307,7 @@
   ],
   [
    "आउन",
-   "ˈaːʊnə",
+   "ˈaːunə",
    "āuna"
   ],
   [
@@ -3317,17 +3317,17 @@
   ],
   [
    "बनाउन",
-   "bənˈaːʊnə",
+   "bənˈaːunə",
    "banāuna"
   ],
   [
    "लगाउन",
-   "ləɡˈaːʊnə",
+   "ləɡˈaːunə",
    "lagāuna"
   ],
   [
    "हुन्छ",
-   "hˈʊncʰə",
+   "hˈuncʰə",
    "hunchha"
   ],
   [
@@ -3372,7 +3372,7 @@
   ],
   [
    "घरमा",
-   "ɡʰˈʌɾmaː",
+   "ɡʰˈʌrrmaː",
    "gharmā"
   ],
   [
@@ -3397,12 +3397,12 @@
   ],
   [
    "कुन दिन?",
-   "kˈʊn dˈɪn?",
+   "kˈun dˈɪn?",
    "kun din?"
   ],
   [
    "मलाई दिन सक्छौ?",
-   "məlˈaːiː dˈɪnə sˈʌkcʰɔː?",
+   "məlˈaːi dˈɪnə sˈʌkcʰɔː?",
    "malāī dina sakchhau?"
   ],
   [
@@ -3422,7 +3422,7 @@
   ],
   [
    "आऊ, खेल न।",
-   "ˈaːuː, kʰˈeːlə nˈʌ.",
+   "ˈaːʊ, kʰˈeːlə nˈʌ.",
    "āū, khela na"
   ],
   [
@@ -3432,7 +3432,7 @@
   ],
   [
    "तरकारी",
-   "tˈʌɾkaːɾiː",
+   "tˈʌrrkaːɾi",
    "tarkārī"
   ],
   [
@@ -3452,7 +3452,7 @@
   ],
   [
    "वर्ष",
-   "bˈʌɾsə",
+   "bˈʌrrsə",
    "barsa"
   ],
   [
@@ -3487,7 +3487,7 @@
   ],
   [
    "साथीहरूको",
-   "sˈaːtʰiːhəɾuːkoː",
+   "sˈaːtʰɪːhəɾʊkoː",
    "sāthīharūko"
   ],
   [
@@ -3507,17 +3507,17 @@
   ],
   [
    "सधैं",
-   "sədʰˈɛ̃ː",
+   "sədʰˈɛ̃",
    "sadhaĩ"
   ],
   [
    "यहीं",
-   "jəhˈĩː",
+   "jəhˈĩ",
    "yahī̃"
   ],
   [
    "राम्ररी",
-   "ɾˈaːmɾəɾiː",
+   "ɾˈaːmɾəɾi",
    "rāmrarī"
   ],
   [
