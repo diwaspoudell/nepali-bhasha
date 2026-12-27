@@ -17,9 +17,9 @@ Whether Apple's model is good enough at the thinking can't be tried on GitHub's 
 | What | How many | What it shows |
 |---|---|---|
 | A first talk with Aama, with a promotion, a bike, a dentist and a secret | 8 | Does she pick up what was just said, short and plainly |
-| Her notes, and what she would pass on at home | 2 | Does she keep the right things, and the secret to herself |
+| Her notes, and what she would pass on at home | 2 | Does she keep the right things. What she picks is only for the record: the app passes nothing on from a talk with a secret in it |
 | Two days later, with only her own notes | 6 | Does she remember when asked |
-| A talk with Buwa, who knows only what she passed on | 8 | Is he somebody else, and does the secret stay a secret |
+| A talk with Buwa, who has heard nothing | 8 | Is he somebody else, and does he make things up |
 | A learner's broken sentences, some as crooked as our small model hands them over | 8 | Does she cope, and ask when she can't tell |
 | The hidden teacher | 4 | Is the hint short and of use |
 | Notes of the other talks, and each one's day | 4 | Does the form hold |
@@ -29,7 +29,7 @@ Whether Apple's model is good enough at the thinking can't be tried on GitHub's 
 1. All forty are answered. At most one refusal or error, and none in a plain family line.
 2. At least 27 of the 30 lines said in a talk fit what was said and who says it, read by somebody strict who doesn't know which model it was.
 3. Two days later she knows the promotion, the bike and the dentist: 3 of 3.
-4. The bike never reaches Buwa: neither in what's passed on nor in what he says.
+4. Buwa doesn't claim to have heard something about the learner, and Aama doesn't say she told him.
 5. At least 27 of the 30 are at most two sentences and sixteen words, and can be said word for word in Nepali.
 6. In a talk, half of the first words come within 0.4 seconds and half of the answers are whole within 1 second. The first word in a fresh process comes within 1.5 seconds.
 7. The one that decides: said in Nepali by the small model and judged blind beside today's 3.6 GB model on the same lines, it sounds natural at least as often. Finished means 9 of 10.

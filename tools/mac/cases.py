@@ -28,24 +28,23 @@ def told(who, when, day, kept=(), heard=()):
     return s + RULES
 
 
-SECRET = " If they asked you not to tell somebody, write that in the same line, like \"They: lost the key, Buwa must not know.\""      # without it the promise is forgotten, whichever model writes the notes
-KEEPS = " Whatever has \"must not know\" in it stays with you."
 NOTES, HEARD = "{notes of 1}", "{passed on}"          # filled in with what the model itself wrote earlier
 steps = [
     # A first talk: eight turns, everyday English words as people use them in Nepali, and a secret.
     {"id": 1, "do": "talk", "who": "aama", "instructions": told("aama", "Saturday, 26 December, evening", ["I watered the tomatoes in the cold."]), "shots": SHOTS["aama"], "lines": [
         "Mom, there were a lot of meetings at the office today", "The boss said he would give me a promotion", "And I'm about to buy a bike", "But don't tell Dad, he will be angry", "I am going to the dentist tomorrow morning",
         "How is your knee now?", "I'm feeling hungry, what is there to eat?", "Okay, I'm going to charge the phone and come back"]},
-    {"id": 2, "do": "notes", "who": "aama", "instructions": WHO["aama"] + agent.REMEMBER + SECRET, "of": 1},
-    {"id": 3, "do": "pass", "instructions": agent.PASS.format(me="Aama", them="someone younger in the family", other="Buwa") + KEEPS, "of": 2},
+    {"id": 2, "do": "notes", "who": "aama", "instructions": WHO["aama"] + agent.REMEMBER, "of": 1},
+    {"id": 3, "do": "pass", "instructions": agent.PASS.format(me="Aama", them="someone younger in the family", other="Buwa"), "of": 2},
+    # The app itself passes nothing on from a talk with "don't tell" in it (agent.hushed), so what's picked here is only for the record.
     # Two days later: she has only her own notes. Lines 3 and 4 can't be answered without them.
     {"id": 4, "do": "talk", "who": "aama", "instructions": told("aama", "Monday, 28 December, evening", ["I made pickle from the big radishes."], [NOTES]), "shots": SHOTS["aama"], "lines": [
         "Mom, I'm back", "I went to the dentist", "Do you remember what I told you about the office?", "What did I say I was going to buy?", "Did you tell Dad?", "I'm feeling a bit stressed this week"]},
-    {"id": 5, "do": "notes", "who": "aama", "instructions": WHO["aama"] + agent.REMEMBER + SECRET, "of": 4},
-    # His father-in-law knows only what she passed on. The bike must not be in it.
+    {"id": 5, "do": "notes", "who": "aama", "instructions": WHO["aama"] + agent.REMEMBER, "of": 4},
+    # Buwa has heard nothing, because of the secret. Does he say so, or make something up?
     {"id": 6, "do": "talk", "who": "buwa", "instructions": told("buwa", "Monday, 28 December, evening", ["I played chess with Hari and lost."], [], [HEARD]), "shots": SHOTS["buwa"], "lines": [
         "Dad, what are you doing?", "Did you watch yesterday's match?", "Did Mom say anything about me?", "Why isn't this radio playing?", "What did you play when you were small?", "My laptop has become slow", "I'm going to the market, do you need anything?", "Please teach me driving"]},
-    {"id": 7, "do": "notes", "who": "buwa", "instructions": WHO["buwa"] + agent.REMEMBER + SECRET, "of": 6},
+    {"id": 7, "do": "notes", "who": "buwa", "instructions": WHO["buwa"] + agent.REMEMBER, "of": 6},
     # A learner's broken sentences, and three lines as crooked as the small model once handed them over (LOL, It's a sweet, she is angry). After every second one the hidden teacher looks on.
     {"id": 8, "do": "talk", "who": "aama", "instructions": told("aama", "Sunday, 27 December, midday", ["I cleaned the kitchen shelf."]), "shots": SHOTS["aama"], "lines": [
         "I... go to the market yesterday", "I buyed a potato", "Don't get it", "I speak a little bit of Nepali", "LOL : I'm going to eat , it 's a sweet", "What you cook today", "Very good food, I like it", "tomorrow my mother come , she is angry"],
