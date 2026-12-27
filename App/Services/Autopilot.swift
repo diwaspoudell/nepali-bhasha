@@ -46,20 +46,20 @@ import SwiftUI
         func note(_ s: String) { number += 1; tell(s) }
         let s = Supplies.shared, a = Date.now; s.fetch(); while s.state != .ready { if case .stopped(let w) = s.state { note("fetching stopped: \(w)"); try? Data().write(to: folder.appending(path: "finished")); return }; await rest(1) }
         note("fetched in \(Int(Date.now.timeIntervalSince(a))) s. \(Talker.room)")
-        for lines in [["आमा, म आइपुगेँ। आज अफिसमा धेरै बिजी थिएँ", "भोलि म एउटा गितार किन्न जाँदै छु", "तपाईंले आज के गर्नुभयो?", "बुझिनँ", "How do I say \"expensive\"?", "ल म सुत्न गएँ"], ["हिजो मैले के किन्ने भनेको थिएँ, सम्झना छ?", "हो, अलि महँगो पर्‍यो"]] {
+        if env["PART"] != "openings" { for lines in [["आमा, म आइपुगेँ। आज अफिसमा धेरै बिजी थिएँ", "भोलि म एउटा गितार किन्न जाँदै छु", "तपाईंले आज के गर्नुभयो?", "बुझिनँ", "How do I say \"expensive\"?", "ल म सुत्न गएँ"], ["हिजो मैले के किन्ने भनेको थिएँ, सम्झना छ?", "हो, अलि महँगो पर्‍यो"]] {
             var left = lines, isOver = false; let t = Talking(TalkRules.shared.places[0], speaks: .well, kin: ["mother": Relation(who: "my mother", word: "aama")])
             t.stand = { if left.isEmpty { isOver = true; try? await Task.sleep(for: .seconds(3600)); return nil }; return left.removeFirst() }
             let b = Date.now; t.start(); while !isOver, Date.now.timeIntervalSince(b) < 900 { if case .stuck(let w) = t.state { note("stuck: \(w)"); break }; await rest(0.5) }
             note("began with \(t.first ?? "nothing"), over after \(Int(Date.now.timeIntervalSince(b))) s, \(Talker.room)"); t.leave(); while Remembered.work != nil { await rest(0.5) }
-        }
+        } }
         // Open, talk, leave and open again, many times: straight away while the last talk is still being remembered, after a short look at something else, and after a long one.
-        for i in 0..<8 {
+        if env["PART"] != "talks" { for i in 0..<8 {
             var isOver = false, n = 0; let t = Talking(TalkRules.shared.places[i % 2], speaks: .well)
             t.stand = { n += 1; if n > 1 { isOver = true; try? await Task.sleep(for: .seconds(3600)); return nil }; return "आज के गर्नुभयो?" }
             let b = Date.now; t.start(); var line: Double?; while !isOver, Date.now.timeIntervalSince(b) < 240 { if line == nil, t.line != nil { line = Date.now.timeIntervalSince(b) }; if case .stuck(let w) = t.state { note("round \(i) stuck: \(w)"); break }; await rest(0.2) }
             note("round \(i): first line after \(line ?? -1) s, \(isOver ? "answered" : "NOT ANSWERED"), \(Talker.room)"); t.leave()
             if i % 4 > 1 { NotificationCenter.default.post(name: UIApplication.didEnterBackgroundNotification, object: nil); await rest(i % 4 == 2 ? 3 : 25); NotificationCenter.default.post(name: UIApplication.willEnterForegroundNotification, object: nil) } else if i % 4 == 1 { while Remembered.work != nil { await rest(0.5) } }
-        }
+        } }
         note(Openings.all.joined(separator: "\n"))
         let e = JSONEncoder(); e.outputFormatting = [.prettyPrinted, .withoutEscapingSlashes]; for x in [try? e.encode(Kept.all), try? e.encode(Remembered.home)] { if let x { note(String(decoding: x, as: UTF8.self)) } }
         await rest(0.5); try? Data().write(to: folder.appending(path: "finished"))
