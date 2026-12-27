@@ -270,6 +270,10 @@ public final class TalkRules: @unchecked Sendable { // nothing here changes once
             let verb = { (not: [String]) in q.reversed().first { !self.tags($0).isEmpty && !not.contains($0) } }
             if ["म", "मैले"].contains(q[0]), !s.contains(","), !file.besides.contains(where: { Self.plain(String(s)).contains($0) }), let v = verb(["न", "नि"]), tags(v).isDisjoint(with: [.i, .we, .nobody, .order]) { add(3, "म with " + v) }
             let raw = Self.nepali(String(s)); if says == "2m", raw.last == "न", raw[raw.count - 2].hasSuffix(scalars: "नु") { add(1, "not an order: " + raw[raw.count - 2]) } // जाऊ न, जानुस् न or जानु है, never जानु न
+            if let i = q.dropFirst().dropLast().firstIndex(of: "जुन"), !["पनि", "दिन", "सुकै"].map(Self.plain).contains(q[i + 1]) { add(3, "put together like English: जुन") }
+            if q.count > 2, [Self.plain("हो"), Self.plain("होइन")].contains(q.last!), q.prefix(2).contains(where: Set(["उसले", "उनले", "यसले", "त्यसले", "तिमीले", "उहाँले"].map(Self.plain)).contains), !q.dropLast().contains(where: { tags($0).contains(.nobody) }) { add(3, "ले with हो") }
+            if q.contains(where: [Self.plain("तिमी"), Self.plain("तपाईं")].contains), let x = zip(raw, q).first(where: { $1 == Self.plain("राम्री") || $1.unicodeScalars.count > 3 && $1.hasSuffix(scalars: Self.plain("ेकी")) })?.0 { add(3, "takes them for a woman: " + x) }
+            if raw.last == "माया", raw.count > 1, s.split(separator: ",").count > 1, s.split(separator: ",").last!.trimmingCharacters(in: .whitespaces) == "माया" { add(3, "a pet name: माया") }
             let whole = q.joined(separator: " ")
             if later.firstMatch(in: whole, range: NSRange(whole.startIndex..., in: whole)) != nil, let v = Self.nepali(String(s)).reversed().first(where: { !["न", "नि", "है"].contains($0) && !self.tags(Self.plain($0)).isEmpty }) {
                 let t = tags(Self.plain(v)); if t.contains(.timi), t.contains(.order) || v.hasSuffix(scalars: "ऊ") || v.hasSuffix(scalars: "उ") { add(1, "an order for later: " + v) }

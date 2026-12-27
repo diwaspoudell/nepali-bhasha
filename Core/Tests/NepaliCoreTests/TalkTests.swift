@@ -33,6 +33,11 @@ struct TalkTests {
         for x in f.again { #expect(rules.again(x.english, after: x.talk.map { TalkTurn(reply: "x", means: $0[1], english: $0[0]) }) ?? "" == x.found, "\(x.english)") }
     }
     @Test func aDayIsAboutTheSame() { for x in f.drawn { let p = x[1].split(separator: "-").map { Int($0)! }, d = Household.drawn(x[0], cal.date(from: DateComponents(year: p[0], month: p[1], day: p[2], hour: 20))!, rules, cal); #expect([d.0, d.1] == [x[2], x[3]], "\(x)") } }
+    /// What a model that thinks in English lets slip.
+    @Test func translatedNepaliIsHeard() {
+        for (l, w) in [("त्यो साग हो जुन म काट्दै थिएँ।", "put together like English: जुन"), ("ओहो, उसले राम्रो मान्छे हो।", "ले with हो"), ("अलि थोरै थप, माया।", "a pet name: माया"), ("तिमी राम्री देखिन्छौ।", "takes them for a woman: राम्री")] { #expect(rules.faults(l, after: [], english: "").map(\.what).contains(w), "\(l)") }
+        for l in ["जुन पनि हुन्छ।", "उसले भनेको हो।", "उसले किनेको घर हो।", "मेरी आमा राम्री।"] { #expect(!rules.faults(l, after: [], english: "").contains { $0.weight > 2 }, "\(l)") }
+    }
     @Test func theTeacherHearsTheSameSlips() {
         for s in f.slips { #expect(rules.hasSlip(s.line) == s.isSlip, "\(s.line)") }
         let a = rules.file.aims, she = { (l: String) in TalkTurn(reply: l, means: "", english: "x") }, me = { (l: String) in TalkTurn(learner: l) }
