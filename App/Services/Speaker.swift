@@ -5,6 +5,8 @@ import NepaliCore
 actor Speaker {
     static let shared = Speaker()
     private var open: [Voices.Role: Runtime] = [:]
+    /// Why the last line wasn't said, for the talk run.
+    private(set) var trouble = ""
     /// The mother's own number for each sign, and the father's.
     private static let signs: [Unicode.Scalar: Int64] = ["_": 0, "^": 1, "$": 2, " ": 3, "!": 4, ",": 8, ".": 10, "?": 13, "a": 14, "b": 15, "c": 16, "d": 17, "e": 18, "h": 20, "i": 21, "j": 22, "k": 23, "l": 24, "m": 25, "n": 26, "o": 27, "p": 28, "s": 31, "t": 32, "u": 33, "w": 35, "ŋ": 44, "ɔ": 54, "ɖ": 56, "ə": 59, "ɛ": 61, "ɟ": 64, "ɡ": 66, "ɪ": 74, "ɾ": 92, "ʈ": 98, "ʊ": 100, "ʌ": 102, "ˈ": 120, "ː": 122, "\u{303}": 141, "ʰ": 145]
 
@@ -23,7 +25,7 @@ actor Speaker {
             let v = try open[isHis ? .father : .mother] ?? Runtime(model: isHis ? Self.steps().path : Supplies.file("mother.onnx").path, threads: 2); open[isHis ? .father : .mother] = v
             let x = try isHis ? v.speak(Self.numbers(line, his: true), speaker: nil, scales: [0.667, slower, 0.8]) : v.speak(Self.numbers(line), speaker: 15, scales: [0.5, slower, 0.333]), top = x.map(abs).max() ?? 0
             return top > 0 ? (x.map { $0 / top * 0.8 }, isHis ? 24000 : 22050) : nil
-        } catch { print("the voice didn't speak: \(error)"); return nil }
+        } catch { trouble = "\(error)"; print("the voice didn't speak: \(error)"); return nil }
     }
     /// The father's voice came as it was published. How it's used (`tools/voice/father.py`) is part of the app, and has to lie next to it.
     private static func steps() throws -> URL {

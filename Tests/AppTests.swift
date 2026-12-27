@@ -36,6 +36,11 @@ import Testing
         #expect(right > 2 * missed.count, "\(missed)")
         await Listener.shared.rest(); print("PROBE after closing \(memory()) MB")
     }
+    /// The voice itself comes over the network, but the steps that run it are ours: without them he says nothing.
+    @Test func theFathersStepsAreInTheApp() throws {
+        let b = try Data(contentsOf: #require(Bundle.main.url(forResource: "father-graph", withExtension: "onnx")))
+        #expect(b.range(of: Data("father.safetensors".utf8)) != nil && Supplies.parts.contains { $0.name == "father.safetensors" })
+    }
     @Test func theLicencesAreInTheApp() throws {
         let u = try #require(Bundle.main.url(forResource: "LICENSES", withExtension: "txt")), t = try String(contentsOf: u, encoding: .utf8)
         #expect(t.contains("AI4Bharat") && t.contains("Permission is hereby granted"))

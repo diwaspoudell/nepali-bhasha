@@ -48,16 +48,17 @@ import SwiftUI
         note("fetched in \(Int(Date.now.timeIntervalSince(a))) s. \(Talker.room)")
         for role in [Voices.Role.mother, .father] {
             let b = Date.now, v = await Speaker.shared.say("हेलो, सन्चै छौ?", as: role)
-            note("voice of the \(role): \(v.map { String(format: "%.1f s of sound", Double($0.sound.count) / $0.rate) } ?? "NOTHING SAID") in \(String(format: "%.1f", Date.now.timeIntervalSince(b))) s")
+            let why = await Speaker.shared.trouble
+            note("voice of the \(role): \(v.map { String(format: "%.1f s of sound", Double($0.sound.count) / $0.rate) } ?? "NOTHING SAID, \(why)") in \(String(format: "%.1f", Date.now.timeIntervalSince(b))) s")
         }
-        if env["PART"] != "openings" { for lines in [["आमा, म आइपुगेँ। आज अफिसमा धेरै बिजी थिएँ", "भोलि म एउटा गितार किन्न जाँदै छु", "तपाईंले आज के गर्नुभयो?", "बुझिनँ", "How do I say \"expensive\"?", "ल म सुत्न गएँ"], ["हिजो मैले के किन्ने भनेको थिएँ, सम्झना छ?", "हो, अलि महँगो पर्‍यो"]] {
+        if env["PART"] != "openings", env["PART"] != "voices" { for lines in [["आमा, म आइपुगेँ। आज अफिसमा धेरै बिजी थिएँ", "भोलि म एउटा गितार किन्न जाँदै छु", "तपाईंले आज के गर्नुभयो?", "बुझिनँ", "How do I say \"expensive\"?", "ल म सुत्न गएँ"], ["हिजो मैले के किन्ने भनेको थिएँ, सम्झना छ?", "हो, अलि महँगो पर्‍यो"]] {
             var left = lines, isOver = false; let t = Talking(TalkRules.shared.places[0], speaks: .well, kin: ["mother": Relation(who: "my mother", word: "aama")])
             t.stand = { if left.isEmpty { isOver = true; try? await Task.sleep(for: .seconds(3600)); return nil }; return left.removeFirst() }
             let b = Date.now; t.start(); while !isOver, Date.now.timeIntervalSince(b) < 1500 { if case .stuck(let w) = t.state { note("stuck: \(w)"); break }; await rest(0.5) }
             note("began with \(t.first ?? "nothing"), over after \(Int(Date.now.timeIntervalSince(b))) s, \(Talker.room)"); t.leave(); while Remembered.work != nil { await rest(0.5) }
         } }
         // Open, talk, leave and open again, many times: straight away while the last talk is still being remembered, after a short look at something else, and after a long one.
-        if env["PART"] != "talks" { for i in 0..<4 { // a line takes two minutes on GitHub's Mac, so once each way
+        if env["PART"] != "talks", env["PART"] != "voices" { for i in 0..<4 { // a line takes two minutes on GitHub's Mac, so once each way
             var isOver = false, n = 0; let t = Talking(TalkRules.shared.places[i % 2], speaks: .well)
             t.stand = { n += 1; if n > 1 { isOver = true; try? await Task.sleep(for: .seconds(3600)); return nil }; return "आज के गर्नुभयो?" }
             let b = Date.now; t.start(); var line: Double?; while !isOver, Date.now.timeIntervalSince(b) < 600 { if line == nil, t.line != nil { line = Date.now.timeIntervalSince(b) }; if case .stuck(let w) = t.state { note("round \(i) stuck: \(w)"); break }; await rest(0.2) }

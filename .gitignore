@@ -10,5 +10,6 @@ App/App.entitlements
 Widget/Widget.entitlements
 __pycache__
 App/Resources/Listening/*.onnx
+!App/Resources/Listening/father-graph.onnx
 Frameworks/
 tools/mac/results.json
