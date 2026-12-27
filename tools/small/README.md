@@ -9,4 +9,5 @@ already on the iPhone, in English, and only the Nepali by something small of our
   (`tune.py`, four minutes on four processor cores) it says तिमी, drops who does it, and ends in नि and है. On 40 lines kept back: 16 with तपाईं before, none after; letters in common 47.5, then 55.7.
 - **What's still wrong**: single words (प्यारी for "dear"), and now and then the meaning. It needs more lines from home, a few thousand, checked.
 - **Understanding is the weaker half.** On real, fluent lines (`design/meaning/VOICES.md`) the untrained Nepali to English half gets the sense of about one in three: "भन्नुहोस् न" (tell me) becomes "don't tell me", "म एैले आउँछु" gets lost.
+  Learning from our own 447 home lines didn't help it either (what it held back got worse).
   The learner lines it did well on before (13 of 16) were short and clear. So both halves have to learn from real lines. `lines.py` makes the pairs: a real line, and what Gemma 4 E4B says it means (about 1.4 s a line on four processor cores).
