@@ -7,7 +7,7 @@ import NepaliCore
 import os
 import UIKit
 
-/// What a free talk needs beside the app: the model that makes up what they say, and the two voices. 3.6 GB, so it only comes when someone asks for it.
+/// What a free talk needs beside the app: the model that makes up what they say, and the two voices. 3.7 GB, so it only comes when someone asks for it.
 /// One fixed version of each, and nothing is used that differs from it by a byte.
 @MainActor @Observable final class Supplies {
     struct Part: Sendable { let name: String, bytes: Int64, hash: String, from: URL }
@@ -16,7 +16,7 @@ import UIKit
     nonisolated static let parts: [Part] = [
         Part(name: "gemma-4-E4B-it.litertlm", bytes: 3_486_040_064, hash: "5fe10535721076d52470ace26f54952b1648fbbaf5e56f707e5432a74dc5bd1d", from: URL(string: "https://huggingface.co/litert-community/gemma-4-E4B-it-litert-lm/resolve/b36a48015f01c40eb6f973fc4dd3b7e67d1f734e/gemma-4-E4B-it.litertlm")!),
         Part(name: "mother.onnx", bytes: 76_786_611, hash: "4c917f2346a79d2f8d66eac1ecf5e7ca88777036e5930564d514c1e01f1e833c", from: URL(string: "https://huggingface.co/rhasspy/piper-voices/resolve/6992629d6fdfcf57cbf19cae34e747a532a390f6/ne/ne_NP/google/medium/ne_NP-google-medium.onnx")!),
-        Part(name: "father.onnx", bytes: 63_221_984, hash: "093c497b0cbe9385bb3af2f2cf3fbc400fe1e07803b2ab43e369c49991ba7e82", from: URL(string: "https://huggingface.co/rhasspy/piper-voices/resolve/6992629d6fdfcf57cbf19cae34e747a532a390f6/ne/ne_NP/chitwan/medium/ne_NP-chitwan-medium.onnx")!)]
+        Part(name: "father.safetensors", bytes: 159_142_672, hash: "52755248892a422350bc738874bb5454f669dbaa86fc913fedc58744cbfbc374", from: URL(string: "https://huggingface.co/paudelapil/nepali_tts/resolve/f20d12ae29ea77f59e6b067d706be59031eddb22/model.safetensors")!)]
     nonisolated static let total = parts.map(\.bytes).reduce(0, +)
     nonisolated static let folder: URL = {
         var u = URL.applicationSupportDirectory.appending(path: "Talk", directoryHint: .isDirectory); try? FileManager.default.createDirectory(at: u, withIntermediateDirectories: true)
@@ -33,13 +33,18 @@ import UIKit
     @ObservationIgnored private lazy var courier = Courier()
     /// They asked for it, and it isn't all here: it goes on whenever the app opens.
     @ObservationIgnored private var isWanted: Bool { get { UserDefaults.standard.bool(forKey: "supplies") } set { UserDefaults.standard.set(newValue, forKey: "supplies") } }
-    private init() { if state != .ready, isWanted { state = .coming(0); Task { await goOn() } } }
+    private init() {
+        // The model is here, and only a voice was changed by an update: that's small, so it comes without asking again.
+        if state != .ready, let model = Self.parts.first, Self.isWhole(model) { isWanted = true }
+        try? FileManager.default.removeItem(at: Self.file("father.onnx")) // the father's voice up to build 22
+        if state != .ready, isWanted { state = .coming(0); Task { await goOn() } }
+    }
 
     func fetch() {
         guard state != .ready else { return }
         let has = Self.parts.reduce(Int64(0)) { $0 + (Self.isWhole($1) ? $1.bytes : 0) }
         let free = (try? Self.folder.resourceValues(forKeys: [.volumeAvailableCapacityForImportantUsageKey]))?.volumeAvailableCapacityForImportantUsage ?? .max
-        guard free > Self.total - has + 1_000_000_000 else { state = .stopped("There isn't enough room on this iPhone. It takes 3.6 GB, and a little more while it comes in."); return }
+        guard free > Self.total - has + 1_000_000_000 else { state = .stopped("There isn't enough room on this iPhone. It takes 3.7 GB, and a little more while it comes in."); return }
         isWanted = true; state = .coming(0); Task { await goOn() }
     }
     func stop() { isWanted = false; state = .missing; Task { await courier.stop() } }

@@ -19,6 +19,7 @@ fs.writeFileSync(R + "content.json", JSON.stringify(content, null, 1));
 const V = new Function("window", read("voice.js") + "\nreturn window.VOICE;")({}), clips = {}; fs.rmSync(R + "voices", { recursive: true, force: true }); fs.mkdirSync(R + "voices");
 const F = new Function("window", read("voice-family.js") + "\nreturn window.VOICE_FAMILY;")({}); for (const k of Object.keys(F)) V[k] = { ...V[k], ...F[k] }; // the calls bring a father's voice, and more lines for the others
 const N = JSON.parse(fs.readFileSync("design/scenes/recorded.json")); for (const k of "fmksyp") V[k] = { ...V[k], ...N[k] }; // and the scenes a child and a shopkeeper
+const A = JSON.parse(fs.readFileSync("design/voices/again.json")); for (const k of "mfyp") for (const l of Object.keys(V[k])) if (A[k]?.[l]) V[k][l] = A[k][l]; else throw Error("say it again with tools/voice/again.py: " + k + " " + l); // all of them said again on 27 December, in the voices the owner picked and read the Nepali way
 const role = { y: "you", d: "driver", m: "mother", p: "passenger", f: "father", k: "child", s: "shop" }; for (const [k, name] of Object.entries(role)) { clips[name] = {}; Object.entries(V[k]).forEach(([t, b], i) => { const f = `${name}-${i}.mp3`; fs.writeFileSync(`${R}voices/${f}`, Buffer.from(b, "base64")); clips[name][t] = f; }); }
 fs.writeFileSync(R + "voices.json", JSON.stringify({ clips, shapes: V.ear }));
 

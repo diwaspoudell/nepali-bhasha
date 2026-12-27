@@ -1629,5 +1629,5 @@
    ]
   }
  ],
- "credit": "The Nepali voices are computer-made with Piper, and no native speaker has checked them or the lines. Your side uses the google voice, trained on OpenSLR 43 (CC BY-SA 4.0). The driver is the chitwan voice (CC0). The people and places in the pictures are computer-made too, with FLUX.2 klein. Nobody in them is real."
+ "credit": "The Nepali voices are computer-made, with Piper and with nepali_tts by paudelapil, and no native speaker has checked them or the lines. Your side uses the google voice, trained on OpenSLR 43 (CC BY-SA 4.0). The driver is the chitwan voice (CC0). The father is trained on AI4Bharat's Rasa and IndicVoices-R (CC BY 4.0). The people and places in the pictures are computer-made too, with FLUX.2 klein. Nobody in them is real."
 }

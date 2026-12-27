@@ -1,5 +1,5 @@
 {
- "_": "Lines and words that were read wrong once, or could be: how they have to be read. The readings are from Google's Nepali word list for speech (CC BY 4.0) and, for what isn't in it, from the sound rules of the language. tools/talk/heard.py checks them, and the app's own tests check them again.",
+ "_": "Lines and words that were read wrong once, or could be: how they have to be read. The readings are from Google's Nepali word list for speech (CC BY 4.0) and, for what isn't in it, from the sound rules of the language. सुख and सय are as the owner says them. tools/talk/heard.py checks them, and the app's own tests check them again.",
  "readings": {
   "अब": "aba",
   "गरेर": "garera",
@@ -13,6 +13,9 @@
   "हेरेर": "herera",
   "अझ": "ajha",
   "दुख": "dukha",
+  "सुख": "sukha",
+  "सय": "saya",
+  "दुई सय": "duī saya",
   "नगर": "nagara",
   "नकाट": "nakāṭa",
   "नसुन": "nasuna",

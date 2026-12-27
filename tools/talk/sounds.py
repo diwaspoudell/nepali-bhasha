@@ -4,7 +4,7 @@ import json, pathlib, re, unicodedata
 
 CONS = dict(zip("क ख ग घ ङ च छ ज झ ञ ट ठ ड ढ ण त थ द ध न प फ ब भ म य र ल व श ष स ह".split(), "k kʰ ɡ ɡʰ ŋ c cʰ ɟ ɟʰ n ʈ ʈʰ ɖ ɖʰ n t tʰ d dʰ n p pʰ b bʰ m j ɾ l w s s s h".split()))
 VOW = {"अ": "ə", "आ": "aː", "इ": "ɪ", "ई": "iː", "उ": "ʊ", "ऊ": "uː", "ऋ": "ɾɪ", "ए": "eː", "ऐ": "ɛː", "ओ": "oː", "औ": "ɔː", "ऑ": "ɔː", "ा": "aː", "ि": "ɪ", "ी": "iː", "ु": "ʊ", "ू": "uː", "ृ": "ɾɪ", "े": "eː", "ै": "ɛː", "ो": "oː", "ौ": "ɔː", "ॉ": "ɔː"}
-KEEP = set("गर बस भन हेर राख सुन लेख पढ सोध छोड किन तिर घुम खेल हाल काट मान सुत उठ हाँस बोल खोल पर्ख सम्झ बिर्स फर्क रह देख सिक चल टिप समात न त म र छ ल पख पुग थप आज तर सँग बाट निस्क जोड माग फाल जान लान हैन होइन यसमा जब तब सब".split())   # an order keeps its last vowel, a noun doesn't: गर, but घर
+KEEP = set("गर बस भन हेर राख सुन लेख पढ सोध छोड किन तिर घुम खेल हाल काट मान सुत उठ हाँस बोल खोल पर्ख सम्झ बिर्स फर्क रह देख सिक चल टिप समात न त म र छ ल पख पुग थप आज तर सँग बाट निस्क जोड माग फाल जान लान हैन होइन यसमा जब तब सब सुख".split())   # an order keeps its last vowel, a noun doesn't: गर, but घर
 DATA = pathlib.Path(__file__).resolve().parents[2] / "design/talk/said.json"
 SAID = json.loads(DATA.read_text(encoding="utf-8")) if DATA.exists() else {"words": {}, "ends": {}, "b": {}}   # how words are said, from Google's Nepali word list, where the rules below don't get it right; made by said.py
 BOTH = set("बस हाल सोध थप काट छोड खेल सुन मान पढ बोल माग नाच हाँस टेक जोड चाल लेख घुम खोज जाँच".split())   # an order and a thing: बस here, but by बस

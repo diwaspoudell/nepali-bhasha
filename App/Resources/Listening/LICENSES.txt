@@ -40,8 +40,15 @@ Google LLC, published under the Apache License 2.0. Used unchanged, in the form 
 LiteRT-LM, which runs that model
 Google LLC, published under the Apache License 2.0.
 
-The two voices: Piper voices ne_NP google (medium) and ne_NP chitwan (medium)
-The Piper project, published under the MIT License. The first was trained on "High quality TTS data for Nepali" by Google, SLR43, published under CC BY-SA 4.0 (creativecommons.org/licenses/by-sa/4.0). The second on recordings in the public domain (CC0).
+The mother's voice: Piper voice ne_NP google (medium), speaker 15
+The Piper project, published under the MIT License. It was trained on "High quality TTS data for Nepali" by Google, SLR43, published under CC BY-SA 4.0 (creativecommons.org/licenses/by-sa/4.0).
+
+The father's voice: nepali_tts, speaker rasa_Male
+By paudelapil, published under CC BY 4.0 (creativecommons.org/licenses/by/4.0). Trained from AI4Bharat's vits_rasa_13 on AI4Bharat's Rasa and IndicVoices-R recordings, both under CC BY 4.0. Used unchanged. The steps that run it were written for this app.
+https://huggingface.co/paudelapil/nepali_tts
+
+The driver's voice in the recorded scenes: Piper voice ne_NP chitwan (medium)
+The Piper project, published under the MIT License. It was trained on recordings in the public domain (CC0).
 
 The list of known words was counted from the Nepali Text Corpus by IRIIS Nepal, published under the MIT License.
 
