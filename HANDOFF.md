@@ -1,6 +1,6 @@
 # Handoff
 
-Last updated: 26 December 2026. Rules and plan: `AGENTS.md`.
+Last updated: 27 December 2026. Rules and plan: `AGENTS.md`.
 
 ## Working on now
 
@@ -8,7 +8,7 @@ Keep this true at every push. Who, what, which branch, the very next step.
 
 | Who | What | Branch | Next step |
 | --- | --- | --- | --- |
-| Claude | **First of all: a free talk.** The owner tried build 21 and called it scripted: "model on the phone for everything". Each person is an agent of their own (own days, own memory of the learner), a teacher the learner never sees gives them small aims, a judge stays apart. Also theirs: "no one says namaste to family and constantly ask when are you coming" | `free-talk` | Read `design/talk/README.md`. It's in the app: one step per answer, the pages for who they are, what they remember and how quick they were. The scenes have no namaste at home any more. 27 December: Quick build 52027130965 green (device build, 25 app tests), archive with Xcode 27 green. Amuse judged 33 replies it hadn't built: 28 fit, 15 sound natural, 6 unsure. **Build 22 holds it, on TestFlight for the owner alone since 27 December, 01:34 UTC (`ios-app` 7f5baaa). The next upload needs a new yes.** Next: what the owner's iPhone shows, from You > How quick they were: time per answer, memory left, what the model runs on. After that the wording (word-for-word English and wrong words are the most common faults), the teacher (off until it helps), and putting up the review page in `review/`, which needs storage the owner has to choose |
+| Claude | **First of all: the finished app, see "The finish plan" below.** The owner on build 22, 27 December: "give me finalized product", "ye ye is also too much right now", "there's no free flow communication that i see", "it's only scripted". They met the scenes, because free talk was the second button behind a 3.6 GB download | `free-talk` | F2 and F3 first: the bank of real home phrases and the count of openers. **No upload before every point of the plan has its proof, and then only on a new yes.** Build 22 (`ios-app` 7f5baaa) is on TestFlight for the owner alone |
 | Claude | **Before that: whoever speaks Nepali gets through every scene in their own words.** The owner tried build 20 as a fluent speaker: it only took exact replies | `scenes-app` | The app goes by the meaning now, see "Understanding any answer". Built, tests green and pictures looked at (commit 9991ec3). Reviewed by Amuse and repaired (bff5044). In `ios-app` (e19bc5d), and **build 21 is on TestFlight for the owner alone since 26 December, 13:50 UTC**, with their yes. The next upload needs a new yes. Next: the owner tries it aloud, and real voices as the test |
 | Claude | The setup questions as native screens | `scenes-app` | They come after the first visit (`App/Views/AboutYou.swift`). The page with twelve calls is gone. Still to see: answers being tapped, and Apple's model, which no simulator on GitHub has |
 | Claude | **The scenes are in the app, in place of the old lessons.** The owner agreed to them on 25 December: the shape of a lesson is settled | `scenes-app`, merged into `new-start` | Done: build 20 holds the scenes and is on TestFlight for the owner alone, since 25 December, 22:43 UTC (commit 699a685). The next upload needs a new yes, and so does a Nepali line that isn't in the course. Now the owner tries it on a real iPhone. After that, in this order and nothing new: the listening on real people's recordings, a scene for a situation that a learner describes, lessons 13 to 24 |
@@ -16,6 +16,26 @@ Keep this true at every push. Who, what, which branch, the very next step.
 | Claude | The Nepali listening model | in `new-start` | Done. It listens in the scenes. See below |
 | Amuse | Jobs that are going on | `amuse/<job>` | 015 first (how fluent people really answer, and their voices; the first set of answers is in and a second, fresh set with it, the real voices are next), then 009 how the lines are really said at home, 011 how good a scene made on the phone would be, 013 the listening on recordings of real people. **All open work, ours and Amuse's, starts and ends on the board in the owner's private place for both agents** |
 | Amuse | Jobs that are done | | 001 one check command, 002 more setup conversations, 003 private by default, 004 many learners on the call, 005 every Nepali line written down, 007 and 008 the plan for lessons 13 to 24 (topics agreed by the owner), 006 the listening with an accent (`design/listening/README.md`), 010 where the course runs out (`docs/GAPS.md`), 014 a review of the scenes in the app (`docs/REVIEW-SCENES.md`), 012 a hundred requests to test with (`design/scenes/requests.json`): all reviewed by Claude and merged on 25 December |
+
+## The finish plan
+
+Written 27 December 2026. The next build the owner gets is the finished one: **free talk is the app.** No partial uploads. A point is done when its check has a proof written beside it.
+The marks for F2 to F5 are ours, not the owner's. If one can't be reached, say so with the evidence and the choices. Never lower a mark quietly.
+
+| # | What will be true | How we check it | Who | State |
+| --- | --- | --- | --- | --- |
+| F1 | The app opens into free talk. First opening: who the two are to you, then the model is fetched (clear size, goes on when the app is closed, picks up where it stopped), then the first talk starts by itself. After that the first page is the people, and a tap is a talk. While it downloads there's a warm-up with set lines that says plainly it isn't the talk. The scenes move to "Practise set lines" under You | A fresh install is played through on three iPhone sizes, pictures looked at. The app is killed in the middle of the download and goes on. Nothing on the way to a talk looks like a talk and isn't one | Claude, reviewed by Amuse (023) | not started |
+| F2 | No opener or filler is worn out. "ए" only where someone really is surprised or has just understood | `tools/talk/fillers.py` over whole talks: "ए" at most once in a talk of ten replies, no opener in more than two of ten, no closing word (नि, है, त) in more than four of ten. In the scenes no bare "ए।" as an answer | Claude | not started |
+| F3 | They sound like family. Aama and Buwa each | **9 of 10 replies natural, and 9 of 10 fit**, judged by Amuse without knowing how they were made, on at least 60 replies in whole talks about topics in no example of ours. Each sealed set of learner lines is used once. It stands at 15 and 28 of 33 | Claude makes it, Amuse writes the sealed talks (021) and judges | 15 of 33 |
+| F4 | The talk teaches. Stuck: simpler, never just louder. A slip: they say it back right inside their answer, without a remark. A new word comes back later in the talk and on another day | Talks with a learner who makes 20 slips and gets stuck 10 times: said back right in 8 of 10, easier in 9 of 10, a new word returns in 8 of 10, no question asked twice. F3 has to hold with teaching on | Claude, judged by Amuse | off today |
+| F5 | It's quick and steady on the owner's iPhone | First sound within 2.5 s in half of the answers and 4 s in nine of ten, ten minutes without a crash, from You > How quick they were | the owner, once, **build 22 can already show it** | no word yet |
+| F6 | We see what goes wrong | The review page is up, only the owner can open it, and the judge has marked their talks | Claude | code is done, storage is the owner's choice |
+| F7 | It's looked over as a whole | Every screen on three sizes and with large text, the App workflow green, Amuse's review of the new code repaired, privacy page true | both | last |
+
+If F3 stalls below 9 of 10 with better phrases, examples and checks, the choices are: train the model further on real home talk (needs a computer with a graphics chip: a free one from the owner's own
+account, or a paid one), a bigger model that only the newest iPhones can hold, or a paid service off the phone, which the owner turned down on 26 December. We tell the owner then, with numbers.
+
+Afterwards, and not before: a scene from a learner's own situation, lessons 13 to 24.
 
 ## What this is
 
