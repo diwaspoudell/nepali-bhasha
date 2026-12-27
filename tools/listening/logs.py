@@ -1,6 +1,6 @@
 """The listening model's numbers for quiet stretches of fluent talk.
 
-python3 tools/listening/logs.py <folder> <out-folder> [--archives a,b,c]
+python3 tools/listening/logs.py <folder> <out-folder>
 python3 tools/listening/logs.py --check <out-folder> <folder>
 
 <folder> holds the IndicVoices archives and the model, as in free.py
@@ -12,23 +12,24 @@ as float16 -- in `numpy.savez_compressed` files of at most 20 MB in
 scenario, the words a person wrote, what greedy reading of the numbers
 says, and which file and key hold the numbers. No sound is saved.
 
-Three groups, no speaker in two of them:
-- `old`: the 120 quiet stretches of free.py (its seed, its archives).
-- `try`: 360 quiet stretches, and `sealed`: 120 more, picked like
-  free.py (1 to 8 seconds, extempore and conversation, round-robin
-  over speakers, at most 20 from one person) with another seed, from
-  speakers who are in none of free.py's 360 stretches. That needs
-  archives beyond free.py's four, named with --archives (the same
-  IndicVoices Nepali archives, fetched the same way); with only
-  free.py's four every speaker is already in its 360, and this stops
-  and says so instead of quietly reusing people.
-- `try` and `sealed` speakers are split apart before picking, so no
-  speaker is in both.
+Three groups, no speaker in two of them, all from free.py's four
+archives:
+- `old`: the 120 quiet stretches of free.py (its seed, its archives),
+  by 93 speakers.
+- `try` (275) and `sealed` (120): every other stretch in the pool by
+  the 60 speakers who are not in `old` -- 395 in all, split by speaker
+  so `sealed` holds exactly 120, with the scenario and gender mix and
+  the speaker count scaled from the 395 (seeded search, same split
+  every run). Some of these stretches are ones
+  free.py heard with music under them or another voice at once; here
+  they are heard as recorded, quiet. No per-speaker cap: taking all
+  395 is the point, and the largest speaker has 32.
 
 --check reads the numbers back: counts per group, no speaker in two
-groups, every file at most 20 MB, and greedy reading of the `old`
-numbers gives back the text free.py wrote (free-cache.json in
-<folder>) for all 120. Needs onnx-asr, onnxruntime, numpy, soundfile.
+groups, no stretch twice, every file at most 20 MB, and greedy reading
+of the `old` numbers gives back the text free.py wrote (free-cache.json
+in <folder>) for all 120. Needs onnx-asr, onnxruntime, numpy,
+soundfile.
 """
 import collections, json, pathlib, random, sys
 from multiprocessing import Pool
@@ -41,84 +42,93 @@ import free
 import run as listening_run
 
 SEED = 20261227
-WANT = {"try": 360, "sealed": 120}
-PER_SPEAKER = 20
+SEALED = 120
 CHUNK_BYTES = 12_000_000  # raw float16; compressed stays under 20 MB
 
 
-def pick(stretches, want, rng):
-    """free.choose's round-robin over speakers, without conditions."""
-    by_speaker = collections.defaultdict(list)
-    for s in stretches:
-        by_speaker[s["speaker"]].append(s)
-    for group in by_speaker.values():
-        rng.shuffle(group)
-    speakers = sorted(by_speaker)
-    rng.shuffle(speakers)
-    chosen, taken = [], collections.Counter()
-    while len(chosen) < want:
-        progressed = False
-        for speaker in speakers:
-            if len(chosen) >= want:
-                break
-            if taken[speaker] < min(PER_SPEAKER, len(by_speaker[speaker])):
-                chosen.append(by_speaker[speaker][taken[speaker]])
-                taken[speaker] += 1
-                progressed = True
-        if not progressed:
-            break
-    return chosen
+def sealed_speakers(rest, rng):
+    """Speakers whose stretches add up to exactly SEALED, with the mix
+    scaled from the whole rest: extempore share, female share and
+    speaker count, and no speaker over 18 stretches. A seeded
+    hill-climb over speaker flips; the same split every run."""
+    per = {}
+    for s in rest:
+        d = per.setdefault(s["speaker"], collections.Counter())
+        d["n"] += 1
+        d[s["scenario"]] += 1
+        d[s["gender"]] += 1
+    speakers = sorted(per)
+    scale = SEALED / len(rest)
+    want = {"Extempore": round(scale * sum(d["Extempore"]
+                                           for d in per.values())),
+            "Female": round(scale * sum(d["Female"]
+                                        for d in per.values())),
+            "speakers": round(scale * len(speakers))}
+
+    def cost(tot, ext, fem, cnt, big):
+        return (10 * abs(tot - SEALED) + abs(ext - want["Extempore"])
+                + abs(fem - want["Female"]) / 2
+                + 2 * abs(cnt - want["speakers"]) + big)
+
+    def sums(inside):
+        return (sum(per[x]["n"] for x in inside),
+                sum(per[x]["Extempore"] for x in inside),
+                sum(per[x]["Female"] for x in inside), len(inside),
+                sum(max(0, per[x]["n"] - 18) for x in inside))
+
+    best = None
+    for _ in range(40):
+        inside = set(rng.sample(speakers, want["speakers"]))
+        cur = sums(inside)
+        cur_cost = cost(*cur)
+        for _ in range(20000):
+            speaker = rng.choice(speakers)
+            sign = -1 if speaker in inside else 1
+            d = per[speaker]
+            cand = (cur[0] + sign * d["n"],
+                    cur[1] + sign * d["Extempore"],
+                    cur[2] + sign * d["Female"], cur[3] + sign,
+                    cur[4] + sign * max(0, d["n"] - 18))
+            cand_cost = cost(*cand)
+            if cand_cost < cur_cost or rng.random() < 0.001:
+                inside.symmetric_difference_update({speaker})
+                cur, cur_cost = cand, cand_cost
+        if best is None or cur_cost < best[0]:
+            best = (cur_cost, cur, set(inside))
+    assert best[1][0] == SEALED, f"no speaker split makes {SEALED}"
+    print(f"sealed: {best[1][0]} stretches, {best[1][1]} extempore, "
+          f"{best[1][2]} female, {best[1][3]} speakers")
+    return best[2]
 
 
-def groups(folder, archives):
-    """The three groups of stretches, speakers apart, or a plain stop."""
-    free.ARCHIVES = list(free.ARCHIVES)
-    original = free.ARCHIVES
+def groups(folder):
+    """The three groups of stretches, speakers apart."""
     free.fetch(folder)
     everyone = free.pool(folder)
     free_chosen = free.choose([dict(s) for s in everyone])
     old = [s for s in free_chosen if s["condition"] == "quiet"]
     assert len(old) == 120, len(old)
-    used_speakers = {s["speaker"] for s in free_chosen}
-
-    if archives != original:
-        free.ARCHIVES = archives
-        free.fetch(folder)
-        everyone = free.pool(folder)
-    fresh = [s for s in everyone if s["speaker"] not in used_speakers]
-    fresh_speakers = sorted({s["speaker"] for s in fresh})
-    print(f"pool {len(everyone)} stretches; free.py used "
-          f"{len(used_speakers)} speakers; fresh {len(fresh)} stretches "
-          f"by {len(fresh_speakers)} speakers")
-    if len(fresh) < sum(WANT.values()):
-        raise SystemExit(
-            f"only {len(fresh)} stretches by speakers outside free.py's "
-            f"360; {sum(WANT.values())} are wanted. Name more archives "
-            "with --archives.")
-
-    # Split fresh speakers between try and sealed before picking, in
-    # proportion to what each group needs, so nobody is in both.
+    old_speakers = {s["speaker"] for s in old}
+    rest = [s for s in everyone if s["speaker"] not in old_speakers]
+    print(f"pool {len(everyone)} stretches; old {len(old)} by "
+          f"{len(old_speakers)} speakers; rest {len(rest)} by "
+          f"{len({s['speaker'] for s in rest})} speakers")
     rng = random.Random(SEED)
-    speakers = list(fresh_speakers)
-    rng.shuffle(speakers)
-    pool_of = collections.Counter(s["speaker"] for s in fresh)
-    side, pooled = {}, collections.Counter()
-    for speaker in speakers:
-        group = min(WANT, key=lambda g: pooled[g] / WANT[g])
-        side[speaker] = group
-        pooled[group] += pool_of[speaker]
-    out = {"old": old}
-    for group, want in WANT.items():
-        mine = [s for s in fresh if side[s["speaker"]] == group]
-        out[group] = pick(mine, want, rng)
-        if len(out[group]) != want:
-            raise SystemExit(f"{group}: picked {len(out[group])} of "
-                             f"{want} from {len(mine)} stretches")
+    sealed_by = sealed_speakers(rest, rng)
+    out = {"old": old,
+           "sealed": [s for s in rest if s["speaker"] in sealed_by],
+           "try": [s for s in rest if s["speaker"] not in sealed_by]}
+    # A fixed order inside each group, by the seed, so the index is not
+    # sorted by archive.
+    for group in ("try", "sealed"):
+        rng.shuffle(out[group])
     seen = {}
     for group, stretches in out.items():
         for s in stretches:
             assert seen.setdefault(s["speaker"], group) == group, \
                 f"speaker in two groups: {s['speaker']}"
+    ids = [s["id"] for stretches in out.values() for s in stretches]
+    assert len(ids) == len(set(ids)), "a stretch in two groups"
     return out
 
 
@@ -159,12 +169,9 @@ def main():
     if sys.argv[1] == "--check":
         return check(pathlib.Path(sys.argv[2]), pathlib.Path(sys.argv[3]))
     folder, out = pathlib.Path(sys.argv[1]), pathlib.Path(sys.argv[2])
-    archives = list(free.ARCHIVES)
-    if "--archives" in sys.argv:
-        archives = sys.argv[sys.argv.index("--archives") + 1].split(",")
     folder.mkdir(parents=True, exist_ok=True)
     out.mkdir(parents=True, exist_ok=True)
-    picked = groups(folder, archives)
+    picked = groups(folder)
     for group in ("try", "sealed", "old"):
         stretches = picked[group]
         print(group, len(stretches), "stretches by",
@@ -200,7 +207,8 @@ def main():
         index.append({
             "group": group, "id": s["id"], "archive": s["archive"],
             "who": s["speaker"], "seconds": round(s["end"] - s["start"], 3),
-            "scenario": s["scenario"], "text": s["text"],
+            "scenario": s["scenario"], "gender": s["gender"],
+            "text": s["text"],
             "said": greedy(logs, pieces), "file": None, "key": key,
             "moments": int(logs.shape[0]), "columns": int(logs.shape[1]),
         })
@@ -223,6 +231,7 @@ def check(out, folder):
     for r in rows:
         assert seen.setdefault(r["who"], r["group"]) == r["group"], \
             f"speaker in two groups: {r['who']}"
+    assert len({r["id"] for r in rows}) == len(rows), "a stretch twice"
     print("speakers per group",
           {g: len({r['who'] for r in rows if r['group'] == g})
            for g in counts}, "none in two groups")
@@ -245,7 +254,7 @@ def check(out, folder):
     print(f"old: greedy reading gives back free.py's text for {same} "
           f"of {counts['old']}")
     assert same == counts["old"] == 120
-    assert counts == {"try": 360, "sealed": 120, "old": 120}, counts
+    assert counts == {"try": 275, "sealed": 120, "old": 120}, counts
     print("check green")
     return 0
 
