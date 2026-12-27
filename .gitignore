@@ -11,3 +11,4 @@ Widget/Widget.entitlements
 __pycache__
 App/Resources/Listening/*.onnx
 Frameworks/
+tools/mac/results.json

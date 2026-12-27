@@ -224,7 +224,7 @@ The owner chose on 25 December to try a small model on the iPhone, once the firs
 - Loud rooms: in a quiet room no wrong line was accepted in 544 tries, with loud talk nearby 72 were. Try the iPhone's
   voice processing before trusting it.
 - Apple's Nepali voice on a real iPhone. On 25 December a simulator with Xcode 27.1 gave apps no Nepali voice, dictation or translation, so the app keeps its own.
-- Apple's model: on 27 December GitHub's Macs (macOS 26 and 27) answered "device not eligible", and its languages hold neither Nepali nor Hindi (`ci/probe.swift`). On a Mac with macOS 27 the command `fm` asks it, once the
+- Apple's model: on 27 December GitHub's Macs (macOS 26 and 27) answered "device not eligible", and its languages hold neither Nepali nor Hindi (`tools/mac`). On a Mac with macOS 27 the command `fm` asks it, once the
   owner of the Mac has accepted its licence.
 - The dinner moves from तपाईं to तिमी as she warms to you. Ask a native speaker whether a partner's mother would, and a friend's,
   and whether a mother would say `HOME`'s lines to her own grown child.
