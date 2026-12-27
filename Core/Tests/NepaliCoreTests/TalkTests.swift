@@ -129,9 +129,9 @@ struct TalkTests {
     /// "Don't tell Buwa" is kept, and nothing from that talk is passed on, whatever the model would do.
     @MainActor @Test func aSecretStaysWhereItWasTold() async throws {
         let c = cal, d = c.date(from: DateComponents(year: 2026, month: 12, day: 26, hour: 19))!, turns = [TalkTurn(reply: "ल भित्र आऊ।", means: "", english: "Come in."), TalkTurn(learner: "म बाइक किन्दै छु"), TalkTurn(reply: "बाइक?", means: "I'm buying a bike", english: "A bike?"), TalkTurn(learner: "बुवालाई नभन्नु है"), TalkTurn(reply: "भन्दिनँ।", means: "nothing yet", english: "I won't.")]
-        var h = Household(); #expect(h.hush("aama", turns, d, rules, c)); #expect(h.members["aama"]?.kept.map(\.english) == ["asked you to tell nobody: I'm buying a bike"]); #expect(h.family.isEmpty)
-        #expect(!h.hush("aama", Array(turns.prefix(3)), d, rules, c)); for l in ["मैले केही नभनेको", "आमाले भन्नुभयो"] { #expect(!rules.isHush(l)) }; #expect(rules.isHush("don't tell Dad"))
-        h.owe("aama", turns, d); let m = Told(["They: Buying a bike soon.", "1"]), t = FreeTalk(rules.places.first { $0.person == "aama" }!, home: h, mind: m, calendar: c, now: { d }); #expect(try await t.remember().family.isEmpty)
+        var h = Household(); let quiet = h.hush("aama", turns, d, rules, c), open = h.hush("aama", Array(turns.prefix(3)), d, rules, c); #expect(quiet); #expect(!open); #expect(h.members["aama"]?.kept.map(\.english) == ["asked you to tell nobody: I'm buying a bike"]); #expect(h.family.isEmpty)
+        for l in ["मैले केही नभनेको", "आमाले भन्नुभयो"] { #expect(!rules.isHush(l)) }; #expect(rules.isHush("don't tell Dad"))
+        h.owe("aama", turns, d); let m = Told(["They: Buying a bike soon.", "1"]), t = FreeTalk(rules.places.first { $0.person == "aama" }!, home: h, mind: m, calendar: c, now: { d }); let after = try await t.remember(); #expect(after.family.isEmpty)
     }
 
     /// Nobody says namaste to family, and nobody keeps asking when someone comes.
