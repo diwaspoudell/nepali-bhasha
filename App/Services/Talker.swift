@@ -65,9 +65,9 @@ import UIKit
     private func show() { state = .coming(Double(Self.parts.reduce(Int64(0)) { $0 + (Self.isWhole($1) ? $1.bytes : min($1.bytes, bytes[$1.name] ?? 0)) }) / Double(Self.total)) }
     @ObservationIgnored private var tries = 0
     fileprivate func came(_ n: Int64, of name: String) { if n > bytes[name] ?? 0 { tries = 0 }; bytes[name] = n; if case .coming = state { show() } }
-    fileprivate func broke(_ e: any Error) { guard isWanted else { return }; Openings.note("the download broke off: \(e)"); tries += 1
-        guard tries < 6 else { tries = 0; state = .stopped("It stopped on the way. What's here already is kept."); return }
-        Task { try? await Task.sleep(for: .seconds(2 << tries)); await goOn() } // a line that breaks off for a moment is nothing to tell anybody
+    fileprivate func broke(_ e: any Error) { guard isWanted else { return }; Openings.note("the download broke off: \(e)"); tries += 1; if tries > 2 { courier.isOwn = true }
+        guard tries < 12 else { tries = 0; state = .stopped("It stopped on the way. What's here already is kept."); return }
+        Task { try? await Task.sleep(for: .seconds(2 << min(tries, 5))); await goOn() } // a line that breaks off for a moment is nothing to tell anybody
     }
     nonisolated static func isWhole(_ p: Part) -> Bool { ((try? FileManager.default.attributesOfItem(atPath: file(p.name).path)[.size]) as? NSNumber)?.int64Value == p.bytes }
 
@@ -82,21 +82,26 @@ import UIKit
 
 /// Brings the files over Wi-Fi. The iPhone itself does it, so it goes on when the app is closed, and it takes up again what broke off.
 private final class Courier: NSObject, URLSessionDownloadDelegate, @unchecked Sendable {
-    private lazy var session: URLSession = {
-        let c = URLSessionConfiguration.background(withIdentifier: "com.diwaspoudel.nepalibhasha.talk")
+    private lazy var steady = make(.background(withIdentifier: "com.diwaspoudel.nepalibhasha.talk"))
+    /// The iPhone's own way broke off again and again without a byte: then the app fetches it itself, as long as it's open.
+    private lazy var own = make(.default)
+    @MainActor var isOwn = false
+    private func make(_ c: URLSessionConfiguration) -> URLSession {
         c.allowsExpensiveNetworkAccess = false; c.allowsCellularAccess = false; c.isDiscretionary = false; c.sessionSendsLaunchEvents = true
         return URLSession(configuration: c, delegate: self, delegateQueue: nil)
-    }()
+    }
     private static func rest(_ n: String) -> URL { Supplies.file(n + ".rest") }
 
     func bring(_ parts: [Supplies.Part]) async {
+        let isMine = await isOwn, session = isMine ? own : steady
+        if isMine { for t in await steady.allTasks { t.cancel() } }
         let on = Set(await session.allTasks.filter { $0.state == .running || $0.state == .suspended }.compactMap(\.taskDescription))
         for p in parts where !on.contains(p.name) {
             let t = (try? Data(contentsOf: Self.rest(p.name))).map { session.downloadTask(withResumeData: $0) } ?? session.downloadTask(with: p.from)
             t.taskDescription = p.name; t.countOfBytesClientExpectsToReceive = p.bytes; t.resume()
         }
     }
-    func stop() async { for t in await session.allTasks { if let d = t as? URLSessionDownloadTask, let n = d.taskDescription, let r = await d.cancelByProducingResumeData() { try? r.write(to: Self.rest(n)) } else { t.cancel() } } }
+    func stop() async { for t in await steady.allTasks + own.allTasks { if let d = t as? URLSessionDownloadTask, let n = d.taskDescription, let r = await d.cancelByProducingResumeData() { try? r.write(to: Self.rest(n)) } else { t.cancel() } } }
 
     func urlSession(_: URLSession, downloadTask t: URLSessionDownloadTask, didWriteData _: Int64, totalBytesWritten n: Int64, totalBytesExpectedToWrite _: Int64) { if let p = t.taskDescription { Task { @MainActor in Supplies.shared.came(n, of: p) } } }
     func urlSession(_: URLSession, downloadTask t: URLSessionDownloadTask, didResumeAtOffset n: Int64, expectedTotalBytes _: Int64) { if let p = t.taskDescription { Task { @MainActor in Supplies.shared.came(n, of: p) } } }
