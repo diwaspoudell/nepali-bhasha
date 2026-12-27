@@ -62,9 +62,13 @@ def reading(who, talk, level="", mind=None):
 YES = re.compile(r"^\s*(हो|होइन|हैन|अँ|अहँ)\s*[,।!]\s*(?=\S+\s+\S)")
 
 
+# Hunger, cold and sleep come to somebody: मलाई भोक लाग्यो, never म भोक लाग्यो. "तिमी मन पर्छ" is left alone, it means "I like you".
+FEEL = re.compile(r"(^|[ ,।?!])(म|तिमी|तपाईं)(?= (?:[^ ।?!,]+ )?(?:भोक|निद्रा|तिर्खा|प्यास|जाडो|गर्मी|थकाइ|थकाई|डर|रिस|दुःख|दुख|खुसी|खुशी|अल्छी|चिसो|लाज|नरमाइलो|रमाइलो) (?:[^ ।?!,]+ )?ला(?:ग्यो|ग्छ|ग्ला|गेको|गेन|गेछ|ग्दैन|ग्थ्यो))")
+
+
 def straight(text, line):
     """गाडी चलाउनुभएको छ? is answered with छैन, not होइन. The word goes when nobody asked हो?; what follows it says it all."""
-    text = text.replace("ें", "ेँ")                    # किनें is written किनेँ, and sounds the same
+    text = FEEL.sub(lambda m: m[1] + ("मलाई" if m[2] == "म" else m[2] + "लाई"), text).replace("ें", "ेँ")    # किनें is written किनेँ, and sounds the same
     return text if set(re.findall(r"[\u0900-\u0963]+", line)) & {"हो", "होइन", "हैन", "होला"} else YES.sub("", text)
 
 
