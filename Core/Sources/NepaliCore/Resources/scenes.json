@@ -468,7 +468,7 @@
      "Say you're hungry"
     ],
     "cue": "Say how you are.",
-    "back": "e",
+    "back": "",
     "pic": "ask",
     "re": {
      "back": "fine",
@@ -496,7 +496,7 @@
      "Say you don't like it"
     ],
     "cue": "Say if there's a lot of work.",
-    "back": "e",
+    "back": "",
     "pic": "rest",
     "re": {
      "back": ""
@@ -519,7 +519,7 @@
      "Say you're learning Nepali"
     ],
     "cue": "Say what you did.",
-    "back": "e",
+    "back": "",
     "pic": "ask",
     "re": {
      "back": ""
@@ -567,7 +567,7 @@
       "Say you're tired",
       "Say it's cold"
      ],
-     "back": "e",
+     "back": "",
      "re": {
       "notyet": "eat",
       "later": "okay",
@@ -591,7 +591,7 @@
       "Say your name",
       "Say you're hungry"
      ],
-     "back": "e",
+     "back": "",
      "re": {
       "back": "fine",
       "notwell": "oh"
@@ -687,7 +687,7 @@
       "Say you're coming soon",
       "Say you don't like it"
      ],
-     "back": "e",
+     "back": "",
      "re": {
       "back": ""
      },

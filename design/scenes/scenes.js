@@ -23,18 +23,18 @@ const SCENES = (() => {
   // The first visit. Each line is harder than the one before it. Nobody says namaste to family here, and nobody keeps asking when you're coming: the owner's word, and what design/talk/OPENINGS.md found.
   const first = { who: HE, pics: { rest: "f-rest", ask: "f-ask", glad: "f-glad" }, turns: [
     { them: "ate", say: ["ate"], means: ["Say you've eaten", "Say you're tired", "Say it's cold"], cue: "Say if you've eaten.", back: "okay", pic: "ask", re: { notyet: "eat", later: "okay", back: "me" } },
-    { them: "well", say: ["fine"], means: ["Say you're well", "Say your name", "Say you're hungry"], cue: "Say how you are.", back: "e", pic: "ask", re: { back: "fine", notwell: "oh" }, sad: ["notwell"], asks: ["notwell"] },
-    { them: "work", say: ["busy"], means: ["Say it's been a lot of work", "Say you're coming soon", "Say you don't like it"], cue: "Say if there's a lot of work.", back: "e", pic: "rest", re: { back: "" } },
-    { them: "did", say: ["out"], means: ["Say you went out with a friend", "Say you're having tea", "Say you're learning Nepali"], cue: "Say what you did.", back: "e", pic: "ask", re: { back: "" } },
+    { them: "well", say: ["fine"], means: ["Say you're well", "Say your name", "Say you're hungry"], cue: "Say how you are.", back: "", pic: "ask", re: { back: "fine", notwell: "oh" }, sad: ["notwell"], asks: ["notwell"] },
+    { them: "work", say: ["busy"], means: ["Say it's been a lot of work", "Say you're coming soon", "Say you don't like it"], cue: "Say if there's a lot of work.", back: "", pic: "rest", re: { back: "" } },
+    { them: "did", say: ["out"], means: ["Say you went out with a friend", "Say you're having tea", "Say you're learning Nepali"], cue: "Say what you did.", back: "", pic: "ask", re: { back: "" } },
   ] };
   const list = [
     { id: "tea", listen: 1, lead: 1, order: 0, title: "Morning tea with her", where: "Her kitchen. She's up before everyone.", who: SHE, pics: { rest: "v-tea", ask: "v-tea", glad: "v-tea" }, turns: [
-      { them: "ate", say: ["ate"], cue: "Say if you've eaten.", means: ["Say you've eaten", "Say you're tired", "Say it's cold"], back: "e", re: { notyet: "eat", later: "okay", back: "me" } },
-      { them: "well", say: ["fine"], cue: "Say how you are.", means: ["Say you're well", "Say your name", "Say you're hungry"], back: "e", re: { back: "fine", notwell: "oh" }, sad: ["notwell"], asks: ["notwell"] },
+      { them: "ate", say: ["ate"], cue: "Say if you've eaten.", means: ["Say you've eaten", "Say you're tired", "Say it's cold"], back: "", re: { notyet: "eat", later: "okay", back: "me" } },
+      { them: "well", say: ["fine"], cue: "Say how you are.", means: ["Say you're well", "Say your name", "Say you're hungry"], back: "", re: { back: "fine", notwell: "oh" }, sad: ["notwell"], asks: ["notwell"] },
       { them: null, say: ["how"], cue: "Now ask if she's well.", means: ["Ask if she's well", "Ask where she is", "Ask what it is"], back: "fine" } ], open: ["did"] },
     { id: "paper", listen: 1, lead: 1, like: "first", order: 1, title: "He puts the paper down", where: "The table by the window. He looks up when you sit.", who: HE, pics: { rest: "f-tea", ask: "f-tea", glad: "f-tea" }, turns: [
       { them: "ate", say: ["ate"], cue: "Say if you've eaten.", means: ["Say you've eaten", "Say you're tired", "Say it's cold"], back: "okay", re: { notyet: "eat", later: "okay", back: "me" } },
-      { them: "work", say: ["busy"], cue: "Say if there's a lot of work.", means: ["Say it's been a lot of work", "Say you're coming soon", "Say you don't like it"], back: "e", re: { back: "" } },
+      { them: "work", say: ["busy"], cue: "Say if there's a lot of work.", means: ["Say it's been a lot of work", "Say you're coming soon", "Say you don't like it"], back: "", re: { back: "" } },
       { them: null, say: ["how"], cue: "He's still looking at you. Ask how he is.", means: ["Ask if he's well", "Ask where he is", "Ask what it is"], back: "fine", re: { askate: "me" } } ], open: ["did"] },
     { id: "dinner", listen: 3, lead: 1, order: 2, title: "She won't stop serving", where: "Dinner at hers. Your plate is already full.", who: SHE, pics: { rest: "v-dine", ask: "v-serve", glad: "v-dine-glad" }, turns: [
       { them: "eat", say: ["okay"], cue: "She wants you to eat. Answer her.", means: ["Say all right, and start eating", "Say you're not well", "Ask what it is"], pic: "rest", re: { join: "okay", no: "little" } },
