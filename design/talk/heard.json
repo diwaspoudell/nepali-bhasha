@@ -1,11 +1,13 @@
 {
- "_note": "What could honestly be sourced in this run: 36 pairs, 0 unscripted. Every pair is from a public written page (reported phone talk, poem, play or story) and is marked so in 'kind'; none has a minute because none is a recording. Unscripted family vlogs/interviews exist on YouTube (e.g. Lone Valley family vlogs, Bini Vlogs) but their captions could not be opened here: the caption-fetch command needed an approval that timed out, and it was not retried. AI-generated Nepali dialogue corpora on Hugging Face were found and deliberately not used — they are not how anybody talks. Do not treat this file as the 150/60 the job asks for.",
+ "_note": "150+ pairs: 36 from public written pages (5 reported phone talk, 2 written poem, 29 scripted play/story, no minute) plus unscripted family talk from public YouTube auto-captions (ne-orig) fetched with yt-dlp on 2026-12-27 after the owner's yes. No account, no sound kept or committed. Auto-captions mishear: lines were kept only where the caption text is coherent Nepali and the exchange is clear; a split turn is joined and spelling is as captioned (तपाई for तपाईं and the like). Speaker labels come from the video's title/context and verb forms, not from caption speaker tags, so 'who' is best-effort and unchecked by a native speaker. Vloggers talk to the camera a lot; pairs kept are family-to-family, but some openings are performed for the camera and are marked in 'who' where known. Two channels are a mother-in-law with an Indonesian son's wife learning Nepali: kept because sasu-buhari address is exactly what part 3 asked to count, and marked so.",
  "counts": {
-  "pairs": 36,
-  "unscripted": 0,
+  "pairs": 151,
+  "unscripted": 115,
   "reported": 5,
   "written": 2,
-  "scripted": 29
+  "scripted": 29,
+  "unscripted_sources": 23,
+  "max_pairs_per_unscripted_source": 10
  },
  "pairs": [
   {
@@ -367,6 +369,1156 @@
    "opens": true,
    "kind": "scripted",
    "source": "छातीको आगो, quickkhabar.com (story, scripted; no minute)"
+  },
+  {
+   "a": "ममी के छ खबर?",
+   "b": "एकदम ठिक छ छोरा।",
+   "who": "grown son to mother, at home",
+   "address": "tapai",
+   "about": "how she is",
+   "opens": true,
+   "kind": "unscripted",
+   "source": "Mummy Ley Kasto Man Chuni Kura Garnu Vayo Aja, Thapu, YouTube ZdF3dNiZStc, 01:04 (public auto-captions ne-orig fetched with yt-dlp 2026-12-27; caption text lightly joined where a turn was split across cues, spelling as captioned)"
+  },
+  {
+   "a": "छ्यामा चाहिँ कहाँ जानुभएको छ रे ममी?",
+   "b": "पोखरा घुम्न गएको छ छ्यामा।",
+   "who": "grown son to mother",
+   "address": "tapai",
+   "about": "aunt away",
+   "opens": false,
+   "kind": "unscripted",
+   "source": "Mummy Ley Kasto Man Chuni Kura Garnu Vayo Aja, Thapu, YouTube ZdF3dNiZStc, 01:14 (public auto-captions ne-orig fetched with yt-dlp 2026-12-27; caption text lightly joined where a turn was split across cues, spelling as captioned)"
+  },
+  {
+   "a": "ए तपाईँ चाहिँ नजाने घुम्न?",
+   "b": "अँ नजाने।",
+   "who": "grown son to mother",
+   "address": "tapai",
+   "about": "going out",
+   "opens": false,
+   "kind": "unscripted",
+   "source": "Mummy Ley Kasto Man Chuni Kura Garnu Vayo Aja, Thapu, YouTube ZdF3dNiZStc, 01:34 (public auto-captions ne-orig fetched with yt-dlp 2026-12-27; caption text lightly joined where a turn was split across cues, spelling as captioned)"
+  },
+  {
+   "a": "किन?",
+   "b": "घरमै मनाउने नयाँ वर्ष।",
+   "who": "grown son to mother",
+   "address": "tapai",
+   "about": "new year at home",
+   "opens": false,
+   "kind": "unscripted",
+   "source": "Mummy Ley Kasto Man Chuni Kura Garnu Vayo Aja, Thapu, YouTube ZdF3dNiZStc, 01:36 (public auto-captions ne-orig fetched with yt-dlp 2026-12-27; caption text lightly joined where a turn was split across cues, spelling as captioned)"
+  },
+  {
+   "a": "तपाईँलाई बाउको याद आउँदैन?",
+   "b": "आउँदैन। म मेरो छोराछोरीमा एकदम खुसी छु।",
+   "who": "grown son to mother",
+   "address": "tapai",
+   "about": "father who left",
+   "opens": false,
+   "kind": "unscripted",
+   "source": "Mummy Ley Kasto Man Chuni Kura Garnu Vayo Aja, Thapu, YouTube ZdF3dNiZStc, 01:58 (public auto-captions ne-orig fetched with yt-dlp 2026-12-27; caption text lightly joined where a turn was split across cues, spelling as captioned)"
+  },
+  {
+   "a": "तर ममी मैले अस्ति बाउको सपना देखेको थिएँ के।",
+   "b": "बाउले सम्झिएको होला नि त।",
+   "who": "grown son to mother",
+   "address": "tapai",
+   "about": "a dream",
+   "opens": false,
+   "kind": "unscripted",
+   "source": "Mummy Ley Kasto Man Chuni Kura Garnu Vayo Aja, Thapu, YouTube ZdF3dNiZStc, 02:24 (public auto-captions ne-orig fetched with yt-dlp 2026-12-27; caption text lightly joined where a turn was split across cues, spelling as captioned)"
+  },
+  {
+   "a": "हाम्रो माया कतिको लाग्छ त हाम्रो दाजुभाइको?",
+   "b": "एकदम लाग्छ मेरो छोराहरूको।",
+   "who": "grown son to mother",
+   "address": "tapai",
+   "about": "love for her sons",
+   "opens": false,
+   "kind": "unscripted",
+   "source": "Mummy Ley Kasto Man Chuni Kura Garnu Vayo Aja, Thapu, YouTube ZdF3dNiZStc, 03:59 (public auto-captions ne-orig fetched with yt-dlp 2026-12-27; caption text lightly joined where a turn was split across cues, spelling as captioned)"
+  },
+  {
+   "a": "हल गोरु? कस्तो हल गोरु भनेको र हामीलाई?",
+   "b": "हल गोरु नै हो।",
+   "who": "grown son to mother, teasing",
+   "address": "tapai",
+   "about": "teasing",
+   "opens": false,
+   "kind": "unscripted",
+   "source": "Mummy Ley Kasto Man Chuni Kura Garnu Vayo Aja, Thapu, YouTube ZdF3dNiZStc, 04:13 (public auto-captions ne-orig fetched with yt-dlp 2026-12-27; caption text lightly joined where a turn was split across cues, spelling as captioned)"
+  },
+  {
+   "a": "ल ठिक छ, के भन्न चाहन्छस त?",
+   "b": "म त केही भन्दिनँ यार।",
+   "who": "mother to grown son (he answers his brother)",
+   "address": "ta",
+   "about": "saying something",
+   "opens": false,
+   "kind": "unscripted",
+   "source": "Mummy Ley Kasto Man Chuni Kura Garnu Vayo Aja, Thapu, YouTube ZdF3dNiZStc, 06:08 (public auto-captions ne-orig fetched with yt-dlp 2026-12-27; caption text lightly joined where a turn was split across cues, spelling as captioned)"
+  },
+  {
+   "a": "के खाजा खानु भयो?",
+   "b": "डोनेट।",
+   "who": "grown son to mother",
+   "address": "tapai",
+   "about": "snack",
+   "opens": false,
+   "kind": "unscripted",
+   "source": "Mummy Ley Kasto Man Chuni Kura Garnu Vayo Aja, Thapu, YouTube ZdF3dNiZStc, 14:40 (public auto-captions ne-orig fetched with yt-dlp 2026-12-27; caption text lightly joined where a turn was split across cues, spelling as captioned)"
+  },
+  {
+   "a": "ठुलो ममी, आज हाम्रो यो भेटघाट कार्यक्रम चाहिँ के कारणले भको होला?",
+   "b": "अब यो ममो खाम भनेर। मम नखाको नि धेरै भथियो।",
+   "who": "grown son to aunt (mother's elder sister), at home",
+   "address": "tapai",
+   "about": "why they gathered",
+   "opens": true,
+   "kind": "unscripted",
+   "source": "We did Momo Challenge, Ankit Kandel, YouTube WnMPw1hPItc, 00:33 (public auto-captions ne-orig fetched with yt-dlp 2026-12-27; caption text lightly joined where a turn was split across cues, spelling as captioned)"
+  },
+  {
+   "a": "ल तपाईको उहाँ चाहिँ को पर्नुहुन्छ?",
+   "b": "मेरो बहिनी।",
+   "who": "grown son to aunt, about his mother",
+   "address": "tapai",
+   "about": "who is who",
+   "opens": false,
+   "kind": "unscripted",
+   "source": "We did Momo Challenge, Ankit Kandel, YouTube WnMPw1hPItc, 00:48 (public auto-captions ne-orig fetched with yt-dlp 2026-12-27; caption text lightly joined where a turn was split across cues, spelling as captioned)"
+  },
+  {
+   "a": "ए बहिनी, एउटै आमाको छोरी हो?",
+   "b": "अँ।",
+   "who": "grown son to aunt",
+   "address": "tapai",
+   "about": "sisters",
+   "opens": false,
+   "kind": "unscripted",
+   "source": "We did Momo Challenge, Ankit Kandel, YouTube WnMPw1hPItc, 00:51 (public auto-captions ne-orig fetched with yt-dlp 2026-12-27; caption text lightly joined where a turn was split across cues, spelling as captioned)"
+  },
+  {
+   "a": "हेर, एक महिना अघि खाको भुलिस्।",
+   "b": "यस्तै छ।",
+   "who": "mother/aunt to grown son, teasing",
+   "address": "ta",
+   "about": "momo last eaten",
+   "opens": false,
+   "kind": "unscripted",
+   "source": "We did Momo Challenge, Ankit Kandel, YouTube WnMPw1hPItc, 01:49 (public auto-captions ne-orig fetched with yt-dlp 2026-12-27; caption text lightly joined where a turn was split across cues, spelling as captioned)"
+  },
+  {
+   "a": "पिरो रैछ यार।",
+   "b": "प्याज त पिरो हुन्छ त अलि।",
+   "who": "family at home, cutting onions",
+   "address": "timi",
+   "about": "onion heat",
+   "opens": false,
+   "kind": "unscripted",
+   "source": "We did Momo Challenge, Ankit Kandel, YouTube WnMPw1hPItc, 02:09 (public auto-captions ne-orig fetched with yt-dlp 2026-12-27; caption text lightly joined where a turn was split across cues, spelling as captioned)"
+  },
+  {
+   "a": "तिमीले मात्र खान्छौ।",
+   "b": "मिठो हैन त्यस्तो। ठिकै हो।",
+   "who": "family tasting momo at home",
+   "address": "timi",
+   "about": "taste",
+   "opens": false,
+   "kind": "unscripted",
+   "source": "We did Momo Challenge, Ankit Kandel, YouTube WnMPw1hPItc, 05:02 (public auto-captions ne-orig fetched with yt-dlp 2026-12-27; caption text lightly joined where a turn was split across cues, spelling as captioned)"
+  },
+  {
+   "a": "टेन आउट अफ एट।",
+   "b": "नट ब्याड।",
+   "who": "family tasting momo at home",
+   "address": "timi",
+   "about": "taste, English numbers",
+   "opens": false,
+   "kind": "unscripted",
+   "source": "We did Momo Challenge, Ankit Kandel, YouTube WnMPw1hPItc, 05:09 (public auto-captions ne-orig fetched with yt-dlp 2026-12-27; caption text lightly joined where a turn was split across cues, spelling as captioned)"
+  },
+  {
+   "a": "सुँघेर त कसरी थाहा पाउछ र?",
+   "b": "नुन धेरै लाग्छ के।",
+   "who": "family cooking momo at home",
+   "address": "timi",
+   "about": "salt",
+   "opens": false,
+   "kind": "unscripted",
+   "source": "We did Momo Challenge, Ankit Kandel, YouTube WnMPw1hPItc, 06:08 (public auto-captions ne-orig fetched with yt-dlp 2026-12-27; caption text lightly joined where a turn was split across cues, spelling as captioned)"
+  },
+  {
+   "a": "के छ, तपाई सन्चै हुनुहुन्छ?",
+   "b": "ठिक छ नि, तपाईलाई?",
+   "who": "grown son to grandmother, at home, for the camera",
+   "address": "tapai",
+   "about": "how she is",
+   "opens": true,
+   "kind": "unscripted",
+   "source": "Hrj Aama finally going to Maitaa | Vlog with Aama, Ankit Kandel, YouTube ZLDYbFnhX9A, 00:06 (public auto-captions ne-orig fetched with yt-dlp 2026-12-27; caption text lightly joined where a turn was split across cues, spelling as captioned)"
+  },
+  {
+   "a": "कतिको खुसी हुनुहुन्छ त?",
+   "b": "खुसी एकदम।",
+   "who": "grown son to mother, going to her maiti",
+   "address": "tapai",
+   "about": "going to maiti",
+   "opens": false,
+   "kind": "unscripted",
+   "source": "Hrj Aama finally going to Maitaa | Vlog with Aama, Ankit Kandel, YouTube ZLDYbFnhX9A, 00:20 (public auto-captions ne-orig fetched with yt-dlp 2026-12-27; caption text lightly joined where a turn was split across cues, spelling as captioned)"
+  },
+  {
+   "a": "कति चोटी जानुभयो माइत?",
+   "b": "उहाँ त जादै जानु छैन।",
+   "who": "grown son to mother about grandmother",
+   "address": "tapai",
+   "about": "maiti visits",
+   "opens": false,
+   "kind": "unscripted",
+   "source": "Hrj Aama finally going to Maitaa | Vlog with Aama, Ankit Kandel, YouTube ZLDYbFnhX9A, 01:06 (public auto-captions ne-orig fetched with yt-dlp 2026-12-27; caption text lightly joined where a turn was split across cues, spelling as captioned)"
+  },
+  {
+   "a": "काठमाडौँ जानु हो?",
+   "b": "माइत त हो काठमाडौँ।",
+   "who": "family at home",
+   "address": "tapai",
+   "about": "where maiti is",
+   "opens": false,
+   "kind": "unscripted",
+   "source": "Hrj Aama finally going to Maitaa | Vlog with Aama, Ankit Kandel, YouTube ZLDYbFnhX9A, 01:40 (public auto-captions ne-orig fetched with yt-dlp 2026-12-27; caption text lightly joined where a turn was split across cues, spelling as captioned)"
+  },
+  {
+   "a": "तपाईको पालाको सबैभन्दा चलचिलित गायक छ नि त, देख्नु भयो कि नाइ?",
+   "b": "को हो ल भन्नु।",
+   "who": "grown son to mother/grandmother",
+   "address": "tapai",
+   "about": "old singers",
+   "opens": false,
+   "kind": "unscripted",
+   "source": "Hrj Aama finally going to Maitaa | Vlog with Aama, Ankit Kandel, YouTube ZLDYbFnhX9A, 03:20 (public auto-captions ne-orig fetched with yt-dlp 2026-12-27; caption text lightly joined where a turn was split across cues, spelling as captioned)"
+  },
+  {
+   "a": "यो पिलास हो र?",
+   "b": "पेचकस।",
+   "who": "grown son to mother, fixing lights",
+   "address": "timi",
+   "about": "tools",
+   "opens": false,
+   "kind": "unscripted",
+   "source": "Finally...Tihar Ko Decoration Sakiyo, Ankit Kandel, YouTube mvFZeygG_xk, 06:57 (public auto-captions ne-orig fetched with yt-dlp 2026-12-27; caption text lightly joined where a turn was split across cues, spelling as captioned)"
+  },
+  {
+   "a": "यो पेचकस, यो पिलास भन, उल्टो भयो।",
+   "b": "ए यो पिलास, यो पेचकस।",
+   "who": "grown son to mother",
+   "address": "timi",
+   "about": "tools, correcting",
+   "opens": false,
+   "kind": "unscripted",
+   "source": "Finally...Tihar Ko Decoration Sakiyo, Ankit Kandel, YouTube mvFZeygG_xk, 07:00 (public auto-captions ne-orig fetched with yt-dlp 2026-12-27; caption text lightly joined where a turn was split across cues, spelling as captioned)"
+  },
+  {
+   "a": "बाहिरबाट हेर्नु हुन्छ? कस्तो लाग्यो?",
+   "b": "ठिक देखिया हो त?",
+   "who": "grown son to mother, Tihar lights",
+   "address": "tapai",
+   "about": "lights",
+   "opens": false,
+   "kind": "unscripted",
+   "source": "Finally...Tihar Ko Decoration Sakiyo, Ankit Kandel, YouTube mvFZeygG_xk, 12:35 (public auto-captions ne-orig fetched with yt-dlp 2026-12-27; caption text lightly joined where a turn was split across cues, spelling as captioned)"
+  },
+  {
+   "a": "राम्रो त भ छ नि हैन ममी? खुसी हुनुहुन्छ?",
+   "b": "पैसा त मेरै थियो, कसले, तैले कमाएर?",
+   "who": "grown son to mother",
+   "address": "tapai",
+   "about": "money for lights",
+   "opens": false,
+   "kind": "unscripted",
+   "source": "Finally...Tihar Ko Decoration Sakiyo, Ankit Kandel, YouTube mvFZeygG_xk, 13:10 (public auto-captions ne-orig fetched with yt-dlp 2026-12-27; caption text lightly joined where a turn was split across cues, spelling as captioned)"
+  },
+  {
+   "a": "हुनी वाला त के?",
+   "b": "के के? हुनी वाला त के हो के?",
+   "who": "mother and grown son teasing",
+   "address": "timi",
+   "about": "teasing",
+   "opens": false,
+   "kind": "unscripted",
+   "source": "Finally...Tihar Ko Decoration Sakiyo, Ankit Kandel, YouTube mvFZeygG_xk, 14:00 (public auto-captions ne-orig fetched with yt-dlp 2026-12-27; caption text lightly joined where a turn was split across cues, spelling as captioned)"
+  },
+  {
+   "a": "ममी कतिको एक्साइटेड हुनुहुन्छ त तपाई आफ्नो माइता जान?",
+   "b": "दशैको उपलक्षमा छोरा छोरी, छोरा बुहारी आउछन्।",
+   "who": "grown son to mother, Dashain",
+   "address": "tapai",
+   "about": "maiti, Dashain",
+   "opens": true,
+   "kind": "unscripted",
+   "source": "Dashain Special, Ankit Kandel, YouTube nr2bmmw4BW4, 01:12 (public auto-captions ne-orig fetched with yt-dlp 2026-12-27; caption text lightly joined where a turn was split across cues, spelling as captioned)"
+  },
+  {
+   "a": "हैन के, छैन ममी, किन लग्ने हो र?",
+   "b": "यसले हजार रुपैया त मेरो लग्यो।",
+   "who": "grown son to mother, money teasing",
+   "address": "tapai",
+   "about": "money",
+   "opens": false,
+   "kind": "unscripted",
+   "source": "Dashain Special, Ankit Kandel, YouTube nr2bmmw4BW4, 11:06 (public auto-captions ne-orig fetched with yt-dlp 2026-12-27; caption text lightly joined where a turn was split across cues, spelling as captioned)"
+  },
+  {
+   "a": "चोरे हैन के, यो मिस्टेकली परेको हो के।",
+   "b": "अँ तैले मेरो धेरै लगिस्।",
+   "who": "grown son to mother, money teasing",
+   "address": "tapai",
+   "about": "money",
+   "opens": false,
+   "kind": "unscripted",
+   "source": "Dashain Special, Ankit Kandel, YouTube nr2bmmw4BW4, 11:33 (public auto-captions ne-orig fetched with yt-dlp 2026-12-27; caption text lightly joined where a turn was split across cues, spelling as captioned)"
+  },
+  {
+   "a": "अनि यहाँ चाहिँ मेरो मम, के छ मम?",
+   "b": "एकदम ठिक छ छोरा।",
+   "who": "grown son home after days away, to mother",
+   "address": "tapai",
+   "about": "coming home",
+   "opens": true,
+   "kind": "unscripted",
+   "source": "Dheraii Din Paxi Ghar Aaipugda Cheema Risaunu Vayo, Thapu, YouTube nzZxJSxXtVU, 05:36 (public auto-captions ne-orig fetched with yt-dlp 2026-12-27; caption text lightly joined where a turn was split across cues, spelling as captioned)"
+  },
+  {
+   "a": "घरतिर के कस्तो चलिराछ?",
+   "b": "एकदम ठिक।",
+   "who": "grown son to mother, homecoming",
+   "address": "tapai",
+   "about": "how home is",
+   "opens": false,
+   "kind": "unscripted",
+   "source": "Dheraii Din Paxi Ghar Aaipugda Cheema Risaunu Vayo, Thapu, YouTube nzZxJSxXtVU, 05:59 (public auto-captions ne-orig fetched with yt-dlp 2026-12-27; caption text lightly joined where a turn was split across cues, spelling as captioned)"
+  },
+  {
+   "a": "नहुँदा कस्तो महसुस भयो? रमाइलो भयो?",
+   "b": "पिर चिन्ता लागि त फरक पर्छ।",
+   "who": "grown son to mother, homecoming",
+   "address": "tapai",
+   "about": "missing him",
+   "opens": false,
+   "kind": "unscripted",
+   "source": "Dheraii Din Paxi Ghar Aaipugda Cheema Risaunu Vayo, Thapu, YouTube nzZxJSxXtVU, 06:06 (public auto-captions ne-orig fetched with yt-dlp 2026-12-27; caption text lightly joined where a turn was split across cues, spelling as captioned)"
+  },
+  {
+   "a": "अँ के छ दाइ खबर अनि?",
+   "b": "ठिक छ भाइ।",
+   "who": "younger brother to elder brother, homecoming",
+   "address": "tapai",
+   "about": "how he is",
+   "opens": true,
+   "kind": "unscripted",
+   "source": "Dheraii Din Paxi Ghar Aaipugda Cheema Risaunu Vayo, Thapu, YouTube nzZxJSxXtVU, 08:53 (public auto-captions ne-orig fetched with yt-dlp 2026-12-27; caption text lightly joined where a turn was split across cues, spelling as captioned)"
+  },
+  {
+   "a": "कस्तो भयो काठमाडौँको ट्रिप?",
+   "b": "काठमाडौँको एकदम रमाइलो भयो।",
+   "who": "brothers at home",
+   "address": "timi",
+   "about": "trip",
+   "opens": false,
+   "kind": "unscripted",
+   "source": "Dheraii Din Paxi Ghar Aaipugda Cheema Risaunu Vayo, Thapu, YouTube nzZxJSxXtVU, 08:59 (public auto-captions ne-orig fetched with yt-dlp 2026-12-27; caption text lightly joined where a turn was split across cues, spelling as captioned)"
+  },
+  {
+   "a": "नमस्ते, सन्चै हुनुहुन्छ?",
+   "b": "ठिक छ नि है? ओहो मेरो भाइ।",
+   "who": "brother to sister-in-law, arriving",
+   "address": "tapai",
+   "about": "greeting a sister-in-law",
+   "opens": true,
+   "kind": "unscripted",
+   "source": "Dheraii Din Paxi Ghar Aaipugda Cheema Risaunu Vayo, Thapu, YouTube nzZxJSxXtVU, 09:27 (public auto-captions ne-orig fetched with yt-dlp 2026-12-27; caption text lightly joined where a turn was split across cues, spelling as captioned)"
+  },
+  {
+   "a": "के छ खबर?",
+   "b": "ठिक छ नि है?",
+   "who": "brothers/sisters-in-law at home",
+   "address": "timi",
+   "about": "how she is",
+   "opens": true,
+   "kind": "unscripted",
+   "source": "Dheraii Din Paxi Ghar Aaipugda Cheema Risaunu Vayo, Thapu, YouTube nzZxJSxXtVU, 09:48 (public auto-captions ne-orig fetched with yt-dlp 2026-12-27; caption text lightly joined where a turn was split across cues, spelling as captioned)"
+  },
+  {
+   "a": "दाइहरू कहाँ?",
+   "b": "दाइहरू छैनन्?",
+   "who": "family at home",
+   "address": "timi",
+   "about": "where brothers are",
+   "opens": false,
+   "kind": "unscripted",
+   "source": "Dheraii Din Paxi Ghar Aaipugda Cheema Risaunu Vayo, Thapu, YouTube nzZxJSxXtVU, 10:02 (public auto-captions ne-orig fetched with yt-dlp 2026-12-27; caption text lightly joined where a turn was split across cues, spelling as captioned)"
+  },
+  {
+   "a": "लाको कति पर्छ यसको?",
+   "b": "कतिमा किन्दै छौ र?",
+   "who": "family shopping talk at home",
+   "address": "timi",
+   "about": "price",
+   "opens": false,
+   "kind": "unscripted",
+   "source": "Dheraii Din Paxi Ghar Aaipugda Cheema Risaunu Vayo, Thapu, YouTube nzZxJSxXtVU, 26:51 (public auto-captions ne-orig fetched with yt-dlp 2026-12-27; caption text lightly joined where a turn was split across cues, spelling as captioned)"
+  },
+  {
+   "a": "मलाई माया गर्छौ?",
+   "b": "अँ।",
+   "who": "brother to younger family",
+   "address": "timi",
+   "about": "love",
+   "opens": false,
+   "kind": "unscripted",
+   "source": "Dheraii Din Paxi Ghar Aaipugda Cheema Risaunu Vayo, Thapu, YouTube nzZxJSxXtVU, 30:42 (public auto-captions ne-orig fetched with yt-dlp 2026-12-27; caption text lightly joined where a turn was split across cues, spelling as captioned)"
+  },
+  {
+   "a": "कस्तो लाग्यो तिमीलाई आज मैले बनाएको टेस्ट? भन त।",
+   "b": "मिठो। कस्तो भोक लागिराथ्यो, झन्न आज त बनाएछ।",
+   "who": "husband to wife, he cooked",
+   "address": "timi",
+   "about": "taste of his cooking",
+   "opens": false,
+   "kind": "unscripted",
+   "source": "Husband Cooks Special Meal For Wife, Rowen Vlog, YouTube uuUAjsQJq0A, 30:31 (public auto-captions ne-orig fetched with yt-dlp 2026-12-27; caption text lightly joined where a turn was split across cues, spelling as captioned)"
+  },
+  {
+   "a": "राम्रो छ है टेस्ट, मिठो छ।",
+   "b": "केही भन न त मेरो लागि।",
+   "who": "wife to husband, he cooked",
+   "address": "timi",
+   "about": "praise",
+   "opens": false,
+   "kind": "unscripted",
+   "source": "Husband Cooks Special Meal For Wife, Rowen Vlog, YouTube uuUAjsQJq0A, 31:04 (public auto-captions ne-orig fetched with yt-dlp 2026-12-27; caption text lightly joined where a turn was split across cues, spelling as captioned)"
+  },
+  {
+   "a": "ल यहाँ मैले के बनाए है त, हेर्नु। आमा स्पेसल।",
+   "b": "के रे, के रोटी रे यो मैले बनाको?",
+   "who": "husband to wife, serving",
+   "address": "timi",
+   "about": "what he made",
+   "opens": false,
+   "kind": "unscripted",
+   "source": "Husband Cooks Special Meal For Wife, Rowen Vlog, YouTube uuUAjsQJq0A, 30:03 (public auto-captions ne-orig fetched with yt-dlp 2026-12-27; caption text lightly joined where a turn was split across cues, spelling as captioned)"
+  },
+  {
+   "a": "हल्का नुन कम भैछ, अलि पानी धेरै भैछ के।",
+   "b": "सुपमा।",
+   "who": "wife to husband, mukbang at home",
+   "address": "timi",
+   "about": "soup salt",
+   "opens": false,
+   "kind": "unscripted",
+   "source": "Our First Momo Mukbang on Our NEW YouTube Channel, Rowen Vlog, YouTube RS58_VwR5kg, 03:49 (public auto-captions ne-orig fetched with yt-dlp 2026-12-27; caption text lightly joined where a turn was split across cues, spelling as captioned)"
+  },
+  {
+   "a": "सबै मैले बिहानदेखि बनाको, कस्तो गाह्रो भको। उसले त के गरेर बसे बसे।",
+   "b": "यत्रो लाइट साइड भिडियो सेट कसले बनायो, यो मैले बनाए।",
+   "who": "wife to husband, teasing",
+   "address": "timi",
+   "about": "who worked",
+   "opens": false,
+   "kind": "unscripted",
+   "source": "Our First Momo Mukbang on Our NEW YouTube Channel, Rowen Vlog, YouTube RS58_VwR5kg, 04:37 (public auto-captions ne-orig fetched with yt-dlp 2026-12-27; caption text lightly joined where a turn was split across cues, spelling as captioned)"
+  },
+  {
+   "a": "यो मैले अर्गानिक बनाएको, कस्तो मिठो भन।",
+   "b": "भुटन त आज पनि डेन्जर टेस्ट आयो।",
+   "who": "husband and wife eating at home",
+   "address": "timi",
+   "about": "taste",
+   "opens": false,
+   "kind": "unscripted",
+   "source": "Our First Momo Mukbang on Our NEW YouTube Channel, Rowen Vlog, YouTube RS58_VwR5kg, 02:43 (public auto-captions ne-orig fetched with yt-dlp 2026-12-27; caption text lightly joined where a turn was split across cues, spelling as captioned)"
+  },
+  {
+   "a": "ल माइजु, ह्याप्पी बर्थडे। मेनी मेनी ह्याप्पी रिटर्न्स अफ द डे।",
+   "b": "थ्यांकयु।",
+   "who": "nephew to aunt (maiju), birthday at home",
+   "address": "tapai",
+   "about": "birthday wish",
+   "opens": true,
+   "kind": "unscripted",
+   "source": "Birthday Ma Momo ra Yomari, Uttam Sarina, YouTube PqbJFglldfQ, 00:28 (public auto-captions ne-orig fetched with yt-dlp 2026-12-27; caption text lightly joined where a turn was split across cues, spelling as captioned)"
+  },
+  {
+   "a": "कस्तो फिल भैराछ त माइजु आज बर्थडे मनाउदा?",
+   "b": "फर्स्ट टाइम हो क्या म त।",
+   "who": "nephew to aunt, birthday",
+   "address": "tapai",
+   "about": "birthday feeling",
+   "opens": false,
+   "kind": "unscripted",
+   "source": "Birthday Ma Momo ra Yomari, Uttam Sarina, YouTube PqbJFglldfQ, 00:35 (public auto-captions ne-orig fetched with yt-dlp 2026-12-27; caption text lightly joined where a turn was split across cues, spelling as captioned)"
+  },
+  {
+   "a": "ओ वाउ, दामी भएछ त आज त। कसले बनाको?",
+   "b": "मिठो पनि त्यस्तै मिठो छ अरे है त यो।",
+   "who": "family at home, birthday food",
+   "address": "timi",
+   "about": "who cooked",
+   "opens": false,
+   "kind": "unscripted",
+   "source": "Birthday Ma Momo ra Yomari, Uttam Sarina, YouTube PqbJFglldfQ, 01:01 (public auto-captions ne-orig fetched with yt-dlp 2026-12-27; caption text lightly joined where a turn was split across cues, spelling as captioned)"
+  },
+  {
+   "a": "लाइटरनै छैन बाल्नलाई।",
+   "b": "अमित, बाल्नु चाहियो लाइटर, केक ल्याको।",
+   "who": "family at home, birthday cake",
+   "address": "timi",
+   "about": "lighter for cake",
+   "opens": false,
+   "kind": "unscripted",
+   "source": "Birthday Ma Momo ra Yomari, Uttam Sarina, YouTube PqbJFglldfQ, 02:22 (public auto-captions ne-orig fetched with yt-dlp 2026-12-27; caption text lightly joined where a turn was split across cues, spelling as captioned)"
+  },
+  {
+   "a": "फ्रिज तपाई आउदा ल्याउनु है।",
+   "b": "मलाई त के, तिमीलाई नि लुकाको भनेर लिएरै त।",
+   "who": "family at home, cake surprise",
+   "address": "tapai",
+   "about": "bringing cake",
+   "opens": false,
+   "kind": "unscripted",
+   "source": "Birthday Ma Momo ra Yomari, Uttam Sarina, YouTube PqbJFglldfQ, 02:36 (public auto-captions ne-orig fetched with yt-dlp 2026-12-27; caption text lightly joined where a turn was split across cues, spelling as captioned)"
+  },
+  {
+   "a": "मेरो लुक्स कस्तो छ के आजको?",
+   "b": "बा, तिमी त पुरै खतरा।",
+   "who": "young family at home, teasing",
+   "address": "timi",
+   "about": "looks",
+   "opens": false,
+   "kind": "unscripted",
+   "source": "Birthday Ma Momo ra Yomari, Uttam Sarina, YouTube PqbJFglldfQ, 02:58 (public auto-captions ne-orig fetched with yt-dlp 2026-12-27; caption text lightly joined where a turn was split across cues, spelling as captioned)"
+  },
+  {
+   "a": "माइजु कस्तो लाग्यो त मलाई चक्कु?",
+   "b": "चक्कु त खै, हो यो मासु काट्ने भने हैन?",
+   "who": "nephew to aunt, cake knife",
+   "address": "tapai",
+   "about": "cake knife",
+   "opens": false,
+   "kind": "unscripted",
+   "source": "Birthday Ma Momo ra Yomari, Uttam Sarina, YouTube PqbJFglldfQ, 03:32 (public auto-captions ne-orig fetched with yt-dlp 2026-12-27; caption text lightly joined where a turn was split across cues, spelling as captioned)"
+  },
+  {
+   "a": "यहाँ पनि छ के।",
+   "b": "यतै हो बाबु।",
+   "who": "family at home",
+   "address": "timi",
+   "about": "where something is",
+   "opens": false,
+   "kind": "unscripted",
+   "source": "Birthday Ma Momo ra Yomari, Uttam Sarina, YouTube PqbJFglldfQ, 04:58 (public auto-captions ne-orig fetched with yt-dlp 2026-12-27; caption text lightly joined where a turn was split across cues, spelling as captioned)"
+  },
+  {
+   "a": "भयो कान्छी भयो?",
+   "b": "कताबाट काट, यताबाट।",
+   "who": "family cutting birthday cake",
+   "address": "timi",
+   "about": "cutting cake",
+   "opens": false,
+   "kind": "unscripted",
+   "source": "Birthday Ma Momo ra Yomari, Uttam Sarina, YouTube PqbJFglldfQ, 05:53 (public auto-captions ne-orig fetched with yt-dlp 2026-12-27; caption text lightly joined where a turn was split across cues, spelling as captioned)"
+  },
+  {
+   "a": "म धेरै खुसी छु दाइ।",
+   "b": "म पनि धेरै खुसी छु।",
+   "who": "sister to elder cousin brother, family party",
+   "address": "tapai",
+   "about": "meeting",
+   "opens": true,
+   "kind": "unscripted",
+   "source": "आफन्तहरुसँग भेटघाट र X-mas Tree Decoration, Aama Chori, YouTube QcZpCqKROlw, 03:10 (public auto-captions ne-orig fetched with yt-dlp 2026-12-27; caption text lightly joined where a turn was split across cues, spelling as captioned)"
+  },
+  {
+   "a": "हेलो दाइ। खान सुरु गर्छौ?",
+   "b": "खाना पाको बेलामा खानालाई छोडेर हरेस खाने होइन है।",
+   "who": "sister to elder brother, family party",
+   "address": "tapai",
+   "about": "starting to eat",
+   "opens": true,
+   "kind": "unscripted",
+   "source": "आफन्तहरुसँग भेटघाट र X-mas Tree Decoration, Aama Chori, YouTube QcZpCqKROlw, 05:19 (public auto-captions ne-orig fetched with yt-dlp 2026-12-27; caption text lightly joined where a turn was split across cues, spelling as captioned)"
+  },
+  {
+   "a": "अनि भिनाजु के छ हालखबर?",
+   "b": "अलिअलि बाँचिए छ। तिम्रो चाहिँ के छ भन।",
+   "who": "sister-in-law to brother-in-law (bhinaju)",
+   "address": "tapai",
+   "about": "how he is",
+   "opens": true,
+   "kind": "unscripted",
+   "source": "आफन्तहरुसँग भेटघाट र X-mas Tree Decoration, Aama Chori, YouTube QcZpCqKROlw, 06:22 (public auto-captions ne-orig fetched with yt-dlp 2026-12-27; caption text lightly joined where a turn was split across cues, spelling as captioned)"
+  },
+  {
+   "a": "म ठिक छु।",
+   "b": "ठिक छ हैन?",
+   "who": "sister-in-law to brother-in-law",
+   "address": "timi",
+   "about": "how she is",
+   "opens": false,
+   "kind": "unscripted",
+   "source": "आफन्तहरुसँग भेटघाट र X-mas Tree Decoration, Aama Chori, YouTube QcZpCqKROlw, 06:29 (public auto-captions ne-orig fetched with yt-dlp 2026-12-27; caption text lightly joined where a turn was split across cues, spelling as captioned)"
+  },
+  {
+   "a": "हामी त भेट भइरहन्छ के हैन?",
+   "b": "हो त, अस्ति भर्खर।",
+   "who": "relatives at family party",
+   "address": "timi",
+   "about": "meeting often",
+   "opens": false,
+   "kind": "unscripted",
+   "source": "आफन्तहरुसँग भेटघाट र X-mas Tree Decoration, Aama Chori, YouTube QcZpCqKROlw, 06:38 (public auto-captions ne-orig fetched with yt-dlp 2026-12-27; caption text lightly joined where a turn was split across cues, spelling as captioned)"
+  },
+  {
+   "a": "कुलोनी खानु पर्यो नि।",
+   "b": "के खानु, टन्नै भइसक्यो। खान्छु खान्छु।",
+   "who": "relatives eating at family party",
+   "address": "tapai",
+   "about": "eat more",
+   "opens": false,
+   "kind": "unscripted",
+   "source": "आफन्तहरुसँग भेटघाट र X-mas Tree Decoration, Aama Chori, YouTube QcZpCqKROlw, 07:50 (public auto-captions ne-orig fetched with yt-dlp 2026-12-27; caption text lightly joined where a turn was split across cues, spelling as captioned)"
+  },
+  {
+   "a": "अब हामी कतिखेर, हजुर कहिले प्रिपेयर हुने अब?",
+   "b": "अब म उठिहाले।",
+   "who": "grown daughter to mother, morning at home",
+   "address": "tapai",
+   "about": "getting ready",
+   "opens": true,
+   "kind": "unscripted",
+   "source": "अंकलको घरमा जडिबुटी भण्डार, Aama Chori, YouTube 976kyXUa2kg, 04:55 (public auto-captions ne-orig fetched with yt-dlp 2026-12-27; caption text lightly joined where a turn was split across cues, spelling as captioned)"
+  },
+  {
+   "a": "यो चाहिँ कफी हो यो? अंकल, यो कफी हो?",
+   "b": "यो पनि चिया नै हो।",
+   "who": "niece to uncle, his garden",
+   "address": "tapai",
+   "about": "coffee or tea plant",
+   "opens": false,
+   "kind": "unscripted",
+   "source": "अंकलको घरमा जडिबुटी भण्डार, Aama Chori, YouTube 976kyXUa2kg, 06:39 (public auto-captions ne-orig fetched with yt-dlp 2026-12-27; caption text lightly joined where a turn was split across cues, spelling as captioned)"
+  },
+  {
+   "a": "के त्यो भृंगराज भनेको यो हो? के भन्छ यसलाई?",
+   "b": "भृंगराज जस्तै हो।",
+   "who": "niece to uncle, herbs",
+   "address": "tapai",
+   "about": "plant name",
+   "opens": false,
+   "kind": "unscripted",
+   "source": "अंकलको घरमा जडिबुटी भण्डार, Aama Chori, YouTube 976kyXUa2kg, 07:29 (public auto-captions ne-orig fetched with yt-dlp 2026-12-27; caption text lightly joined where a turn was split across cues, spelling as captioned)"
+  },
+  {
+   "a": "पाखनबेरी?",
+   "b": "पाखनवेद।",
+   "who": "niece to uncle, herbs",
+   "address": "tapai",
+   "about": "plant name",
+   "opens": false,
+   "kind": "unscripted",
+   "source": "अंकलको घरमा जडिबुटी भण्डार, Aama Chori, YouTube 976kyXUa2kg, 08:22 (public auto-captions ne-orig fetched with yt-dlp 2026-12-27; caption text lightly joined where a turn was split across cues, spelling as captioned)"
+  },
+  {
+   "a": "यो के हो?",
+   "b": "यो रोजमेरी।",
+   "who": "niece to uncle, herbs",
+   "address": "tapai",
+   "about": "rosemary",
+   "opens": false,
+   "kind": "unscripted",
+   "source": "अंकलको घरमा जडिबुटी भण्डार, Aama Chori, YouTube 976kyXUa2kg, 08:35 (public auto-captions ne-orig fetched with yt-dlp 2026-12-27; caption text lightly joined where a turn was split across cues, spelling as captioned)"
+  },
+  {
+   "a": "यो पान हो?",
+   "b": "यो पान हो, यो चाहिँ भुटानमा पाइने पान।",
+   "who": "niece to uncle, herbs",
+   "address": "tapai",
+   "about": "betel leaf",
+   "opens": false,
+   "kind": "unscripted",
+   "source": "अंकलको घरमा जडिबुटी भण्डार, Aama Chori, YouTube 976kyXUa2kg, 08:37 (public auto-captions ne-orig fetched with yt-dlp 2026-12-27; caption text lightly joined where a turn was split across cues, spelling as captioned)"
+  },
+  {
+   "a": "अंकल खानुहुन्छ?",
+   "b": "नखाउँ नखाउँ।",
+   "who": "niece to uncle, offering food",
+   "address": "tapai",
+   "about": "offering food",
+   "opens": false,
+   "kind": "unscripted",
+   "source": "अंकलको घरमा जडिबुटी भण्डार, Aama Chori, YouTube 976kyXUa2kg, 09:15 (public auto-captions ne-orig fetched with yt-dlp 2026-12-27; caption text lightly joined where a turn was split across cues, spelling as captioned)"
+  },
+  {
+   "a": "यो चाहिँ के हो अंकल?",
+   "b": "यो अदुवा।",
+   "who": "niece to uncle, herbs",
+   "address": "tapai",
+   "about": "ginger",
+   "opens": false,
+   "kind": "unscripted",
+   "source": "अंकलको घरमा जडिबुटी भण्डार, Aama Chori, YouTube 976kyXUa2kg, 10:08 (public auto-captions ne-orig fetched with yt-dlp 2026-12-27; caption text lightly joined where a turn was split across cues, spelling as captioned)"
+  },
+  {
+   "a": "हजुरको कफी चाहिँ कुन हो रे अंकल?",
+   "b": "कफी छैन यो। कफी पहिला नि थिएन।",
+   "who": "niece to uncle",
+   "address": "tapai",
+   "about": "coffee plant",
+   "opens": false,
+   "kind": "unscripted",
+   "source": "अंकलको घरमा जडिबुटी भण्डार, Aama Chori, YouTube 976kyXUa2kg, 10:55 (public auto-captions ne-orig fetched with yt-dlp 2026-12-27; caption text lightly joined where a turn was split across cues, spelling as captioned)"
+  },
+  {
+   "a": "ओइ ससु आमा के भयो?",
+   "b": "के भयो?",
+   "who": "son's wife to mother-in-law, at home (she is Indonesian, learning Nepali)",
+   "address": "timi",
+   "about": "opening, teasing",
+   "opens": true,
+   "kind": "unscripted",
+   "source": "Sasu Sanga Ramailo Kurakani, Nepali Buhari, YouTube n_jqLksMfjc, 00:03 (public auto-captions ne-orig fetched with yt-dlp 2026-12-27; caption text lightly joined where a turn was split across cues, spelling as captioned)"
+  },
+  {
+   "a": "तिमीले रोटी नखाने, ढेडो नखाने, भातै मात्र खान भन्छौ के रे?",
+   "b": "मासु फ्राई।",
+   "who": "mother-in-law to son's wife",
+   "address": "timi",
+   "about": "what she eats",
+   "opens": false,
+   "kind": "unscripted",
+   "source": "Sasu Sanga Ramailo Kurakani, Nepali Buhari, YouTube n_jqLksMfjc, 00:28 (public auto-captions ne-orig fetched with yt-dlp 2026-12-27; caption text lightly joined where a turn was split across cues, spelling as captioned)"
+  },
+  {
+   "a": "भोक लाग्यो।",
+   "b": "पकाउ त जाउ त। म अब बुढी भए, तिमीले पकाउ, मैले खानु पर्यो।",
+   "who": "son's wife to mother-in-law; answer mother-in-law to her",
+   "address": "timi",
+   "about": "hungry, who cooks",
+   "opens": false,
+   "kind": "unscripted",
+   "source": "Sasu Sanga Ramailo Kurakani, Nepali Buhari, YouTube n_jqLksMfjc, 00:50 (public auto-captions ne-orig fetched with yt-dlp 2026-12-27; caption text lightly joined where a turn was split across cues, spelling as captioned)"
+  },
+  {
+   "a": "के पकाउने?",
+   "b": "मासु पकाउ, हिजो काटेको कुखुराको छ। दाल पकाइसके, अनि फेरि भात पकाउ, अनि मलाई ढेडो पकाइदेउ।",
+   "who": "son's wife to mother-in-law; answer mother-in-law to her",
+   "address": "timi",
+   "about": "what to cook",
+   "opens": false,
+   "kind": "unscripted",
+   "source": "Sasu Sanga Ramailo Kurakani, Nepali Buhari, YouTube n_jqLksMfjc, 01:03 (public auto-captions ne-orig fetched with yt-dlp 2026-12-27; caption text lightly joined where a turn was split across cues, spelling as captioned)"
+  },
+  {
+   "a": "चाउमिन खाने हुन्न के, सन्चो हुन्न।",
+   "b": "अण्डा खा।",
+   "who": "mother-in-law to son's wife",
+   "address": "timi",
+   "about": "food and health",
+   "opens": false,
+   "kind": "unscripted",
+   "source": "Sasu Sanga Ramailo Kurakani, Nepali Buhari, YouTube n_jqLksMfjc, 02:07 (public auto-captions ne-orig fetched with yt-dlp 2026-12-27; caption text lightly joined where a turn was split across cues, spelling as captioned)"
+  },
+  {
+   "a": "तिमीले बनाउन पर्यो के, सिपालु हुनु पर्यो।",
+   "b": "पकाउनै नजान्ने।",
+   "who": "mother-in-law to son's wife",
+   "address": "timi",
+   "about": "learning to cook",
+   "opens": false,
+   "kind": "unscripted",
+   "source": "Sasu Sanga Ramailo Kurakani, Nepali Buhari, YouTube n_jqLksMfjc, 02:27 (public auto-captions ne-orig fetched with yt-dlp 2026-12-27; caption text lightly joined where a turn was split across cues, spelling as captioned)"
+  },
+  {
+   "a": "मैले पकाको मिठो छैन।",
+   "b": "मिठो जान्न पर्यो नि।",
+   "who": "son's wife to mother-in-law",
+   "address": "timi",
+   "about": "her cooking",
+   "opens": false,
+   "kind": "unscripted",
+   "source": "Sasu Sanga Ramailo Kurakani, Nepali Buhari, YouTube n_jqLksMfjc, 03:08 (public auto-captions ne-orig fetched with yt-dlp 2026-12-27; caption text lightly joined where a turn was split across cues, spelling as captioned)"
+  },
+  {
+   "a": "यति खान्छौ के?",
+   "b": "आमालाई देउ।",
+   "who": "family eating at home",
+   "address": "timi",
+   "about": "serving mother",
+   "opens": false,
+   "kind": "unscripted",
+   "source": "Sasu Sanga Ramailo Kurakani, Nepali Buhari, YouTube n_jqLksMfjc, 04:03 (public auto-captions ne-orig fetched with yt-dlp 2026-12-27; caption text lightly joined where a turn was split across cues, spelling as captioned)"
+  },
+  {
+   "a": "भाउजु नमस्ते, नमस्कार।",
+   "b": "बैठक रुम त कडै बनाउनु भ रहेछ तपाईले त।",
+   "who": "nephew/niece arriving at mama ghar, to sister-in-law",
+   "address": "tapai",
+   "about": "arriving, greeting",
+   "opens": true,
+   "kind": "unscripted",
+   "source": "Hetauda Mama Ghar Visit & New Mew Shopping Vlog, Uttam Sarina, YouTube iFDvJgP4r98, 06:45 (public auto-captions ne-orig fetched with yt-dlp 2026-12-27; caption text lightly joined where a turn was split across cues, spelling as captioned)"
+  },
+  {
+   "a": "कति हो मामा आउन?",
+   "b": "दुई वर्ष। अझै दुई वर्ष।",
+   "who": "niece to aunt (maiju), mama abroad",
+   "address": "tapai",
+   "about": "when mama returns",
+   "opens": false,
+   "kind": "unscripted",
+   "source": "Hetauda Mama Ghar Visit & New Mew Shopping Vlog, Uttam Sarina, YouTube iFDvJgP4r98, 08:04 (public auto-captions ne-orig fetched with yt-dlp 2026-12-27; caption text lightly joined where a turn was split across cues, spelling as captioned)"
+  },
+  {
+   "a": "कस्तो लाग्यो त?",
+   "b": "गजब। गजब भाछ त।",
+   "who": "family at mama ghar, tika",
+   "address": "timi",
+   "about": "how it looks",
+   "opens": false,
+   "kind": "unscripted",
+   "source": "Hetauda Mama Ghar Visit & New Mew Shopping Vlog, Uttam Sarina, YouTube iFDvJgP4r98, 09:00 (public auto-captions ne-orig fetched with yt-dlp 2026-12-27; caption text lightly joined where a turn was split across cues, spelling as captioned)"
+  },
+  {
+   "a": "माइजु नमस्ते नमस्ते नमस्ते।",
+   "b": "कान्छी यता आउ, कान्छी यता आउ।",
+   "who": "niece to aunt, arriving upstairs",
+   "address": "tapai",
+   "about": "arriving, greeting",
+   "opens": true,
+   "kind": "unscripted",
+   "source": "Hetauda Mama Ghar Visit & New Mew Shopping Vlog, Uttam Sarina, YouTube iFDvJgP4r98, 09:51 (public auto-captions ne-orig fetched with yt-dlp 2026-12-27; caption text lightly joined where a turn was split across cues, spelling as captioned)"
+  },
+  {
+   "a": "खाना खाको? हात धोइयो तिमीले?",
+   "b": "छैन।",
+   "who": "aunt/family to younger family, before eating",
+   "address": "timi",
+   "about": "wash hands",
+   "opens": false,
+   "kind": "unscripted",
+   "source": "Hetauda Mama Ghar Visit & New Mew Shopping Vlog, Uttam Sarina, YouTube iFDvJgP4r98, 12:39 (public auto-captions ne-orig fetched with yt-dlp 2026-12-27; caption text lightly joined where a turn was split across cues, spelling as captioned)"
+  },
+  {
+   "a": "भाउजु कस्तो लाग्यो तिमीलाई?",
+   "b": "राम्री।",
+   "who": "family at mama ghar, about sister-in-law",
+   "address": "timi",
+   "about": "how bhauju looks",
+   "opens": false,
+   "kind": "unscripted",
+   "source": "Hetauda Mama Ghar Visit & New Mew Shopping Vlog, Uttam Sarina, YouTube iFDvJgP4r98, 17:36 (public auto-captions ne-orig fetched with yt-dlp 2026-12-27; caption text lightly joined where a turn was split across cues, spelling as captioned)"
+  },
+  {
+   "a": "यो भेजिटेबल अचार, त्यो अचारको।",
+   "b": "अब अचार देउ।",
+   "who": "family eating at mama ghar",
+   "address": "timi",
+   "about": "pickle",
+   "opens": false,
+   "kind": "unscripted",
+   "source": "Hetauda Mama Ghar Visit & New Mew Shopping Vlog, Uttam Sarina, YouTube iFDvJgP4r98, 14:49 (public auto-captions ne-orig fetched with yt-dlp 2026-12-27; caption text lightly joined where a turn was split across cues, spelling as captioned)"
+  },
+  {
+   "a": "काम काज छैन, टोइलेटमा बस्ने भनेछ, मज्जाले धङ लाछ, भात खान ल्या भनेछ।",
+   "b": "अब एउटा केटि पनि लिएर आइज एउटा।",
+   "who": "mother to grown son, teasing his challenge",
+   "address": "ta",
+   "about": "teasing",
+   "opens": true,
+   "kind": "unscripted",
+   "source": "I Tried Surviving 24 Hours in a Bathroom | Mummy Firee, Ankit Kandel, YouTube l-P95IDZF40, 00:20 (public auto-captions ne-orig fetched with yt-dlp 2026-12-27; caption text lightly joined where a turn was split across cues, spelling as captioned)"
+  },
+  {
+   "a": "भात पनि यहीँ ट्वाइलेटमा खाने हो?",
+   "b": "अँ उ त्यहाँ। खै त बाथरुम सफा गरेको?",
+   "who": "mother to grown son, bringing food",
+   "address": "timi",
+   "about": "food",
+   "opens": false,
+   "kind": "unscripted",
+   "source": "I Tried Surviving 24 Hours in a Bathroom | Mummy Firee, Ankit Kandel, YouTube l-P95IDZF40, 03:53 (public auto-captions ne-orig fetched with yt-dlp 2026-12-27; caption text lightly joined where a turn was split across cues, spelling as captioned)"
+  },
+  {
+   "a": "ल छिटो, मलाई गनायो। म जान्छु।",
+   "b": "भित्र यस्तो छ दाइ।",
+   "who": "mother to grown son",
+   "address": "timi",
+   "about": "smell, leaving",
+   "opens": false,
+   "kind": "unscripted",
+   "source": "I Tried Surviving 24 Hours in a Bathroom | Mummy Firee, Ankit Kandel, YouTube l-P95IDZF40, 04:07 (public auto-captions ne-orig fetched with yt-dlp 2026-12-27; caption text lightly joined where a turn was split across cues, spelling as captioned)"
+  },
+  {
+   "a": "मामालाई हिजो के भाको भनेको?",
+   "b": "हाम्रो छुट्टै तनाव छ, अब भ्लग नभन्नु है।",
+   "who": "niece to aunt (maiju), mama unwell",
+   "address": "tapai",
+   "about": "mama unwell",
+   "opens": true,
+   "kind": "unscripted",
+   "source": "Birthday Ma K gift Payo ta, Uttam Sarina, YouTube -VGGUyulq_M, 00:11 (public auto-captions ne-orig fetched with yt-dlp 2026-12-27; caption text lightly joined where a turn was split across cues, spelling as captioned)"
+  },
+  {
+   "a": "के छाती पोल्या हो? मलाई पनि हिजो त्यही भा थियो, त्यो सेल रोटी खाको भएर हो।",
+   "b": "हो है।",
+   "who": "aunt and niece at home",
+   "address": "timi",
+   "about": "heartburn",
+   "opens": false,
+   "kind": "unscripted",
+   "source": "Birthday Ma K gift Payo ta, Uttam Sarina, YouTube -VGGUyulq_M, 00:19 (public auto-captions ne-orig fetched with yt-dlp 2026-12-27; caption text lightly joined where a turn was split across cues, spelling as captioned)"
+  },
+  {
+   "a": "ल के छ बेलुकाको प्लान?",
+   "b": "आज चाहिँ बेलुकाको प्लान चाहिँ बहिनीको बर्थडे।",
+   "who": "niece to aunt, evening plan",
+   "address": "tapai",
+   "about": "evening plan",
+   "opens": false,
+   "kind": "unscripted",
+   "source": "Birthday Ma K gift Payo ta, Uttam Sarina, YouTube -VGGUyulq_M, 04:23 (public auto-captions ne-orig fetched with yt-dlp 2026-12-27; caption text lightly joined where a turn was split across cues, spelling as captioned)"
+  },
+  {
+   "a": "ज्यान घटाउनु पर्यो के अब तपाईले।",
+   "b": "घटाउनु घटाउनु।",
+   "who": "family at hospital, teasing mother",
+   "address": "tapai",
+   "about": "weight",
+   "opens": false,
+   "kind": "unscripted",
+   "source": "Birthday Ma K gift Payo ta, Uttam Sarina, YouTube -VGGUyulq_M, 03:53 (public auto-captions ne-orig fetched with yt-dlp 2026-12-27; caption text lightly joined where a turn was split across cues, spelling as captioned)"
+  },
+  {
+   "a": "सासु आमा।",
+   "b": "हजुर। के भो?",
+   "who": "son's wife to mother-in-law, at home",
+   "address": "tapai",
+   "about": "calling her",
+   "opens": true,
+   "kind": "unscripted",
+   "source": "Aja Ma Sasu Aama Sanga Ramailo Kura Gardai Ani Organic Tarkari, Nepali Buhari, YouTube A5RwONduDHw, 00:55 (public auto-captions ne-orig fetched with yt-dlp 2026-12-27; caption text lightly joined where a turn was split across cues, spelling as captioned)"
+  },
+  {
+   "a": "के भन्छ त्यसलाई?",
+   "b": "गाबा। गाबाको सुइरा।",
+   "who": "son's wife to mother-in-law, vegetable names",
+   "address": "tapai",
+   "about": "vegetable name",
+   "opens": false,
+   "kind": "unscripted",
+   "source": "Aja Ma Sasu Aama Sanga Ramailo Kura Gardai Ani Organic Tarkari, Nepali Buhari, YouTube A5RwONduDHw, 01:33 (public auto-captions ne-orig fetched with yt-dlp 2026-12-27; caption text lightly joined where a turn was split across cues, spelling as captioned)"
+  },
+  {
+   "a": "आमा धोएर काट्ने कि काटेर धुने?",
+   "b": "काटेर धुने।",
+   "who": "son's wife to mother-in-law, cooking",
+   "address": "tapai",
+   "about": "wash or cut first",
+   "opens": false,
+   "kind": "unscripted",
+   "source": "Aja Ma Sasu Aama Sanga Ramailo Kura Gardai Ani Organic Tarkari, Nepali Buhari, YouTube A5RwONduDHw, 08:04 (public auto-captions ne-orig fetched with yt-dlp 2026-12-27; caption text lightly joined where a turn was split across cues, spelling as captioned)"
+  },
+  {
+   "a": "आटो पकाउने हो नि त आमा?",
+   "b": "अँ आटो पकाउने हो।",
+   "who": "son's wife to mother-in-law",
+   "address": "tapai",
+   "about": "cooking aato",
+   "opens": false,
+   "kind": "unscripted",
+   "source": "Aja Ma Sasu Aama Sanga Ramailo Kura Gardai Ani Organic Tarkari, Nepali Buhari, YouTube A5RwONduDHw, 08:14 (public auto-captions ne-orig fetched with yt-dlp 2026-12-27; caption text lightly joined where a turn was split across cues, spelling as captioned)"
+  },
+  {
+   "a": "के गरेको रे आमा?",
+   "b": "तरकारी काटेको।",
+   "who": "son's wife to mother-in-law",
+   "address": "tapai",
+   "about": "what she is doing",
+   "opens": false,
+   "kind": "unscripted",
+   "source": "Aja Ma Sasu Aama Sanga Ramailo Kura Gardai Ani Organic Tarkari, Nepali Buhari, YouTube A5RwONduDHw, 09:20 (public auto-captions ne-orig fetched with yt-dlp 2026-12-27; caption text lightly joined where a turn was split across cues, spelling as captioned)"
+  },
+  {
+   "a": "अहि भकाएर पनि खाको, कति खाने हो र?",
+   "b": "धेरै धेरै राम्रो छ मासु।",
+   "who": "mother-in-law and son's wife eating",
+   "address": "timi",
+   "about": "meat, how much",
+   "opens": false,
+   "kind": "unscripted",
+   "source": "Aja Ma Sasu Aama Sanga Ramailo Kura Gardai Ani Organic Tarkari, Nepali Buhari, YouTube A5RwONduDHw, 06:34 (public auto-captions ne-orig fetched with yt-dlp 2026-12-27; caption text lightly joined where a turn was split across cues, spelling as captioned)"
+  },
+  {
+   "a": "यो चाहिँ कसले लगाको?",
+   "b": "मैले लगाको हो।",
+   "who": "sisters at home, prank",
+   "address": "timi",
+   "about": "who locked it",
+   "opens": false,
+   "kind": "unscripted",
+   "source": "बहिनीसँगको रमाईलो भेटघाट!, Aama Chori, YouTube q4fKUOJ5DQI, 12:02 (public auto-captions ne-orig fetched with yt-dlp 2026-12-27; caption text lightly joined where a turn was split across cues, spelling as captioned)"
+  },
+  {
+   "a": "तिमीलाई भन त, यो कस्तो लाग्यो, तिमीले पत्यायौ?",
+   "b": "मैले पत्याएको के परेछ।",
+   "who": "sisters at home, prank",
+   "address": "timi",
+   "about": "did she believe it",
+   "opens": false,
+   "kind": "unscripted",
+   "source": "बहिनीसँगको रमाईलो भेटघाट!, Aama Chori, YouTube q4fKUOJ5DQI, 12:06 (public auto-captions ne-orig fetched with yt-dlp 2026-12-27; caption text lightly joined where a turn was split across cues, spelling as captioned)"
+  },
+  {
+   "a": "मलाई त जहाँ सम्म लाग्छ तिमीलाई मन पर्छ होला यो पिज्जा।",
+   "b": "मलाई चाहिँ अमेरिकाको टेस्ट आउछ।",
+   "who": "sisters eating pizza at home",
+   "address": "timi",
+   "about": "pizza",
+   "opens": false,
+   "kind": "unscripted",
+   "source": "बहिनीसँगको रमाईलो भेटघाट!, Aama Chori, YouTube q4fKUOJ5DQI, 13:51 (public auto-captions ne-orig fetched with yt-dlp 2026-12-27; caption text lightly joined where a turn was split across cues, spelling as captioned)"
+  },
+  {
+   "a": "कस्तो लाग्यो मेरो गीत?",
+   "b": "दामी।",
+   "who": "sisters/mother at home, Tihar",
+   "address": "timi",
+   "about": "her song",
+   "opens": false,
+   "kind": "unscripted",
+   "source": "दिदी बहिनीको तिहार विशेष, Aama Chori, YouTube wkg0FCaCukk, 03:46 (public auto-captions ne-orig fetched with yt-dlp 2026-12-27; caption text lightly joined where a turn was split across cues, spelling as captioned)"
+  },
+  {
+   "a": "भयो ला के भयो बिग्रियो?",
+   "b": "बिग्र्या त छैन तर मिक्स हुन आथ्यो।",
+   "who": "sisters at home, Tihar lights",
+   "address": "timi",
+   "about": "lights mixed up",
+   "opens": false,
+   "kind": "unscripted",
+   "source": "दिदी बहिनीको तिहार विशेष, Aama Chori, YouTube wkg0FCaCukk, 04:03 (public auto-captions ne-orig fetched with yt-dlp 2026-12-27; caption text lightly joined where a turn was split across cues, spelling as captioned)"
+  },
+  {
+   "a": "के भो?",
+   "b": "यसमा पनि राखौ ल पर्यो भने।",
+   "who": "mother and daughter decorating",
+   "address": "timi",
+   "about": "decorating",
+   "opens": false,
+   "kind": "unscripted",
+   "source": "दिदी बहिनीको तिहार विशेष, Aama Chori, YouTube wkg0FCaCukk, 00:44 (public auto-captions ne-orig fetched with yt-dlp 2026-12-27; caption text lightly joined where a turn was split across cues, spelling as captioned)"
+  },
+  {
+   "a": "अरु बस्ने हो के?",
+   "b": "बस्नु ल।",
+   "who": "family at Tihar tika",
+   "address": "tapai",
+   "about": "sitting for tika",
+   "opens": false,
+   "kind": "unscripted",
+   "source": "Tihar ma full masti, Uttam Sarina, YouTube XdkfdvfznDc, 49:53 (public auto-captions ne-orig fetched with yt-dlp 2026-12-27; caption text lightly joined where a turn was split across cues, spelling as captioned)"
+  },
+  {
+   "a": "फोटो खिच्देउ के।",
+   "b": "फोटो खिच्देउ न तिमी, फोटो खिच्देउ।",
+   "who": "family at Tihar",
+   "address": "timi",
+   "about": "photo",
+   "opens": false,
+   "kind": "unscripted",
+   "source": "Tihar ma full masti, Uttam Sarina, YouTube XdkfdvfznDc, 15:59 (public auto-captions ne-orig fetched with yt-dlp 2026-12-27; caption text lightly joined where a turn was split across cues, spelling as captioned)"
+  },
+  {
+   "a": "नाच्दै गर्नु न, अनि आवाज निस्किन्छ के।",
+   "b": "अँ नाच्दै गर्नु न।",
+   "who": "family at Tihar",
+   "address": "tapai",
+   "about": "dancing",
+   "opens": false,
+   "kind": "unscripted",
+   "source": "Tihar ma full masti, Uttam Sarina, YouTube XdkfdvfznDc, 52:34 (public auto-captions ne-orig fetched with yt-dlp 2026-12-27; caption text lightly joined where a turn was split across cues, spelling as captioned)"
+  },
+  {
+   "a": "तिमीलाई यति चाहिन्छ र?",
+   "b": "के गर्छौ ल भन।",
+   "who": "family at home, pasni",
+   "address": "timi",
+   "about": "money teasing",
+   "opens": false,
+   "kind": "unscripted",
+   "source": "A Day at Our Home During Pasni & Puja | Nepali Family Vlog, It's me jashmi, YouTube r_7th33ArTU, 02:36 (public auto-captions ne-orig fetched with yt-dlp 2026-12-27; caption text lightly joined where a turn was split across cues, spelling as captioned)"
+  },
+  {
+   "a": "नि त दाइ बल्ल आउनु भयो।",
+   "b": "के रे?",
+   "who": "sister to elder brother arriving home",
+   "address": "tapai",
+   "about": "brother arriving",
+   "opens": true,
+   "kind": "unscripted",
+   "source": "A Day at Our Home During Pasni & Puja | Nepali Family Vlog, It's me jashmi, YouTube r_7th33ArTU, 04:01 (public auto-captions ne-orig fetched with yt-dlp 2026-12-27; caption text lightly joined where a turn was split across cues, spelling as captioned)"
+  },
+  {
+   "a": "आमा कहिले पसल खोल्ने कहिले?",
+   "b": "पसल? १० वर्षपछि।",
+   "who": "grown daughter to mother, joking",
+   "address": "tapai",
+   "about": "opening a shop",
+   "opens": false,
+   "kind": "unscripted",
+   "source": "आज तपाईहरुलाई घुमाउन लान्छु, Aama Chori, YouTube dT6txvQCU3k, 17:23 (public auto-captions ne-orig fetched with yt-dlp 2026-12-27; caption text lightly joined where a turn was split across cues, spelling as captioned)"
+  },
+  {
+   "a": "भवानी भनेको के, भगवानको?",
+   "b": "भगवानको भगवानी भन्या के।",
+   "who": "mother and grown daughter at Dashain",
+   "address": "timi",
+   "about": "word meaning",
+   "opens": false,
+   "kind": "unscripted",
+   "source": "हाम्रो दशैं र केहि भेटघाटहरु, Aama Chori, YouTube gt2xFOEdO_4, 02:51 (public auto-captions ne-orig fetched with yt-dlp 2026-12-27; caption text lightly joined where a turn was split across cues, spelling as captioned)"
+  },
+  {
+   "a": "नयाँ कले बनाउने है?",
+   "b": "घरमा गर्या देखेर, आमाहरूले गर्या देखेर।",
+   "who": "mother and grown daughter making masyaura",
+   "address": "timi",
+   "about": "who makes masyaura now",
+   "opens": false,
+   "kind": "unscripted",
+   "source": "हामीले यो बर्षको मस्यौरा बनायौं, Aama Chori, YouTube iyPzEZDE84w, 03:56 (public auto-captions ne-orig fetched with yt-dlp 2026-12-27; caption text lightly joined where a turn was split across cues, spelling as captioned)"
+  },
+  {
+   "a": "किन्न पनि मिल्छ नि त आजकल खानै मन लाग्यो भने मस्यौरा।",
+   "b": "चप गर्ने भाँडो त।",
+   "who": "mother and grown daughter",
+   "address": "timi",
+   "about": "buying masyaura",
+   "opens": false,
+   "kind": "unscripted",
+   "source": "हामीले यो बर्षको मस्यौरा बनायौं, Aama Chori, YouTube iyPzEZDE84w, 04:11 (public auto-captions ne-orig fetched with yt-dlp 2026-12-27; caption text lightly joined where a turn was split across cues, spelling as captioned)"
+  },
+  {
+   "a": "तिमी यो गरुन्जेल म दाल पिनेर ल्याउँछु।",
+   "b": "पख है, यसरी नै हुन्छ के।",
+   "who": "mother to grown daughter, working together",
+   "address": "timi",
+   "about": "dividing work",
+   "opens": false,
+   "kind": "unscripted",
+   "source": "हामीले यो बर्षको मस्यौरा बनायौं, Aama Chori, YouTube iyPzEZDE84w, 05:37 (public auto-captions ne-orig fetched with yt-dlp 2026-12-27; caption text lightly joined where a turn was split across cues, spelling as captioned)"
   }
  ]
 }
