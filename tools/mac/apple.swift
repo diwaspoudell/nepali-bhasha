@@ -82,7 +82,7 @@ func notes(_ s: String, _ letter: String) -> [String] { s.split(separator: "\n")
 
 func all(_ cases: Cases, to file: URL) async throws {
     let k = pretend ? ("pretend", 0) : model()
-    var r = Results(macOS: version, chip: chip, memoryGB: memory, model: k.0, context: k.1, language: Locale.current.identifier, pretend: pretend, firstWordInFreshProcessMs: [], answers: [])
+    var r = Results(macOS: version, chip: chip, memoryGB: memory, model: k.0, context: k.1, language: Locale.preferredLanguages.first.map { String($0.prefix(2)) } ?? "?", pretend: pretend, firstWordInFreshProcessMs: [], answers: [])
     var talks: [Int: [Answer]] = [:], kept: [Int: String] = [:], passed: [String] = []
     func save() throws { let e = JSONEncoder(); e.outputFormatting = [.prettyPrinted, .sortedKeys, .withoutEscapingSlashes]; try e.encode(r).write(to: file) }
     func add(_ x: Answer, _ step: Cases.Step, _ kind: String) throws -> Answer {
