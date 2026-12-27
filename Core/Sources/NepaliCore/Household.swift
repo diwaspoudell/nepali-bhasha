@@ -102,6 +102,17 @@ public struct Household: Codable, Sendable, Equatable {
         m.kept = Array((m.kept + new).suffix(Self.most)); m.talks += 1; members[who] = m
         return new.filter(\.byLearner).map(\.english)
     }
+    /// They asked to tell nobody. No model is trusted with that: it's kept as such, and from this talk nothing is passed on at home.
+    mutating func hush(_ who: String, _ talk: [TalkTurn], _ now: Date, _ r: TalkRules, _ c: Calendar) -> Bool {
+        var before = ""
+        for (i, t) in talk.enumerated() where t.isLearner {
+            let means: String = i + 1 < talk.count ? talk[i + 1].means ?? "" : ""
+            guard r.isHush(t.text) || r.isHush(means) else { before = means; continue }
+            let what = [before, means].first { !$0.isEmpty } ?? "what you talked about"
+            members[who, default: Member()].kept.append(Kept(byLearner: true, english: "asked you to tell nobody: " + what, day: Self.key(now, c))); return true
+        }
+        return false
+    }
     static func passRequest(_ who: String, _ told: [String], _ r: TalkRules) -> Request {
         let other = r.file.names.first { $0.key != who }?.value ?? ""
         return Request(system: r.file.pass.replacing("{me}", with: r.file.names[who]!).replacing("{them}", with: "someone younger in the family").replacing("{other}", with: other), messages: [Part(told.enumerated().map { "\($0 + 1). \($1)" }.joined(separator: "\n"))], warmth: 0, most: 12)

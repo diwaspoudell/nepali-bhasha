@@ -72,6 +72,18 @@ def recall(home, who, now, talk):
     return [f'{"They told you" if x["by"] == "them" else "You told them"} ({ago(x["day"], now)}): {x["en"]}' for x in got]
 
 
+HUSH = re.compile(r"नभन(?!े)|नसुना|थाहा नदि|थाहा नहोस्|भन्नु ?(हुन्न|हुँदैन|भएन)|भन्नुहुन्न|गोप्य|सेक्रेट|don.?t (tell|let)|do not tell|\bsecret|between (us|you and me)|to yourself|mustn.?t know", re.I)
+
+
+def hushed(talk):
+    """What they asked to keep quiet. No model is trusted with it: from such a talk nothing is passed on at home."""
+    mine = [i for i, m in enumerate(talk) if m["role"] == "user"]
+    for n, i in enumerate(mine):
+        after = talk[i + 1].get("means") or "" if i + 1 < len(talk) else ""
+        if HUSH.search(talk[i]["content"]) or HUSH.search(after): b = talk[mine[n - 1] + 1].get("means") if n else ""; return "asked you to tell nobody: " + (b or after or "what you talked about")
+    return ""
+
+
 REMEMBER = "\n\nBelow is a talk you just had. Which few things would you still know next week? Write at most five lines in simple English, at most twelve words each, only what was really said, each starting with \"They:\" or \"I:\":\n\"They: ...\" for what they told you about their own life.\n\"I: ...\" for what you told them about yourself or promised.\nWrite \"they\" for the person, never he or she. Say when, if it was about a day. Not what they only asked. No greetings, no food offered, no feelings about the talk."
 PASS = "You are {me} in a Nepali family. Which of these things, that {them} told you, would you naturally mention to {other} at home? Not what they asked you to keep to yourself, and not what's private or embarrassing. Answer with the numbers only, or \"none\"."
 
@@ -85,9 +97,12 @@ def remember(home, who, talk, now, port=0):
         if m and not re.match(r"(they )?asked\b", m[2], re.I) and not any(same(m[2], k["en"]) for k in new):
             me["kept"] = [k for k in me["kept"] if not (same(m[2], k["en"]) or same(k["en"], m[2]))]     # what's newer takes the place of what it's about: was buying, has bought
             new.append({"by": "them" if m[1] == "They" else "you", "en": m[2].strip(), "day": now.date().isoformat()})
-    new = new[:5]; me["kept"] = (me["kept"] + new)[-KEEP:]; me["talks"] += 1
+    quiet = hushed(talk)
+    new = new[:5]
+    if quiet: new.append({"by": "them", "en": quiet, "day": now.date().isoformat()})
+    me["kept"] = (me["kept"] + new)[-KEEP:]; me["talks"] += 1
     theirs = [k for k in new if k["by"] == "them"]
-    if theirs:
+    if theirs and not quiet:
         r = free.ask([{"role": "system", "content": PASS.format(me=NAME[who], them="someone younger in the family", other=NAME[ALSO[who]])}, {"role": "user", "content": "\n".join(f"{i + 1}. {k['en']}" for i, k in enumerate(theirs))}], port, temperature=0, max_tokens=12)
         for i in {int(x) for x in re.findall(r"\d", r["text"])}:
             if 0 < i <= len(theirs): home.setdefault("family", []).append({"from": who, "en": theirs[i - 1]["en"], "day": now.date().isoformat()})
