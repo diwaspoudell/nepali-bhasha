@@ -44,3 +44,28 @@ No शुभ प्रभात, no नमस्ते, in any waking line found
 
 Small, written, and old in places — but the shape matches the owner's ear: food first, no greeting ritual,
 work and sleep next. The unscripted count still has to come from recordings.
+
+## Unscripted captions, 27 December 2026
+
+115 unscripted pairs from 23 family videos (public auto-captions, see `heard.json`); 20 of them open a talk or a
+visit. Counted across all 9,888 caption lines from 24 family videos (fragments, not sentences):
+
+| First thing / greeting | Count in caption lines | Where |
+| --- | --- | --- |
+| नमस्ते | 30 | Mostly to the camera/audience, or arriving at relatives you don't live with (माइजु नमस्ते, भाउजु नमस्ते, नमस्ते सन्चै हुनुहुन्छ to a sister-in-law on arrival). Not heard between people already at home together. |
+| नमस्कार | 17 | To the audience, and for photos at a family party (फोटो खिच्नलाई त नमस्कार गर्नु पर्यो नि). |
+| हेलो | 25 | To the audience (हेलो गाइज) and once to an elder brother (हेलो दाइ। खान सुरु गर्छौ?). |
+| के छ खबर? / के छ हालखबर? | 8 | The real family opener in these: ममी के छ खबर? → एकदम ठिक छ छोरा।; भिनाजु के छ हालखबर? → अलिअलि बाँचिए छ। तिम्रो चाहिँ के छ भन।; के छ मम? → एकदम ठिक छ छोरा। |
+| सन्चै… | 11 | सन्चै हुनुहुन्छ? to a grandmother and to a sister-in-law on arrival, both for the camera/visit; not between people living together. |
+| खाना खायौ? | 0 | Not in captions. खाना खाको? हात धोइयो तिमीले? once, before eating at mama ghar. The written phone-call opening (3 of 5) does not show in vlogs, where nobody is phoning. |
+| शुभ प्रभात / गुड मर्निङ | 1 / 3 | To the audience/world, not to family. |
+| धन्यवाद | 8 | To audience and for birthday wishes (थ्यांकयु is commoner: 13 lines). |
+
+Coming home: के छ मम? and घरतिर के कस्तो चलिराछ? — how-is-it, not a greeting ritual, and the mother answers
+about worry (पिर चिन्ता लागि त फरक पर्छ), not सन्चै छु. Waking: अब म उठिहाले (mother, morning, to her daughter
+asking when she'll get ready). Into the kitchen: भोक लाग्यो। → पकाउ त जाउ त। and के पकाउने? → मासु पकाउ…
+
+What's never said, now with unscripted evidence: नमस्ते/नमस्कार/सन्चै between people who live together and are
+already home (0 clear cases in 115 pairs); कहिले आउँछौ? as an opening (0); शुभ प्रभात to family (0).
+On camera is not at home alone — vloggers greet the audience constantly — so treat the नमस्ते count as a
+camera artefact, not a home habit.

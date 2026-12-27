@@ -1,5 +1,5 @@
 {
- "_note": "Verdicts by Amuse, 26 Dec 2026, on the newest exchanges.txt (सुत्नु है / छोड्नु है / निभाइदिनु है). 'real' only where a public written source with almost the same line was found; no unscripted recording could be opened in this run (see heard.json), so the rest are 'sounds right' = one reader's judgement, unchecked by a native speaker.",
+ "_note": "Verdicts by Amuse, 26 Dec 2026, re-judged 27 Dec on the newest exchanges.txt on free-talk: the six 'off' lines were repaired there (नबुझ्नेले बुझ्दैनन्, तताउनु है, किन्नु है, भन्यौं, बोकेको छौ, यसलाई गुन्द्रुक भन्छन्) and now read 'sounds right'. 'real' only where a public written source with almost the same line was found; the rest are 'sounds right' = one reader's judgement, unchecked by a native speaker. Unscripted captions (heard.json, 27 Dec) support the -नु है repairs: -नु है/-नु ल is the common family ask-for-later in 18 unscripted asks (later.json).",
  "address_counts": {
   "in_this_file": "All 95 replies use तिमी to the learner (file header); learner lines to an elder use तपाईं. No son's-wife / daughter's-husband pair appears in the file, so it cannot answer that question.",
   "in_sources_found": [
@@ -8,6 +8,14 @@
    "Mother to daughter: तँ orders — ‘ए कान्छी उठ्’, ‘आइ हाल्’ (छाउपडी play); daughter to mother: तपाईं — ‘पख्नुस् न आमा’, ‘खाना दिनुस् न’.",
    "Husband to wife: तिमी — ‘यो कुरो तिम्रो टाउकोमा कल्ले हालिदियो’ (मसान, गोपालप्रसाद रिमाल); wife to husband: तपाईं — ‘त्यसमा तपाईंको अंश छैन’.",
    "No daughter's-husband pair was found in any source opened. n is tiny and all written; families differ — do not build a rule on this."
+  ],
+  "in_unscripted_captions": [
+   "Mother-in-law to son's wife: तिमी, repeatedly — तिमीले पकाउ, तिमीले बनाउन पर्यो, चाउमिन खाने हुन्न के (Nepali Buhari, n_jqLksMfjc 00:50-02:27); son's wife to mother-in-law: तपाईं/हजुर shapes — सासु आमा... हजुर, आमा धोएर काट्ने कि काटेर धुने? (A5RwONduDHw 00:55, 08:04). She is Indonesian and learning, so her side may be more careful than a Nepali buhari's.",
+   "Grown son to mother: तपाईं in every clear case (ममी के छ खबर? तपाईँ चाहिँ नजाने घुम्न? ZdF3dNiZStc; खुसी हुनुहुन्छ? mvFZeygG_xk) — and ममी as often as आमा. Mother to grown son: तँ in teasing/orders (के भन्न चाहन्छस त? एक महिना अघि खाको भुलिस्), तिमी elsewhere.",
+   "Husband to wife and wife to husband: तिमी both ways in the two couple videos (कस्तो लाग्यो तिमीलाई? uuUAjsQJq0A; हल्का नुन कम भैछ RS58_VwR5kg) — no तपाईं from wife to husband in these, against the written मसान pattern. Two couples, both young, both on camera.",
+   "Brother to sister-in-law arriving: नमस्ते, सन्चै हुनुहुन्छ? (तपाईं) nzZxJSxXtVU 09:27; sister-in-law to brother-in-law: भिनाजु के छ हालखबर? answered तिम्रो चाहिँ के छ भन (तिमी down, तपाईं up) QcZpCqKROlw 06:22.",
+   "Niece/nephew to aunt/uncle: तपाईं (माइजु नमस्ते, अंकल खानुहुन्छ?); aunt to niece: तिमी/कान्छी (कान्छी यता आउ).",
+   "No daughter's-husband pair found in captions either. Families differ; n is small and on camera."
   ]
  },
  "verdicts": [
@@ -67,9 +75,9 @@
   },
   {
    "a": "मैले राम्रै काम गरेको थिएँ।",
-   "b": "थाहा छ मलाई, तिमी मिहिनेत गर्छौ। नबुझ्ने कसैले बुझ्दैनन्, छोडिदेऊ।",
-   "verdict": "off",
-   "note": "नबुझ्नेले बुझ्दैनन् / बुझ्नेलाई मात्र थाहा हुन्छ — कसैले with the plural verb does not sit right."
+   "b": "थाहा छ मलाई, तिमी मिहिनेत गर्छौ। नबुझ्नेले बुझ्दैनन्, छोडिदेऊ।",
+   "verdict": "sounds right",
+   "note": "Re-judged 27 Dec 2026 in newest text on free-talk: the 26 Dec fault is repaired (नबुझ्नेले बुझ्दैनन् / बुझ्नेलाई मात्र थाहा हुन्छ — कसैले with the plural verb does not sit right.) My reading only, unchecked by a native speaker."
   },
   {
    "a": "हाकिमले गाली गर्‍यो।",
@@ -127,9 +135,9 @@
   },
   {
    "a": "म अहिले खान्नँ, पछि खान्छु।",
-   "b": "हुन्छ, छोपेर राखिदिन्छु। चिसो भए ततायौ है।",
-   "verdict": "off",
-   "note": "चिसो भए तताउनु है — an ask for later takes -नु है (native-speaker correction, 26 Dec), and ततायौ is not the तिमी order (तताऊ)."
+   "b": "हुन्छ, छोपेर राखिदिन्छु। चिसो भए तताउनु है।",
+   "verdict": "sounds right",
+   "note": "Re-judged 27 Dec 2026 in newest text on free-talk: the 26 Dec fault is repaired (चिसो भए तताउनु है — an ask for later takes -नु है (native-speaker correction, 26 Dec), and ततायौ is not the तिमी order (तताऊ).) My reading only, unchecked by a native speaker."
   },
   {
    "a": "म बाहिर खाएर आएँ।",
@@ -247,9 +255,9 @@
   },
   {
    "a": "नयाँ फोन किन्छु।",
-   "b": "किन न, तर सोधखोज गरेर किन है, ठगिन्छ।",
-   "verdict": "off",
-   "note": "सोधखोज गरेर किन्नु है — buying later is an ask for later, so -नु है, not the short order किन है."
+   "b": "किन न, तर सोधखोज गरेर किन्नु है, ठगिन्छ।",
+   "verdict": "sounds right",
+   "note": "Re-judged 27 Dec 2026 in newest text on free-talk: the 26 Dec fault is repaired (सोधखोज गरेर किन्नु है — buying later is an ask for later, so -नु है, not the short order किन है.) My reading only, unchecked by a native speaker."
   },
   {
    "a": "तीस हजार पर्छ रे।",
@@ -282,16 +290,16 @@
    "note": "My reading only; no recording of this line was found. तिमी to the learner, तपाईं back, as the file sets it."
   },
   {
-   "a": "कति बजे भन्यौँ हामीले?",
+   "a": "कति बजे भन्यौं हामीले?",
    "b": "दस बजे भनेको होइन? बिर्सिहाल्यौ!",
-   "verdict": "off",
-   "note": "कति बजे भन्यौं हामीले? — spelling भन्यौं, not भन्यौँ."
+   "verdict": "sounds right",
+   "note": "Re-judged 27 Dec 2026 in newest text on free-talk: the 26 Dec fault is repaired (कति बजे भन्यौं हामीले? — spelling भन्यौं, not भन्यौँ.) My reading only, unchecked by a native speaker."
   },
   {
    "a": "म ढिलो आउँछु आज।",
-   "b": "कति ढिलो? ढोकाको साँचो बोकेका छौ?",
-   "verdict": "off",
-   "note": "ढोकाको साँचो बोकेको छौ? / साँचो छ तिमीसँग? — बोकेका is the तपाईं/plural shape, not तिमी."
+   "b": "कति ढिलो? ढोकाको साँचो बोकेको छौ?",
+   "verdict": "sounds right",
+   "note": "Re-judged 27 Dec 2026 in newest text on free-talk: the 26 Dec fault is repaired (ढोकाको साँचो बोकेको छौ? / साँचो छ तिमीसँग? — बोकेका is the तपाईं/plural shape, not तिमी.) My reading only, unchecked by a native speaker."
   },
   {
    "a": "साथीहरू आउँदै छन्।",
@@ -409,9 +417,9 @@
   },
   {
    "a": "त्यो भनेको के हो?",
-   "b": "हेर न, यही हो। यसलाई हामी यसै भन्छौँ।",
-   "verdict": "off",
-   "note": "Name it: यसलाई गुन्द्रुक भन्छन् — यसै भन्छौँ teaches nothing and nobody answers like that."
+   "b": "हेर न, यही हो। यसलाई गुन्द्रुक भन्छन्।",
+   "verdict": "sounds right",
+   "note": "Re-judged 27 Dec 2026 in newest text on free-talk: the 26 Dec fault is repaired (Name it: यसलाई गुन्द्रुक भन्छन् — यसै भन्छौँ teaches nothing and nobody answers like that.) My reading only, unchecked by a native speaker."
   },
   {
    "a": "फेरि भन्नुस् न।",

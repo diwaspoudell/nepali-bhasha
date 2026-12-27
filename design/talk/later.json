@@ -1,11 +1,13 @@
 {
- "_note": "12 real asks/promises for later from the same written sources; the job asks for 25 from recordings, which could not be opened in this run (see heard.json). The short order IS used for later in written speech — छिट्टै घर आऊ (evening), साडी देऊ (tomorrow), पर्खि बस है (coming days) — by a mother-in-law, a grown son to his mother, and a father in a song. That sits against the native-speaker correction that a mother's ask about tomorrow is बनाउनु है, not बनाऊ है: written/story speech may be looser or older than today's spoken ask, and none of these three is a mother asking a child to cook tomorrow. No -नु है, -नु ल or -नुहोला ask was found in any source opened; -नु without है appears once (ल्याइदिनु, children to father).",
+ "_note": "30 asks for later: 12 from written/scripted sources (first run) plus 18 unscripted from public family-vlog auto-captions fetched 2026-12-27. In unscripted speech the ask-for-next/later is overwhelmingly -नु है or -नु ल (भन्नु है, ल्याउनु है, बस्नु ल, हिड्नु ल), including a son to his mother (सफा गरिराख्नु राख्नु है आमा) and a nephew to his aunt. No -नुहोला ask to family was found; -नुहोला/-गर्नु होला in the captions is to the audience (हेर्नु होला). The short order + है IS used for later twice unscripted: भोलि पनि आउ है (brother/family, for tomorrow) and आँखा चिम्ली राख है छोरी (until a gift is shown). Neither is a mother asking a child to cook tomorrow, so neither overturns बनाउनु है for that case; what they show is short+है survives between siblings/to a child for a simple come/keep, while -नु है/-नु ल is the common family form. Unchecked by a native speaker; captions may mishear endings.",
  "counts": {
-  "asks": 12,
-  "short_order_for_later": 5,
-  "nu_hai": 0,
-  "nu_la": 0,
-  "nuhola": 0
+  "asks": 30,
+  "unscripted": 18,
+  "written_or_scripted": 12,
+  "nu_hai": 11,
+  "nu_la": 5,
+  "nuhola": 0,
+  "short_order_for_later": 7
  },
  "asks": [
   {
@@ -79,6 +81,132 @@
    "form": "no verb: a day named, nothing asked",
    "who": "father to small son",
    "source": "मसान, गोपालप्रसाद रिमाल, nepaliarchives.org (play, scripted; no minute)"
+  },
+  {
+   "line": "ह्याप्पी बर्थडे टु यु माइजु भन्नु है।",
+   "form": "-नु है, in a moment",
+   "who": "nephew to younger family, before wishing aunt",
+   "source": "Birthday Ma Momo ra Yomari, Uttam Sarina, YouTube PqbJFglldfQ, 00:20 (public auto-captions ne-orig, yt-dlp 2026-12-27)",
+   "kind": "unscripted"
+  },
+  {
+   "line": "आउदा ल्याउनु है।",
+   "form": "-नु है, when you come",
+   "who": "family at home, cake surprise",
+   "source": "Birthday Ma Momo ra Yomari, Uttam Sarina, YouTube PqbJFglldfQ, 02:36 (public auto-captions ne-orig, yt-dlp 2026-12-27)",
+   "kind": "unscripted"
+  },
+  {
+   "line": "सधै खुश हुनु ल।",
+   "form": "-नु ल, blessing for always",
+   "who": "family birthday wish to aunt",
+   "source": "Birthday Ma Momo ra Yomari, Uttam Sarina, YouTube PqbJFglldfQ, 07:12 (public auto-captions ne-orig, yt-dlp 2026-12-27)",
+   "kind": "unscripted"
+  },
+  {
+   "line": "नौ बजे सम्म त के भैराख्छ ल, खानु ल।",
+   "form": "-नु ल, by nine",
+   "who": "family at home, birthday evening",
+   "source": "Birthday Ma Momo ra Yomari, Uttam Sarina, YouTube PqbJFglldfQ, 08:50 (public auto-captions ne-orig, yt-dlp 2026-12-27)",
+   "kind": "unscripted"
+  },
+  {
+   "line": "खानु हुन्छ भने अर्पण गरिसकेपछि त खानु है। हामी जान्छौ, त्यतिखेर खानुस्।",
+   "form": "-नु है then -नुस्, after offering / when we leave",
+   "who": "mother/daughter at Dashain offering",
+   "source": "दशैंको रौनक - यस्तो हुँदैछ हाम्रो दशैं!, Aama Chori, YouTube Ir7ULUmg0Lc, 08:05 (public auto-captions ne-orig, yt-dlp 2026-12-27)",
+   "kind": "unscripted"
+  },
+  {
+   "line": "भान्जा तल कपडा हेर्नु है।",
+   "form": "-नु है, next",
+   "who": "aunt/family to nephew, Tihar",
+   "source": "Tihar ma full masti, Uttam Sarina, YouTube XdkfdvfznDc, 26:07 (public auto-captions ne-orig, yt-dlp 2026-12-27)",
+   "kind": "unscripted"
+  },
+  {
+   "line": "यहाँ भन्नु है यिनीहरुले कुन कुन लाउने हो।",
+   "form": "-नु है, next",
+   "who": "family at Tihar",
+   "source": "Tihar ma full masti, Uttam Sarina, YouTube XdkfdvfznDc, 29:07 (public auto-captions ne-orig, yt-dlp 2026-12-27)",
+   "kind": "unscripted"
+  },
+  {
+   "line": "बस्नु ल।",
+   "form": "-नु ल, sit for tika next",
+   "who": "family at Tihar tika",
+   "source": "Tihar ma full masti, Uttam Sarina, YouTube XdkfdvfznDc, 49:55 (public auto-captions ne-orig, yt-dlp 2026-12-27)",
+   "kind": "unscripted"
+  },
+  {
+   "line": "मैले भनेपछि तपाई जाउनु अनि मामा हिड्नु ल।",
+   "form": "-नु ल, when I say",
+   "who": "family arranging Tihar photo/tika",
+   "source": "Tihar ma full masti, Uttam Sarina, YouTube XdkfdvfznDc, 50:32 (public auto-captions ne-orig, yt-dlp 2026-12-27)",
+   "kind": "unscripted"
+  },
+  {
+   "line": "डान्स हान्नु है, डान्स हान्नु।",
+   "form": "-नु है, next",
+   "who": "family at Tihar",
+   "source": "Tihar ma full masti, Uttam Sarina, YouTube XdkfdvfznDc, 52:07 (public auto-captions ne-orig, yt-dlp 2026-12-27)",
+   "kind": "unscripted"
+  },
+  {
+   "line": "अलि सफा गरिराख्नु राख्नु है आमा।",
+   "form": "-नु है, keep it clean (from now on)",
+   "who": "grown son to mother, kitchen",
+   "source": "Mummy Ley Kasto Man Chuni Kura Garnu Vayo Aja, Thapu, YouTube ZdF3dNiZStc, 09:08 (public auto-captions ne-orig, yt-dlp 2026-12-27)",
+   "kind": "unscripted"
+  },
+  {
+   "line": "भान्जाले केहि भनेनि माइजलाई भन्नु है।",
+   "form": "-नु है, if he says anything later",
+   "who": "nephew to aunt (maiju), teasing",
+   "source": "Hetauda Mama Ghar Visit & New Mew Shopping Vlog, Uttam Sarina, YouTube iFDvJgP4r98, 12:30 (public auto-captions ne-orig, yt-dlp 2026-12-27)",
+   "kind": "unscripted"
+  },
+  {
+   "line": "भन्नु है तपाईले त।",
+   "form": "-नु है, next time",
+   "who": "grown son to mother, Tihar lights",
+   "source": "Finally...Tihar Ko Decoration Sakiyo, Ankit Kandel, YouTube mvFZeygG_xk, 03:18 (public auto-captions ne-orig, yt-dlp 2026-12-27)",
+   "kind": "unscripted"
+  },
+  {
+   "line": "ल ल एकचोटी फोटो खिच्दिनु है।",
+   "form": "-नु है, before leaving",
+   "who": "brother to family, homecoming visit ending",
+   "source": "Dheraii Din Paxi Ghar Aaipugda Cheema Risaunu Vayo, Thapu, YouTube nzZxJSxXtVU, 32:04 (public auto-captions ne-orig, yt-dlp 2026-12-27)",
+   "kind": "unscripted"
+  },
+  {
+   "line": "तपाई पनि जानुभयो, देखाउनु ल।",
+   "form": "-नु ल, show later",
+   "who": "family at pasni",
+   "source": "A Day at Our Home During Pasni & Puja | Nepali Family Vlog, It's me jashmi, YouTube r_7th33ArTU, 07:32 (public auto-captions ne-orig, yt-dlp 2026-12-27)",
+   "kind": "unscripted"
+  },
+  {
+   "line": "भोलि पनि आउ है।",
+   "form": "short order आउ + है, for tomorrow",
+   "who": "brother/family to younger family, homecoming",
+   "source": "Dheraii Din Paxi Ghar Aaipugda Cheema Risaunu Vayo, Thapu, YouTube nzZxJSxXtVU, 27:53 (public auto-captions ne-orig, yt-dlp 2026-12-27)",
+   "kind": "unscripted"
+  },
+  {
+   "line": "आँखा चिम्ली राख है छोरी।",
+   "form": "short order राख + है, until the gift is shown",
+   "who": "family to daughter, birthday gift",
+   "source": "Birthday Ma K gift Payo ta, Uttam Sarina, YouTube -VGGUyulq_M, 12:01 (public auto-captions ne-orig, yt-dlp 2026-12-27)",
+   "kind": "unscripted"
+  },
+  {
+   "line": "ल क्यामेरामा नहेर्नु है, काम गरे जस्तो गर्नु।",
+   "form": "-नु है, while filming (from now on)",
+   "who": "grown son to mother/aunt, momo making",
+   "source": "We did Momo Challenge, Ankit Kandel, YouTube WnMPw1hPItc, 03:49 (public auto-captions ne-orig, yt-dlp 2026-12-27)",
+   "kind": "unscripted"
   }
  ]
 }

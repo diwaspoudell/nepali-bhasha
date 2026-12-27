@@ -1,5 +1,5 @@
 {
- "_note": "English words inside Nepali sentences, from the same written sources plus two public studies. Speaker counts are counts in the sources opened, not in Nepal. Ages are rough and only where the source shows them. The 100-sentence count could not be done on recordings (see heard.json); what stands here is the count on the 72 sentences of heard.json, split by older/younger speaker where known, and it is too small and too written to quote as a rate.",
+ "_note": "English words inside Nepali sentences at home. First run: written sources plus two public studies. 27 Dec 2026: counted again on unscripted family-vlog auto-captions (24 videos, 9,888 caption lines, public ne-orig captions fetched with yt-dlp; two videos left out — an Indonesian helper and a fans/friends video). A caption line is not a sentence: lines are rolling fragments, so per-100-lines is a floor for per-100-sentences and is labelled so. Speaker counts below are videos containing the word (a proxy for speakers; captions do not label speakers), plus the written-source count where there was one. Ages: vloggers are mostly 20s-30s, their mothers/aunts 40s-60s; per-line age is not known from captions, so the older/younger split is by channel (Aama Chori = mother and grown daughter together, vs young vloggers with family) and is a proxy, not a measure. Unchecked by a native speaker.",
  "words": [
   {
    "word": "फोन",
@@ -125,9 +125,216 @@
   }
  ],
  "per_100_sentences": {
-  "basis": "72 sentences in heard.json (written/scripted/reported, not recordings)",
-  "older_speakers": "not counted — too few, and written",
-  "younger_speakers": "not counted — too few, and written",
-  "note": "A real count needs the recordings this run could not open. Studies found say English mixing is dominated by nouns and rises with education/urban work (Gurung 2018 thesis abstract, academia.edu; TU code-mixing thesis), but neither gives a home per-100 rate to quote."
- }
+  "caption_lines": 9888,
+  "with_english_loanword": 1139,
+  "per_100_caption_lines": 11.5,
+  "note": "Caption lines are fragments, so this understates per-100-sentences. Older/younger proxy split in caption_corpus; no gap shown."
+ },
+ "caption_corpus": {
+  "videos": 24,
+  "caption_lines": 9888,
+  "lines_with_english_loanword": 1139,
+  "per_100_caption_lines": 11.5,
+  "loanword_list_size": 72,
+  "split_proxy": {
+   "mother_and_daughter_channel_lines": 2263,
+   "mother_and_daughter_per_100": 11.7,
+   "young_vlogger_lines": 7625,
+   "young_vlogger_per_100": 11.5,
+   "reading": "No older/younger gap shows in this proxy split. That may be because the daughter does most of the talking on the mother-and-daughter channel too. Do not quote as an age rate."
+  },
+  "most_common": [
+   {
+    "word": "ममी",
+    "lines": 51,
+    "videos": 13,
+    "note": "आमा still wins: 93 lines, 18 videos. Both are everyday; ममी is not wrong at home."
+   },
+   {
+    "word": "भिडियो",
+    "lines": 54,
+    "videos": 20
+   },
+   {
+    "word": "गाइज",
+    "lines": 58,
+    "videos": 14,
+    "note": "to the camera/audience, not to family"
+   },
+   {
+    "word": "बर्थडे",
+    "lines": 60,
+    "videos": 3
+   },
+   {
+    "word": "टाइम",
+    "lines": 40,
+    "videos": 15
+   },
+   {
+    "word": "फोटो",
+    "lines": 34,
+    "videos": 9
+   },
+   {
+    "word": "हेलो",
+    "lines": 25,
+    "videos": 14
+   },
+   {
+    "word": "मोबाइल",
+    "lines": 17,
+    "videos": 7
+   },
+   {
+    "word": "क्यामेरा",
+    "lines": 17,
+    "videos": 7
+   },
+   {
+    "word": "केक",
+    "lines": 16,
+    "videos": 3
+   },
+   {
+    "word": "रुम",
+    "lines": 15,
+    "videos": 5,
+    "note": "रुम beats कोठा (7 lines, 2 videos) in these captions"
+   },
+   {
+    "word": "टेस्ट",
+    "lines": 15,
+    "videos": 4
+   },
+   {
+    "word": "थ्यांकयु",
+    "lines": 13,
+    "videos": 6
+   },
+   {
+    "word": "पार्टी",
+    "lines": 10,
+    "videos": 3
+   },
+   {
+    "word": "फोन",
+    "lines": 10,
+    "videos": 5
+   },
+   {
+    "word": "फिल",
+    "lines": 9,
+    "videos": 8
+   },
+   {
+    "word": "एक्साइटेड",
+    "lines": 7,
+    "videos": 5
+   },
+   {
+    "word": "सरप्राइज",
+    "lines": 6,
+    "videos": 3
+   },
+   {
+    "word": "गिफ्ट",
+    "lines": 26,
+    "videos": 1
+   }
+  ]
+ },
+ "nepali_word_wins_caption_counts": [
+  {
+   "nepali": "बजार",
+   "english": "मार्केट",
+   "nepali_lines": 7,
+   "english_lines": 0,
+   "proof": "token count in 9,888 family-vlog caption lines, 27 Dec 2026"
+  },
+  {
+   "nepali": "खाना",
+   "english": "डिनर",
+   "nepali_lines": 31,
+   "english_lines": 0,
+   "proof": "token count in 9,888 family-vlog caption lines, 27 Dec 2026"
+  },
+  {
+   "nepali": "पानी",
+   "english": "वाटर",
+   "nepali_lines": 35,
+   "english_lines": 0,
+   "proof": "token count in 9,888 family-vlog caption lines, 27 Dec 2026"
+  },
+  {
+   "nepali": "पैसा",
+   "english": "मनी",
+   "nepali_lines": 39,
+   "english_lines": 0,
+   "proof": "token count in 9,888 family-vlog caption lines, 27 Dec 2026"
+  },
+  {
+   "nepali": "साथी",
+   "english": "फ्रेन्ड",
+   "nepali_lines": 10,
+   "english_lines": 0,
+   "proof": "token count in 9,888 family-vlog caption lines, 27 Dec 2026"
+  },
+  {
+   "nepali": "बाटो",
+   "english": "रोड",
+   "nepali_lines": 6,
+   "english_lines": 0,
+   "proof": "token count in 9,888 family-vlog caption lines, 27 Dec 2026"
+  },
+  {
+   "nepali": "औषधि",
+   "english": "मेडिसिन",
+   "nepali_lines": 4,
+   "english_lines": 0,
+   "proof": "token count in 9,888 family-vlog caption lines, 27 Dec 2026"
+  },
+  {
+   "nepali": "लुगा",
+   "english": "ड्रेस",
+   "nepali_lines": 8,
+   "english_lines": 0,
+   "proof": "token count in 9,888 family-vlog caption lines, 27 Dec 2026"
+  },
+  {
+   "nepali": "दिदी",
+   "english": "सिस्टर",
+   "nepali_lines": 29,
+   "english_lines": 0,
+   "proof": "token count in 9,888 family-vlog caption lines, 27 Dec 2026"
+  },
+  {
+   "nepali": "बहिनी",
+   "english": "सिस्टर",
+   "nepali_lines": 34,
+   "english_lines": 0,
+   "proof": "token count in 9,888 family-vlog caption lines, 27 Dec 2026"
+  },
+  {
+   "nepali": "चिया",
+   "english": "टी",
+   "nepali_lines": 11,
+   "english_lines": 0,
+   "proof": "token count in 9,888 family-vlog caption lines, 27 Dec 2026"
+  }
+ ],
+ "english_wins_or_both": [
+  {
+   "pair": "रुम / कोठा",
+   "counts": "रुम 15 lines 5 videos, कोठा 7 lines 2 videos"
+  },
+  {
+   "pair": "ममी / आमा",
+   "counts": "ममी 51 lines 13 videos, आमा 93 lines 18 videos — both everyday, आमा ahead"
+  },
+  {
+   "pair": "बर्थडे / जन्मदिन",
+   "counts": "बर्थडे 60 lines in 3 birthday videos; जन्मदिन not counted separately here"
+  }
+ ]
 }
