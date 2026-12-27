@@ -61,6 +61,7 @@ YES = re.compile(r"^\s*(हो|होइन|हैन|अँ|अहँ)\s*[,।!
 
 def straight(text, line):
     """गाडी चलाउनुभएको छ? is answered with छैन, not होइन. The word goes when nobody asked हो?; what follows it says it all."""
+    text = text.replace("ें", "ेँ")                    # किनें is written किनेँ, and sounds the same
     return text if set(re.findall(r"[\u0900-\u0963]+", line)) & {"हो", "होइन", "हैन", "होला"} else YES.sub("", text)
 
 

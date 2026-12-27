@@ -3880,10 +3880,8 @@
     },
     {
      "at": 5,
-     "weight": 3,
-     "what": [
-      "too low: झगडा"
-     ]
+     "weight": 0,
+     "what": []
     },
     {
      "at": 7,

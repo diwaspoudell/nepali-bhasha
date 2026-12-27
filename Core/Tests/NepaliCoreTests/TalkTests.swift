@@ -47,7 +47,8 @@ struct TalkTests {
     }
     @Test func anAnswerIsReadWhileItsWritten() {
         #expect(rules.read("They mean: I'm tired\nI answer: Sit down.\nIn Nepali: बस न।\nMore").nepali == "बस न।"); #expect(rules.read("They mean: I'm ti").english == ""); #expect(rules.read("Frost on the greens.\nIn Nepali: ओस पर्यो।").english == "Frost on the greens.")
-        #expect(rules.straight("होइन, म गाडीमा मात्र चढेको छु।", after: "गाडी चलाउनुभएको छ?") == "म गाडीमा मात्र चढेको छु।" && rules.straight("हो, त्यही हो।", after: "यो तपाईंको हो?") == "हो, त्यही हो।" && rules.straight("हो।", after: "छ?") == "हो।")
+        #expect(rules.straight("होइन, म गाडीमा मात्र चढेको छु।", after: "गाडी चलाउनुभएको छ?") == "म गाडीमा मात्र चढेको छु।" && rules.straight("हो, त्यही हो।", after: "यो तपाईंको हो?") == "हो, त्यही हो।" && rules.straight("हो।", after: "छ?") == "हो।" && rules.straight("अदुवा किनें।", after: "") == "अदुवा किनेँ।")
+        #expect(!rules.faults("झगडा कोसँग?", after: []).contains { $0.what.hasPrefix("too low") })
         #expect(TalkRules.first(of: "बस न। चिया", isWhole: false) == "बस न।"); #expect(TalkRules.first(of: "बस न।", isWhole: false) == nil); #expect(TalkRules.first(of: "बस न।", isWhole: true) == "बस न।"); #expect(TalkRules.first(of: "हो?! ल", isWhole: false) == "हो?!"); #expect(TalkRules.first(of: "", isWhole: true) == nil)
     }
     /// A model that says what it's told to, one thing after the other, a few letters at a time.

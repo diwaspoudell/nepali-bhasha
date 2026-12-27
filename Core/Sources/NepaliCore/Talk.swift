@@ -203,7 +203,8 @@ public final class TalkRules: @unchecked Sendable { // nothing here changes once
         return (part("m"), e, n)
     }
     /// गाडी चलाउनुभएको छ? is answered with छैन, not होइन. The word goes when nobody asked हो?; what follows it says it all.
-    func straight(_ reply: String, after line: String) -> String {
+    func straight(_ said: String, after line: String) -> String {
+        let reply = said.replacingOccurrences(of: "\u{0947}\u{0902}", with: "\u{0947}\u{0901}", options: .literal)     // किनें is written किनेँ, and sounds the same
         guard Set(Self.nepali(line)).isDisjoint(with: ["हो", "होइन", "हैन", "होला"]) else { return reply }
         return reply.replacing(try! Regex(file.yes), maxReplacements: 1) { _ in "" }
     }
