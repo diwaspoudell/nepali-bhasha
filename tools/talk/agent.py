@@ -109,17 +109,27 @@ def remember(home, who, talk, now, port=0):
     return new
 
 
-TEACH = """You are the teacher of someone who learns to speak Nepali. You don't talk to them; you read their talk with {name} and quietly give {name} one small aim for the next turns. What this learner can do: {can}. Words they learned lately: {words}.
-Answer with one line in English, at most fifteen words, starting with "Aim:". For example: use the word for tomorrow once; say back what they meant, the right way, inside your answer; use a word of theirs again in another sentence; speak shorter. Nothing that {name} has already asked or said. If the talk goes well by itself, answer "Aim: none"."""
+# The teacher picks, it doesn't write: hints it made up itself went into the answers for their own sake ("Market food is always best").
+AIMS = ["", "speak shorter and simpler, they don't follow well", "they make small mistakes: say what they mean the right way inside your answer, without a word about it", "they only say a word or two: tell something small of your own that's easy to react to",
+        "don't end with a question", "stay with what they just told you"]
+TEACH = """You are a teacher. You read a talk between {name} and someone who learns to speak Nepali. What this learner can do: {can}.
+Which one describes the learner's last lines best?
+1. Nothing special. The talk goes well by itself.
+2. The learner doesn't follow {name}: they say so, or answer something else.
+3. The learner makes mistakes in the grammar or takes a wrong word. A line that is only short has no mistake.
+4. The learner has answered with a single word or two each time.
+5. {name} has ended every answer with a question.
+6. The learner told something that matters to them, and {name} went on to something else.
+Answer with the number only. When in doubt, 1."""
 
 
 def told_lines(who, talk): return [f'{"Learner" if m["role"] == "user" else NAME[who]}: {m["content"]}' + (f' ({m["en"]})' if m.get("en") else "") for m in talk[-6:]]
 
 
-def aim(who, talk, can, words=(), port=0):
+def aim(who, talk, can, port=0):
     said = "\n".join(told_lines(who, talk))
-    r = free.ask([{"role": "system", "content": TEACH.format(name=NAME[who], can=can, words=", ".join(words) or "none yet")}, {"role": "user", "content": said}], port, temperature=.2, seed=1, max_tokens=30)
-    t = r["text"].strip().split("\n")[0].partition("Aim:")[2].strip(); return "" if t.lower().startswith("none") else t
+    r = free.ask([{"role": "system", "content": TEACH.format(name=NAME[who], can=can or "not known yet")}, {"role": "user", "content": said}], port, temperature=0, max_tokens=3)
+    n = re.search(r"\d", r["text"]); return AIMS[int(n[0]) - 1] if n and 0 < int(n[0]) <= len(AIMS) else ""
 
 
 BACK = "Say in plain English what this Nepali sentence means, exactly as it stands, also when it's odd. One short line."

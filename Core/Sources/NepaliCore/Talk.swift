@@ -24,7 +24,7 @@ public struct Fault: Codable, Sendable, Equatable { public var weight: Int, what
 
 public final class TalkRules: @unchecked Sendable { // nothing here changes once it's read
     public struct Person: Decodable, Sendable { public var says, who, how, others: String; public var always, wants: [String]; var show: [[String]] }
-    struct File: Decodable { var version: String, people: [String: Person], places: [Place], says, names, calls: [String: String], bonds: [String: [String]], rules, one, order, enter, day, remember, pass, teach, lost, past, hush, back, odd, yes: String, plain: [String], heads: [String: String], style: [[String]], areas: [String], levels: [String: String], dull: [String], glossary: [[String]], hindi, book, stems, helps, tails, ends: [String], third, later: String, small, happens, besides, bare: [String], bank: [[String]], near: String, sounds: Sounding }
+    struct File: Decodable { var version: String, people: [String: Person], places: [Place], says, names, calls: [String: String], bonds: [String: [String]], rules, one, order, enter, day, remember, pass, teach, lost, past, hush, back, odd, yes: String, plain: [String], heads: [String: String], style: [[String]], areas, aims: [String], levels: [String: String], dull: [String], glossary: [[String]], hindi, book, stems, helps, tails, ends: [String], third, later: String, small, happens, besides, bare: [String], bank: [[String]], near: String, sounds: Sounding }
     /// What the reading aloud goes by: tools/talk/sounds.py says what each list is for.
     struct Sounding: Decodable { var keep, not, both, after, maybe, give, endings: [String] }
     /// Whom a verb form speaks of.

@@ -124,14 +124,12 @@ public struct Household: Codable, Sendable, Equatable {
 
     // MARK: the teacher nobody sees
 
-    static func aimRequest(_ who: String, _ talk: [TalkTurn], can: String, words: [String], _ r: TalkRules) -> Request {
+    /// The teacher picks one of a few hints by its number. It writes none itself: what it made up went into the answers for its own sake.
+    static func aimRequest(_ who: String, _ talk: [TalkTurn], can: String, _ r: TalkRules) -> Request {
         let name = r.file.names[who]!, said = talk.suffix(6).map { t in "\(t.isLearner ? "Learner" : name): \(t.text)" + ((t.english ?? "").isEmpty ? "" : " (\(t.english!))") }
-        return Request(system: r.file.teach.replacing("{name}", with: name).replacing("{can}", with: can).replacing("{words}", with: words.isEmpty ? "none yet" : words.joined(separator: ", ")), messages: [Part(said.joined(separator: "\n"))], warmth: 0.2, most: 30)
+        return Request(system: r.file.teach.replacing("{name}", with: name).replacing("{can}", with: can.isEmpty ? "not known yet" : can), messages: [Part(said.joined(separator: "\n"))], warmth: 0, most: 3)
     }
-    static func aim(from text: String) -> String {
-        let l = text.trimmingCharacters(in: .whitespacesAndNewlines).split(separator: "\n").first.map(String.init) ?? ""; guard let r = l.range(of: "Aim:") else { return "" }
-        let t = l[r.upperBound...].trimmingCharacters(in: .whitespaces); return t.lowercased().hasPrefix("none") ? "" : t
-    }
+    static func aim(from text: String, _ r: TalkRules) -> String { let n = text.first(where: \.isNumber)?.wholeNumberValue ?? 0; return r.file.aims.indices.contains(n - 1) ? r.file.aims[n - 1] : "" }
 }
 
 extension TalkRules {

@@ -32,7 +32,7 @@ struct TalkTests {
         for x in f.again { #expect(rules.again(x.english, after: x.talk.map { TalkTurn(reply: "x", means: $0[1], english: $0[0]) }) ?? "" == x.found, "\(x.english)") }
     }
     @Test func aDayIsAboutTheSame() { for x in f.drawn { let p = x[1].split(separator: "-").map { Int($0)! }, d = Household.drawn(x[0], cal.date(from: DateComponents(year: p[0], month: p[1], day: p[2], hour: 20))!, rules, cal); #expect([d.0, d.1] == [x[2], x[3]], "\(x)") } }
-    @Test func theTeacherReadsTheSame() { #expect(Household.aimRequest("aama", Array(turns(f.talks[0])[..<8]), can: "", words: [], rules).messages[0].text == f.teach) }
+    @Test func theTeacherReadsTheSame() { #expect(Household.aimRequest("aama", Array(turns(f.talks[0])[..<8]), can: "", rules).messages[0].text == f.teach); #expect(Household.aim(from: " 5.", rules) == "don't end with a question"); #expect(Household.aim(from: "1", rules).isEmpty); #expect(Household.aim(from: "none", rules).isEmpty); #expect(Household.aim(from: "9", rules).isEmpty) }
     @Test func englishWordsSoundTheSame() { for x in f.english { #expect(TalkRules.englishKey(x[0]) == x[1], "\(x[0])") } }
     @Test func everydayEnglishIsLetIn() {
         for l in ["म आज बिजी छु।", "टेन्सनले मरेँ।", "विकेन्डमा मुभी हेरौँ।"] { #expect(rules.faults(l, after: []).allSatisfy { $0.weight < 2 }, "\(l)") }

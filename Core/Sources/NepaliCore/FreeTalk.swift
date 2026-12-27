@@ -46,8 +46,8 @@ public struct Record: Codable, Sendable, Equatable {
     public private(set) var home: Household
     /// A small aim from the teacher, who the learner never sees. It's for the next answers, and they follow it only when it fits.
     public private(set) var aim = ""
-    /// What the learner can do and which words are new to them, for the teacher.
-    public var can = "", words: [String] = []
+    /// What the learner can do, for the teacher.
+    public var can = ""
     /// The last answer was broken off, so the model has to forget it.
     private var isLoose = false
     /// The first turn the model has before it. A long talk gets too long for it, so then it reads the newest ones afresh.
@@ -82,7 +82,7 @@ public struct Record: Codable, Sendable, Equatable {
         return b.line
     }
     /// Between turns, while they speak or the learner thinks: the teacher looks at the talk.
-    public func look() async throws { guard turns.count >= 5, turns.count % 4 == 1 else { return }; aim = Household.aim(from: try await mind.write(Household.aimRequest(place.person, turns, can: can, words: words, rules), seed: 1)) }
+    public func look() async throws { guard turns.count >= 5, turns.count % 4 == 1 else { return }; aim = Household.aim(from: try await mind.write(Household.aimRequest(place.person, turns, can: can, rules), seed: 1), rules) }
     /// The talk is over. It's owed to their memory until `remember` has gone through it, also when the app is closed in between.
     public func close() -> Household { if turns.contains(where: \.isLearner) { home.owe(place.person, turns, now()) }; return home }
     /// After the talk: what stays with this person, and what they'd tell at home.
