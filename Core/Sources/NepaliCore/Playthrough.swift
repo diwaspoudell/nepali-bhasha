@@ -194,9 +194,9 @@ public enum Caught: Equatable, Sendable {
         if let b = (kind.flatMap { t.re[$0] } ?? t.back).flatMap({ c.theirs[$0] }) { said = b; stage.show(Page(theirs: b, isMeant: me.at(t.say[0]) < 3 || t.grave)); try await stage.speak(b.ne, scene.who.voice, slowly: false) } else { stage.show(Page()) }
         try await stage.pause(what == .alone ? 0.5 : 0.8)
         if let kind, t.asks.contains(kind), !family.isQuiet { // they asked back, so they wait for the answer, whatever it is
-            let q = said, e = c.theirs["e"]!; stage.turn()
+            let q = said; stage.turn()
             _ = try await stage.answer(moment(t.say, Page(theirs: q, isMeant: true, cue: "Tell \(scene.who.them), if you like."), tip: nil, out: "Just nod", turn: "free"))
-            said = e; stage.show(Page(theirs: e)); try await stage.speak(e.ne, scene.who.voice, slowly: false); try await stage.pause(0.5)
+            stage.show(Page()); look(.glad, 1.22); try await stage.pause(0.8) // a look is enough
         }
         return what
     }
