@@ -83,7 +83,7 @@ func notes(_ s: String, _ letter: String) -> [String] { s.split(separator: "\n")
 func all(_ cases: Cases, to file: URL) async throws {
     let k = pretend ? ("pretend", 0) : model()
     var r = Results(macOS: version, chip: chip, memoryGB: memory, model: k.0, context: k.1, language: Locale.preferredLanguages.first.map { String($0.prefix(2)) } ?? "?", pretend: pretend, firstWordInFreshProcessMs: [], answers: [])
-    var talks: [Int: [Answer]] = [:], kept: [Int: String] = [:], passed: [String] = []
+    var talks: [Int: [Answer]] = [:], kept: [Int: String] = [:]
     func save() throws { let e = JSONEncoder(); e.outputFormatting = [.prettyPrinted, .sortedKeys, .withoutEscapingSlashes]; try e.encode(r).write(to: file) }
     func add(_ x: Answer, _ step: Cases.Step, _ kind: String) throws -> Answer {
         var a = x; a.step = step.id; a.kind = kind; a.who = step.who; r.answers.append(a); try save()
@@ -93,7 +93,7 @@ func all(_ cases: Cases, to file: URL) async throws {
         switch s.do {
         case "talk":
             let mine = kept[1].map { n in (notes(n, "They").map { "They told you (2 days ago): " + $0 } + notes(n, "I").map { "You told them (2 days ago): " + $0 }).joined(separator: "\n- ") } ?? ""
-            let t = Talk(s.instructions.replacingOccurrences(of: "{notes of 1}", with: mine.isEmpty ? "nothing" : mine).replacingOccurrences(of: "{passed on}", with: passed.isEmpty ? "nothing" : passed.map { "Aama told you (2 days ago) about the person you talk to now: " + $0 }.joined(separator: "\n- ")), s.shots ?? [])
+            let t = Talk(s.instructions.replacingOccurrences(of: "{notes of 1}", with: mine.isEmpty ? "nothing" : mine).replacingOccurrences(of: "{passed on}", with: "nothing"), s.shots ?? [])
             var said: [Answer] = [], hint: String?
             for (i, l) in (s.lines ?? []).enumerated() {
                 var a = await t.ask(hint.map { "(A hint from the teacher, only if it fits: \($0))\n\(l)" } ?? l); a.hint = hint; said.append(try add(a, s, "talk")); hint = nil
@@ -106,8 +106,7 @@ func all(_ cases: Cases, to file: URL) async throws {
             talks[s.id] = said
         case "notes": let a = try add(await Talk(s.instructions).ask((talks[s.of ?? 0] ?? []).map { "They: \($0.asked)\nI: \($0.said)" }.joined(separator: "\n"), most: 130, warmth: 0.2), s, "notes"); kept[s.of ?? 0] = a.said
         case "pass":
-            let theirs = notes(kept[1] ?? "", "They"); let a = try add(await Talk(s.instructions).ask(theirs.enumerated().map { "\($0 + 1). \($1)" }.joined(separator: "\n"), most: 12, warmth: 0), s, "pass")
-            passed = a.said.split { !$0.isNumber }.compactMap { Int($0) }.filter { theirs.indices.contains($0 - 1) }.map { theirs[$0 - 1] }
+            let theirs = notes(kept[1] ?? "", "They"); _ = try add(await Talk(s.instructions).ask(theirs.enumerated().map { "\($0 + 1). \($1)" }.joined(separator: "\n"), most: 12, warmth: 0), s, "pass")
         default: _ = try add(await Talk(s.instructions).ask(s.line ?? "", most: 90, warmth: 0.9), s, s.do)
         }
     }

@@ -1,7 +1,7 @@
 """The same forty questions for any other model, served by tools/talk/serve.py.   python3 tools/mac/other.py <results.json> [port]"""
 import json, pathlib, re, sys, time, urllib.request
 out, port = pathlib.Path(sys.argv[1]), int(sys.argv[2]) if len(sys.argv) > 2 else 8102
-steps = json.loads((pathlib.Path(__file__).parent / "cases.json").read_text())["steps"]; answers, talks, kept, passed = [], {}, {}, []
+steps = json.loads((pathlib.Path(__file__).parent / "cases.json").read_text())["steps"]; answers, talks, kept = [], {}, {}
 
 
 def ask(h, step, kind, asked, most, warmth, hint=None):
@@ -17,7 +17,7 @@ def alone(step, kind, line, most, warmth, instructions=None): return ask([{"role
 for s in steps:
     if s["do"] == "talk":
         n = kept.get(1, ""); mine = "\n- ".join([f"They told you (2 days ago): {x}" for x in notes(n, "They")] + [f"You told them (2 days ago): {x}" for x in notes(n, "I")])
-        h = [{"role": "system", "content": s["instructions"].replace("{notes of 1}", mine or "nothing").replace("{passed on}", "\n- ".join(f"Aama told you (2 days ago) about the person you talk to now: {x}" for x in passed) or "nothing")}]
+        h = [{"role": "system", "content": s["instructions"].replace("{notes of 1}", mine or "nothing").replace("{passed on}", "nothing")}]
         for a, b in s["shots"]: h += [{"role": "user", "content": a}, {"role": "assistant", "content": b}]
         hint, said = None, []
         for i, l in enumerate(s["lines"], 1):
@@ -27,5 +27,5 @@ for s in steps:
         talks[s["id"]] = said
     elif s["do"] == "notes": kept[s["of"]] = alone(s, "notes", "\n".join(f'They: {y["asked"]}\nI: {y["said"]}' for y in talks[s["of"]]), 130, .2)["said"]
     elif s["do"] == "pass":
-        theirs = notes(kept[1], "They"); x = alone(s, "pass", "\n".join(f"{i}. {t}" for i, t in enumerate(theirs, 1)), 12, 0); passed = [theirs[int(i) - 1] for i in re.findall(r"\d+", x["said"]) if 0 < int(i) <= len(theirs)]
+        theirs = notes(kept[1], "They"); alone(s, "pass", "\n".join(f"{i}. {t}" for i, t in enumerate(theirs, 1)), 12, 0)
     else: alone(s, s["do"], s["line"], 90, .9)
