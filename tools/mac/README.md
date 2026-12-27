@@ -10,7 +10,7 @@ Whether Apple's model is good enough at the thinking can't be tried on GitHub's 
 - It installs nothing, fetches nothing else, asks for no password and changes no setting. If something is missing it says so in a line that starts with `STOPPED:` and ends. Then stop too: don't install or switch on anything for it.
 - It needs Xcode or Apple's command line tools to be there already. It builds a small program in a temporary folder and removes it.
 - Best with little else open, and as the first thing that uses Apple's model for a while, because the first number is how long it takes to wake.
-- It writes `tools/mac/results.json`: the questions, the answers, the times, and the Mac's chip, memory, macOS version and language setting. All questions are made up. Hand that file back as it is, also when answers went wrong. Don't run it again to get nicer ones.
+- It writes `tools/mac/results.json`: the questions, the answers, the times, and the Mac's chip, memory, macOS version and language setting. All questions are made up. Hand that file back as it is, also when answers went wrong: paste it, or with the owner's yes `git switch -c apple-mind-results && git add -f tools/mac/results.json`, commit and push that branch. Don't run it again to get nicer answers.
 
 ## What's asked: forty questions (`cases.json`, written by `cases.py`)
 
