@@ -24,7 +24,7 @@ struct Root: View {
             case nil: Color.clear
             case .start(let s): Start(done: { front() }, step: s).transition(.comes)
             case .arriving: Arriving(on: { talk(TalkRules.shared.places[0]) }, warm: practise, you: { show(.you) }).transition(.comes)
-            case .people: People(talk: { meet($0) }, you: { show(.you) }).transition(.comes)
+            case .people: People(talk: { meet($0) }, you: { show(.you) }).transition(.comes).task { if !Autopilot.isFast { try? await Talker.shared.wake() } } // open already when they tap
             case .scene(let p): SceneView(playing: p, leave: { p.leave(); front() }).id(p.id).transition(.comes)
             case .who(let p): ScrollView { Who(they: p.person == "buwa" ? "he" : "she") { k in store.family { $0.kin[p.person == "buwa" ? "father" : "mother"] = k }; talk(p) }.padding(22) }.foregroundStyle(Color.cream).tint(Color.cream).preferredColorScheme(.dark).transition(.comes)
             case .talk(let t): TalkingView(talking: t) { t.leave(); front() }.id(t.id).transition(.comes)
@@ -53,7 +53,7 @@ struct Root: View {
         show(!isAsked ? .start(.hello) : store.family.kin["mother"] == nil ? .start(.she) : store.family.kin["father"] == nil ? .start(.he) : Supplies.shared.state == .ready ? .people : .arriving)
     }
     /// The set lines: the first visit, and after it the scene that comes next.
-    private func practise() { store.family.hasVisited || store.family.standing.n > 0 ? home() : play(nil) }
+    private func practise() { Task { await Talker.shared.rest("for the set lines") }; store.family.hasVisited || store.family.standing.n > 0 ? home() : play(nil) }
     /// Nobody gets a word that the learner didn't give, so whoever isn't known yet is asked for first.
     private func meet(_ p: Place) { if store.family.kin[p.voice] == nil { show(.who(p)) } else { talk(p) } }
     private func talk(_ p: Place) {

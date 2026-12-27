@@ -8,7 +8,10 @@ public protocol Mind: Sendable {
     func load(_ r: Request) async throws
     /// The learner's next line in that talk. Gives everything written so far, again and again as it grows. `again`: the last answer doesn't count, as if it had never been asked for.
     func say(_ text: String, most: Int, again: Bool) -> AsyncThrowingStream<String, any Error>
+    /// Whether the talk that was read is still there. It isn't when the phone wanted the room back in between.
+    func isLoaded() async -> Bool
 }
+extension Mind { public func isLoaded() async -> Bool { true } }
 
 /// Where a talk happens, and with whom. It's a place and something to find out, not a list of turns.
 public struct Place: Decodable, Sendable, Equatable, Identifiable {
@@ -59,7 +62,8 @@ public struct Record: Codable, Sendable, Equatable {
     public func open(_ line: Line) { turns.append(TalkTurn(reply: line.ne, means: "", english: line.en)) }
     /// They speak first, with something of their day or of the last talk. Falls back on a line of the place.
     public func begin() async throws -> Line {
-        let who = place.person; if !home.owed.isEmpty { _ = try? await remember() } // of a talk that the app was closed after
+        let who = place.person; if turns.contains(where: \.isLearner), let l = turns.last(where: { !$0.isLearner }) { try await load(); return Line(ne: l.text, ro: Sounds.latin(l.text), en: l.english ?? "") } // it broke off: go on where it was
+        turns = []
         if let r = home.dayRequest(who, now(), rules, calendar) { let t = try await mind.write(r, seed: Int(now().timeIntervalSince1970 / 86400) + who.count); home.keepDay(who, t, now(), calendar) }
         try await load(); if let l = try await opener() { return l }; let l = place.opens.randomElement()!; open(l); try await load(); return l
     }
@@ -97,6 +101,11 @@ public struct Record: Codable, Sendable, Equatable {
 
     /// What they say back. Written once, and `first` gets the first sentence as soon as it's there and nothing is wrong with it. Only a heavy fault has it written again.
     public func answer(_ heard: String, first: (Line) -> Void = { _ in }) async throws -> Reply {
+        do { if await !mind.isLoaded() { try await load() }; return try await once(heard, first: first) }
+        catch let e where e is CancellationError || e is Trouble { throw e }
+        catch { try Task.checkCancellation(); try await load(); return try await once(heard, first: first) } // the model broke off or was let go: read it all again, once
+    }
+    private func once(_ heard: String, first: (Line) -> Void) async throws -> Reply {
         let clock = ContinuousClock(), start = clock.now, before = turns, who = place.person, says = rules.people[who]!.says; var asked = TalkTurn(learner: heard)
         asked.note = rules.note(before + [asked], aim: aim, recall: home.recall(who, now(), before + [asked], rules, calendar)); turns.append(asked)
         let weight = { (f: [Fault]) in f.map(\.weight).reduce(0, +) }, passed = { Int((clock.now - start) / .milliseconds(1)) }, old = rules.isLost(heard) ? [] : before

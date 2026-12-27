@@ -35,15 +35,23 @@ import SwiftUI
         FilmStock.shared?.prepare([place.picture]); reel.look(place.picture, zoom: 1.02)
         work = Task {
             do {
-                await Remembered.work?.value; var h = Remembered.home
+                Remembered.work?.cancel(); await Remembered.work?.value; var h = Remembered.home // nobody waits for that: it goes on after this talk
                 for (v, who) in [("mother", "aama"), ("father", "buwa")] { h.bonds[who] = kin[v]?.who; h.calls[who] = kin[v]?.callword()?.ne }
                 talk.remind(h)
-                if let t = mind as? Talker { async let a: Void = t.wake(); async let b = Listener.shared.wake(); _ = await b; try await a }
-                let l = try await talk.begin(); Remembered.home = talk.home; try await say(l)
+                let l: Line
+                do { l = try await begins() } catch is CancellationError { throw CancellationError() } catch { Openings.note("the talk didn't begin: \(error)"); await (mind as? Talker)?.rest("to begin again"); l = try await begins() }
+                Remembered.home = talk.home; try await say(l)
                 while !Task.isCancelled { try await turn() }
-            } catch is CancellationError {} catch { print("the talk stopped: \(error)"); state = .stuck(mind is Talker && !Supplies.isHere ? "What this talk needs isn't on this iPhone any more." : "The model didn't open. Closing other apps often helps, because it needs a lot of room.") }
+            } catch is CancellationError {} catch { Openings.note("the talk stopped: \(error)"); state = .stuck(mind is Talker && !Supplies.isHere ? "What this talk needs isn't on this iPhone any more." : "The model didn't open. Closing other apps often helps, because it needs a lot of room.") }
         }
     }
+    private func begins() async throws -> Line {
+        let at = ContinuousClock.now
+        if let t = mind as? Talker { async let a: Void = t.wake(); async let b = Listener.shared.wake(); _ = await b; try await a }
+        let open = Int((ContinuousClock.now - at) / .milliseconds(1)), l = try await talk.begin(); Openings.note("a talk began after \(Int((ContinuousClock.now - at) / .milliseconds(1))) ms, \(open) of them until the model was open"); return l
+    }
+    /// Once more, from the beginning.
+    func retry() { work?.cancel(); work = nil; state = .waking; start() }
     /// An answer to what was heard, perhaps before it's sure that this was all they wanted to say. Its first sentence waits until that's sure.
     private final class Answer { let to: String; var first: Line?, work: Task<FreeTalk.Reply, any Error>?; init(_ t: String) { to = t } }
     @ObservationIgnored private var guess: Answer?
@@ -109,8 +117,8 @@ import SwiftUI
     func off() { isOff = true; talk.mark(.thatsOff) }
     func leave() { work?.cancel(); guess?.work?.cancel(); saying?.cancel(); ears.stop(); Player.shared.stop(); Player.shared.resume(); guard !talk.records.isEmpty else { return }; Kept.add(talk)
         // What stays with them is worked out once the learner is out of the talk. Until then nobody else opens one. If the app is closed before, it's done at the start of the next talk.
-        let talk = talk, was = guess?.work; Remembered.home = talk.close()
-        Remembered.work = Task { _ = try? await was?.value; do { Remembered.home = try await talk.remember() } catch { print("not remembered yet: \(error)") }; Remembered.work = nil }
+        let talk = talk, was = guess?.work, mind = mind; Remembered.home = talk.close()
+        Remembered.work = Task { _ = try? await was?.value; await (mind as? Talker)?.end(); do { Remembered.home = try await talk.remember() } catch { print("not remembered yet: \(error)") }; Remembered.work = nil }
     }
 }
 
@@ -161,7 +169,7 @@ struct TalkingView: View {
     @ViewBuilder private var status: some View {
         switch talking.state {
         case .waking: HStack(spacing: 12) { ProgressView(); Text("One moment. The first time takes longer.").font(.callout) }.frame(minHeight: 44)
-        case .stuck(let why): Text(why).fixedSize(horizontal: false, vertical: true); Button("Leave", action: leave).buttonStyle(BigButton())
+        case .stuck(let why): Text(why).fixedSize(horizontal: false, vertical: true); Button("Try again") { talking.retry() }.buttonStyle(BigButton()); Button("Leave", action: leave).buttonStyle(BigButton(quiet: true))
         case .waiting(let why): if !why.isEmpty { Text(why).font(.callout).fixedSize(horizontal: false, vertical: true) }; Button { talking.goOn() } label: { Label("Talk", systemImage: "mic.fill") }.buttonStyle(BigButton())
         case .speaking, .thinking: HangingLine().opacity(0.35)
         case .listening: HangingLine(level: talking.ears.level).accessibilityElement().accessibilityLabel("Listening. Say anything.")

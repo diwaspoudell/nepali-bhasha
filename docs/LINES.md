@@ -14,13 +14,13 @@ Nor is what a free talk is made from (`talk.json`, `words.txt`): it stands in `d
 | --- | ---: |
 | course list (`course.json`) | 4975 |
 | earlier lessons (`content.json`, `things.json`, `answers.json`) | 3280 |
-| neither | 10522 |
+| neither | 10523 |
 
 Course and earlier include a line with the learner's own word for a
 relative in the place the list gives for it. Spaces, commas and the full stop
 don't make a line different; everything else does.
 
-## Neither list: 9034 lines
+## Neither list: 9035 lines
 
 Every line that stands in neither list, once, with everywhere it stands.
 "Seen or heard" is by where it stands: a screen, the app or the course code
@@ -364,6 +364,7 @@ word) can stand here and still be the one people hear.
 | आचेन | seen | `Core/Sources/NepaliCore/Resources/said.json:1` |
 | आचेनमा | seen | `Core/Sources/NepaliCore/Resources/said.json:1` |
 | आज के गर्नुभयो त? | seen | `App/Services/Autopilot.swift:39` |
+| आज के गर्नुभयो? | seen | `App/Services/Autopilot.swift:58` |
 | आज छतमा चिसो हावा थियो। | seen | `App/Services/Autopilot.swift:29` |
 | आज त बिदा हो | neither | `Core/Tests/NepaliCoreTests/PlaythroughTests.swift:73` |
 | आज धेरै काम छ? | seen and heard | `Core/Sources/NepaliCore/Resources/scenes.json:291`<br>`Core/Sources/NepaliCore/Resources/voices.json:1`<br>`design/scenes/recorded.json:1`<br>`design/scenes/scenes.js:15` |
@@ -1698,7 +1699,7 @@ word) can stand here and still be the one people hear.
 | गाविसमा | seen | `Core/Sources/NepaliCore/Resources/said.json:1` |
 | गाँसबास | seen | `Core/Sources/NepaliCore/Resources/said.json:1` |
 | गाँसिन | seen | `Core/Sources/NepaliCore/Resources/said.json:1` |
-| गिटार? मलाई बजाएर सुनाउनु है! | seen | `App/Services/Autopilot.swift:108` |
+| गिटार? मलाई बजाएर सुनाउनु है! | seen | `App/Services/Autopilot.swift:117` |
 | गिनिजबुक | seen | `Core/Sources/NepaliCore/Resources/said.json:1` |
 | गिरबहादुर | seen | `Core/Sources/NepaliCore/Resources/said.json:1` |
 | गिरमान | seen | `Core/Sources/NepaliCore/Resources/said.json:1` |
@@ -5391,7 +5392,7 @@ word) can stand here and still be the one people hear.
 | भोजराज | seen | `Core/Sources/NepaliCore/Resources/said.json:1` |
 | भोटमूल | seen | `Core/Sources/NepaliCore/Resources/said.json:1` |
 | भोलि म एउटा गितार किन्न जाँदै छु | seen | `App/Services/Autopilot.swift:49` |
-| भोलि म गितार किन्न जान्छु | seen | `App/Services/Autopilot.swift:108` |
+| भोलि म गितार किन्न जान्छु | seen | `App/Services/Autopilot.swift:117` |
 | भौतारिन | seen | `Core/Sources/NepaliCore/Resources/said.json:1` |
 | भौतिकता | seen | `Core/Sources/NepaliCore/Resources/said.json:1` |
 | भौतिकरूप | seen | `Core/Sources/NepaliCore/Resources/said.json:1` |
