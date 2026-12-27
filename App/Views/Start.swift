@@ -133,5 +133,5 @@ struct Corner: View {
 extension Place { var voice: String { person == "buwa" ? "father" : "mother" } }
 extension Family {
     /// The word the learner gave for them, in Latin letters. Nobody gets a word that wasn't given.
-    func called(_ voice: String) -> String? { kin[voice]?.callword()?.ro.map { $0.prefix(1).uppercased() + $0.dropFirst() } }
+    func called(_ voice: String) -> String? { kin[voice]?.callword().map { $0.ro.prefix(1).uppercased() + $0.ro.dropFirst() } }
 }
