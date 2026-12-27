@@ -12,15 +12,15 @@ Nor is what a free talk is made from (`talk.json`, `words.txt`): it stands in `d
 
 | Where it comes from | Pieces |
 | --- | ---: |
-| course list (`course.json`) | 4975 |
+| course list (`course.json`) | 4988 |
 | earlier lessons (`content.json`, `things.json`, `answers.json`) | 3280 |
-| neither | 10523 |
+| neither | 10540 |
 
 Course and earlier include a line with the learner's own word for a
 relative in the place the list gives for it. Spaces, commas and the full stop
 don't make a line different; everything else does.
 
-## Neither list: 9035 lines
+## Neither list: 9045 lines
 
 Every line that stands in neither list, once, with everywhere it stands.
 "Seen or heard" is by where it stands: a screen, the app or the course code
@@ -1144,7 +1144,7 @@ word) can stand here and still be the one people hear.
 | कहावत | seen | `Core/Sources/NepaliCore/Resources/said.json:1` |
 | कहिले आउ | neither | `Core/Tests/NepaliCoreTests/PlaythroughTests.swift:102` |
 | कहिले आउँछौ? | seen and heard | `Core/Sources/NepaliCore/Resources/scenes.json:351`<br>`Core/Sources/NepaliCore/Resources/voices.json:1`<br>`Core/Sources/NepaliCore/Resources/voices.json:1`<br>`design/scenes/recorded.json:1`<br>`design/scenes/recorded.json:1`<br>`design/scenes/scenes.js:17` |
-| का | neither | `Core/Sources/NepaliCore/Resources/pieces.txt:5`<br>`Core/Sources/NepaliCore/Resources/pieces.txt:43` |
+| का | seen | `Core/Sources/NepaliCore/Resources/pieces.txt:5`<br>`Core/Sources/NepaliCore/Resources/pieces.txt:43`<br>`Core/Sources/NepaliCore/Teacher.swift:14` |
 | काउन्टडाउन | seen | `Core/Sources/NepaliCore/Resources/said.json:1` |
 | काकडभिट्टा | seen | `Core/Sources/NepaliCore/Resources/said.json:1` |
 | काँकडभिट्टा | seen | `Core/Sources/NepaliCore/Resources/said.json:1` |
@@ -1258,7 +1258,7 @@ word) can stand here and still be the one people hear.
 | किच्चकवध | seen | `Core/Sources/NepaliCore/Resources/said.json:1`<br>`Core/Sources/NepaliCore/Resources/said.json:1` |
 | किटक्याट | seen | `Core/Sources/NepaliCore/Resources/said.json:1` |
 | किटनाशक | seen | `Core/Sources/NepaliCore/Resources/said.json:1` |
-| किन | seen | `Core/Sources/NepaliCore/Resources/said.json:1` |
+| किन | seen | `Core/Sources/NepaliCore/Resources/said.json:1`<br>`Core/Sources/NepaliCore/Teacher.swift:25` |
 | किनबेच | seen | `Core/Sources/NepaliCore/Resources/said.json:1` |
 | किनमेल | seen | `Core/Sources/NepaliCore/Resources/said.json:1` |
 | किनारीकृत | seen | `Core/Sources/NepaliCore/Resources/said.json:1` |
@@ -1275,6 +1275,7 @@ word) can stand here and still be the one people hear.
 | किशोरविक्रम | seen | `Core/Sources/NepaliCore/Resources/said.json:1` |
 | किष्ट | seen | `Core/Sources/NepaliCore/Resources/said.json:1` |
 | किसमिस | seen | `Core/Sources/NepaliCore/Resources/said.json:1` |
+| की | seen | `Core/Sources/NepaliCore/Teacher.swift:14` |
 | कीटजन्य | seen | `Core/Sources/NepaliCore/Resources/said.json:1` |
 | कीटनाशक | seen | `Core/Sources/NepaliCore/Resources/said.json:1` |
 | कीटपतङ्ग | seen | `Core/Sources/NepaliCore/Resources/said.json:1` |
@@ -1389,7 +1390,7 @@ word) can stand here and still be the one people hear.
 | कैलाशनगर | seen | `Core/Sources/NepaliCore/Resources/said.json:1` |
 | कैलाशनाथ | seen | `Core/Sources/NepaliCore/Resources/said.json:1` |
 | कैलाशभक्त | seen | `Core/Sources/NepaliCore/Resources/said.json:1` |
-| को | neither | `Core/Sources/NepaliCore/Resources/pieces.txt:2`<br>`Core/Sources/NepaliCore/Resources/pieces.txt:111` |
+| को | seen | `Core/Sources/NepaliCore/Resources/pieces.txt:2`<br>`Core/Sources/NepaliCore/Resources/pieces.txt:111`<br>`Core/Sources/NepaliCore/Teacher.swift:14` |
 | कोअपरेसन | seen | `Core/Sources/NepaliCore/Resources/said.json:1` |
 | कोइलावास | seen | `Core/Sources/NepaliCore/Resources/said.json:1` |
 | कोकिन | seen | `Core/Sources/NepaliCore/Resources/said.json:1` |
@@ -2223,6 +2224,7 @@ word) can stand here and still be the one people hear.
 | छोडिन | seen | `Core/Sources/NepaliCore/Resources/said.json:1` |
 | छोपछाप | seen | `Core/Sources/NepaliCore/Resources/said.json:1` |
 | छोर्तेन | seen | `Core/Sources/NepaliCore/Resources/said.json:1` |
+| छौं | seen | `Core/Sources/NepaliCore/Teacher.swift:30` |
 | छ्यतविछ्यत | seen | `Core/Sources/NepaliCore/Resources/said.json:1` |
 | छ्यमतायुक्त | seen | `Core/Sources/NepaliCore/Resources/said.json:1` |
 | छ्याप | seen | `Core/Sources/NepaliCore/Resources/said.json:1` |
@@ -2864,7 +2866,10 @@ word) can stand here and still be the one people hear.
 | तनावयुक्त | seen | `Core/Sources/NepaliCore/Resources/said.json:1`<br>`Core/Sources/NepaliCore/Resources/said.json:1` |
 | तनावरहित | seen | `Core/Sources/NepaliCore/Resources/said.json:1`<br>`Core/Sources/NepaliCore/Resources/said.json:1` |
 | तपतप | seen | `Core/Sources/NepaliCore/Resources/said.json:1` |
+| तपाइँ | seen | `Core/Sources/NepaliCore/Teacher.swift:8` |
+| तपाई | seen | `Core/Sources/NepaliCore/Teacher.swift:8` |
 | तपाईंलाई कस्तो छ? | neither | `Core/Tests/NepaliCoreTests/Fixtures/scenes.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/scenes.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/scenes.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/scenes.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/scenes.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/scenes.json:1` |
+| तपाईंले | seen | `Core/Sources/NepaliCore/Teacher.swift:8` |
 | तपाईंले आज के गर्नुभयो? | seen | `App/Services/Autopilot.swift:49` |
 | तपोवन | seen | `Core/Sources/NepaliCore/Resources/said.json:1` |
 | तबलावादक | seen | `Core/Sources/NepaliCore/Resources/said.json:1` |
@@ -2961,6 +2966,7 @@ word) can stand here and still be the one people hear.
 | तिनहजार | seen | `Core/Sources/NepaliCore/Resources/said.json:1` |
 | तिब्बतस्थित | seen | `Core/Sources/NepaliCore/Resources/said.json:1` |
 | तिमी? | seen | `design/mockup/course.js:2` |
+| तिमीले | seen | `Core/Sources/NepaliCore/Teacher.swift:8` |
 | तिर | seen | `Core/Sources/NepaliCore/Resources/said.json:1` |
 | तिरबाट | seen | `Core/Sources/NepaliCore/Resources/said.json:1` |
 | तिरमिर | seen | `Core/Sources/NepaliCore/Resources/said.json:1` |
@@ -3372,7 +3378,7 @@ word) can stand here and still be the one people hear.
 | देशहित | seen | `Core/Sources/NepaliCore/Resources/said.json:1` |
 | देहसुख | seen | `Core/Sources/NepaliCore/Resources/said.json:1` |
 | देहावसान | seen | `Core/Sources/NepaliCore/Resources/said.json:1` |
-| दै | neither | `Core/Sources/NepaliCore/Resources/pieces.txt:105` |
+| दै | seen | `Core/Sources/NepaliCore/Resources/pieces.txt:105`<br>`Core/Sources/NepaliCore/Teacher.swift:14` |
 | दैव | seen | `Core/Sources/NepaliCore/Resources/said.json:1`<br>`Core/Sources/NepaliCore/Resources/said.json:1` |
 | दैवग्य | seen | `Core/Sources/NepaliCore/Resources/said.json:1` |
 | दोलखबहादुर | seen | `Core/Sources/NepaliCore/Resources/said.json:1` |
@@ -3873,7 +3879,8 @@ word) can stand here and still be the one people hear.
 | नौजवान | seen | `Core/Sources/NepaliCore/Resources/said.json:1` |
 | नौतनवा | seen | `Core/Sources/NepaliCore/Resources/said.json:1` |
 | न् | neither | `Core/Sources/NepaliCore/Resources/pieces.txt:9` |
-| न्छ | neither | `Core/Sources/NepaliCore/Resources/pieces.txt:124` |
+| न्छ | seen | `Core/Sources/NepaliCore/Resources/pieces.txt:124`<br>`Core/Sources/NepaliCore/Teacher.swift:30` |
+| न्छन् | seen | `Core/Sources/NepaliCore/Teacher.swift:30` |
 | न्त | neither | `Core/Sources/NepaliCore/Resources/pieces.txt:165` |
 | न्त्र | neither | `Core/Sources/NepaliCore/Resources/pieces.txt:119` |
 | न्द | neither | `Core/Sources/NepaliCore/Resources/pieces.txt:71` |
@@ -5391,6 +5398,7 @@ word) can stand here and still be the one people hear.
 | भोजभतेर | seen | `Core/Sources/NepaliCore/Resources/said.json:1` |
 | भोजराज | seen | `Core/Sources/NepaliCore/Resources/said.json:1` |
 | भोटमूल | seen | `Core/Sources/NepaliCore/Resources/said.json:1` |
+| भोलि | seen | `Core/Sources/NepaliCore/Teacher.swift:18` |
 | भोलि म एउटा गितार किन्न जाँदै छु | seen | `App/Services/Autopilot.swift:49` |
 | भोलि म गितार किन्न जान्छु | seen | `App/Services/Autopilot.swift:117` |
 | भौतारिन | seen | `Core/Sources/NepaliCore/Resources/said.json:1` |
@@ -5410,6 +5418,7 @@ word) can stand here and still be the one people hear.
 | भ्रूणहत्या | seen | `Core/Sources/NepaliCore/Resources/said.json:1` |
 | म आइपुगेँ | seen | `App/Services/Autopilot.swift:39` |
 | म ठिकै छु, हजुरलाई नि | neither | `Core/Tests/NepaliCoreTests/PlaythroughTests.swift:73` |
+| म, तिमी | seen | `Core/Sources/NepaliCore/Teacher.swift:16` |
 | मकबुल | seen | `Core/Sources/NepaliCore/Resources/said.json:1` |
 | मकवानपुर | seen | `Core/Sources/NepaliCore/Resources/said.json:1` |
 | मकवानपुरे | seen | `Core/Sources/NepaliCore/Resources/said.json:1` |
@@ -6066,7 +6075,7 @@ word) can stand here and still be the one people hear.
 | यौनिकता | seen | `Core/Sources/NepaliCore/Resources/said.json:1` |
 | यौवन | seen | `Core/Sources/NepaliCore/Resources/said.json:1` |
 | यौवनावस्था | seen | `Core/Sources/NepaliCore/Resources/said.json:1` |
-| र | seen | `Core/Sources/NepaliCore/Resources/pieces.txt:11`<br>`Core/Sources/NepaliCore/Resources/pieces.txt:175`<br>`Core/Sources/NepaliCore/Resources/said.json:1`<br>`design/mockup/course.js:2`<br>`design/mockup/course.js:2`<br>`design/mockup/course.js:2` |
+| र | seen | `Core/Sources/NepaliCore/Resources/pieces.txt:11`<br>`Core/Sources/NepaliCore/Resources/pieces.txt:175`<br>`Core/Sources/NepaliCore/Resources/said.json:1`<br>`Core/Sources/NepaliCore/Teacher.swift:6`<br>`design/mockup/course.js:2`<br>`design/mockup/course.js:2`<br>`design/mockup/course.js:2` |
 | ऱ | neither | `Core/Sources/NepaliCore/Resources/pieces.txt:243` |
 | रकमबराबर | seen | `Core/Sources/NepaliCore/Resources/said.json:1` |
 | रकस्टार | seen | `Core/Sources/NepaliCore/Resources/said.json:1` |
@@ -6671,7 +6680,7 @@ word) can stand here and still be the one people hear.
 | लुटपाट | seen | `Core/Sources/NepaliCore/Resources/said.json:1` |
 | लुटमार | seen | `Core/Sources/NepaliCore/Resources/said.json:1` |
 | लुभेन | seen | `Core/Sources/NepaliCore/Resources/said.json:1` |
-| ले | neither | `Core/Sources/NepaliCore/Resources/pieces.txt:12` |
+| ले | seen | `Core/Sources/NepaliCore/Resources/pieces.txt:12`<br>`Core/Sources/NepaliCore/Teacher.swift:24` |
 | लेकफाँट | seen | `Core/Sources/NepaliCore/Resources/said.json:1` |
 | लेकसाइट | seen | `Core/Sources/NepaliCore/Resources/said.json:1` |
 | लेकसाइड | seen | `Core/Sources/NepaliCore/Resources/said.json:1` |
@@ -8768,6 +8777,7 @@ word) can stand here and still be the one people hear.
 | हामफाल्दा | seen | `Core/Sources/NepaliCore/Resources/said.json:1` |
 | हामफाल्न | seen | `Core/Sources/NepaliCore/Resources/said.json:1` |
 | हामफाल्ने | seen | `Core/Sources/NepaliCore/Resources/said.json:1` |
+| हामी | seen | `Core/Sources/NepaliCore/Teacher.swift:18` |
 | हामीमाझ | seen | `Core/Sources/NepaliCore/Resources/said.json:1` |
 | हाय | seen | `Core/Sources/NepaliCore/Resources/said.json:1` |
 | हायलकायल | seen | `Core/Sources/NepaliCore/Resources/said.json:1` |
