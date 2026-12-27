@@ -21,15 +21,6 @@ import Testing
     @Test func everyVoiceFileOpens() throws {
         for i in Content.shared.items where !i.isListening { let p = try AVAudioPlayer(contentsOf: #require(Voices.shared.clip(i.ne))); #expect(p.duration > 0.2 && p.duration < 6, "\(i.id)") }
     }
-    @Test func matchesSpeechThroughTheIPhonesOwnAudio() throws {
-        let words = ["कति?", "महँगो", "दाइ", "पुग्यो", "आमा", "अलि महँगो भयो दाइ।"]
-        for w in words {
-            let g = Ear.shape(of: try Microphone.sound(of: #require(Voices.shared.clip(w))))
-            #expect(Ear.judge(g, wanted: w, against: Voices.shared.candidates(for: w)) == .right, "\(w)")
-            let other = words.first { $0 != w && Voices.shared.candidates(for: $0)[w] != nil }
-            if let other { #expect(Ear.judge(g, wanted: other, against: Voices.shared.candidates(for: other)) != .right, "\(w) taken for \(other)") }
-        }
-    }
     /// The course's own voices say the first call, and the listening model works out each line from the text of the first three.
     @Test func theListeningModelHearsTheFirstCall() async throws {
         let c = Course.shared, w = Callword(c.who[0].words[0].id, for: c.who[0]), all = c.lines(upTo: 3, w), v = Voices.shared

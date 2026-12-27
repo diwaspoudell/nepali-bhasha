@@ -11,3 +11,7 @@ already on the iPhone, in English, and only the Nepali by something small of our
 - **Understanding is the weaker half.** On real, fluent lines (`design/meaning/VOICES.md`) the untrained Nepali to English half gets the sense of about one in three: "भन्नुहोस् न" (tell me) becomes "don't tell me", "म एैले आउँछु" gets lost.
   Learning from our own 447 home lines didn't help it either (what it held back got worse).
   The learner lines it did well on before (13 of 16) were short and clear. So both halves have to learn from real lines. `lines.py` makes the pairs: a real line, and what Gemma 4 E4B says it means (about 1.4 s a line on four processor cores).
+- **Real lines do it** (28 December, by Claude, not blind). `lines.py` with the bigger Gemma 4 26B wrote the meaning of 477 real lines, `heard.py` had one of twenty voices say each and the app's listening write it down (15.9% of the
+  letters wrong, real people give 15.0%), and `understand.py` taught the small model four rounds of that, in four minutes. On fifteen lines by real speakers it never saw, as the listening wrote them down, it gets the sense of about ten;
+  untaught it was about three, and the 3.6 GB model gets 8 of 10. "Don't say no" became "Please tell me". After the second round it only learned by heart: it needs more lines, and Amuse is making 6,000 (job 025).
+  Still wrong: हिजो as "tomorrow", which is Hindi, and what depends on one misheard word.
