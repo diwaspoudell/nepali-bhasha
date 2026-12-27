@@ -18,7 +18,8 @@ struct Bank: Sendable {
         return out
     }
     private static func like(_ q: Set<String>, _ x: Set<String>, _ w: (String) -> Double) -> Double {
-        let s = { (k: Set<String>) -> Double in k.reduce(0) { $0 + w($1) } }, a = s(q), b = s(x); return s(q.intersection(x)) / ((b == 0 ? 1 : b) * (a == 0 ? 1 : a)).squareRoot()
+        func s(_ k: Set<String>) -> Double { k.reduce(0) { $0 + w($1) } }
+        let a = s(q), b = s(x); return s(q.intersection(x)) / ((b == 0 ? 1 : b) * (a == 0 ? 1 : a)).squareRoot()
     }
     /// None at all when nothing is near: a wrong hint is worse than none.
     func near(_ line: String, about: Set<String>, most: Int = 6, least: Double = 0.25) -> [[String]] {

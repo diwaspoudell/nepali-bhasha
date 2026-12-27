@@ -1,27 +1,17 @@
-// Asks the iOS runtime itself what it supports for Nepali. Run by the "Nepali support" workflow.
-import AVFoundation
-import Speech
-import Vision
+import Foundation
 import FoundationModels
-import Translation
 
-let voices = AVSpeechSynthesisVoice.speechVoices()
-print("VOICES total \(voices.count); ne: \(voices.filter { $0.language.hasPrefix("ne") }.map { "\($0.language) \($0.name) \($0.identifier) q\($0.quality.rawValue)" }); hi: \(voices.filter { $0.language.hasPrefix("hi") }.map(\.name))")
-print("VOICE LANGS", Set(voices.map(\.language)).sorted().joined(separator: " "))
-let sf = SFSpeechRecognizer.supportedLocales().map(\.identifier).sorted()
-print("SFSPEECH ne: \(sf.filter { $0.hasPrefix("ne") }) hi: \(sf.filter { $0.hasPrefix("hi") }) all: \(sf.joined(separator: " "))")
-do {
-    print("TRANSCRIBER", await SpeechTranscriber.supportedLocales.map(\.identifier).sorted().joined(separator: " "))
-    print("DICTATION", await DictationTranscriber.supportedLocales.map(\.identifier).sorted().joined(separator: " "))
-    print("FM availability", SystemLanguageModel.default.availability)
-    print("FM LANGS", SystemLanguageModel.default.supportedLanguages.map(\.maximalIdentifier).sorted().joined(separator: " "))
-    print("FM supports ne", SystemLanguageModel.default.supportsLocale(Locale(identifier: "ne_NP")))
+// Is Apple's own model there on this Mac? Which one, how much it holds, which languages, and how quickly it answers.
+@main struct Probe {
+    static func main() async {
+        let m = SystemLanguageModel.default
+        print("AVAILABLE \(m.availability) languages \(m.supportedLanguages.map(\.maximalIdentifier).sorted())")
+        print("NEPALI \(m.supportsLocale(Locale(identifier: "ne_NP"))) HINDI \(m.supportsLocale(Locale(identifier: "hi_IN")))")
+        #if compiler(>=6.4)
+        if #available(macOS 27, *) { print("VARIANT \(m.variant) context \(m.contextSize)") }
+        #endif
+        for p in ["Say hello in one short sentence.", "You are a mother at home in Nepal. Your grown-up child says: I'm so tired, work was long. Answer in one short, warm sentence."] {
+            let a = Date.now; do { let r = try await LanguageModelSession().respond(to: p); print("SAID after \(Date.now.timeIntervalSince(a)) s: \(r.content)") } catch { print("NOT SAID: \(error)") }
+        }
+    }
 }
-let r = VNRecognizeTextRequest(); r.recognitionLevel = .accurate
-print("OCR", (try? r.supportedRecognitionLanguages())?.joined(separator: " ") ?? "error")
-let c = VNClassifyImageRequest()
-let ids = (try? c.supportedIdentifiers()) ?? []
-print("CLASSIFY count", ids.count)
-print("CLASSIFY", ids.joined(separator: " "))
-let la = LanguageAvailability()
-print("TRANSLATE", await la.supportedLanguages.map(\.maximalIdentifier).sorted().joined(separator: " "))

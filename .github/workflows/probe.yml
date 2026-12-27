@@ -1,4 +1,4 @@
-name: Nepali support
+name: Apple's model on a runner
 on:
   workflow_dispatch:
   push:
@@ -12,14 +12,10 @@ jobs:
       matrix:
         os: [macos-26, xcode-27]
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 20
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
       - run: |
-          xcodebuild -version; xcrun simctl list runtimes; which xcodegen || true
-          mkdir p && cp ci/probe.swift p/main.swift
-          SDK=$(xcrun --sdk iphonesimulator --show-sdk-path)
-          xcrun swiftc -sdk "$SDK" -target arm64-apple-ios26.0-simulator p/main.swift -o probe
-          UDID=$(xcrun simctl list devices available -j | python3 -c "import json,sys;d=json.load(sys.stdin)['devices'];print(next(x['udid'] for k in d if 'iOS' in k for x in d[k] if x['name'].startswith('iPhone')))")
-          xcrun simctl boot "$UDID"; xcrun simctl bootstatus "$UDID" >/dev/null
-          xcrun simctl spawn "$UDID" "$PWD/probe"
+          sw_vers; xcodebuild -version; sysctl -n machdep.cpu.brand_string hw.memsize kern.hv_vmm_present
+          ls -l /usr/bin/fm 2>/dev/null && { fm --help | head -30; fm respond "Say hello in one short sentence." || true; }
+          xcrun swiftc -parse-as-library ci/probe.swift -o probe && ./probe
