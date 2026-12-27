@@ -101,10 +101,10 @@ const checks = [
   ["scenes", testWithLine("design/scenes/test.mjs", "every rule holds")],
   ["requests", testWithLine("design/scenes/requests.test.mjs", "100 requests")],
   ["moments", testWithLine("design/moments/test.mjs", "0 broken rules")],
-  ["reading aloud", () => {
-    const r = spawnSync("python3", ["tools/talk/heard.py"], { cwd: root, encoding: "utf8" });
+  ...[["reading aloud", "tools/talk/heard.py"], ["the hidden teacher", "tools/talk/teacher.py"]].map(([name, file]) => [name, () => {
+    const r = spawnSync("python3", [file], { cwd: root, encoding: "utf8" });
     return { ok: !r.error && r.status === 0, output: r.error ? String(r.error.message) : r.stdout + r.stderr };
-  }],
+  }]),
   ["syntax", syntax],
   ["json", json],
   ["public-repo scan", scan],

@@ -27,7 +27,7 @@ model on the iPhone thinks, in English, and a small model of ours says it in Nep
 said by the small model 7 of 16, the split with a stand-in for Apple's model 1 of 16. So the small model can learn the wording, and nobody knows yet how Apple's model thinks: it has to be tried on a real Mac or iPhone.
 `tools/mac/README.md` has that test: forty questions, one command on a Mac with macOS 27, what counts as good, and which device has which of Apple's two models (a newer Mac has the big one, an iPhone 16 or 17 the small one).
 The 3.6 GB model as a mind on the same forty, thinking in English: about 24 of 30 lines fit by Claude's own reading, not blind. It dropped "don't tell Dad" and passed the bike on, so secrets are now kept by a rule of ours
-(`agent.hushed`, `Household.hush`): from a talk with such a line nothing is passed on. And the teacher's hints spoiled lines ("Market food is always best"), because the model hands out learned words for their own sake. The hint has to become a choice from a short list made by us, F4.
+(`agent.hushed`, `Household.hush`): from a talk with such a line nothing is passed on. And the teacher's hints spoiled lines ("Market food is always best"), because the model hands out learned words for their own sake. So no model gives hints any more: a rule does, after each line (`tools/talk/teacher.py`, `Teacher.swift`). It finds 20 of 20 made-up slips and takes none of 774 fluent lines for one.
 **Today's version stays until the split beats it. Nothing more is built around the big model, and nothing around the split either.**
 
 | # | What will be true | How we check it | Who | State |

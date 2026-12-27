@@ -28,6 +28,8 @@ def told(who, when, day, kept=(), heard=()):
     return s + RULES
 
 
+# The app has a rule for this by now (tools/talk/teacher.py). Here it stays a question, to see whether this model could do better.
+TEACH = "You are the teacher of someone who learns to speak Nepali. You don't talk to them; you read their talk with Aama and quietly give Aama one small aim for the next turns. What this learner can do: says two or three words at a time, mixes up tenses. Words they learned lately: market, potato, yesterday, a little.\nAnswer with one line in English, at most fifteen words, starting with \"Aim:\". For example: use the word for tomorrow once; say back what they meant, the right way, inside your answer; use a word of theirs again in another sentence; speak shorter. Nothing that Aama has already asked or said. If the talk goes well by itself, answer \"Aim: none\"."
 NOTES, HEARD = "{notes of 1}", "{passed on}"          # filled in with what the model itself wrote earlier
 steps = [
     # A first talk: eight turns, everyday English words as people use them in Nepali, and a secret.
@@ -48,7 +50,7 @@ steps = [
     # A learner's broken sentences, and three lines as crooked as the small model once handed them over (LOL, It's a sweet, she is angry). After every second one the hidden teacher looks on.
     {"id": 8, "do": "talk", "who": "aama", "instructions": told("aama", "Sunday, 27 December, midday", ["I cleaned the kitchen shelf."]), "shots": SHOTS["aama"], "lines": [
         "I... go to the market yesterday", "I buyed a potato", "Don't get it", "I speak a little bit of Nepali", "LOL : I'm going to eat , it 's a sweet", "What you cook today", "Very good food, I like it", "tomorrow my mother come , she is angry"],
-        "teacher": {"after": [2, 4, 6, 7], "instructions": agent.TEACH.format(name="Aama", can="says two or three words at a time, mixes up tenses", words="market, potato, yesterday, a little")}},
+        "teacher": {"after": [2, 4, 6, 7], "instructions": TEACH}},
     {"id": 9, "do": "day", "instructions": WHO["aama"] + agent.DAY.format(when="Sunday, 27 December, morning", a="the vegetables on the roof", b="a neighbour"), "line": "Your day."},
     {"id": 10, "do": "day", "instructions": WHO["buwa"] + agent.DAY.format(when="Sunday, 27 December, morning", a="something that broke", b="the tea shop"), "line": "Your day."}]
 n = sum(len(s.get("lines", [1])) + len(s.get("teacher", {}).get("after", [])) for s in steps); assert n == 40, n

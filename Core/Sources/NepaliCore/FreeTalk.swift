@@ -44,10 +44,8 @@ public struct Record: Codable, Sendable, Equatable {
     private let mind: any Mind, rules: TalkRules
     /// What the family knows. The app keeps it between talks.
     public private(set) var home: Household
-    /// A small aim from the teacher, who the learner never sees. It's for the next answers, and they follow it only when it fits.
+    /// The hint from the teacher, whom the learner never sees, for the answer to the last line.
     public private(set) var aim = ""
-    /// What the learner can do, for the teacher.
-    public var can = ""
     /// The last answer was broken off, so the model has to forget it.
     private var isLoose = false
     /// The first turn the model has before it. A long talk gets too long for it, so then it reads the newest ones afresh.
@@ -81,8 +79,6 @@ public struct Record: Codable, Sendable, Equatable {
         open(b.line); if b.at == last { isLoose = false } else { try await load() } // the model has to know which of them was said
         return b.line
     }
-    /// Between turns, while they speak or the learner thinks: the teacher looks at the talk.
-    public func look() async throws { guard turns.count >= 5, turns.count % 4 == 1 else { return }; aim = Household.aim(from: try await mind.write(Household.aimRequest(place.person, turns, can: can, rules), seed: 1), rules) }
     /// The talk is over. It's owed to their memory until `remember` has gone through it, also when the app is closed in between.
     public func close() -> Household { if turns.contains(where: \.isLearner) { home.owe(place.person, turns, now()) }; return home }
     /// After the talk: what stays with this person, and what they'd tell at home.
@@ -109,7 +105,7 @@ public struct Record: Codable, Sendable, Equatable {
     }
     private func once(_ heard: String, first: (Line) -> Void) async throws -> Reply {
         let clock = ContinuousClock(), start = clock.now, before = turns, who = place.person, says = rules.people[who]!.says; var asked = TalkTurn(learner: heard)
-        asked.note = rules.note(before + [asked], aim: aim, recall: home.recall(who, now(), before + [asked], rules, calendar)); turns.append(asked)
+        aim = rules.hint(before + [asked]); asked.note = rules.note(before + [asked], aim: aim, recall: home.recall(who, now(), before + [asked], rules, calendar)); turns.append(asked)
         let weight = { (f: [Fault]) in f.map(\.weight).reduce(0, +) }, passed = { Int((clock.now - start) / .milliseconds(1)) }, old = rules.isLost(heard) ? [] : before
         do {
             var best: (means: String, english: String, nepali: String, faults: [Fault])?, spoken: String?, at: Int?, tries = 0

@@ -8,7 +8,8 @@ struct TalkTests {
     struct Msg: Decodable { var role, content: String }
     struct Wrong: Decodable { var at, weight: Int; var what: [String] }
     struct Talk: Decodable { var who, level: String; var turns: [Row], faults: [Wrong], notes: [String] }
-    struct File: Decodable { var sounds, plain, english: [[String]]; var reading: [Msg], teach: String, drawn: [[String]]; var talks: [Talk]; var close: [Close], again: [Again], near: [Near] }
+    struct Slip: Decodable { let line: String, isSlip: Bool; init(from d: any Decoder) throws { var c = try d.unkeyedContainer(); line = try c.decode(String.self); isSlip = try c.decode(Bool.self) } }
+    struct File: Decodable { var sounds, plain, english: [[String]]; var reading: [Msg], slips: [Slip], drawn: [[String]]; var talks: [Talk]; var close: [Close], again: [Again], near: [Near] }
     struct Near: Decodable { var line: String, near: [String]; init(from d: Decoder) throws { var c = try d.unkeyedContainer(); line = try c.decode(String.self); near = try c.decode([String].self) } }
     struct Close: Decodable { var a, b: String, score: Double; init(from d: Decoder) throws { var c = try d.unkeyedContainer(); a = try c.decode(String.self); b = try c.decode(String.self); score = try c.decode(Double.self) } }
     struct Again: Decodable { var talk: [[String]], english, found: String; init(from d: Decoder) throws { var c = try d.unkeyedContainer(); talk = try c.decode([[String]].self); english = try c.decode(String.self); found = try c.decode(String.self) } }
@@ -32,7 +33,12 @@ struct TalkTests {
         for x in f.again { #expect(rules.again(x.english, after: x.talk.map { TalkTurn(reply: "x", means: $0[1], english: $0[0]) }) ?? "" == x.found, "\(x.english)") }
     }
     @Test func aDayIsAboutTheSame() { for x in f.drawn { let p = x[1].split(separator: "-").map { Int($0)! }, d = Household.drawn(x[0], cal.date(from: DateComponents(year: p[0], month: p[1], day: p[2], hour: 20))!, rules, cal); #expect([d.0, d.1] == [x[2], x[3]], "\(x)") } }
-    @Test func theTeacherReadsTheSame() { #expect(Household.aimRequest("aama", Array(turns(f.talks[0])[..<8]), can: "", rules).messages[0].text == f.teach); #expect(Household.aim(from: " 5.", rules) == "don't end with a question"); #expect(Household.aim(from: "1", rules).isEmpty); #expect(Household.aim(from: "none", rules).isEmpty); #expect(Household.aim(from: "9", rules).isEmpty) }
+    @Test func theTeacherHearsTheSameSlips() {
+        for s in f.slips { #expect(rules.hasSlip(s.line) == s.isSlip, "\(s.line)") }
+        let a = rules.file.aims, she = { (l: String) in TalkTurn(reply: l, means: "", english: "x") }, me = { (l: String) in TalkTurn(learner: l) }
+        #expect(rules.hint([she("के किन्यौ?"), me("मैले आलु किन्यो")]) == a["slip"]); #expect(rules.hint([she("के किन्यौ?"), me("मैले आलु किनेँ")]).isEmpty); #expect(rules.hint([she("ल।"), me("बुझिनँ")]).isEmpty)
+        #expect(rules.hint([me("बुझिनँ"), she("आलु।"), me("बुझिनँ")]) == a["lost"]); #expect(rules.hint([me("हो"), she("ल।"), me("ठिक छ"), she("ल।"), me("अँ")]) == a["short"]); #expect(rules.hint([she("किन?"), me("काम थियो"), she("कहाँ?"), me("अफिसमा धेरै काम थियो")]) == a["asks"])
+    }
     @Test func englishWordsSoundTheSame() { for x in f.english { #expect(TalkRules.englishKey(x[0]) == x[1], "\(x[0])") } }
     @Test func everydayEnglishIsLetIn() {
         for l in ["म आज बिजी छु।", "टेन्सनले मरेँ।", "विकेन्डमा मुभी हेरौँ।"] { #expect(rules.faults(l, after: []).allSatisfy { $0.weight < 2 }, "\(l)") }
