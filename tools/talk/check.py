@@ -39,24 +39,28 @@ WORD = re.compile(r"[\u0900-\u0963\u0970-\u097f\u200d\u200c'’]+")
 LATER = re.compile("|".join(plain(x) for x in "भोलि पर्सि पछि अर्को अर्कोपटक पुगेर गएर फर्किँदा जाँदा आउँदा बेलुकि".split()))
 
 
-def load(lexicon, least=40, english=()):
+def load(lexicon, least=12, english=()):
     """The words of the app's own list, or of a new count from lexicon.py; there, what's only a known word with an ending is left out. A rarer word counts too when it sounds like an English one (english.py)."""
     if str(lexicon).endswith(".txt"): return {l.split("\t")[0] for l in pathlib.Path(lexicon).read_text(encoding="utf-8").splitlines()}
-    d = json.loads(pathlib.Path(lexicon).read_text(encoding="utf-8")); base = {plain(w) for w, n in d.items() if n >= least or english and n >= 5 and key(w) in english}; ends = [plain(x) for x in TAILS]; must = set(FORMS) | {plain(w) for w in EXTRA}; both = base | must
+    d = json.loads(pathlib.Path(lexicon).read_text(encoding="utf-8")); base = {plain(w) for w, n in d.items() if n >= least or english and n >= 5 and key(w) in english}; ends = [plain(x) for x in TAILS]; must = set(FORMS) | {plain(w) for w in EXTRA} | HOME; both = base | must
     return {w for w in base if len(w) > 1 and not any(w.endswith(t) and len(w) > len(t) + 3 and w[:-len(t)] in both for t in ends)} | must
 
 
 EXTRA = """दालभात तरकारीभात कमिज लट्ठी म र न त छ ल ए ऊ हाहा हाहाहा आहा अँ नि है रे क्या त लु ल ला अनि ए ओहो अरे हस् हस हजुर उता यता भान्सा करेसा छत गुन्द्रुक ढिँडो मस्यौरा आलुतामा सेलरोटी कोठी डोको नाम्लो पिँढी अहिल्यै भरे सबेरै बेलुका एकछिन अलिकति अलिअलि जम्मै कता कताबाट बरु खुब साह्रै कस्तरी यसरी त्यसरी उसरी कहाँको मुला धेरैजसो सधैँ चिसो तातो नुनिलो टर्रो बासी सागपात दाल-भात भनिस्यो नभनेको आँट घुँडा कम्मर पेटमा मुख मुखले लाटा लाटो लाटी मोरो मोरी छोरो छोरी नातिनी नाति बुहारी जुवाइँ ज्वाइँ सासू ससुरा दिदी बहिनी भाइ दाइ काका काकी मामा माइजू फुपू सानिमा ठूलीआमा ठूलोबुवा हजुरबुवा हजुरआमा""".split()
 
 
-TAILS = ("लाई", "ले", "को", "का", "की", "मा", "बाट", "सँग", "हरू", "हरूको", "पनि", "नै", "तिर", "भन्दा", "जस्तो", "सम्म", "मै", "कै", "लाइ")
+HOME = {plain(w) for f in ("bank", "phrases", "exchanges") for l in (pathlib.Path(__file__).resolve().parents[2] / f"design/talk/{f}.txt").read_text(encoding="utf-8").splitlines() if l and l[0] != "#" for w in WORD.findall(l)}     # what we say ourselves is no invented word
+TAILS = ("लाई", "ले", "को", "का", "की", "मा", "बाट", "सँग", "हरू", "हरूको", "पनि", "नै", "तिर", "भन्दा", "जस्तो", "सम्म", "मै", "कै", "लाइ", "जस्तै", "भरि", "भरी", "छेउ", "मुनि", "माथि", "अगाडि", "पछाडि", "पिच्छे", "चाहिँ", "वाला", "वालाले", "सँगै", "मात्र")
 THIRD = "|".join(plain(x) for x in "बुवा आमा दाइ दिदि काका काकि उहा हजुरवुवा हजुरआमा ससुर सासु गुरु डाक्टर मामा माइजु फुपु हरि वहा".split())
+HAPPENS = {plain(w) for w in "छ छैन थियो थिएन भयो भएन आयो आएन आउँछ आउँदैन आएको लाग्यो लागेन लाग्छ लाग्दैन हरायो रहेछ दुख्छ दुख्यो गयो गएन पर्छ पर्दैन पर्‍यो परेन".split()}      # said of oneself too: भोक लाग्यो, चस्मा हरायो
+ELSE = ("हुँदा", "भएको", "बेला")
 SMALL = {plain(w) for w in "म त नि है न अनि तिमी तिम्रो मेरो छ हो के पनि यो त्यो अलि भयो गर ल मलाई तिमीलाई हुन्छ".split()}
 
 
 def known(w, lex):
     w = plain(w)
     if w in lex or tags(w): return True
+    if w.endswith("ै") and any(w[:-1] + e in lex or tags(w[:-1] + e) for e in ("", "ा", "ो", "े", "ि", "ु")): return True      # निद्रै, खबरै, रित्तै: said with weight
     for s in TAILS:
         s = plain(s)
         if w.endswith(s) and len(w) > len(s) + 1 and w[:-len(s)] in lex: return True
@@ -108,19 +112,19 @@ def check(reply, talk, says, lex, en=""):
     # म with someone else's verb at the end
     for s in re.split(r"[।?!]", reply):
         q = [plain(w) for w in WORD.findall(s)]
-        if len(q) > 1 and q[0] in ("म", plain("मैले")) and not re.search(r"[,]", s):
+        if len(q) > 1 and q[0] in ("म", plain("मैले")) and not ("," in s or any(plain(x) in plain(s) for x in ELSE)):
             v = next((x for x in reversed(q) if tags(x) and x not in ("न", "नि")), None); t = tags(v) if v else set()
             if t and not t & {"1", "1p", "x", "imp"} : out.append((3, "म with " + v))
         if says == "2m" and re.search(r"नु न\s*$", s.strip()): out.append((1, "not an order: " + s.strip().split()[-2]))      # जाऊ न, जानुस् न or जानु है, never जानु न
         if len(q) > 1 and LATER.search(" ".join(q)):                                                # भोलि बनाऊ is an order; at home it's बनाउनु है
             v = next((x for x in reversed(WORD.findall(s)) if tags(x) and x not in ("न", "नि", "है")), None)
             if v and "2m" in tags(v) and ("imp" in tags(v) or v[-1] in "ऊउ"): out.append((1, "an order for later: " + v))
-        if len(q) > 1 and q[0] in (plain("तिमी"), plain("तिमीले")):
+        if len(q) > 1 and q[0] in (plain("तिमी"), plain("तिमीले")) and "," not in s:
             v = next((x for x in reversed(q) if tags(x) and x not in ("न", "नि", "त")), None); t = tags(v) if v else set()
             if t and not t & {"2m", "x", "imp"} and v != plain("होला"): out.append((3, "तिमी with " + v))
     for a, b in zip(re.split(r"(?<=[.?!])\s+", en), [x for x in re.split(r"[।?!]", reply) if x.strip()]):
         q = [w for w in WORD.findall(b) if tags(w) and plain(w) not in ("न", "नि", "त")]; t = tags(q[-1]) if q else set()
-        if re.match(r"I('ll|'m|'d|'ve)? ", a) and t and t <= {"3l", "3m", "2m", "2l", "3h", "2h"} and not re.match(r"(छ|छैन|थियो|थिएन)$", q[-1]) and not re.search("|".join(plain(x) for x in ("मलाई", "मेर", "हाम")), plain(b)): out.append((3, "not about me: " + q[-1]))
+        if re.match(r"I('ll|'m|'d|'ve)? ", a) and t and t <= {"3l", "3m", "2m", "2l", "3h", "2h"} and not plain(q[-1]) in HAPPENS and not re.search("|".join(plain(x) for x in ("मलाई", "मेर", "हाम")), plain(b)): out.append((3, "not about me: " + q[-1]))
     small = SMALL; me = set(ps) - small
     for old in mine[-6:]:
         o = {plain(w) for w in WORD.findall(old)} - small

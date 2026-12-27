@@ -36,7 +36,7 @@ import SwiftUI
     }
     static func talk() -> Talking? {
         guard kind != nil else { return nil }
-        let t = Talking(TalkRules.shared.places[0], isNew: kind != "fluent", mind: Written()); var lines = ["म आइपुगेँ", "आज के गर्नुभयो त?"]
+        let t = Talking(TalkRules.shared.places[0], speaks: kind == "fluent" ? .well : .new, mind: Written()); var lines = ["म आइपुगेँ", "आज के गर्नुभयो त?"]
         t.stand = { await rest(0.6); await photo("talk-listening"); guard !lines.isEmpty else { await rest(0.5); times["finished"] = 1; try? Data().write(to: folder.appending(path: "finished")); try? await Task.sleep(for: .seconds(600)); return nil }; return lines.removeFirst() }
         Task { await rest(0.4); await photo("talk-start") }
         return t
@@ -47,7 +47,7 @@ import SwiftUI
         let s = Supplies.shared, a = Date.now; s.fetch(); while s.state != .ready { if case .stopped(let w) = s.state { note("fetching stopped: \(w)"); break }; await rest(1) }
         note("fetched in \(Int(Date.now.timeIntervalSince(a))) s. \(Talker.room)")
         for lines in [["आमा, म आइपुगेँ। आज अफिसमा धेरै बिजी थिएँ", "भोलि म एउटा गितार किन्न जाँदै छु", "तपाईंले आज के गर्नुभयो?", "बुझिनँ", "How do I say \"expensive\"?", "ल म सुत्न गएँ"], ["हिजो मैले के किन्ने भनेको थिएँ, सम्झना छ?", "हो, अलि महँगो पर्‍यो"]] {
-            var left = lines, isOver = false; let t = Talking(TalkRules.shared.places[0], isNew: false, kin: ["mother": Relation(who: "my mother", word: "aama")])
+            var left = lines, isOver = false; let t = Talking(TalkRules.shared.places[0], speaks: .well, kin: ["mother": Relation(who: "my mother", word: "aama")])
             t.stand = { if left.isEmpty { isOver = true; try? await Task.sleep(for: .seconds(3600)); return nil }; return left.removeFirst() }
             let b = Date.now; t.start(); while !isOver, Date.now.timeIntervalSince(b) < 900 { if case .stuck(let w) = t.state { note("stuck: \(w)"); break }; await rest(0.5) }
             note("began with \(t.first ?? "nothing"), over after \(Int(Date.now.timeIntervalSince(b))) s, \(Talker.room)"); t.leave(); while Remembered.work != nil { await rest(0.5) }
@@ -101,7 +101,7 @@ import SwiftUI
             store.family { f in for (l, w) in [("namaste", Happened.alone), ("fine", .alone), ("ate", .helped), ("busy", .meant), ("tasty", .built)] { f.standing.note(l, w, in: "first") }; f.standing.finish("first", isFirst: true); f.standing.note("namaste", .alone, in: "shop"); f.standing.finish("tea"); f.hasVisited = true; f.kin["mother"] = Relation(who: "grandmother", word: "bajai"); f.change { $0.pick("grandmother", in: .people); $0.pick("food and cooking", in: .wants) } }
             go("noticed"); await rest(1.5); await photo("noticed"); go("home"); await rest(1.6); await photo("home")
         }
-        go("ready"); await rest(1.4); await photo("ready"); go("you"); await rest(1.6); await photo("you"); go("understood"); await rest(1.6); await photo("understood"); go("heard"); await rest(1.6); await photo("heard")
+        store.family { $0.kin["mother"] = Relation(who: "my mother", word: "aama") }; go("start"); await rest(1.4); await photo("start"); go("speaks"); await rest(1.4); await photo("speaks"); go("arriving"); await rest(1.4); await photo("arriving"); go("people"); await rest(1.6); await photo("people"); go("you"); await rest(1.6); await photo("you"); go("understood"); await rest(1.6); await photo("understood"); go("heard"); await rest(1.6); await photo("heard")
         // Two free talks that were never held, so that there's something to show.
         let kept = { (b: Bool, t: String) in #"{"byLearner":\#(b),"english":"\#(t)","day":"2026-12-26"}"# }
         let home = #"{"members":{"aama":{"kept":[\#(kept(true, "Bought a guitar, it was a bit expensive.")),\#(kept(false, "The milk boiled over while I was on the phone."))],"days":{},"talks":1}},"family":[],"bonds":{},"calls":{},"owed":[]}"#
@@ -120,7 +120,7 @@ import SwiftUI
     private static var folder: URL { URL(filePath: env["SHOTS"] ?? NSTemporaryDirectory(), directoryHint: .isDirectory) }
     private static func photo(_ s: String) async {
         times[s, default: 0] += 1 // each kind of screen a few times is enough
-        guard env["SHOTS"] != nil, times[s]! < 3, number < Int(env["MOST"] ?? "40")! || ["noticed", "home", "you", "understood", "heard", "questions", "ready", "who", "remembered", "quick"].contains(s) else { return }
+        guard env["SHOTS"] != nil, times[s]! < 3, number < Int(env["MOST"] ?? "40")! || ["noticed", "home", "you", "understood", "heard", "questions", "start", "speaks", "arriving", "people", "who", "remembered", "quick"].contains(s) else { return }
         number += 1; let n = "\(String(format: "%02d", number))-\(s)", f = folder.appending(path: "want-\(n)"); try? mine()?.write(to: folder.appending(path: "mine-\(n).jpg")); try? Data().write(to: f)
         for _ in 0..<600 where FileManager.default.fileExists(atPath: f.path) { await rest(0.1) }
     }

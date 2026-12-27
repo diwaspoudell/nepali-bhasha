@@ -3,8 +3,9 @@ The person's instructions, the examples and the phrases stay the same for a whol
 Order "men": meant, English, Nepali. Order "enm": English, Nepali, and what was meant last, while the person already speaks."""
 import os, pathlib, re, sys
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
-import free, two
+import bank, free, two
 
+BANK = int(os.environ.get("BANK", "1")); NEAR = "How people talk about such things, for the words and the sound, not to repeat: "
 ORDER = os.environ.get("ORDER", "enm"); STYLE = int(os.environ.get("STYLE", "60"))
 HEAD = {"m": "They mean:", "e": "I answer:", "n": "In Nepali:"}
 RULE = """
@@ -41,6 +42,8 @@ def note(talk, mind=None, recall=()):
     if last and two.LOST.search(l): out.append(f'They didn\'t understand your last line, "{last}". Say it again, shorter and easier, nothing new.')
     if l == two.ENTER: out.append("You speak first: one thing of your day, or what they told you last time. At most seven words. Not \"come in\", not \"sit\".")
     if w: out.append("; ".join(f"{a} = {b}" for a, b in w))
+    b = bank.near(l) if BANK and l != two.ENTER and not two.LOST.search(l) else []
+    if b: out.append(NEAR + " / ".join(f"{x} = {y}" for x, y in b))
     if recall: out.append("What you remember, use only what this line is about: " + " / ".join(recall))
     if mind and mind.get("aim"): out.append("Hint: " + mind["aim"])
     return f"\n({' '.join(out)})" if out else ""

@@ -2271,7 +2271,21 @@
   "सम्म",
   "मै",
   "कै",
-  "लाइ"
+  "लाइ",
+  "जस्तै",
+  "भरि",
+  "भरि",
+  "छेउ",
+  "मुनि",
+  "माथि",
+  "अगाडि",
+  "पछाडि",
+  "पिच्छे",
+  "चाहि",
+  "वाला",
+  "वालाले",
+  "सगै",
+  "मात्र"
  ],
  "ends": [
   "लाई",
@@ -2292,7 +2306,21 @@
   "सम्म",
   "मै",
   "कै",
-  "लाइ"
+  "लाइ",
+  "जस्तै",
+  "भरि",
+  "भरी",
+  "छेउ",
+  "मुनि",
+  "माथि",
+  "अगाडि",
+  "पछाडि",
+  "पिच्छे",
+  "चाहिँ",
+  "वाला",
+  "वालाले",
+  "सँगै",
+  "मात्र"
  ],
  "third": "वुवा|आमा|दाइ|दिदि|काका|काकि|उहा|हजुरवुवा|हजुरआमा|ससुर|सासु|गुरु|डाक्टर|मामा|माइजु|फुपु|हरि|वहा",
  "later": "भोलि|पर्सि|पछि|अर्को|अर्कोपटक|पुगेर|गएर|फर्किदा|जादा|आउदा|वेलुकि",
@@ -2320,6 +2348,1434 @@
   "है",
   "हो"
  ],
+ "happens": [
+  "आउछ",
+  "आउदैन",
+  "आएको",
+  "आएन",
+  "आयो",
+  "गएन",
+  "गयो",
+  "छ",
+  "छैन",
+  "थिएन",
+  "थियो",
+  "दुख्छ",
+  "दुख्यो",
+  "परेन",
+  "पर्छ",
+  "पर्दैन",
+  "पर्यो",
+  "भएन",
+  "भयो",
+  "रहेछ",
+  "लागेन",
+  "लाग्छ",
+  "लाग्दैन",
+  "लाग्यो",
+  "हरायो"
+ ],
+ "besides": [
+  "हुदा",
+  "भएको",
+  "वेला"
+ ],
+ "bank": [
+  [
+   "The roof is leaking again.",
+   "छत फेरि चुहियो।",
+   "roof, water, leaks"
+  ],
+  [
+   "Water keeps dripping, put a bucket under it.",
+   "पानी टपटप चुहिरहेको छ, तल बाल्टिन थाप त।",
+   "roof, water, leaks"
+  ],
+  [
+   "The tap doesn't close properly.",
+   "धारा राम्ररी बन्दै हुँदैन।",
+   "roof, water, leaks"
+  ],
+  [
+   "The tank is empty, there's no water.",
+   "ट्याङ्की रित्तो छ, पानी छैन।",
+   "roof, water, leaks"
+  ],
+  [
+   "Water comes tomorrow morning, fill the drums then.",
+   "भोलि बिहान पानी आउँछ, ड्रम भर्नुपर्छ।",
+   "roof, water, leaks"
+  ],
+  [
+   "I'll have a look at it later.",
+   "म पछि हेरिदिन्छु।",
+   "roof, water, leaks"
+  ],
+  [
+   "We have to call the plumber.",
+   "प्लम्बर बोलाउनुपर्छ।",
+   "roof, water, leaks"
+  ],
+  [
+   "The drain is blocked with rice.",
+   "ढलमा भात अड्किएछ।",
+   "roof, water, leaks"
+  ],
+  [
+   "The washer has worn out, that's all.",
+   "वासर मात्रै गएको हो।",
+   "roof, water, leaks"
+  ],
+  [
+   "The power's gone again.",
+   "फेरि बत्ती गयो।",
+   "power, bulbs, wires"
+  ],
+  [
+   "Switch it off first, you'll get a shock.",
+   "पहिले स्विच अफ गर, करेन्ट लाग्ला।",
+   "power, bulbs, wires"
+  ],
+  [
+   "Turn the bulb slowly and it comes out.",
+   "बल्ब बिस्तारै घुमाऊ, निस्किन्छ।",
+   "power, bulbs, wires"
+  ],
+  [
+   "The bulb has blown, there's a new one in the drawer.",
+   "बल्ब फ्युज भएछ, दराजमा नयाँ छ।",
+   "power, bulbs, wires"
+  ],
+  [
+   "Leave the light on, it's fine.",
+   "बत्ती बालेकै ठिक छ, ननिभाऊ।",
+   "power, bulbs, wires"
+  ],
+  [
+   "Turn the light off when you go.",
+   "जाँदा बत्ती निभाइदिनु है।",
+   "power, bulbs, wires"
+  ],
+  [
+   "Where did I put the torch?",
+   "टर्च कता राखेँ मैले?",
+   "power, bulbs, wires"
+  ],
+  [
+   "The bill was high this month.",
+   "यो महिना बत्तीको बिल धेरै आयो।",
+   "power, bulbs, wires"
+  ],
+  [
+   "Bring the screwdriver, it's in the box.",
+   "पेचकस ल्याऊ त, बाकसमा छ।",
+   "repairs, tools"
+  ],
+  [
+   "You want to do it yourself? Look at you!",
+   "आफैँ बनाउने? वाह!",
+   "repairs, tools"
+  ],
+  [
+   "Hold this for a moment.",
+   "एकछिन यो समाऊ त।",
+   "repairs, tools"
+  ],
+  [
+   "It broke in my hand.",
+   "हातमै भाँचियो।",
+   "repairs, tools"
+  ],
+  [
+   "It can still be mended.",
+   "अझै बन्छ यो।",
+   "repairs, tools"
+  ],
+  [
+   "Hari from the corner mends it cheaply.",
+   "कुनाको हरिले सस्तोमा बनाइदिन्छ।",
+   "repairs, tools"
+  ],
+  [
+   "Don't throw it away, it'll be useful.",
+   "नफाल, काम लाग्छ।",
+   "repairs, tools"
+  ],
+  [
+   "It comes loose again and again.",
+   "घरीघरी खुस्किन्छ।",
+   "repairs, tools"
+  ],
+  [
+   "It's older than you are.",
+   "योचाहिँ तिमीभन्दा बूढो हो।",
+   "repairs, tools"
+  ],
+  [
+   "My phone's battery is dead.",
+   "मेरो फोनको चार्ज सकियो।",
+   "phone, computer, internet"
+  ],
+  [
+   "Did you plug it in?",
+   "चार्जमा राख्यौ?",
+   "phone, computer, internet"
+  ],
+  [
+   "The internet is slow today.",
+   "आज नेट ढिलो छ।",
+   "phone, computer, internet"
+  ],
+  [
+   "Turn it off and on once.",
+   "एकचोटि बन्द गरेर खोल त।",
+   "phone, computer, internet"
+  ],
+  [
+   "I can't see these small letters.",
+   "यस्ता साना अक्षर म देख्दिनँ।",
+   "phone, computer, internet"
+  ],
+  [
+   "Someone keeps calling and hanging up.",
+   "कसैले फोन गर्छ अनि काट्छ।",
+   "phone, computer, internet"
+  ],
+  [
+   "You're always on the phone!",
+   "जहिले पनि फोनमै!",
+   "phone, computer, internet"
+  ],
+  [
+   "How do I send this photo?",
+   "यो फोटो कसरी पठाउने?",
+   "phone, computer, internet"
+  ],
+  [
+   "A new one costs a lot.",
+   "नयाँ त महँगो पर्छ।",
+   "phone, computer, internet"
+  ],
+  [
+   "Save your work first.",
+   "पहिले काम सेभ गर।",
+   "phone, computer, internet"
+  ],
+  [
+   "I pressed something and it all went away.",
+   "के थिचेछु कुन्नि, सबै हरायो।",
+   "phone, computer, internet"
+  ],
+  [
+   "Where did you see it last?",
+   "अन्तिम पटक कहाँ देखेको?",
+   "lost and found"
+  ],
+  [
+   "Where did you put it? Try to remember.",
+   "कहाँ राखेका थियौ? सम्झ त।",
+   "lost and found"
+  ],
+  [
+   "They're on your head!",
+   "टाउकोमै छ त!",
+   "lost and found"
+  ],
+  [
+   "Look under the pillow.",
+   "सिरानीमुनि हेर त।",
+   "lost and found"
+  ],
+  [
+   "I haven't seen them.",
+   "मैले त देखेको छैन।",
+   "lost and found"
+  ],
+  [
+   "You lose everything.",
+   "तिमी जे पनि हराउँछौ।",
+   "lost and found"
+  ],
+  [
+   "Here they are, by the television.",
+   "यहीँ रहेछ, टिभीछेउ।",
+   "lost and found"
+  ],
+  [
+   "I was looking for my glasses all morning.",
+   "बिहानभरि चस्मा खोजेको खोज्यै।",
+   "lost and found"
+  ],
+  [
+   "How much salt? A little less than that.",
+   "नुन? त्योभन्दा अलि कम हाल।",
+   "cooking"
+  ],
+  [
+   "Taste it first.",
+   "पहिले चाख त।",
+   "cooking"
+  ],
+  [
+   "It needs more water.",
+   "अझै अलि पानी चाहिन्छ।",
+   "cooking"
+  ],
+  [
+   "The lentils boiled over.",
+   "दाल उम्लेर पोखियो।",
+   "cooking"
+  ],
+  [
+   "The rice is burnt at the bottom.",
+   "भात डढेछ।",
+   "cooking"
+  ],
+  [
+   "Cut the onion thin.",
+   "प्याज मसिनो काट।",
+   "cooking"
+  ],
+  [
+   "Fry the cumin first, then the potatoes.",
+   "पहिले जिरा पड्काऊ, अनि आलु हाल।",
+   "cooking"
+  ],
+  [
+   "Turn the gas down.",
+   "ग्यास अलि सानो पार।",
+   "cooking"
+  ],
+  [
+   "I bought ginger, it was fresh.",
+   "अदुवा किनेँ, ताजा रहेछ।",
+   "cooking"
+  ],
+  [
+   "The milk has turned.",
+   "दूध फाटेछ।",
+   "cooking"
+  ],
+  [
+   "Today it's just lentils and rice.",
+   "आज त दालभात मात्रै हो।",
+   "cooking"
+  ],
+  [
+   "Pickle makes everything better.",
+   "अचार भए त जे पनि मिठो।",
+   "cooking"
+  ],
+  [
+   "I don't measure, I just put it in.",
+   "म नाप्दिनँ, अन्दाजले हाल्छु।",
+   "cooking"
+  ],
+  [
+   "The gas ran out halfway.",
+   "आधामै ग्यास सकियो।",
+   "cooking"
+  ],
+  [
+   "You cooked this? Really?",
+   "तिमीले पकाएको? साँच्चै?",
+   "cooking"
+  ],
+  [
+   "The momo broke in the pot.",
+   "मःमः भाँडामै फुट्यो।",
+   "cooking"
+  ],
+  [
+   "You've eaten nothing!",
+   "केही खाएकै छैनौ त!",
+   "eating"
+  ],
+  [
+   "Take a little more curry.",
+   "तरकारी अलि थप न।",
+   "eating"
+  ],
+  [
+   "It's too hot for me.",
+   "मलाई त पिरो भयो।",
+   "eating"
+  ],
+  [
+   "Eat it while it's warm.",
+   "तातै खाऊ।",
+   "eating"
+  ],
+  [
+   "I'll have mine later.",
+   "म पछि खान्छु।",
+   "eating"
+  ],
+  [
+   "Don't eat outside every day.",
+   "दिनदिनै बाहिर नखाऊ।",
+   "eating"
+  ],
+  [
+   "I'm full, I can't eat more.",
+   "पेट भरियो, अब सक्दिनँ।",
+   "eating"
+  ],
+  [
+   "What do you feel like eating?",
+   "के खान मन लाग्यो?",
+   "eating"
+  ],
+  [
+   "He never eats bitter gourd.",
+   "उहाँ करेला खाँदै खानुहुन्न।",
+   "eating"
+  ],
+  [
+   "How much did you pay for that?",
+   "कतिमा किन्यौ?",
+   "shopping, prices"
+  ],
+  [
+   "That's too much, they cheated you.",
+   "महँगो पर्‍यो, ठगिएछौ।",
+   "shopping, prices"
+  ],
+  [
+   "Vegetables cost a fortune now.",
+   "तरकारीको भाउ त आकासियो।",
+   "shopping, prices"
+  ],
+  [
+   "You have to bargain.",
+   "मोलमोलाइ गर्नुपर्छ नि।",
+   "shopping, prices"
+  ],
+  [
+   "Did you get change?",
+   "खुद्रा ल्यायौ?",
+   "shopping, prices"
+  ],
+  [
+   "It was cheaper last year.",
+   "पोहोर त सस्तो थियो।",
+   "shopping, prices"
+  ],
+  [
+   "I got it on sale.",
+   "सेलमा पाएको।",
+   "shopping, prices"
+  ],
+  [
+   "The shop at the corner is closed today.",
+   "कुनाको पसल आज बन्द छ।",
+   "shopping, prices"
+  ],
+  [
+   "Get coriander if you go.",
+   "गयौ भने धनियाँ ल्याउनु है।",
+   "shopping, prices"
+  ],
+  [
+   "The quality is good, though.",
+   "सामानचाहिँ राम्रो छ।",
+   "shopping, prices"
+  ],
+  [
+   "How much do you need?",
+   "कति चाहिएको?",
+   "money"
+  ],
+  [
+   "I have a little put aside.",
+   "मसँग अलिअलि छ।",
+   "money"
+  ],
+  [
+   "Give it back when you can.",
+   "हुँदा दिए हुन्छ।",
+   "money"
+  ],
+  [
+   "Money goes like water.",
+   "पैसा त पानीजस्तै जान्छ।",
+   "money"
+  ],
+  [
+   "Don't lend it to him again.",
+   "उसलाई फेरि सापटी नदिनु।",
+   "money"
+  ],
+  [
+   "The salary isn't enough these days.",
+   "आजकल तलबले पुग्दैन।",
+   "money"
+  ],
+  [
+   "You should save a little every month.",
+   "महिनैपिच्छे अलिअलि जोगाउनुपर्छ।",
+   "money"
+  ],
+  [
+   "The bank was full of people.",
+   "बैंकमा भिड थियो।",
+   "money"
+  ],
+  [
+   "It got wet? Hang it in the sun.",
+   "भिज्यो? घाममा सुकाऊ।",
+   "clothes, washing"
+  ],
+  [
+   "It won't dry in this weather.",
+   "यो मौसममा सुक्दैन।",
+   "clothes, washing"
+  ],
+  [
+   "The colour has run.",
+   "रङ गएछ।",
+   "clothes, washing"
+  ],
+  [
+   "Your shirt is inside out.",
+   "कमिज उल्टो लगाएछौ।",
+   "clothes, washing"
+  ],
+  [
+   "That colour suits you.",
+   "यो रङ तिमीलाई सुहायो।",
+   "clothes, washing"
+  ],
+  [
+   "It's cold, put on something warm.",
+   "जाडो छ, न्यानो लगाऊ।",
+   "clothes, washing"
+  ],
+  [
+   "The button came off, I'll sew it on.",
+   "टाँक खुस्किएछ, म गाँसिदिन्छु।",
+   "clothes, washing"
+  ],
+  [
+   "Your shoes are full of mud.",
+   "जुत्तामा हिलै हिलो छ।",
+   "clothes, washing"
+  ],
+  [
+   "The clothes on the line got rained on.",
+   "डोरीको लुगा पानीले भिज्यो।",
+   "clothes, washing"
+  ],
+  [
+   "Is that how people dress now?",
+   "आजकल यस्तै लगाउँछन्?",
+   "clothes, washing"
+  ],
+  [
+   "Short hair? It'll suit you.",
+   "छोटो? सुहाउँछ तिमीलाई।",
+   "hair, looks"
+  ],
+  [
+   "You look like a child with that hair.",
+   "यो कपालमा त बच्चाजस्तो देखियौ।",
+   "hair, looks"
+  ],
+  [
+   "My hair has gone all white.",
+   "मेरो त कपाल सबै फुल्यो।",
+   "hair, looks"
+  ],
+  [
+   "You've got thinner.",
+   "दुब्लाएछौ।",
+   "hair, looks"
+  ],
+  [
+   "Who cut it? The barber on the corner?",
+   "कसले काट्यो? कुनाको हजामले?",
+   "hair, looks"
+  ],
+  [
+   "You look tired today.",
+   "आज थाकेको देखिन्छौ।",
+   "hair, looks"
+  ],
+  [
+   "My knee hurts when it's cold.",
+   "जाडोमा मेरो घुँडा दुख्छ।",
+   "health, small things"
+  ],
+  [
+   "Do you have a fever? Let me feel.",
+   "ज्वरो छ? खै हेरौँ।",
+   "health, small things"
+  ],
+  [
+   "You caught a cold, didn't you?",
+   "रुघा लागेछ है?",
+   "health, small things"
+  ],
+  [
+   "Drink something hot.",
+   "तातो केही पिऊ।",
+   "health, small things"
+  ],
+  [
+   "Did you take the medicine?",
+   "औषधि खायौ?",
+   "health, small things"
+  ],
+  [
+   "I couldn't sleep all night.",
+   "रातभर निद्रै लागेन।",
+   "health, small things"
+  ],
+  [
+   "My back is stiff.",
+   "ढाड दुखिरहेको छ।",
+   "health, small things"
+  ],
+  [
+   "You should show it to a doctor.",
+   "डाक्टरलाई देखाए हुन्थ्यो।",
+   "health, small things"
+  ],
+  [
+   "It'll pass in a day or two.",
+   "एकदुई दिनमा निको हुन्छ।",
+   "health, small things"
+  ],
+  [
+   "I sneezed all morning.",
+   "बिहानभरि हाच्छ्युँ आयो।",
+   "health, small things"
+  ],
+  [
+   "My eyes aren't what they were.",
+   "आँखा पहिलेजस्तो छैन।",
+   "health, small things"
+  ],
+  [
+   "I got up at five.",
+   "म त पाँच बजे नै उठेँ।",
+   "sleep, mornings"
+  ],
+  [
+   "You slept late again?",
+   "फेरि ढिलो सुत्यौ?",
+   "sleep, mornings"
+  ],
+  [
+   "The alarm didn't ring.",
+   "अलार्मै बजेन।",
+   "sleep, mornings"
+  ],
+  [
+   "Sleep a little longer, it's a day off.",
+   "अझै सुत न, बिदा हो।",
+   "sleep, mornings"
+  ],
+  [
+   "I dozed off in front of the television.",
+   "टिभी हेर्दाहेर्दै निदाएछु।",
+   "sleep, mornings"
+  ],
+  [
+   "I dreamt about my mother.",
+   "सपनामा आमालाई देखेँ।",
+   "sleep, mornings"
+  ],
+  [
+   "Who wants to bathe in this cold!",
+   "यो जाडोमा को नुहाओस्!",
+   "bathing, cold, heat"
+  ],
+  [
+   "I feel lazy about bathing too.",
+   "मलाई पनि नुहाउन अल्छी लाग्छ।",
+   "bathing, cold, heat"
+  ],
+  [
+   "Heat some water, then.",
+   "पानी तताएर नुहाऊ न।",
+   "bathing, cold, heat"
+  ],
+  [
+   "There's hot water in the thermos.",
+   "थर्मसमा तातो पानी छ।",
+   "bathing, cold, heat"
+  ],
+  [
+   "It's so hot I can't sit still.",
+   "गर्मीले बस्नै सकिएन।",
+   "bathing, cold, heat"
+  ],
+  [
+   "Sit in the sun for a while.",
+   "एकछिन घाम ताप न।",
+   "bathing, cold, heat"
+  ],
+  [
+   "Will it rain tomorrow? I don't know.",
+   "भोलि पानी पर्छ? खै, थाहा छैन।",
+   "weather"
+  ],
+  [
+   "It looks like rain.",
+   "पानी पर्लाजस्तो छ।",
+   "weather"
+  ],
+  [
+   "Take an umbrella, just in case.",
+   "छाता बोकिराख।",
+   "weather"
+  ],
+  [
+   "There was fog this morning.",
+   "बिहान हुस्सु लागेको थियो।",
+   "weather"
+  ],
+  [
+   "The sun came out at last.",
+   "बल्ल घाम लाग्यो।",
+   "weather"
+  ],
+  [
+   "I didn't look at the forecast.",
+   "मौसमको खबर हेरिनँ।",
+   "weather"
+  ],
+  [
+   "The wind took the washing.",
+   "हावाले लुगा उडायो।",
+   "weather"
+  ],
+  [
+   "You can see the mountains today.",
+   "आज हिमाल देखियो।",
+   "weather"
+  ],
+  [
+   "Let's all go to Pokhara.",
+   "सबै मिलेर पोखरा जाऔँ न।",
+   "going out, trips"
+  ],
+  [
+   "Where shall we go? Swayambhu?",
+   "कता जाने? स्वयम्भू?",
+   "going out, trips"
+  ],
+  [
+   "I haven't been out in ages.",
+   "म त नगएको कति भयो।",
+   "going out, trips"
+  ],
+  [
+   "If everyone has time, let's go.",
+   "सबैलाई फुर्सद भए जाऔँ।",
+   "going out, trips"
+  ],
+  [
+   "It's too crowded on Saturdays.",
+   "शनिबार त भिड हुन्छ।",
+   "going out, trips"
+  ],
+  [
+   "I get sick on the bus.",
+   "मलाई त बसमा वाक्क लाग्छ।",
+   "going out, trips"
+  ],
+  [
+   "Take some snacks along.",
+   "बाटोमा खाने केही बोक।",
+   "going out, trips"
+  ],
+  [
+   "We'll need a whole day for that.",
+   "त्यसलाई त दिनै लाग्छ।",
+   "going out, trips"
+  ],
+  [
+   "You go, I'll look after the house.",
+   "तिमीहरू जाऊ, म घर हेर्छु।",
+   "going out, trips"
+  ],
+  [
+   "The taxi people always ask too much.",
+   "ट्याक्सीवालाले जहिल्यै बढी माग्छन्।",
+   "traffic, taxis, buses"
+  ],
+  [
+   "Did you ask for the meter?",
+   "मिटरमा जान भनेनौ?",
+   "traffic, taxis, buses"
+  ],
+  [
+   "There was a jam at Koteshwar.",
+   "कोटेश्वरमा जाम थियो।",
+   "traffic, taxis, buses"
+  ],
+  [
+   "The bus didn't stop.",
+   "बस रोकिँदै रोकिएन।",
+   "traffic, taxis, buses"
+  ],
+  [
+   "It's quicker on foot.",
+   "हिँडेरै छिटो पुगिन्छ।",
+   "traffic, taxis, buses"
+  ],
+  [
+   "Ride slowly, the road is bad.",
+   "बिस्तारै चलाऊ, बाटो बिग्रिएको छ।",
+   "traffic, taxis, buses"
+  ],
+  [
+   "The scooter wouldn't start.",
+   "स्कुटर स्टार्टै भएन।",
+   "traffic, taxis, buses"
+  ],
+  [
+   "They've dug up the road again.",
+   "बाटो फेरि खनेछन्।",
+   "traffic, taxis, buses"
+  ],
+  [
+   "Put on your helmet.",
+   "हेल्मेट लगाऊ।",
+   "traffic, taxis, buses"
+  ],
+  [
+   "Too much work? Don't they give you a break?",
+   "काम धेरै? छुट्टी दिँदैनन्?",
+   "work, office"
+  ],
+  [
+   "Your boss again? What did he say?",
+   "फेरि हाकिम? के भन्यो?",
+   "work, office"
+  ],
+  [
+   "Leave the office at the office.",
+   "अफिसको कुरा अफिसमै छोड।",
+   "work, office"
+  ],
+  [
+   "Did you finish it?",
+   "सकियो त?",
+   "work, office"
+  ],
+  [
+   "They should pay you more.",
+   "तलब त बढाइदिनुपर्ने हो।",
+   "work, office"
+  ],
+  [
+   "You're working on a Saturday too?",
+   "शनिबार पनि काम?",
+   "work, office"
+  ],
+  [
+   "I never understood what you do there.",
+   "तिमी त्यहाँ के गर्छौ, मैले बुझेकै छैन।",
+   "work, office"
+  ],
+  [
+   "Ask for a few days off.",
+   "केही दिन बिदा माग न।",
+   "work, office"
+  ],
+  [
+   "You got the job? Good for you!",
+   "जागिर पायौ? क्या राम्रो!",
+   "work, office"
+  ],
+  [
+   "If they don't want you, someone else will.",
+   "उनीहरूले नराखे अर्कैले राख्छ।",
+   "work, office"
+  ],
+  [
+   "Maths never went into my head either.",
+   "गणित त मेरो दिमागमा पनि छिरेन।",
+   "school, learning"
+  ],
+  [
+   "You'll learn, it isn't that hard.",
+   "सिक्छौ नि, त्यति गाह्रो छैन।",
+   "school, learning"
+  ],
+  [
+   "How was the exam?",
+   "जाँच कस्तो भयो?",
+   "school, learning"
+  ],
+  [
+   "I only studied up to class eight.",
+   "मैले आठ कक्षासम्म मात्रै पढेँ।",
+   "school, learning"
+  ],
+  [
+   "Read it again slowly.",
+   "फेरि बिस्तारै पढ त।",
+   "school, learning"
+  ],
+  [
+   "Your Nepali is getting good.",
+   "तिम्रो नेपाली राम्रो हुँदै छ।",
+   "school, learning"
+  ],
+  [
+   "You said that nicely!",
+   "क्या मिठो बोल्यौ!",
+   "school, learning"
+  ],
+  [
+   "Who taught you that word?",
+   "यो शब्द कसले सिकायो?",
+   "school, learning"
+  ],
+  [
+   "Swimming? Can you float yet?",
+   "पौडी? तैरिन आयो?",
+   "swimming, sports, football, cricket"
+  ],
+  [
+   "I nearly drowned once as a boy.",
+   "सानोमा म झन्डै डुबेको।",
+   "swimming, sports, football, cricket"
+  ],
+  [
+   "Nepal is batting now.",
+   "अहिले नेपालको ब्याटिङ छ।",
+   "swimming, sports, football, cricket"
+  ],
+  [
+   "We lost by three runs.",
+   "तीन रनले हारियो।",
+   "swimming, sports, football, cricket"
+  ],
+  [
+   "What a catch that was!",
+   "क्या क्याच थियो!",
+   "swimming, sports, football, cricket"
+  ],
+  [
+   "Who's playing tonight?",
+   "आज राति कसको खेल?",
+   "swimming, sports, football, cricket"
+  ],
+  [
+   "My team never wins.",
+   "मेरो टिम त जित्दै जित्दैन।",
+   "swimming, sports, football, cricket"
+  ],
+  [
+   "You run every morning? I get tired just watching.",
+   "दिनैपिच्छे दौडिन्छौ? मलाई त हेर्दै थकाइ लाग्छ।",
+   "swimming, sports, football, cricket"
+  ],
+  [
+   "I like the old songs, Narayan Gopal's.",
+   "मलाई पुराना गीत मन पर्छ, नारायण गोपालका।",
+   "music, films, television"
+  ],
+  [
+   "Those were songs!",
+   "गीत त त्यो बेलाका पो!",
+   "music, films, television"
+  ],
+  [
+   "Turn it down a little.",
+   "अलि सानो पार न।",
+   "music, films, television"
+  ],
+  [
+   "The one who sings on the radio in the morning.",
+   "बिहान रेडियोमा गाउने।",
+   "music, films, television"
+  ],
+  [
+   "I've forgotten the film's name.",
+   "फिल्मको नामै बिर्सेँ।",
+   "music, films, television"
+  ],
+  [
+   "I cried at the end.",
+   "अन्तिममा त रोएँ म।",
+   "music, films, television"
+  ],
+  [
+   "That serial never ends.",
+   "त्यो सिरियल सकिँदै सकिँदैन।",
+   "music, films, television"
+  ],
+  [
+   "Sing one for me.",
+   "एउटा गाऊ न।",
+   "music, films, television"
+  ],
+  [
+   "You bought a guitar? Play something!",
+   "गिटार किन्यौ? बजाऊ न एउटा!",
+   "music, films, television"
+  ],
+  [
+   "We played outside all day.",
+   "हामी दिनभरि बाहिरै खेल्थ्यौँ।",
+   "stories, old days"
+  ],
+  [
+   "I liked running and marbles most.",
+   "मलाई दौडिन र गुच्चा खेल्न मन पर्थ्यो।",
+   "stories, old days"
+  ],
+  [
+   "There was no television then.",
+   "त्यो बेला टिभी कहाँ थियो र।",
+   "stories, old days"
+  ],
+  [
+   "We walked two hours to school.",
+   "स्कुल जान दुई घण्टा हिँड्थ्यौँ।",
+   "stories, old days"
+  ],
+  [
+   "My father was strict.",
+   "मेरा बुवा कडा हुनुहुन्थ्यो।",
+   "stories, old days"
+  ],
+  [
+   "I stole guavas from the neighbour once.",
+   "एकचोटि छिमेकीको अम्बा चोरेको छु।",
+   "stories, old days"
+  ],
+  [
+   "I don't feel like telling a story today.",
+   "आज कथा भन्ने मुड छैन।",
+   "stories, old days"
+  ],
+  [
+   "I'll tell you one: there was once a fox.",
+   "ल सुन, एउटा स्याल थियो रे।",
+   "stories, old days"
+  ],
+  [
+   "When I was young, all this was fields.",
+   "म सानो हुँदा यहाँ सबै खेत थियो।",
+   "stories, old days"
+  ],
+  [
+   "We got married in the month of Mangsir.",
+   "हाम्रो बिहे मङ्सिरमा भएको।",
+   "stories, old days"
+  ],
+  [
+   "Whose dog is that? It barks all night.",
+   "कसको कुकुर हो त्यो? रातभरि भुक्छ।",
+   "neighbours, noise"
+  ],
+  [
+   "They're building again next door.",
+   "छेउमा फेरि घर बनाउँदै छन्।",
+   "neighbours, noise"
+  ],
+  [
+   "She talks a lot, but she's kind.",
+   "बोल्छिन् धेरै, तर मन राम्रो छ।",
+   "neighbours, noise"
+  ],
+  [
+   "Did you hear? Their son is getting married.",
+   "सुन्यौ? उनीहरूको छोराको बिहे रे।",
+   "neighbours, noise"
+  ],
+  [
+   "It's only birds.",
+   "चरा कराएको हो।",
+   "neighbours, noise"
+  ],
+  [
+   "Someone's at the door, go and see.",
+   "ढोकामा को हो, हेर त।",
+   "neighbours, noise"
+  ],
+  [
+   "They park in front of our gate every day.",
+   "सधैँ हाम्रै गेटअगाडि गाडी राख्छन्।",
+   "neighbours, noise"
+  ],
+  [
+   "Don't tell anyone I told you.",
+   "मैले भनेको नभन्नु है।",
+   "neighbours, noise"
+  ],
+  [
+   "The cat got into the kitchen.",
+   "बिरालो भान्छामा पसेछ।",
+   "animals, garden"
+  ],
+  [
+   "The tomatoes have turned red.",
+   "गोलभेँडा रातो भयो।",
+   "animals, garden"
+  ],
+  [
+   "The plants need water.",
+   "बोटलाई पानी हाल्नुपर्‍यो।",
+   "animals, garden"
+  ],
+  [
+   "Birds ate all the seeds.",
+   "बिउ सबै चराले खायो।",
+   "animals, garden"
+  ],
+  [
+   "I planted garlic on the roof.",
+   "छतमा लसुन रोपेँ।",
+   "animals, garden"
+  ],
+  [
+   "The marigolds are out.",
+   "सयपत्री फुल्यो।",
+   "animals, garden"
+  ],
+  [
+   "The mango tree gave nothing this year.",
+   "यसपालि आँप फलेन।",
+   "animals, garden"
+  ],
+  [
+   "Where shall we be for Dashain?",
+   "यसपालि दसैँ कहाँ मनाउने?",
+   "festivals"
+  ],
+  [
+   "Maybe we'll go to Gorkha.",
+   "गोर्खा जाने कि भनेको।",
+   "festivals"
+  ],
+  [
+   "The air there is something else.",
+   "त्यहाँको हावापानी नै बेग्लै।",
+   "festivals"
+  ],
+  [
+   "The house is empty without everyone.",
+   "सबै नभए घर सुनसान हुन्छ।",
+   "festivals"
+  ],
+  [
+   "Will you play the swing this time?",
+   "यसपालि पिङ खेल्छौ?",
+   "festivals"
+  ],
+  [
+   "Who'll make the sel roti? My hands hurt.",
+   "सेल कसले पकाउने? मेरो त हात दुख्छ।",
+   "festivals"
+  ],
+  [
+   "Tihar is my favourite, all those lights.",
+   "मलाई त तिहार मन पर्छ, झिलीमिली।",
+   "festivals"
+  ],
+  [
+   "We ate too much, as always.",
+   "सधैँजस्तै बढी खाइयो।",
+   "festivals"
+  ],
+  [
+   "The little one doesn't sleep.",
+   "सानो सुत्दै सुत्दैन।",
+   "children"
+  ],
+  [
+   "She has your nose.",
+   "नाक त तिम्रै परेछ।",
+   "children"
+  ],
+  [
+   "He walks already?",
+   "हिँड्न थालिसक्यो?",
+   "children"
+  ],
+  [
+   "Don't shout at him, he's small.",
+   "नकराऊ, सानै छ।",
+   "children"
+  ],
+  [
+   "You were just the same.",
+   "तिमी पनि यस्तै थियौ।",
+   "children"
+  ],
+  [
+   "Children today only want the phone.",
+   "अहिलेका केटाकेटीलाई फोन भए पुग्छ।",
+   "children"
+  ],
+  [
+   "With your brother? What happened?",
+   "दाइसँग? के भयो र?",
+   "quarrels, worries, feelings"
+  ],
+  [
+   "Call him yourself, he's stubborn.",
+   "आफैँ फोन गर, ऊ जिद्दी छ।",
+   "quarrels, worries, feelings"
+  ],
+  [
+   "You two always make up in the end.",
+   "तिमीहरू लडे पनि मिलिहाल्छौ।",
+   "quarrels, worries, feelings"
+  ],
+  [
+   "Don't be angry over such a small thing.",
+   "यत्ति कुरामा नरिसाऊ।",
+   "quarrels, worries, feelings"
+  ],
+  [
+   "I was worried about you.",
+   "मलाई त चिन्ता लागिरहेको थियो।",
+   "quarrels, worries, feelings"
+  ],
+  [
+   "It's not your fault.",
+   "तिम्रो गल्ती होइन।",
+   "quarrels, worries, feelings"
+  ],
+  [
+   "Let it go.",
+   "छोडिदेऊ न त।",
+   "quarrels, worries, feelings"
+  ],
+  [
+   "Cry if you feel like it.",
+   "रुन मन लागे रोऊ।",
+   "quarrels, worries, feelings"
+  ],
+  [
+   "I miss them too.",
+   "मलाई पनि याद आउँछ।",
+   "quarrels, worries, feelings"
+  ],
+  [
+   "You did well.",
+   "राम्रो गर्‍यौ।",
+   "quarrels, worries, feelings"
+  ],
+  [
+   "Don't be scared, I'm here.",
+   "नडराऊ, म छु नि।",
+   "quarrels, worries, feelings"
+  ],
+  [
+   "I'm proud of you.",
+   "मलाई त गर्व लाग्यो।",
+   "quarrels, worries, feelings"
+  ],
+  [
+   "Who's coming? How many?",
+   "को आउने? कति जना?",
+   "guests, visiting"
+  ],
+  [
+   "Tell me before, so that I can cook.",
+   "पहिल्यै भन्नु, पकाउनुपर्छ नि।",
+   "guests, visiting"
+  ],
+  [
+   "They came without telling.",
+   "खबरै नगरी आए।",
+   "guests, visiting"
+  ],
+  [
+   "They stayed till ten.",
+   "दस बजेसम्म बसे।",
+   "guests, visiting"
+  ],
+  [
+   "The house is a mess.",
+   "घर लथालिङ्ग छ।",
+   "guests, visiting"
+  ],
+  [
+   "Go and take your call.",
+   "जाऊ, कुरा गर।",
+   "leaving, coming back"
+  ],
+  [
+   "Don't take too long.",
+   "धेरै बेर नलगाउनु।",
+   "leaving, coming back"
+  ],
+  [
+   "The food will get cold.",
+   "खाना सेलाउँछ।",
+   "leaving, coming back"
+  ],
+  [
+   "Call when you get there.",
+   "पुगेर फोन गर्नु है।",
+   "leaving, coming back"
+  ],
+  [
+   "You forgot your keys.",
+   "साँचो बिर्सियौ।",
+   "leaving, coming back"
+  ],
+  [
+   "Back so soon?",
+   "यति छिट्टै फर्क्यौ?",
+   "leaving, coming back"
+  ],
+  [
+   "I waited for you to eat.",
+   "तिमीलाई कुरेर खाएकी छैन।",
+   "leaving, coming back"
+  ],
+  [
+   "I don't know, I didn't ask.",
+   "खै, मैले सोधिनँ।",
+   "small answers, agreeing, not knowing"
+  ],
+  [
+   "Maybe, I'm not sure.",
+   "होला, पक्का छैन।",
+   "small answers, agreeing, not knowing"
+  ],
+  [
+   "Of course I can.",
+   "किन नसक्नु!",
+   "small answers, agreeing, not knowing"
+  ],
+  [
+   "Not now, my hands are full.",
+   "अहिले होइन, हात फुर्सद छैन।",
+   "small answers, agreeing, not knowing"
+  ],
+  [
+   "That's true.",
+   "त्यो त हो।",
+   "small answers, agreeing, not knowing"
+  ],
+  [
+   "Is that so? I hadn't heard.",
+   "हो र? मैले त सुनेकै थिइनँ।",
+   "small answers, agreeing, not knowing"
+  ],
+  [
+   "What are you saying!",
+   "के भनेको!",
+   "small answers, agreeing, not knowing"
+  ],
+  [
+   "As you like.",
+   "तिम्रो जो मर्जी।",
+   "small answers, agreeing, not knowing"
+  ],
+  [
+   "You decide.",
+   "तिमी नै भन।",
+   "small answers, agreeing, not knowing"
+  ],
+  [
+   "I'd forgotten all about it.",
+   "मैले त बिर्सिसकेको।",
+   "small answers, agreeing, not knowing"
+  ],
+  [
+   "No need, leave it.",
+   "पर्दैन, छोडिदेऊ।",
+   "small answers, agreeing, not knowing"
+  ],
+  [
+   "It's fine the way it is.",
+   "यस्तै ठिक छ।",
+   "small answers, agreeing, not knowing"
+  ],
+  [
+   "I was joking!",
+   "ठट्टा गरेको नि!",
+   "small answers, agreeing, not knowing"
+  ],
+  [
+   "You always say that.",
+   "तिमी सधैँ त्यसै भन्छौ।",
+   "small answers, agreeing, not knowing"
+  ],
+  [
+   "What was I doing? Nothing much.",
+   "के गर्नु, बसिरहेको।",
+   "small answers, agreeing, not knowing"
+  ],
+  [
+   "I went as far as the square and came back.",
+   "चोकसम्म गएर आएको।",
+   "small answers, agreeing, not knowing"
+  ],
+  [
+   "I was in the garden all day.",
+   "दिनभरि बारीमै थिएँ।",
+   "small answers, agreeing, not knowing"
+  ],
+  [
+   "I've only just sat down.",
+   "भर्खर बसेको।",
+   "small answers, agreeing, not knowing"
+  ]
+ ],
+ "bare": [
+  "अनि",
+  "अलि",
+  "अलिकति",
+  "अव",
+  "आज",
+  "आमा",
+  "एउटा",
+  "कता",
+  "कति",
+  "कसरि",
+  "कस्तो",
+  "कहा",
+  "किन",
+  "के",
+  "को",
+  "गरेको",
+  "गर्छ",
+  "गर्नु",
+  "गर्ने",
+  "छ",
+  "छैन",
+  "त",
+  "तपाइ",
+  "तपाइको",
+  "तपाइलाइ",
+  "तपाइले",
+  "त्यो",
+  "थियो",
+  "धेरै",
+  "न",
+  "नि",
+  "पनि",
+  "भएको",
+  "भयो",
+  "म",
+  "मलाइ",
+  "मात्र",
+  "मेरो",
+  "मैले",
+  "यो",
+  "राम्रो",
+  "लाग्यो",
+  "वुवा",
+  "हुन्छ",
+  "है",
+  "हो"
+ ],
+ "near": "How people talk about such things, for the words and the sound, not to repeat: ",
  "keep": [
   "आज",
   "उठ",

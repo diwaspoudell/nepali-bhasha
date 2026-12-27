@@ -1,6 +1,9 @@
 import Foundation
 
 /// What the family course remembers about one learner. Anything missing from an older save gets its starting value.
+/// What a learner says of their own Nepali, before anyone has heard it.
+public enum Speaks: String, Codable, CaseIterable, Identifiable, Sendable { case new, some, well; public var id: Self { self } }
+
 public struct Family: Codable, Equatable, Sendable {
     public var wish = Wish()
     /// What they call the person on the call: a word's id, their own text, "?" for not sure yet. Absent until asked.
@@ -17,6 +20,8 @@ public struct Family: Codable, Equatable, Sendable {
     public var otherwise: Set<String> = []
     /// They answer silently, by putting the line together.
     public var isQuiet = false
+    /// Their own word on how much Nepali they speak. Absent until asked at the first opening.
+    public var speaks: Speaks?
     public init() {}
     public init(from d: Decoder) throws {
         let c = try d.container(keyedBy: CodingKeys.self)
@@ -24,6 +29,7 @@ public struct Family: Codable, Equatable, Sendable {
         practice = try c.decodeIfPresent(Practice.self, forKey: .practice) ?? Practice()
         standing = try c.decodeIfPresent(Standing.self, forKey: .standing) ?? Standing(); hasVisited = try c.decodeIfPresent(Bool.self, forKey: .hasVisited) ?? false
         kin = try c.decodeIfPresent([String: Relation].self, forKey: .kin) ?? [:]; otherwise = try c.decodeIfPresent(Set<String>.self, forKey: .otherwise) ?? []; isQuiet = try c.decodeIfPresent(Bool.self, forKey: .isQuiet) ?? false
+        speaks = try c.decodeIfPresent(Speaks.self, forKey: .speaks)
     }
     public func word(in c: Course = .shared) -> Callword? { Callword(callword, for: c.relative(wish.lead?.who)) }
 

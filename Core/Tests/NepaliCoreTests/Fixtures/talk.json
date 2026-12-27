@@ -2187,7 +2187,7 @@
   },
   {
    "role": "user",
-   "content": "आमा... म घर\n(Hint: ask about yesterday)"
+   "content": "आमा... म घर\n(How people talk about such things, for the words and the sound, not to repeat: The house is a mess. = घर लथालिङ्ग छ। / The house is empty without everyone. = सबै नभए घर सुनसान हुन्छ। / You go, I'll look after the house. = तिमीहरू जाऊ, म घर हेर्छु। / They're building again next door. = छेउमा फेरि घर बनाउँदै छन्। Hint: ask about yesterday)"
   },
   {
    "role": "assistant",
@@ -2195,7 +2195,7 @@
   },
   {
    "role": "user",
-   "content": "म थाक्यो\n(Hint: ask about yesterday)"
+   "content": "म थाक्यो\n(How people talk about such things, for the words and the sound, not to repeat: He walks already? = हिँड्न थालिसक्यो? / You look tired today. = आज थाकेको देखिन्छौ। / My hair has gone all white. = मेरो त कपाल सबै फुल्यो। Hint: ask about yesterday)"
   },
   {
    "role": "assistant",
@@ -2203,7 +2203,7 @@
   },
   {
    "role": "user",
-   "content": "मलाई पानी... चाहिन्छ\n(Hint: ask about yesterday)"
+   "content": "मलाई पानी... चाहिन्छ\n(How people talk about such things, for the words and the sound, not to repeat: It needs more water. = अझै अलि पानी चाहिन्छ। / How much do you need? = कति चाहिएको? / Taste it first. = पहिले चाख त। / Money goes like water. = पैसा त पानीजस्तै जान्छ। / Will it rain tomorrow? I don't know. = भोलि पानी पर्छ? खै, थाहा छैन। / It looks like rain. = पानी पर्लाजस्तो छ। Hint: ask about yesterday)"
   },
   {
    "role": "assistant",
@@ -2211,7 +2211,7 @@
   },
   {
    "role": "user",
-   "content": "आमा के पकाउँछ?\n(Hint: ask about yesterday)"
+   "content": "आमा के पकाउँछ?\n(How people talk about such things, for the words and the sound, not to repeat: Tell me before, so that I can cook. = पहिल्यै भन्नु, पकाउनुपर्छ नि। / Who'll make the sel roti? My hands hurt. = सेल कसले पकाउने? मेरो त हात दुख्छ। / The food will get cold. = खाना सेलाउँछ। Hint: ask about yesterday)"
   },
   {
    "role": "assistant",
@@ -2273,6 +2273,54 @@
   ]
  ],
  "teach": "Learner: म थाक्यो\nAama: थाकेको जस्तो देखिन्छ। एकछिन बस न। (You look tired. Maybe you should sit for a bit.)\nLearner: मलाई पानी... चाहिन्छ\nAama: ल, तिम्रो लागि पानी। पिऊ। (Here is water for you. Drink some.)\nLearner: आमा के पकाउँछ?\nAama: भात, कालो दाल, गुन्द्रुक बनाएँ। एकदम मिठो छ। (I cooked rice, black dal, and gundruk. It is very good.)",
+ "near": [
+  [
+   "मेरो जुत्ता भिज्यो",
+   [
+    "जुत्तामा हिलै हिलो छ।",
+    "भिज्यो? घाममा सुकाऊ।",
+    "डोरीको लुगा पानीले भिज्यो।",
+    "यो रङ तिमीलाई सुहायो।",
+    "यो मौसममा सुक्दैन।",
+    "रङ गएछ।"
+   ]
+  ],
+  [
+   "छतको धारा चुहिरहेको छ नि",
+   [
+    "धारा राम्ररी बन्दै हुँदैन।",
+    "पानी टपटप चुहिरहेको छ, तल बाल्टिन थाप त।",
+    "छत फेरि चुहियो।",
+    "के गर्नु, बसिरहेको।",
+    "ढाड दुखिरहेको छ।",
+    "मलाई त चिन्ता लागिरहेको थियो।"
+   ]
+  ],
+  [
+   "भोलि कतै घुम्न जाऊँ न",
+   [
+    "भोलि पानी पर्छ? खै, थाहा छैन।",
+    "भोलि बिहान पानी आउँछ, ड्रम भर्नुपर्छ।"
+   ]
+  ],
+  [
+   "मेरो साइकल चोरियो",
+   []
+  ],
+  [
+   "साथीको जन्मदिनमा के दिने होला?",
+   [
+    "एकदुई दिनमा निको हुन्छ।",
+    "होला, पक्का छैन।"
+   ]
+  ],
+  [
+   "ल",
+   [
+    "ल सुन, एउटा स्याल थियो रे।"
+   ]
+  ]
+ ],
  "close": [
   [
    "I watered the roof greens.",
@@ -2553,18 +2601,18 @@
     }
    ],
    "notes": [
-    "",
-    "\n(What you remember, use only what this line is about: You told them (yesterday): x)",
-    "",
-    "",
+    "\n(How people talk about such things, for the words and the sound, not to repeat: The house is a mess. = घर लथालिङ्ग छ। / The house is empty without everyone. = सबै नभए घर सुनसान हुन्छ। / You go, I'll look after the house. = तिमीहरू जाऊ, म घर हेर्छु। / They're building again next door. = छेउमा फेरि घर बनाउँदै छन्।)",
+    "\n(How people talk about such things, for the words and the sound, not to repeat: He walks already? = हिँड्न थालिसक्यो? / You look tired today. = आज थाकेको देखिन्छौ। / My hair has gone all white. = मेरो त कपाल सबै फुल्यो। What you remember, use only what this line is about: You told them (yesterday): x)",
+    "\n(How people talk about such things, for the words and the sound, not to repeat: It needs more water. = अझै अलि पानी चाहिन्छ। / How much do you need? = कति चाहिएको? / Taste it first. = पहिले चाख त। / Money goes like water. = पैसा त पानीजस्तै जान्छ। / Will it rain tomorrow? I don't know. = भोलि पानी पर्छ? खै, थाहा छैन। / It looks like rain. = पानी पर्लाजस्तो छ।)",
+    "\n(How people talk about such things, for the words and the sound, not to repeat: Tell me before, so that I can cook. = पहिल्यै भन्नु, पकाउनुपर्छ नि। / Who'll make the sel roti? My hands hurt. = सेल कसले पकाउने? मेरो त हात दुख्छ। / The food will get cold. = खाना सेलाउँछ।)",
     "\n(गुन्द्रुक = gundruk, dried sour greens)",
-    "",
-    "",
-    "\n(भोलि = tomorrow)",
+    "\n(How people talk about such things, for the words and the sound, not to repeat: Pickle makes everything better. = अचार भए त जे पनि मिठो। / You said that nicely! = क्या मिठो बोल्यौ!)",
+    "\n(How people talk about such things, for the words and the sound, not to repeat: You'll learn, it isn't that hard. = सिक्छौ नि, त्यति गाह्रो छैन। / Tell me before, so that I can cook. = पहिल्यै भन्नु, पकाउनुपर्छ नि। / Who'll make the sel roti? My hands hurt. = सेल कसले पकाउने? मेरो त हात दुख्छ। / Who taught you that word? = यो शब्द कसले सिकायो?)",
+    "\n(भोलि = tomorrow How people talk about such things, for the words and the sound, not to repeat: Will it rain tomorrow? I don't know. = भोलि पानी पर्छ? खै, थाहा छैन। / Water comes tomorrow morning, fill the drums then. = भोलि बिहान पानी आउँछ, ड्रम भर्नुपर्छ। / Money goes like water. = पैसा त पानीजस्तै जान्छ। / I'll have a look at it later. = म पछि हेरिदिन्छु। / It looks like rain. = पानी पर्लाजस्तो छ। / Take an umbrella, just in case. = छाता बोकिराख।)",
     "\n(मासु = meat; तरकारी = vegetables, curry)",
-    "\n(तरकारी = vegetables, curry)",
+    "\n(तरकारी = vegetables, curry How people talk about such things, for the words and the sound, not to repeat: Take a little more curry. = तरकारी अलि थप न। / Vegetables cost a fortune now. = तरकारीको भाउ त आकासियो। / I'll have mine later. = म पछि खान्छु। / Money goes like water. = पैसा त पानीजस्तै जान्छ। / You've eaten nothing! = केही खाएकै छैनौ त! / It's too hot for me. = मलाई त पिरो भयो।)",
     "\n(They didn't understand your last line, \"No, I don't go to the market often.\". Say it again, shorter and easier, nothing new.)",
-    ""
+    "\n(How people talk about such things, for the words and the sound, not to repeat: The little one doesn't sleep. = सानो सुत्दै सुत्दैन। / You slept late again? = फेरि ढिलो सुत्यौ? / Sleep a little longer, it's a day off. = अझै सुत न, बिदा हो।)"
    ]
   },
   {
@@ -2784,17 +2832,17 @@
    ],
    "notes": [
     "\n(भोक = hunger)",
-    "\n(बाटो = road, way; दुई = two; घण्टा = hour, hours What you remember, use only what this line is about: You told them (yesterday): x)",
-    "",
-    "\n(गोलभेँडा = tomato)",
-    "\n(अचार = pickle; भोलि = tomorrow)",
-    "",
-    "\n(छोरा = son)",
-    "\n(बिहे = wedding, marriage; कुरा = thing, matter, talk)",
-    "\n(बिहे = wedding, marriage; वर्ष = year, years)",
-    "\n(डर = fear)",
-    "\n(बिहे = wedding, marriage)",
-    "\n(हात = hand, arm)"
+    "\n(बाटो = road, way; दुई = two; घण्टा = hour, hours How people talk about such things, for the words and the sound, not to repeat: We walked two hours to school. = स्कुल जान दुई घण्टा हिँड्थ्यौँ। / It'll pass in a day or two. = एकदुई दिनमा निको हुन्छ। / They've dug up the road again. = बाटो फेरि खनेछन्। / Ride slowly, the road is bad. = बिस्तारै चलाऊ, बाटो बिग्रिएको छ। / It's fine the way it is. = यस्तै ठिक छ। / Take some snacks along. = बाटोमा खाने केही बोक। What you remember, use only what this line is about: You told them (yesterday): x)",
+    "\n(How people talk about such things, for the words and the sound, not to repeat: I was in the garden all day. = दिनभरि बारीमै थिएँ। / We played outside all day. = हामी दिनभरि बाहिरै खेल्थ्यौँ। / You have to bargain. = मोलमोलाइ गर्नुपर्छ नि।)",
+    "\n(गोलभेँडा = tomato How people talk about such things, for the words and the sound, not to repeat: The tomatoes have turned red. = गोलभेँडा रातो भयो। / I planted garlic on the roof. = छतमा लसुन रोपेँ। / The mango tree gave nothing this year. = यसपालि आँप फलेन। / The cat got into the kitchen. = बिरालो भान्छामा पसेछ। / The plants need water. = बोटलाई पानी हाल्नुपर्‍यो। / Birds ate all the seeds. = बिउ सबै चराले खायो।)",
+    "\n(अचार = pickle; भोलि = tomorrow How people talk about such things, for the words and the sound, not to repeat: Pickle makes everything better. = अचार भए त जे पनि मिठो। / Will it rain tomorrow? I don't know. = भोलि पानी पर्छ? खै, थाहा छैन। / Water comes tomorrow morning, fill the drums then. = भोलि बिहान पानी आउँछ, ड्रम भर्नुपर्छ। / How much salt? A little less than that. = नुन? त्योभन्दा अलि कम हाल। / Turn the gas down. = ग्यास अलि सानो पार।)",
+    "\n(How people talk about such things, for the words and the sound, not to repeat: My father was strict. = मेरा बुवा कडा हुनुहुन्थ्यो। / He never eats bitter gourd. = उहाँ करेला खाँदै खानुहुन्न। / When I was young, all this was fields. = म सानो हुँदा यहाँ सबै खेत थियो।)",
+    "\n(छोरा = son How people talk about such things, for the words and the sound, not to repeat: Did you hear? Their son is getting married. = सुन्यौ? उनीहरूको छोराको बिहे रे। / Don't tell anyone I told you. = मैले भनेको नभन्नु है। / It's only birds. = चरा कराएको हो। / They're building again next door. = छेउमा फेरि घर बनाउँदै छन्। / Whose dog is that? It barks all night. = कसको कुकुर हो त्यो? रातभरि भुक्छ।)",
+    "\n(बिहे = wedding, marriage; कुरा = thing, matter, talk How people talk about such things, for the words and the sound, not to repeat: Go and take your call. = जाऊ, कुरा गर। / Did you hear? Their son is getting married. = सुन्यौ? उनीहरूको छोराको बिहे रे। / Leave the office at the office. = अफिसको कुरा अफिसमै छोड। / Don't be angry over such a small thing. = यत्ति कुरामा नरिसाऊ। / Whose dog is that? It barks all night. = कसको कुकुर हो त्यो? रातभरि भुक्छ। / She talks a lot, but she's kind. = बोल्छिन् धेरै, तर मन राम्रो छ।)",
+    "\n(बिहे = wedding, marriage; वर्ष = year, years How people talk about such things, for the words and the sound, not to repeat: We got married in the month of Mangsir. = हाम्रो बिहे मङ्सिरमा भएको।)",
+    "\n(डर = fear How people talk about such things, for the words and the sound, not to repeat: I couldn't sleep all night. = रातभर निद्रै लागेन। / You caught a cold, didn't you? = रुघा लागेछ है?)",
+    "\n(बिहे = wedding, marriage How people talk about such things, for the words and the sound, not to repeat: I was in the garden all day. = दिनभरि बारीमै थिएँ। / What was I doing? Nothing much. = के गर्नु, बसिरहेको।)",
+    "\n(हात = hand, arm How people talk about such things, for the words and the sound, not to repeat: It broke in my hand. = हातमै भाँचियो। / Not now, my hands are full. = अहिले होइन, हात फुर्सद छैन। / Who'll make the sel roti? My hands hurt. = सेल कसले पकाउने? मेरो त हात दुख्छ।)"
    ]
   },
   {
@@ -3014,17 +3062,17 @@
    ],
    "notes": [
     "\n(चिया = tea)",
-    "\n(बाटो = road, way; हिलो = mud What you remember, use only what this line is about: You told them (yesterday): x)",
-    "\n(वर्ष = year, years)",
-    "\n(डर = fear; गणित = maths)",
-    "",
-    "\n(कुकुर = dog; साथी = friend)",
-    "",
-    "\n(कुकुर = dog)",
-    "",
-    "\n(ब्याट्री = battery)",
-    "\n(कुरा = thing, matter, talk; अघि = a moment ago)",
-    "\n(चस्मा = glasses)"
+    "\n(बाटो = road, way; हिलो = mud How people talk about such things, for the words and the sound, not to repeat: Your shoes are full of mud. = जुत्तामा हिलै हिलो छ। / They've dug up the road again. = बाटो फेरि खनेछन्। / Ride slowly, the road is bad. = बिस्तारै चलाऊ, बाटो बिग्रिएको छ। / The clothes on the line got rained on. = डोरीको लुगा पानीले भिज्यो। / It's fine the way it is. = यस्तै ठिक छ। / Your shirt is inside out. = कमिज उल्टो लगाएछौ। What you remember, use only what this line is about: You told them (yesterday): x)",
+    "\n(वर्ष = year, years How people talk about such things, for the words and the sound, not to repeat: It was cheaper last year. = पोहोर त सस्तो थियो। / The mango tree gave nothing this year. = यसपालि आँप फलेन। / Get coriander if you go. = गयौ भने धनियाँ ल्याउनु है।)",
+    "\n(डर = fear; गणित = maths How people talk about such things, for the words and the sound, not to repeat: Maths never went into my head either. = गणित त मेरो दिमागमा पनि छिरेन।)",
+    "\n(How people talk about such things, for the words and the sound, not to repeat: Nepal is batting now. = अहिले नेपालको ब्याटिङ छ। / Your Nepali is getting good. = तिम्रो नेपाली राम्रो हुँदै छ। / My team never wins. = मेरो टिम त जित्दै जित्दैन।)",
+    "\n(कुकुर = dog; साथी = friend How people talk about such things, for the words and the sound, not to repeat: Whose dog is that? It barks all night. = कसको कुकुर हो त्यो? रातभरि भुक्छ। / Don't tell anyone I told you. = मैले भनेको नभन्नु है।)",
+    "\n(How people talk about such things, for the words and the sound, not to repeat: Turn the bulb slowly and it comes out. = बल्ब बिस्तारै घुमाऊ, निस्किन्छ।)",
+    "\n(कुकुर = dog How people talk about such things, for the words and the sound, not to repeat: Whose dog is that? It barks all night. = कसको कुकुर हो त्यो? रातभरि भुक्छ। / Sing one for me. = एउटा गाऊ न। / They're building again next door. = छेउमा फेरि घर बनाउँदै छन्। / Someone's at the door, go and see. = ढोकामा को हो, हेर त। / They park in front of our gate every day. = सधैँ हाम्रै गेटअगाडि गाडी राख्छन्। / The one who sings on the radio in the morning. = बिहान रेडियोमा गाउने।)",
+    "\n(How people talk about such things, for the words and the sound, not to repeat: My phone's battery is dead. = मेरो फोनको चार्ज सकियो। / Did you plug it in? = चार्जमा राख्यौ? / You're always on the phone! = जहिले पनि फोनमै!)",
+    "\n(ब्याट्री = battery How people talk about such things, for the words and the sound, not to repeat: My phone's battery is dead. = मेरो फोनको चार्ज सकियो। / Maybe, I'm not sure. = होला, पक्का छैन। / A new one costs a lot. = नयाँ त महँगो पर्छ। / Someone keeps calling and hanging up. = कसैले फोन गर्छ अनि काट्छ।)",
+    "\n(कुरा = thing, matter, talk; अघि = a moment ago How people talk about such things, for the words and the sound, not to repeat: Don't be angry over such a small thing. = यत्ति कुरामा नरिसाऊ। / Go and take your call. = जाऊ, कुरा गर। / Who's coming? How many? = को आउने? कति जना?)",
+    "\n(चस्मा = glasses How people talk about such things, for the words and the sound, not to repeat: I was looking for my glasses all morning. = बिहानभरि चस्मा खोजेको खोज्यै। / I'll have a look at it later. = म पछि हेरिदिन्छु। / The button came off, I'll sew it on. = टाँक खुस्किएछ, म गाँसिदिन्छु। / Where did you see it last? = अन्तिम पटक कहाँ देखेको? / Where did you put it? Try to remember. = कहाँ राखेका थियौ? सम्झ त। / They're on your head! = टाउकोमै छ त!)"
    ]
   },
   {
@@ -3242,18 +3290,18 @@
     }
    ],
    "notes": [
-    "",
-    "\n(What you remember, use only what this line is about: You told them (yesterday): x)",
-    "",
-    "",
+    "\n(How people talk about such things, for the words and the sound, not to repeat: The house is a mess. = घर लथालिङ्ग छ। / The house is empty without everyone. = सबै नभए घर सुनसान हुन्छ। / You go, I'll look after the house. = तिमीहरू जाऊ, म घर हेर्छु। / They're building again next door. = छेउमा फेरि घर बनाउँदै छन्।)",
+    "\n(How people talk about such things, for the words and the sound, not to repeat: He walks already? = हिँड्न थालिसक्यो? / You look tired today. = आज थाकेको देखिन्छौ। / My hair has gone all white. = मेरो त कपाल सबै फुल्यो। What you remember, use only what this line is about: You told them (yesterday): x)",
+    "\n(How people talk about such things, for the words and the sound, not to repeat: It needs more water. = अझै अलि पानी चाहिन्छ। / How much do you need? = कति चाहिएको? / Taste it first. = पहिले चाख त। / Money goes like water. = पैसा त पानीजस्तै जान्छ। / Will it rain tomorrow? I don't know. = भोलि पानी पर्छ? खै, थाहा छैन। / It looks like rain. = पानी पर्लाजस्तो छ।)",
+    "\n(How people talk about such things, for the words and the sound, not to repeat: Tell me before, so that I can cook. = पहिल्यै भन्नु, पकाउनुपर्छ नि। / Who'll make the sel roti? My hands hurt. = सेल कसले पकाउने? मेरो त हात दुख्छ। / The food will get cold. = खाना सेलाउँछ।)",
     "\n(गुन्द्रुक = gundruk, dried sour greens)",
-    "",
-    "",
-    "\n(भोलि = tomorrow)",
+    "\n(How people talk about such things, for the words and the sound, not to repeat: Pickle makes everything better. = अचार भए त जे पनि मिठो। / You said that nicely! = क्या मिठो बोल्यौ!)",
+    "\n(How people talk about such things, for the words and the sound, not to repeat: You'll learn, it isn't that hard. = सिक्छौ नि, त्यति गाह्रो छैन। / Tell me before, so that I can cook. = पहिल्यै भन्नु, पकाउनुपर्छ नि। / Who'll make the sel roti? My hands hurt. = सेल कसले पकाउने? मेरो त हात दुख्छ। / Who taught you that word? = यो शब्द कसले सिकायो?)",
+    "\n(भोलि = tomorrow How people talk about such things, for the words and the sound, not to repeat: Will it rain tomorrow? I don't know. = भोलि पानी पर्छ? खै, थाहा छैन। / Water comes tomorrow morning, fill the drums then. = भोलि बिहान पानी आउँछ, ड्रम भर्नुपर्छ। / Money goes like water. = पैसा त पानीजस्तै जान्छ। / I'll have a look at it later. = म पछि हेरिदिन्छु। / It looks like rain. = पानी पर्लाजस्तो छ। / Take an umbrella, just in case. = छाता बोकिराख।)",
     "\n(मासु = meat; तरकारी = vegetables, curry)",
-    "\n(तरकारी = vegetables, curry)",
+    "\n(तरकारी = vegetables, curry How people talk about such things, for the words and the sound, not to repeat: Take a little more curry. = तरकारी अलि थप न। / Vegetables cost a fortune now. = तरकारीको भाउ त आकासियो। / I'll have mine later. = म पछि खान्छु। / Money goes like water. = पैसा त पानीजस्तै जान्छ। / You've eaten nothing! = केही खाएकै छैनौ त! / It's too hot for me. = मलाई त पिरो भयो।)",
     "\n(They didn't understand your last line, \"I go to the roof to grow them.\". Say it again, shorter and easier, nothing new.)",
-    ""
+    "\n(How people talk about such things, for the words and the sound, not to repeat: The little one doesn't sleep. = सानो सुत्दै सुत्दैन। / You slept late again? = फेरि ढिलो सुत्यौ? / Sleep a little longer, it's a day off. = अझै सुत न, बिदा हो।)"
    ]
   },
   {
@@ -3477,17 +3525,17 @@
    ],
    "notes": [
     "\n(भोक = hunger)",
-    "\n(बाटो = road, way; दुई = two; घण्टा = hour, hours What you remember, use only what this line is about: You told them (yesterday): x)",
-    "",
-    "\n(गोलभेँडा = tomato)",
-    "\n(अचार = pickle; भोलि = tomorrow)",
-    "",
-    "\n(छोरा = son)",
-    "\n(बिहे = wedding, marriage; कुरा = thing, matter, talk)",
-    "\n(बिहे = wedding, marriage; वर्ष = year, years)",
-    "\n(डर = fear)",
-    "\n(बिहे = wedding, marriage)",
-    "\n(हात = hand, arm)"
+    "\n(बाटो = road, way; दुई = two; घण्टा = hour, hours How people talk about such things, for the words and the sound, not to repeat: We walked two hours to school. = स्कुल जान दुई घण्टा हिँड्थ्यौँ। / It'll pass in a day or two. = एकदुई दिनमा निको हुन्छ। / They've dug up the road again. = बाटो फेरि खनेछन्। / Ride slowly, the road is bad. = बिस्तारै चलाऊ, बाटो बिग्रिएको छ। / It's fine the way it is. = यस्तै ठिक छ। / Take some snacks along. = बाटोमा खाने केही बोक। What you remember, use only what this line is about: You told them (yesterday): x)",
+    "\n(How people talk about such things, for the words and the sound, not to repeat: I was in the garden all day. = दिनभरि बारीमै थिएँ। / We played outside all day. = हामी दिनभरि बाहिरै खेल्थ्यौँ। / You have to bargain. = मोलमोलाइ गर्नुपर्छ नि।)",
+    "\n(गोलभेँडा = tomato How people talk about such things, for the words and the sound, not to repeat: The tomatoes have turned red. = गोलभेँडा रातो भयो। / I planted garlic on the roof. = छतमा लसुन रोपेँ। / The mango tree gave nothing this year. = यसपालि आँप फलेन। / The cat got into the kitchen. = बिरालो भान्छामा पसेछ। / The plants need water. = बोटलाई पानी हाल्नुपर्‍यो। / Birds ate all the seeds. = बिउ सबै चराले खायो।)",
+    "\n(अचार = pickle; भोलि = tomorrow How people talk about such things, for the words and the sound, not to repeat: Pickle makes everything better. = अचार भए त जे पनि मिठो। / Will it rain tomorrow? I don't know. = भोलि पानी पर्छ? खै, थाहा छैन। / Water comes tomorrow morning, fill the drums then. = भोलि बिहान पानी आउँछ, ड्रम भर्नुपर्छ। / How much salt? A little less than that. = नुन? त्योभन्दा अलि कम हाल। / Turn the gas down. = ग्यास अलि सानो पार।)",
+    "\n(How people talk about such things, for the words and the sound, not to repeat: My father was strict. = मेरा बुवा कडा हुनुहुन्थ्यो। / He never eats bitter gourd. = उहाँ करेला खाँदै खानुहुन्न। / When I was young, all this was fields. = म सानो हुँदा यहाँ सबै खेत थियो।)",
+    "\n(छोरा = son How people talk about such things, for the words and the sound, not to repeat: Did you hear? Their son is getting married. = सुन्यौ? उनीहरूको छोराको बिहे रे। / Don't tell anyone I told you. = मैले भनेको नभन्नु है। / It's only birds. = चरा कराएको हो। / They're building again next door. = छेउमा फेरि घर बनाउँदै छन्। / Whose dog is that? It barks all night. = कसको कुकुर हो त्यो? रातभरि भुक्छ।)",
+    "\n(बिहे = wedding, marriage; कुरा = thing, matter, talk How people talk about such things, for the words and the sound, not to repeat: Go and take your call. = जाऊ, कुरा गर। / Did you hear? Their son is getting married. = सुन्यौ? उनीहरूको छोराको बिहे रे। / Leave the office at the office. = अफिसको कुरा अफिसमै छोड। / Don't be angry over such a small thing. = यत्ति कुरामा नरिसाऊ। / Whose dog is that? It barks all night. = कसको कुकुर हो त्यो? रातभरि भुक्छ। / She talks a lot, but she's kind. = बोल्छिन् धेरै, तर मन राम्रो छ।)",
+    "\n(बिहे = wedding, marriage; वर्ष = year, years How people talk about such things, for the words and the sound, not to repeat: We got married in the month of Mangsir. = हाम्रो बिहे मङ्सिरमा भएको।)",
+    "\n(डर = fear How people talk about such things, for the words and the sound, not to repeat: I couldn't sleep all night. = रातभर निद्रै लागेन। / You caught a cold, didn't you? = रुघा लागेछ है?)",
+    "\n(बिहे = wedding, marriage How people talk about such things, for the words and the sound, not to repeat: I was in the garden all day. = दिनभरि बारीमै थिएँ। / What was I doing? Nothing much. = के गर्नु, बसिरहेको।)",
+    "\n(हात = hand, arm How people talk about such things, for the words and the sound, not to repeat: It broke in my hand. = हातमै भाँचियो। / Not now, my hands are full. = अहिले होइन, हात फुर्सद छैन। / Who'll make the sel roti? My hands hurt. = सेल कसले पकाउने? मेरो त हात दुख्छ।)"
    ]
   },
   {
@@ -3705,17 +3753,17 @@
    ],
    "notes": [
     "\n(भोक = hunger)",
-    "\n(बाटो = road, way; दुई = two; घण्टा = hour, hours What you remember, use only what this line is about: You told them (yesterday): x)",
-    "",
-    "\n(गोलभेँडा = tomato)",
-    "\n(अचार = pickle; भोलि = tomorrow)",
-    "",
-    "\n(छोरा = son)",
-    "\n(बिहे = wedding, marriage; कुरा = thing, matter, talk)",
-    "\n(बिहे = wedding, marriage; वर्ष = year, years)",
-    "\n(डर = fear)",
-    "\n(बिहे = wedding, marriage)",
-    "\n(हात = hand, arm)"
+    "\n(बाटो = road, way; दुई = two; घण्टा = hour, hours How people talk about such things, for the words and the sound, not to repeat: We walked two hours to school. = स्कुल जान दुई घण्टा हिँड्थ्यौँ। / It'll pass in a day or two. = एकदुई दिनमा निको हुन्छ। / They've dug up the road again. = बाटो फेरि खनेछन्। / Ride slowly, the road is bad. = बिस्तारै चलाऊ, बाटो बिग्रिएको छ। / It's fine the way it is. = यस्तै ठिक छ। / Take some snacks along. = बाटोमा खाने केही बोक। What you remember, use only what this line is about: You told them (yesterday): x)",
+    "\n(How people talk about such things, for the words and the sound, not to repeat: I was in the garden all day. = दिनभरि बारीमै थिएँ। / We played outside all day. = हामी दिनभरि बाहिरै खेल्थ्यौँ। / You have to bargain. = मोलमोलाइ गर्नुपर्छ नि।)",
+    "\n(गोलभेँडा = tomato How people talk about such things, for the words and the sound, not to repeat: The tomatoes have turned red. = गोलभेँडा रातो भयो। / I planted garlic on the roof. = छतमा लसुन रोपेँ। / The mango tree gave nothing this year. = यसपालि आँप फलेन। / The cat got into the kitchen. = बिरालो भान्छामा पसेछ। / The plants need water. = बोटलाई पानी हाल्नुपर्‍यो। / Birds ate all the seeds. = बिउ सबै चराले खायो।)",
+    "\n(अचार = pickle; भोलि = tomorrow How people talk about such things, for the words and the sound, not to repeat: Pickle makes everything better. = अचार भए त जे पनि मिठो। / Will it rain tomorrow? I don't know. = भोलि पानी पर्छ? खै, थाहा छैन। / Water comes tomorrow morning, fill the drums then. = भोलि बिहान पानी आउँछ, ड्रम भर्नुपर्छ। / How much salt? A little less than that. = नुन? त्योभन्दा अलि कम हाल। / Turn the gas down. = ग्यास अलि सानो पार।)",
+    "\n(How people talk about such things, for the words and the sound, not to repeat: My father was strict. = मेरा बुवा कडा हुनुहुन्थ्यो। / He never eats bitter gourd. = उहाँ करेला खाँदै खानुहुन्न। / When I was young, all this was fields. = म सानो हुँदा यहाँ सबै खेत थियो।)",
+    "\n(छोरा = son How people talk about such things, for the words and the sound, not to repeat: Did you hear? Their son is getting married. = सुन्यौ? उनीहरूको छोराको बिहे रे। / Don't tell anyone I told you. = मैले भनेको नभन्नु है। / It's only birds. = चरा कराएको हो। / They're building again next door. = छेउमा फेरि घर बनाउँदै छन्। / Whose dog is that? It barks all night. = कसको कुकुर हो त्यो? रातभरि भुक्छ।)",
+    "\n(बिहे = wedding, marriage; कुरा = thing, matter, talk How people talk about such things, for the words and the sound, not to repeat: Go and take your call. = जाऊ, कुरा गर। / Did you hear? Their son is getting married. = सुन्यौ? उनीहरूको छोराको बिहे रे। / Leave the office at the office. = अफिसको कुरा अफिसमै छोड। / Don't be angry over such a small thing. = यत्ति कुरामा नरिसाऊ। / Whose dog is that? It barks all night. = कसको कुकुर हो त्यो? रातभरि भुक्छ। / She talks a lot, but she's kind. = बोल्छिन् धेरै, तर मन राम्रो छ।)",
+    "\n(बिहे = wedding, marriage; वर्ष = year, years How people talk about such things, for the words and the sound, not to repeat: We got married in the month of Mangsir. = हाम्रो बिहे मङ्सिरमा भएको।)",
+    "\n(डर = fear How people talk about such things, for the words and the sound, not to repeat: I couldn't sleep all night. = रातभर निद्रै लागेन। / You caught a cold, didn't you? = रुघा लागेछ है?)",
+    "\n(बिहे = wedding, marriage How people talk about such things, for the words and the sound, not to repeat: I was in the garden all day. = दिनभरि बारीमै थिएँ। / What was I doing? Nothing much. = के गर्नु, बसिरहेको।)",
+    "\n(हात = hand, arm How people talk about such things, for the words and the sound, not to repeat: It broke in my hand. = हातमै भाँचियो। / Not now, my hands are full. = अहिले होइन, हात फुर्सद छैन। / Who'll make the sel roti? My hands hurt. = सेल कसले पकाउने? मेरो त हात दुख्छ।)"
    ]
   },
   {
@@ -3933,17 +3981,17 @@
    ],
    "notes": [
     "\n(चिया = tea)",
-    "\n(बाटो = road, way; हिलो = mud What you remember, use only what this line is about: You told them (yesterday): x)",
-    "\n(वर्ष = year, years)",
-    "\n(डर = fear; गणित = maths)",
-    "",
-    "\n(कुकुर = dog; साथी = friend)",
-    "",
-    "\n(कुकुर = dog)",
-    "",
-    "\n(ब्याट्री = battery)",
-    "\n(कुरा = thing, matter, talk; अघि = a moment ago)",
-    "\n(चस्मा = glasses)"
+    "\n(बाटो = road, way; हिलो = mud How people talk about such things, for the words and the sound, not to repeat: Your shoes are full of mud. = जुत्तामा हिलै हिलो छ। / They've dug up the road again. = बाटो फेरि खनेछन्। / Ride slowly, the road is bad. = बिस्तारै चलाऊ, बाटो बिग्रिएको छ। / The clothes on the line got rained on. = डोरीको लुगा पानीले भिज्यो। / It's fine the way it is. = यस्तै ठिक छ। / Your shirt is inside out. = कमिज उल्टो लगाएछौ। What you remember, use only what this line is about: You told them (yesterday): x)",
+    "\n(वर्ष = year, years How people talk about such things, for the words and the sound, not to repeat: It was cheaper last year. = पोहोर त सस्तो थियो। / The mango tree gave nothing this year. = यसपालि आँप फलेन। / Get coriander if you go. = गयौ भने धनियाँ ल्याउनु है।)",
+    "\n(डर = fear; गणित = maths How people talk about such things, for the words and the sound, not to repeat: Maths never went into my head either. = गणित त मेरो दिमागमा पनि छिरेन।)",
+    "\n(How people talk about such things, for the words and the sound, not to repeat: Nepal is batting now. = अहिले नेपालको ब्याटिङ छ। / Your Nepali is getting good. = तिम्रो नेपाली राम्रो हुँदै छ। / My team never wins. = मेरो टिम त जित्दै जित्दैन।)",
+    "\n(कुकुर = dog; साथी = friend How people talk about such things, for the words and the sound, not to repeat: Whose dog is that? It barks all night. = कसको कुकुर हो त्यो? रातभरि भुक्छ। / Don't tell anyone I told you. = मैले भनेको नभन्नु है।)",
+    "\n(How people talk about such things, for the words and the sound, not to repeat: Turn the bulb slowly and it comes out. = बल्ब बिस्तारै घुमाऊ, निस्किन्छ।)",
+    "\n(कुकुर = dog How people talk about such things, for the words and the sound, not to repeat: Whose dog is that? It barks all night. = कसको कुकुर हो त्यो? रातभरि भुक्छ। / Sing one for me. = एउटा गाऊ न। / They're building again next door. = छेउमा फेरि घर बनाउँदै छन्। / Someone's at the door, go and see. = ढोकामा को हो, हेर त। / They park in front of our gate every day. = सधैँ हाम्रै गेटअगाडि गाडी राख्छन्। / The one who sings on the radio in the morning. = बिहान रेडियोमा गाउने।)",
+    "\n(How people talk about such things, for the words and the sound, not to repeat: My phone's battery is dead. = मेरो फोनको चार्ज सकियो। / Did you plug it in? = चार्जमा राख्यौ? / You're always on the phone! = जहिले पनि फोनमै!)",
+    "\n(ब्याट्री = battery How people talk about such things, for the words and the sound, not to repeat: My phone's battery is dead. = मेरो फोनको चार्ज सकियो। / Maybe, I'm not sure. = होला, पक्का छैन। / A new one costs a lot. = नयाँ त महँगो पर्छ। / Someone keeps calling and hanging up. = कसैले फोन गर्छ अनि काट्छ।)",
+    "\n(कुरा = thing, matter, talk; अघि = a moment ago How people talk about such things, for the words and the sound, not to repeat: Don't be angry over such a small thing. = यत्ति कुरामा नरिसाऊ। / Go and take your call. = जाऊ, कुरा गर। / Who's coming? How many? = को आउने? कति जना?)",
+    "\n(चस्मा = glasses How people talk about such things, for the words and the sound, not to repeat: I was looking for my glasses all morning. = बिहानभरि चस्मा खोजेको खोज्यै। / I'll have a look at it later. = म पछि हेरिदिन्छु। / The button came off, I'll sew it on. = टाँक खुस्किएछ, म गाँसिदिन्छु। / Where did you see it last? = अन्तिम पटक कहाँ देखेको? / Where did you put it? Try to remember. = कहाँ राखेका थियौ? सम्झ त। / They're on your head! = टाउकोमै छ त!)"
    ]
   }
  ]

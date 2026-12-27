@@ -25,9 +25,9 @@ import SwiftUI
     /// What they began with.
     var first: String? { talk.turns.first?.text }
 
-    init(_ p: Place, isNew: Bool, kin: [String: Relation] = [:], mind: any Mind = Talker.shared) {
+    init(_ p: Place, speaks: Speaks, kin: [String: Relation] = [:], mind: any Mind = Talker.shared) {
         self.kin = kin;
-        place = p; self.mind = mind; isMeant = isNew; talk = FreeTalk(p, level: isNew ? "beginner" : "", home: Remembered.home, mind: mind)
+        place = p; self.mind = mind; isMeant = speaks != .well; talk = FreeTalk(p, level: speaks == .new ? "beginner" : "", home: Remembered.home, mind: mind)
         reel.speaking = { [weak self] in self?.isTalking == true ? Player.shared.mouth : 0 }
     }
     func start() {
@@ -154,7 +154,6 @@ struct TalkingView: View {
                 Text(talking.place.title).font(.largeTitle.weight(.bold)).fixedSize(horizontal: false, vertical: true).accessibilityAddTraits(.isHeader)
                 Text(talking.place.where_).opacity(0.9).fixedSize(horizontal: false, vertical: true)
             }
-            Text(talking.place.goal).font(talking.line == nil ? .title3.weight(.semibold) : .footnote).opacity(talking.line == nil ? 1 : 0.85).fixedSize(horizontal: false, vertical: true)
             status
             if talking.line != nil { if isTyping { typing } else { helps } }
         }.frame(maxWidth: .infinity, alignment: .leading).padding(.horizontal, 22).padding(.bottom, 12)
@@ -212,31 +211,5 @@ enum Kept {
         let app = Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String ?? ""
         let new = Talk(app: app, model: "gemma-4-E4B", prompt: TalkRules.shared.version, person: t.place.person, goal: t.place.goal, level: t.level, turns: t.records, sent: false)
         try? FileManager.default.createDirectory(at: file.deletingLastPathComponent(), withIntermediateDirectories: true); try? JSONEncoder().encode(Array(([new] + all).prefix(40))).write(to: file, options: .atomic)
-    }
-}
-
-/// Asks before 3.6 GB come in, and shows how far they are.
-struct GettingReady: View {
-    let on: () -> Void, back: () -> Void
-    private var s: Supplies { .shared }
-    @State private var reel = Reel()
-    var body: some View {
-        ZStack(alignment: .bottom) {
-            FilmView(reel: reel).overlay(Color.black.opacity(0.45)).ignoresSafeArea().accessibilityHidden(true)
-            VStack(alignment: .leading, spacing: 14) {
-                Text("Just talk").font(.largeTitle.weight(.bold)).accessibilityAddTraits(.isHeader)
-                Text("Say whatever you like. They answer what you said, remember it, and help you when you're stuck. The model that makes up their answers runs on this iPhone, so it has to come here first: 3.6 GB, over Wi-Fi.").fixedSize(horizontal: false, vertical: true)
-                Text("It can say something odd. Tap \u{201C}That sounds off\u{201D} when it does.").font(.footnote).opacity(0.88).fixedSize(horizontal: false, vertical: true)
-                switch s.state {
-                case .missing: Button("Get it") { s.fetch() }.buttonStyle(BigButton())
-                case .coming(let f): ProgressView(value: f).accessibilityLabel("On its way"); Text("\(Int(f * 100)) percent. Keep the app open.").font(.footnote).monospacedDigit(); Button("Stop") { s.stop() }.buttonStyle(BigButton(quiet: true))
-                case .checking: HStack(spacing: 12) { ProgressView(); Text("Checking what came in").font(.callout) }.frame(minHeight: 54)
-                case .stopped(let why): Text(why).fixedSize(horizontal: false, vertical: true); Button("Try again") { s.fetch() }.buttonStyle(BigButton())
-                case .ready: Button("Go in", action: on).buttonStyle(BigButton())
-                }
-                Button("Back", action: back).font(.body.weight(.semibold)).frame(maxWidth: .infinity, minHeight: 44)
-            }.padding(.horizontal, 22).padding(.bottom, 12).background(alignment: .bottom) { Shade() }
-        }
-        .foregroundStyle(Color.cream).tint(Color.cream).preferredColorScheme(.dark).background(Color("Night")).onAppear { reel.look("v-tea", zoom: 1.06) }
     }
 }

@@ -24,34 +24,48 @@ import UIKit
     }()
     nonisolated static func file(_ name: String) -> URL { folder.appending(path: name) }
     /// A file only gets its name once it was checked.
-    nonisolated static var isHere: Bool { parts.allSatisfy { ((try? FileManager.default.attributesOfItem(atPath: file($0.name).path)[.size]) as? NSNumber)?.int64Value == $0.bytes } }
+    nonisolated static var isHere: Bool { parts.allSatisfy(isWhole) }
 
     private(set) var state: State = Supplies.isHere ? .ready : .missing
-    @ObservationIgnored private var work: Task<Void, Never>?
+    /// Bytes that came in so far, by part.
+    @ObservationIgnored private var bytes: [String: Int64] = [:]
+    @ObservationIgnored private var isChecking = false
+    @ObservationIgnored private lazy var courier = Courier()
+    /// They asked for it, and it isn't all here: it goes on whenever the app opens.
+    @ObservationIgnored private var isWanted: Bool { get { UserDefaults.standard.bool(forKey: "supplies") } set { UserDefaults.standard.set(newValue, forKey: "supplies") } }
+    private init() { if state != .ready, isWanted { state = .coming(0); Task { await goOn() } } }
 
     func fetch() {
-        guard work == nil, state != .ready else { return }
+        guard state != .ready else { return }
+        let has = Self.parts.reduce(Int64(0)) { $0 + (Self.isWhole($1) ? $1.bytes : 0) }
         let free = (try? Self.folder.resourceValues(forKeys: [.volumeAvailableCapacityForImportantUsageKey]))?.volumeAvailableCapacityForImportantUsage ?? .max
-        guard free > Self.total + 1_000_000_000 else { state = .stopped("There isn't enough room on this iPhone. It takes 3.6 GB, and a little more while it comes in."); return }
-        state = .coming(0); UIApplication.shared.isIdleTimerDisabled = true
-        work = Task {
-            defer { work = nil; UIApplication.shared.isIdleTimerDisabled = false }
-            do {
-                var before: Int64 = 0
-                for p in Self.parts {
-                    let to = Self.file(p.name); defer { before += p.bytes }
-                    if ((try? FileManager.default.attributesOfItem(atPath: to.path)[.size]) as? NSNumber)?.int64Value == p.bytes { continue }
-                    let start = before, got = try await Fetch.run(p) { n in Task { @MainActor in if case .coming = Supplies.shared.state { Supplies.shared.state = .coming(Double(start + n) / Double(Self.total)) } } }
-                    state = .checking; guard try await Self.isRight(got, p) else { try? FileManager.default.removeItem(at: got); throw Trouble.changed }
-                    try? FileManager.default.removeItem(at: to); try FileManager.default.moveItem(at: got, to: to); state = .coming(Double(before + p.bytes) / Double(Self.total))
-                }
-                state = .ready
-            } catch is CancellationError { state = .missing } catch Trouble.changed { state = .stopped("What came in isn't the file we expect, so it was thrown away.") } catch { state = .stopped("It stopped on the way. What's here already is kept.") }
+        guard free > Self.total - has + 1_000_000_000 else { state = .stopped("There isn't enough room on this iPhone. It takes 3.6 GB, and a little more while it comes in."); return }
+        isWanted = true; state = .coming(0); Task { await goOn() }
+    }
+    func stop() { isWanted = false; state = .missing; Task { await courier.stop() } }
+    func remove() { stop(); for p in Self.parts { try? FileManager.default.removeItem(at: Self.file(p.name)); try? FileManager.default.removeItem(at: Self.file(p.name + ".part")) }; try? FileManager.default.removeItem(at: Self.folder.appending(path: "cache")); state = .missing }
+
+    /// Takes up whatever is still on its way, looks through what came in, and asks for the rest.
+    fileprivate func goOn() async {
+        guard isWanted, !isChecking else { return }; isChecking = true; defer { isChecking = false }
+        while isWanted {
+            while let p = Self.parts.first(where: Self.isIn) {
+                if p.bytes > 1_000_000_000 { state = .checking }
+                let got = Self.file(p.name + ".part")
+                guard (try? await Self.isRight(got, p)) == true else { try? FileManager.default.removeItem(at: got); isWanted = false; state = .stopped("What came in isn't the file we expect, so it was thrown away."); return }
+                try? FileManager.default.removeItem(at: Self.file(p.name)); try? FileManager.default.moveItem(at: got, to: Self.file(p.name))
+            }
+            if Self.isHere { isWanted = false; state = .ready; return }
+            await courier.bring(Self.parts.filter { !Self.isWhole($0) && !Self.isIn($0) })
+            if !Self.parts.contains(where: Self.isIn) { if isWanted { show() }; return } // one may have come in meanwhile
         }
     }
-    func stop() { work?.cancel() }
-    func remove() { stop(); for p in Self.parts { try? FileManager.default.removeItem(at: Self.file(p.name)) }; try? FileManager.default.removeItem(at: Self.folder.appending(path: "cache")); state = .missing }
-    private enum Trouble: Error { case changed }
+    /// It came in, and nobody has looked at it yet.
+    private nonisolated static func isIn(_ p: Part) -> Bool { !isWhole(p) && FileManager.default.fileExists(atPath: file(p.name + ".part").path) }
+    private func show() { state = .coming(Double(Self.parts.reduce(Int64(0)) { $0 + (Self.isWhole($1) ? $1.bytes : min($1.bytes, bytes[$1.name] ?? 0)) }) / Double(Self.total)) }
+    fileprivate func came(_ n: Int64, of name: String) { bytes[name] = n; if case .coming = state { show() } }
+    fileprivate func broke(_ e: any Error) { guard isWanted else { return }; print("the download stopped: \(e)"); state = .stopped("It stopped on the way. What's here already is kept.") }
+    nonisolated static func isWhole(_ p: Part) -> Bool { ((try? FileManager.default.attributesOfItem(atPath: file(p.name).path)[.size]) as? NSNumber)?.int64Value == p.bytes }
 
     private nonisolated static func isRight(_ u: URL, _ p: Part) async throws -> Bool {
         try await Task.detached(priority: .utility) {
@@ -62,28 +76,35 @@ import UIKit
     }
 }
 
-/// One file from the network, going on where it stopped.
-private final class Fetch: NSObject, URLSessionDownloadDelegate, @unchecked Sendable {
-    private let part: Supplies.Part, tell: @Sendable (Int64) -> Void
-    private var done: CheckedContinuation<URL, any Error>?, got: URL?, task: URLSessionDownloadTask?
-    private var rest: URL { Supplies.file(part.name + ".rest") }
-    private init(_ p: Supplies.Part, _ t: @escaping @Sendable (Int64) -> Void) { part = p; tell = t }
+/// Brings the files over Wi-Fi. The iPhone itself does it, so it goes on when the app is closed, and it takes up again what broke off.
+private final class Courier: NSObject, URLSessionDownloadDelegate, @unchecked Sendable {
+    private lazy var session: URLSession = {
+        let c = URLSessionConfiguration.background(withIdentifier: "com.diwaspoudel.nepalibhasha.talk")
+        c.allowsExpensiveNetworkAccess = false; c.allowsCellularAccess = false; c.isDiscretionary = false; c.sessionSendsLaunchEvents = true
+        return URLSession(configuration: c, delegate: self, delegateQueue: nil)
+    }()
+    private static func rest(_ n: String) -> URL { Supplies.file(n + ".rest") }
 
-    static func run(_ p: Supplies.Part, tell: @escaping @Sendable (Int64) -> Void) async throws -> URL {
-        let f = Fetch(p, tell), c = URLSessionConfiguration.default; c.waitsForConnectivity = true; c.allowsExpensiveNetworkAccess = false // over Wi-Fi only
-        let s = URLSession(configuration: c, delegate: f, delegateQueue: nil); defer { s.finishTasksAndInvalidate() }
-        let t = (try? Data(contentsOf: f.rest)).map { s.downloadTask(withResumeData: $0) } ?? s.downloadTask(with: p.from); f.task = t
-        return try await withTaskCancellationHandler { try await withCheckedThrowingContinuation { f.done = $0; t.resume() } } onCancel: { t.cancel { d in try? d?.write(to: f.rest) } }
+    func bring(_ parts: [Supplies.Part]) async {
+        let on = Set(await session.allTasks.filter { $0.state == .running || $0.state == .suspended }.compactMap(\.taskDescription))
+        for p in parts where !on.contains(p.name) {
+            let t = (try? Data(contentsOf: Self.rest(p.name))).map { session.downloadTask(withResumeData: $0) } ?? session.downloadTask(with: p.from)
+            t.taskDescription = p.name; t.countOfBytesClientExpectsToReceive = p.bytes; t.resume()
+        }
     }
-    func urlSession(_: URLSession, downloadTask _: URLSessionDownloadTask, didWriteData _: Int64, totalBytesWritten n: Int64, totalBytesExpectedToWrite _: Int64) { tell(n) }
+    func stop() async { for t in await session.allTasks { if let d = t as? URLSessionDownloadTask, let n = d.taskDescription, let r = await d.cancelByProducingResumeData() { try? r.write(to: Self.rest(n)) } else { t.cancel() } } }
+
+    func urlSession(_: URLSession, downloadTask t: URLSessionDownloadTask, didWriteData _: Int64, totalBytesWritten n: Int64, totalBytesExpectedToWrite _: Int64) { if let p = t.taskDescription { Task { @MainActor in Supplies.shared.came(n, of: p) } } }
+    func urlSession(_: URLSession, downloadTask t: URLSessionDownloadTask, didResumeAtOffset n: Int64, expectedTotalBytes _: Int64) { if let p = t.taskDescription { Task { @MainActor in Supplies.shared.came(n, of: p) } } }
     func urlSession(_: URLSession, downloadTask t: URLSessionDownloadTask, didFinishDownloadingTo u: URL) {
-        guard (t.response as? HTTPURLResponse).map({ (200..<300).contains($0.statusCode) }) == true else { return }
-        let keep = Supplies.file(part.name + ".part"); try? FileManager.default.removeItem(at: keep); if (try? FileManager.default.moveItem(at: u, to: keep)) != nil { got = keep }
+        guard let n = t.taskDescription, (t.response as? HTTPURLResponse).map({ (200..<300).contains($0.statusCode) }) ?? true else { return }
+        let to = Supplies.file(n + ".part"); try? FileManager.default.removeItem(at: to); try? FileManager.default.moveItem(at: u, to: to)
     }
-    func urlSession(_: URLSession, task _: URLSessionTask, didCompleteWithError e: (any Error)?) {
-        if let e { if let d = (e as NSError).userInfo[NSURLSessionDownloadTaskResumeData] as? Data { try? d.write(to: rest) }; done?.resume(throwing: (e as? URLError)?.code == .cancelled ? CancellationError() : e) }
-        else if let got { try? FileManager.default.removeItem(at: rest); done?.resume(returning: got) } else { try? FileManager.default.removeItem(at: rest); done?.resume(throwing: URLError(.badServerResponse)) }
-        done = nil
+    func urlSession(_: URLSession, task t: URLSessionTask, didCompleteWithError e: (any Error)?) {
+        guard let n = t.taskDescription else { return }
+        if let e { if (e as? URLError)?.code == .cancelled { return }; if let d = (e as NSError).userInfo[NSURLSessionDownloadTaskResumeData] as? Data { try? d.write(to: Self.rest(n)) } else { try? FileManager.default.removeItem(at: Self.rest(n)) }; Task { @MainActor in Supplies.shared.broke(e) }; return }
+        try? FileManager.default.removeItem(at: Self.rest(n)); let isHere = FileManager.default.fileExists(atPath: Supplies.file(n + ".part").path)
+        Task { @MainActor in if isHere { await Supplies.shared.goOn() } else { Supplies.shared.broke(URLError(.badServerResponse)) } }
     }
 }
 

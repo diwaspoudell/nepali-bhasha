@@ -1,14 +1,13 @@
 import NepaliCore
 import SwiftUI
 
-/// Between scenes: the one that comes next, why it's that one, and how much may be new in it. Nothing here counts days or calls anyone back.
+/// Practice with set lines, never called a talk. Between scenes: the one that comes next, why it's that one, and how much may be new in it. Nothing here counts days or calls anyone back.
 struct Home: View {
-    let offers: [Standing.Offer], play: (Situation) -> Void, talk: () -> Void, you: () -> Void
+    let offers: [Standing.Offer], play: (Situation) -> Void, back: () -> Void
     @Environment(Store.self) private var store
     @State private var reel = Reel()
     @State private var skipped = 0
     private let c = Situations.shared
-    private var isReady: Bool { Supplies.shared.state == .ready }
     private var offer: Standing.Offer { offers[skipped % offers.count] }
 
     var body: some View {
@@ -18,7 +17,7 @@ struct Home: View {
                 FilmView(reel: reel).overlay(Color.black.opacity(0.4)).ignoresSafeArea().accessibilityHidden(true)
                 ViewThatFits(in: .vertical) { page(s); ScrollView { page(s) }.scrollBounceBehavior(.basedOnSize).defaultScrollAnchor(.bottom) }
                     .frame(maxHeight: g.size.height * 0.88, alignment: .bottom).background(alignment: .bottom) { Shade() }
-                VStack { HStack { Spacer(); Button("You", action: you).font(.subheadline.weight(.semibold)).padding(.horizontal, 18).frame(minHeight: 44).background(.ultraThinMaterial, in: .capsule).accessibilityHint("What you can do, your people and everything else") }.padding(.horizontal, 14); Spacer() }
+                VStack { HStack { Spacer(); Button("Back", action: back).font(.subheadline.weight(.semibold)).padding(.horizontal, 18).frame(minHeight: 44).background(.ultraThinMaterial, in: .capsule) }.padding(.horizontal, 14); Spacer() }
             }
         }
         .foregroundStyle(Color.cream).tint(Color.cream).preferredColorScheme(.dark).background(Color("Night"))
@@ -27,14 +26,12 @@ struct Home: View {
     }
     private func page(_ s: Situation) -> some View {
         VStack(alignment: .leading, spacing: 12) {
+            Text("Practice with set lines").font(.footnote.weight(.semibold)).opacity(0.85)
             Text(s.title).font(.largeTitle.weight(.bold)).fixedSize(horizontal: false, vertical: true).accessibilityAddTraits(.isHeader).id(s.id).transition(.comes)
             Text(s.where_).opacity(0.9).fixedSize(horizontal: false, vertical: true)
             Text(store.family.standing.why(offer)).fixedSize(horizontal: false, vertical: true)
             Pace { skipped = 0 }.padding(.top, 2)
-            // The owner wants to talk, not to play lines: once they can answer by themselves, that comes first.
-            if isReady { Button("Just talk, about anything", action: talk).buttonStyle(BigButton()).padding(.top, 2) }
-            Button(isReady ? "Play this scene" : "Go in") { play(s) }.buttonStyle(BigButton(quiet: isReady)).padding(.top, isReady ? 0 : 2)
-            if !isReady { Button("Just talk, about anything", action: talk).buttonStyle(BigButton(quiet: true)) }
+            Button("Practise this one") { play(s) }.buttonStyle(BigButton()).padding(.top, 2)
             if offers.count > 1 { Button("Somewhere else") { skipped += 1 }.font(.body.weight(.semibold)).frame(maxWidth: .infinity, minHeight: 44) }
         }.frame(maxWidth: .infinity, alignment: .leading).padding(.horizontal, 22).padding(.bottom, 12)
     }
