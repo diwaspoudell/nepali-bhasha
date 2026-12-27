@@ -9,12 +9,15 @@ they ask you that you may not have met yet. Not a feed: one scene, then a proper
 | Scene | Who | What it asks of you | To follow | Answer or lead |
 | --- | --- | --- | --- | --- |
 | The first visit | Him | Gets harder until it's clear where you stand | rising | answer |
-| Morning tea with her | Her | Say how you are, ask back | little | answer |
-| He puts the paper down | Him | The same, at another table, and "I've eaten" | little | answer |
+| Morning tea with her | Her | Say you've eaten and how you are, ask back | little | answer |
+| He puts the paper down | Him | Say you've eaten and how work is, ask how he is | little | answer |
 | She won't stop serving | Her | Accept food, praise it, say you're full | much | answer |
 | The corner shop | A stranger | Say you're learning, say what you like | some | answer |
 | She isn't herself today | Her | Ask what's wrong, look after her | some | lead |
 | The one with the game | A child | Other word endings, ask things, show what's on your table (camera) | much | lead |
+
+**26 December, after the owner played build 21:** "no one says namaste to family and constantly ask when are you coming". At home nobody says नमस्ते any more, and no scene ends on कहिले आउँछौ?
+They open with खाना खायौ?, as in most of the calls home that `design/talk/OPENINGS.md` found. नमस्ते is taught where it belongs, with the stranger in the shop, and the first visit ends on food instead of goodbye.
 
 ## How the stage is worked out
 

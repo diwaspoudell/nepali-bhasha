@@ -1,0 +1,377 @@
+{
+ "aama": {
+  "kept": [
+   {
+    "by": "them",
+    "en": "New office boss gives tension.",
+    "day": "2026-12-26"
+   },
+   {
+    "by": "them",
+    "en": "Buy guitar tomorrow.",
+    "day": "2026-12-26"
+   },
+   {
+    "by": "you",
+    "en": "I saw frost on roof greens.",
+    "day": "2026-12-26"
+   },
+   {
+    "by": "you",
+    "en": "I will wake you at six.",
+    "day": "2026-12-26"
+   }
+  ],
+  "days": {
+   "2026-12-26": [
+    "You chopped carrots for dinner.",
+    "You saw frost on roof greens.",
+    "You washed dishes after supper."
+   ],
+   "2026-12-27": [
+    "You tended roof veggies today.",
+    "You watched the cold evening snow.",
+    "You prepped warm spices for dinner."
+   ],
+   "2026-12-30": [
+    "You chopped roots for the soup.",
+    "You watched sun warm the roof.",
+    "You watered small roof plants."
+   ]
+  },
+  "talks": 3
+ },
+ "family": [
+  {
+   "from": "aama",
+   "en": "New office boss gives tension.",
+   "day": "2026-12-26"
+  }
+ ],
+ "visits": [
+  {
+   "who": "aama",
+   "at": "2026-12-26T19:10",
+   "talk": [
+    {
+     "role": "assistant",
+     "content": "दालभातको लागि गाजर काटिसकें।",
+     "en": "The carrots are chopped for dinner.",
+     "faults": [
+      "no such word: दालभातको"
+     ]
+    },
+    {
+     "role": "user",
+     "content": "आमा, म आइपुगेँ। आज त एकदम थाकेँ"
+    },
+    {
+     "role": "assistant",
+     "content": "भित्र आऊ, अलि बस। मलाई पनि कहिलेकाहीँ ढाड दुख्छ।",
+     "means": "Mom, I have arrived. I am very tired today",
+     "en": "Come in, sit down a little. My back aches sometimes too.",
+     "faults": [],
+     "others": [
+      "आऊ भित्र, अलि बस। मेरो ढाड पनि कहिलेकाहीँ दुख्छ।",
+      "आऊ भित्र, अलि बस् न। मेरो ढाड पनि कहिलेकाहीँ दुख्छ।"
+     ]
+    },
+    {
+     "role": "user",
+     "content": "नयाँ अफिसमा काम सुरु गरेको नि, हाकिम अलि टेन्सन दिने खालको छ"
+    },
+    {
+     "role": "assistant",
+     "content": "सन्चो हुन्छ तिमी उसको साथमा। धेरै तनाव नलिनु है।",
+     "means": "I started work in a new office, the boss is a bit of a tension-giving type",
+     "en": "Well, you'll get used to him. Don't let him bother you too much.",
+     "faults": [],
+     "others": [
+      "ल, तिमीले पनि अभ्यस्त हुन्छस्। उसले धेरै सताउन नदिऊ है।",
+      "हजुर, तिमी अलिकति अभ्यस्त पर्छौ। उसले धेरै सताउन नदेऊ है।"
+     ]
+    },
+    {
+     "role": "user",
+     "content": "अनि तपाईंले आज के गर्नुभयो?"
+    },
+    {
+     "role": "assistant",
+     "content": "छतको सागमा हिउँ जस्तो देखियो। अनि खाना खाएपछि भाँडा धोएँ।",
+     "means": "And what did you do today?",
+     "en": "I saw frost on the roof greens. Then I washed the dishes after supper.",
+     "faults": [],
+     "others": [
+      "छतको सागमा हिउँ परेको देखेँ। अनि रातिको खाना खाएपछि भाँडा धुन गएँ।",
+      "छतको सागमा हिउँ जस्तो देख्दै थिएँ। अनि खाना खाएपछि भाँडा धोएँ।"
+     ]
+    },
+    {
+     "role": "user",
+     "content": "भोलि म एउटा गितार किन्न जाँदै छु"
+    },
+    {
+     "role": "assistant",
+     "content": "ए, हो र? अलि बढी अभ्यास गर नि।",
+     "means": "Tomorrow I am going to buy a guitar",
+     "en": "Oh, really? You should practice more.",
+     "faults": [],
+     "others": [
+      "ओहो, साँच्चै? अझ धेरै अभ्यास गर्नुपर्छ।",
+      "ए, हो र? थोरै अभ्यास गर्नुपर्छ।"
+     ]
+    },
+    {
+     "role": "user",
+     "content": "बजाउन त आउँदैन, सिक्ने हो"
+    },
+    {
+     "role": "assistant",
+     "content": "कुनै नयाँ कुरा सिक्न त धैर्य चाहिन्छ।",
+     "means": "I don't know how to play, I am going to learn",
+     "en": "It takes patience to learn anything new.",
+     "faults": [],
+     "others": [
+      "केही नयाँ सिक्न त धैर्य चाहिन्छ।",
+      "नयाँ कुरा सिक्न धेरै patience चाहिन्छ।"
+     ]
+    },
+    {
+     "role": "user",
+     "content": "भोलि बिहान मलाई उठाइदिनुस् न, छ बजे"
+    },
+    {
+     "role": "assistant",
+     "content": "बिहान म तिमीलाई उठाइदिन्छु।",
+     "means": "Tomorrow morning wake me up, at six o'clock",
+     "en": "I'll wake you.",
+     "faults": [],
+     "others": [
+      "म तिमीलाई उठाउँछु।",
+      "तिमी मलाई उठाइदिन्छौ।"
+     ]
+    },
+    {
+     "role": "user",
+     "content": "ल म सुत्न गएँ"
+    },
+    {
+     "role": "assistant",
+     "content": "राम्ररी आराम गर है।",
+     "means": "Okay, I am going to sleep",
+     "en": "Rest well.",
+     "faults": [],
+     "others": [
+      "राम्रोसँग आराम गर।"
+     ]
+    }
+   ]
+  },
+  {
+   "who": "aama",
+   "at": "2026-12-27T18:30",
+   "talk": [
+    {
+     "role": "assistant",
+     "content": "आऊ यहाँ, हात देखाऊ।",
+     "en": "Come here, let me see your hands.",
+     "faults": []
+    },
+    {
+     "role": "user",
+     "content": "आमा, के गर्दै हुनुहुन्छ?"
+    },
+    {
+     "role": "assistant",
+     "content": "खानाको लागि केही न्यानो मसाला तयार गर्दैछु।",
+     "means": "Mother, what are you doing?",
+     "en": "Just prepping some warm spices for dinner.",
+     "faults": [],
+     "others": [
+      "खानाको लागि केही न्यानो मसला तयार गर्दै छु।",
+      "खानाको लागि अलिकति गहुँ राखेको छु है।"
+     ]
+    },
+    {
+     "role": "user",
+     "content": "हिजो मैले के किन्ने भनेको थिएँ, सम्झना छ?"
+    },
+    {
+     "role": "assistant",
+     "content": "गिटार किन्ने भन्यौ नि, ल्याएको?",
+     "means": "Do you remember what I said I was going to buy yesterday?",
+     "en": "You said you would buy a guitar. Did you get it?",
+     "faults": [],
+     "others": [
+      "त्यो गिटार किन्न भनेको थियो नि, ल्या्यौ?"
+     ]
+    },
+    {
+     "role": "user",
+     "content": "हो, किनेँ नि। अलि महँगो पर्‍यो"
+    },
+    {
+     "role": "assistant",
+     "content": "महँगा सामान कहिलेकाहीँ राम्रो हुन्छ। फुर्सदमा गिटार देखाउनु है।",
+     "means": "Yes, I bought it. It was a bit expensive.",
+     "en": "Expensive things are nice sometimes. Show me the guitar when you can.",
+     "faults": [],
+     "others": [
+      "महँगा सामान कहिलेकाहीँ राम्रो हुन्छ नि। जब फुर्सद मिलो, गिटार देखाउनु है।",
+      "महँगा सामान पनि कहिलेकाहीँ राम्रो हुन्छन्। जब समय मिलो त गिटार देखाउनु है।"
+     ]
+    },
+    {
+     "role": "user",
+     "content": "अनि तपाईंको घुँडा कस्तो छ?"
+    },
+    {
+     "role": "assistant",
+     "content": "चिसो भएर अलिकति दुख्छ।",
+     "means": "How is your knee?",
+     "en": "It aches a bit when it is cold.",
+     "faults": [],
+     "others": [
+      "चिसो हुँदा अलि दुख्यो।",
+      "चिसोले गर्दा अलि दुख्छ।"
+     ]
+    },
+    {
+     "role": "user",
+     "content": "अफिसमा आज हाकिम आएनन्, रिल्याक्स भयो"
+    },
+    {
+     "role": "assistant",
+     "content": "त्यो तिमीलाई राम्रो हुन्छ। गहिरो सास फेर।",
+     "means": "The boss didn't come to the office today, so it was relaxed.",
+     "en": "That is good for you. Take a deep breath.",
+     "faults": [],
+     "others": [
+      "यो तिमीका लागि राम्रो हो। गहिरो सास फेर।",
+      "तिमीलाई राम्रो हुन्छ। गहिरो सास फेर न।"
+     ]
+    },
+    {
+     "role": "user",
+     "content": "अर्को हप्ता साथीको बिरालो हाम्रोमा राख्न मिल्छ?"
+    },
+    {
+     "role": "assistant",
+     "content": "हाम्रो ठाउँ छ कि छैन हेरौँ न।",
+     "means": "Next week, can I keep my friend's cat at our place?",
+     "en": "We can see if we have space for it.",
+     "faults": [],
+     "others": [
+      "जति स्पेस छ, त्यति हेर्नु है।",
+      "स्टोरमा ठाउँ छ कि हेरौं है।"
+     ]
+    }
+   ]
+  },
+  {
+   "who": "aama",
+   "at": "2026-12-30T07:40",
+   "talk": [
+    {
+     "role": "assistant",
+     "content": "आज घामले छत न्यानो बनायो।",
+     "en": "The sun warmed the roof today.",
+     "faults": []
+    },
+    {
+     "role": "user",
+     "content": "आमा, चिया छ?"
+    },
+    {
+     "role": "assistant",
+     "content": "हो, मैले तातो चिया बनाएकी छु। आऊ खाऊ।",
+     "means": "is there tea?",
+     "en": "Yes, I made some fresh tea. Come have some.",
+     "faults": [],
+     "others": [
+      "हो, मैले तातो चिया बनाएँ। आऊ, पिऊ।",
+      "हो, मैले नयाँ चिया बनाएँ। आऊ खाएर हेर।"
+     ]
+    },
+    {
+     "role": "user",
+     "content": "आज मौसम कस्तो छ बाहिर?"
+    },
+    {
+     "role": "assistant",
+     "content": "आज घामले छत तातो बनायो।",
+     "means": "what's the weather like outside today?",
+     "en": "The sun warmed the roof today.",
+     "faults": [
+      "said before: आज घामले छत न्यानो बनायो।",
+      "words said before: आज घामले छत"
+     ],
+     "others": [
+      "आज घामले छत त तातो बनायो।"
+     ]
+    },
+    {
+     "role": "user",
+     "content": "साथीको बिरालो भोलि ल्याउँछु है"
+    },
+    {
+     "role": "assistant",
+     "content": "ओहो, बिरालो? सफा गरेको पक्का गर्नु है।",
+     "means": "I will bring my friend's cat tomorrow",
+     "en": "Oh, a cat? Make sure it is clean.",
+     "faults": [],
+     "others": [
+      "ओहो, बिरालो? सफा राखेको छ है।"
+     ]
+    },
+    {
+     "role": "user",
+     "content": "त्यसले माछा मात्र खान्छ रे"
+    },
+    {
+     "role": "assistant",
+     "content": "माछा यसको लागि राम्रो हुन्छ। म केही पकाउन सक्छु।",
+     "means": "he says it only eats fish",
+     "en": "Fish is good for it. I can cook some.",
+     "faults": [],
+     "others": [
+      "माछा राम्रो हुन्छ। म केही पकाउन सक्छु।",
+      "माछा यसलाई राम्रो हुन्छ। म केही पकाउन सक्छु।"
+     ]
+    },
+    {
+     "role": "user",
+     "content": "फुपूले फोन गर्नुभयो?"
+    },
+    {
+     "role": "assistant",
+     "content": "होइन, अझै फोन गरेकी छैन।",
+     "means": "did your father's sister call?",
+     "en": "No, she hasn't called yet.",
+     "faults": [],
+     "others": [
+      "भेटेको छैन अझै।",
+      "हुन्, अझै फोन आएको छैन।"
+     ]
+    },
+    {
+     "role": "user",
+     "content": "ल म अफिस लागेँ, लेट भयो"
+    },
+    {
+     "role": "assistant",
+     "content": "ल, छिटो जा। धेरै जोड नगर।",
+     "means": "I am going to the office, I am late",
+     "en": "Go quickly then. Don't strain yourself too much.",
+     "faults": [
+      "too low: जा"
+     ],
+     "others": [
+      "छिटो जा है। धेरै थकाउने काम नगर।",
+      "तब छिटो जा। धेरै zor नलगाउनु है।"
+     ]
+    }
+   ]
+  }
+ ]
+}

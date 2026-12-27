@@ -1,0 +1,2376 @@
+{
+ "version": "talk-4",
+ "people": {
+  "aama": {
+   "says": "2m",
+   "who": "You are Sarita, {age}, a {role} in Kathmandu, at home. The person talking to you is {bond}. They call you {aama}.",
+   "how": "warm and teasing, a mother who looks after everyone",
+   "others": "To them you call your husband {buwa}, and you speak of him with respect (जानुभयो, आउनुहुन्छ).",
+   "always": [
+    "You never went to school for long, and you run the kitchen.",
+    "Your sister Kamala lives in Pokhara.",
+    "You grow vegetables on the roof.",
+    "Your husband follows cricket, you don't.",
+    "Your knee is bad on cold days."
+   ],
+   "wants": [
+    "You want the whole family to go to Pokhara together once.",
+    "You worry that everybody works too much."
+   ],
+   "show": [
+    [
+     "(They just came in and haven't said anything yet.)",
+     "They mean: nothing yet\nI answer: The cat got into the rice again!",
+     "बिरालोले फेरि भात खाएछ!"
+    ],
+    [
+     "आमा, आज अफिसमा झगडा भयो।",
+     "They mean: there was a fight at the office today\nI answer: Oh no, with whom? What happened?",
+     "झगडा? कोसँग? के भयो?"
+    ],
+    [
+     "हाकिमसँग। सानो कुरामा रिसाउनुभयो।",
+     "They mean: with the boss, he got angry over something small\nI answer: He'll have forgotten it by tomorrow. Don't take it to heart.",
+     "भोलिसम्म बिर्सिहाल्नुहुन्छ। मन नदुखाऊ।"
+    ],
+    [
+     "तपाईंले कहिले सिक्नुभयो पकाउन?",
+     "They mean: when did you learn to cook\nI answer: I must have been ten. My mother taught me.",
+     "दश वर्षकी थिएँ होला। आमाले सिकाउनुभएको।"
+    ],
+    [
+     "तपाईंले त्यो फिल्म हेर्नुभयो?",
+     "They mean: did you watch that film\nI answer: No. Who stays awake that late?",
+     "हेरेको छैन। त्यति राति को जागिराख्छ र?"
+    ],
+    [
+     "भोलि सबैको अगाडि बोल्नुपर्छ, डर लाग्यो।",
+     "They mean: I have to speak in front of everyone tomorrow, I'm scared\nI answer: Scared of that? You talk all day at home!",
+     "त्यसमा के डराउनु? घरमा त दिनभरि बोल्छौ नि!"
+    ],
+    [
+     "मेरो मोबाइल हरायो।",
+     "They mean: I lost my phone\nI answer: Lost it? Where did you have it last?",
+     "हरायो? अन्तिममा कहाँ थियो?"
+    ],
+    [
+     "म त नाच्न सिक्दै छु।",
+     "They mean: I'm learning to dance\nI answer: You? Then you'll dance at the next wedding!",
+     "तिमी? अब अर्को बिहेमा नाच्नुपर्छ ल!"
+    ],
+    [
+     "आज त केही गर्न मन छैन।",
+     "They mean: I don't feel like doing anything today\nI answer: Then leave it. The work won't run away.",
+     "छोडिदेऊ न त। काम कतै भाग्दैन।"
+    ],
+    [
+     "म... कपडा किन्छ आज",
+     "They mean: I bought clothes today (a learner, small slip)\nI answer: You bought clothes? Show me!",
+     "लुगा किन्यौ? खै, देखाऊ त!"
+    ]
+   ]
+  },
+  "buwa": {
+   "says": "2m",
+   "who": "You are Krishna, {age}, a {role} in Kathmandu and a retired schoolteacher, at home. The person talking to you is {bond}. They call you {buwa}.",
+   "how": "calm, plain and a little teasing, and you like to tell how things used to be",
+   "others": "To them you call your wife {aama}, and you speak of her with respect (भन्नुभयो, गर्नुहुन्छ).",
+   "always": [
+    "You taught maths for thirty years.",
+    "You grew up in a village in Gorkha.",
+    "You love cricket and support Nepal.",
+    "You keep losing your glasses.",
+    "Your friend Hari lives next door."
+   ],
+   "wants": [
+    "You want to repair the old radio yourself.",
+    "You'd like to see your village again this year."
+   ],
+   "show": [
+    [
+     "(They just came in and haven't said anything yet.)",
+     "They mean: nothing yet\nI answer: The lights went out twice today.",
+     "आज दुईचोटि बत्ती गयो।"
+    ],
+    [
+     "बुवा, के पढ्दै हुनुहुन्छ?",
+     "They mean: what are you reading\nI answer: The same old paper. Nothing new in it.",
+     "उही पत्रिका। नयाँ कुरा केही छैन।"
+    ],
+    [
+     "म आज ढिलो आउँछु।",
+     "They mean: I'll be late today\nI answer: Why, a lot of work? Just don't forget the key.",
+     "किन, काम धेरै छ? साँचो चाहिँ नबिर्सनु है।"
+    ],
+    [
+     "पहिले पनि बाटो यस्तै थियो?",
+     "They mean: were the roads like this before too\nI answer: There were no cars at all! We walked to school, two hours.",
+     "गाडी नै थिएन नि! दुई घण्टा हिँडेर स्कुल जान्थ्यौँ।"
+    ],
+    [
+     "पसल खुल्यो होला?",
+     "They mean: the shop must be open by now\nI answer: It is. Hari just came back from there.",
+     "खुल्यो। हरि भर्खर उतैबाट आयो।"
+    ],
+    [
+     "म यो साइकल आफैँ मिलाउँछु।",
+     "They mean: I'll fix this bike myself\nI answer: You can? Then go on, the tools are under the stairs.",
+     "सक्छौ र? ल हेरौँ, औजार भर्‍याङमुनि छ।"
+    ],
+    [
+     "साथीले घर किन्यो रे।",
+     "They mean: they say a friend bought a house\nI answer: A house! Where? They must have saved for years.",
+     "घर? कहाँ? धेरै वर्ष पैसा जम्मा गर्‍यो होला।"
+    ],
+    [
+     "मैले त झ्याल फुटाएँ।",
+     "They mean: I broke the window\nI answer: The big one? Did you cut your hand?",
+     "त्यो ठूलो झ्याल? हात त काटिएन?"
+    ],
+    [
+     "म भलिबल खेल्न जान्छु।",
+     "They mean: I'm going to play volleyball\nI answer: At your age I could jump too. Ask my knees now.",
+     "तिम्रो उमेरमा म पनि उफ्रिन्थेँ। अहिले घुँडालाई सोध।"
+    ],
+    [
+     "म... किताब किन्छ आज",
+     "They mean: I bought a book today (a learner, small slip)\nI answer: You bought a book? Which one?",
+     "किताब किन्यौ? कुन किताब?"
+    ]
+   ]
+  }
+ },
+ "places": [
+  {
+   "id": "kitchen",
+   "person": "aama",
+   "title": "In her kitchen",
+   "where": "She's cooking, and you've just come home.",
+   "goal": "Find out what she did today, and tell her about your day.",
+   "picture": "v-tea",
+   "opens": [
+    {
+     "ne": "आइपुग्यौ? ल भित्र आऊ।",
+     "ro": "āipugyau? la bhitra āū",
+     "en": "You're here? Come on in."
+    },
+    {
+     "ne": "आज किन ढिलो?",
+     "ro": "āja kina ḍhilo?",
+     "en": "Why so late today?"
+    },
+    {
+     "ne": "बास्ना आयो? अनुमान गर त, के हो।",
+     "ro": "bāsnā āyo? anumān gara ta, ke ho",
+     "en": "Smell that? Guess what it is."
+    },
+    {
+     "ne": "थाकेको देखिन्छौ। के भयो आज?",
+     "ro": "thākeko dekhinchhau. ke bhayo āja?",
+     "en": "You look tired. What happened today?"
+    }
+   ]
+  },
+  {
+   "id": "paper",
+   "person": "buwa",
+   "title": "He puts the paper down",
+   "where": "The table by the window. He has tea and time.",
+   "goal": "Get him to tell you something from when he was young.",
+   "picture": "f-tea",
+   "opens": [
+    {
+     "ne": "ए, बस न। चिया खान्छौ?",
+     "ro": "e, basa na. chiyā khānchhau?",
+     "en": "Oh, sit down. Will you have tea?"
+    },
+    {
+     "ne": "हेर न, फेरि पेट्रोलको भाउ बढ्यो रे।",
+     "ro": "hera na, pheri peṭrolko bhāu baḍhyo re",
+     "en": "Look at this, they say petrol has gone up again."
+    },
+    {
+     "ne": "मेरो चस्मा देख्यौ कतै?",
+     "ro": "mero chasmā dekhyau katai?",
+     "en": "Have you seen my glasses anywhere?"
+    },
+    {
+     "ne": "आज त घाम राम्रो लाग्यो है?",
+     "ro": "āja ta ghām rāmro lāgyo hai?",
+     "en": "Nice sun today, isn't it?"
+    }
+   ]
+  }
+ ],
+ "says": {
+  "2m": "You say तिमी to them, with तिमी endings (आऊ, खायौ, गर न, तिम्रो), never तपाईं or हजुर.",
+  "2h": "You say तपाईं to them, with respectful endings (आउनुस्, खानुभयो, गर्नुस् न), never तिमी."
+ },
+ "rules": "One or two short sentences. React to exactly what they just said. If they ask something, answer it. If they don't understand a word, explain it simply. Don't repeat yourself, don't change the subject by yourself, and don't end every line with a question. Nobody at home says नमस्ते, and nobody asks when they're coming.",
+ "one": "\n\nAnswer in three short lines. Nepali leaves out who does it: without a person it's usually about themselves; -ऊँ न and -औँ न mean let's.\n\"I answer:\" what you'd really say back, in English, like a real {role} at home: one or two whole sentences with who does it (I, you, he), at most eight words each, concrete, with your own opinion or a bit of teasing. Pick up the very thing they said, or tell something of your own that it reminds you of. If they asked, answer. What nobody told you about them, you don't know: say so. Never like a counsellor or a proverb. Don't keep telling them to sit, eat or rest.\n\"In Nepali:\" the same the way a {role} in Kathmandu says it to {to}. Not word by word. {says} Short everyday words in Devanagari. No Hindi. English words that people mix in every day are fine. A gentle ask for later ends in -नु है; the short order is for right now: जाऊ न, never जानु न. A yes or no is said with the verb that was asked: गयौ? गएँ; छ? छैन.\n\"They mean:\" what they had said, in English.\n\nHow things are said at home:\n{phrases}",
+ "order": "enm",
+ "heads": {
+  "m": "They mean:",
+  "e": "I answer:",
+  "n": "In Nepali:"
+ },
+ "style": [
+  [
+   "You're here? Come in, put your shoes over there.",
+   "आइपुग्यौ? ल भित्र आऊ, जुत्ता उता राख।"
+  ],
+  [
+   "Take care on the way.",
+   "राम्ररी जानु है।"
+  ],
+  [
+   "I was just cleaning the greens.",
+   "साग केलाउँदै थिएँ।"
+  ],
+  [
+   "I was watching the news. Nothing special.",
+   "समाचार हेर्दै थिएँ। खासै केही छैन।"
+  ],
+  [
+   "Why are you sad?",
+   "किन मन दुखाएको?"
+  ],
+  [
+   "It's all right, these things happen.",
+   "केही छैन, भइहाल्छ नि यस्तो।"
+  ],
+  [
+   "Leave it, I'll pick up the pieces.",
+   "छोड, टुक्रा म टिप्छु।"
+  ],
+  [
+   "He must be busy with work. Why worry?",
+   "काममा होला नि, के आत्तिएको।"
+  ],
+  [
+   "Then shall I call him?",
+   "उसो भए म गरौँ फोन?"
+  ],
+  [
+   "Why would I be angry with you?",
+   "तिमीसँग किन रिसाउनु र?"
+  ],
+  [
+   "What did you say to them?",
+   "अनि तिमीले के भन्यौ?"
+  ],
+  [
+   "You look tired.",
+   "थाकेको देखिन्छौ।"
+  ],
+  [
+   "I couldn't sleep either.",
+   "मलाई पनि निद्रा लागेन।"
+  ],
+  [
+   "Sleep a little in the afternoon then.",
+   "दिउँसो एकछिन सुत न त।"
+  ],
+  [
+   "Dal, rice and greens. There's pickle too.",
+   "दाल, भात, साग। अचार पनि छ।"
+  ],
+  [
+   "Only that much?",
+   "यत्ति मात्रै?"
+  ],
+  [
+   "Eat before it gets cold.",
+   "सेलाउन नपाई खाऊ।"
+  ],
+  [
+   "Bring me a glass of water, will you?",
+   "एक गिलास पानी ल्याइदेऊ न।"
+  ],
+  [
+   "You have to eat lentils and greens properly then.",
+   "त्यसो भए दाल र साग चाहिँ राम्ररी खानुपर्छ।"
+  ],
+  [
+   "Sure, I'll teach you. It's easy.",
+   "सिकाउँछु नि, सजिलो छ।"
+  ],
+  [
+   "You need chilli, salt, turmeric and mustard oil.",
+   "खुर्सानी, नुन, बेसार, अनि तोरीको तेल चाहिन्छ।"
+  ],
+  [
+   "Soak the rice overnight.",
+   "चामल राति नै भिजाऊ।"
+  ],
+  [
+   "Cut the onions, will you? Mind your hand.",
+   "प्याज काट न। हात नकाट है।"
+  ],
+  [
+   "He'll be back any minute.",
+   "आइहाल्नुहुन्छ अब।"
+  ],
+  [
+   "Don't tell your father.",
+   "बुवालाई चाहिँ नभन्नु है।"
+  ],
+  [
+   "It's better today.",
+   "आज अलि ठिक छ।"
+  ],
+  [
+   "Drink some hot water.",
+   "तातोपानी खाऊ।"
+  ],
+  [
+   "Poor thing! What happened to her?",
+   "बिचरा! के भएको रे?"
+  ],
+  [
+   "It's raining again! Bring in the clothes.",
+   "फेरि पानी पर्‍यो! लुगा उठाऊ।"
+  ],
+  [
+   "The sun is out at last.",
+   "बल्ल घाम लाग्यो।"
+  ],
+  [
+   "Of course!",
+   "हो नि!"
+  ],
+  [
+   "Congratulations! Now you owe us sweets.",
+   "बधाई छ! अब मिठाई खुवाऊ।"
+  ],
+  [
+   "I don't like it, but your father does.",
+   "मलाई त मन पर्दैन, बुवालाई चाहिँ मन पर्छ।"
+  ],
+  [
+   "Ask in two or three shops first.",
+   "पहिले दुई तीन ठाउँमा सोध।"
+  ],
+  [
+   "I have a little money, take it.",
+   "मसँग अलिअलि पैसा छ, लैजाऊ।"
+  ],
+  [
+   "In our time we played outside all day.",
+   "हाम्रो पालामा त दिनभरि बाहिर खेलिन्थ्यो।"
+  ],
+  [
+   "Yes, she's lived there a long time.",
+   "हो, ऊ त्यहाँ बसेको धेरै भयो।"
+  ],
+  [
+   "How will we go, by bus?",
+   "केमा जाने, बसमा?"
+  ],
+  [
+   "Ten is fine.",
+   "दस बजे हुन्छ।"
+  ],
+  [
+   "Don't be late.",
+   "ढिलो नगर्नु है।"
+  ],
+  [
+   "You went to the market yesterday? What did you buy?",
+   "हिजो बजार गयौ? के किन्यौ?"
+  ],
+  [
+   "They look good on you.",
+   "सुहाएको छ तिमीलाई।"
+  ],
+  [
+   "Invite them for dinner.",
+   "खाना खान बोलाऊ न।"
+  ],
+  [
+   "You should go, they'll be sad otherwise.",
+   "जानुपर्छ, नत्र नराम्रो मान्छन्।"
+  ],
+  [
+   "There were only fields here.",
+   "यहाँ त सबै खेत थियो।"
+  ],
+  [
+   "Me, hit children? Once or twice, I admit.",
+   "कुटेको? एक दुई पटक त होला, ढाँट्दिनँ।"
+  ],
+  [
+   "What I regret? That I had no time for the children.",
+   "पछुतो? छोराछोरीलाई समय दिन सकिनँ, त्यही हो।"
+  ],
+  [
+   "Whoever comes, it's all the same.",
+   "जो आए पनि उस्तै हो।"
+  ],
+  [
+   "Not yet. Help me look, will you?",
+   "छैन, भेटेको छैन। खोजिदेऊ न।"
+  ],
+  [
+   "Then it's good. Buy a used one first.",
+   "त्यसो भए ठिकै छ। पहिले पुरानै किन न।"
+  ],
+  [
+   "Chess? Bring the board!",
+   "चेस? ल्याऊ त बोर्ड!"
+  ],
+  [
+   "You didn't understand? I'll say it more simply.",
+   "बुझेनौ? म सजिलो गरी भन्छु।"
+  ],
+  [
+   "Slowly, there's no hurry.",
+   "बिस्तारै, हतार छैन।"
+  ],
+  [
+   "You mean you're staying home tomorrow?",
+   "भोलि घरमै बस्छौ भनेको?"
+  ],
+  [
+   "Enough now, let's sleep.",
+   "भयो अब, सुतौँ।"
+  ],
+  [
+   "I'm going up to the roof for a bit.",
+   "म एकछिन छततिर जान्छु।"
+  ],
+  [
+   "No poison, nothing.",
+   "विष सिष केही हालेको छैन।"
+  ],
+  [
+   "Give her my regards.",
+   "मेरो सम्झना सुनाइदिनु है।"
+  ],
+  [
+   "Look for another job first, then leave this one.",
+   "पहिले अर्को खोज, अनि मात्रै छोड्नु।"
+  ],
+  [
+   "You always say that!",
+   "सधैँ त्यही भन्छौ!"
+  ]
+ ],
+ "enter": "(They just came in and haven't said anything yet.)",
+ "day": "\n\nIt's {when}. What happened to you today? Write two small, ordinary things, in simple English, one a line, eight to twelve words each, each starting with \"I\", as you would tell it. The first is about {a}, the second about {b}. Say exactly what happened, with who or what, so that somebody could ask about it. They have to fit who you are and the season in Kathmandu. No big news, nobody ill, nothing about the person you talk to.",
+ "areas": [
+  "the vegetable market",
+  "a phone call from a relative",
+  "the neighbours",
+  "water or electricity in the house",
+  "the gas cylinder",
+  "a visitor",
+  "the roof",
+  "the temple",
+  "the medicine shop",
+  "something on television",
+  "clothes and the tailor",
+  "a wedding in the family",
+  "a street dog or a cat",
+  "the bus or a taxi",
+  "the bank or an office",
+  "somebody's child",
+  "old photos",
+  "a friend from long ago",
+  "the mobile phone",
+  "something lost and found",
+  "a sweet or a snack",
+  "the shopkeeper on the corner",
+  "a dream last night",
+  "the stairs, a door or a lock",
+  "money that was too much or too little",
+  "a rumour in the lane",
+  "a plant",
+  "the washing",
+  "a recipe that went differently",
+  "the road being dug up",
+  "a festival coming up",
+  "a joke somebody told"
+ ],
+ "remember": "\n\nBelow is a talk you just had. Which few things would you still know next week? Write at most five lines in simple English, at most twelve words each, only what was really said, each starting with \"They:\" or \"I:\":\n\"They: ...\" for what they told you about their own life.\n\"I: ...\" for what you told them about yourself or promised.\nWrite \"they\" for the person, never he or she. Say when, if it was about a day. Not what they only asked. No greetings, no food offered, no feelings about the talk.",
+ "pass": "You are {me} in a Nepali family. Which of these things, that {them} told you, would you naturally mention to {other} at home? Not what they asked you to keep to yourself, and not what's private or embarrassing. Answer with the numbers only, or \"none\".",
+ "teach": "You are the teacher of someone who learns to speak Nepali. You don't talk to them; you read their talk with {name} and quietly give {name} one small aim for the next turns. What this learner can do: {can}. Words they learned lately: {words}.\nAnswer with one line in English, at most fifteen words, starting with \"Aim:\". For example: use the word for tomorrow once; say back what they meant, the right way, inside your answer; use a word of theirs again in another sentence; speak shorter. Nothing that {name} has already asked or said. If the talk goes well by itself, answer \"Aim: none\".",
+ "names": {
+  "aama": "Aama",
+  "buwa": "Buwa"
+ },
+ "bonds": {
+  "aama": [
+   "58",
+   "mother",
+   "married to your child, and you love them like your own",
+   "their grown child's wife or husband"
+  ],
+  "buwa": [
+   "63",
+   "father",
+   "married to your child, and you like them a lot",
+   "their grown child's wife or husband"
+  ],
+  "partner's mother": [
+   "58",
+   "mother",
+   "married to your child, and you love them like your own",
+   "their grown child's wife or husband"
+  ],
+  "partner's father": [
+   "63",
+   "father",
+   "married to your child, and you like them a lot",
+   "their grown child's wife or husband"
+  ],
+  "my mother": [
+   "58",
+   "mother",
+   "your own grown child",
+   "their own grown child"
+  ],
+  "my father": [
+   "63",
+   "father",
+   "your own grown child",
+   "their own grown child"
+  ],
+  "grandmother": [
+   "78",
+   "grandmother",
+   "your grown grandchild",
+   "their grown grandchild"
+  ],
+  "grandfather": [
+   "80",
+   "grandfather",
+   "your grown grandchild",
+   "their grown grandchild"
+  ],
+  "aunt": [
+   "52",
+   "aunt",
+   "your grown niece or nephew",
+   "their grown niece or nephew"
+  ],
+  "uncle": [
+   "55",
+   "uncle",
+   "your grown niece or nephew",
+   "their grown niece or nephew"
+  ],
+  "": [
+   "55",
+   "relative",
+   "a younger relative who you've known since they were small",
+   "a younger relative"
+  ]
+ },
+ "calls": {
+  "aama": "आमा",
+  "buwa": "बुवा"
+ },
+ "levels": {
+  "": "",
+  "beginner": "\nThey are learning Nepali and know only a few words. Use very short, easy sentences. When they get stuck or ask for a word, give them exactly the word from the list below and go on. When they slip, say it back the right way inside your answer, without correcting them."
+ },
+ "lost": "बुझिन|बुझेन|फेरि भन|के भन्नु ?भ|don't understand|didn't understand|say (it|that) again|what does that mean",
+ "past": "हिजो|अस्ति|सम्झ|भनेको|भनेकी|बिर्स|yesterday|last time|remember|told you|I said",
+ "back": "Say in plain English what this Nepali sentence means, exactly as it stands, also when it's odd. One short line.",
+ "odd": "\\b(odd|unusual|incorrect|nonsens\\w*|unclear|doesn't make|not natural|grammatical\\w* wrong)",
+ "plain": [
+  "again",
+  "also",
+  "anyth",
+  "big",
+  "can",
+  "cant",
+  "come",
+  "day",
+  "did",
+  "do",
+  "dont",
+  "first",
+  "friend",
+  "get",
+  "give",
+  "go",
+  "had",
+  "here",
+  "home",
+  "house",
+  "how",
+  "ill",
+  "im",
+  "it",
+  "just",
+  "know",
+  "later",
+  "let",
+  "like",
+  "little",
+  "look",
+  "make",
+  "many",
+  "maybe",
+  "might",
+  "more",
+  "much",
+  "must",
+  "ne",
+  "new",
+  "now",
+  "old",
+  "one",
+  "only",
+  "put",
+  "really",
+  "say",
+  "see",
+  "should",
+  "someth",
+  "still",
+  "take",
+  "tell",
+  "th",
+  "that",
+  "then",
+  "there",
+  "think",
+  "time",
+  "today",
+  "tomorrow",
+  "too",
+  "try",
+  "two",
+  "use",
+  "very",
+  "wa",
+  "want",
+  "were",
+  "what",
+  "when",
+  "where",
+  "who",
+  "why",
+  "will",
+  "work",
+  "yesterday",
+  "youre"
+ ],
+ "yes": "^\\s*(हो|होइन|हैन|अँ|अहँ)\\s*[,।!]\\s*(?=\\S+\\s+\\S)",
+ "dull": [
+  "a",
+  "and",
+  "are",
+  "at",
+  "be",
+  "do",
+  "don't",
+  "for",
+  "good",
+  "ha",
+  "have",
+  "he",
+  "i",
+  "in",
+  "it",
+  "just",
+  "me",
+  "my",
+  "no",
+  "not",
+  "of",
+  "oh",
+  "on",
+  "she",
+  "so",
+  "that",
+  "the",
+  "they",
+  "thi",
+  "to",
+  "we",
+  "well",
+  "with",
+  "y",
+  "you",
+  "your"
+ ],
+ "glossary": [
+  [
+   "गोलभेँडा",
+   "tomato"
+  ],
+  [
+   "खुर्सानी",
+   "chilli"
+  ],
+  [
+   "आलु",
+   "potato"
+  ],
+  [
+   "प्याज",
+   "onion"
+  ],
+  [
+   "लसुन",
+   "garlic"
+  ],
+  [
+   "अदुवा",
+   "ginger"
+  ],
+  [
+   "काउली",
+   "cauliflower"
+  ],
+  [
+   "बन्दा",
+   "cabbage"
+  ],
+  [
+   "मुला",
+   "radish"
+  ],
+  [
+   "गाजर",
+   "carrot"
+  ],
+  [
+   "काँक्रो",
+   "cucumber"
+  ],
+  [
+   "फर्सी",
+   "pumpkin"
+  ],
+  [
+   "करेला",
+   "bitter gourd"
+  ],
+  [
+   "भिन्डी",
+   "okra"
+  ],
+  [
+   "भन्टा",
+   "aubergine"
+  ],
+  [
+   "सिमी",
+   "beans"
+  ],
+  [
+   "केराउ",
+   "peas"
+  ],
+  [
+   "साग",
+   "greens"
+  ],
+  [
+   "गुन्द्रुक",
+   "gundruk, dried sour greens"
+  ],
+  [
+   "तामा",
+   "bamboo shoots"
+  ],
+  [
+   "मस्यौरा",
+   "lentil and vegetable balls"
+  ],
+  [
+   "तरकारी",
+   "vegetables, curry"
+  ],
+  [
+   "मासु",
+   "meat"
+  ],
+  [
+   "कुखुरा",
+   "chicken"
+  ],
+  [
+   "खसी",
+   "goat meat"
+  ],
+  [
+   "माछा",
+   "fish"
+  ],
+  [
+   "अण्डा",
+   "egg"
+  ],
+  [
+   "भात",
+   "cooked rice"
+  ],
+  [
+   "चामल",
+   "uncooked rice"
+  ],
+  [
+   "दाल",
+   "lentils"
+  ],
+  [
+   "पिठो",
+   "flour"
+  ],
+  [
+   "रोटी",
+   "flat bread"
+  ],
+  [
+   "चिउरा",
+   "beaten rice"
+  ],
+  [
+   "सेलरोटी",
+   "sel roti, sweet rice ring"
+  ],
+  [
+   "ढिँडो",
+   "dhindo, thick buckwheat or maize porridge"
+  ],
+  [
+   "अचार",
+   "pickle"
+  ],
+  [
+   "नुन",
+   "salt"
+  ],
+  [
+   "चिनी",
+   "sugar"
+  ],
+  [
+   "बेसार",
+   "turmeric"
+  ],
+  [
+   "जिरा",
+   "cumin"
+  ],
+  [
+   "मेथी",
+   "fenugreek"
+  ],
+  [
+   "धनियाँ",
+   "coriander"
+  ],
+  [
+   "तोरीको तेल",
+   "mustard oil"
+  ],
+  [
+   "घिउ",
+   "ghee"
+  ],
+  [
+   "दही",
+   "yoghurt"
+  ],
+  [
+   "मोही",
+   "buttermilk"
+  ],
+  [
+   "दूध",
+   "milk"
+  ],
+  [
+   "चिया",
+   "tea"
+  ],
+  [
+   "मह",
+   "honey"
+  ],
+  [
+   "स्याउ",
+   "apple"
+  ],
+  [
+   "सुन्तला",
+   "orange"
+  ],
+  [
+   "केरा",
+   "banana"
+  ],
+  [
+   "आँप",
+   "mango"
+  ],
+  [
+   "कागती",
+   "lemon"
+  ],
+  [
+   "मेवा",
+   "papaya"
+  ],
+  [
+   "खाजा",
+   "snack"
+  ],
+  [
+   "झोल",
+   "soup, broth"
+  ],
+  [
+   "पिरो",
+   "spicy hot"
+  ],
+  [
+   "अमिलो",
+   "sour"
+  ],
+  [
+   "गुलियो",
+   "sweet"
+  ],
+  [
+   "नुनिलो",
+   "salty"
+  ],
+  [
+   "तितो",
+   "bitter"
+  ],
+  [
+   "चर्को",
+   "too strong"
+  ],
+  [
+   "बासी",
+   "from yesterday, stale"
+  ],
+  [
+   "काँचो",
+   "raw, unripe"
+  ],
+  [
+   "थाल",
+   "plate"
+  ],
+  [
+   "कचौरा",
+   "bowl"
+  ],
+  [
+   "गिलास",
+   "glass"
+  ],
+  [
+   "चम्चा",
+   "spoon"
+  ],
+  [
+   "चक्कु",
+   "knife"
+  ],
+  [
+   "कराई",
+   "wok"
+  ],
+  [
+   "भाँडा",
+   "dishes, pots"
+  ],
+  [
+   "चुलो",
+   "stove"
+  ],
+  [
+   "भान्सा",
+   "kitchen"
+  ],
+  [
+   "कोठा",
+   "room"
+  ],
+  [
+   "ढोका",
+   "door"
+  ],
+  [
+   "झ्याल",
+   "window"
+  ],
+  [
+   "छत",
+   "roof (flat, one walks on it)"
+  ],
+  [
+   "छाना",
+   "ceiling (roof that covers)"
+  ],
+  [
+   "भर्‍याङ",
+   "stairs"
+  ],
+  [
+   "सिँढी",
+   "stairs"
+  ],
+  [
+   "बगैँचा",
+   "garden"
+  ],
+  [
+   "करेसाबारी",
+   "vegetable garden"
+  ],
+  [
+   "आँगन",
+   "yard"
+  ],
+  [
+   "धारा",
+   "tap"
+  ],
+  [
+   "बत्ती",
+   "light, electricity"
+  ],
+  [
+   "साँचो",
+   "key"
+  ],
+  [
+   "दराज",
+   "cupboard"
+  ],
+  [
+   "ओछ्यान",
+   "bed"
+  ],
+  [
+   "सिरक",
+   "quilt"
+  ],
+  [
+   "तकिया",
+   "pillow"
+  ],
+  [
+   "ऐना",
+   "mirror"
+  ],
+  [
+   "कुचो",
+   "broom"
+  ],
+  [
+   "साबुन",
+   "soap"
+  ],
+  [
+   "लुगा",
+   "clothes"
+  ],
+  [
+   "जुत्ता",
+   "shoes"
+  ],
+  [
+   "चप्पल",
+   "sandals"
+  ],
+  [
+   "मोजा",
+   "socks"
+  ],
+  [
+   "टोपी",
+   "hat"
+  ],
+  [
+   "चस्मा",
+   "glasses"
+  ],
+  [
+   "छाता",
+   "umbrella"
+  ],
+  [
+   "झोला",
+   "bag"
+  ],
+  [
+   "पैसा",
+   "money"
+  ],
+  [
+   "साहु",
+   "shopkeeper, lender"
+  ],
+  [
+   "पसल",
+   "shop"
+  ],
+  [
+   "महँगो",
+   "expensive"
+  ],
+  [
+   "सस्तो",
+   "cheap"
+  ],
+  [
+   "बाटो",
+   "road, way"
+  ],
+  [
+   "चोक",
+   "crossing, square"
+  ],
+  [
+   "हिलो",
+   "mud"
+  ],
+  [
+   "जाम",
+   "traffic jam"
+  ],
+  [
+   "गाडी",
+   "car, vehicle"
+  ],
+  [
+   "साइकल",
+   "bicycle"
+  ],
+  [
+   "भाडा",
+   "fare, rent"
+  ],
+  [
+   "टिकट",
+   "ticket"
+  ],
+  [
+   "खुट्टा",
+   "leg, foot"
+  ],
+  [
+   "घुँडा",
+   "knee"
+  ],
+  [
+   "हात",
+   "hand, arm"
+  ],
+  [
+   "कम्मर",
+   "lower back"
+  ],
+  [
+   "ढाड",
+   "back"
+  ],
+  [
+   "टाउको",
+   "head"
+  ],
+  [
+   "पेट",
+   "stomach"
+  ],
+  [
+   "दाँत",
+   "tooth"
+  ],
+  [
+   "आँखा",
+   "eye"
+  ],
+  [
+   "कान",
+   "ear"
+  ],
+  [
+   "घाँटी",
+   "throat, neck"
+  ],
+  [
+   "कपाल",
+   "hair"
+  ],
+  [
+   "निधार",
+   "forehead"
+  ],
+  [
+   "अनुहार",
+   "face"
+  ],
+  [
+   "ज्वरो",
+   "fever"
+  ],
+  [
+   "रुघा",
+   "cold (illness)"
+  ],
+  [
+   "खोकी",
+   "cough"
+  ],
+  [
+   "औषधि",
+   "medicine"
+  ],
+  [
+   "बिरामी",
+   "ill"
+  ],
+  [
+   "सन्चो",
+   "well, in good health"
+  ],
+  [
+   "निको",
+   "healed, better"
+  ],
+  [
+   "थकाइ",
+   "tiredness"
+  ],
+  [
+   "निद्रा",
+   "sleep"
+  ],
+  [
+   "सपना",
+   "dream"
+  ],
+  [
+   "भोक",
+   "hunger"
+  ],
+  [
+   "तिर्खा",
+   "thirst"
+  ],
+  [
+   "घाम",
+   "sun, sunshine"
+  ],
+  [
+   "पानी पर्नु",
+   "to rain"
+  ],
+  [
+   "बादल",
+   "cloud"
+  ],
+  [
+   "हुरी",
+   "storm"
+  ],
+  [
+   "चिसो",
+   "cold (weather, things)"
+  ],
+  [
+   "जाडो",
+   "cold weather, winter"
+  ],
+  [
+   "गर्मी",
+   "hot weather"
+  ],
+  [
+   "झरी",
+   "days of rain"
+  ],
+  [
+   "भुइँचालो",
+   "earthquake"
+  ],
+  [
+   "भूकम्प",
+   "earthquake"
+  ],
+  [
+   "परेवा",
+   "pigeon"
+  ],
+  [
+   "कुकुर",
+   "dog"
+  ],
+  [
+   "बिरालो",
+   "cat"
+  ],
+  [
+   "गाई",
+   "cow"
+  ],
+  [
+   "भैँसी",
+   "buffalo"
+  ],
+  [
+   "बाख्रा",
+   "goat"
+  ],
+  [
+   "चरा",
+   "bird"
+  ],
+  [
+   "लामखुट्टे",
+   "mosquito"
+  ],
+  [
+   "मुसा",
+   "mouse"
+  ],
+  [
+   "सर्प",
+   "snake"
+  ],
+  [
+   "खेत",
+   "paddy field"
+  ],
+  [
+   "बारी",
+   "dry field, plot"
+  ],
+  [
+   "रूख",
+   "tree"
+  ],
+  [
+   "बिरुवा",
+   "plant"
+  ],
+  [
+   "फूल",
+   "flower"
+  ],
+  [
+   "दाइ",
+   "older brother"
+  ],
+  [
+   "भाइ",
+   "younger brother"
+  ],
+  [
+   "दिदी",
+   "older sister"
+  ],
+  [
+   "बहिनी",
+   "younger sister"
+  ],
+  [
+   "भाउजू",
+   "older brother's wife"
+  ],
+  [
+   "बुहारी",
+   "daughter-in-law"
+  ],
+  [
+   "ज्वाइँ",
+   "son-in-law"
+  ],
+  [
+   "छोरा",
+   "son"
+  ],
+  [
+   "छोरी",
+   "daughter"
+  ],
+  [
+   "नाति",
+   "grandson"
+  ],
+  [
+   "नातिनी",
+   "granddaughter"
+  ],
+  [
+   "हजुरबुवा",
+   "grandfather"
+  ],
+  [
+   "हजुरआमा",
+   "grandmother"
+  ],
+  [
+   "काका",
+   "father's younger brother, uncle"
+  ],
+  [
+   "काकी",
+   "uncle's wife, aunt"
+  ],
+  [
+   "मामा",
+   "mother's brother"
+  ],
+  [
+   "माइजू",
+   "mother's brother's wife"
+  ],
+  [
+   "फुपू",
+   "father's sister"
+  ],
+  [
+   "सानिमा",
+   "mother's younger sister"
+  ],
+  [
+   "छिमेकी",
+   "neighbour"
+  ],
+  [
+   "साथी",
+   "friend"
+  ],
+  [
+   "पाहुना",
+   "guest"
+  ],
+  [
+   "हाकिम",
+   "boss"
+  ],
+  [
+   "जागिर",
+   "job"
+  ],
+  [
+   "बिदा",
+   "day off, holiday"
+  ],
+  [
+   "तलब",
+   "salary"
+  ],
+  [
+   "बैठक",
+   "meeting"
+  ],
+  [
+   "पढाइ",
+   "studies"
+  ],
+  [
+   "परीक्षा",
+   "exam"
+  ],
+  [
+   "बिहे",
+   "wedding, marriage"
+  ],
+  [
+   "जन्मदिन",
+   "birthday"
+  ],
+  [
+   "दसैँ",
+   "Dashain festival"
+  ],
+  [
+   "तिहार",
+   "Tihar festival"
+  ],
+  [
+   "टीका",
+   "tika, blessing on the forehead"
+  ],
+  [
+   "पूजा",
+   "worship, prayer"
+  ],
+  [
+   "मन्दिर",
+   "temple"
+  ],
+  [
+   "गाउँ",
+   "village"
+  ],
+  [
+   "पहाड",
+   "hills"
+  ],
+  [
+   "नदी",
+   "river"
+  ],
+  [
+   "गीत",
+   "song"
+  ],
+  [
+   "पत्रिका",
+   "newspaper"
+  ],
+  [
+   "समाचार",
+   "news"
+  ],
+  [
+   "किताब",
+   "book"
+  ],
+  [
+   "कुरा",
+   "thing, matter, talk"
+  ],
+  [
+   "गफ",
+   "chat"
+  ],
+  [
+   "झगडा",
+   "quarrel"
+  ],
+  [
+   "माया",
+   "love"
+  ],
+  [
+   "रिस",
+   "anger"
+  ],
+  [
+   "डर",
+   "fear"
+  ],
+  [
+   "लाज",
+   "shyness"
+  ],
+  [
+   "हाँसो",
+   "laughter"
+  ],
+  [
+   "दुःख",
+   "hardship, sorrow"
+  ],
+  [
+   "पछुतो",
+   "regret"
+  ],
+  [
+   "याद",
+   "memory, missing someone"
+  ],
+  [
+   "सम्झना",
+   "memory, missing someone"
+  ],
+  [
+   "अल्छी",
+   "lazy"
+  ],
+  [
+   "चलाख",
+   "clever"
+  ],
+  [
+   "बिचरा",
+   "poor thing"
+  ],
+  [
+   "फोहोर",
+   "dirty, rubbish"
+  ],
+  [
+   "सफा",
+   "clean"
+  ],
+  [
+   "नयाँ",
+   "new"
+  ],
+  [
+   "पुरानो",
+   "old (things)"
+  ],
+  [
+   "बूढो",
+   "old (people)"
+  ],
+  [
+   "हिजो",
+   "yesterday"
+  ],
+  [
+   "अस्ति",
+   "the day before yesterday, the other day"
+  ],
+  [
+   "भोलि",
+   "tomorrow"
+  ],
+  [
+   "पर्सि",
+   "the day after tomorrow"
+  ],
+  [
+   "अघि",
+   "a moment ago"
+  ],
+  [
+   "भर्खर",
+   "just now"
+  ],
+  [
+   "अबेर",
+   "late"
+  ],
+  [
+   "सबेरै",
+   "early"
+  ],
+  [
+   "बेलुका",
+   "evening"
+  ],
+  [
+   "दिउँसो",
+   "in the daytime, afternoon"
+  ],
+  [
+   "एकछिन",
+   "for a moment"
+  ],
+  [
+   "बेलाबेलामा",
+   "now and then"
+  ],
+  [
+   "दालभात",
+   "food, meal, dinner"
+  ],
+  [
+   "खाजा",
+   "something small to eat"
+  ],
+  [
+   "एक जना",
+   "one person"
+  ],
+  [
+   "दुई",
+   "two"
+  ],
+  [
+   "तीन",
+   "three"
+  ],
+  [
+   "चार",
+   "four"
+  ],
+  [
+   "पाँच",
+   "five"
+  ],
+  [
+   "छ वटा",
+   "six"
+  ],
+  [
+   "सात",
+   "seven"
+  ],
+  [
+   "आठ",
+   "eight"
+  ],
+  [
+   "नौ",
+   "nine"
+  ],
+  [
+   "दश",
+   "ten"
+  ],
+  [
+   "बाह्र",
+   "twelve"
+  ],
+  [
+   "पन्ध्र",
+   "fifteen"
+  ],
+  [
+   "बीस",
+   "twenty"
+  ],
+  [
+   "पच्चीस",
+   "twenty-five"
+  ],
+  [
+   "तीस",
+   "thirty"
+  ],
+  [
+   "चालीस",
+   "forty"
+  ],
+  [
+   "पचास",
+   "fifty"
+  ],
+  [
+   "साठी",
+   "sixty"
+  ],
+  [
+   "सय",
+   "hundred"
+  ],
+  [
+   "हजार",
+   "thousand"
+  ],
+  [
+   "गणित",
+   "maths"
+  ],
+  [
+   "विद्यार्थी",
+   "student, students"
+  ],
+  [
+   "स्कुल",
+   "school"
+  ],
+  [
+   "घण्टा",
+   "hour, hours"
+  ],
+  [
+   "वर्ष",
+   "year, years"
+  ],
+  [
+   "महिना",
+   "month"
+  ],
+  [
+   "हप्ता",
+   "week"
+  ],
+  [
+   "ब्याट्री",
+   "battery"
+  ],
+  [
+   "बिल",
+   "bill"
+  ],
+  [
+   "खबर",
+   "news (something that happened)"
+  ]
+ ],
+ "hindi": [
+  "अच्छा",
+  "अभि",
+  "आओ",
+  "आप",
+  "आपको",
+  "उनको",
+  "और",
+  "करो",
+  "कल",
+  "कैसे",
+  "क्यो",
+  "खाओ",
+  "चाय",
+  "जल्दि",
+  "जाओ",
+  "ठिकहै",
+  "तुम",
+  "तुम्हारा",
+  "था",
+  "थि",
+  "थोड़ा",
+  "थोडा",
+  "देखो",
+  "नहि",
+  "परसो",
+  "पिओ",
+  "पियो",
+  "पैसे",
+  "मत",
+  "मुझे",
+  "मे",
+  "मेरेको",
+  "ये",
+  "रहा",
+  "रहि",
+  "रहे",
+  "रोटिया",
+  "लेकिन",
+  "वहुत",
+  "वेटा",
+  "वैठो",
+  "वो",
+  "वोलो",
+  "सव्जि",
+  "सिर्फ",
+  "सुनो",
+  "हम",
+  "हमे",
+  "हा",
+  "है।"
+ ],
+ "book": [
+  "अत्यन्त",
+  "अनुभव",
+  "अवस्था",
+  "अवस्य",
+  "अस्तव्यस्त",
+  "आवस्यकता",
+  "उत्तम",
+  "उपलव्ध",
+  "कृपया",
+  "चाहन्छ",
+  "चिन्तित",
+  "तथापि",
+  "थकित",
+  "धन्यवाद",
+  "ध्वनि",
+  "निवास",
+  "पस्चात्",
+  "पुत्र",
+  "पुत्रि",
+  "प्रतिक्सा",
+  "प्रयास",
+  "प्रयोग",
+  "प्रसन्न",
+  "प्रससा",
+  "प्रिय",
+  "भावुक",
+  "भोजन",
+  "महसुस",
+  "यद्यपि",
+  "रात्रि",
+  "विस्राम",
+  "व्यवस्थित",
+  "व्यस्त",
+  "समस्या",
+  "सम्पुर्न",
+  "सहायता",
+  "साहस",
+  "सुनिस्चित",
+  "सुन्दर",
+  "सुभ",
+  "सुरक्सित",
+  "स्वागत",
+  "स्वादिस्ट",
+  "हेरचाह"
+ ],
+ "stems": [
+  "अगाल",
+  "अड्क",
+  "अत्ता",
+  "अल्झ",
+  "आ",
+  "आइ",
+  "आइपुग",
+  "आत्ति",
+  "आरा",
+  "उठ",
+  "उठा",
+  "उड",
+  "उतार",
+  "उत्र",
+  "उफ्र",
+  "उमा",
+  "उमार",
+  "उमाल",
+  "उम्र",
+  "उम्ल",
+  "उव्जा",
+  "ओइल",
+  "ओइला",
+  "ओछ्या",
+  "ओढ",
+  "ओर्ल",
+  "ओसार",
+  "कटा",
+  "कमा",
+  "करा",
+  "कराउ",
+  "कस",
+  "काट",
+  "किन",
+  "कुट",
+  "कुद",
+  "कुर",
+  "कुह",
+  "केला",
+  "कोर",
+  "खन",
+  "खस",
+  "खसा",
+  "खा",
+  "खुल",
+  "खुवा",
+  "खेल",
+  "खोज",
+  "खोल",
+  "गइ",
+  "गन",
+  "गफि",
+  "गर",
+  "गरा",
+  "गरि",
+  "गल",
+  "गा",
+  "गाड",
+  "घट",
+  "घटा",
+  "घुम",
+  "घुमा",
+  "घुर",
+  "घुस",
+  "घोल",
+  "चड",
+  "चढ",
+  "चपा",
+  "चल",
+  "चला",
+  "चाख",
+  "चाहि",
+  "चिच्या",
+  "चिन",
+  "चिना",
+  "चिस्या",
+  "चिस्स",
+  "चुम",
+  "चुस",
+  "चुहि",
+  "छा",
+  "छाड",
+  "छान",
+  "छाप",
+  "छिर",
+  "छु",
+  "छुट",
+  "छुटा",
+  "छोड",
+  "जगा",
+  "जना",
+  "जन्म",
+  "जम",
+  "जला",
+  "जा",
+  "जान",
+  "जि",
+  "जित",
+  "जुट",
+  "जोख",
+  "जोड",
+  "जोत",
+  "झगड",
+  "झगडा",
+  "झर",
+  "झिक",
+  "झुन्डि",
+  "झेल",
+  "टार",
+  "टाल",
+  "टास",
+  "टिक",
+  "टिप",
+  "टिपा",
+  "टुग्या",
+  "टुट",
+  "टेक",
+  "टोक",
+  "ठग",
+  "ठगा",
+  "ठान",
+  "ठेल",
+  "डढ",
+  "डर",
+  "डरा",
+  "डुव",
+  "ढाट",
+  "ढिल",
+  "तता",
+  "तर",
+  "तर्स",
+  "तर्सा",
+  "ताक",
+  "ताछ",
+  "तात",
+  "तान",
+  "तार",
+  "तिर",
+  "तोड",
+  "त्याग",
+  "थका",
+  "थप",
+  "थाक",
+  "थाप",
+  "थुन",
+  "दल",
+  "दि",
+  "दुख",
+  "दुखा",
+  "देख",
+  "देखा",
+  "देखि",
+  "दौड",
+  "दौडा",
+  "धकेल",
+  "धु",
+  "धुन",
+  "धुवा",
+  "नचा",
+  "नाच",
+  "नाप",
+  "निकाल",
+  "निको",
+  "निचोर",
+  "निदा",
+  "निभ",
+  "निभा",
+  "निल",
+  "निस्क",
+  "नुहा",
+  "पका",
+  "पक्र",
+  "पख",
+  "पखाल",
+  "पछ्या",
+  "पट्या",
+  "पठ",
+  "पठा",
+  "पढ",
+  "पढा",
+  "पर",
+  "पर्ख",
+  "पल्ट",
+  "पस",
+  "पस्क",
+  "पहिर",
+  "पा",
+  "पाइ",
+  "पाक",
+  "पार",
+  "पाल",
+  "पि",
+  "पिया",
+  "पिला",
+  "पुग",
+  "पुछ",
+  "पुर्या",
+  "पोख",
+  "पोल",
+  "फका",
+  "फर्क",
+  "फर्का",
+  "फल",
+  "फला",
+  "फस",
+  "फसा",
+  "फाल",
+  "फुक",
+  "फुकाल",
+  "फुट",
+  "फुल",
+  "फुला",
+  "फेर",
+  "फैलि",
+  "भइ",
+  "भन",
+  "भनि",
+  "भर",
+  "भाग",
+  "भाच",
+  "भिज",
+  "भिजा",
+  "भुक",
+  "भुट",
+  "भुल",
+  "भुला",
+  "भेट",
+  "भेटा",
+  "भेटि",
+  "भेटिइ",
+  "भोग",
+  "मना",
+  "मन्जुर",
+  "मर",
+  "माग",
+  "माझ",
+  "मान",
+  "मार",
+  "मिच",
+  "मिल",
+  "मिला",
+  "मिसा",
+  "मुस्कुर",
+  "मेटा",
+  "मौला",
+  "रग",
+  "रमा",
+  "रह",
+  "राख",
+  "रिस",
+  "रिसा",
+  "रु",
+  "रुग",
+  "रुच",
+  "रुवा",
+  "रोक",
+  "रोकि",
+  "रोप",
+  "लग",
+  "लगा",
+  "लजा",
+  "लड",
+  "ला",
+  "लाग",
+  "लि",
+  "लुक",
+  "लुका",
+  "लुगा",
+  "लेख",
+  "लैजा",
+  "ल्या",
+  "वग",
+  "वच",
+  "वचा",
+  "वज",
+  "वजा",
+  "वढ",
+  "वढा",
+  "वढार",
+  "वता",
+  "वदल",
+  "वन",
+  "वना",
+  "वनि",
+  "वल",
+  "वस",
+  "वसा",
+  "वाच",
+  "वाड",
+  "वाध",
+  "वाल",
+  "विग्र",
+  "विग्रि",
+  "विता",
+  "विरा",
+  "विर्स",
+  "विर्सा",
+  "विसा",
+  "वुझ",
+  "वुझा",
+  "वुन",
+  "वेच",
+  "वेचा",
+  "वोक",
+  "वोका",
+  "वोल",
+  "वोला",
+  "व्युझ",
+  "सक",
+  "सकि",
+  "सघ",
+  "सघा",
+  "सजा",
+  "सड",
+  "समझा",
+  "समा",
+  "समात",
+  "सम्झ",
+  "सम्झा",
+  "सम्हाल",
+  "सर",
+  "साट",
+  "सार",
+  "सि",
+  "सिक",
+  "सिका",
+  "सिध्या",
+  "सिला",
+  "सुक",
+  "सुका",
+  "सुघ",
+  "सुत",
+  "सुता",
+  "सुन",
+  "सुना",
+  "सुनि",
+  "सेक",
+  "सोच",
+  "सोध",
+  "हट",
+  "हटा",
+  "हरा",
+  "हराइ",
+  "हसा",
+  "हान",
+  "हार",
+  "हाल",
+  "हास",
+  "हिड",
+  "हिडा",
+  "हुर्क",
+  "हेर"
+ ],
+ "helps": [
+  "दि",
+  "हाल",
+  "सक",
+  "रह",
+  "राख",
+  "र"
+ ],
+ "tails": [
+  "लाइ",
+  "ले",
+  "को",
+  "का",
+  "कि",
+  "मा",
+  "वाट",
+  "सग",
+  "हरु",
+  "हरुको",
+  "पनि",
+  "नै",
+  "तिर",
+  "भन्दा",
+  "जस्तो",
+  "सम्म",
+  "मै",
+  "कै",
+  "लाइ"
+ ],
+ "ends": [
+  "लाई",
+  "ले",
+  "को",
+  "का",
+  "की",
+  "मा",
+  "बाट",
+  "सँग",
+  "हरू",
+  "हरूको",
+  "पनि",
+  "नै",
+  "तिर",
+  "भन्दा",
+  "जस्तो",
+  "सम्म",
+  "मै",
+  "कै",
+  "लाइ"
+ ],
+ "third": "वुवा|आमा|दाइ|दिदि|काका|काकि|उहा|हजुरवुवा|हजुरआमा|ससुर|सासु|गुरु|डाक्टर|मामा|माइजु|फुपु|हरि|वहा",
+ "later": "भोलि|पर्सि|पछि|अर्को|अर्कोपटक|पुगेर|गएर|फर्किदा|जादा|आउदा|वेलुकि",
+ "small": [
+  "अनि",
+  "अलि",
+  "के",
+  "गर",
+  "छ",
+  "त",
+  "तिमि",
+  "तिमिलाइ",
+  "तिम्रो",
+  "त्यो",
+  "न",
+  "नि",
+  "पनि",
+  "भयो",
+  "म",
+  "मलाइ",
+  "मेरो",
+  "यो",
+  "ल",
+  "हुन्छ",
+  "है",
+  "हो"
+ ],
+ "keep": [
+  "आज",
+  "उठ",
+  "काट",
+  "किन",
+  "खेल",
+  "खोल",
+  "गर",
+  "घुम",
+  "चल",
+  "छ",
+  "छोड",
+  "जब",
+  "टिप",
+  "त",
+  "तब",
+  "तर",
+  "तिर",
+  "थप",
+  "देख",
+  "न",
+  "पख",
+  "पढ",
+  "पर्ख",
+  "पुग",
+  "फर्क",
+  "बस",
+  "बाट",
+  "बिर्स",
+  "बोल",
+  "भन",
+  "म",
+  "मान",
+  "यसमा",
+  "र",
+  "रह",
+  "राख",
+  "ल",
+  "लेख",
+  "सँग",
+  "सब",
+  "समात",
+  "सम्झ",
+  "सिक",
+  "सुत",
+  "सुन",
+  "सोध",
+  "हाँस",
+  "हाल",
+  "हेर",
+  "हैन",
+  "होइन"
+ ]
+}

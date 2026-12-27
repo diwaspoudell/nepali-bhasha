@@ -1,6 +1,6 @@
 import Foundation
 
-/// The few calls of ONNX Runtime's C interface that the listening model needs. Not for two threads at once: `Listener` sees to that.
+/// The few calls of ONNX Runtime's C interface that the listening model and the voices need. Not for two threads at once: `Listener` and `Speaker` see to that.
 final class Runtime {
     struct Trouble: Error { let text: String }
     private let api: UnsafePointer<OrtApi>
@@ -30,6 +30,18 @@ final class Runtime {
             try check(api.pointee.GetTensorTypeAndShape(out, &info)); try check(api.pointee.GetTensorShapeElementCount(info, &count)); try check(api.pointee.GetTensorMutableData(out, &p))
             return Array(UnsafeBufferPointer(start: p?.assumingMemoryBound(to: Float.self), count: p == nil ? 0 : count))
         } }
+    }
+    /// Any inputs by name, one output of numbers.
+    func run(_ inputs: [(name: String, bytes: UnsafeMutableRawBufferPointer, shape: [Int64], type: ONNXTensorElementDataType)], out name: String) throws -> [Float] {
+        var values: [OpaquePointer?] = [], out: OpaquePointer?, info: OpaquePointer?, names: [UnsafePointer<CChar>?] = []
+        defer { for v in values + [out] { api.pointee.ReleaseValue(v) }; api.pointee.ReleaseTensorTypeAndShapeInfo(info); for n in names { free(UnsafeMutablePointer(mutating: n)) } }
+        for i in inputs {
+            var v: OpaquePointer?; try check(api.pointee.CreateTensorWithDataAsOrtValue(memory, i.bytes.baseAddress, i.bytes.count, i.shape, i.shape.count, i.type, &v)); values.append(v); names.append(UnsafePointer(strdup(i.name)))
+        }
+        try name.withCString { try check(api.pointee.Run(session, nil, names, values, values.count, [$0], 1, &out)) }
+        var count = 0, p: UnsafeMutableRawPointer?
+        try check(api.pointee.GetTensorTypeAndShape(out, &info)); try check(api.pointee.GetTensorShapeElementCount(info, &count)); try check(api.pointee.GetTensorMutableData(out, &p))
+        return Array(UnsafeBufferPointer(start: p?.assumingMemoryBound(to: Float.self), count: p == nil ? 0 : count))
     }
     private func check(_ s: OpaquePointer?) throws {
         guard let s else { return }

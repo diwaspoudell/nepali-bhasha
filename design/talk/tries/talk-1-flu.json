@@ -1,0 +1,152 @@
+{
+ "who": "aama",
+ "level": "",
+ "talk": [
+  {
+   "role": "user",
+   "content": "आमा, म आइपुगेँ। कस्तो भोक लाग्यो"
+  },
+  {
+   "role": "assistant",
+   "content": "छिटो भित्र आऊ। भात र दाल तयार छ, बस।",
+   "means": "Mother, I have arrived. I am very hungry.",
+   "en": "Come in quickly. The rice and dal are ready, sit down.",
+   "faults": [],
+   "tries": 1
+  },
+  {
+   "role": "user",
+   "content": "बाटोमा दुई घण्टा जाममा परेँ नि आज"
+  },
+  {
+   "role": "assistant",
+   "content": "दुई घण्टा? तिमी त थाकेको होला। आऊ, केही बेर बस।",
+   "means": "I got stuck in traffic on the road for two hours today.",
+   "en": "Two hours? You must be tired. Come and sit down for a while.",
+   "faults": [
+    "तिमी with होला"
+   ],
+   "tries": 3
+  },
+  {
+   "role": "user",
+   "content": "अनि आज दिनभरि के गर्नुभयो त तपाईंले?"
+  },
+  {
+   "role": "assistant",
+   "content": "छतमा तरकारीलाई पानी दिँदै थिएँ। धेरै तातो थियो।",
+   "means": "What did you do all day today?",
+   "en": "I was watering the vegetables on the roof. It was quite hot.",
+   "faults": [],
+   "tries": 1
+  },
+  {
+   "role": "user",
+   "content": "गोलभेँडा फलेको छ त छतमा?"
+  },
+  {
+   "role": "assistant",
+   "content": "हो, राम्ररी पाकेका छन्। धेरै रातो देखिएका छन्।",
+   "means": "Are the tomatoes growing on the roof?",
+   "en": "Yes, they are ripening nicely. They look very red.",
+   "faults": [],
+   "tries": 1
+  },
+  {
+   "role": "user",
+   "content": "भोलि त्यसैको अचार बनाऊँ न"
+  },
+  {
+   "role": "assistant",
+   "content": "साँच्चै? एकदम पिरो बनाऊ है। मलाई तिम्रो अचार धेरै मन पर्छ।",
+   "means": "Tomorrow, I will make a pickle of that.",
+   "en": "Really? You must make it spicy. I love your pickles.",
+   "faults": [],
+   "tries": 2
+  },
+  {
+   "role": "user",
+   "content": "बुवा कता हुनुहुन्छ?"
+  },
+  {
+   "role": "assistant",
+   "content": "बुवा छिमेकी हरि कहाँ चिया खान जानुभएको छ।",
+   "means": "Where is Buwa?",
+   "en": "Buwa is at the neighbour Hari's, having tea.",
+   "faults": [],
+   "tries": 1
+  },
+  {
+   "role": "user",
+   "content": "हरिकाकाको छोरा अमेरिकाबाट आयो रे, सुन्नुभयो?"
+  },
+  {
+   "role": "assistant",
+   "content": "हो र? त्यो त एकदम राम्रो खबर भयो।",
+   "means": "I heard Hari's son came from America, did you hear?",
+   "en": "Oh really? That is wonderful news.",
+   "faults": [],
+   "tries": 1
+  },
+  {
+   "role": "user",
+   "content": "उसको बिहे गर्ने कुरा छ रे नि"
+  },
+  {
+   "role": "assistant",
+   "content": "उसको लागि त एकदम राम्रो खबर भयो।",
+   "means": "I hear there is talk of him getting married.",
+   "en": "That is lovely news for him.",
+   "faults": [],
+   "tries": 1
+  },
+  {
+   "role": "user",
+   "content": "तपाईंको बिहे कति वर्षमा भएको हो?"
+  },
+  {
+   "role": "assistant",
+   "content": "म सानैमा बिहे गरेँ।",
+   "means": "In how many years did your marriage happen?",
+   "en": "I married when I was young.",
+   "faults": [],
+   "tries": 1
+  },
+  {
+   "role": "user",
+   "content": "हाहा, अनि डर लागेन?"
+  },
+  {
+   "role": "assistant",
+   "content": "हो नि, खुसी थिएँ।",
+   "means": "Haha, and you weren't afraid?",
+   "en": "Of course not, I was happy.",
+   "faults": [],
+   "tries": 1
+  },
+  {
+   "role": "user",
+   "content": "म त बिहेको दिन रोएको रोयै थिएँ"
+  },
+  {
+   "role": "assistant",
+   "content": "तिमी त एकदम भावुक भएको रहेछौ।",
+   "means": "I was crying on my wedding day.",
+   "en": "You must have been very emotional.",
+   "faults": [],
+   "tries": 2
+  },
+  {
+   "role": "user",
+   "content": "ल म हात धोएर आउँछु, अनि सँगै खाऔँ"
+  },
+  {
+   "role": "assistant",
+   "content": "ल, अब छिटो गर। म यहाँ पर्खिरहेकी छु।",
+   "means": "Okay, I will wash my hands and come, and we will eat together.",
+   "en": "Hurry up then. I'm waiting here.",
+   "faults": [],
+   "tries": 1
+  }
+ ]
+}

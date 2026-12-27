@@ -8,18 +8,19 @@ Every piece of Nepali writing in `App`, `Widget`, `Shared`, `Core`,
 a line in a list and the same line on a screen are two pieces. A line put
 together from parts keeps a `{…}` where a part is filled in at run time. What the listening may
 only hear (`Meaning.swift`, `meaning.json`, `ways.json`) isn't counted: the app never says or shows it.
+Nor is what a free talk is made from (`talk.json`, `words.txt`): it stands in `design/talk`, unchecked, and the model makes up its own lines from it.
 
 | Where it comes from | Pieces |
 | --- | ---: |
-| course list (`course.json`) | 4957 |
+| course list (`course.json`) | 4959 |
 | earlier lessons (`content.json`, `things.json`, `answers.json`) | 3276 |
-| neither | 1212 |
+| neither | 1227 |
 
 Course and earlier include a line with the learner's own word for a
 relative in the place the list gives for it. Spaces, commas and the full stop
 don't make a line different; everything else does.
 
-## Neither list: 324 lines
+## Neither list: 338 lines
 
 Every line that stands in neither list, once, with everywhere it stands.
 "Seen or heard" is by where it stands: a screen, the app or the course code
@@ -56,20 +57,23 @@ word) can stand here and still be the one people hear.
 | अलि पिरो रहेछ | neither | `Core/Tests/NepaliCoreTests/PlaythroughTests.swift:73` |
 | अलि महँगो भयो राजु बुवा। | neither | `Core/Tests/NepaliCoreTests/Fixtures/scenes.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/scenes.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/scenes.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/scenes.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/scenes.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/scenes.json:1` |
 | अलिअलि बोल्छु | neither | `Core/Tests/NepaliCoreTests/PlaythroughTests.swift:73` |
-| अलिकति थप है? | seen and heard | `Core/Sources/NepaliCore/Resources/scenes.json:328`<br>`Core/Sources/NepaliCore/Resources/voices.json:1`<br>`design/scenes/recorded.json:1`<br>`design/scenes/scenes.js:16` |
+| अलिकति थप है? | seen and heard | `Core/Sources/NepaliCore/Resources/scenes.json:326`<br>`Core/Sources/NepaliCore/Resources/voices.json:1`<br>`design/scenes/recorded.json:1`<br>`design/scenes/scenes.js:16` |
 | अलिकति दिनुस् न | neither | `Core/Tests/NepaliCoreTests/PlaythroughTests.swift:73` |
 | अलिकति मात्रै दिनुस् न। | heard | `Core/Sources/NepaliCore/Resources/voices.json:1`<br>`Core/Sources/NepaliCore/Resources/voices.json:1`<br>`design/mockup/voice.js:1`<br>`design/mockup/voice.js:1` |
-| अलिकति! | seen and heard | `Core/Sources/NepaliCore/Resources/scenes.json:333`<br>`Core/Sources/NepaliCore/Resources/voices.json:1`<br>`Core/Tests/NepaliCoreTests/PlaythroughTests.swift:102`<br>`design/scenes/recorded.json:1`<br>`design/scenes/scenes.js:16` |
-| अहिले खान्नँ | neither | `Core/Tests/NepaliCoreTests/PlaythroughTests.swift:101` |
+| अलिकति! | seen and heard | `Core/Sources/NepaliCore/Resources/scenes.json:331`<br>`Core/Sources/NepaliCore/Resources/voices.json:1`<br>`Core/Tests/NepaliCoreTests/PlaythroughTests.swift:107`<br>`design/scenes/recorded.json:1`<br>`design/scenes/scenes.js:16` |
+| अहिले खान्नँ | neither | `Core/Tests/NepaliCoreTests/PlaythroughTests.swift:106` |
 | आएको | neither | `Core/Tests/NepaliCoreTests/Fixtures/scenes.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/scenes.json:1` |
+| आज के गर्नुभयो त? | seen | `App/Services/Autopilot.swift:39` |
+| आज छतमा चिसो हावा थियो। | seen | `App/Services/Autopilot.swift:29` |
 | आज त बिदा हो | neither | `Core/Tests/NepaliCoreTests/PlaythroughTests.swift:73` |
-| आज धेरै काम छ? | seen and heard | `Core/Sources/NepaliCore/Resources/scenes.json:293`<br>`Core/Sources/NepaliCore/Resources/voices.json:1`<br>`design/scenes/recorded.json:1`<br>`design/scenes/scenes.js:15` |
+| आज धेरै काम छ? | seen and heard | `Core/Sources/NepaliCore/Resources/scenes.json:291`<br>`Core/Sources/NepaliCore/Resources/voices.json:1`<br>`design/scenes/recorded.json:1`<br>`design/scenes/scenes.js:15` |
 | आठ सय पचास। | heard | `Core/Sources/NepaliCore/Resources/voices.json:1`<br>`Core/Sources/NepaliCore/Resources/voices.json:1`<br>`Core/Sources/NepaliCore/Resources/voices.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/scenes.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/scenes.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/scenes.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/scenes.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/scenes.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/scenes.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/scenes.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/scenes.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/scenes.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/scenes.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/scenes.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/scenes.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/scenes.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/scenes.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/scenes.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/scenes.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/scenes.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/scenes.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/scenes.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/scenes.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/scenes.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/scenes.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/scenes.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/scenes.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/scenes.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/scenes.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/scenes.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/scenes.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/scenes.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/scenes.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/scenes.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/scenes.json:1`<br>`design/mockup/voice.js:1`<br>`design/mockup/voice.js:1`<br>`design/mockup/voice.js:1` |
 | आठ सय पचासमा मिलाउनुस् न। | heard | `Core/Sources/NepaliCore/Resources/voices.json:1`<br>`Core/Sources/NepaliCore/Resources/voices.json:1`<br>`design/mockup/voice.js:1`<br>`design/mockup/voice.js:1` |
 | आठ सय। | heard | `Core/Sources/NepaliCore/Resources/voices.json:1`<br>`Core/Sources/NepaliCore/Resources/voices.json:1`<br>`Core/Sources/NepaliCore/Resources/voices.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/scenes.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/scenes.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/scenes.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/scenes.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/scenes.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/scenes.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/scenes.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/scenes.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/scenes.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/scenes.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/scenes.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/scenes.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/scenes.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/scenes.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/scenes.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/scenes.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/scenes.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/scenes.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/scenes.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/scenes.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/scenes.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/scenes.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/scenes.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/scenes.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/scenes.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/scenes.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/scenes.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/scenes.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/scenes.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/scenes.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/scenes.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/scenes.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/scenes.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/scenes.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/scenes.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/scenes.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/scenes.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/scenes.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/scenes.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/scenes.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/scenes.json:1`<br>`design/mockup/voice.js:1`<br>`design/mockup/voice.js:1`<br>`design/mockup/voice.js:1` |
 | आठ सयमा मिलाउनुस् न। | heard | `Core/Sources/NepaliCore/Resources/voices.json:1`<br>`Core/Sources/NepaliCore/Resources/voices.json:1`<br>`design/mockup/voice.js:1`<br>`design/mockup/voice.js:1` |
 | आफैँ | neither | `Core/Tests/NepaliCoreTests/Fixtures/scenes.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/scenes.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/scenes.json:1` |
 | आमा बुबा बुवा बा बाबा बाबु बाबुजी ममी मुमा माँ माई ड्याडी दाइ दाजु भाइ दिदी बहिनी काका काकी मामा माइजू फुपू फुपाजु ठूलोबुबा ठूलीआमा सानिमा सानोबुबा अङ्कल अंकल आन्टी छोरा छोरी श्रीमान श्रीमती लोग्ने स्वास्नी ससुरा सासु सम्धी सम्धिनी भाउजू देवर नन्द जेठान ज्वाइँ बुहारी भतिजा भतिजी भान्जा भान्जी नाति नातिनी हजुरआमा हजुरबुबा सर मिस म्याडम | neither | `Core/Tests/NepaliCoreTests/CoreTests.swift:271` |
+| आमा, म आइपुगेँ। आज अफिसमा धेरै बिजी थिएँ | seen | `App/Services/Autopilot.swift:49` |
 | उ | seen | `Core/Sources/NepaliCore/Catching.swift:80`<br>`Core/Sources/NepaliCore/Resources/pieces.txt:36`<br>`Core/Sources/NepaliCore/Resources/pieces.txt:200`<br>`design/mockup/course.js:2` |
 | उन | neither | `Core/Sources/NepaliCore/Resources/pieces.txt:164` |
 | ऊ | seen | `Core/Sources/NepaliCore/Catching.swift:80`<br>`Core/Sources/NepaliCore/Resources/pieces.txt:240` |
@@ -78,7 +82,7 @@ word) can stand here and still be the one people hear.
 | ऎ | neither | `Core/Sources/NepaliCore/Resources/pieces.txt:251` |
 | एँ | seen | `design/mockup/course.js:2` |
 | ए, के भयो आमा | neither | `Core/Tests/NepaliCoreTests/PlaythroughTests.swift:73` |
-| ए, राम्रो! | seen and heard | `Core/Sources/NepaliCore/Resources/scenes.json:398`<br>`Core/Sources/NepaliCore/Resources/voices.json:1`<br>`design/scenes/recorded.json:1`<br>`design/scenes/scenes.js:20` |
+| ए, राम्रो! | seen and heard | `Core/Sources/NepaliCore/Resources/scenes.json:396`<br>`Core/Sources/NepaliCore/Resources/voices.json:1`<br>`design/scenes/recorded.json:1`<br>`design/scenes/scenes.js:20` |
 | एक | neither | `Core/Sources/NepaliCore/Resources/pieces.txt:125`<br>`Core/Tests/NepaliCoreTests/Fixtures/scenes.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/scenes.json:1` |
 | एक हजार | seen | `design/mockup/content.js:81` |
 | एक हजार। | seen and heard | `Core/Sources/NepaliCore/Content.swift:79`<br>`Core/Sources/NepaliCore/Resources/voices.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/scenes.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/scenes.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/scenes.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/scenes.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/scenes.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/scenes.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/scenes.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/scenes.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/scenes.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/scenes.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/scenes.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/scenes.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/scenes.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/scenes.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/scenes.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/scenes.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/scenes.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/scenes.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/scenes.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/scenes.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/scenes.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/scenes.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/scenes.json:1`<br>`design/mockup/voice.js:1` |
@@ -93,11 +97,12 @@ word) can stand here and still be the one people hear.
 | ओ | seen | `Core/Sources/NepaliCore/Resources/pieces.txt:235`<br>`design/mockup/course.js:2` |
 | औ | seen | `Core/Sources/NepaliCore/Resources/pieces.txt:237`<br>`design/mockup/course.js:2` |
 | औषधि खाएर आराम गर्नुस् है | neither | `Core/Tests/NepaliCoreTests/PlaythroughTests.swift:73` |
-| औषधि खानुभयो | neither | `Core/Tests/NepaliCoreTests/PlaythroughTests.swift:103` |
-| औषधि खानुस् है। | seen and heard | `Core/Sources/NepaliCore/Resources/scenes.json:236`<br>`Core/Sources/NepaliCore/Resources/voices.json:1`<br>`Core/Sources/NepaliCore/Resources/voices.json:1`<br>`design/scenes/recorded.json:1`<br>`design/scenes/recorded.json:1`<br>`design/scenes/recorded.json:1`<br>`design/scenes/scenes.js:10` |
+| औषधि खानुभयो | neither | `Core/Tests/NepaliCoreTests/PlaythroughTests.swift:108` |
+| औषधि खानुस् है। | seen and heard | `Core/Sources/NepaliCore/Resources/scenes.json:234`<br>`Core/Sources/NepaliCore/Resources/voices.json:1`<br>`Core/Sources/NepaliCore/Resources/voices.json:1`<br>`design/scenes/recorded.json:1`<br>`design/scenes/recorded.json:1`<br>`design/scenes/recorded.json:1`<br>`design/scenes/scenes.js:10` |
 | कस्तो | neither | `Core/Tests/NepaliCoreTests/Fixtures/scenes.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/scenes.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/scenes.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/scenes.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/scenes.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/scenes.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/scenes.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/scenes.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/scenes.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/scenes.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/scenes.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/scenes.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/scenes.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/scenes.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/scenes.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/scenes.json:1` |
-| कस्तो छ? पिरो छ? | seen and heard | `Core/Sources/NepaliCore/Resources/scenes.json:323`<br>`Core/Sources/NepaliCore/Resources/voices.json:1`<br>`design/scenes/recorded.json:1`<br>`design/scenes/scenes.js:16` |
-| कहिले आउँछौ? | seen and heard | `Core/Sources/NepaliCore/Resources/scenes.json:353`<br>`Core/Sources/NepaliCore/Resources/voices.json:1`<br>`Core/Sources/NepaliCore/Resources/voices.json:1`<br>`design/scenes/recorded.json:1`<br>`design/scenes/recorded.json:1`<br>`design/scenes/scenes.js:17` |
+| कस्तो छ? पिरो छ? | seen and heard | `Core/Sources/NepaliCore/Resources/scenes.json:321`<br>`Core/Sources/NepaliCore/Resources/voices.json:1`<br>`design/scenes/recorded.json:1`<br>`design/scenes/scenes.js:16` |
+| कहिले आउ | neither | `Core/Tests/NepaliCoreTests/PlaythroughTests.swift:102` |
+| कहिले आउँछौ? | seen and heard | `Core/Sources/NepaliCore/Resources/scenes.json:351`<br>`Core/Sources/NepaliCore/Resources/voices.json:1`<br>`Core/Sources/NepaliCore/Resources/voices.json:1`<br>`design/scenes/recorded.json:1`<br>`design/scenes/recorded.json:1`<br>`design/scenes/scenes.js:17` |
 | का | neither | `Core/Sources/NepaliCore/Resources/pieces.txt:5`<br>`Core/Sources/NepaliCore/Resources/pieces.txt:43` |
 | कार | neither | `Core/Sources/NepaliCore/Resources/pieces.txt:112` |
 | कारी | neither | `Core/Sources/NepaliCore/Resources/pieces.txt:167` |
@@ -117,6 +122,7 @@ word) can stand here and still be the one people hear.
 | गर्न | neither | `Core/Sources/NepaliCore/Resources/pieces.txt:127` |
 | गर्ने | neither | `Core/Sources/NepaliCore/Resources/pieces.txt:153` |
 | गा | neither | `Core/Sources/NepaliCore/Resources/pieces.txt:151` |
+| गिटार? मलाई बजाएर सुनाउनु है! | seen | `App/Services/Autopilot.swift:108` |
 | घरमा | neither | `Core/Tests/NepaliCoreTests/Fixtures/scenes.json:1` |
 | ङ | neither | `Core/Sources/NepaliCore/Resources/pieces.txt:225` |
 | चार सय पचास। | heard | `Core/Sources/NepaliCore/Resources/voices.json:1`<br>`Core/Sources/NepaliCore/Resources/voices.json:1`<br>`Core/Sources/NepaliCore/Resources/voices.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/scenes.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/scenes.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/scenes.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/scenes.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/scenes.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/scenes.json:1`<br>`design/mockup/voice.js:1`<br>`design/mockup/voice.js:1`<br>`design/mockup/voice.js:1` |
@@ -147,6 +153,7 @@ word) can stand here and still be the one people hear.
 | ढ | seen | `Core/Sources/NepaliCore/Resources/pieces.txt:224`<br>`design/mockup/course.js:2` |
 | ण | neither | `Core/Sources/NepaliCore/Resources/pieces.txt:211` |
 | तपाईंलाई कस्तो छ? | neither | `Core/Tests/NepaliCoreTests/Fixtures/scenes.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/scenes.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/scenes.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/scenes.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/scenes.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/scenes.json:1` |
+| तपाईंले आज के गर्नुभयो? | seen | `App/Services/Autopilot.swift:49` |
 | तर पुग्यो। | neither | `Core/Tests/NepaliCoreTests/Fixtures/scenes.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/scenes.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/scenes.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/scenes.json:1` |
 | ता | neither | `Core/Sources/NepaliCore/Resources/pieces.txt:35` |
 | तिमी? | seen | `design/mockup/course.js:2` |
@@ -156,6 +163,7 @@ word) can stand here and still be the one people hear.
 | त्यति धेरै पिरो मन पर्दैन | neither | `Core/Tests/NepaliCoreTests/PlaythroughTests.swift:73` |
 | त्र | neither | `Core/Sources/NepaliCore/Resources/pieces.txt:48` |
 | था | neither | `Core/Sources/NepaliCore/Resources/pieces.txt:59` |
+| थाकेको देखिन्छौ। एकछिन बस न। | seen | `App/Services/Autopilot.swift:29` |
 | थि | neither | `Core/Sources/NepaliCore/Resources/pieces.txt:92` |
 | द | seen | `Core/Sources/NepaliCore/Resources/pieces.txt:29`<br>`Core/Sources/NepaliCore/Resources/pieces.txt:192`<br>`design/mockup/course.js:2`<br>`design/mockup/course.js:2` |
 | दाई | seen | `Core/Sources/NepaliCore/Catching.swift:77`<br>`Core/Tests/NepaliCoreTests/CatchingTests.swift:35` |
@@ -166,7 +174,7 @@ word) can stand here and still be the one people hear.
 | दै | neither | `Core/Sources/NepaliCore/Resources/pieces.txt:105` |
 | द् | neither | `Core/Sources/NepaliCore/Resources/pieces.txt:115` |
 | धि | neither | `Core/Sources/NepaliCore/Resources/pieces.txt:123` |
-| धेरै मिठो छ! | seen and heard | `Core/Sources/NepaliCore/Resources/scenes.json:216`<br>`Core/Sources/NepaliCore/Resources/voices.json:1`<br>`Core/Sources/NepaliCore/Resources/voices.json:1`<br>`design/scenes/recorded.json:1`<br>`design/scenes/recorded.json:1`<br>`design/scenes/recorded.json:1`<br>`design/scenes/scenes.js:10` |
+| धेरै मिठो छ! | seen and heard | `Core/Sources/NepaliCore/Resources/scenes.json:214`<br>`Core/Sources/NepaliCore/Resources/voices.json:1`<br>`Core/Sources/NepaliCore/Resources/voices.json:1`<br>`design/scenes/recorded.json:1`<br>`design/scenes/recorded.json:1`<br>`design/scenes/recorded.json:1`<br>`design/scenes/scenes.js:10` |
 | ध्य | neither | `Core/Sources/NepaliCore/Resources/pieces.txt:169` |
 | ऩ | neither | `Core/Sources/NepaliCore/Resources/pieces.txt:256` |
 | नमस्कार हजुर | neither | `Core/Tests/NepaliCoreTests/PlaythroughTests.swift:73` |
@@ -203,10 +211,10 @@ word) can stand here and still be the one people hear.
 | पाँच सय पचासमा मिलाउनुस् न। | heard | `Core/Sources/NepaliCore/Resources/voices.json:1`<br>`Core/Sources/NepaliCore/Resources/voices.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/scenes.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/scenes.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/scenes.json:1`<br>`design/mockup/voice.js:1`<br>`design/mockup/voice.js:1` |
 | पाटन जाने। कति लिनुहुन्छ? | heard | `Core/Sources/NepaliCore/Resources/voices.json:1`<br>`Core/Sources/NepaliCore/Resources/voices.json:1`<br>`design/mockup/voice.js:1`<br>`design/mockup/voice.js:1` |
 | पाल | neither | `Core/Sources/NepaliCore/Resources/pieces.txt:86` |
-| पिरो मन पर्छ? | seen and heard | `Core/Sources/NepaliCore/Resources/scenes.json:403`<br>`Core/Sources/NepaliCore/Resources/voices.json:1`<br>`design/scenes/recorded.json:1`<br>`design/scenes/scenes.js:20` |
+| पिरो मन पर्छ? | seen and heard | `Core/Sources/NepaliCore/Resources/scenes.json:401`<br>`Core/Sources/NepaliCore/Resources/voices.json:1`<br>`design/scenes/recorded.json:1`<br>`design/scenes/scenes.js:20` |
 | पुग्यो आमा, मिठो छ। | heard | `Core/Sources/NepaliCore/Resources/voices.json:1`<br>`Core/Sources/NepaliCore/Resources/voices.json:1`<br>`design/mockup/voice.js:1`<br>`design/mockup/voice.js:1` |
 | पुग्यो राजु बुवा। | neither | `Core/Tests/NepaliCoreTests/Fixtures/scenes.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/scenes.json:1` |
-| पुग्यो, पुग्यो। | seen and heard | `Core/Sources/NepaliCore/Resources/scenes.json:221`<br>`Core/Sources/NepaliCore/Resources/voices.json:1`<br>`Core/Sources/NepaliCore/Resources/voices.json:1`<br>`Core/Tests/NepaliCoreTests/PlaythroughTests.swift:63`<br>`design/scenes/recorded.json:1`<br>`design/scenes/recorded.json:1`<br>`design/scenes/recorded.json:1`<br>`design/scenes/scenes.js:10` |
+| पुग्यो, पुग्यो। | seen and heard | `Core/Sources/NepaliCore/Resources/scenes.json:219`<br>`Core/Sources/NepaliCore/Resources/voices.json:1`<br>`Core/Sources/NepaliCore/Resources/voices.json:1`<br>`Core/Tests/NepaliCoreTests/PlaythroughTests.swift:63`<br>`design/scenes/recorded.json:1`<br>`design/scenes/recorded.json:1`<br>`design/scenes/recorded.json:1`<br>`design/scenes/scenes.js:10` |
 | पुग्यो, पुग्यो। कस्तो छ? पिरो छ? अलिकति थप है? अलिकति! | seen | `design/scenes/test.mjs:43` |
 | प्र | neither | `Core/Sources/NepaliCore/Resources/pieces.txt:27` |
 | प्रति | neither | `Core/Sources/NepaliCore/Resources/pieces.txt:160` |
@@ -217,10 +225,14 @@ word) can stand here and still be the one people hear.
 | बता | neither | `Core/Sources/NepaliCore/Resources/pieces.txt:149` |
 | बस्छु | seen | `App/Views/Rehearse.swift:43`<br>`Core/Tests/NepaliCoreTests/Fixtures/scenes.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/scenes.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/scenes.json:1` |
 | बाट | neither | `Core/Sources/NepaliCore/Resources/pieces.txt:104` |
+| बिरुवामा पानी हालेँ। गोलभेँडा पाकिसकेछ। | seen | `App/Services/Autopilot.swift:29` |
 | बिस्तारै | neither | `Core/Tests/NepaliCoreTests/CoreTests.swift:85` |
 | भ | seen | `Core/Sources/NepaliCore/Resources/pieces.txt:18`<br>`Core/Sources/NepaliCore/Resources/pieces.txt:195`<br>`design/mockup/course.js:2` |
 | भएको | neither | `Core/Sources/NepaliCore/Resources/pieces.txt:109` |
 | भने | neither | `Core/Sources/NepaliCore/Resources/pieces.txt:156` |
+| भोलि म एउटा गितार किन्न जाँदै छु | seen | `App/Services/Autopilot.swift:49` |
+| भोलि म गितार किन्न जान्छु | seen | `App/Services/Autopilot.swift:108` |
+| म आइपुगेँ | seen | `App/Services/Autopilot.swift:39` |
 | म ठिकै छु, हजुरलाई नि | neither | `Core/Tests/NepaliCoreTests/PlaythroughTests.swift:73` |
 | मलाई नेपाली राम्ररी आउँछ। | heard | `Core/Sources/NepaliCore/Resources/voices.json:1`<br>`Core/Sources/NepaliCore/Resources/voices.json:1`<br>`design/mockup/voice.js:1`<br>`design/mockup/voice.js:1` |
 | महँगो छ। | heard | `Core/Sources/NepaliCore/Resources/voices.json:1`<br>`Core/Sources/NepaliCore/Resources/voices.json:1`<br>`design/mockup/voice.js:1`<br>`design/mockup/voice.js:1` |
@@ -228,12 +240,12 @@ word) can stand here and still be the one people hear.
 | मा मिलाउनुस् न। | seen | `Core/Sources/NepaliCore/Scene.swift:136`<br>`design/mockup/content.js:85` |
 | मिठो छ राजु बुवा, तर पुग्यो। | neither | `Core/Tests/NepaliCoreTests/Fixtures/scenes.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/scenes.json:1` |
 | मिठो छ राजु बुवा। | neither | `Core/Tests/NepaliCoreTests/Fixtures/scenes.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/scenes.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/scenes.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/scenes.json:1` |
-| मेरो दाइको गाडी बाटोमा बिग्रियो नि | neither | `Core/Tests/NepaliCoreTests/PlaythroughTests.swift:108` |
+| मेरो दाइको गाडी बाटोमा बिग्रियो नि | neither | `Core/Tests/NepaliCoreTests/PlaythroughTests.swift:113` |
 | म् | neither | `Core/Sources/NepaliCore/Resources/pieces.txt:49` |
 | य | seen | `Core/Sources/NepaliCore/Resources/pieces.txt:53`<br>`Core/Sources/NepaliCore/Resources/pieces.txt:186`<br>`design/mockup/course.js:2` |
 | यस | neither | `Core/Sources/NepaliCore/Resources/pieces.txt:140` |
 | या | neither | `Core/Sources/NepaliCore/Resources/pieces.txt:72` |
-| यो | neither | `Core/Sources/NepaliCore/Resources/pieces.txt:41`<br>`Core/Sources/NepaliCore/Resources/pieces.txt:129` |
+| यो | seen | `App/Services/Autopilot.swift:49`<br>`Core/Sources/NepaliCore/Resources/pieces.txt:41`<br>`Core/Sources/NepaliCore/Resources/pieces.txt:129` |
 | यो त मेरो चिया हो | neither | `Core/Tests/NepaliCoreTests/PlaythroughTests.swift:73` |
 | र | seen | `Core/Sources/NepaliCore/Resources/pieces.txt:11`<br>`Core/Sources/NepaliCore/Resources/pieces.txt:175`<br>`design/mockup/course.js:2`<br>`design/mockup/course.js:2`<br>`design/mockup/course.js:2` |
 | ऱ | neither | `Core/Sources/NepaliCore/Resources/pieces.txt:243` |
@@ -252,6 +264,7 @@ word) can stand here and still be the one people hear.
 | र्य | neither | `Core/Sources/NepaliCore/Resources/pieces.txt:99` |
 | र्ष | neither | `Core/Sources/NepaliCore/Resources/pieces.txt:152` |
 | ल | seen | `Core/Sources/NepaliCore/Resources/pieces.txt:64`<br>`Core/Sources/NepaliCore/Resources/pieces.txt:183`<br>`Core/Tests/NepaliCoreTests/Fixtures/course.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/course.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/course.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/course.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/course.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/course.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/course.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/course.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/course.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/course.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/course.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/course.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/course.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/course.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/course.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/course.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/course.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/course.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/course.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/course.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/course.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/course.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/course.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/course.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/course.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/course.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/course.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/course.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/course.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/course.json:1`<br>`design/mockup/course.js:2`<br>`design/mockup/course.js:2` |
+| ल म सुत्न गएँ | seen | `App/Services/Autopilot.swift:49` |
 | ल, फोन राख्छु है। | heard | `Core/Sources/NepaliCore/Resources/voices.json:1`<br>`Core/Sources/NepaliCore/Resources/voices.json:1`<br>`Core/Sources/NepaliCore/Resources/voices.json:1`<br>`design/mockup/voice-family.js:2`<br>`design/mockup/voice-family.js:2`<br>`design/mockup/voice-family.js:2` |
 | लन्डनबाट | neither | `Core/Tests/NepaliCoreTests/Fixtures/scenes.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/scenes.json:1` |
 | ला | neither | `Core/Sources/NepaliCore/Resources/pieces.txt:16`<br>`Core/Sources/NepaliCore/Resources/pieces.txt:56` |
@@ -285,7 +298,7 @@ word) can stand here and still be the one people hear.
 | सात सय पचासमा मिलाउनुस् न। | heard | `Core/Sources/NepaliCore/Resources/voices.json:1`<br>`Core/Sources/NepaliCore/Resources/voices.json:1`<br>`design/mockup/voice.js:1`<br>`design/mockup/voice.js:1` |
 | सात सय। | heard | `Core/Sources/NepaliCore/Resources/voices.json:1`<br>`Core/Sources/NepaliCore/Resources/voices.json:1`<br>`Core/Sources/NepaliCore/Resources/voices.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/scenes.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/scenes.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/scenes.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/scenes.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/scenes.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/scenes.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/scenes.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/scenes.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/scenes.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/scenes.json:1`<br>`design/mockup/voice.js:1`<br>`design/mockup/voice.js:1`<br>`design/mockup/voice.js:1` |
 | सात सयमा मिलाउनुस् न। | heard | `Core/Sources/NepaliCore/Resources/voices.json:1`<br>`Core/Sources/NepaliCore/Resources/voices.json:1`<br>`design/mockup/voice.js:1`<br>`design/mockup/voice.js:1` |
-| साथीसँग घुम्न गएँ। | seen and heard | `Core/Sources/NepaliCore/Resources/scenes.json:206`<br>`Core/Sources/NepaliCore/Resources/voices.json:1`<br>`Core/Sources/NepaliCore/Resources/voices.json:1`<br>`design/scenes/recorded.json:1`<br>`design/scenes/recorded.json:1`<br>`design/scenes/recorded.json:1`<br>`design/scenes/scenes.js:9` |
+| साथीसँग घुम्न गएँ। | seen and heard | `Core/Sources/NepaliCore/Resources/scenes.json:204`<br>`Core/Sources/NepaliCore/Resources/voices.json:1`<br>`Core/Sources/NepaliCore/Resources/voices.json:1`<br>`design/scenes/recorded.json:1`<br>`design/scenes/recorded.json:1`<br>`design/scenes/recorded.json:1`<br>`design/scenes/scenes.js:9` |
 | सानु माँ | neither | `Core/Tests/NepaliCoreTests/CoreTests.swift:259` |
 | सिकेँ | neither | `Core/Tests/NepaliCoreTests/Fixtures/scenes.json:1` |
 | सिक्दै | neither | `Core/Tests/NepaliCoreTests/Fixtures/scenes.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/scenes.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/scenes.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/scenes.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/scenes.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/scenes.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/scenes.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/scenes.json:1` |
@@ -297,7 +310,7 @@ word) can stand here and still be the one people hear.
 | ह | seen | `Core/Sources/NepaliCore/Resources/pieces.txt:22`<br>`Core/Sources/NepaliCore/Resources/pieces.txt:190`<br>`design/mockup/course.js:2`<br>`design/mockup/course.js:2` |
 | हजार | neither | `Core/Tests/NepaliCoreTests/Fixtures/scenes.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/scenes.json:1` |
 | हजुर पनि खानुस् न | neither | `Core/Tests/NepaliCoreTests/PlaythroughTests.swift:73` |
-| हजुर, धेरै काम छ। | seen and heard | `Core/Sources/NepaliCore/Resources/scenes.json:201`<br>`Core/Sources/NepaliCore/Resources/voices.json:1`<br>`Core/Sources/NepaliCore/Resources/voices.json:1`<br>`design/scenes/recorded.json:1`<br>`design/scenes/recorded.json:1`<br>`design/scenes/recorded.json:1`<br>`design/scenes/scenes.js:9` |
+| हजुर, धेरै काम छ। | seen and heard | `Core/Sources/NepaliCore/Resources/scenes.json:199`<br>`Core/Sources/NepaliCore/Resources/voices.json:1`<br>`Core/Sources/NepaliCore/Resources/voices.json:1`<br>`design/scenes/recorded.json:1`<br>`design/scenes/recorded.json:1`<br>`design/scenes/recorded.json:1`<br>`design/scenes/scenes.js:9` |
 | हजुर, सन्चै छु। | heard | `Core/Sources/NepaliCore/Resources/voices.json:1`<br>`Core/Sources/NepaliCore/Resources/voices.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/course.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/course.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/course.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/course.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/course.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/course.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/course.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/course.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/course.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/course.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/course.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/course.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/course.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/course.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/course.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/course.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/course.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/course.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/course.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/course.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/course.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/course.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/course.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/course.json:1`<br>`design/mockup/voice-family.js:2`<br>`design/mockup/voice-family.js:2` |
 | हजुर। नमस्ते | neither | `Core/Tests/NepaliCoreTests/Fixtures/course.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/course.json:1` |
 | हजुर। नमस्ते। | neither | `Core/Tests/NepaliCoreTests/Fixtures/course.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/course.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/course.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/course.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/course.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/course.json:1` |
@@ -307,14 +320,16 @@ word) can stand here and still be the one people hear.
 | हरू | neither | `Core/Sources/NepaliCore/Resources/pieces.txt:97` |
 | हा | neither | `Core/Sources/NepaliCore/Resources/pieces.txt:103` |
 | हाई नानी | neither | `Core/Tests/NepaliCoreTests/PlaythroughTests.swift:73` |
-| हावा | neither | `Core/Tests/NepaliCoreTests/PlaythroughTests.swift:68`<br>`Core/Tests/NepaliCoreTests/PlaythroughTests.swift:96`<br>`Core/Tests/NepaliCoreTests/PlaythroughTests.swift:110`<br>`Core/Tests/NepaliCoreTests/PlaythroughTests.swift:115` |
+| हावा | neither | `Core/Tests/NepaliCoreTests/PlaythroughTests.swift:68`<br>`Core/Tests/NepaliCoreTests/PlaythroughTests.swift:96`<br>`Core/Tests/NepaliCoreTests/PlaythroughTests.swift:115`<br>`Core/Tests/NepaliCoreTests/PlaythroughTests.swift:120` |
 | हि | neither | `Core/Sources/NepaliCore/Resources/pieces.txt:88` |
-| हिजो के गर् | seen and heard | `Core/Sources/NepaliCore/Resources/scenes.json:298`<br>`Core/Sources/NepaliCore/Resources/voices.json:1`<br>`Core/Sources/NepaliCore/Resources/voices.json:1`<br>`Core/Tests/NepaliCoreTests/PlaythroughTests.swift:37`<br>`design/scenes/recorded.json:1`<br>`design/scenes/recorded.json:1`<br>`design/scenes/scenes.js:15` |
+| हिजो के गर् | seen and heard | `Core/Sources/NepaliCore/Resources/scenes.json:296`<br>`Core/Sources/NepaliCore/Resources/voices.json:1`<br>`Core/Sources/NepaliCore/Resources/voices.json:1`<br>`Core/Tests/NepaliCoreTests/PlaythroughTests.swift:37`<br>`design/scenes/recorded.json:1`<br>`design/scenes/recorded.json:1`<br>`design/scenes/scenes.js:15` |
+| हिजो मैले के किन्ने भनेको थिएँ, सम्झना छ? | seen | `App/Services/Autopilot.swift:49` |
 | ही | neither | `Core/Sources/NepaliCore/Resources/pieces.txt:142` |
 | हु | neither | `Core/Sources/NepaliCore/Resources/pieces.txt:58` |
 | हुन्छ, जाऊँ। | heard | `Core/Sources/NepaliCore/Resources/voices.json:1`<br>`Core/Sources/NepaliCore/Resources/voices.json:1`<br>`design/mockup/voice.js:1`<br>`design/mockup/voice.js:1` |
-| हेलो! सन्चै छौ? | seen and heard | `Core/Sources/NepaliCore/Resources/scenes.json:241`<br>`Core/Sources/NepaliCore/Resources/voices.json:1`<br>`Core/Sources/NepaliCore/Resources/voices.json:1`<br>`design/scenes/recorded.json:1`<br>`design/scenes/recorded.json:1`<br>`design/scenes/recorded.json:1`<br>`design/scenes/scenes.js:11` |
+| हेलो! सन्चै छौ? | seen and heard | `Core/Sources/NepaliCore/Resources/scenes.json:239`<br>`Core/Sources/NepaliCore/Resources/voices.json:1`<br>`Core/Sources/NepaliCore/Resources/voices.json:1`<br>`design/scenes/recorded.json:1`<br>`design/scenes/recorded.json:1`<br>`design/scenes/recorded.json:1`<br>`design/scenes/scenes.js:11` |
 | है | neither | `Core/Tests/NepaliCoreTests/Fixtures/course.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/course.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/course.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/course.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/course.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/course.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/course.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/course.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/course.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/course.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/course.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/course.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/course.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/course.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/course.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/course.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/course.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/course.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/course.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/course.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/course.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/course.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/course.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/course.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/course.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/course.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/course.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/course.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/course.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/course.json:1` |
+| हो, अलि महँगो पर् | seen | `App/Services/Autopilot.swift:49` |
 | ऽ | neither | `Core/Sources/NepaliCore/Resources/pieces.txt:246` |
 | ॽ | neither | `Core/Sources/NepaliCore/Resources/pieces.txt:255` |
 | ा | neither | `Core/Sources/NepaliCore/Resources/pieces.txt:173` |

@@ -165,7 +165,8 @@ function classifyFresh(text) {
 const DIRS = ["App", "Widget", "Shared", "Core", "design/call", "design/mockup", "design/scenes"];
 const TEXT = /\.(swift|js|mjs|json|html|css|txt|xcprivacy|metal|h)$/;
 // What the listening may hear from someone, and never says, teaches or shows. It has its own rules: design/meaning/PLAN.md
-const HEARD = /^Core\/(Sources\/NepaliCore\/(Meaning\.swift|Resources\/(meaning|ways)\.json)|Tests\/NepaliCoreTests\/(MeaningTests\.swift|Fixtures\/meaning\.json))$/;
+// The same for a free talk: its examples for the model and its list of words stand in design/talk, where they're marked unchecked.
+const HEARD = /^Core\/(Sources\/NepaliCore\/((Meaning|Talk|Sounds)\.swift|Resources\/((meaning|ways|talk)\.json|words\.txt))|Tests\/NepaliCoreTests\/((Meaning|Talk)Tests\.swift|Fixtures\/(meaning|talk)\.json))$/;
 function tracked() {
   const r = spawnSync("git", ["-C", root, "ls-files", "-z", "--", ...DIRS],
     { encoding: "utf8", maxBuffer: 64 * 1024 * 1024 });
@@ -327,7 +328,8 @@ export function markdown(r = report()) {
     "`design/call`, `design/mockup` and `design/scenes` (tracked text files), counted where it stands:",
     "a line in a list and the same line on a screen are two pieces. A line put",
     "together from parts keeps a `{…}` where a part is filled in at run time. What the listening may",
-    "only hear (`Meaning.swift`, `meaning.json`, `ways.json`) isn't counted: the app never says or shows it.", "");
+    "only hear (`Meaning.swift`, `meaning.json`, `ways.json`) isn't counted: the app never says or shows it.",
+    "Nor is what a free talk is made from (`talk.json`, `words.txt`): it stands in `design/talk`, unchecked, and the model makes up its own lines from it.", "");
   lines.push("| Where it comes from | Pieces |", "| --- | ---: |",
     `| course list (\`course.json\`) | ${r.counts.course} |`,
     `| earlier lessons (\`content.json\`, \`things.json\`, \`answers.json\`) | ${r.counts.earlier} |`,

@@ -8,6 +8,8 @@ public struct Endpoint: Sendable {
     public init() {}
     /// Whether anyone has said anything so far.
     public var hasVoice: Bool { spoken > 0.12 }
+    /// A short pause after they said something: perhaps they're done, perhaps they go on. Worth thinking about an answer already.
+    public var mayBeOver: Bool { hasVoice && spoken > 0.3 && quiet > 0.5 }
 
     /// Give it the loudness of the next stretch and how long it lasted. True when it's time to stop.
     public mutating func add(_ level: Double, seconds: Double) -> Bool {

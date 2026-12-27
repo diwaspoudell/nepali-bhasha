@@ -7,6 +7,7 @@ options:
   createIntermediateGroups: true
 packages:
   NepaliCore: { path: Core }
+  LiteRTLM: { url: https://github.com/google-ai-edge/LiteRT-LM, exactVersion: 0.21.0 } # Google's own, runs the model of a free talk
 settings:
   base:
     SWIFT_VERSION: "6.0"
@@ -18,8 +19,8 @@ targets:
     type: application
     platform: iOS
     sources: [App, Shared]
-    dependencies: [{ package: NepaliCore }, { framework: Frameworks/onnxruntime.xcframework, embed: false }, { sdk: libc++.tbd }, { sdk: CoreML.framework }, { target: NepaliWidgets }]
-    entitlements: { path: App/App.entitlements, properties: { com.apple.security.application-groups: [group.com.diwaspoudel.nepalibhasha] } }
+    dependencies: [{ package: NepaliCore }, { package: LiteRTLM }, { framework: Frameworks/onnxruntime.xcframework, embed: false }, { sdk: libc++.tbd }, { sdk: CoreML.framework }, { target: NepaliWidgets }]
+    entitlements: { path: App/App.entitlements, properties: { com.apple.security.application-groups: [group.com.diwaspoudel.nepalibhasha], com.apple.developer.kernel.increased-memory-limit: true } }
     info:
       path: App/Info.plist
       properties:

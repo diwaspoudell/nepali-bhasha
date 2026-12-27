@@ -1,0 +1,338 @@
+{
+ "aama": {
+  "kept": [
+   {
+    "by": "them",
+    "en": "Want to go out tomorrow.",
+    "day": "2026-12-26"
+   },
+   {
+    "by": "you",
+    "en": "Need to finish work first.",
+    "day": "2026-12-26"
+   },
+   {
+    "by": "them",
+    "en": "Shoes got wet.",
+    "day": "2026-12-26"
+   },
+   {
+    "by": "you",
+    "en": "Dry them quickly.",
+    "day": "2026-12-26"
+   },
+   {
+    "by": "them",
+    "en": "Coming after phone call.",
+    "day": "2026-12-26"
+   }
+  ],
+  "days": {
+   "2026-12-26": [
+    "I looked at old photos of my younger days this afternoon.",
+    "I bought some sweet ginger from the corner shop this afternoon."
+   ]
+  },
+  "talks": 1
+ },
+ "family": [
+  {
+   "from": "aama",
+   "en": "Want to go out tomorrow.",
+   "day": "2026-12-26"
+  },
+  {
+   "from": "buwa",
+   "en": "Taxi took a lot of money.",
+   "day": "2026-12-26"
+  }
+ ],
+ "visits": [
+  {
+   "who": "aama",
+   "at": "2026-12-26T19:10",
+   "talk": [
+    {
+     "role": "assistant",
+     "content": "आज बेलुका मीठो अदुवा किनें।",
+     "en": "I bought some sweet ginger this afternoon.",
+     "faults": []
+    },
+    {
+     "role": "user",
+     "content": "भोलि कतै घुम्न जाऊँ न",
+     "note": "\n(भोलि = tomorrow)"
+    },
+    {
+     "role": "assistant",
+     "content": "भोलि? पहिले यो काम सिध्याउनुस्।",
+     "means": "I want to go out somewhere tomorrow",
+     "en": "Tomorrow? You need to finish this work first.",
+     "faults": [
+      "no such word: सिध्याउनुस्"
+     ],
+     "ms": 38482,
+     "tokens": [
+      2599,
+      41
+     ],
+     "others": [
+      "घुम्न जाने हो? Pokhara जानु पर्छ।"
+     ]
+    },
+    {
+     "role": "user",
+     "content": "मेरो जुत्ता भिज्यो",
+     "note": "\n(जुत्ता = shoes)"
+    },
+    {
+     "role": "assistant",
+     "content": "ओहो, तुरुन्त सुकाउनु पर्छ।",
+     "means": "my shoes got wet",
+     "en": "Oh dear, you must dry them quickly.",
+     "faults": [],
+     "ms": 5405,
+     "tokens": [
+      2658,
+      36
+     ],
+     "others": []
+    },
+    {
+     "role": "user",
+     "content": "तपाईं सानो हुँदा के खेल्नुहुन्थ्यो?",
+     "note": ""
+    },
+    {
+     "role": "assistant",
+     "content": "हामी दिनभरि बाहिर खेल्थ्यौ। दौडनु सबैभन्दा राम्रो।",
+     "means": "what did you play when you were little",
+     "en": "We played outside all day. Running was best.",
+     "faults": [],
+     "ms": 6011,
+     "tokens": [
+      2720,
+      50
+     ],
+     "others": []
+    },
+    {
+     "role": "user",
+     "content": "बाहिर कसको आवाज हो?",
+     "note": ""
+    },
+    {
+     "role": "assistant",
+     "content": "त्यो त चराहरूको आवाज हो।",
+     "means": "whose voice is outside",
+     "en": "That is just the birds singing.",
+     "faults": [],
+     "ms": 3795,
+     "tokens": [
+      2787,
+      30
+     ],
+     "others": []
+    },
+    {
+     "role": "user",
+     "content": "नुन कति हालौँ दालमा?",
+     "note": "\n(नुन = salt)"
+    },
+    {
+     "role": "assistant",
+     "content": "अलिअलि मात्र हाल, धेरै नहाल।",
+     "means": "how much salt should I put in the dal",
+     "en": "Just a little bit, don't overdo it.",
+     "faults": [],
+     "ms": 5734,
+     "tokens": [
+      2844,
+      45
+     ],
+     "others": []
+    },
+    {
+     "role": "user",
+     "content": "ल म फोनमा कुरा गरेर आउँछु",
+     "note": "\n(कुरा = thing, matter, talk)"
+    },
+    {
+     "role": "assistant",
+     "content": "हुन्छ, छिटो गर र खान नबिर्सनु है।",
+     "means": "I'm going to come after talking on the phone",
+     "en": "Okay, be quick and don't forget to eat.",
+     "faults": [],
+     "ms": 6240,
+     "tokens": [
+      2921,
+      48
+     ],
+     "others": []
+    }
+   ]
+  },
+  {
+   "who": "buwa",
+   "at": "2026-12-26T20:10",
+   "talk": [
+    {
+     "role": "assistant",
+     "content": "आज मसँग अलिअलि पैसा थियो।",
+     "en": "I had a small amount of money today.",
+     "faults": []
+    },
+    {
+     "role": "user",
+     "content": "बुवा, आज कता जानुभयो?",
+     "note": ""
+    },
+    {
+     "role": "assistant",
+     "content": "घरकै वरिपरि, काम गर्दै थिएँ।",
+     "means": "where did you go today?",
+     "en": "Just around the house, tending to things.",
+     "faults": [],
+     "ms": 38740,
+     "tokens": [
+      2607,
+      36
+     ],
+     "others": [
+      "छिमेकमा घुँदै थिएँ, हरि खोज्दै।"
+     ]
+    },
+    {
+     "role": "user",
+     "content": "ट्याक्सीले धेरै पैसा लियो",
+     "note": "\n(पैसा = money)"
+    },
+    {
+     "role": "assistant",
+     "content": "धेरै पैसा! उनीहरू सधैँ बढी लिन्छन्।",
+     "means": "the taxi took a lot of money",
+     "en": "Too much money! They always overcharge people.",
+     "faults": [],
+     "ms": 13035,
+     "tokens": [
+      2669,
+      46
+     ],
+     "others": [
+      "सधैँ धेरै लिन्छन्। अर्को पटक मोलतोल गर्नुपर्छ।"
+     ]
+    },
+    {
+     "role": "user",
+     "content": "एउटा कथा सुनाउनुस् न",
+     "note": ""
+    },
+    {
+     "role": "assistant",
+     "content": "आज कथा होइन, दिमागमा अङ्क भरिएको छ।",
+     "means": "tell me a story",
+     "en": "Not today, my head is full of numbers.",
+     "faults": [],
+     "ms": 5636,
+     "tokens": [
+      2728,
+      39
+     ],
+     "others": []
+    },
+    {
+     "role": "user",
+     "content": "मलाई गणित कहिल्यै आएन",
+     "note": "\n(गणित = maths)"
+    },
+    {
+     "role": "assistant",
+     "content": "सिक्न सक्छौ, यति गाह्रो छैन।",
+     "means": "I never learned maths (another way)",
+     "en": "You can learn it, it is not that difficult.",
+     "faults": [],
+     "ms": 10326,
+     "tokens": [
+      2799,
+      42
+     ],
+     "others": [
+      "ढोंगी कुरा, तिमीले राम्ररी बुझेका छौ।"
+     ]
+    },
+    {
+     "role": "user",
+     "content": "भोलि मौसम कस्तो होला?",
+     "note": "\n(भोलि = tomorrow)"
+    },
+    {
+     "role": "assistant",
+     "content": "थाहा छैन, मैले मौसम हेरेको छैन।",
+     "means": "what will the weather be like tomorrow?",
+     "en": "I don't know, I haven't looked at the forecast.",
+     "faults": [],
+     "ms": 6601,
+     "tokens": [
+      2861,
+      45
+     ],
+     "others": []
+    },
+    {
+     "role": "user",
+     "content": "बत्ती निभाइदिऊँ?",
+     "note": "\n(बत्ती = light, electricity)"
+    },
+    {
+     "role": "assistant",
+     "content": "मलाई अहिलेको बत्तीले हुन्छ।",
+     "means": "shall I turn off the lights?",
+     "en": "No, I am fine with the current light.",
+     "faults": [],
+     "ms": 5149,
+     "tokens": [
+      2934,
+      40
+     ],
+     "others": []
+    }
+   ]
+  }
+ ],
+ "buwa": {
+  "kept": [
+   {
+    "by": "them",
+    "en": "Taxi took a lot of money.",
+    "day": "2026-12-26"
+   },
+   {
+    "by": "you",
+    "en": "My head is full of numbers.",
+    "day": "2026-12-26"
+   },
+   {
+    "by": "them",
+    "en": "Never learned maths.",
+    "day": "2026-12-26"
+   },
+   {
+    "by": "you",
+    "en": "You can learn it.",
+    "day": "2026-12-26"
+   },
+   {
+    "by": "them",
+    "en": "Shall I turn off the lights?",
+    "day": "2026-12-26"
+   }
+  ],
+  "days": {
+   "2026-12-26": [
+    "I found my reading glasses near the puja room after my walk.",
+    "I had too little money for the fancy dry fruit stall today."
+   ]
+  },
+  "talks": 1
+ }
+}

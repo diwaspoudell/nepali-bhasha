@@ -24,12 +24,26 @@ final class Player {
         engine.connect(knocks, to: engine.mainMixerNode, format: low)
     }
 
+    /// Whether there's a recording of this line.
+    func has(_ line: String, as role: Voices.Role) -> Bool { Voices.shared.clip(line, role) != nil }
     /// Returns when the line has been said, or straight away if there is no recording of it or something else is said.
     @discardableResult
     func say(_ line: String, as role: Voices.Role = .you, slowly: Bool = false, way: Way = .near) async -> Bool {
         stop(); let me = turn; sounding(way)
         guard let u = Voices.shared.clip(line, role), let c = clips[u] ?? load(u) else { return false }
-        clips[u] = c; speed = slowly ? 0.74 : 1; pace.rate = Float(speed)
+        clips[u] = c; speed = slowly ? 0.74 : 1; return await play(c, me)
+    }
+    /// Sound that was only just made, for a line nobody recorded. `rate` is how many numbers make a second.
+    @discardableResult
+    func say(_ sound: [Float], rate: Double) async -> Bool {
+        stop(); let me = turn; sounding(.near)
+        guard let f = AVAudioFormat(standardFormatWithSampleRate: rate, channels: 1), let b = AVAudioPCMBuffer(pcmFormat: f, frameCapacity: AVAudioFrameCount(sound.count)), let d = b.floatChannelData else { return false }
+        b.frameLength = b.frameCapacity; sound.withUnsafeBufferPointer { d[0].update(from: $0.baseAddress!, count: sound.count) }
+        guard let c = clip(b) else { return false }
+        speed = 1; return await play(c, me)
+    }
+    private func play(_ c: Clip, _ me: Int) async -> Bool {
+        pace.rate = Float(speed)
         if await start(), turn == me { voice.scheduleBuffer(c.sound, at: nil, options: .interrupts, completionHandler: nil); voice.play() }
         let late = isSilent ? 0 : await Audio.run { AVAudioSession.sharedInstance().outputLatency } // a tenth of a second and more with wireless headphones
         guard turn == me else { return true }
@@ -74,8 +88,11 @@ final class Player {
         b.frameLength = b.frameCapacity; x.withUnsafeBufferPointer { d[0].update(from: $0.baseAddress!, count: x.count) }; return b
     }
     private func load(_ u: URL) -> Clip? {
-        guard let f = try? AVAudioFile(forReading: u), let raw = AVAudioPCMBuffer(pcmFormat: f.processingFormat, frameCapacity: AVAudioFrameCount(f.length)), (try? f.read(into: raw)) != nil,
-              let out = AVAudioPCMBuffer(pcmFormat: format, frameCapacity: AVAudioFrameCount(Double(raw.frameLength) * format.sampleRate / f.processingFormat.sampleRate) + 64), let c = AVAudioConverter(from: f.processingFormat, to: format) else { return nil }
+        guard let f = try? AVAudioFile(forReading: u), let raw = AVAudioPCMBuffer(pcmFormat: f.processingFormat, frameCapacity: AVAudioFrameCount(f.length)), (try? f.read(into: raw)) != nil else { return nil }
+        return clip(raw)
+    }
+    private func clip(_ raw: AVAudioPCMBuffer) -> Clip? {
+        guard let out = AVAudioPCMBuffer(pcmFormat: format, frameCapacity: AVAudioFrameCount(Double(raw.frameLength) * format.sampleRate / raw.format.sampleRate) + 64), let c = AVAudioConverter(from: raw.format, to: format) else { return nil }
         nonisolated(unsafe) var given = false; nonisolated(unsafe) let source = raw
         c.convert(to: out, error: nil) { _, s in if given { s.pointee = .endOfStream; return nil }; given = true; s.pointee = .haveData; return source }
         guard out.frameLength > 0, let d = out.floatChannelData?[0] else { return nil }

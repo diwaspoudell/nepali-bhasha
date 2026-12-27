@@ -97,7 +97,7 @@ public struct Standing: Codable, Equatable, Sendable {
     /// Everything that's new in a scene, counted in lines.
     func fresh(_ s: Situation) -> Int { Set(s.turns.filter { ($0.say.map(at).max() ?? 0) < 2 }.map { $0.say[0] }).count }
     /// How much someone follows, and how much they say, on a scale of one to three. The two decide different things.
-    func ears(_ c: Situations) -> Int { let n = c.can.count { level($0) > 0 }; return n < 2 ? 1 : n < 5 ? 2 : 3 }
+    func ears(_ c: Situations) -> Int { let n = c.can.count { level($0) > 0 }; return n < 2 ? 1 : n < 4 ? 2 : 3 }
     func mouth(_ c: Situations) -> Int { let n = c.can.count { level($0) > 2 }; return n < 2 ? 1 : n < 4 ? 2 : 3 }
 
     // MARK: what comes next
@@ -133,7 +133,7 @@ public struct Standing: Codable, Equatable, Sendable {
             return Offer(id: x.s.id, fresh: x.n, isOver: x.isOver, reason: r.0, about: r.1) }
     }
     /// The question a scene ends on: never one they have already answered, as long as there's another.
-    public func question(_ s: Situation) -> String? { s.open.first { at(Situations.answers[$0] ?? "") < 2 } ?? s.open.last }
+    public func question(_ s: Situation) -> String? { s.open.first { at(Situations.answers[$0] ?? "") < 2 } }
     /// They follow this question already, and only haven't answered it yet.
     public func follows(question q: String) -> Bool { at(Situations.answers[q] ?? "") > 0 }
 
@@ -144,7 +144,7 @@ public struct Standing: Codable, Equatable, Sendable {
     public func kind(_ c: Situations = .shared) -> Kind {
         let a = c.first.turns.map { c.ability(c.home($0.say[0])) }, f = a.count { level($0) > 0 }, s = a.count { level($0) > 2 }
         if lines.values.allSatisfy({ $0.heard == 0 && $0.said == 0 && $0.lost == 0 }) { return .unheard }
-        return a.contains(where: isQuiet) ? .quiet : f < 2 ? .start : s >= 4 ? .quick : f - s > 1 ? .listener : .some
+        return a.contains(where: isQuiet) ? .quiet : f < 2 ? .start : s >= 3 ? .quick : f - s > 1 ? .listener : .some
     }
 }
 

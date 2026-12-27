@@ -24,14 +24,14 @@ const plan = planFile ? fs.readFileSync(planFile, "utf8") : null;
 
 // The kinds from design/scenes/test.mjs. If they change there, change them here.
 const kinds = (rnd) => ({
-  beginner: { first: (id) => id == "namaste" ? "alone" : "lost", later: (id, h, k) => h == "whisper" ? "helped" : k(id) > 1 ? "alone" : "second" },
-  struggling: { first: (id) => id == "namaste" ? "helped" : "lost", later: (id, h) => h == "whisper" ? (rnd() < .5 ? "helped" : "lost") : rnd() < .4 ? "helped" : "slip" },
+  beginner: { first: (id) => id == "ate" ? "alone" : "lost", later: (id, h, k) => h == "whisper" ? "helped" : k(id) > 1 ? "alone" : "second" },
+  struggling: { first: (id) => id == "ate" ? "helped" : "lost", later: (id, h) => h == "whisper" ? (rnd() < .5 ? "helped" : "lost") : rnd() < .4 ? "helped" : "slip" },
   silent: { first: () => "silent", later: () => "silent" },
   noisy: { first: () => "unsure", later: () => "unsure" },
-  listener: { first: (id) => id == "namaste" ? "alone" : "meant", later: (id, h) => h == "whisper" ? "helped" : "alone" },
+  listener: { first: (id) => id == "ate" ? "alone" : "meant", later: (id, h) => h == "whisper" ? "helped" : "alone" },
   quick: { first: () => "alone", later: (id, h) => h == "whisper" ? "helped" : "alone" },
-  overclaims: { first: (id) => id == "namaste" ? "alone" : "lost", later: (id, h) => h == "whisper" ? "helped" : rnd() < .5 ? "slip" : "second" },
-  muted: { first: (id) => ["namaste", "fine"].includes(id) ? "built" : "lost", later: () => "built" },
+  overclaims: { first: (id) => id == "ate" ? "alone" : "lost", later: (id, h) => h == "whisper" ? "helped" : rnd() < .5 ? "slip" : "second" },
+  muted: { first: (id) => ["ate", "fine"].includes(id) ? "built" : "lost", later: () => "built" },
 });
 const KIND = Object.keys(kinds(() => 0)), SPEED = Object.keys(G.SPEED), CAP = 200, LONG = 30, MANY = 500;
 const rng = (seed) => { let s = seed % 2147483647 || 1; return () => (s = s * 16807 % 2147483647) / 2147483647; };

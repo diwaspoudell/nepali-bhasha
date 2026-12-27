@@ -1,0 +1,274 @@
+# Words of the home that the small model mixes up or doesn't know. "Nepali | English". Used both ways: a hint what the learner's word means, and which word to say. Written by Claude, UNCHECKED.
+गोलभेँडा | tomato
+खुर्सानी | chilli
+आलु | potato
+प्याज | onion
+लसुन | garlic
+अदुवा | ginger
+काउली | cauliflower
+बन्दा | cabbage
+मुला | radish
+गाजर | carrot
+काँक्रो | cucumber
+फर्सी | pumpkin
+करेला | bitter gourd
+भिन्डी | okra
+भन्टा | aubergine
+सिमी | beans
+केराउ | peas
+साग | greens
+गुन्द्रुक | gundruk, dried sour greens
+तामा | bamboo shoots
+मस्यौरा | lentil and vegetable balls
+तरकारी | vegetables, curry
+मासु | meat
+कुखुरा | chicken
+खसी | goat meat
+माछा | fish
+अण्डा | egg
+भात | cooked rice
+चामल | uncooked rice
+दाल | lentils
+पिठो | flour
+रोटी | flat bread
+चिउरा | beaten rice
+सेलरोटी | sel roti, sweet rice ring
+ढिँडो | dhindo, thick buckwheat or maize porridge
+अचार | pickle
+नुन | salt
+चिनी | sugar
+बेसार | turmeric
+जिरा | cumin
+मेथी | fenugreek
+धनियाँ | coriander
+तोरीको तेल | mustard oil
+घिउ | ghee
+दही | yoghurt
+मोही | buttermilk
+दूध | milk
+चिया | tea
+मह | honey
+स्याउ | apple
+सुन्तला | orange
+केरा | banana
+आँप | mango
+कागती | lemon
+मेवा | papaya
+खाजा | snack
+झोल | soup, broth
+पिरो | spicy hot
+अमिलो | sour
+गुलियो | sweet
+नुनिलो | salty
+तितो | bitter
+चर्को | too strong
+बासी | from yesterday, stale
+काँचो | raw, unripe
+थाल | plate
+कचौरा | bowl
+गिलास | glass
+चम्चा | spoon
+चक्कु | knife
+कराई | wok
+भाँडा | dishes, pots
+चुलो | stove
+भान्सा | kitchen
+कोठा | room
+ढोका | door
+झ्याल | window
+छत | roof (flat, one walks on it)
+छाना | ceiling (roof that covers)
+भर्‍याङ | stairs
+सिँढी | stairs
+बगैँचा | garden
+करेसाबारी | vegetable garden
+आँगन | yard
+धारा | tap
+बत्ती | light, electricity
+साँचो | key
+दराज | cupboard
+ओछ्यान | bed
+सिरक | quilt
+तकिया | pillow
+ऐना | mirror
+कुचो | broom
+साबुन | soap
+लुगा | clothes
+जुत्ता | shoes
+चप्पल | sandals
+मोजा | socks
+टोपी | hat
+चस्मा | glasses
+छाता | umbrella
+झोला | bag
+पैसा | money
+साहु | shopkeeper, lender
+पसल | shop
+महँगो | expensive
+सस्तो | cheap
+बाटो | road, way
+चोक | crossing, square
+हिलो | mud
+जाम | traffic jam
+गाडी | car, vehicle
+साइकल | bicycle
+भाडा | fare, rent
+टिकट | ticket
+खुट्टा | leg, foot
+घुँडा | knee
+हात | hand, arm
+कम्मर | lower back
+ढाड | back
+टाउको | head
+पेट | stomach
+दाँत | tooth
+आँखा | eye
+कान | ear
+घाँटी | throat, neck
+कपाल | hair
+निधार | forehead
+अनुहार | face
+ज्वरो | fever
+रुघा | cold (illness)
+खोकी | cough
+औषधि | medicine
+बिरामी | ill
+सन्चो | well, in good health
+निको | healed, better
+थकाइ | tiredness
+निद्रा | sleep
+सपना | dream
+भोक | hunger
+तिर्खा | thirst
+घाम | sun, sunshine
+पानी पर्नु | to rain
+बादल | cloud
+हुरी | storm
+चिसो | cold (weather, things)
+जाडो | cold weather, winter
+गर्मी | hot weather
+झरी | days of rain
+भुइँचालो | earthquake
+भूकम्प | earthquake
+परेवा | pigeon
+कुकुर | dog
+बिरालो | cat
+गाई | cow
+भैँसी | buffalo
+बाख्रा | goat
+चरा | bird
+लामखुट्टे | mosquito
+मुसा | mouse
+सर्प | snake
+खेत | paddy field
+बारी | dry field, plot
+रूख | tree
+बिरुवा | plant
+फूल | flower
+दाइ | older brother
+भाइ | younger brother
+दिदी | older sister
+बहिनी | younger sister
+भाउजू | older brother's wife
+बुहारी | daughter-in-law
+ज्वाइँ | son-in-law
+छोरा | son
+छोरी | daughter
+नाति | grandson
+नातिनी | granddaughter
+हजुरबुवा | grandfather
+हजुरआमा | grandmother
+काका | father's younger brother, uncle
+काकी | uncle's wife, aunt
+मामा | mother's brother
+माइजू | mother's brother's wife
+फुपू | father's sister
+सानिमा | mother's younger sister
+छिमेकी | neighbour
+साथी | friend
+पाहुना | guest
+हाकिम | boss
+जागिर | job
+बिदा | day off, holiday
+तलब | salary
+बैठक | meeting
+पढाइ | studies
+परीक्षा | exam
+बिहे | wedding, marriage
+जन्मदिन | birthday
+दसैँ | Dashain festival
+तिहार | Tihar festival
+टीका | tika, blessing on the forehead
+पूजा | worship, prayer
+मन्दिर | temple
+गाउँ | village
+पहाड | hills
+नदी | river
+गीत | song
+पत्रिका | newspaper
+समाचार | news
+किताब | book
+कुरा | thing, matter, talk
+गफ | chat
+झगडा | quarrel
+माया | love
+रिस | anger
+डर | fear
+लाज | shyness
+हाँसो | laughter
+दुःख | hardship, sorrow
+पछुतो | regret
+याद | memory, missing someone
+सम्झना | memory, missing someone
+अल्छी | lazy
+चलाख | clever
+बिचरा | poor thing
+फोहोर | dirty, rubbish
+सफा | clean
+नयाँ | new
+पुरानो | old (things)
+बूढो | old (people)
+हिजो | yesterday
+अस्ति | the day before yesterday, the other day
+भोलि | tomorrow
+पर्सि | the day after tomorrow
+अघि | a moment ago
+भर्खर | just now
+अबेर | late
+सबेरै | early
+बेलुका | evening
+दिउँसो | in the daytime, afternoon
+एकछिन | for a moment
+बेलाबेलामा | now and then
+दालभात | food, meal, dinner
+खाजा | something small to eat
+एक जना | one person
+दुई | two
+तीन | three
+चार | four
+पाँच | five
+छ वटा | six
+सात | seven
+आठ | eight
+नौ | nine
+दश | ten
+बाह्र | twelve
+पन्ध्र | fifteen
+बीस | twenty
+पच्चीस | twenty-five
+तीस | thirty
+चालीस | forty
+पचास | fifty
+साठी | sixty
+सय | hundred
+हजार | thousand
+गणित | maths
+विद्यार्थी | student, students
+स्कुल | school
+घण्टा | hour, hours
+वर्ष | year, years
+महिना | month
+हप्ता | week
+ब्याट्री | battery
+बिल | bill
+खबर | news (something that happened)

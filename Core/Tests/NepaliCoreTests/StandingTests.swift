@@ -61,7 +61,7 @@ import Testing
     }
     /// It ends on a question that isn't theirs to answer yet, as long as there is one.
     @Test func aSceneEndsOnSomethingStillOpen() {
-        var r = Standing(); let tea = c["tea"]!; #expect(r.question(tea) == "ate" && !r.follows(question: "ate"))
+        var r = Standing(), tea = c["tea"]!; tea.open = ["ate", "did", "when"]; #expect(r.question(tea) == "ate" && !r.follows(question: "ate"))
         r.note("ate", .meant, in: "first"); #expect(r.question(tea) == "ate" && r.follows(question: "ate"))
         r.note("ate", .alone, in: "first"); #expect(r.question(tea) == "did"); r.note("out", .alone, in: "first"); #expect(r.question(tea) == "when")
     }

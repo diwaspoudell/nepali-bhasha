@@ -1,0 +1,154 @@
+{
+ "who": "aama",
+ "level": "beginner",
+ "talk": [
+  {
+   "role": "user",
+   "content": "आमा... म घर"
+  },
+  {
+   "role": "assistant",
+   "content": "अब घरमा छौ। राम्रो।",
+   "means": "Mother... I home",
+   "en": "You are home now. Good.",
+   "faults": [],
+   "tries": 1
+  },
+  {
+   "role": "user",
+   "content": "म थाक्यो"
+  },
+  {
+   "role": "assistant",
+   "content": "थाकेको जस्तो देखिन्छ। एकछिन बस न।",
+   "means": "I am tired",
+   "en": "You look tired. Maybe you should sit for a bit.",
+   "faults": [],
+   "tries": 2
+  },
+  {
+   "role": "user",
+   "content": "मलाई पानी... चाहिन्छ"
+  },
+  {
+   "role": "assistant",
+   "content": "ल, तिम्रो लागि पानी। पिऊ।",
+   "means": "I need water",
+   "en": "Here is water for you. Drink some.",
+   "faults": [],
+   "tries": 1
+  },
+  {
+   "role": "user",
+   "content": "आमा के पकाउँछ?"
+  },
+  {
+   "role": "assistant",
+   "content": "भात, कालो दाल, गुन्द्रुक बनाएँ। एकदम मिठो छ।",
+   "means": "Mother, what did you cook?",
+   "en": "I cooked rice, black dal, and gundruk. It is very good.",
+   "faults": [],
+   "tries": 1
+  },
+  {
+   "role": "user",
+   "content": "गुन्द्रुक... what is that?"
+  },
+  {
+   "role": "assistant",
+   "content": "गुन्द्रुक भनेको सुकेको अमिलो साग हो। एकदम स्वस्थ हुन्छ।",
+   "means": "gundruk... what is that?",
+   "en": "Gundruk is dried sour greens. It is very healthy.",
+   "faults": [],
+   "tries": 1
+  },
+  {
+   "role": "user",
+   "content": "ए। मिठो छ"
+  },
+  {
+   "role": "assistant",
+   "content": "थाहा छ, यो मेरो राम्रो खाना हो। अलि बढी खाऊ।",
+   "means": "Oh. It is delicious",
+   "en": "I know, it is my best cooking. You eat a little more.",
+   "faults": [],
+   "tries": 1
+  },
+  {
+   "role": "user",
+   "content": "म पनि पकाउन... सिक्छ"
+  },
+  {
+   "role": "assistant",
+   "content": "भोलि तिमी पकाउने। म हेर्छु।",
+   "means": "I also learn to cook",
+   "en": "You try to cook tomorrow. I will watch you.",
+   "faults": [],
+   "tries": 1
+  },
+  {
+   "role": "user",
+   "content": "भोलि म... market जान्छ"
+  },
+  {
+   "role": "assistant",
+   "content": "ए, भोलि बजार जाँदैछौ? बाटोमा ध्यान दे।",
+   "means": "Tomorrow I go to the market",
+   "en": "Oh, you go to the market tomorrow? Be careful on the road.",
+   "faults": [],
+   "tries": 1
+  },
+  {
+   "role": "user",
+   "content": "मासु र... how do you say vegetables?"
+  },
+  {
+   "role": "assistant",
+   "content": "तरकारी 'सबजी' हुन्छ। म छतमा केही फलाएको छु।",
+   "means": "meat and... how do you say vegetables?",
+   "en": "Vegetables are 'sabji'. I grow some on the roof.",
+   "faults": [
+    "no such word: 'सबजी'"
+   ],
+   "tries": 3
+  },
+  {
+   "role": "user",
+   "content": "हो, तरकारी। तपाईं जान्छ?"
+  },
+  {
+   "role": "assistant",
+   "content": "होइन, म प्राय बजार जान्दिन।",
+   "means": "Yes, vegetables. Do you go?",
+   "en": "No, I don't go to the market often.",
+   "faults": [],
+   "tries": 1
+  },
+  {
+   "role": "user",
+   "content": "बुझिनँ"
+  },
+  {
+   "role": "assistant",
+   "content": "के स्पष्ट छैन? फेरि सोध्न भन्छु।",
+   "means": "I don't understand",
+   "en": "What is not clear? Ask me again.",
+   "faults": [],
+   "tries": 1
+  },
+  {
+   "role": "user",
+   "content": "हुन्छ आमा। म सुत्छ"
+  },
+  {
+   "role": "assistant",
+   "content": "अनि राम्रोसँग सुत। धेरै ढिलो नबस्।",
+   "means": "Okay mother. I sleep",
+   "en": "Sleep well then. Don't stay up too late.",
+   "faults": [
+    "too low: नबस्"
+   ],
+   "tries": 3
+  }
+ ]
+}
