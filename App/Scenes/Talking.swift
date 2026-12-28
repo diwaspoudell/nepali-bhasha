@@ -205,9 +205,10 @@ struct TalkingView: View {
 @MainActor enum Remembered {
     static var work: Task<Void, Never>?
     private static let file = URL.applicationSupportDirectory.appending(path: "home.json")
+    private static var now: Household? // read from the file once
     static var home: Household {
-        get { (try? Data(contentsOf: file)).flatMap { try? JSONDecoder().decode(Household.self, from: $0) } .map { $0.movedIn() } ?? Household() }
-        set { try? FileManager.default.createDirectory(at: file.deletingLastPathComponent(), withIntermediateDirectories: true); try? JSONEncoder().encode(newValue).write(to: file, options: .atomic) }
+        get { if let now { return now }; let h = (try? Data(contentsOf: file)).flatMap { try? JSONDecoder().decode(Household.self, from: $0) }?.movedIn() ?? Household(); now = h; return h }
+        set { now = newValue; try? FileManager.default.createDirectory(at: file.deletingLastPathComponent(), withIntermediateDirectories: true); try? JSONEncoder().encode(newValue).write(to: file, options: .atomic) }
     }
     /// While nobody talks, each of them thinks of what they'll say next time the learner comes. A tap ends it, and what's done so far is kept.
     static func thinkAhead(speaks level: String, mind: any Mind = Talker.shared) {
