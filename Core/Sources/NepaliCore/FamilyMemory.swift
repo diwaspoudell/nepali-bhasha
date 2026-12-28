@@ -44,13 +44,13 @@ public struct FamilyMemory: Codable, Sendable, Equatable {
 /// How the memory is searched, and what's true for each person of the family from the start. Out of recall.json, which tools/talk/recall.py writes.
 public final class Recall: @unchecked Sendable { // nothing here changes once it's read
     struct Fact: Decodable { var en, ne, v: String }
-    struct File: Decodable { var model, ask, keep: String, floor, words, hub, spread: Double, plain, ends: [String], asks, nothing: String, any: [String], life: [String: [Fact]] }
+    struct File: Decodable { var model, ask, keep: String, floor, words, hub, spread: Double, plain, ends: [String], asks, thinks, nothing: String, any: [String], life: [String: [Fact]] }
     public static let shared: Recall = { do { return try Recall(Data(contentsOf: Bundle.module.url(forResource: "recall", withExtension: "json")!), dull: TalkRules.shared.file.dull) } catch { fatalError("recall.json can't be read: \(error)") } }()
     let file: File, any: [[Float]]
-    private let plain: Set<String>, dull: Set<String>, ends: [String], asks: NSRegularExpression, life: [String: [Entry]]
+    private let plain: Set<String>, dull: Set<String>, ends: [String], asks: NSRegularExpression, thinks: NSRegularExpression, life: [String: [Entry]]
     init(_ d: Data, dull: [String]) throws {
         file = try JSONDecoder().decode(File.self, from: d); let any = file.any.map { FamilyMemory.numbers(Data(base64Encoded: $0)!) }; self.any = any
-        plain = Set(file.plain); self.dull = Set(dull); ends = file.ends.sorted { $0.unicodeScalars.count > $1.unicodeScalars.count }; asks = try NSRegularExpression(pattern: file.asks)
+        plain = Set(file.plain); self.dull = Set(dull); ends = file.ends.sorted { $0.unicodeScalars.count > $1.unicodeScalars.count }; asks = try NSRegularExpression(pattern: file.asks); thinks = try NSRegularExpression(pattern: file.thinks)
         let (p, u, e, h) = (plain, self.dull, ends, Float(file.hub))
         life = file.life.mapValues { $0.map { f in let v = FamilyMemory.numbers(Data(base64Encoded: f.v)!); return Entry(kept: nil, en: f.en, v: v, hub: Self.near(any, v) * h, words: Self.words(f.ne + " " + f.en, e, p, u)) } }
     }
@@ -90,5 +90,7 @@ public final class Recall: @unchecked Sendable { // nothing here changes once it
         return best.prefix(most).filter { score[$0] >= least && score[$0] >= 0.6 * top }.map { ($0, score[$0]) }
     }
     func isQuestion(_ l: String) -> Bool { asks.firstMatch(in: l, range: NSRange(l.startIndex..., in: l)) != nil }
+    /// What they'd think of it, or what to do: for that nobody has to have been told anything.
+    func isAboutAView(_ l: String) -> Bool { thinks.firstMatch(in: l, range: NSRange(l.startIndex..., in: l)) != nil }
     func life(of who: String) -> [Entry] { life[who] ?? [] }
 }

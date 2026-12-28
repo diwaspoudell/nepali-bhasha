@@ -54,6 +54,8 @@ class Memory:
 
 
 ASKS = re.compile(r"[?？]|(?<![\u0900-\u097f])(?:के|कति|कहिले|कहाँ|को|कसले|कसरी|किन|कस्तो|कुन)(?![\u0900-\u097f])")   # \\b would find को in अर्को
+# What they'd think of it, or what to do: for that nobody has to have been told anything.
+THINKS = re.compile(r"कस्तो|कसरी|होला|राम्रो छ|के (?:गर|लगा|पका|बना|दि|भन्ने|किन्)[^ ]*(?:ूँ|ऊँ|ने|ौँ|ुँ|नु)(?![\u0900-\u097f])|कि न")
 
 
 NOTHING = "nothing you were told or lived through is about this"
@@ -72,7 +74,7 @@ def recall(memory, l, who, id=""):
     """What goes beside a line. A question that nothing answers gets that said, or the model makes something up. Asked what they said themselves, the learner's own lines are looked through, and less is enough."""
     if two.LOST.search(l): return []
     back = bool(agent.PAST.search(l)); got = memory.find(l, who, not_from=id, own=back, floor=FLOOR - 1.5 if back else None)
-    return [told(x, who) for x in got] or ([NOTHING] if ASKS.search(l) else [])
+    return [told(x, who) for x in got] or ([NOTHING] if ASKS.search(l) and not THINKS.search(l) else [])
 
 
 def talk(who, said, memory, when, lex, id="", day="", port=0, rag=True, front=(), show=print):

@@ -119,7 +119,7 @@ public struct Record: Codable, Sendable, Equatable {
         let mine = k.indices.filter { k[$0].kept?.talk == began }; for i in mine.suffix(here).reversed() { k.remove(at: i) }
         k = k.filter { back ? $0.kept != nil : $0.kept?.by != who }
         let got = look.find(line, await mind.sense(look.asking(line)), in: k, floor: back ? look.file.floor - 1.5 : nil).map { x in k[x.at].kept.map { Household.told($0, who, now(), rules, calendar) } ?? k[x.at].en }
-        return got.isEmpty && look.isQuestion(line) ? [look.file.nothing] : got
+        return got.isEmpty && look.isQuestion(line) && !look.isAboutAView(line) ? [look.file.nothing] : got
     }
     /// The memory grows with the talk: both lines go in as they were said.
     private func keep(_ asked: TalkTurn, _ reply: TalkTurn) {
