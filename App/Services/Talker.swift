@@ -265,7 +265,7 @@ actor Senses {
     func wake() async {
         guard engine == nil, !isBroken, let p = Supplies.parts.first(where: { $0.name == "meaning.litertlm" }), Supplies.isWhole(p) else { return }
         let at = ContinuousClock.now, cache = Supplies.folder.appending(path: "cache", directoryHint: .isDirectory); try? FileManager.default.createDirectory(at: cache, withIntermediateDirectories: true)
-        do { let e = EmbeddingEngine(config: try EmbeddingEngineConfig(modelPath: Supplies.file(p.name).path, backend: .cpu(threadCount: 2), maxInputLength: 256, cacheDir: cache.path)); try await e.initialize(); engine = e; Openings.note("the meaning opened in \(Int((ContinuousClock.now - at) / .milliseconds(1))) ms") }
+        do { let e = EmbeddingEngine(config: try EmbeddingEngineConfig(modelPath: Supplies.file(p.name).path, backend: .cpu(threadCount: 2), cacheDir: cache.path, maxInputLength: 256)); try await e.initialize(); engine = e; Openings.note("the meaning opened in \(Int((ContinuousClock.now - at) / .milliseconds(1))) ms") }
         catch { isBroken = true; Openings.note("the meaning didn't open: \(error)") }
     }
     func of(_ text: String) async -> [Float]? { await wake(); return try? await engine?.computeEmbedding(contents: [.text(text)]).embedding }

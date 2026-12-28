@@ -77,10 +77,10 @@ final class Pair {
         var last = last, from = from, was = before; before = nil; defer { api.pointee.ReleaseValue(was) }
         if was == nil { var a: UnsafeMutablePointer<OrtAllocator>?; try check(api.pointee.GetAllocatorWithDefaultOptions(&a)); try check(api.pointee.CreateTensorAsOrtValue(a, [Self.layers, 1, Self.heads, 0, Self.width], 5, ONNX_TENSOR_ELEMENT_DATA_TYPE_FLOAT, &was)) }
         return try last.withUnsafeMutableBytes { l in try from.withUnsafeMutableBytes { f in
-            var a: OpaquePointer?, b: OpaquePointer?, info: OpaquePointer?, out: [OpaquePointer?] = [nil, nil]; let n = [Int64(l.count / 8)]
+            var a: OpaquePointer?, b: OpaquePointer?, info: OpaquePointer?, out: [OpaquePointer?] = [nil, nil]; let shape = [Int64(l.count / 8)]
             defer { for v in [a, b, out[0]] { api.pointee.ReleaseValue(v) }; api.pointee.ReleaseTensorTypeAndShapeInfo(info) }
-            try check(api.pointee.CreateTensorWithDataAsOrtValue(memory, l.baseAddress, l.count, n, 1, ONNX_TENSOR_ELEMENT_DATA_TYPE_INT64, &a)); try check(api.pointee.CreateTensorWithDataAsOrtValue(memory, f.baseAddress, f.count, n, 1, ONNX_TENSOR_ELEMENT_DATA_TYPE_INT64, &b))
-            let names = ["last", "beam", "before", "line", "next", "after"].map { UnsafePointer(strdup($0)) }; defer { for x in names { free(UnsafeMutablePointer(mutating: x)) } }
+            try check(api.pointee.CreateTensorWithDataAsOrtValue(memory, l.baseAddress, l.count, shape, 1, ONNX_TENSOR_ELEMENT_DATA_TYPE_INT64, &a)); try check(api.pointee.CreateTensorWithDataAsOrtValue(memory, f.baseAddress, f.count, shape, 1, ONNX_TENSOR_ELEMENT_DATA_TYPE_INT64, &b))
+            var names: [UnsafePointer<CChar>?] = []; for n in ["last", "beam", "before", "line", "next", "after"] { names.append(UnsafePointer(strdup(n))) }; defer { for x in names { free(UnsafeMutablePointer(mutating: x)) } }
             try check(api.pointee.Run(write, nil, Array(names[..<4]), [a, b, was, line], 4, Array(names[4...]), 2, &out)); before = out[1]
             var count = 0, p: UnsafeMutableRawPointer?; try check(api.pointee.GetTensorTypeAndShape(out[0], &info)); try check(api.pointee.GetTensorShapeElementCount(info, &count)); try check(api.pointee.GetTensorMutableData(out[0], &p))
             return Array(UnsafeBufferPointer(start: p?.assumingMemoryBound(to: Float.self), count: p == nil ? 0 : count))
