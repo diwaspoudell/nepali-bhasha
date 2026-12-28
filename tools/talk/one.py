@@ -72,7 +72,8 @@ def system(who, mind=None, level=""):
 # What a line does, read off its verb: बन्द गरिदिनुस् न asks them to do it, बनाइदिऊँ? offers it. Without this they give the order back.
 ACTS = [[r"(?<!भन्)(?<!हेर्)(?<!सुन्)(?:नुहोस्|नुस्|नुहोला)(?: न| है| ल)*[ ।.!]*$", "They ask you to do that. Say you'll do it, or why you can't just now."],
         [r"^(?!.*(?<![\u0900-\u097f])(?:के|कसरी|कहाँ|कहिले|कुन|कति|किन)(?![\u0900-\u097f])).*(?:ऊँ|उँ|ूँ)(?: त| कि| है)*[ ]*\?$", "They ask if they should do that. Say yes please, or better not."],
-        [r"^(?!.*(?<![\u0900-\u097f])(?:के|कति|कहिले|कहाँ|कुन|को)(?![\u0900-\u097f])).*(?:खानुहुन्छ|पिउनुहुन्छ|खाने|पिउने)(?: त| कि| हो)*[ ]*\?$", "They offer it to you. Take it, or say no thanks."]]
+        [r"^(?!.*(?<![\u0900-\u097f])(?:के|कति|कहिले|कहाँ|कुन|को)(?![\u0900-\u097f])).*(?:खानुहुन्छ|पिउनुहुन्छ|खाने|पिउने)(?: त| कि| हो)*[ ]*\?$", "They offer it to you. Take it, or say no thanks."],
+        [r"^(?!.*(?<![\u0900-\u097f])(?:के|कति|कतिवटा|कहिले|कहाँ|कता|को|कसको|कसले|कसलाई|कसरी|किन|कस्तो|कत्रो|कुन)(?![\u0900-\u097f])).* .*\?$", "They ask whether that's so. Begin with yes or no."]]
 def act(l): return "" if two.LOST.search(l) else next((t for p, t in ACTS if re.search(p, l)), "")
 
 

@@ -12,15 +12,15 @@ Nor is what a free talk is made from (`talk.json`, `words.txt`): it stands in `d
 
 | Where it comes from | Pieces |
 | --- | ---: |
-| course list (`course.json`) | 5202 |
+| course list (`course.json`) | 5205 |
 | earlier lessons (`content.json`, `things.json`, `answers.json`) | 3396 |
-| neither | 43718 |
+| neither | 43723 |
 
 Course and earlier include a line with the learner's own word for a
 relative in the place the list gives for it. Spaces, commas and the full stop
 don't make a line different; everything else does.
 
-## Neither list: 36567 lines
+## Neither list: 36568 lines
 
 Every line that stands in neither list, once, with everywhere it stands.
 "Seen or heard" is by where it stands: a screen, the app or the course code
@@ -12688,7 +12688,7 @@ word) can stand here and still be the one people hear.
 | थाव | seen | `Core/Sources/NepaliCore/Resources/saying.json:1`<br>`Core/Sources/NepaliCore/Resources/saying.json:1` |
 | थास | seen | `Core/Sources/NepaliCore/Resources/saying.json:1` |
 | थाह | seen | `Core/Sources/NepaliCore/Resources/saying.json:1` |
-| थाहा | seen | `Core/Sources/NepaliCore/Resources/recall.json:63`<br>`Core/Sources/NepaliCore/Resources/saying.json:1` |
+| थाहा | seen | `Core/Sources/NepaliCore/Resources/recall.json:63`<br>`Core/Sources/NepaliCore/Resources/recall.json:329`<br>`Core/Sources/NepaliCore/Resources/saying.json:1` |
 | थि | seen | `Core/Sources/NepaliCore/Resources/pieces.txt:92`<br>`Core/Sources/NepaliCore/Resources/saying.json:1`<br>`Core/Sources/NepaliCore/Resources/saying.json:1` |
 | थिं | seen | `Core/Sources/NepaliCore/Resources/saying.json:1`<br>`Core/Sources/NepaliCore/Resources/saying.json:1` |
 | थिआ | seen | `Core/Sources/NepaliCore/Resources/saying.json:1` |
@@ -20948,10 +20948,11 @@ word) can stand here and still be the one people hear.
 | भन्दै | seen | `Core/Sources/NepaliCore/Resources/saying.json:1` |
 | भन्न | seen | `Core/Sources/NepaliCore/Resources/saying.json:1` |
 | भन्नु | seen | `Core/Sources/NepaliCore/Resources/recall.json:78`<br>`Core/Sources/NepaliCore/Resources/saying.json:1` |
+| भन्नुभ | seen | `Core/Sources/NepaliCore/Resources/recall.json:329` |
 | भन्नुभयो | seen | `Core/Sources/NepaliCore/Resources/recall.json:79`<br>`Core/Sources/NepaliCore/Resources/saying.json:1` |
 | भन्ने | seen | `Core/Sources/NepaliCore/Resources/recall.json:116`<br>`Core/Sources/NepaliCore/Resources/saying.json:1` |
 | भन्नेमा | seen | `Core/Sources/NepaliCore/Resources/saying.json:1` |
-| भन्यो | seen | `Core/Sources/NepaliCore/Resources/saying.json:1` |
+| भन्यो | seen | `Core/Sources/NepaliCore/Resources/recall.json:329`<br>`Core/Sources/NepaliCore/Resources/saying.json:1` |
 | भन्सार | seen | `Core/Sources/NepaliCore/Resources/saying.json:1` |
 | भन्सारदर | seen | `Core/Sources/NepaliCore/Resources/said.json:1` |
 | भन्साररहित | seen | `Core/Sources/NepaliCore/Resources/said.json:1` |
@@ -23316,11 +23317,11 @@ word) can stand here and still be the one people hear.
 | मेयर् | seen | `Core/Sources/NepaliCore/Resources/saying.json:1` |
 | मेर | seen | `Core/Sources/NepaliCore/Resources/saying.json:1`<br>`Core/Sources/NepaliCore/Resources/saying.json:1` |
 | मेरठ | seen | `Core/Sources/NepaliCore/Resources/saying.json:1` |
-| मेरा | seen | `Core/Sources/NepaliCore/Resources/saying.json:1` |
+| मेरा | seen | `Core/Sources/NepaliCore/Resources/recall.json:329`<br>`Core/Sources/NepaliCore/Resources/saying.json:1` |
 | मेरि | seen | `Core/Sources/NepaliCore/Resources/saying.json:1` |
 | मेरिट | seen | `Core/Sources/NepaliCore/Resources/saying.json:1` |
 | मेरिलबोन | seen | `Core/Sources/NepaliCore/Resources/said.json:1` |
-| मेरी | seen | `Core/Sources/NepaliCore/Resources/recall.json:119`<br>`Core/Sources/NepaliCore/Resources/saying.json:1` |
+| मेरी | seen | `Core/Sources/NepaliCore/Resources/recall.json:119`<br>`Core/Sources/NepaliCore/Resources/recall.json:329`<br>`Core/Sources/NepaliCore/Resources/saying.json:1` |
 | मेरी बहिनीले क्यानडाको भिसा पाई | neither | `Core/Tests/NepaliCoreTests/Fixtures/memory.json:94` |
 | मेरे | seen | `Core/Sources/NepaliCore/Resources/saying.json:1` |
 | मेरो दाइको गाडी बाटोमा बिग्रियो नि | neither | `Core/Tests/NepaliCoreTests/PlaythroughTests.swift:113` |

@@ -44,7 +44,7 @@ class Memory:
     def find(s, line, who, most=2, not_from="", floor=None, own=False, mine=False):
         """What this line brings up for this person, best first. Lines of the talk that's going on (not_from) aren't looked for, the model still has them in front of it. own: only what was said in a talk. mine: only what the learner said, and when nothing of it stands out, the newest two."""
         k = [x for x in s.all if who in x["knows"] and not (not_from and x["talk"] == not_from) and (own and x["by"] or not own and x["by"] != who)]
-        k = [x for x in k if not (x["by"] == "them" and asking(x["ne"] or x["en"]))]    # what they only asked tells nothing about them
+        k = [x for x in k if not (x["by"] == "them" and (asking(x["ne"] or x["en"]) or len(x["words"]) < 2))]    # what they only asked, or हजुर, tells nothing about them
         if mine: k = [x for x in k if x["by"] == "them"]
         if not k: return []
         q = s.m.ask(line); near = [float(q @ x["v"]) - x["hub"] for x in k]; mid = sum(near) / len(near); score = [(n - mid) / SPREAD if len(k) > 2 else 0 for n in near]
@@ -65,6 +65,9 @@ THINKS = re.compile(r"कस्तो|कसरी|होला|राम्र�
 OWN = re.compile(r"नु(?:भयो|भएको|भएन|हुँदै|हुन्छ|हुन्थ्यो|भा)|दिन कस्तो|what (?:did|are|do) you", re.I)
 OTHERS = {"aama": "बुवा|बुबा|बाबा", "buwa": "आमा|ममी", "": r"(?<!पाईं)(?<!हजुर)(?<!हि)ले(?![\u0900-\u097f])|हरि|कमला|सानिमा|काका|दाइ|दिदी|भाइ|बहिनी|अंकल|आन्टी|साथी|छिमेकी|मामा|फुपू"}
 TODAY = re.compile(r"आज|अहिले|अघि|बिहान|दिउँसो|दिन|today|now", re.I)
+# Something somebody could have told them, or that's about the learner. Who's at the door or whether the rice is done isn't: that they simply say.
+HEARD = re.compile(r"थाहा|भन्नुभ|भन्यो|मैले|मेरो|मेरी|मेरा|मलाई|you know|\bmy\b|\bI\b", re.I)
+def could(l, who): return bool(HEARD.search(l) or agent.PAST.search(l) or re.search(OTHERS[who] + "|" + OTHERS[""], l))
 def own(l, who): return bool(OWN.search(l)) and not re.search(OTHERS[who] + "|" + OTHERS[""], l)
 
 
@@ -96,7 +99,7 @@ def recall(memory, l, who, id="", day=()):
     if two.LOST.search(l): return []
     if day and ASKS.search(l) and own(l, who) and TODAY.search(l): return ["today: " + x for x in day]
     got = look(memory, l, who, id)
-    return [told(x, who) for x in got] or ([NOTHING] if ASKS.search(l) and not THINKS.search(l) and not own(l, who) and not one.act(l) else [])
+    return [told(x, who) for x in got] or ([NOTHING] if ASKS.search(l) and not THINKS.search(l) and could(l, who) and not own(l, who) and one.act(l) in ("", one.ACTS[-1][1]) else [])
 
 
 def talk(who, said, memory, when, lex, id="", day="", port=0, rag=True, front=(), show=print):

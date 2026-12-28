@@ -246,6 +246,10 @@
   [
    "^(?!.*(?<![\\u0900-\\u097f])(?:के|कति|कहिले|कहाँ|कुन|को)(?![\\u0900-\\u097f])).*(?:खानुहुन्छ|पिउनुहुन्छ|खाने|पिउने)(?: त| कि| हो)*[ ]*\\?$",
    "They offer it to you. Take it, or say no thanks."
+  ],
+  [
+   "^(?!.*(?<![\\u0900-\\u097f])(?:के|कति|कतिवटा|कहिले|कहाँ|कता|को|कसको|कसले|कसलाई|कसरी|किन|कस्तो|कत्रो|कुन)(?![\\u0900-\\u097f])).* .*\\?$",
+   "They ask whether that's so. Begin with yes or no."
   ]
  ],
  "lost": "बुझिन|बुझेन|फेरि भन|के भन्नु ?भ|सुनिएन|(?:बिस्तारै|ढिलो|चर्को|ठूलो स्वरमा|फेरि) ?(?:भन|बोल)|say it slow|speak (?:slow|up|loud)|slower|louder|don't understand|didn't understand|say (it|that) again|what does that mean",

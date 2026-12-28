@@ -127,7 +127,7 @@ struct TalkTests {
     @MainActor @Test func theWayWithoutAFaultIsSaid() async throws { #expect(try await talk(Told([said("Sit down.", "बस्नुहोस्।/बस न।")])).answer("म आएँ").line.ne == "बस न।") }
     /// Asked to close the window, they don't tell the learner to close it.
     @Test func whatALineAsksOfThem() {
-        #expect(["झ्याल बन्द गरिदिनुस् न।", "ढोका लगाउनुहोस्", "चिया बनाइदिऊँ?", "पानी खानुहुन्छ?", "के गरूँ?", "के खानुहुन्छ?", "अलि बिस्तारै भन्नुस् न", "म आउँछु।"].map { l in rules.file.acts.firstIndex { $0[1] == rules.act(l) } } == [0, 0, 1, 2, nil, nil, nil, nil])
+        #expect(["झ्याल बन्द गरिदिनुस् न।", "ढोका लगाउनुहोस्", "चिया बनाइदिऊँ?", "पानी खानुहुन्छ?", "के गरूँ?", "के खानुहुन्छ?", "अलि बिस्तारै भन्नुस् न", "म आउँछु।", "खाना पाक्यो?"].map { l in rules.file.acts.firstIndex { $0[1] == rules.act(l) } } == [0, 0, 1, 2, nil, nil, nil, nil, 3])
     }
     /// Of their husband or wife they speak with respect.
     @Test func eldersAreSpokenOfWithRespect() {
@@ -169,7 +169,7 @@ struct TalkTests {
         #expect(home.dayRequest("aama", d2, rules, c) != nil); #expect(home.dayRequest("aama", d1, rules, c) == nil)
         // the next day: her own words come back, he has it from her, and what nobody told him he doesn't know
         let hers = Told([said("You did.", "किन्यौ।"), said("I don't know.", "थाहा छैन।")]), a = FreeTalk(aama, home: home, mind: hers, calendar: c, now: { d2 }); _ = try await a.answer("गितार बिग्रियो"); #expect(await hers.asked.last!.contains("They told you (yesterday): \"मैले गितार किनेँ\"")); #expect(await !hers.asked.last!.contains("हाकिम"))
-        _ = try await a.answer("जहाज कहिले उड्छ?"); #expect(await hers.asked.last!.contains(Recall.shared.file.nothing)); #expect(await hers.loaded.allSatisfy { !$0.system.contains("गितार") })
+        _ = try await a.answer("मेरो जहाज कहिले उड्छ?"); #expect(await hers.asked.last!.contains(Recall.shared.file.nothing)); #expect(await hers.loaded.allSatisfy { !$0.system.contains("गितार") })
         // asked about her own day she has it at hand, and never "nothing was told"; asked what they said, she gets what they said, not what they asked
         let own = Told([said("I swept.", "आँगन बढारेँ।"), said("A guitar.", "गितार।"), said("I ate rice.", "भात खाएँ।")]), o = FreeTalk(aama, home: home, mind: own, calendar: c, now: { d1 }); _ = try await o.answer("तपाईंले आज के गर्नुभयो?"); #expect(await own.asked.last!.contains("today: I dried chillies. / today: I swept the yard."))
         _ = try await o.answer("मैले के भनेको थिएँ, सम्झना छ?"); #expect(await own.asked.last!.contains("मैले गितार किनेँ")); #expect(await !own.asked.last!.contains("के गर्नुभयो")); _ = try await o.answer("तपाईंले हिजो के खानुभयो?"); #expect(await !own.asked.last!.contains(Recall.shared.file.nothing))

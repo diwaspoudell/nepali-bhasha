@@ -44,14 +44,14 @@ public struct FamilyMemory: Codable, Sendable, Equatable {
 /// How the memory is searched, and what's true for each person of the family from the start. Out of recall.json, which tools/talk/recall.py writes.
 public final class Recall: @unchecked Sendable { // nothing here changes once it's read
     struct Fact: Decodable { var en, ne, v: String }
-    struct File: Decodable { var model, ask, keep: String, floor, words, hub, spread: Double, plain, ends: [String], asks, thinks, own, today, mine, nothing: String, others: [String: String], any: [String], life: [String: [Fact]] }
+    struct File: Decodable { var model, ask, keep: String, floor, words, hub, spread: Double, plain, ends: [String], asks, thinks, own, today, mine, heard, nothing: String, others: [String: String], any: [String], life: [String: [Fact]] }
     public static let shared: Recall = { do { return try Recall(Data(contentsOf: Bundle.module.url(forResource: "recall", withExtension: "json")!), dull: TalkRules.shared.file.dull) } catch { fatalError("recall.json can't be read: \(error)") } }()
     let file: File, any: [[Float]]
-    private let plain: Set<String>, dull: Set<String>, ends: [String], asks: NSRegularExpression, thinks: NSRegularExpression, own: NSRegularExpression, today: NSRegularExpression, mine: NSRegularExpression, others: [String: NSRegularExpression], life: [String: [Entry]]
+    private let plain: Set<String>, dull: Set<String>, ends: [String], asks: NSRegularExpression, thinks: NSRegularExpression, own: NSRegularExpression, today: NSRegularExpression, mine: NSRegularExpression, heard: NSRegularExpression, others: [String: NSRegularExpression], life: [String: [Entry]]
     init(_ d: Data, dull: [String]) throws {
         file = try JSONDecoder().decode(File.self, from: d); let any = file.any.map { FamilyMemory.numbers(Data(base64Encoded: $0)!) }; self.any = any
         plain = Set(file.plain); self.dull = Set(dull); ends = file.ends.sorted { $0.unicodeScalars.count > $1.unicodeScalars.count }; asks = try NSRegularExpression(pattern: file.asks); thinks = try NSRegularExpression(pattern: file.thinks)
-        own = try NSRegularExpression(pattern: file.own, options: [.caseInsensitive]); today = try NSRegularExpression(pattern: file.today, options: [.caseInsensitive]); mine = try NSRegularExpression(pattern: file.mine)
+        own = try NSRegularExpression(pattern: file.own, options: [.caseInsensitive]); today = try NSRegularExpression(pattern: file.today, options: [.caseInsensitive]); mine = try NSRegularExpression(pattern: file.mine); heard = try NSRegularExpression(pattern: file.heard, options: [.caseInsensitive])
         others = try file.others.mapValues { try NSRegularExpression(pattern: $0) }
         let (p, u, e, h) = (plain, self.dull, ends, Float(file.hub))
         life = file.life.mapValues { $0.map { f in let v = FamilyMemory.numbers(Data(base64Encoded: f.v)!); return Entry(kept: nil, en: f.en, v: v, hub: Self.near(any, v) * h, words: Self.words(f.ne + " " + f.en, e, p, u)) } }
@@ -96,7 +96,10 @@ public final class Recall: @unchecked Sendable { // nothing here changes once it
     func isAboutAView(_ l: String) -> Bool { thinks.firstMatch(in: l, range: NSRange(l.startIndex..., in: l)) != nil }
     private static func has(_ r: NSRegularExpression, _ l: String) -> Bool { r.firstMatch(in: l, range: NSRange(l.startIndex..., in: l)) != nil }
     /// About themselves, and nobody else is named: what they did or are doing they always know.
-    func isAboutThem(_ l: String, _ who: String) -> Bool { Self.has(own, l) && !["", who].contains { others[$0].map { Self.has($0, l) } ?? false } }
+    func isAboutThem(_ l: String, _ who: String) -> Bool { Self.has(own, l) && !names(l, who) }
+    private func names(_ l: String, _ who: String) -> Bool { ["", who].contains { others[$0].map { Self.has($0, l) } ?? false } }
+    /// Something somebody could have told them, or that's about the learner. Who's at the door or whether the rice is done isn't: that they simply say.
+    func couldBeTold(_ l: String, _ who: String) -> Bool { Self.has(heard, l) || names(l, who) }
     func isAboutToday(_ l: String) -> Bool { Self.has(today, l) }
     /// The learner asks about something of their own.
     func isTheirs(_ l: String) -> Bool { Self.has(mine, l) }
