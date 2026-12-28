@@ -1,11 +1,11 @@
 #!/bin/bash
 # Tries the model that Apple built into this Mac as the people of Nepali Teacher. One command, on a Mac with macOS 27:
 #   bash tools/mac/run.sh
-# It installs nothing, fetches nothing, asks for no password and changes no setting. It builds one small program in a temporary folder, asks sixty questions (forty in round 1),
+# It installs nothing, fetches nothing, asks for no password and changes no setting. It builds one small program in a temporary folder, asks a hundred and twenty short questions,
 # and writes tools/mac/results.json. In that file are the questions, the answers, the times, and the Mac's chip, memory and macOS version. No name, no address, nothing else of this Mac.
 set -uo pipefail
 cd "$(dirname "$0")" || exit 1
-ROUND=2; P=""; for A in "$@"; do case "$A" in 1|2) ROUND=$A;; pretend) P=pretend;; esac; done   # 1 is the first round of 27 December; "pretend" tries the way through without a model
+ROUND=3; P=""; for A in "$@"; do case "$A" in 1|2|3) ROUND=$A;; pretend) P=pretend;; esac; done   # 1 is the first round of 27 December; "pretend" tries the way through without a model
 [ "$(uname -s)" = Darwin ] || { echo "STOPPED: this runs on a Mac only."; exit 3; }
 V=$(sw_vers -productVersion)
 [ "${V%%.*}" -ge 27 ] || [ "$P" = pretend ] || { echo "STOPPED: this Mac has macOS $V, and the test needs macOS 27 or later. Nothing was changed."; exit 3; }
@@ -24,7 +24,7 @@ for N in $(seq 1 120); do
 done
 cat "$D/said"; [ $S = 0 ] || exit 3
 FIRST=$("$D/apple" first $P); echo "First word in a fresh process: $FIRST ms (Apple's model may have been asleep)"
-C=cases.json; [ "$ROUND" = 2 ] && C=cases-2.json
+C=cases.json; [ "$ROUND" = 1 ] || C=cases-$ROUND.json
 "$D/apple" all $C results.json $P || exit 4
 AGAIN=$("$D/apple" first $P); echo "First word in another fresh process, right after: $AGAIN ms"
 /usr/bin/plutil -replace firstWordInFreshProcessMs -json "[${FIRST:-0},${AGAIN:-0}]" results.json 2>/dev/null || echo "(note these two times by hand: $FIRST, $AGAIN)"

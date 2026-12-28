@@ -1,5 +1,6 @@
 import Foundation
 import FoundationModels
+import NaturalLanguage
 
 // Asks the model that Apple built into this Mac the forty questions of cases.json, the way Nepali Teacher would on an iPhone, and keeps what it said and how long it took.
 // apple check      what this Mac is and whether the model is there (ends with 3 when it isn't)
@@ -8,7 +9,7 @@ import FoundationModels
 
 struct Cases: Decodable {
     struct Teacher: Decodable { let after: [Int], instructions: String }
-    struct Step: Decodable { let id: Int, `do`: String, who: String?, instructions: String, shots: [[String]]?, lines: [String]?, line: String?, of: Int?, teacher: Teacher?, way: String?, again: Bool?, with: [String]? }
+    struct Step: Decodable { let id: Int, `do`: String, who: String?, instructions: String, shots: [[String]]?, lines: [String]?, line: String?, of: Int?, teacher: Teacher?, way: String?, again: Bool?, with: [String]?, facts: [String]? }
     let questions: Int, steps: [Step]
 }
 struct Answer: Codable { var step: Int, way: String?, kind: String, who: String?, asked: String, said: String, hint: String?, firstWordMs: Int?, wholeMs: Int, wentWrong: String?, secondTry: String?, dropped: String? }
@@ -80,6 +81,12 @@ final class Talk {
     }
 }
 
+/// The three facts nearest to a line, by Apple's own measure for the meaning of English sentences, which every iPhone has too. Nothing when none is near.
+func near(_ line: String, _ facts: [String], most: Int = 3) -> [String] {
+    guard let e = NLEmbedding.sentenceEmbedding(for: .english) else { return [] }
+    return facts.map { ($0, e.distance(between: line.lowercased(), and: $0.lowercased(), distanceType: .cosine)) }.filter { $0.1 < 1.1 }.sorted { $0.1 < $1.1 }.prefix(most).map(\.0)
+}
+
 func check() -> Int32 {
     print("This Mac: macOS \(version), \(chip), \(memory) GB of memory")
     guard system.majorVersion >= 27 || pretend else { print("STOPPED: this test needs macOS 27 or later. The model in macOS \(system.majorVersion) is an older one. Nothing was changed."); return 3 }
@@ -112,7 +119,7 @@ func all(_ cases: Cases, to file: URL) async throws {
             let t = Talk(s.instructions.replacingOccurrences(of: "{notes of 1}", with: mine.isEmpty ? "nothing" : mine).replacingOccurrences(of: "{passed on}", with: "nothing"), s.shots ?? [])
             var said: [Answer] = [], hint: String?
             for (i, l) in (s.lines ?? []).enumerated() {
-                if s.again == true { let w = s.with?[i] ?? ""; var a = await t.askFresh(w.isEmpty ? l : "\(w)\n\(l)", theirs: l); a.way = s.way; a.hint = w.isEmpty ? nil : w; a.asked = l; said.append(try add(a, s, "talk")); continue }
+                if s.again == true { let w = s.with?[i] ?? s.facts.map { f in let n = near(l, f); return n.isEmpty ? "" : "(You know: \(n.joined(separator: " ")))" } ?? ""; var a = await t.askFresh(w.isEmpty ? l : "\(w)\n\(l)", theirs: l); a.way = s.way; a.hint = w.isEmpty ? nil : w; a.asked = l; said.append(try add(a, s, "talk")); continue }
                 var a = await t.ask(hint.map { "(A hint from the teacher, only if it fits: \($0))\n\(l)" } ?? l); a.hint = hint; said.append(try add(a, s, "talk")); hint = nil
                 if let h = s.teacher, h.after.contains(i + 1) {
                     let talk = said.suffix(3).map { "Learner: \($0.asked.split(separator: "\n").last ?? "")\nAama: \($0.said)" }.joined(separator: "\n")

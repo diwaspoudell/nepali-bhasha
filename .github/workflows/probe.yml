@@ -19,4 +19,4 @@ jobs:
       - run: |
           sw_vers; xcodebuild -version
           R=0; bash tools/mac/run.sh || R=$?; test $R = 3
-          bash tools/mac/run.sh 1 pretend | tail -3; bash tools/mac/run.sh pretend && plutil -p tools/mac/results.json | head -40
+          for N in 1 2; do bash tools/mac/run.sh $N pretend | tail -3; done; bash tools/mac/run.sh pretend | tail -3; plutil -p tools/mac/results.json | grep -E '\"(asked|hint)\"' | tail -60
