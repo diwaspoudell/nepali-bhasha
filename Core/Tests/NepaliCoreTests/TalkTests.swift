@@ -58,7 +58,8 @@ struct TalkTests {
     }
     @Test func anAnswerIsReadWhileItsWritten() {
         for x in f.spoken { #expect(rules.spoken(x[0]) == x[1]) }
-        #expect(rules.read("Oh, sit down. The tea").said == ["Sit down."]); #expect(rules.read("Sit do").said == []); #expect(rules.read("Sit down. Tea?\nI'm ti").said == ["Sit down.", "Tea?"]); #expect(rules.read("Sit down.\n\nI'm tired\nMore").means == "I'm tired"); #expect(!rules.read("Sit down. Tea.").isWhole); #expect(rules.read("").said == [])
+        #expect(rules.read("I'm tired\nOh, sit down. The tea").said == ["Sit down."]); #expect(rules.read("I'm tired\nSit do").said == []); #expect(rules.read("I'm tired. So tired.").said == []); #expect(rules.read("I'm tired\n\nSit down. Tea?\n").said == ["Sit down.", "Tea?"]); #expect(rules.read("I'm tired\nSit down.\nMore").means == "I'm tired"); #expect(!rules.read("x\nSit down. Tea.").isWhole); #expect(rules.read("").said == [])
+        #expect(rules.isEcho("You forgot your umbrella?", of: "I forgot my umbrella on the bus") && !rules.isEcho("Buy a new umbrella tomorrow.", of: "I forgot my umbrella on the bus") && !rules.isEcho("Go and look again.", of: "I forgot my umbrella") && !rules.isEcho("Sit.", of: ""))
         #expect(rules.straight("तिमी भोक लाग्यो? केही खाऊ।", after: "x") == "तिमीलाई भोक लाग्यो? केही खाऊ।"); #expect(rules.straight("आज म धेरै जाडो लाग्यो।", after: "x") == "आज मलाई धेरै जाडो लाग्यो।"); #expect(rules.straight("मलाई भोक लाग्यो।", after: "x") == "मलाई भोक लाग्यो।"); #expect(rules.straight("म घर गएँ, भोक लाग्यो।", after: "x") == "म घर गएँ, भोक लाग्यो।")
         #expect(rules.straight("होइन, म गाडीमा मात्र चढेको छु।", after: "गाडी चलाउनुभएको छ?") == "म गाडीमा मात्र चढेको छु।" && rules.straight("हो, त्यही हो।", after: "यो तपाईंको हो?") == "हो, त्यही हो।" && rules.straight("हो।", after: "छ?") == "हो।" && rules.straight("अदुवा किनें।", after: "") == "अदुवा किनेँ।")
         #expect(!rules.faults("झगडा कोसँग?", after: []).contains { $0.what.hasPrefix("too low") })
@@ -67,7 +68,7 @@ struct TalkTests {
     actor Told: Mind {
         var lines: [String], asked: [String] = [], loaded: [Request] = [], nepali: [String: String] = [:], isSensing: Bool
         init(_ l: [String], isSensing: Bool = false) {
-            self.isSensing = isSensing; lines = []; for x in l { let p = x.components(separatedBy: "\u{1}"); lines.append(p[0]); if p.count > 1 { let en = TalkRules.sentences(TalkRules.shared.spoken(p[0].components(separatedBy: "\n")[0])), ne = p[1].components(separatedBy: "|"); for (a, b) in zip(en, ne) { nepali[a] = b } } }
+            self.isSensing = isSensing; lines = []; for x in l { let p = x.components(separatedBy: "\u{1}"); lines.append(p[0]); if p.count > 1 { let en = TalkRules.sentences(TalkRules.shared.spoken(p[0].components(separatedBy: "\n")[1])), ne = p[1].components(separatedBy: "|"); for (a, b) in zip(en, ne) { nepali[a] = b } } }
         }
         func write(_ r: Request, seed: Int) async throws -> String { asked.append(r.messages.last!.text); return lines.isEmpty ? "" : lines.removeFirst() }
         func load(_ r: Request) async throws { loaded.append(r) }
@@ -101,7 +102,7 @@ struct TalkTests {
         let m = Told([said("Fix the radio first.", "पहिले रेडियो मिलाऊ।", means: "I'm tired"), said("That radio needs a wire.", "त्यसलाई तार चाहिन्छ।", means: "I'm learning to swim"), said("Maybe the radio helps.", "सायद रेडियोले मद्दत गर्छ।"), said("Whose dog is it?", "कसको कुकुर हो त्यो?")]), t = talk(m)
         for l in ["थाकेँ", "पौडी सिक्दै छु"] { _ = try await t.answer(l) }; #expect(try await t.answer("कुकुर भुक्छ").line.en == "Whose dog is it?"); #expect(await m.asked.last!.contains("Not about radio again"))
     }
-    private func said(_ en: String, _ ne: String, means: String = "x") -> String { "\(en)\n\(means)\u{1}\(ne)" }
+    private func said(_ en: String, _ ne: String, means: String = "x") -> String { "\(means)\n\(en)\u{1}\(ne)" }
     @MainActor private func talk(_ m: any Mind) -> FreeTalk { FreeTalk(rules.places[0], mind: m) }
 
     @MainActor @Test func theFirstSentenceIsThereBeforeTheRest() async throws {
@@ -121,6 +122,11 @@ struct TalkTests {
     @MainActor @Test func whenTheModelGivesNothingTheTalkIsAsItWas() async {
         let t = talk(Told([])); t.open(rules.places[0].opens[0])
         await #expect(throws: (any Error).self) { try await t.answer("के गर्दै हुनुहुन्छ?") }; #expect(t.turns.count == 1); #expect(t.records.isEmpty)
+    }
+    /// "You bought a guitar?" isn't an answer.
+    @MainActor @Test func theirOwnLineIsNoAnswer() async throws {
+        let m = Told([said("You bought a guitar?", "गितार किन्यौ?", means: "I bought a guitar"), said("Play me an old song.", "पुरानो गीत बजाऊ न।", means: "I bought a guitar")]), t = talk(m); var first: [Line] = []
+        #expect(try await t.answer("मैले गितार किनेँ") { first.append($0) }.line.en == "Play me an old song."); #expect(first.map(\.en) == ["Play me an old song."]); #expect(await m.asked.last!.hasSuffix("(That's only what they said. What do you say to it?)"))
     }
     /// They went on after a pause: the answer to the first half never happened, and the model forgets it too.
     @MainActor @Test func anAnswerThatNobodyHeardIsTakenBack() async throws {

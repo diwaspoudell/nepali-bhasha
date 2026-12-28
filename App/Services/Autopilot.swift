@@ -29,7 +29,7 @@ import SwiftUI
         private let all = [("nothing yet", "The wind was cold on the roof today.", "आज छतमा चिसो हावा थियो।"), ("I'm home", "You look tired. Sit down for a bit.", "थाकेको देखिन्छौ। एकछिन बस न।"), ("what did you do today", "I watered the plants. The tomatoes are ripe already.", "बिरुवामा पानी हालेँ। गोलभेँडा पाकिसकेछ।")]
         func write(_ r: Request, seed: Int) async throws -> String { r.most == 90 ? "You watered the plants." : "" }
         func load(_ r: Request) async throws {}
-        private func next() -> String { n += 1; let a = all[n % 3]; return "\(a.1)\n\(a.0)" }
+        private func next() -> String { n += 1; let a = all[n % 3]; return "\(a.0)\n\(a.1)" }
         func nepali(_ english: String) async throws -> String { for a in all { if let i = Self.parts(a.1).firstIndex(of: english) { return Self.parts(a.2)[i] } }; return "ल हुन्छ।" }
         private static func parts(_ s: String) -> [String] { var out = [""]; for c in s { if c == " ", let l = out.last?.last, ".?!।".contains(l) { out.append("") } else { out[out.count - 1].append(c) } }; return out }
         nonisolated func say(_ text: String, most: Int, again: Bool) -> AsyncThrowingStream<String, any Error> {

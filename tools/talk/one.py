@@ -27,7 +27,7 @@ def style():
 
 def lines(m, e, n):
     if ORDER == "nem": return f"{n}\n{e}\n{m}"
-    if ORDER == "e": return f"{e}\n{m}"
+    if ORDER == "e": return f"{m}\n{e}"
     d = {"m": m, "e": e, "n": n}; return "\n".join(f"{HEAD[k]} {d[k]}" for k in ORDER)
 
 
@@ -43,18 +43,18 @@ Third line: what they had said, in English. Nepali leaves out who does it: witho
 # The answer is thought up in English only, and a small model of ours that learned from real home talk says it in Nepali (tools/small). No examples of how things are said are needed in front.
 THINK = """
 
-They speak Nepali to you. You answer in English, and somebody else says it in Nepali for you, so use plain words that mean just what they say. Answer with two short lines and nothing else.
-First line: what you say back, one or two short sentences, at most eight words each, the way a {role} talks at home. Never their own line again.
-Every line of theirs tells you something of their own life or asks you something. News: react to it and want to know more. A question: answer it. How something looks, or what to do: say what you think. Something hurts or went wrong: look after them, or tease them a little. They ask about you: tell something of your own life. A secret: promise to keep it. What you weren't told, you don't know, and you say so. Say it straight: no "that sounds like", no "I imagine", no "you say". No advice like a counsellor, no "dear", no "Oh".
-Second line: what they had said, in English. Nepali leaves out who does it: without a person it's usually about themselves; -ऊँ न and -औँ न mean let's."""
+They speak Nepali to you. You answer in English, and somebody else says it in Nepali for you, so use plain words that mean just what they say. Write two short lines and nothing else.
+First line: what they said, in English. Nepali leaves out who does it: without a person it's usually about themselves; -ऊँ न and -औँ न mean let's.
+Second line: what you say back, one or two short sentences, at most eight words each, the way a {role} talks at home. Never their own line again, not as a question either: they know what they said.
+Every line of theirs tells you something of their own life or asks you something. News: react to it and want to know more. A question: answer it. How something looks, or what to do: say what you think. Something hurts or went wrong: look after them, or tease them a little. They ask about you: tell something of your own life. A secret: promise to keep it. What you weren't told, you don't know, and you say so. Say it straight: no "that sounds like", no "I imagine", no "you say". No advice like a counsellor, no "dear", no "Oh"."""
 
 
 # No word on how to answer which kind of line. Shorter still (without "react", "opinion", "their own line") she only said their line back: "You went to the temple."
 BARE = """
 
 They speak Nepali to you. You answer in English, and somebody else says it in Nepali for you, so use plain words that mean just what they say. Answer with two short lines and nothing else.
-First line: what you really say back to them as this {role}, one or two short sentences, at most eight words each. React to the very thing they said, with your own opinion or because you want to know more. Don't tell them their own line again. What stands nowhere here, you don't know. Not like a counsellor.
-Second line: what they had said, in English. Nepali leaves out who does it: without a person it's usually about themselves; -ऊँ न and -औँ न mean let's."""
+Second line: what you really say back to them as this {role}, one or two short sentences, at most eight words each. React to the very thing they said, with your own opinion or because you want to know more. Don't tell them their own line again. What stands nowhere here, you don't know. Not like a counsellor.
+First line, before that: what they said, in English. Nepali leaves out who does it: without a person it's usually about themselves; -ऊँ न and -औँ न mean let's."""
 
 
 def rule():
@@ -126,7 +126,7 @@ def straight(text, line):
 
 
 def parse(t):
-    if ORDER == "e": l = [x.strip() for x in t.split("\n") if x.strip()] + ["", ""]; en = spoken(l[0]); return {"means": l[1], "en": en, "text": SAYER(en) if en else ""}
+    if ORDER == "e": l = [x.strip() for x in t.split("\n") if x.strip()] + ["", ""]; en = spoken(l[1]); return {"means": l[0], "en": en, "text": SAYER(en) if en else ""}
     if ORDER == "nem":
         l = [re.sub(r'^\s*(?:(?:first|second|third) line|in nepali|i answer|they mean|[1-3][.)])\s*:?\s*|^["“”\s]+|["“”\s]+$', "", x, flags=re.I) for x in t.split("\n") if x.strip()] + ["", "", ""]; ok = bool(re.search(r"[\u0900-\u097f]", l[0]))
         return {"means": l[2] if ok else "", "en": l[1] if ok else "", "text": l[0] if ok else ""}
@@ -135,14 +135,20 @@ def parse(t):
     return {"means": g("m"), "en": en, "text": g("n")}
 
 
+def echo(en, means):
+    """You forgot your umbrella? after "I forgot my umbrella": they know what they said. "A bike?" is fine. The first sentence counts, when most of its words are theirs and it adds one at most."""
+    a, b = two.bag(re.split(r"(?<=[.?!])\s", en)[0]) - two.DULL, two.bag(means) - two.DULL; return len(a) > 1 and len(a & b) >= .6 * len(a) and len(a - b) < 2
+
+
 def reply(who, talk, lex, level="", tries=2, port=0, mind=None):
     """Written once. Only a heavy fault (3 or more) has it written again."""
     import check
     ms, all_ = 0, []
     for i in range(tries):
         q = reading(who, talk, level, mind)
-        if i: a = next((y[13:] for y in all_[-1]["faults"] if y.startswith("again about: ")), ""); q[-1]["content"] += f" (Not about {a} again, answer what they said.)" if a else " (Say it another way.)"
+        if i: a = next((y[13:] for y in all_[-1]["faults"] if y.startswith("again about: ")), ""); q[-1]["content"] += f" (Not about {a} again, answer what they said.)" if a else " (That's only what they said. What do you say to it?)" if "their own line" in all_[-1]["faults"] else " (Say it another way.)"
         r = free.ask(q, port, temperature=.4 if i == 0 else .8, seed=5 + i + len(talk) + 100 * int(os.environ.get("SEED", "0")), max_tokens=130); ms += r["ms"]; p = parse(r["text"]); p["text"] = straight(p["text"], talk[-1]["content"])
         f = check.check(p["text"], [] if two.LOST.search(talk[-1]["content"]) else talk[:-1], free.PEOPLE[who]["says"], lex, p["en"]); all_.append({**p, "faults": [y for _, y in f], "w": sum(x for x, _ in f), "out": r.get("out"), "in": r.get("in")})
+        if ORDER == "e" and echo(p["en"], p["means"]): all_[-1]["w"] += 3; all_[-1]["faults"].append("their own line")
         if all_[-1]["w"] < 3 and p["en"]: break
     b = min(all_, key=lambda x: x["w"]); return {**b, "ms": ms, "tries": all_}

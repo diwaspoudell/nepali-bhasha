@@ -182,7 +182,7 @@ public final class TalkRules: @unchecked Sendable { // nothing here changes once
     public func loaded(_ who: String, _ talk: [TalkTurn], level: String = "", head: Head = Head()) -> Request {
         let p = file.people[who]!, b = bond(who, head); var m = head; m.aim = ""
         let rule = file.one.replacing("{role}", with: b[1]).replacing("{to}", with: b[3]).replacing("{says}", with: file.says[p.says]!)
-        let said = talk.map { t in t.isLearner ? Part(t.text + (t.note ?? "")) : Part((t.english ?? "") + "\n" + ((t.means ?? "").isEmpty ? "nothing yet" : t.means!), fromModel: true) }
+        let said = talk.map { t in t.isLearner ? Part(t.text + (t.note ?? "")) : Part(((t.means ?? "").isEmpty ? "nothing yet" : t.means!) + "\n" + (t.english ?? ""), fromModel: true) }
         return Request(system: brief(who, m) + file.levels[level]! + rule, messages: (talk.first?.isLearner == false ? [Part(file.enter)] : []) + said, warmth: 0.4, most: 90)
     }
     /// What only this turn needs. It goes with the learner's line, after everything that stays.
@@ -195,12 +195,14 @@ public final class TalkRules: @unchecked Sendable { // nothing here changes once
         if !aim.isEmpty { out.append("Hint: " + aim) }
         return out.isEmpty ? "" : "\n(\(out.joined(separator: " ")))"
     }
-    /// What the model has written so far, also when it's still writing: the sentences that are finished, whether that's all of them, and what the learner meant.
+    /// What the model has written so far, also when it's still writing: what the learner meant, then the sentences of the answer that are finished, and whether that's all of them.
     func read(_ text: String) -> (said: [String], isWhole: Bool, means: String) {
         let l = text.split(separator: "\n", omittingEmptySubsequences: true).map { $0.trimmingCharacters(in: .whitespaces) }.filter { !$0.isEmpty }
-        guard let first = l.first else { return ([], false, "") }
-        let isWhole = l.count > 1 || text.hasSuffix("\n"), all = Self.sentences(spoken(first)); return (isWhole ? all : Array(all.dropLast()), isWhole, l.count > 1 ? l[1] : "")
+        guard l.count > 1 else { return ([], false, l.first ?? "") }
+        let isWhole = l.count > 2 || text.hasSuffix("\n"), all = Self.sentences(spoken(l[1])); return (isWhole ? all : Array(all.dropLast()), isWhole, l[0])
     }
+    /// "You forgot your umbrella?" after "I forgot my umbrella": they know what they said. "A bike?" is fine. The first sentence counts, when most of its words are theirs and it adds one at most.
+    func isEcho(_ english: String, of means: String) -> Bool { let a = meaning(Self.sentences(english).first ?? ""), b = meaning(means); return a.count > 1 && Double(a.intersection(b).count) >= 0.6 * Double(a.count) && a.subtracting(b).count < 2 }
     /// What only a written English answer has goes: sighs, pet names, stars, a remark in brackets.
     func spoken(_ en: String) -> String {
         var t = en.replacing("\u{2019}", with: "'").replacing("\u{2018}", with: "'").replacing("\u{201C}", with: "").replacing("\u{201D}", with: "").replacing("\"", with: "").replacing("\u{2026}", with: ".")
