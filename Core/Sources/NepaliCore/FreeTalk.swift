@@ -58,6 +58,16 @@ public struct Record: Codable, Sendable, Equatable {
     public func remind(_ h: Household) { if turns.isEmpty { home = h } }
     /// They speak first, with a line that's already there.
     public func open(_ line: Line) { turns.append(TalkTurn(reply: line.ne, means: "", english: line.en)) }
+    /// They speak at once, with what was thought of before. Nil when there is nothing. The model still has to read the talk: `settle` before the first answer.
+    public func beginAtOnce() -> Line? {
+        guard turns.isEmpty, let l = home.opening(place.person, level, now(), calendar) else { return nil }; home.opened(place.person); open(l); return l
+    }
+    public func settle() async throws { try await load() }
+    /// Thinks of what they'll open with next time, and changes nothing else. For when nobody is waiting.
+    public func thinkAhead() async throws -> Household {
+        guard turns.isEmpty, home.opening(place.person, level, now(), calendar) == nil else { return home }
+        let l = try await begin(); home.getReady(place.person, l, level, now(), calendar); turns = []; return home
+    }
     /// They speak first, with something of their day or of the last talk. Falls back on a line of the place.
     public func begin() async throws -> Line {
         let who = place.person; if turns.contains(where: \.isLearner), let l = turns.last(where: { !$0.isLearner }) { try await load(); return Line(ne: l.text, ro: Sounds.latin(l.text), en: l.english ?? "") } // it broke off: go on where it was

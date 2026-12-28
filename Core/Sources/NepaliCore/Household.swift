@@ -23,11 +23,21 @@ public struct Household: Codable, Sendable, Equatable {
     public private(set) var owed: [Owed] = []
     mutating func owe(_ who: String, _ t: [TalkTurn], _ at: Date) { owed = (owed + [Owed(who: who, turns: Array(t.suffix(40)), at: at)]).suffix(3) }
     mutating func paid() { owed.removeFirst() }
+    /// What somebody would open with, thought of before the learner comes, so that they speak as soon as it's tapped. It's for that part of the day, and for the words the two of them use.
+    public struct Ready: Codable, Sendable, Equatable { public var line: Line, when: String, bond: String?, call: String?, level: String }
+    private var ready: [String: Ready]? // not there in what builds before 23 wrote down
     static let most = 40
     public init() {}
     public var isEmpty: Bool { members.values.allSatisfy(\.kept.isEmpty) && family.isEmpty }
     /// The learner wants this person to forget, or everybody. What was passed on from them goes too.
-    public mutating func forget(_ who: String? = nil) { if let who { members[who] = nil; family.removeAll { $0.from == who }; owed.removeAll { $0.who == who } } else { members = [:]; family = []; owed = [] } }
+    public mutating func forget(_ who: String? = nil) { if let who { ready?[who] = nil; members[who] = nil; family.removeAll { $0.from == who }; owed.removeAll { $0.who == who } } else { members = [:]; family = []; owed = []; ready = nil } }
+    mutating func getReady(_ who: String, _ l: Line, _ level: String, _ now: Date, _ c: Calendar) { ready = ready ?? [:]; ready?[who] = Ready(line: l, when: Self.when(now, c), bond: bonds[who], call: calls[who], level: level) }
+    /// Whether there's still something to open with.
+    public func opening(_ who: String, _ level: String, _ now: Date = Date(), _ c: Calendar = .current) -> Line? {
+        guard let r = ready?[who], r.when == Self.when(now, c), r.bond == bonds[who], r.call == calls[who], r.level == level else { return nil }; return r.line
+    }
+    /// It's said now, and never again.
+    mutating func opened(_ who: String) { ready?[who] = nil }
 
     static func key(_ d: Date, _ c: Calendar) -> String { let p = c.dateComponents([.year, .month, .day], from: d); return String(format: "%04d-%02d-%02d", p.year!, p.month!, p.day!) }
     static func when(_ d: Date, _ c: Calendar) -> String {

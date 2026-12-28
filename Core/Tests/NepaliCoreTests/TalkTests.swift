@@ -76,6 +76,19 @@ struct TalkTests {
             AsyncThrowingStream { c in Task { let t = await self.next(text, again); for i in 1...max(1, t.count) { c.yield(String(t.prefix(i))) }; c.finish() } }
         }
     }
+    /// What they open with is thought of while nobody waits, is said at once, and only once. Another part of the day, another word for them, or a wish to forget, and it's gone.
+    @MainActor @Test func theyHaveSomethingToSayBeforeTheTap() async throws {
+        let noon = Date(timeIntervalSince1970: 1_798_437_600), p = rules.places[0], m = Told(["I bought ginger.", said("I bought sweet ginger.", "मीठो अदुवा किनेँ।"), "I bought sweet ginger."])
+        var h = Household(); h.bonds[p.person] = "my mother"
+        let made = try await FreeTalk(p, home: h, mind: m, now: { noon }).thinkAhead(), l = made.opening(p.person, "", noon); #expect(l != nil)
+        let t = FreeTalk(p, home: made, mind: Told([said("Eat.", "खाना खाऊ।", means: "I'm hungry")]), now: { noon }), first = t.beginAtOnce()
+        #expect(first == l); #expect(t.turns.map(\.text) == [l?.ne]); #expect(t.home.opening(p.person, "", noon) == nil); #expect(t.beginAtOnce() == nil)
+        try await t.settle(); let r = try await t.answer("भोक लाग्यो"); #expect(r.line.ne == "खाना खाऊ।")
+        #expect(made.opening(p.person, "", noon.addingTimeInterval(9 * 3600)) == nil); #expect(made.opening(p.person, "beginner", noon) == nil)
+        var other = made; other.bonds[p.person] = "my partner's mother"; #expect(other.opening(p.person, "", noon) == nil); other = made; other.forget(p.person); #expect(other.opening(p.person, "", noon) == nil)
+        #expect(try JSONDecoder().decode(Household.self, from: JSONEncoder().encode(made)) == made)
+        #expect(try JSONDecoder().decode(Household.self, from: Data(#"{"bonds":{},"calls":{},"members":{},"family":[],"owed":[]}"#.utf8)) == Household()) // as build 22 kept it
+    }
     /// A first line that doesn't come back as what it was meant to be isn't said.
     @MainActor @Test func anOddFirstLineIsNeverHeard() async throws {
         let odd = "How much sweet turmeric did I buy? (It's slightly odd.)", m = Told(["I bought ginger."] + (0..<3).flatMap { _ in [said("I bought sweet ginger.", "मीठो बेसार कति किनेँ।"), odd] }), t = talk(m), l = try await t.begin()

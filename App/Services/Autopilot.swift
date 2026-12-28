@@ -61,6 +61,7 @@ import SwiftUI
         if env["PART"] != "talks", env["PART"] != "voices" { for i in 0..<4 { // a line takes two minutes on GitHub's Mac, so once each way
             var isOver = false, n = 0; let t = Talking(TalkRules.shared.places[i % 2], speaks: .well)
             t.stand = { n += 1; if n > 1 { isOver = true; try? await Task.sleep(for: .seconds(3600)); return nil }; return "आज के गर्नुभयो?" }
+            if i > 0 { Remembered.thinkAhead(speaks: ""); while Remembered.work != nil { await rest(0.5) } } // after the first one each has something ready
             let b = Date.now; t.start(); var line: Double?; while !isOver, Date.now.timeIntervalSince(b) < 600 { if line == nil, t.line != nil { line = Date.now.timeIntervalSince(b) }; if case .stuck(let w) = t.state { note("round \(i) stuck: \(w)"); break }; await rest(0.2) }
             note("round \(i): first line after \(line ?? -1) s, \(isOver ? "answered" : "NOT ANSWERED"), \(Talker.room)"); t.leave()
             if i % 4 > 1 { NotificationCenter.default.post(name: UIApplication.didEnterBackgroundNotification, object: nil); await rest(i % 4 == 2 ? 3 : 25); NotificationCenter.default.post(name: UIApplication.willEnterForegroundNotification, object: nil) } else if i % 4 == 1 { while Remembered.work != nil { await rest(0.5) } }
