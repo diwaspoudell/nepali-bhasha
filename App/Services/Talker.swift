@@ -201,7 +201,7 @@ actor Talker: Mind {
         _ = try? await opening?.value; guard engine != nil else { return }
         let had = Self.left; for c in running { try? c.cancel() }
         while uses > 0 { try? await Task.sleep(for: .milliseconds(20)) }
-        end(); await Sayer.shared.rest(); await Meaning.shared.rest(); weak var old = engine; engine = nil; var n = 0
+        end(); await Sayer.shared.rest(); await Senses.shared.rest(); weak var old = engine; engine = nil; var n = 0
         while old != nil, n < 200 { n += 1; try? await Task.sleep(for: .milliseconds(25)) }
         await settle(); Openings.note("let go, \(why): \(had) MB left before, \(Self.left) after\(old == nil ? "" : ", and something still held it")")
     }
@@ -249,7 +249,7 @@ actor Talker: Mind {
 
     /// The small models read and write on the processor, so that Gemma has the graphics chip for itself.
     nonisolated func nepali(_ english: String) async throws -> String { try await Sayer.shared.say(english) }
-    nonisolated func sense(_ text: String) async -> [Float]? { await Meaning.shared.of(text) }
+    nonisolated func sense(_ text: String) async -> [Float]? { await Senses.shared.of(text) }
 
     func write(_ r: Request, seed: Int) async throws -> String {
         try await using { e in
@@ -259,8 +259,8 @@ actor Talker: Mind {
     }
 }
 /// Google's EmbeddingGemma 2, 270 million numbers: says in numbers what a line is about. For finding what a line brings up in the family's memory.
-actor Meaning {
-    static let shared = Meaning()
+actor Senses {
+    static let shared = Senses()
     private var engine: EmbeddingEngine?, isBroken = false
     func wake() async {
         guard engine == nil, !isBroken, let p = Supplies.parts.first(where: { $0.name == "meaning.litertlm" }), Supplies.isWhole(p) else { return }

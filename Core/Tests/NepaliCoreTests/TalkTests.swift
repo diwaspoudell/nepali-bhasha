@@ -164,8 +164,8 @@ struct TalkTests {
         struct K: Decodable { var id, en, ne, by, v: String, knows: [String], secret: Bool }; struct Q: Decodable { var line, who, v: String, words, found, own: [String], score: Double }; struct F: Decodable { var kept: [K], asked: [Q] }
         let f = try JSONDecoder().decode(F.self, from: Data(contentsOf: Bundle.module.url(forResource: "memory", withExtension: "json", subdirectory: "Fixtures")!)), r = Recall.shared; #expect(r.any.count == 60)
         for q in f.asked {
-            #expect(r.words(q.line) == q.words, "\(q.line)"); let v = Memory.numbers(Data(base64Encoded: q.v)!)
-            let look = { (own: Bool) -> ([String], Double) in let k = f.kept.filter { $0.knows.contains(q.who) && (own ? !$0.by.isEmpty : $0.by != q.who) }, got = r.find(q.line, v, in: k.map { r.entry(Memory.Kept(ne: $0.ne, en: $0.en, by: $0.by, knows: $0.knows, day: "", talk: 0, secret: $0.secret, v: Data(base64Encoded: $0.v)!)) }, floor: own ? r.file.floor - 1.5 : nil); return (got.map { k[$0.at].id }, got.first?.score ?? 0) }
+            #expect(r.words(q.line) == q.words, "\(q.line)"); let v = FamilyMemory.numbers(Data(base64Encoded: q.v)!)
+            let look = { (own: Bool) -> ([String], Double) in let k = f.kept.filter { $0.knows.contains(q.who) && (own ? !$0.by.isEmpty : $0.by != q.who) }, got = r.find(q.line, v, in: k.map { r.entry(FamilyMemory.Kept(ne: $0.ne, en: $0.en, by: $0.by, knows: $0.knows, day: "", talk: 0, secret: $0.secret, v: Data(base64Encoded: $0.v)!)) }, floor: own ? r.file.floor - 1.5 : nil); return (got.map { k[$0.at].id }, got.first?.score ?? 0) }
             let a = look(false); #expect(a.0 == q.found, "\(q.line)"); #expect(abs(a.1 - q.score) < 0.11, "\(q.line)"); #expect(look(true).0 == q.own, "\(q.line)")
         }
     }

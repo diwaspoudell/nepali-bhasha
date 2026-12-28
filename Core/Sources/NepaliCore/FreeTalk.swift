@@ -109,7 +109,7 @@ public struct Record: Codable, Sendable, Equatable {
     }
     private func everything() async -> [Recall.Entry] {
         if let known { return known }; let who = place.person; var k = look.life(of: who)
-        for d in home.members[who]?.days[Household.key(now(), calendar)] ?? [] { let x = Memory.Kept(ne: "", en: d, by: "", knows: [who], day: "", talk: 0, v: await mind.sense(look.keeping(Memory.Kept(ne: "", en: d, by: "", knows: [who], day: "", talk: 0))).map(Memory.packed)); var e = look.entry(x); e.kept = nil; k.append(e) } // their day is simply so, like the rest of their life
+        for d in home.members[who]?.days[Household.key(now(), calendar)] ?? [] { let x = FamilyMemory.Kept(ne: "", en: d, by: "", knows: [who], day: "", talk: 0, v: await mind.sense(look.keeping(FamilyMemory.Kept(ne: "", en: d, by: "", knows: [who], day: "", talk: 0))).map(FamilyMemory.packed)); var e = look.entry(x); e.kept = nil; k.append(e) } // their day is simply so, like the rest of their life
         k += home.memory.all.filter { $0.knows.contains(who) }.map(look.entry); known = k; return k
     }
     /// What goes beside a line, and nothing else does: what this line brings up. A question that nothing answers gets that said, or the model makes something up. Asked what was said before, only what was said is looked through, and less is enough. The same as recall() in tools/talk/memory.py.

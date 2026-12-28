@@ -51,7 +51,7 @@ import SwiftUI
         let at = ContinuousClock.now; try await opens()
         let open = Int((ContinuousClock.now - at) / .milliseconds(1)), l = try await talk.begin(); Openings.note("a talk began after \(Int((ContinuousClock.now - at) / .milliseconds(1))) ms, \(open) of them until the model was open"); return l
     }
-    private func opens() async throws { if let t = mind as? Talker { async let a: Void = t.wake(); async let b = Listener.shared.wake(); async let c: Void = Meaning.shared.wake(); async let d: Void = Sayer.shared.wake(); _ = await b; await c; try await d; try await a } }
+    private func opens() async throws { if let t = mind as? Talker { async let a: Void = t.wake(); async let b = Listener.shared.wake(); async let c: Void = Senses.shared.wake(); async let d: Void = Sayer.shared.wake(); _ = await b; await c; try await d; try await a } }
     /// The model opens and reads while they already speak. The first answer waits for that.
     @ObservationIgnored private var settling: Task<Void, any Error>?
     /// Once more, from the beginning.

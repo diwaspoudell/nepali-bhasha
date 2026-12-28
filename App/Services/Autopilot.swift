@@ -29,7 +29,9 @@ import SwiftUI
         private let all = [("nothing yet", "The wind was cold on the roof today.", "आज छतमा चिसो हावा थियो।"), ("I'm home", "You look tired. Sit down for a bit.", "थाकेको देखिन्छौ। एकछिन बस न।"), ("what did you do today", "I watered the plants. The tomatoes are ripe already.", "बिरुवामा पानी हालेँ। गोलभेँडा पाकिसकेछ।")]
         func write(_ r: Request, seed: Int) async throws -> String { r.most == 90 ? "You watered the plants." : "" }
         func load(_ r: Request) async throws {}
-        private func next() -> String { n += 1; let a = all[n % 3]; return "They mean: \(a.0)\nI answer: \(a.1)\nIn Nepali: \(a.2)" }
+        private func next() -> String { n += 1; let a = all[n % 3]; return "\(a.1)\n\(a.0)" }
+        func nepali(_ english: String) async throws -> String { for a in all { if let i = Self.parts(a.1).firstIndex(of: english) { return Self.parts(a.2)[i] } }; return "ल हुन्छ।" }
+        private static func parts(_ s: String) -> [String] { var out = [""]; for c in s { if c == " ", let l = out.last?.last, ".?!।".contains(l) { out.append("") } else { out[out.count - 1].append(c) } }; return out }
         nonisolated func say(_ text: String, most: Int, again: Bool) -> AsyncThrowingStream<String, any Error> {
             AsyncThrowingStream { c in Task { let t = await self.next(); for i in stride(from: 20, to: t.count, by: 20) { c.yield(String(t.prefix(i))); try? await Task.sleep(for: .milliseconds(40)) }; c.yield(t); c.finish() } }
         }
@@ -118,8 +120,8 @@ import SwiftUI
         }
         store.family { $0.kin["mother"] = Relation(who: "my mother", word: "aama") }; go("start"); await rest(1.4); await photo("start"); go("speaks"); await rest(1.4); await photo("speaks"); go("arriving"); await rest(1.4); await photo("arriving"); go("people"); await rest(1.6); await photo("people"); go("you"); await rest(1.6); await photo("you"); go("understood"); await rest(1.6); await photo("understood"); go("heard"); await rest(1.6); await photo("heard")
         // Two free talks that were never held, so that there's something to show.
-        let kept = { (b: Bool, t: String) in #"{"byLearner":\#(b),"english":"\#(t)","day":"2026-12-26"}"# }
-        let home = #"{"members":{"aama":{"kept":[\#(kept(true, "Bought a guitar, it was a bit expensive.")),\#(kept(false, "The milk boiled over while I was on the phone."))],"days":{},"talks":1}},"family":[],"bonds":{},"calls":{},"owed":[]}"#
+        let kept = { (ne: String, en: String, by: String, more: String) in #"{"ne":"\#(ne)","en":"\#(en)","by":"\#(by)","knows":["aama"\#(more)],"day":"2026-12-26","talk":1,"secret":false}"# }
+        let home = #"{"members":{},"family":[],"bonds":{},"calls":{},"owed":[],"kept":{"all":[\#(kept("भोलि म गितार किन्न जान्छु", "I'm going to buy a guitar tomorrow", "them", "")),\#(kept("मलाई बजाएर सुनाउनु है!", "Play for me!", "aama", ""))]}}"#
         let turn = { (ms: Int) in #"{"heard":"भोलि म गितार किन्न जान्छु","means":"I'm going to buy a guitar","plan":"A guitar? Play for me!","reply":"गिटार? मलाई बजाएर सुनाउनु है!","ms":\#(ms + 900),"tries":1,"check":[],"signs":[],"first":\#(ms),"sound":\#(ms + 200),"pause":700}"# }
         if let h = try? JSONDecoder().decode(Household.self, from: Data(home.utf8)) { Remembered.home = h }
         Kept.put(Data(#"[{"app":"0","model":"m","prompt":"p","person":"aama","goal":"g","level":"","turns":[\#(turn(1300)),\#(turn(2100))],"sent":false}]"#.utf8))
