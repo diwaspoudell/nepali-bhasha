@@ -23,8 +23,8 @@ public struct Request: Sendable, Equatable { public var system: String, messages
 public struct Fault: Codable, Sendable, Equatable { public var weight: Int, what: String }
 
 public final class TalkRules: @unchecked Sendable { // nothing here changes once it's read
-    public struct Person: Decodable, Sendable { public var says, who, how, others: String; public var always, wants: [String]; var show: [[String]] }
-    struct File: Decodable { var version: String, people: [String: Person], places: [Place], says, names, calls: [String: String], bonds: [String: [String]], rules, one, order, enter, day, remember, pass, lost, past, hush, back, odd, yes, feel: String, plain: [String], heads: [String: String], style: [[String]], areas: [String], aims: [String: String], levels: [String: String], dull: [String], glossary: [[String]], hindi, book, stems, helps, tails, ends: [String], third, later: String, small, happens, besides, bare: [String], bank: [[String]], near: String, sounds: Sounding }
+    public struct Person: Decodable, Sendable { public var says, who, how, others: String; public var always, wants: [String] }
+    struct File: Decodable { var version: String, people: [String: Person], places: [Place], says, names, calls: [String: String], bonds: [String: [String]], rules, one, enter, day, remember, pass, lost, past, hush, back, odd, yes, feel: String, spoken: [String], plain: [String], areas: [String], aims: [String: String], levels: [String: String], dull: [String], glossary: [[String]], hindi, book, stems, helps, tails, ends: [String], third, later: String, small, happens, besides: [String], sounds: Sounding }
     /// What the reading aloud goes by: tools/talk/sounds.py says what each list is for.
     struct Sounding: Decodable { var keep, not, both, after, maybe, give, endings: [String] }
     /// Whom a verb form speaks of.
@@ -35,7 +35,7 @@ public final class TalkRules: @unchecked Sendable { // nothing here changes once
         do { return try TalkRules(Data(contentsOf: Bundle.module(named: "talk")), words: text("words"), english: text("english")) } catch { fatalError("talk.json can't be read: \(error)") }
     }()
     let file: File, forms: [String: Tags], words: Set<String>, english: Set<String>
-    private let bank: Bank, happens: Set<String>, stems: Set<String>, hindi: Set<String>, small: Set<String>, dull: Set<String>, common: Set<String>, odd: NSRegularExpression, lost: NSRegularExpression, past: NSRegularExpression, hushed: NSRegularExpression, third: NSRegularExpression, later: NSRegularExpression
+    private let spokenOut: [NSRegularExpression], happens: Set<String>, stems: Set<String>, hindi: Set<String>, small: Set<String>, dull: Set<String>, common: Set<String>, odd: NSRegularExpression, lost: NSRegularExpression, past: NSRegularExpression, hushed: NSRegularExpression, third: NSRegularExpression, later: NSRegularExpression
     public var version: String { file.version }
     public var people: [String: Person] { file.people }
     public var places: [Place] { file.places }
@@ -49,7 +49,8 @@ public final class TalkRules: @unchecked Sendable { // nothing here changes once
             if p.count > 1, let bits = Int(p[1], radix: 16) { f[word] = Tags(rawValue: bits) }
         }
         forms = f; words = all
-        stems = Set(file.stems); hindi = Set(file.hindi); small = Set(file.small); dull = Set(file.dull); happens = Set(file.happens); bank = Bank(file.bank, small: Set(file.bare), dull: Set(file.dull)); common = Set(file.plain); odd = try NSRegularExpression(pattern: file.odd, options: [.caseInsensitive])
+        spokenOut = try file.spoken.map { try NSRegularExpression(pattern: $0, options: [.caseInsensitive]) }
+        stems = Set(file.stems); hindi = Set(file.hindi); small = Set(file.small); dull = Set(file.dull); happens = Set(file.happens); common = Set(file.plain); odd = try NSRegularExpression(pattern: file.odd, options: [.caseInsensitive])
         lost = try NSRegularExpression(pattern: file.lost, options: [.caseInsensitive]); past = try NSRegularExpression(pattern: file.past, options: [.caseInsensitive]); hushed = try NSRegularExpression(pattern: file.hush, options: [.caseInsensitive]); third = try NSRegularExpression(pattern: file.third); later = try NSRegularExpression(pattern: file.later)
     }
 
@@ -177,38 +178,34 @@ public final class TalkRules: @unchecked Sendable { // nothing here changes once
         return "\(filled(who, p.who, m)) You are \(p.how). \(p.always.joined(separator: " "))\n\(filled(who, p.others, m))\n\(file.rules)" + (m.when.isEmpty ? "" : "\n\nIt's \(m.when).") + part("Your day today, in your words. Tell it only if it fits, and one thing at a time:", m.day) + part("On your mind these days:", m.wants)
             + part("From your earlier talks with them, all still true. Don't tell it again as if it were new, ask how it went:", m.kept) + part("What you heard at home:", m.heard) + (m.aim.isEmpty ? "" : "\n\nA hint, only if it fits what they just said: \(m.aim)")
     }
-    /// Everything the model reads before the learner's next line: the person, how things are said at home, examples and the talk so far. It stays the same for the whole talk, so it's read once.
+    /// Everything the model reads before the learner's next line: the person, how to answer and the talk so far. It stays the same for the whole talk, so it's read once. No examples and no phrases: it thinks in English, and `Mind.nepali` says it the way people talk at home.
     public func loaded(_ who: String, _ talk: [TalkTurn], level: String = "", head: Head = Head()) -> Request {
         let p = file.people[who]!, b = bond(who, head); var m = head; m.aim = ""
-        let rule = file.one.replacing("{role}", with: b[1]).replacing("{to}", with: b[3]).replacing("{says}", with: file.says[p.says]!).replacing("{phrases}", with: file.style.map { "\($0[0]) = \($0[1])" }.joined(separator: "\n"))
-        let show = p.show.flatMap { x -> [Part] in let q = x[1].dropFirst("They mean: ".count).components(separatedBy: "\nI answer: "); return [Part(x[0]), Part(lines(q[0], q[1], x[2]), fromModel: true)] }
-        let said = talk.map { t in t.isLearner ? Part(t.text + (t.note ?? "")) : Part(lines((t.means ?? "").isEmpty ? "nothing yet" : t.means!, t.english ?? "", t.text), fromModel: true) }
-        return Request(system: brief(who, m) + file.levels[level]! + rule, messages: show + (talk.first?.isLearner == false ? [Part(file.enter)] : []) + said, warmth: 0.4, most: 130)
+        let rule = file.one.replacing("{role}", with: b[1]).replacing("{to}", with: b[3]).replacing("{says}", with: file.says[p.says]!)
+        let said = talk.map { t in t.isLearner ? Part(t.text + (t.note ?? "")) : Part((t.english ?? "") + "\n" + ((t.means ?? "").isEmpty ? "nothing yet" : t.means!), fromModel: true) }
+        return Request(system: brief(who, m) + file.levels[level]! + rule, messages: (talk.first?.isLearner == false ? [Part(file.enter)] : []) + said, warmth: 0.4, most: 90)
     }
-    private func lines(_ means: String, _ english: String, _ nepali: String) -> String { file.order.map { "\(file.heads[String($0)]!) \($0 == "m" ? means : $0 == "e" ? english : nepali)" }.joined(separator: "\n") }
     /// What only this turn needs. It goes with the learner's line, after everything that stays.
     func note(_ talk: [TalkTurn], aim: String = "", recall: [String] = []) -> String {
         let line = talk.last?.text ?? ""; var out: [String] = []; let hard = words(in: line) + words(for: line)
         if let last = talk.last(where: { !($0.english ?? "").isEmpty })?.english, isLost(line) { out.append("They didn't understand your last line, \"\(last)\". Say it again, shorter and easier, nothing new.") }
         if line == file.enter { out.append("You speak first: one thing of your day, or what they told you last time. At most seven words. Not \"come in\", not \"sit\".") }
         if !hard.isEmpty { out.append(hard.map { "\($0[0]) = \($0[1])" }.joined(separator: "; ")) }
-        let few = line == file.enter || isLost(line) ? [] : nearby(line)
-        if !few.isEmpty { out.append(file.near + few.map { "\($0[0]) = \($0[1])" }.joined(separator: " / ")) }
         if !recall.isEmpty { out.append("What you remember, use only what this line is about: " + recall.joined(separator: " / ")) }
         if !aim.isEmpty { out.append("Hint: " + aim) }
         return out.isEmpty ? "" : "\n(\(out.joined(separator: " ")))"
     }
-    /// The phrases from home that go with a line, "English" and "Nepali".
-    func nearby(_ line: String) -> [[String]] { bank.near(line, about: words(in: line).reduce(into: []) { $0.formUnion(meaning($1[1])) }) }
-    /// What the model has written so far, also when it's still writing.
-    func read(_ text: String) -> (means: String, english: String, nepali: String) {
-        let part = { (k: String) -> String in
-            guard let r = text.range(of: self.file.heads[k]!) else { return "" }
-            return text[r.upperBound...].drop { $0 == " " || $0 == "\t" }.split(separator: "\n", maxSplits: 1, omittingEmptySubsequences: false).first.map { $0.trimmingCharacters(in: .whitespaces) } ?? ""
-        }
-        var e = part("e"); let n = part("n") // it sometimes leaves the first heading out
-        if e.isEmpty, let r = text.range(of: file.heads["n"]!) { e = text[..<r.lowerBound].trimmingCharacters(in: .whitespacesAndNewlines).split(separator: "\n").last.map { $0.trimmingCharacters(in: .whitespaces) } ?? "" }
-        return (part("m"), e, n)
+    /// What the model has written so far, also when it's still writing: the sentences that are finished, whether that's all of them, and what the learner meant.
+    func read(_ text: String) -> (said: [String], isWhole: Bool, means: String) {
+        let l = text.split(separator: "\n", omittingEmptySubsequences: true).map { $0.trimmingCharacters(in: .whitespaces) }.filter { !$0.isEmpty }
+        guard let first = l.first else { return ([], false, "") }
+        let isWhole = l.count > 1 || text.hasSuffix("\n"), all = Self.sentences(spoken(first)); return (isWhole ? all : Array(all.dropLast()), isWhole, l.count > 1 ? l[1] : "")
+    }
+    /// What only a written English answer has goes: sighs, pet names, stars, a remark in brackets.
+    func spoken(_ en: String) -> String {
+        var t = en.replacing("\u{2019}", with: "'").replacing("\u{2018}", with: "'").replacing("\u{201C}", with: "").replacing("\u{201D}", with: "").replacing("\"", with: "").replacing("\u{2026}", with: ".")
+        for x in spokenOut { t = x.stringByReplacingMatches(in: t, range: NSRange(t.startIndex..., in: t), withTemplate: "") }
+        t = t.split(whereSeparator: \.isWhitespace).joined(separator: " ").trimmingCharacters(in: CharacterSet(charactersIn: " ,")); return t.prefix(1).uppercased() + t.dropFirst()
     }
     /// गाडी चलाउनुभएको छ? is answered with छैन, not होइन. The word goes when nobody asked हो?; what follows it says it all.
     func straight(_ said: String, after line: String) -> String {
@@ -228,14 +225,6 @@ public final class TalkRules: @unchecked Sendable { // nothing here changes once
     func again(_ english: String, after talk: [TalkTurn]) -> String? {
         let replies = talk.filter { !$0.isLearner }, mine = replies.filter { !($0.english ?? "").isEmpty }.suffix(3).map { Self.bag($0.english!) }, theirs = replies.suffix(2).reduce(into: Set<String>()) { $0.formUnion(Self.bag($1.means ?? "")) }
         return meaning(english).subtracting(common).subtracting(theirs).filter { w in mine.count { $0.contains(w) } > 1 }.min()
-    }
-    /// The first sentence, once it's surely over: something follows it, or nothing more comes.
-    static func first(of nepali: String, isWhole: Bool) -> String? {
-        if let i = nepali.firstIndex(where: { "।?!".contains($0) }) {
-            var j = nepali.index(after: i); while j < nepali.endIndex, "।?!".contains(nepali[j]) { j = nepali.index(after: j) }
-            if j < nepali.endIndex || isWhole { return String(nepali[..<j]) }
-        }
-        return isWhole && !nepali.isEmpty ? nepali : nil
     }
     /// The words of an English line that carry its meaning.
     func meaning(_ s: String) -> Set<String> { Self.bag(s).subtracting(dull) }

@@ -51,7 +51,7 @@ import SwiftUI
         let at = ContinuousClock.now; try await opens()
         let open = Int((ContinuousClock.now - at) / .milliseconds(1)), l = try await talk.begin(); Openings.note("a talk began after \(Int((ContinuousClock.now - at) / .milliseconds(1))) ms, \(open) of them until the model was open"); return l
     }
-    private func opens() async throws { if let t = mind as? Talker { async let a: Void = t.wake(); async let b = Listener.shared.wake(); _ = await b; try await a } }
+    private func opens() async throws { if let t = mind as? Talker { async let a: Void = t.wake(); async let b = Listener.shared.wake(); async let c: Void = Meaning.shared.wake(); async let d: Void = Sayer.shared.wake(); _ = await b; await c; try await d; try await a } }
     /// The model opens and reads while they already speak. The first answer waits for that.
     @ObservationIgnored private var settling: Task<Void, any Error>?
     /// Once more, from the beginning.
@@ -206,7 +206,7 @@ struct TalkingView: View {
     static var work: Task<Void, Never>?
     private static let file = URL.applicationSupportDirectory.appending(path: "home.json")
     static var home: Household {
-        get { (try? Data(contentsOf: file)).flatMap { try? JSONDecoder().decode(Household.self, from: $0) } ?? Household() }
+        get { (try? Data(contentsOf: file)).flatMap { try? JSONDecoder().decode(Household.self, from: $0) } .map { $0.movedIn() } ?? Household() }
         set { try? FileManager.default.createDirectory(at: file.deletingLastPathComponent(), withIntermediateDirectories: true); try? JSONEncoder().encode(newValue).write(to: file, options: .atomic) }
     }
     /// While nobody talks, each of them thinks of what they'll say next time the learner comes. A tap ends it, and what's done so far is kept.

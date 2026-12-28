@@ -5,8 +5,8 @@ import os, pathlib, re, sys
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
 import bank, free, two
 
-BANK = int(os.environ.get("BANK", "1")); NEAR = "How people talk about such things, for the words and the sound, not to repeat: "
-ORDER = os.environ.get("ORDER", "enm"); STYLE = int(os.environ.get("STYLE", "60")); SHOWS = int(os.environ.get("SHOWS", "1"))
+BANK = int(os.environ.get("BANK", "0")); NEAR = "How people talk about such things, for the words and the sound, not to repeat: "
+ORDER = os.environ.get("ORDER", "e"); STYLE = int(os.environ.get("STYLE", "0")); SHOWS = int(os.environ.get("SHOWS", "0"))
 HEAD = {"m": "They mean:", "e": "I answer:", "n": "In Nepali:"}
 RULE = """
 
@@ -45,12 +45,20 @@ THINK = """
 
 They speak Nepali to you. You answer in English, and somebody else says it in Nepali for you, so use plain words that mean just what they say. Answer with two short lines and nothing else.
 First line: what you say back, one or two short sentences, at most eight words each, the way a {role} talks at home. Never their own line again.
-Every line of theirs tells you something of their own life or asks you something. News: react to it and want to know more. A question: answer it. How something looks, or what to do: say what you think. They want help: say yes and what you'll do. Something hurts or went wrong: look after them, or tease them a little. They ask about you: tell something of your own life. A secret: promise to keep it. What you weren't told, you don't know, and you say so. No advice like a counsellor, no "dear", no "Oh".
+Every line of theirs tells you something of their own life or asks you something. News: react to it and want to know more. A question: answer it. How something looks, or what to do: say what you think. Something hurts or went wrong: look after them, or tease them a little. They ask about you: tell something of your own life. A secret: promise to keep it. What you weren't told, you don't know, and you say so. No advice like a counsellor, no "dear", no "Oh".
+Second line: what they had said, in English. Nepali leaves out who does it: without a person it's usually about themselves; -ऊँ न and -औँ न mean let's."""
+
+
+# No word on how to answer which kind of line. Shorter still (without "react", "opinion", "their own line") she only said their line back: "You went to the temple."
+BARE = """
+
+They speak Nepali to you. You answer in English, and somebody else says it in Nepali for you, so use plain words that mean just what they say. Answer with two short lines and nothing else.
+First line: what you really say back to them as this {role}, one or two short sentences, at most eight words each. React to the very thing they said, with your own opinion or because you want to know more. Don't tell them their own line again. What stands nowhere here, you don't know. Not like a counsellor.
 Second line: what they had said, in English. Nepali leaves out who does it: without a person it's usually about themselves; -ऊँ न and -औँ न mean let's."""
 
 
 def rule():
-    if ORDER == "e": return THINK
+    if ORDER == "e": return BARE if os.environ.get("BARE") else THINK
     if ORDER == "nem": out = FIRST + "\n\nHow things are said at home:\n{phrases}"
     else: out = RULE if ORDER == "men" else RULE.replace('Answer in three short lines.\n"They mean:" what they just said, in English. Nepali leaves out who does it: without a person it\'s usually about themselves; -ऊँ न and -औँ न mean let\'s.\n', "Answer in three short lines. Nepali leaves out who does it: without a person it's usually about themselves; -ऊँ न and -औँ न mean let's.\n").replace("\n\nHow things", '\n"They mean:" what they had said, in English.\n\nHow things')
     return out if STYLE else out.split("\n\nHow things are said at home:")[0]
@@ -84,9 +92,14 @@ def reading(who, talk, level="", mind=None):
     return out
 
 
+# Stars and remarks in brackets go, then a sigh at the beginning, then a pet name.
+SPOKEN = [r"[*_#]|\([^)]*\)", r"^(?:oh no|oh|ah|aw|well|hmm)\b[,!. ]*(?:dear\b[,!. ]*)?", r",? *\b(?:my dear|my child|dear|sweetie|honey|sweetheart|child|little one)\b(?=[.!?,]|$)"]
+
+
 def spoken(en):
     """What only a written English answer has: sighs, pet names, stars, a remark in brackets. It goes before the line is said in Nepali."""
-    en = re.sub(r"[*_]|\([^)]*\)", "", en); en = re.sub(r"^(?:oh|ah|aw|well|hmm|oh no)\b[,!. ]*(?:dear\b[,!. ]*)?", "", en, flags=re.I); en = re.sub(r",? *\b(?:my )?(?:dear|sweetie|honey|sweet|my child|child|little one)\b(?=[.!?,]|$)", "", en, flags=re.I)
+    en = en.replace("’", "'").replace("‘", "'").replace("“", "").replace("”", "").replace('"', "").replace("…", ".")
+    for x in SPOKEN: en = re.sub(x, "", en, flags=re.I)
     en = re.sub(r"\s+", " ", en).strip(" ,"); return en[:1].upper() + en[1:]
 
 
@@ -113,7 +126,7 @@ def straight(text, line):
 
 
 def parse(t):
-    if ORDER == "e": l = [x.strip(' "“”') for x in t.split("\n") if x.strip()] + ["", ""]; en = spoken(l[0]); return {"means": l[1], "en": en, "text": SAYER(en) if en else ""}
+    if ORDER == "e": l = [x.strip() for x in t.split("\n") if x.strip()] + ["", ""]; en = spoken(l[0]); return {"means": l[1], "en": en, "text": SAYER(en) if en else ""}
     if ORDER == "nem":
         l = [re.sub(r'^\s*(?:(?:first|second|third) line|in nepali|i answer|they mean|[1-3][.)])\s*:?\s*|^["“”\s]+|["“”\s]+$', "", x, flags=re.I) for x in t.split("\n") if x.strip()] + ["", "", ""]; ok = bool(re.search(r"[\u0900-\u097f]", l[0]))
         return {"means": l[2] if ok else "", "en": l[1] if ok else "", "text": l[0] if ok else ""}

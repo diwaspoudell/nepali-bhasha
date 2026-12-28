@@ -10,8 +10,12 @@ public protocol Mind: Sendable {
     func say(_ text: String, most: Int, again: Bool) -> AsyncThrowingStream<String, any Error>
     /// Whether the talk that was read is still there. It isn't when the phone wanted the room back in between.
     func isLoaded() async -> Bool
+    /// One short English sentence, the way it's said at home. A small model of our own does it.
+    func nepali(_ english: String) async throws -> String
+    /// What a line is about, as numbers. Nil when the phone hasn't got what that needs: then the memory goes by the words alone.
+    func sense(_ text: String) async -> [Float]?
 }
-extension Mind { public func isLoaded() async -> Bool { true } }
+extension Mind { public func isLoaded() async -> Bool { true }; public func sense(_ text: String) async -> [Float]? { nil } }
 
 /// Where a talk happens, and with whom. It's a place and something to find out, not a list of turns.
 public struct Place: Decodable, Sendable, Equatable, Identifiable {
@@ -50,12 +54,16 @@ public struct Record: Codable, Sendable, Equatable {
     private var isLoose = false
     /// The first turn the model has before it. A long talk gets too long for it, so then it reads the newest ones afresh.
     private var from = 0; static let most = 24, stays = 9
-    private let now: @Sendable () -> Date, calendar: Calendar
+    private let now: @Sendable () -> Date, calendar: Calendar, look = Recall.shared
+    /// Which talk this is, in the memory.
+    private let began: Int
+    /// All that this person knows, ready to be searched. Worked out once for a talk, and grows with it.
+    private var known: [Recall.Entry]?
 
-    public init(_ place: Place, level: String = "", home: Household = Household(), mind: any Mind, rules: TalkRules = .shared, calendar: Calendar = .current, now: @escaping @Sendable () -> Date = { Date() }) { self.place = place; self.level = level; self.home = home; self.mind = mind; self.rules = rules; self.calendar = calendar; self.now = now }
+    public init(_ place: Place, level: String = "", home: Household = Household(), mind: any Mind, rules: TalkRules = .shared, calendar: Calendar = .current, now: @escaping @Sendable () -> Date = { Date() }) { self.place = place; self.level = level; self.home = home.movedIn(rules, calendar); self.mind = mind; self.rules = rules; self.calendar = calendar; self.now = now; began = Int(now().timeIntervalSince1970) }
 
     /// What the family knows by now, before the talk begins.
-    public func remind(_ h: Household) { if turns.isEmpty { home = h } }
+    public func remind(_ h: Household) { if turns.isEmpty { home = h.movedIn(rules, calendar); known = nil } }
     /// They speak first, with a line that's already there.
     public func open(_ line: Line) { turns.append(TalkTurn(reply: line.ne, means: "", english: line.en)) }
     /// They speak at once, with what was thought of before. Nil when there is nothing. The model still has to read the talk: `settle` before the first answer.
@@ -72,38 +80,69 @@ public struct Record: Codable, Sendable, Equatable {
     public func begin() async throws -> Line {
         let who = place.person; if turns.contains(where: \.isLearner), let l = turns.last(where: { !$0.isLearner }) { try await load(); return Line(ne: l.text, ro: Sounds.latin(l.text), en: l.english ?? "") } // it broke off: go on where it was
         turns = []
-        if let r = home.dayRequest(who, now(), rules, calendar) { let t = try await mind.write(r, seed: Int(now().timeIntervalSince1970 / 86400) + who.count); home.keepDay(who, t, now(), calendar) }
+        if let r = home.dayRequest(who, now(), rules, calendar) { let t = try await mind.write(r, seed: Int(now().timeIntervalSince1970 / 86400) + who.count); home.keepDay(who, t, now(), calendar); known = nil }
         try await load(); if let l = try await opener() { return l }; let l = place.opens.randomElement()!; open(l); try await load(); return l
     }
     /// The first line has time: nobody waits for an answer yet. Each try is read back into English, and what comes back differently, or odd, isn't said.
     private func opener() async throws -> Line? {
-        var asked = TalkTurn(learner: rules.file.enter), best: (line: Line, means: String, score: Double, at: Int)?, last = 0; asked.note = rules.note([asked], recall: home.recall(place.person, now(), [asked], rules, calendar))
+        var asked = TalkTurn(learner: rules.file.enter), best: (line: Line, means: String, score: Double, at: Int)?, last = 0; asked.note = rules.note([asked], recall: news())
         for i in 0..<3 where (best?.score ?? -1) < 0.4 {
             var text = ""; let again = isLoose; isLoose = true; last = i
-            for try await t in mind.say(asked.text + (asked.note ?? "") + (i > 0 ? " (Something else.)" : ""), most: 60, again: again) { text = t }
-            let r = rules.read(text); guard !r.nepali.isEmpty else { continue }
-            let bad = rules.faults(r.nepali, after: [], says: rules.people[place.person]!.says, english: r.english).map(\.weight).reduce(0, +), score = rules.closeness(r.english, try await mind.write(rules.backwards(r.nepali), seed: 1)) - 0.3 * Double(bad)
-            if score > best?.score ?? -9 { best = (Line(ne: r.nepali, ro: Sounds.latin(r.nepali), en: r.english), r.means, score, i) }
+            for try await t in mind.say(asked.text + (asked.note ?? "") + (i > 0 ? " (Something else.)" : ""), most: 50, again: again) { text = t }
+            let r = rules.read(text + "\n"); guard !r.said.isEmpty else { continue }
+            let english = r.said.joined(separator: " "); var nepali: [String] = []; for s in r.said { nepali.append(rules.straight(try await mind.nepali(s), after: "")) }; let said = nepali.joined(separator: " ")
+            let bad = rules.faults(said, after: [], says: rules.people[place.person]!.says, english: english).map(\.weight).reduce(0, +), score = rules.closeness(english, try await mind.write(rules.backwards(said), seed: 1)) - 0.3 * Double(bad)
+            if score > best?.score ?? -9 { best = (Line(ne: said, ro: Sounds.latin(said), en: english), r.means, score, i) }
         }
         guard let b = best, b.score > 0 else { return nil }
         open(b.line); if b.at == last { isLoose = false } else { try await load() } // the model has to know which of them was said
         return b.line
     }
-    /// The talk is over. It's owed to their memory until `remember` has gone through it, also when the app is closed in between.
-    public func close() -> Household { if turns.contains(where: \.isLearner) { home.owe(place.person, turns, now()) }; return home }
-    /// After the talk: what stays with this person, and what they'd tell at home.
+
+    // MARK: what comes to mind
+
+    /// What they could begin with: their day, and what the learner told them last.
+    private func news() -> [String] {
+        let who = place.person, day = home.members[who]?.days[Household.key(now(), calendar)] ?? []
+        let last = home.memory.all.last { $0.by == "them" && $0.knows.contains(who) && $0.talk != began && !look.isQuestion($0.ne) && look.words($0.ne + " " + $0.en).count > 1 }
+        return day.map { "today: " + $0 } + (last.map { [Household.told($0, who, now(), rules, calendar)] } ?? [])
+    }
+    private func everything() async -> [Recall.Entry] {
+        if let known { return known }; let who = place.person; var k = look.life(of: who)
+        for d in home.members[who]?.days[Household.key(now(), calendar)] ?? [] { let x = Memory.Kept(ne: "", en: d, by: "", knows: [who], day: "", talk: 0, v: await mind.sense(look.keeping(Memory.Kept(ne: "", en: d, by: "", knows: [who], day: "", talk: 0))).map(Memory.packed)); var e = look.entry(x); e.kept = nil; k.append(e) } // their day is simply so, like the rest of their life
+        k += home.memory.all.filter { $0.knows.contains(who) }.map(look.entry); known = k; return k
+    }
+    /// What goes beside a line, and nothing else does: what this line brings up. A question that nothing answers gets that said, or the model makes something up. Asked what was said before, only what was said is looked through, and less is enough. The same as recall() in tools/talk/memory.py.
+    private func recalled(_ line: String) async -> [String] {
+        guard !rules.isLost(line) else { return [] }
+        let who = place.person, back = rules.looksBack(line), here = turns.count - from; var k = await everything() // what the model still has in front of it isn't looked for
+        let mine = k.indices.filter { k[$0].kept?.talk == began }; for i in mine.suffix(here).reversed() { k.remove(at: i) }
+        k = k.filter { back ? $0.kept != nil : $0.kept?.by != who }
+        let got = look.find(line, await mind.sense(look.asking(line)), in: k, floor: back ? look.file.floor - 1.5 : nil).map { x in k[x.at].kept.map { Household.told($0, who, now(), rules, calendar) } ?? k[x.at].en }
+        return got.isEmpty && look.isQuestion(line) ? [look.file.nothing] : got
+    }
+    /// The memory grows with the talk: both lines go in as they were said.
+    private func keep(_ asked: TalkTurn, _ reply: TalkTurn) {
+        let n = home.memory.all.count, day = Household.key(now(), calendar); home.memory.keep(asked, reply.means ?? "", with: place.person, day: day, talk: began, rules); home.memory.keep(reply, reply.english ?? "", with: place.person, day: day, talk: began, rules)
+        let new = home.memory.all.suffix(max(0, home.memory.all.count - n)); known?.append(contentsOf: new.map(look.entry))
+    }
+
+    // MARK: after the talk
+
+    /// The talk is over. What was said is in the memory already. What of it they'd tell at home is owed until `remember` has gone through it, also when the app is closed in between.
+    public func close() -> Household { if turns.contains(where: \.isLearner) { home.owe(place.person, began, now()) }; return home }
+    /// After the talk: every new line gets its numbers, and what may be known at home is passed on.
     public func remember() async throws -> Household {
+        for i in home.memory.bare { try Task.checkCancellation(); guard let v = await mind.sense(look.keeping(home.memory.all[i])) else { break }; home.memory.set(i, v) }
         while let o = home.owed.first {
-            var h = home; let told = h.keep(o.who, try await mind.write(h.rememberRequest(o.who, o.turns, rules), seed: 3), o.at, rules, calendar)
-            if h.hush(o.who, o.turns, o.at, rules, calendar) { h.paid(); home = h; continue } // what they asked to keep quiet stays with this person
-            let free = h.openToAll(o.who, told, rules)
-            if !free.isEmpty { h.pass(o.who, free, try await mind.write(Household.passRequest(o.who, free, rules), seed: 3), o.at, calendar) }
+            var h = home; let free = Array(h.openToAll(o.who, o.talk ?? 0, rules, look).suffix(9))
+            if !free.isEmpty { h.pass(o.who, free, try await mind.write(Household.passRequest(o.who, free.map { h.memory.all[$0].en }, rules), seed: 3), rules) }
             h.paid(); home = h
         }
         return home
     }
 
-    private func load() async throws { isLoose = false; try await mind.load(rules.loaded(place.person, Array(turns[from...]), level: level, head: home.head(place.person, now(), rules, calendar))) }
+    private func load() async throws { isLoose = false; try await mind.load(rules.loaded(place.person, Array(turns[from...]), level: level, head: home.head(place.person, now(), calendar))) }
     /// After a reply, while they still speak: a talk that got long is read again from its newest turns.
     public func tidy() async throws { guard turns.count - from > Self.most else { return }; from = turns.count - Self.stays; if turns[from].isLearner { from += 1 }; try await load() }
 
@@ -115,24 +154,26 @@ public struct Record: Codable, Sendable, Equatable {
     }
     private func once(_ heard: String, first: (Line) -> Void) async throws -> Reply {
         let clock = ContinuousClock(), start = clock.now, before = turns, who = place.person, says = rules.people[who]!.says; var asked = TalkTurn(learner: heard)
-        aim = rules.hint(before + [asked]); asked.note = rules.note(before + [asked], aim: aim, recall: home.recall(who, now(), before + [asked], rules, calendar)); turns.append(asked)
+        aim = rules.hint(before + [asked]); asked.note = rules.note(before + [asked], aim: aim, recall: await recalled(heard)); turns.append(asked)
         let weight = { (f: [Fault]) in f.map(\.weight).reduce(0, +) }, passed = { Int((clock.now - start) / .milliseconds(1)) }, old = rules.isLost(heard) ? [] : before
         do {
-            var best: (means: String, english: String, nepali: String, faults: [Fault])?, spoken: String?, at: Int?, tries = 0
+            var best: (means: String, english: String, nepali: String, faults: [Fault])?, spoken: (en: String, ne: String)?, at: Int?, tries = 0
             for i in 0..<2 where spoken == nil && (best.map { weight($0.faults) >= 3 } ?? true) {
-                var text = ""; tries += 1; let again = isLoose; isLoose = true
-                for try await t in mind.say(heard + (asked.note ?? "") + (i > 0 ? hint(best?.faults ?? []) : ""), most: 130, again: again) {
-                    text = t; var r = rules.read(t); r.nepali = rules.straight(r.nepali, after: heard); guard spoken == nil, let s = TalkRules.first(of: r.nepali, isWhole: false) else { continue }
-                    let f = rules.faults(s, after: old, says: says, english: r.english); if weight(f) >= 3 { break }
-                    spoken = s; at = passed(); first(Line(ne: s, ro: Sounds.latin(s), en: r.english))
+                var text = "", said: [String: String] = [:], isOff: String?; tries += 1; let again = isLoose; isLoose = true
+                let nepali = { (s: String) async throws -> String in if let n = said[s] { return n }; let n = self.rules.straight(try await self.mind.nepali(s), after: heard); said[s] = n; return n }
+                for try await t in mind.say(heard + (asked.note ?? "") + (i > 0 ? hint(best?.faults ?? []) : ""), most: 90, again: again) {
+                    text = t; guard spoken == nil, let s = rules.read(t).said.first, said[s] == nil else { continue }
+                    let n = try await nepali(s), f = rules.faults(n, after: old, says: says, english: s); if weight(f) >= 3 { isOff = s; break }
+                    spoken = (s, n); at = passed(); first(Line(ne: n, ro: Sounds.latin(n), en: s))
                 }
-                try Task.checkCancellation(); var r = rules.read(text); r.nepali = rules.straight(r.nepali, after: heard); guard !r.nepali.isEmpty else { continue }
-                var f = rules.faults(r.nepali, after: old, says: says, english: r.english)
-                if let spoken, weight(f) >= 3 { r.nepali = spoken; f = rules.faults(spoken, after: old, says: says, english: r.english) } // what's wrong stands in the rest: that isn't said
-                if best == nil || weight(f) < weight(best!.faults) { best = (r.means, r.english, r.nepali, f) }
+                try Task.checkCancellation(); let r = rules.read(text + "\n"); var en = r.said; if let x = isOff ?? (en.first != spoken?.en ? spoken?.en : nil) { en = [x] }; guard !en.isEmpty else { continue }
+                var ne: [String] = []; for s in en { ne.append(try await nepali(s)) }
+                var f = rules.faults(ne.joined(separator: " "), after: old, says: says, english: en.joined(separator: " "))
+                if let spoken, weight(f) >= 3 { ne = [spoken.ne]; en = [spoken.en]; f = rules.faults(spoken.ne, after: old, says: says, english: spoken.en) } // what's wrong stands in the rest: that isn't said
+                if best == nil || weight(f) < weight(best!.faults) { best = (r.means, en.joined(separator: " "), ne.joined(separator: " "), f) }
             }
             guard let b = best else { throw Trouble.nothingToSay }
-            isLoose = false; turns.append(TalkTurn(reply: b.nepali, means: b.means, english: b.english)); note(heard, b.means, b.english, b.nepali, passed(), tries, b.faults, before); records[records.count - 1].first = at ?? passed()
+            isLoose = false; let reply = TalkTurn(reply: b.nepali, means: b.means, english: b.english); turns.append(reply); keep(asked, reply); note(heard, b.means, b.english, b.nepali, passed(), tries, b.faults, before); records[records.count - 1].first = at ?? passed()
             return Reply(line: Line(ne: b.nepali, ro: Sounds.latin(b.nepali), en: b.english), faults: b.faults)
         } catch { turns = before; throw error }
     }

@@ -6,9 +6,10 @@ Who may know what is a rule here and never left to a model: a memory holds the n
 Given to the model: who the person is and what the two call each other, always. After that only what was found for this line, and the last few turns."""
 import json, math, os, pathlib, re, sys, time
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
-import check, free, one, two
+import agent, check, free, one, two
 
-MODEL = os.environ.get("MEANING", "/tmp/eg/eg.litertlm"); FLOOR = float(os.environ.get("FLOOR", "3.4")); WORDS = 2.0
+MODEL = os.environ.get("MEANING", "/tmp/eg/eg.litertlm"); FLOOR = float(os.environ.get("FLOOR", "4")); WORDS = 2.0; HUB = 0.6
+SPREAD = 0.018    # how far memories lie apart for everyday lines, measured on three sets: 0.016 to 0.019
 
 END = re.compile(r"(हरूको|हरूले|हरूलाई|हरू|बाट|लाई|को|का|की|ले|मा|सँग|नै|पनि)$")
 stem = lambda w: END.sub("", w) if len(w) > 4 else w
@@ -36,40 +37,49 @@ class Meaning:
 class Memory:
     def __init__(s, meaning): s.m, s.all = meaning, []
 
-    def add(s, en, ne="", by="", knows=(), day="", talk="", secret=False):
+    def add(s, en, ne="", by="", knows=(), day="", talk="", secret=False, via=""):
         """by: "them" (the learner), a person of the family, or "" for what's simply so. knows: who was there or was told."""
-        v = s.m.keep(ne, en); hub = [float(b @ v) for b in s.m.any]; s.all.append({"en": en, "ne": ne, "by": by, "knows": set(knows), "day": day, "talk": talk, "secret": secret, "v": v, "hub": sum(hub) / len(hub), "words": words(ne + " " + en)})
+        v = s.m.keep(ne, en); hub = [float(b @ v) for b in s.m.any]; s.all.append({"en": en, "ne": ne, "by": by, "knows": set(knows), "day": day, "talk": talk, "secret": secret, "via": via, "v": v, "hub": HUB * sum(hub) / len(hub), "words": words(ne + " " + en)})
 
-    def find(s, line, who, most=2, not_from="", floor=None):
-        """What this line brings up for this person, best first. Lines of the talk that's going on (not_from) aren't looked for, the model still has them in front of it."""
-        k = [x for x in s.all if who in x["knows"] and not (not_from and x["talk"] == not_from)]
-        if len(k) < 3: return []
-        q = s.m.ask(line); near = [float(q @ x["v"]) - x["hub"] for x in k]; mid = sum(near) / len(near); base = s.spread(); score = [(n - mid) / base for n in near]
+    def find(s, line, who, most=2, not_from="", floor=None, own=False):
+        """What this line brings up for this person, best first. Lines of the talk that's going on (not_from) aren't looked for, the model still has them in front of it. own: only what was said in a talk."""
+        k = [x for x in s.all if who in x["knows"] and not (not_from and x["talk"] == not_from) and (own and x["by"] or not own and x["by"] != who)]
+        if not k: return []
+        q = s.m.ask(line); near = [float(q @ x["v"]) - x["hub"] for x in k]; mid = sum(near) / len(near); score = [(n - mid) / SPREAD if len(k) > 2 else 0 for n in near]
         for w in set(words(line)):
             h = [any(alike(w, t) for t in x["words"]) for x in k]; n = sum(h)
             if n: rare = math.log((len(k) + 1) / n) / math.log(len(k) + 1); score = [a + WORDS * rare * b for a, b in zip(score, h)]
         best = sorted(zip(score, range(len(k))), key=lambda x: -x[0]); top = best[0][0]
         return [{**k[i], "score": round(a, 1)} for a, i in best[:most] if a >= (FLOOR if floor is None else floor) and a >= .6 * top]
 
-    def spread(s):
-        """How far the memories lie apart for everyday lines: the measure for all scores."""
-        r = [[float(b @ x["v"]) - x["hub"] for x in s.all] for b in s.m.any]; f = [a - sum(x) / len(x) for x in r for a in x]; return (sum(a * a for a in f) / len(f)) ** .5
-
 
 ASKS = re.compile(r"[?？]|\b(?:के|कति|कहिले|कहाँ|को|कसले|कसरी|किन|कस्तो|कुन)\b")
 
 
+NOTHING = "nothing you were told or lived through is about this"
+
+
 def told(x, who, now=""):
-    """One memory as the model gets it."""
-    day = f' ({x["day"]})' if x["day"] else ""; t = f'They told you{day}: "{x["ne"] or x["en"]}"' if x["by"] == "them" else x["en"]
-    return t + (" It's a secret between you two: the others at home don't know, and you told nobody." if x["secret"] else "")
+    """One memory as the model gets it: the learner's own words, never a retelling."""
+    day = f' ({x["day"]})' if x["day"] else ""; line = x["ne"] or x["en"]
+    if x["by"] == who: return f'You told them{day}: "{x["en"] or line}"'
+    if x["by"] != "them": return x["en"]
+    if x.get("via") and x["via"] != who: return f'{agent.NAME[x["via"]]} told you{day} what they had said: "{line}"'
+    return f'They told you{day}: "{line}"' + (" It's a secret between you two: the others at home don't know, and you told nobody." if x["secret"] else "")
+
+
+def recall(memory, l, who, id=""):
+    """What goes beside a line. A question that nothing answers gets that said, or the model makes something up. Asked what they said themselves, the learner's own lines are looked through, and less is enough."""
+    if two.LOST.search(l): return []
+    back = bool(agent.PAST.search(l)); got = memory.find(l, who, not_from=id, own=back, floor=FLOOR - 1.5 if back else None)
+    return [told(x, who) for x in got] or ([NOTHING] if ASKS.search(l) else [])
 
 
 def talk(who, said, memory, when, lex, id="", day="", port=0, rag=True, front=(), show=print):
     """One talk the way the phone would do it. rag: only what's found goes beside the line. Without it everything in front (front) stands there from the start, as until 28 December."""
     out, t = [], []
     for l in said:
-        a = time.time(); t.append({"role": "user", "content": l}); got = [] if not rag or two.LOST.search(l) else [told(x, who) for x in memory.find(l, who, not_from=id)] or (["nothing you were told or lived through is about this"] if ASKS.search(l) else []); found = round(1000 * (time.time() - a))
+        a = time.time(); t.append({"role": "user", "content": l}); got = recall(memory, l, who, id) if rag else []; found = round(1000 * (time.time() - a))
         mind = {"when": when} if rag else {"when": when, "kept": list(front)}
         t[-1]["note"] = one.note(t, mind, got); r = one.reply(who, t, lex, "", port=port, mind=mind); t.append({"role": "assistant", "content": r["text"], "en": r["en"], "means": r["means"]})
         out.append({"who": who, "asked": l, "means": r["means"], "said": r["text"], "en": r["en"], "had": got, "found_ms": found, "ms": r["ms"], "in": r["tries"][0].get("in"), "tries": len(r["tries"]), "faults": r["faults"]})

@@ -1,6 +1,6 @@
 import Foundation
 
-/// What one person has in their head for the next answer.
+/// What one person has in their head for a whole talk. What a line brings up comes with that line (`Memory`), so the rest is empty.
 public struct Head: Sendable, Equatable {
     public var when = "", day: [String] = [], wants: [String] = [], kept: [String] = [], heard: [String] = [], aim = ""
     /// Who they are to the learner (one of the relatives of the course), and what everybody is called in this family.
@@ -8,29 +8,46 @@ public struct Head: Sendable, Equatable {
     public init(when: String = "", day: [String] = [], wants: [String] = [], kept: [String] = [], heard: [String] = [], aim: String = "", bond: String? = nil, calls: [String: String] = [:]) { self.bond = bond; self.calls = calls; self.when = when; self.day = day; self.wants = wants; self.kept = kept; self.heard = heard; self.aim = aim }
 }
 
-/// Everybody in the family is an agent of their own: a character that lasts, days that differ, and a memory of what they and the learner told each other.
-/// Nobody knows what only somebody else was told. What's fit to pass on goes on the family's one list, with whom it came from. It all stays on this iPhone, and the learner can wipe it.
-/// The same as tools/talk/agent.py, where it was tried.
+/// Everybody in the family is an agent of their own: a character that lasts, days that differ, and what they and the learner told each other, all of it in one `Memory`.
+/// Nobody knows what only somebody else was told, until it's passed on at home. It all stays on this iPhone, and the learner can wipe it.
 public struct Household: Codable, Sendable, Equatable {
+    /// `kept` and `family` are what builds before 23 wrote down, in a model's words. `movedIn` puts them into the memory.
     public struct Kept: Codable, Sendable, Equatable { public var byLearner: Bool, english: String, day: String }
     public struct Member: Codable, Sendable, Equatable { public var kept: [Kept] = [], days: [String: [String]] = [:], talks = 0 }
     public struct Passed: Codable, Sendable, Equatable { public var from: String, english: String, day: String }
     /// Said by the learner, never guessed: who each person is to them, and what they call each other. Set by the app before a talk.
     public var bonds: [String: String] = [:], calls: [String: String] = [:]
     public private(set) var members: [String: Member] = [:], family: [Passed] = []
-    /// Talks that are over and that nobody has gone through yet.
-    public struct Owed: Codable, Sendable, Equatable { public var who: String, turns: [TalkTurn], at: Date }
+    private var kept: Memory? // not there in what builds before 23 wrote down
+    public internal(set) var memory: Memory { get { kept ?? Memory() } set { kept = newValue } }
+    /// Talks that are over and of which nothing was passed on at home yet. Builds before 23 left the turns here, and nothing in the memory.
+    public struct Owed: Codable, Sendable, Equatable { public var who: String, turns: [TalkTurn], at: Date; var talk: Int? }
     public private(set) var owed: [Owed] = []
-    mutating func owe(_ who: String, _ t: [TalkTurn], _ at: Date) { owed = (owed + [Owed(who: who, turns: Array(t.suffix(40)), at: at)]).suffix(3) }
+    mutating func owe(_ who: String, _ talk: Int, _ at: Date) { if !owed.contains(where: { $0.talk == talk }) { owed = (owed + [Owed(who: who, turns: [], at: at, talk: talk)]).suffix(5) } }
     mutating func paid() { owed.removeFirst() }
+    /// What an earlier build kept, moved into the memory. Nothing of it gets lost.
+    public func movedIn(_ r: TalkRules = .shared, _ c: Calendar = .current) -> Household {
+        var h = self; guard members.values.contains(where: { !$0.kept.isEmpty }) || !family.isEmpty || owed.contains(where: { $0.talk == nil }) else { return h }
+        var m = Memory(); let others = { (who: String) in r.people.keys.filter { $0 != who }.sorted() }
+        for (who, x) in members.sorted(by: { $0.key < $1.key }) {
+            for k in x.kept { let isQuiet = k.english.hasPrefix(Self.asked); m.add(Memory.Kept(ne: "", en: isQuiet ? String(k.english.dropFirst(Self.asked.count)) : k.english, by: k.byLearner ? "them" : who, knows: [who], day: k.day, talk: 0, secret: isQuiet)) }
+            h.members[who]!.kept = []
+        }
+        for f in family { if let i = m.all.firstIndex(where: { $0.en == f.english && $0.knows == [f.from] }) { m.pass(i, from: f.from, to: others(f.from)) } else { m.add(Memory.Kept(ne: "", en: f.english, by: "them", knows: others(f.from), day: f.day, talk: 0, via: f.from)) } }
+        h.family = []
+        for i in h.owed.indices where h.owed[i].talk == nil {
+            let o = h.owed[i], t = Int(o.at.timeIntervalSince1970); for (n, x) in o.turns.enumerated() { m.keep(x, n + 1 < o.turns.count && x.isLearner ? o.turns[n + 1].means ?? "" : x.english ?? "", with: o.who, day: Self.key(o.at, c), talk: t, r) }
+            h.owed[i].turns = []; h.owed[i].talk = t
+        }
+        for k in memory.all { m.add(k) }; h.memory = m; return h
+    }
     /// What somebody would open with, thought of before the learner comes, so that they speak as soon as it's tapped. It's for that part of the day, and for the words the two of them use.
     public struct Ready: Codable, Sendable, Equatable { public var line: Line, when: String, bond: String?, call: String?, level: String }
     private var ready: [String: Ready]? // not there in what builds before 23 wrote down
-    static let most = 40
     public init() {}
-    public var isEmpty: Bool { members.values.allSatisfy(\.kept.isEmpty) && family.isEmpty }
+    public var isEmpty: Bool { memory.all.isEmpty && members.values.allSatisfy(\.kept.isEmpty) && family.isEmpty }
     /// The learner wants this person to forget, or everybody. What was passed on from them goes too.
-    public mutating func forget(_ who: String? = nil) { if let who { ready?[who] = nil; members[who] = nil; family.removeAll { $0.from == who }; owed.removeAll { $0.who == who } } else { members = [:]; family = []; owed = []; ready = nil } }
+    public mutating func forget(_ who: String? = nil) { memory.forget(who); if let who { ready?[who] = nil; members[who] = nil; family.removeAll { $0.from == who }; owed.removeAll { $0.who == who } } else { members = [:]; family = []; owed = []; ready = nil } }
     mutating func getReady(_ who: String, _ l: Line, _ level: String, _ now: Date, _ c: Calendar) { ready = ready ?? [:]; ready?[who] = Ready(line: l, when: Self.when(now, c), bond: bonds[who], call: calls[who], level: level) }
     /// Whether there's still something to open with.
     public func opening(_ who: String, _ level: String, _ now: Date = Date(), _ c: Calendar = .current) -> Line? {
@@ -72,72 +89,42 @@ public struct Household: Codable, Sendable, Equatable {
 
     // MARK: what they know
 
-    /// What's in their head for a whole talk: who, today, what's on their mind, the newest of what was told, and what they heard at home.
-    func head(_ who: String, _ now: Date, _ r: TalkRules, _ c: Calendar) -> Head {
-        let m = members[who] ?? Member()
-        return Head(when: Self.when(now, c), day: m.days[Self.key(now, c)] ?? [], wants: r.people[who]!.wants, kept: m.kept.suffix(6).map { told($0, now, c) },
-                    heard: family.filter { $0.from != who }.suffix(3).map { "\(r.file.names[$0.from]!) told you (\(Self.ago($0.day, now, c))) about the person you talk to now: \($0.english)" }, bond: bonds[who], calls: calls)
-    }
-    private func told(_ k: Kept, _ now: Date, _ c: Calendar) -> String { "\(k.byLearner ? "They told you" : "You told them") (\(Self.ago(k.day, now, c))): \(k.english)" }
-    /// What comes back to them because of the line just said: what's nearest to it, and what the learner told lately when the line looks back.
-    func recall(_ who: String, _ now: Date, _ talk: [TalkTurn], _ r: TalkRules, _ c: Calendar) -> [String] {
-        let l = talk.last?.text ?? "", kept = members[who]?.kept ?? []
-        let lately: [String] = talk.compactMap(\.english).filter { !$0.isEmpty }.suffix(2), words: [String] = r.words(in: l).map { $0[1] }
-        let line = r.meaning(([l] + words + lately).joined(separator: " "))
-        var got: [Kept] = r.looksBack(l) ? Array(kept.filter(\.byLearner).suffix(4)) : []
-        let score: [Int] = kept.map { TalkRules.bag($0.english).intersection(line).count }
-        let order: [Int] = kept.indices.sorted { a, b in score[a] == score[b] ? a < b : score[a] > score[b] }
-        for i in order.prefix(2) where score[i] > 0 && !got.contains(kept[i]) { got.append(kept[i]) }
-        return got.map { told($0, now, c) }
-    }
+    /// What's in their head for a whole talk: who is who, and when it is.
+    func head(_ who: String, _ now: Date, _ c: Calendar) -> Head { Head(when: Self.when(now, c), bond: bonds[who], calls: calls) }
     private func me(_ who: String) -> Head { Head(bond: bonds[who], calls: calls) }
+    /// One memory as the model gets it: the learner's own words, never a retelling.
+    static func told(_ k: Memory.Kept, _ who: String, _ now: Date, _ r: TalkRules, _ c: Calendar) -> String {
+        let day = k.day.isEmpty ? "" : " (\(ago(k.day, now, c)))", line = k.ne.isEmpty ? k.en : k.ne
+        if k.by == who { return "You told them\(day): \"\(k.en.isEmpty ? line : k.en)\"" }
+        if let v = k.via, v != who { return "\(r.file.names[v] ?? v) told you\(day) what they had said: \"\(line)\"" }
+        return "They told you\(day): \"\(line)\"" + (k.secret ? " It's a secret between you two: the others at home don't know, and you told nobody." : "")
+    }
 
     // MARK: after a talk
 
-    func rememberRequest(_ who: String, _ talk: [TalkTurn], _ r: TalkRules) -> Request {
-        let said = talk.filter { !$0.isLearner }.flatMap { t in ((t.means ?? "").isEmpty ? [] : ["They: \(t.means!)"]) + ["I: \(t.english ?? "")"] }
-        return Request(system: r.whoIs(who, me(who)) + r.file.remember, messages: [Part(said.joined(separator: "\n"))], warmth: 0.2, most: 130)
-    }
-    /// Keeps what's new, and gives back what the learner told.
-    mutating func keep(_ who: String, _ text: String, _ now: Date, _ r: TalkRules, _ c: Calendar) -> [String] {
-        var m = members[who] ?? Member(), new: [Kept] = []
-        for l in text.split(separator: "\n") {
-            let l = l.drop { !$0.isLetter }; let first = l.prefix { $0.isLetter }, isLearner = first == "They"; guard isLearner || first == "I" else { continue }
-            let t = String(l.dropFirst(first.count).drop { $0 == ":" || $0.isWhitespace }).trimmingCharacters(in: .whitespaces)
-            if !t.isEmpty, !t.lowercased().hasPrefix("asked"), !t.lowercased().hasPrefix("they asked"), new.count < 5, !new.contains(where: { r.isSame(t, $0.english) }) {
-                m.kept.removeAll { r.isSame(t, $0.english) || r.isSame($0.english, t) } // what's newer takes the place of what it's about: was buying, has bought
-                new.append(Kept(byLearner: isLearner, english: t, day: Self.key(now, c)))
-            }
-        }
-        m.kept = Array((m.kept + new).suffix(Self.most)); m.talks += 1; members[who] = m
-        return new.filter(\.byLearner).map(\.english)
-    }
     static let asked = "asked you to tell nobody: "
-    /// What may be mentioned at home: nothing that shares a word with what they asked to keep quiet, on this day or an earlier one.
-    func openToAll(_ who: String, _ told: [String], _ r: TalkRules) -> [String] {
-        let quiet: [Set<String>] = (members[who]?.kept ?? []).filter { $0.english.hasPrefix(Self.asked) }.map { r.meaning(String($0.english.dropFirst(Self.asked.count))) }
-        return told.filter { t in let words = TalkRules.bag(t); return !quiet.contains { !$0.isDisjoint(with: words) } }
-    }
-    /// They asked to tell nobody. No model is trusted with that: it's kept as such, and from this talk nothing is passed on at home.
-    mutating func hush(_ who: String, _ talk: [TalkTurn], _ now: Date, _ r: TalkRules, _ c: Calendar) -> Bool {
-        var before = ""
-        for (i, t) in talk.enumerated() where t.isLearner {
-            let means: String = i + 1 < talk.count ? talk[i + 1].means ?? "" : ""
-            guard r.isHush(t.text) || r.isHush(means) else { before = means; continue }
-            let what = [before, means].first { !$0.isEmpty } ?? "what you talked about"
-            members[who, default: Member()].kept.append(Kept(byLearner: true, english: Self.asked + what, day: Self.key(now, c))); return true
-        }
-        return false
+    /// What may be mentioned at home, of what was said in one talk: news, no questions, and nothing that shares a word with what they ever asked to keep quiet.
+    func openToAll(_ who: String, _ talk: Int, _ r: TalkRules, _ look: Recall) -> [Int] {
+        let quiet = memory.all.filter { $0.secret && $0.knows.contains(who) }; if quiet.contains(where: { $0.talk == talk }) { return [] } // from a talk with a secret in it nothing goes on
+        let not = quiet.map { Set(look.words($0.ne + " " + $0.en)) }
+        return memory.all.indices.filter { i in let k = memory.all[i], w = look.words(k.ne + " " + k.en); return k.talk == talk && k.by == "them" && k.knows == [who] && !k.en.isEmpty && w.count > 1 && !look.isQuestion(k.ne) && !k.en.hasSuffix("?") && not.allSatisfy { $0.isDisjoint(with: w) } }
     }
     static func passRequest(_ who: String, _ told: [String], _ r: TalkRules) -> Request {
         let other = r.file.names.first { $0.key != who }?.value ?? ""
         return Request(system: r.file.pass.replacing("{me}", with: r.file.names[who]!).replacing("{them}", with: "someone younger in the family").replacing("{other}", with: other), messages: [Part(told.enumerated().map { "\($0 + 1). \($1)" }.joined(separator: "\n"))], warmth: 0, most: 12)
     }
-    mutating func pass(_ who: String, _ told: [String], _ answer: String, _ now: Date, _ c: Calendar) {
-        for i in Set(answer.compactMap(\.wholeNumberValue)).sorted() where (1...told.count).contains(i) { family.append(Passed(from: who, english: told[i - 1], day: Self.key(now, c))) }
-        family = Array(family.suffix(Self.most))
+    mutating func pass(_ who: String, _ told: [Int], _ answer: String, _ r: TalkRules) {
+        for n in Set(answer.compactMap(\.wholeNumberValue)).sorted() where (1...told.count).contains(n) { memory.pass(told[n - 1], from: who, to: r.people.keys.filter { $0 != who }.sorted()) }
     }
+}
 
+extension Memory {
+    /// One turn of a talk, as it was said. A line with nothing in it, or a "what?", isn't worth a place. Asked to tell nobody, this line and the one before it are a secret.
+    mutating func keep(_ t: TalkTurn, _ english: String, with who: String, day: String, talk: Int, _ r: TalkRules) {
+        if t.isLearner, r.isHush(t.text) || r.isHush(english) { if let i = all.lastIndex(where: { $0.talk == talk && $0.by == "them" }) { hush(i) }; add(Kept(ne: t.text, en: english, by: "them", knows: [who], day: day, talk: talk, secret: true)); return }
+        guard !t.text.isEmpty, t.text != r.file.enter, !r.isLost(t.text), !Recall.shared.words(t.text + " " + english).isEmpty else { return }
+        add(Kept(ne: t.text, en: english, by: t.isLearner ? "them" : who, knows: [who], day: day, talk: talk))
+    }
 }
 
 extension TalkRules {

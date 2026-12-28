@@ -69,11 +69,11 @@ struct Arriving: View {
             Text(s.state == .ready ? "They're ready" : "One thing first").font(.largeTitle.weight(.bold)).accessibilityAddTraits(.isHeader)
             switch s.state {
             case .missing:
-                Text("What they say is made up on this iPhone, and nothing you say leaves it. For that, a model has to come here once: 3.7 GB, over Wi-Fi.").fixedSize(horizontal: false, vertical: true)
+                Text("What they say is made up on this iPhone, and nothing you say leaves it. For that, a model has to come here once: 3.9 GB, over Wi-Fi.").fixedSize(horizontal: false, vertical: true)
                 Button("Get it") { s.fetch() }.buttonStyle(BigButton()).padding(.top, 2)
             case .coming(let f):
                 ProgressView(value: f).accessibilityLabel("On its way")
-                Text("\(f * 3.7, format: .number.precision(.fractionLength(1))) of 3.7 GB. You can close the app, it goes on by itself.").monospacedDigit().fixedSize(horizontal: false, vertical: true)
+                Text("\(f * 3.9, format: .number.precision(.fractionLength(1))) of 3.9 GB. You can close the app, it goes on by itself.").monospacedDigit().fixedSize(horizontal: false, vertical: true)
                 aside
                 Button("Stop the download") { s.stop() }.font(.callout.weight(.semibold)).frame(maxWidth: .infinity, minHeight: 44)
             case .checking: HStack(spacing: 12) { ProgressView(); Text("It's here. Checking that it's whole.") }.frame(minHeight: 54); aside
@@ -105,7 +105,7 @@ struct People: View {
             .foregroundStyle(Color.cream).tint(Color.cream).preferredColorScheme(.dark).background(Color("Night"))
     }
     /// The newest thing this one remembers.
-    private func last(_ who: String) -> String? { home.members[who]?.kept.last(where: \.byLearner)?.english }
+    private func last(_ who: String) -> String? { home.memory.all.last { $0.by == "them" && $0.knows.contains(who) && $0.via != "aama" && $0.via != "buwa" && !$0.en.isEmpty }?.en }
 
     private struct Half: View {
         let place: Place, name: String?, last: String?, go: () -> Void

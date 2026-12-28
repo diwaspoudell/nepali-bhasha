@@ -134,11 +134,18 @@ struct Memories: View {
             VStack(alignment: .leading, spacing: 26) {
                 Text("What they remember").font(.largeTitle.weight(.bold)).accessibilityAddTraits(.isHeader)
                 Text("They keep this between your free talks, on this iPhone. Each of them knows only what you told them, or what the other one passed on.").opacity(0.9).fixedSize(horizontal: false, vertical: true)
-                ForEach(home.members.keys.sorted(), id: \.self) { who in
-                    if let m = home.members[who], !m.kept.isEmpty {
-                        VStack(alignment: .leading, spacing: 12) {
+                ForEach(TalkRules.shared.people.keys.sorted(), id: \.self) { who in
+                    let kept = home.memory.all.filter { $0.knows.contains(who) }
+                    if !kept.isEmpty {
+                        LazyVStack(alignment: .leading, spacing: 12) {
                             Text(name(who)).font(.title2.weight(.bold)).accessibilityAddTraits(.isHeader)
-                            ForEach(Array(m.kept.reversed().enumerated()), id: \.offset) { _, k in VStack(alignment: .leading, spacing: 2) { Text(k.byLearner ? "You said" : "They said").font(.footnote).opacity(0.8); Text(k.english).fixedSize(horizontal: false, vertical: true) }.accessibilityElement(children: .combine) }
+                            ForEach(Array(kept.reversed().enumerated()), id: \.offset) { _, k in
+                                VStack(alignment: .leading, spacing: 2) {
+                                    Text(k.by == "them" ? (k.via.map { $0 == who ? "You said" : "Heard from \(name($0))" } ?? (k.secret ? "You said, just between you two" : "You said")) : "They said").font(.footnote).opacity(0.8)
+                                    if !k.ne.isEmpty { Text(k.ne.mixed(nepali: 19)).fixedSize(horizontal: false, vertical: true) }
+                                    if !k.en.isEmpty { Text(k.en).font(k.ne.isEmpty ? .body : .callout).opacity(k.ne.isEmpty ? 1 : 0.85).fixedSize(horizontal: false, vertical: true) }
+                                }.accessibilityElement(children: .combine)
+                            }
                             Button("Make them forget") { asks = who }.font(.body.weight(.semibold)).frame(minHeight: 44)
                         }
                     }

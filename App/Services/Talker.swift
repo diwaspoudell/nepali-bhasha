@@ -7,7 +7,7 @@ import NepaliCore
 import os
 import UIKit
 
-/// What a free talk needs beside the app: the model that makes up what they say, and the two voices. 3.7 GB, so it only comes when someone asks for it.
+/// What a free talk needs beside the app: the model that makes up what they say, the two voices, and what tells which memory a line is about. 3.9 GB, so it only comes when someone asks for it.
 /// One fixed version of each, and nothing is used that differs from it by a byte.
 @MainActor @Observable final class Supplies {
     struct Part: Sendable { let name: String, bytes: Int64, hash: String, from: URL }
@@ -16,7 +16,8 @@ import UIKit
     nonisolated static let parts: [Part] = [
         Part(name: "gemma-4-E4B-it.litertlm", bytes: 3_486_040_064, hash: "5fe10535721076d52470ace26f54952b1648fbbaf5e56f707e5432a74dc5bd1d", from: URL(string: "https://huggingface.co/litert-community/gemma-4-E4B-it-litert-lm/resolve/b36a48015f01c40eb6f973fc4dd3b7e67d1f734e/gemma-4-E4B-it.litertlm")!),
         Part(name: "mother.onnx", bytes: 76_786_611, hash: "4c917f2346a79d2f8d66eac1ecf5e7ca88777036e5930564d514c1e01f1e833c", from: URL(string: "https://huggingface.co/rhasspy/piper-voices/resolve/6992629d6fdfcf57cbf19cae34e747a532a390f6/ne/ne_NP/google/medium/ne_NP-google-medium.onnx")!),
-        Part(name: "father.safetensors", bytes: 159_142_672, hash: "52755248892a422350bc738874bb5454f669dbaa86fc913fedc58744cbfbc374", from: URL(string: "https://huggingface.co/paudelapil/nepali_tts/resolve/f20d12ae29ea77f59e6b067d706be59031eddb22/model.safetensors")!)]
+        Part(name: "father.safetensors", bytes: 159_142_672, hash: "52755248892a422350bc738874bb5454f669dbaa86fc913fedc58744cbfbc374", from: URL(string: "https://huggingface.co/paudelapil/nepali_tts/resolve/f20d12ae29ea77f59e6b067d706be59031eddb22/model.safetensors")!),
+        Part(name: "meaning.litertlm", bytes: 164_626_432, hash: "2d079ee2f6f066b1f368e8d7c819f55214eaef1d0513b312321901f30ab286fb", from: URL(string: "https://huggingface.co/litert-community/embeddinggemma-2-text-270m-litert-lm/resolve/9be6e8b90982095dc05c2bd162e4b954ee4dbac7/embeddinggemma-2-text-270m.litertlm")!)]
     nonisolated static let total = parts.map(\.bytes).reduce(0, +)
     nonisolated static let folder: URL = {
         var u = URL.applicationSupportDirectory.appending(path: "Talk", directoryHint: .isDirectory); try? FileManager.default.createDirectory(at: u, withIntermediateDirectories: true)
@@ -24,7 +25,9 @@ import UIKit
     }()
     nonisolated static func file(_ name: String) -> URL { folder.appending(path: name) }
     /// A file only gets its name once it was checked.
-    nonisolated static var isHere: Bool { parts.allSatisfy(isWhole) }
+    nonisolated static var isAll: Bool { parts.allSatisfy(isWhole) }
+    /// Enough for a talk. Without the last part the memory goes by the words alone, so nobody has to wait for that one.
+    nonisolated static var isHere: Bool { parts.dropLast().allSatisfy(isWhole) }
 
     private(set) var state: State = Supplies.isHere ? .ready : .missing
     /// Bytes that came in so far, by part.
@@ -34,17 +37,18 @@ import UIKit
     /// They asked for it, and it isn't all here: it goes on whenever the app opens.
     @ObservationIgnored private var isWanted: Bool { get { UserDefaults.standard.bool(forKey: "supplies") } set { UserDefaults.standard.set(newValue, forKey: "supplies") } }
     private init() {
-        // The model is here, and only a voice was changed by an update: that's small, so it comes without asking again.
+        // The model is here, and only something small was changed by an update: that comes without asking again.
         if state != .ready, let model = Self.parts.first, Self.isWhole(model) { isWanted = true }
         try? FileManager.default.removeItem(at: Self.file("father.onnx")) // the father's voice up to build 22
-        if state != .ready, isWanted { state = .coming(0); Task { await goOn() } }
+        if state == .ready, !Self.isAll { isWanted = true }
+        if isWanted { if state != .ready { state = .coming(0) }; Task { await goOn() } }
     }
 
     func fetch() {
         guard state != .ready else { return }
         let has = Self.parts.reduce(Int64(0)) { $0 + (Self.isWhole($1) ? $1.bytes : 0) }
         let free = (try? Self.folder.resourceValues(forKeys: [.volumeAvailableCapacityForImportantUsageKey]))?.volumeAvailableCapacityForImportantUsage ?? .max
-        guard free > Self.total - has + 1_000_000_000 else { state = .stopped("There isn't enough room on this iPhone. It takes 3.7 GB, and a little more while it comes in."); return }
+        guard free > Self.total - has + 1_000_000_000 else { state = .stopped("There isn't enough room on this iPhone. It takes 3.9 GB, and a little more while it comes in."); return }
         isWanted = true; state = .coming(0); Task { await goOn() }
     }
     func stop() { isWanted = false; state = .missing; Task { await courier.stop() } }
@@ -57,12 +61,12 @@ import UIKit
             while let p = Self.parts.first(where: Self.isIn) {
                 if p.bytes > 1_000_000_000 { state = .checking }
                 let got = Self.file(p.name + ".part")
-                guard (try? await Self.isRight(got, p)) == true else { try? FileManager.default.removeItem(at: got); isWanted = false; state = .stopped("What came in isn't the file we expect, so it was thrown away."); return }
+                guard (try? await Self.isRight(got, p)) == true else { try? FileManager.default.removeItem(at: got); isWanted = false; if !Self.isHere { state = .stopped("What came in isn't the file we expect, so it was thrown away.") }; return }
                 try? FileManager.default.removeItem(at: Self.file(p.name)); try? FileManager.default.moveItem(at: got, to: Self.file(p.name))
             }
-            if Self.isHere { isWanted = false; state = .ready; return }
+            if Self.isHere, state != .ready { state = .ready }; if Self.isAll { isWanted = false; return }
             await courier.bring(Self.parts.filter { !Self.isWhole($0) && !Self.isIn($0) })
-            if !Self.parts.contains(where: Self.isIn) { if isWanted { show() }; return } // one may have come in meanwhile
+            if !Self.parts.contains(where: Self.isIn) { if isWanted, !Self.isHere { show() }; return } // one may have come in meanwhile
         }
     }
     /// It came in, and nobody has looked at it yet.
@@ -71,7 +75,7 @@ import UIKit
     @ObservationIgnored private var tries = 0
     fileprivate func came(_ n: Int64, of name: String) { if n > bytes[name] ?? 0 { tries = 0 }; bytes[name] = n; if case .coming = state { show() } }
     fileprivate func broke(_ e: any Error) { guard isWanted else { return }; Openings.note("the download broke off: \(e)"); tries += 1; if tries > 2 { courier.isOwn = true }
-        guard tries < 12 else { tries = 0; state = .stopped("It stopped on the way. What's here already is kept."); return }
+        guard tries < 12 else { tries = 0; if !Self.isHere { state = .stopped("It stopped on the way. What's here already is kept.") }; return }
         Task { try? await Task.sleep(for: .seconds(2 << min(tries, 5))); await goOn() } // a line that breaks off for a moment is nothing to tell anybody
     }
     nonisolated static func isWhole(_ p: Part) -> Bool { ((try? FileManager.default.attributesOfItem(atPath: file(p.name).path)[.size]) as? NSNumber)?.int64Value == p.bytes }
@@ -163,7 +167,7 @@ actor Talker: Mind {
         }
         throw why
     }
-    /// iOS closes an app that holds this much in the background. A short look at something else keeps it, a longer one doesn't.
+    /// iOS closes an app that holds this much in the background. A look at something else for half a minute keeps it, a longer one doesn't.
     private func look() {
         guard watch == nil else { return }
         watch = Task {
@@ -178,7 +182,9 @@ actor Talker: Mind {
         for c in running { try? c.cancel() } // the graphics chip isn't for apps in the background
         grace?.cancel(); grace = Task {
             let id = await UIApplication.shared.beginBackgroundTask(withName: "talk"); defer { Task { await UIApplication.shared.endBackgroundTask(id) } }
-            try? await Task.sleep(for: .seconds(15)); if !Task.isCancelled { await rest("in the background") }
+            // As long as iOS lets the app work on, about half a minute: then it has to be gone, or iOS closes the whole app.
+            for _ in 0..<120 where !Task.isCancelled { if await UIApplication.shared.backgroundTimeRemaining < 9 { break }; try? await Task.sleep(for: .milliseconds(500)) }
+            if !Task.isCancelled { await rest("in the background") }
         }
     }
     private func back() { grace?.cancel(); grace = nil }
@@ -195,7 +201,7 @@ actor Talker: Mind {
         _ = try? await opening?.value; guard engine != nil else { return }
         let had = Self.left; for c in running { try? c.cancel() }
         while uses > 0 { try? await Task.sleep(for: .milliseconds(20)) }
-        end(); weak var old = engine; engine = nil; var n = 0
+        end(); await Sayer.shared.rest(); await Meaning.shared.rest(); weak var old = engine; engine = nil; var n = 0
         while old != nil, n < 200 { n += 1; try? await Task.sleep(for: .milliseconds(25)) }
         await settle(); Openings.note("let go, \(why): \(had) MB left before, \(Self.left) after\(old == nil ? "" : ", and something still held it")")
     }
@@ -241,6 +247,10 @@ actor Talker: Mind {
         }
     }
 
+    /// The small models read and write on the processor, so that Gemma has the graphics chip for itself.
+    nonisolated func nepali(_ english: String) async throws -> String { try await Sayer.shared.say(english) }
+    nonisolated func sense(_ text: String) async -> [Float]? { await Meaning.shared.of(text) }
+
     func write(_ r: Request, seed: Int) async throws -> String {
         try await using { e in
             let c = try await open(e, r, Array(r.messages.dropLast()), seed: seed); defer { c.close() }
@@ -248,9 +258,23 @@ actor Talker: Mind {
         }
     }
 }
+/// Google's EmbeddingGemma 2, 270 million numbers: says in numbers what a line is about. For finding what a line brings up in the family's memory.
+actor Meaning {
+    static let shared = Meaning()
+    private var engine: EmbeddingEngine?, isBroken = false
+    func wake() async {
+        guard engine == nil, !isBroken, let p = Supplies.parts.first(where: { $0.name == "meaning.litertlm" }), Supplies.isWhole(p) else { return }
+        let at = ContinuousClock.now, cache = Supplies.folder.appending(path: "cache", directoryHint: .isDirectory); try? FileManager.default.createDirectory(at: cache, withIntermediateDirectories: true)
+        do { let e = EmbeddingEngine(config: try EmbeddingEngineConfig(modelPath: Supplies.file(p.name).path, backend: .cpu(threadCount: 2), maxInputLength: 256, cacheDir: cache.path)); try await e.initialize(); engine = e; Openings.note("the meaning opened in \(Int((ContinuousClock.now - at) / .milliseconds(1))) ms") }
+        catch { isBroken = true; Openings.note("the meaning didn't open: \(error)") }
+    }
+    func of(_ text: String) async -> [Float]? { await wake(); return try? await engine?.computeEmbedding(contents: [.text(text)]).embedding }
+    /// It's small and quick to open, but in the background every bit counts.
+    func rest() { engine = nil }
+}
 #else
 /// Google's runtime doesn't run on the simulator of an Intel Mac, so a build for that one goes without it.
-actor Talker: Mind { static let shared = Talker(); enum Trouble: Error { case noModel }; func wake() async throws { throw Trouble.noModel }; func rest(_ why: String = "") {}; func end() {}; func isLoaded() -> Bool { false }; func write(_: Request, seed: Int) async throws -> String { throw Trouble.noModel }; func load(_: Request) async throws { throw Trouble.noModel }; nonisolated func say(_: String, most: Int, again: Bool) -> AsyncThrowingStream<String, any Error> { .init { $0.finish(throwing: Trouble.noModel) } } }
+actor Talker: Mind { static let shared = Talker(); enum Trouble: Error { case noModel }; func wake() async throws { throw Trouble.noModel }; func rest(_ why: String = "") {}; func end() {}; func isLoaded() -> Bool { false }; func write(_: Request, seed: Int) async throws -> String { throw Trouble.noModel }; func load(_: Request) async throws { throw Trouble.noModel }; func nepali(_: String) async throws -> String { throw Trouble.noModel }; nonisolated func say(_: String, most: Int, again: Bool) -> AsyncThrowingStream<String, any Error> { .init { $0.finish(throwing: Trouble.noModel) } } }
 #endif
 
 extension Talker {
@@ -262,4 +286,18 @@ extension Talker {
 enum Openings {
     static var all: [String] { UserDefaults.standard.stringArray(forKey: "openings") ?? [] }
     static func note(_ s: String) { print(s); UserDefaults.standard.set(Array((all + ["\(Date.now.formatted(.iso8601)) \(s)"]).suffix(60)), forKey: "openings") }
+}
+
+/// Our own small model on this iPhone: an English line in, the same in Nepali out, the way people talk at home. It's part of the app, 165 MB. tools/small taught it.
+actor Sayer {
+    static let shared = Sayer()
+    private var model: Pair?
+    private var before: [String: String] = [:]
+    func wake() throws { if model == nil { let at = ContinuousClock.now; model = try Pair(listen: Self.file("listen"), say: Self.file("say"), threads: 2); Openings.note("the small model opened in \(Int((ContinuousClock.now - at) / .milliseconds(1))) ms") } }
+    private static func file(_ n: String) throws -> String { guard let u = Bundle.main.url(forResource: n, withExtension: "onnx") else { throw Runtime.Trouble(text: "\(n) isn't in the app") }; return u.path }
+    func say(_ english: String) throws -> String {
+        if let b = before[english] { return b }; try wake(); let s = Saying.shared; guard let model else { return "" }
+        try model.hear(s.numbers(english)); let out = try s.best { last, from in try model.next(last, from) }; model.end(); if before.count > 200 { before = [:] }; before[english] = out; return out
+    }
+    func rest() { model = nil }
 }
