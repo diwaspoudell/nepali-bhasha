@@ -1,8 +1,8 @@
-"""Teaches the small translator how things are said at home: python3 tools/small/tune.py 3 (rounds). Learns from design/talk/phrases.txt and bank.txt, keeps 40 lines back to measure with, and saves home.pt beside the models."""
+"""Teaches the small translator how things are said at home: python3 tools/small/tune.py 3 (rounds) [real lines from usual.py]. Learns from design/talk/phrases.txt and bank.txt, keeps 40 lines back to measure with, and saves home.pt beside the models."""
 import sys,re,random,time,torch; import pathlib; sys.path.insert(0,str(pathlib.Path(__file__).parent)); import mt, torch.nn.functional as F
 torch.set_num_threads(3); random.seed(1); R=str(pathlib.Path(__file__).resolve().parents[2]/"design/talk")+"/"
 P=[tuple(x.strip() for x in l.split("|")) for f in ("phrases.txt","bank.txt") for l in open(R+f,encoding="utf-8") if l.strip() and l[0]!="#"]
-P=[p for p in P if len(p)==2]; random.shuffle(P); held,P=P[:40],P[40:]; print(len(P),"pairs",len(held),"held back")
+P=[p for p in P if len(p)==2]; random.shuffle(P); held,P=P[:40],P[40:]; P += [(r["en"], r["ne"]) for r in map(__import__("json").loads, open(sys.argv[2], encoding="utf-8"))] if len(sys.argv) > 2 else []; print(len(P),"pairs",len(held),"held back")
 m=mt.ne(); pre=lambda s:re.sub(r"([।?!,])",r" \1",s)
 def batch(b):
     s=[m.ids(a) for a,_ in b]; t=[m.out(pre(n)) for _,n in b]; S=max(map(len,s)); T=max(map(len,t))
