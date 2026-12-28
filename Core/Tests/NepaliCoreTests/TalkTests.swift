@@ -122,6 +122,12 @@ struct TalkTests {
         let t = talk(Told([])); t.open(rules.places[0].opens[0])
         await #expect(throws: (any Error).self) { try await t.answer("के गर्दै हुनुहुन्छ?") }; #expect(t.turns.count == 1); #expect(t.records.isEmpty)
     }
+    /// They went on after a pause: the answer to the first half never happened, and the model forgets it too.
+    @MainActor @Test func anAnswerThatNobodyHeardIsTakenBack() async throws {
+        let m = Told([said("Come in.", "भित्र आऊ।"), said("A bike?", "बाइक?", means: "I want a bike"), said("Which colour?", "कुन रङ?", means: "I want a red bike")]), t = talk(m)
+        _ = try await t.answer("म आएँ"); let was = t.home; _ = try await t.answer("मलाई बाइक"); t.takeBack(); #expect(t.home == was); #expect(t.turns.count == 2 && t.records.count == 1); t.takeBack(); #expect(t.turns.count == 2)
+        _ = try await t.answer("मलाई बाइक चाहियो रातो"); #expect(await m.asked.last!.hasPrefix("again: मलाई बाइक चाहियो")); #expect(t.home.memory.all.filter { $0.by == "them" }.map(\.ne) == ["म आएँ", "मलाई बाइक चाहियो रातो"])
+    }
     @MainActor @Test func signsLandOnTheReplyBefore() async throws {
         let t = talk(Told([said("Come in.", "भित्र आऊ।"), said("Come here.", "यता आऊ।")]))
         _ = try await t.answer("म आएँ"); _ = try await t.answer("बुझिनँ"); #expect(t.records[0].signs == [.didntUnderstand]); t.mark(.thatsOff); #expect(t.records[1].signs == [.thatsOff]); t.waited(sound: 1400, pause: 600); #expect(t.records[1].sound == 1400)

@@ -148,10 +148,15 @@ public struct Record: Codable, Sendable, Equatable {
 
     /// What they say back. Written once, and `first` gets the first sentence as soon as it's there and nothing is wrong with it. Only a heavy fault has it written again.
     public func answer(_ heard: String, first: (Line) -> Void = { _ in }) async throws -> Reply {
+        past = (turns, home.memory, records, known)
         do { if await !mind.isLoaded() { try await load() }; return try await once(heard, first: first) }
         catch let e where e is CancellationError || e is Trouble { throw e }
         catch { try Task.checkCancellation(); try await load(); return try await once(heard, first: first) } // the model broke off or was let go: read it all again, once
     }
+    /// How it all was before the last line.
+    private var past: (turns: [TalkTurn], memory: FamilyMemory, records: [Record], known: [Recall.Entry]?)?
+    /// The learner hadn't finished: what was answered already, before anybody heard it, never happened, neither here nor in the memory nor for the model.
+    public func takeBack() { guard let p = past, turns.count > p.turns.count else { return }; turns = p.turns; home.memory = p.memory; records = p.records; known = p.known; past = nil; isLoose = true }
     private func once(_ heard: String, first: (Line) -> Void) async throws -> Reply {
         let clock = ContinuousClock(), start = clock.now, before = turns, who = place.person, says = rules.people[who]!.says; var asked = TalkTurn(learner: heard)
         aim = rules.hint(before + [asked]); asked.note = rules.note(before + [asked], aim: aim, recall: await recalled(heard)); turns.append(asked)

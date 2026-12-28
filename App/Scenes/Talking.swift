@@ -67,14 +67,14 @@ import SwiftUI
     /// They paused for a moment: think of an answer already.
     private func think(_ t: String) {
         guard guess?.to != t else { return }; let old = guess, a = Answer(t); guess = a
-        a.work = Task { old?.work?.cancel(); _ = try? await old?.work?.value; try Task.checkCancellation(); if let settling { do { try await settling.value } catch { await (mind as? Talker)?.rest("to read the talk again") } }; return try await talk.answer(t) { l in a.first = l; if isSure, guess === a { begin(l) } } }
+        a.work = Task { old?.work?.cancel(); if (try? await old?.work?.value) != nil { talk.takeBack() }; try Task.checkCancellation(); if let settling { do { try await settling.value } catch { await (mind as? Talker)?.rest("to read the talk again") } }; return try await talk.answer(t) { l in a.first = l; if isSure, guess === a { begin(l) } } }
     }
     /// The first sentence is spoken while the rest is still being written.
     private func begin(_ l: Line) { guard saying == nil else { return }; saying = Task { try await say(l) } }
 
     private func turn() async throws {
         isSure = false; guess = nil; saying = nil; sounded = nil
-        guard let said = try await listen(), !said.isEmpty else { guess?.work?.cancel(); _ = try? await guess?.work?.value; return }
+        guard let said = try await listen(), !said.isEmpty else { guess?.work?.cancel(); if (try? await guess?.work?.value) != nil { talk.takeBack() }; return }
         heard = said; state = .thinking; isOff = false; Player.shared.resume(); heardAt = .now; think(said); isSure = true
         guard let a = guess, let work = a.work else { return }; if let l = a.first { begin(l) }
         do {
