@@ -28,7 +28,7 @@ public final class TalkRules: @unchecked Sendable { // nothing here changes once
     /// What the reading aloud goes by: tools/talk/sounds.py says what each list is for.
     struct Sounding: Decodable { var keep, not, both, after, maybe, give, endings: [String] }
     /// Whom a verb form speaks of.
-    struct Tags: OptionSet { let rawValue: Int; static let i = Tags(rawValue: 1), we = Tags(rawValue: 2), low = Tags(rawValue: 4), timi = Tags(rawValue: 8), tapai = Tags(rawValue: 16), they = Tags(rawValue: 128), order = Tags(rawValue: 256), nobody = Tags(rawValue: 512) }
+    struct Tags: OptionSet { let rawValue: Int; static let i = Tags(rawValue: 1), we = Tags(rawValue: 2), low = Tags(rawValue: 4), timi = Tags(rawValue: 8), tapai = Tags(rawValue: 16), plainly = Tags(rawValue: 32), they = Tags(rawValue: 128), order = Tags(rawValue: 256), nobody = Tags(rawValue: 512) }
 
     public static let shared: TalkRules = {
         let text = { (n: String) in try String(contentsOf: Bundle.module.url(forResource: n, withExtension: "txt")!, encoding: .utf8) }
@@ -267,6 +267,7 @@ public final class TalkRules: @unchecked Sendable { // nothing here changes once
             let raw = Self.nepali(String(s)); if says == "2m", raw.last == "न", raw[raw.count - 2].hasSuffix(scalars: "नु") { add(1, "not an order: " + raw[raw.count - 2]) } // जाऊ न, जानुस् न or जानु है, never जानु न
             if let i = q.dropFirst().dropLast().firstIndex(of: "जुन"), !["पनि", "दिन", "सुकै"].map(Self.plain).contains(q[i + 1]) { add(3, "put together like English: जुन") }
             if q.count > 2, [Self.plain("हो"), Self.plain("होइन")].contains(q.last!), q.prefix(2).contains(where: Set(["उसले", "उनले", "यसले", "त्यसले", "तिमीले", "उहाँले"].map(Self.plain)).contains), !q.dropLast().contains(where: { tags($0).contains(.nobody) }) { add(3, "ले with हो") }
+            if ["बुवा", "बुवाले", "आमा", "आमाले"].map(Self.plain).contains(q[0]), !s.contains(","), !q.contains(where: { $0.hasSuffix(scalars: Self.plain("ेको")) || $0.hasSuffix(scalars: Self.plain("एको")) }), let v = verb(["न", "नि", "त"]), tags(v) == .plainly, !happens.contains(v) { add(2, "no respect for them: " + v) } // बुवा क्रिकेट हेर्यो: about him it's हेर्नुभयो
             if q.contains(where: [Self.plain("तिमी"), Self.plain("तपाईं")].contains), let x = zip(raw, q).first(where: { $1 == Self.plain("राम्री") || $1.unicodeScalars.count > 3 && $1.hasSuffix(scalars: Self.plain("ेकी")) })?.0 { add(3, "takes them for a woman: " + x) }
             if raw.last == "माया", raw.count > 1, s.split(separator: ",").count > 1, s.split(separator: ",").last!.trimmingCharacters(in: .whitespaces) == "माया" { add(3, "a pet name: माया") }
             let whole = q.joined(separator: " ")

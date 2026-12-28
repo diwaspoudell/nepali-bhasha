@@ -57,6 +57,9 @@ ELSE = ("हुँदा", "भएको", "बेला")
 SMALL = {plain(w) for w in "म त नि है न अनि तिमी तिम्रो मेरो छ हो के पनि यो त्यो अलि भयो गर ल मलाई तिमीलाई हुन्छ".split()}
 
 
+ELDERS = {plain(w) for w in "बुवा बुवाले आमा आमाले".split()}
+
+
 def known(w, lex):
     w = plain(w)
     if w in lex or tags(w): return True
@@ -118,6 +121,7 @@ def check(reply, talk, says, lex, en=""):
         if says == "2m" and re.search(r"नु न\s*$", s.strip()): out.append((1, "not an order: " + s.strip().split()[-2]))      # जाऊ न, जानुस् न or जानु है, never जानु न
         if "जुन" in q[1:-1] and q[q.index("जुन") + 1] not in (plain("पनि"), plain("दिन"), plain("सुकै")): out.append((3, "put together like English: जुन"))     # त्यो साग हो जुन म काट्दै थिएँ
         if len(q) > 2 and q[-1] in (plain("हो"), plain("होइन")) and any(x in {plain(y) for y in ("उसले", "उनले", "यसले", "त्यसले", "तिमीले", "उहाँले")} for x in q[:2]) and not any("x" in tags(x) for x in q[:-1]): out.append((3, "ले with हो"))       # उसले राम्रो मान्छे हो
+        if len(q) > 1 and q[0] in ELDERS and "," not in s and not any(x.endswith((plain("ेको"), plain("एको"))) for x in q) and (v := next((x for x in reversed(q) if tags(x) and x not in ("न", "नि", "त")), None)) and tags(v) == {"3l"} and v not in HAPPENS: out.append((2, "no respect for them: " + v))       # बुवा क्रिकेट हेर्यो: about him it's हेर्नुभयो
         if any(x in (plain("तिमी"), plain("तपाईं")) for x in q) and (x := next((w for w, x in zip(WORD.findall(s), q) if x == plain("राम्री") or len(x) > 3 and x.endswith(plain("ेकी"))), "")): out.append((3, "takes them for a woman: " + x))
         if re.search(r",\s*माया\s*$", s): out.append((3, "a pet name: माया"))
         if len(q) > 1 and LATER.search(" ".join(q)):                                                # भोलि बनाऊ is an order; at home it's बनाउनु है
