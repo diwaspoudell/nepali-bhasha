@@ -160,7 +160,7 @@ actor Talker: Mind {
                 let had = Self.left, at = ContinuousClock.now, took = { Int((ContinuousClock.now - at) / .milliseconds(1)) }
                 do {
                     let e = Engine(engineConfig: ahead ? try EngineConfig(modelPath: file, backend: on, maxNumTokens: 4096, cacheDir: cache.path, speculativeDecodingConfig: SpeculativeDecodingConfig(mode: .adaptive)) : try EngineConfig(modelPath: file, backend: on, maxNumTokens: 4096, cacheDir: cache.path))
-                    try await e.initialize(); engine = e; UserDefaults.standard.set(name, forKey: "talker"); Openings.note("opened on the \(name) in \(took()) ms, \(had) MB left before, \(Self.left) after"); look(); return
+                    try await e.initialize(); engine = e; UserDefaults.standard.set(name, forKey: "talker"); Openings.note("opened on the \(name) in \(took()) ms, \(had) MB left before, \(Self.left) after, \(heldMegabytes()) MB held"); look(); return
                 } catch { why = error; Openings.note("didn't open on the \(name) after \(took()) ms, \(had) MB left before, \(Self.left) after: \(error)") }
                 await settle()
             }
@@ -265,7 +265,7 @@ actor Senses {
     func wake() async {
         guard engine == nil, !isBroken, let p = Supplies.parts.first(where: { $0.name == "meaning.litertlm" }), Supplies.isWhole(p) else { return }
         let at = ContinuousClock.now, cache = Supplies.folder.appending(path: "cache", directoryHint: .isDirectory); try? FileManager.default.createDirectory(at: cache, withIntermediateDirectories: true)
-        do { let e = EmbeddingEngine(config: try EmbeddingEngineConfig(modelPath: Supplies.file(p.name).path, backend: .cpu(threadCount: 2), cacheDir: cache.path, maxInputLength: 256)); try await e.initialize(); engine = e; Openings.note("the meaning opened in \(Int((ContinuousClock.now - at) / .milliseconds(1))) ms") }
+        do { let e = EmbeddingEngine(config: try EmbeddingEngineConfig(modelPath: Supplies.file(p.name).path, backend: .cpu(threadCount: 2), cacheDir: cache.path, maxInputLength: 256)); try await e.initialize(); engine = e; Openings.note("the meaning opened in \(Int((ContinuousClock.now - at) / .milliseconds(1))) ms, \(heldMegabytes()) MB held") }
         catch { isBroken = true; Openings.note("the meaning didn't open: \(error)") }
     }
     func of(_ text: String) async -> [Float]? { await wake(); return try? await engine?.computeEmbedding(contents: [.text(text)]).embedding }
@@ -280,7 +280,7 @@ actor Senses { static let shared = Senses(); func wake() async {}; func of(_: St
 
 extension Talker {
     /// How much room is left for the app beside the model, for whoever tries it.
-    nonisolated static var room: String { "Memory left: \(os_proc_available_memory() / 1_048_576) MB. " + (UserDefaults.standard.string(forKey: "talker").map { "Runs on the \($0)." } ?? "") }
+    nonisolated static var room: String { "Memory left: \(os_proc_available_memory() / 1_048_576) MB, held: \(heldMegabytes()) MB. " + (UserDefaults.standard.string(forKey: "talker").map { "Runs on the \($0)." } ?? "") }
 }
 
 /// What happened each time the model was opened or let go, the newest sixty lines. It stays on this iPhone and goes along when the learner sends their talks.
@@ -294,7 +294,7 @@ actor Sayer {
     static let shared = Sayer()
     private var model: Pair?
     private var before: [String: String] = [:]
-    func wake() throws { if model == nil { let at = ContinuousClock.now; model = try Pair(listen: Self.file("listen"), say: Self.file("say"), threads: 2); Openings.note("the small model opened in \(Int((ContinuousClock.now - at) / .milliseconds(1))) ms") } }
+    func wake() throws { if model == nil { let at = ContinuousClock.now; model = try Pair(listen: Self.file("listen"), say: Self.file("say"), threads: 2); Openings.note("the small model opened in \(Int((ContinuousClock.now - at) / .milliseconds(1))) ms, \(heldMegabytes()) MB held") } }
     private static func file(_ n: String) throws -> String { guard let u = Bundle.main.url(forResource: n, withExtension: "onnx") else { throw Runtime.Trouble(text: "\(n) isn't in the app") }; return u.path }
     func say(_ english: String) throws -> String {
         if let b = before[english] { return b }; try wake(); let s = Saying.shared; guard let model else { return "" }
