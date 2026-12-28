@@ -125,6 +125,10 @@ struct TalkTests {
     }
     /// Said in a few ways, the one without a fault is taken: she doesn't call her own child तपाईं.
     @MainActor @Test func theWayWithoutAFaultIsSaid() async throws { #expect(try await talk(Told([said("Sit down.", "बस्नुहोस्।/बस न।")])).answer("म आएँ").line.ne == "बस न।") }
+    /// Asked to close the window, they don't tell the learner to close it.
+    @Test func whatALineAsksOfThem() {
+        #expect(["झ्याल बन्द गरिदिनुस् न।", "ढोका लगाउनुहोस्", "चिया बनाइदिऊँ?", "पानी खानुहुन्छ?", "के गरूँ?", "के खानुहुन्छ?", "अलि बिस्तारै भन्नुस् न", "म आउँछु।"].map { l in rules.file.acts.firstIndex { $0[1] == rules.act(l) } } == [0, 0, 1, 2, nil, nil, nil, nil])
+    }
     /// Of their husband or wife they speak with respect.
     @Test func eldersAreSpokenOfWithRespect() {
         #expect(["बुवा क्रिकेट हेर्यो।", "बुवा क्रिकेट हेर्नुभयो।", "बुवाको चस्मा हरायो।", "आमाले बनाएको अचार बिग्रियो।", "आमा, यो बिग्रियो।"].map { rules.faults($0, after: []).contains { $0.what.hasPrefix("no respect") } } == [true, false, false, false, false])

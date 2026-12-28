@@ -96,7 +96,7 @@ def recall(memory, l, who, id="", day=()):
     if two.LOST.search(l): return []
     if day and ASKS.search(l) and own(l, who) and TODAY.search(l): return ["today: " + x for x in day]
     got = look(memory, l, who, id)
-    return [told(x, who) for x in got] or ([NOTHING] if ASKS.search(l) and not THINKS.search(l) and not own(l, who) else [])
+    return [told(x, who) for x in got] or ([NOTHING] if ASKS.search(l) and not THINKS.search(l) and not own(l, who) and not one.act(l) else [])
 
 
 def talk(who, said, memory, when, lex, id="", day="", port=0, rag=True, front=(), show=print):
