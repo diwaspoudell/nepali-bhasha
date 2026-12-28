@@ -40,3 +40,13 @@ Since the first one: the model writes down first what the learner meant and then
 
 **So it's quicker and knows what was said, but it doesn't sound more like home, and it misses the point more often.** What the marks name most: lectures (गर्नुपर्छ), "he" for the father without respect, bookish words (गोप्य, रहस्य, प्रयास). After that count "you should" becomes "do it" in code, people are named, and a secret is "I'll tell nobody". Those changes were looked at on the same lines, so they need a third count on new ones.
 What would help most is in the small model: more real lines (job 025), and a better first half, the thought.
+
+## The third blind count (029)
+
+After it: asked to close the window they close it instead of giving the order back, a yes-or-no question gets yes or no first, "nobody told you" only stands beside what somebody could have told them, what they did today is always at hand, "what did I say?" looks through what the learner said, and every sentence is said three ways and the one without a fault is taken. Thirty single lines that the way had not been set on, most of them small ones ("हुन्छ नि।", "माथि को छ?"), marked by Amuse as strictly as before:
+
+| | Replies | Fit | Sound like home | Both |
+| --- | --- | --- | --- | --- |
+| The way in the next build | 30 | 19 | 10 | 9 |
+
+They're other lines than before, so 8 and 10 can't be held against each other as a gain. The mark of 27 is far off. What misses the point most: a question about something small in the house, where the model takes hold of a memory instead of answering.
