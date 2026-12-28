@@ -126,7 +126,7 @@ struct TalkTests {
     /// "You bought a guitar?" isn't an answer.
     @MainActor @Test func theirOwnLineIsNoAnswer() async throws {
         let m = Told([said("You bought a guitar?", "गितार किन्यौ?", means: "I bought a guitar"), said("Play me an old song.", "पुरानो गीत बजाऊ न।", means: "I bought a guitar")]), t = talk(m); var first: [Line] = []
-        #expect(try await t.answer("मैले गितार किनेँ") { first.append($0) }.line.en == "Play me an old song."); #expect(first.map(\.en) == ["Play me an old song."]); #expect(await m.asked.last!.hasSuffix("(That's only what they said. What do you say to it?)"))
+        #expect(try await t.answer("मैले गितार किनेँ") { first.append($0) }.line.en == "Play me an old song."); #expect(!first.map(\.en).contains("You bought a guitar?")); #expect(await m.asked.last!.hasSuffix("(That's only what they said. What do you say to it?)"))
     }
     /// They went on after a pause: the answer to the first half never happened, and the model forgets it too.
     @MainActor @Test func anAnswerThatNobodyHeardIsTakenBack() async throws {

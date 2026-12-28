@@ -73,7 +73,7 @@ def note(talk, mind=None, recall=()):
     """What only this turn needs. It goes with the learner's line, after everything that stays."""
     l = talk[-1]["content"]; w = two.words_in(l) + two.words_for(l); out = []; last = next((m["en"] for m in reversed(talk) if m.get("en")), "")
     if last and two.LOST.search(l): out.append(f'They didn\'t understand your last line, "{last}". Say it again, shorter and easier, nothing new.')
-    if l == two.ENTER: out.append("You speak first: one thing of your day, or what they told you last time. At most seven words. Not \"come in\", not \"sit\".")
+    if l == two.ENTER: out.append("They said nothing yet, so your first line is only: nothing yet. Your second line opens the talk: tell one thing of your day, or ask about what they told you last time. At most seven words, and they weren't there, so say what it's about. Not \"come in\", not \"sit\".")
     if w: out.append("; ".join(f"{a} = {b}" for a, b in w))
     b = bank.near(l) if BANK and l != two.ENTER and not two.LOST.search(l) else []
     if b: out.append(NEAR + " / ".join(f"{x} = {y}" for x, y in b))
