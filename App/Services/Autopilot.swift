@@ -30,7 +30,7 @@ import SwiftUI
         func write(_ r: Request, seed: Int) async throws -> String { r.most == 90 ? "You watered the plants." : "" }
         func load(_ r: Request) async throws {}
         private func next() -> String { n += 1; let a = all[n % 3]; return "\(a.0)\n\(a.1)" }
-        func nepali(_ english: String) async throws -> String { for a in all { if let i = Self.parts(a.1).firstIndex(of: english) { return Self.parts(a.2)[i] } }; return "ल हुन्छ।" }
+        func nepali(_ english: String) async throws -> [String] { for a in all { if let i = Self.parts(a.1).firstIndex(of: english) { return [Self.parts(a.2)[i]] } }; return ["ल हुन्छ।"] }
         private static func parts(_ s: String) -> [String] { var out = [""]; for c in s { if c == " ", let l = out.last?.last, ".?!।".contains(l) { out.append("") } else { out[out.count - 1].append(c) } }; return out }
         nonisolated func say(_ text: String, most: Int, again: Bool) -> AsyncThrowingStream<String, any Error> {
             AsyncThrowingStream { c in Task { let t = await self.next(); for i in stride(from: 20, to: t.count, by: 20) { c.yield(String(t.prefix(i))); try? await Task.sleep(for: .milliseconds(40)) }; c.yield(t); c.finish() } }
@@ -54,7 +54,7 @@ import SwiftUI
             note("voice of the \(role): \(v.map { String(format: "%.1f s of sound", Double($0.sound.count) / $0.rate) } ?? "NOTHING SAID, \(why)") in \(String(format: "%.1f", Date.now.timeIntervalSince(b))) s")
         }
         for e in ["You forgot your umbrella?", "Is the baby healthy?", "A watch?", "I will not tell anyone.", "Drink some hot tea then.", "Just a quiet evening is fine.", "You made mustard pickle, didn't you?", "Next month we move to a new room."] {
-            let b = Date.now, t: String; do { t = try await Sayer.shared.say(e) } catch { t = "NOTHING SAID, \(error)" }; note("\(e) | \(t) | \(Int(Date.now.timeIntervalSince(b) * 1000)) ms")
+            let b = Date.now, t: String; do { t = try await Sayer.shared.say(e).joined(separator: " / ") } catch { t = "NOTHING SAID, \(error)" }; note("\(e) | \(t) | \(Int(Date.now.timeIntervalSince(b) * 1000)) ms")
         }
         do { let b = Date.now, a = await Senses.shared.of(Recall.shared.asking("नयाँ जुत्ता")), c = await Senses.shared.of(Recall.shared.asking("नयाँ जुत्ता")); note(a == nil || a != c ? "the meaning: NOTHING SAID" : "the meaning: \(a!.count) numbers, twice in \(Int(Date.now.timeIntervalSince(b) * 1000)) ms") }
         if env["PART"] != "openings", env["PART"] != "voices" { for lines in [["आमा, म आइपुगेँ। आज अफिसमा धेरै बिजी थिएँ", "भोलि म एउटा गितार किन्न जाँदै छु", "तपाईंले आज के गर्नुभयो?", "बुझिनँ", "How do I say \"expensive\"?", "ल म सुत्न गएँ"], ["हिजो मैले के किन्ने भनेको थिएँ, सम्झना छ?", "हो, अलि महँगो पर्‍यो"]] {

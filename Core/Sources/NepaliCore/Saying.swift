@@ -22,8 +22,8 @@ public final class Saying: @unchecked Sendable { // nothing here changes once it
     }
     func text(_ i: [Int]) -> String { i.filter { $0 > 3 }.map { ne[$0] }.joined().replacing("\u{2581}", with: " ").trimmingCharacters(in: .whitespaces).replacing(#/\s+([।?!,])/#) { String($0.output.1) } }
 
-    /// The search: the four best beginnings go on side by side. `next` gets the last piece of each, and which of the former ones each goes on from, and gives how likely every next piece is, one row after the other.
-    public func best(beams: Int = 4, most: Int = 35, next: (_ last: [Int64], _ from: [Int64]) throws -> [Float]) rethrows -> String {
+    /// The search: the four best beginnings go on side by side, and the best few whole lines come back. `next` gets the last piece of each, and which of the former ones each goes on from, and gives how likely every next piece is, one row after the other.
+    public func best(beams: Int = 4, most: Int = 35, ways: Int = 3, next: (_ last: [Int64], _ from: [Int64]) throws -> [Float]) rethrows -> [String] {
         var live: [(score: Float, seq: [Int])] = [(0, [2])], from: [Int64] = [0], done: [(score: Float, seq: [Int])] = []
         for _ in 0..<most {
             let p = try next(live.map { Int64($0.seq.last!) }, from), n = p.count / live.count; var top: [(Float, Int)] = [] // the best few of all, best first
@@ -36,7 +36,8 @@ public final class Saying: @unchecked Sendable { // nothing here changes once it
             if new.isEmpty { break }; live = new
             if done.count >= beams, done.map(\.score).max()! > live[0].score / Float(live[0].seq.count) { break }
         }
-        return text(done.max { $0.score < $1.score }?.seq ?? live[0].seq)
+        if done.isEmpty { return [text(live[0].seq)] }
+        return done.enumerated().sorted { ($1.element.score, $0.offset) < ($0.element.score, $1.offset) }.prefix(ways).map { text($0.element.seq) }
     }
     /// बिस्तारै बिस्तारै is fine, three times is stuck.
     private static func isStuck(_ s: [Int], _ n: Int) -> Bool { let c = s.count; return c > 3 * n && s[(c - n)...] == s[(c - 2 * n)..<(c - n)] && s[(c - 2 * n)..<(c - n)] == s[(c - 3 * n)..<(c - 2 * n)] }

@@ -72,7 +72,7 @@ struct TalkTests {
         }
         func write(_ r: Request, seed: Int) async throws -> String { asked.append(r.messages.last!.text); return lines.isEmpty ? "" : lines.removeFirst() }
         func load(_ r: Request) async throws { loaded.append(r) }
-        func nepali(_ english: String) async throws -> String { nepali[english] ?? "छ।" }
+        func nepali(_ english: String) async throws -> [String] { (nepali[english] ?? "छ।").components(separatedBy: "/") }
         /// Lines are alike when they share letters. That's enough to see that the numbers are asked for and kept.
         func sense(_ t: String) async -> [Float]? { guard isSensing else { return nil }; var v = [Float](repeating: 0, count: 768); for c in t.unicodeScalars { v[Int(c.value) % 768] += 1 }; return v }
         private func next(_ t: String, _ again: Bool) -> String { asked.append((again ? "again: " : "") + t); return lines.isEmpty ? "" : lines.removeFirst() }
@@ -123,6 +123,8 @@ struct TalkTests {
         let t = talk(Told([])); t.open(rules.places[0].opens[0])
         await #expect(throws: (any Error).self) { try await t.answer("के गर्दै हुनुहुन्छ?") }; #expect(t.turns.count == 1); #expect(t.records.isEmpty)
     }
+    /// Said in a few ways, the one without a fault is taken: she doesn't call her own child तपाईं.
+    @MainActor @Test func theWayWithoutAFaultIsSaid() async throws { #expect(try await talk(Told([said("Sit down.", "बस्नुहोस्।/बस न।")])).answer("म आएँ").line.ne == "बस न।") }
     /// "You bought a guitar?" isn't an answer.
     @MainActor @Test func theirOwnLineIsNoAnswer() async throws {
         let m = Told([said("You bought a guitar?", "गितार किन्यौ?", means: "I bought a guitar"), said("Play me an old song.", "पुरानो गीत बजाऊ न।", means: "I bought a guitar")]), t = talk(m); var first: [Line] = []
@@ -187,8 +189,8 @@ struct TalkTests {
         let s = Saying.shared; for x in try JSONDecoder().decode([X].self, from: Data(contentsOf: Bundle.module.url(forResource: "saying", withExtension: "json", subdirectory: "Fixtures")!)) { #expect(s.numbers(x.text) == x.ids, "\(x.text)") }
         // the first step likes 10 a little better than 11, but only 11 goes on well: the best whole line wins
         let next = { (last: [Int64], from: [Int64]) -> [Float] in last.flatMap { l -> [Float] in var p = [Float](repeating: -20, count: 40); switch l { case 2: p[10] = -0.6; p[11] = -0.8; case 10: p[12] = -5; case 11: p[13] = -0.1; case 13: p[2] = -0.1; case 12: p[2] = -1; default: p[2] = -3 }; return p } }
-        #expect(s.best(next: next) == s.text([11, 13]))
-        #expect(s.best(most: 12) { l, _ in l.flatMap { _ in var p = [Float](repeating: -30, count: 40); p[10] = -0.1; p[2] = -4; return p } } == s.text([10, 10])) // the same word a third time is never tried
+        #expect(s.best(next: next).first == s.text([11, 13]))
+        #expect(s.best(most: 12) { l, _ in l.flatMap { _ in var p = [Float](repeating: -30, count: 40); p[10] = -0.1; p[2] = -4; return p } }.first == s.text([10, 10])) // the same word a third time is never tried
     }
 
     /// "Don't tell Buwa" is kept, and nothing from that talk is passed on, whatever the model would do.

@@ -113,7 +113,15 @@ def SAYER(en):
     if "_small" not in globals():
         sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / "small")); import mt, torch
         torch.set_num_threads(2); _small = mt.ne(); _small.load_state_dict(torch.load(os.environ.get("SAYS", mt.AT + "/home-real.pt"), weights_only=True))
-    return " ".join(re.sub(r"\s+([।?!,])", r"\1", _small.say(x, beams=4, most=35)[0]) for x in re.split(r"(?<=[.?!])\s+", en) if x)
+    return " ".join(pick([re.sub(r"\s+([।?!,])", r"\1", y) for y in _small.say(x, beams=4, n=3, most=35)], x) for x in re.split(r"(?<=[.?!])\s+", en) if x)
+
+
+JUDGE = lambda ne, en: 0    # reply() puts check.py here: how much is wrong with a sentence, for this person and this talk
+
+
+def pick(ways, en):
+    """The small model says it three ways. The likeliest one with the fewest faults is said: तिमी and not तपाईं, a word that exists, an ending that fits."""
+    return min(ways, key=lambda w: JUDGE(w, en))
 
 
 YES = re.compile(r"^\s*(हो|होइन|हैन|अँ|अहँ)\s*[,।!]\s*(?=\S+\s+\S)")
@@ -147,6 +155,7 @@ def echo(en, means):
 def reply(who, talk, lex, level="", tries=2, port=0, mind=None):
     """Written once. Only a heavy fault (3 or more) has it written again."""
     import check
+    global JUDGE; line = talk[-1]["content"]; old = [] if two.LOST.search(line) else talk[:-1]; JUDGE = lambda ne, en: sum(w for w, _ in check.check(straight(ne, line), old, free.PEOPLE[who]["says"], lex, en) if w > 1)
     ms, all_ = 0, []
     for i in range(tries):
         q = reading(who, talk, level, mind)

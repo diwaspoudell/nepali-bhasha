@@ -248,7 +248,7 @@ actor Talker: Mind {
     }
 
     /// The small models read and write on the processor, so that Gemma has the graphics chip for itself.
-    nonisolated func nepali(_ english: String) async throws -> String { try await Sayer.shared.say(english) }
+    nonisolated func nepali(_ english: String) async throws -> [String] { try await Sayer.shared.say(english) }
     nonisolated func sense(_ text: String) async -> [Float]? { await Senses.shared.of(text) }
 
     func write(_ r: Request, seed: Int) async throws -> String {
@@ -274,7 +274,7 @@ actor Senses {
 }
 #else
 /// Google's runtime doesn't run on the simulator of an Intel Mac, so a build for that one goes without it.
-actor Talker: Mind { static let shared = Talker(); enum Trouble: Error { case noModel }; func wake() async throws { throw Trouble.noModel }; func rest(_ why: String = "") {}; func end() {}; func isLoaded() -> Bool { false }; func write(_: Request, seed: Int) async throws -> String { throw Trouble.noModel }; func load(_: Request) async throws { throw Trouble.noModel }; func nepali(_: String) async throws -> String { throw Trouble.noModel }; nonisolated func say(_: String, most: Int, again: Bool) -> AsyncThrowingStream<String, any Error> { .init { $0.finish(throwing: Trouble.noModel) } } }
+actor Talker: Mind { static let shared = Talker(); enum Trouble: Error { case noModel }; func wake() async throws { throw Trouble.noModel }; func rest(_ why: String = "") {}; func end() {}; func isLoaded() -> Bool { false }; func write(_: Request, seed: Int) async throws -> String { throw Trouble.noModel }; func load(_: Request) async throws { throw Trouble.noModel }; func nepali(_: String) async throws -> [String] { throw Trouble.noModel }; nonisolated func say(_: String, most: Int, again: Bool) -> AsyncThrowingStream<String, any Error> { .init { $0.finish(throwing: Trouble.noModel) } } }
 actor Senses { static let shared = Senses(); func wake() async {}; func of(_: String) async -> [Float]? { nil }; func rest() {} }
 #endif
 
@@ -293,11 +293,11 @@ enum Openings {
 actor Sayer {
     static let shared = Sayer()
     private var model: Pair?
-    private var before: [String: String] = [:]
+    private var before: [String: [String]] = [:]
     func wake() throws { if model == nil { let at = ContinuousClock.now; model = try Pair(listen: Self.file("listen"), say: Self.file("say"), threads: 2); Openings.note("the small model opened in \(Int((ContinuousClock.now - at) / .milliseconds(1))) ms, \(heldMegabytes()) MB held") } }
     private static func file(_ n: String) throws -> String { guard let u = Bundle.main.url(forResource: n, withExtension: "onnx") else { throw Runtime.Trouble(text: "\(n) isn't in the app") }; return u.path }
-    func say(_ english: String) throws -> String {
-        if let b = before[english] { return b }; try wake(); let s = Saying.shared; guard let model else { return "" }
+    func say(_ english: String) throws -> [String] {
+        if let b = before[english] { return b }; try wake(); let s = Saying.shared; guard let model else { return [] }
         try model.hear(s.numbers(english)); let out = try s.best { last, from in try model.next(last, from) }; model.end(); if before.count > 200 { before = [:] }; before[english] = out; return out
     }
     func rest() { model = nil }

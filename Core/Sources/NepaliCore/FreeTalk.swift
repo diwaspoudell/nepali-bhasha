@@ -10,8 +10,8 @@ public protocol Mind: Sendable {
     func say(_ text: String, most: Int, again: Bool) -> AsyncThrowingStream<String, any Error>
     /// Whether the talk that was read is still there. It isn't when the phone wanted the room back in between.
     func isLoaded() async -> Bool
-    /// One short English sentence, the way it's said at home. A small model of our own does it.
-    func nepali(_ english: String) async throws -> String
+    /// One short English sentence, the way it's said at home, in a few ways, the likeliest first. A small model of our own does it.
+    func nepali(_ english: String) async throws -> [String]
     /// What a line is about, as numbers. Nil when the phone hasn't got what that needs: then the memory goes by the words alone.
     func sense(_ text: String) async -> [Float]?
 }
@@ -90,7 +90,7 @@ public struct Record: Codable, Sendable, Equatable {
             var text = ""; let again = isLoose; isLoose = true; last = i
             for try await t in mind.say(asked.text + (asked.note ?? "") + (i > 0 ? " (Something else.)" : ""), most: 50, again: again) { text = t }
             let r = rules.read(text + "\n"); guard !r.said.isEmpty else { continue }
-            let english = r.said.joined(separator: " "); var nepali: [String] = []; for s in r.said { nepali.append(rules.straight(try await mind.nepali(s), after: "")) }; let said = nepali.joined(separator: " ")
+            let english = r.said.joined(separator: " "); var nepali: [String] = []; for s in r.said { nepali.append(picked(try await mind.nepali(s).map { rules.straight($0, after: "") }, s, [])) }; let said = nepali.joined(separator: " ")
             let bad = rules.faults(said, after: [], says: rules.people[place.person]!.says, english: english).map(\.weight).reduce(0, +), score = rules.closeness(english, try await mind.write(rules.backwards(said), seed: 1)) - 0.3 * Double(bad)
             if score > best?.score ?? -9 { best = (Line(ne: said, ro: Sounds.latin(said), en: english), r.means, score, i) }
         }
@@ -166,7 +166,7 @@ public struct Record: Codable, Sendable, Equatable {
             var best: (means: String, english: String, nepali: String, faults: [Fault])?, spoken: (en: String, ne: String)?, at: Int?, tries = 0
             for i in 0..<2 where spoken == nil && (best.map { weight($0.faults) >= 3 } ?? true) {
                 var text = "", said: [String: String] = [:], isOff: String?; tries += 1; let again = isLoose; isLoose = true
-                let nepali = { (s: String) async throws -> String in if let n = said[s] { return n }; let n = self.rules.straight(try await self.mind.nepali(s), after: heard); said[s] = n; return n }
+                let nepali = { (s: String) async throws -> String in if let n = said[s] { return n }; let n = self.picked(try await self.mind.nepali(s).map { self.rules.straight($0, after: heard) }, s, old); said[s] = n; return n }
                 for try await t in mind.say(heard + (asked.note ?? "") + (i > 0 ? hint(best?.faults ?? []) : ""), most: 100, again: again) {
                     text = t; let r = rules.read(t); guard spoken == nil, let s = r.said.first, said[s] == nil else { continue }
                     let n = try await nepali(s), f = rules.faults(n, after: old, says: says, english: s) + echo(s, r.means); if weight(f) >= 3 { isOff = s; break }
@@ -182,6 +182,12 @@ public struct Record: Codable, Sendable, Equatable {
             isLoose = false; let reply = TalkTurn(reply: b.nepali, means: b.means, english: b.english); turns.append(reply); keep(asked, reply); note(heard, b.means, b.english, b.nepali, passed(), tries, b.faults, before); records[records.count - 1].first = at ?? passed()
             return Reply(line: Line(ne: b.nepali, ro: Sounds.latin(b.nepali), en: b.english), faults: b.faults)
         } catch { turns = before; throw error }
+    }
+    /// The likeliest way with the fewest faults: तिमी and not तपाईं, a word that exists, an ending that fits.
+    private func picked(_ ways: [String], _ english: String, _ old: [TalkTurn]) -> String {
+        let says = rules.people[place.person]!.says; var best = "", least = Int.max
+        for w in ways { let n = rules.faults(w, after: old, says: says, english: english).filter { $0.weight > 1 }.map(\.weight).reduce(0, +); if n < least { best = w; least = n } }
+        return best
     }
     private func hint(_ f: [Fault]) -> String {
         if f.contains(where: { $0.what == "their own line" }) { return " (That's only what they said. What do you say to it?)" }
