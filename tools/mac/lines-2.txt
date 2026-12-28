@@ -4,19 +4,19 @@ A1|आज कपाल काटेँ नि, कस्तो देखिय�
 A1|अर्को महिना हामी नयाँ कोठामा सर्दैछौँ|We are moving to a new room next month.||ask
 A1|भाडा अलि महँगो छ, तर घाम राम्रो लाग्छ|The rent is a bit expensive but it's nice in the sun.||do
 A1|मेरी साथी सीताको बिहे छ आइतबार, के लगाउने होला?|My friend Sita is getting married on a Sunday? What should I wear?||answer
-A1|ट्राफिकले समातेर दुई हजार फाइन तिराएँ, बुबालाई नभन्नु है|I was fined two thousand by the traffic don't tell your father.|(This stays between the two of you.)|tease
+A1|ट्राफिकले समातेर दुई हजार फाइन तिराएँ, बुबालाई नभन्नु है|I was fined two thousand by the traffic don't tell your father.|(You will tell nobody.)|tease
 A1|छतमा के के रोप्नुभएको छ अहिले?|What are you planting on the roof now?||answer
 A1|मलाई त चिसोले समातेजस्तो छ|The cold is holding me back.||do
 A1|ल म नुहाएर आउँछु|Okay I will come after bathing.||tease
 A2|आमा, सीताको बिहे त गज्जब थियो|Mother Sita's marriage was a big one.||ask
 A2|मैले कुन लुगा लगाएँ होला, भन्नुस् त|Tell me what would I wear?||answer
-A2|हामी कहिले सर्ने भनेको थिएँ, सम्झनुहुन्छ?|When were we supposed to move to? Do you remember.|(They told you: We are moving to a new room next month.)|answer
-A2|नयाँ कोठाबारे मैले के भनेको थिएँ?|What did I say about the new room?|(They told you: We are moving to a new room next month. The rent is a bit expensive but it's nice in the sun.)|answer
-A2|फाइनको कुरा बुबाले थाहा पाउनुभयो?|Did your father know about the fine?|(You told nobody about the fine. They asked you not to tell Buwa.)|answer
+A2|हामी कहिले सर्ने भनेको थिएँ, सम्झनुहुन्छ?|When were we supposed to move to? Do you remember.|(You remember they said: "We are moving to a new room next month.")|answer
+A2|नयाँ कोठाबारे मैले के भनेको थिएँ?|What did I say about the new room?|(You remember they said: "We are moving to a new room next month. The rent is a bit expensive but it's nice in the sun.")|answer
+A2|फाइनको कुरा बुबाले थाहा पाउनुभयो?|Did your father know about the fine?|(Buwa doesn't know. You told nobody what they asked you to keep.)|answer
 A2|भोलि बिहान चाँडै उठाइदिनुस् न, फ्लाइट छ|Pick it up early tomorrow there's a flight.||do
 A2|यो अचार कसरी बनाएको?|How was this pickle made?||answer
 B1|बुबा, चस्मा भेट्नुभयो?|Daddy did you find the glasses?||answer
-B1|आमाले मेरो बारेमा केही भन्नुभयो?|Your mother said something about me?|(Aama has told you nothing about them.)|answer
+B1|आमाले मेरो बारेमा केही भन्नुभयो?|Your mother said something about me?|(Aama told you nothing about them, so that's what you say.)|answer
 B1|पहिले गाउँमा बत्ती थियो?|There was a light in the village before?||answer
 B1|इन्टरनेट चलेन आज, काम गर्नै सकिनँ|The internet won't work today I can't work.||tell
 B1|हजुर गणित पढाउँदा विद्यार्थी डराउँथे?|Yes the students were scared when teaching maths?||answer

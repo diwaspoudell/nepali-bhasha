@@ -61,6 +61,7 @@ final class Talk {
             // Would it have answered with Apple's softer guard, the one for working with given text?
             if let r = try? await once(make(SystemLanguageModel(guardrails: .permissiveContentTransformations)), line, most, warmth) { a.secondTry = r.0 }
         }
+        a.said = a.said.replacingOccurrences(of: #"\s*[(\[][^)\]]*[)\]]\s*"#, with: " ", options: .regularExpression).trimmingCharacters(in: .whitespacesAndNewlines) // a remark in brackets is nothing anybody says
         if a.wentWrong == nil { before.append([line, a.said]) }
         return a
     }
