@@ -115,11 +115,15 @@ public struct Record: Codable, Sendable, Equatable {
     /// What goes beside a line, and nothing else does: what this line brings up. A question that nothing answers gets that said, or the model makes something up. Asked what was said before, only what was said is looked through, and less is enough. The same as recall() in tools/talk/memory.py.
     private func recalled(_ line: String) async -> [String] {
         guard !rules.isLost(line) else { return [] }
-        let who = place.person, back = rules.looksBack(line), here = turns.count - from; var k = await everything() // what the model still has in front of it isn't looked for
-        let mine = k.indices.filter { k[$0].kept?.talk == began }; for i in mine.suffix(here).reversed() { k.remove(at: i) }
-        k = k.filter { back ? $0.kept != nil : $0.kept?.by != who }
-        let got = look.find(line, await mind.sense(look.asking(line)), in: k, floor: back ? look.file.floor - 1.5 : nil).map { x in k[x.at].kept.map { Household.told($0, who, now(), rules, calendar) } ?? k[x.at].en }
-        return got.isEmpty && look.isQuestion(line) && !look.isAboutAView(line) ? [look.file.nothing] : got
+        let who = place.person, back = rules.looksBack(line), here = turns.count - from, asked = look.isQuestion(line), own = look.isAboutThem(line, who)
+        if asked, own, look.isAboutToday(line), let day = home.members[who]?.days[Household.key(now(), calendar)], !day.isEmpty { return day.map { "today: " + $0 } }
+        var k = await everything(); let mine = back && asked && look.isTheirs(line) // what did I say?
+        let these = k.indices.filter { k[$0].kept?.talk == began }; for i in these.suffix(here).reversed() { k.remove(at: i) } // what the model still has in front of it isn't looked for
+        k = k.filter { back ? $0.kept != nil : $0.kept?.by != who }.filter { e in guard let x = e.kept, x.by == "them" else { return !mine }; let l = x.ne.isEmpty ? x.en : x.ne; return !look.isQuestion(l) && !rules.isLost(l) } // what they only asked tells nothing about them
+        var got = look.find(line, await mind.sense(look.asking(line)), in: k, floor: back ? look.file.floor - 1.5 : nil, words: mine ? 1.5 : 1).map { $0.at }
+        if got.isEmpty, mine { got = Array(k.indices.suffix(2).reversed()) } // nothing stands out: the newest two things they told
+        let told = got.map { i in k[i].kept.map { Household.told($0, who, now(), rules, calendar) } ?? k[i].en }
+        return told.isEmpty && asked && !own && !look.isAboutAView(line) ? [look.file.nothing] : told
     }
     /// The memory grows with the talk: both lines go in as they were said.
     private func keep(_ asked: TalkTurn, _ reply: TalkTurn) {

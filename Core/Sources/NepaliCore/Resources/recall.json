@@ -9,10 +9,13 @@
  "plain": [
   "about",
   "day",
+  "did",
   "friday",
+  "going",
   "hers",
   "like",
   "monday",
+  "remember",
   "saturday",
   "sunday",
   "their",
@@ -24,13 +27,17 @@
   "told",
   "tuesday",
   "want",
+  "was",
   "wednesday",
+  "were",
   "what",
   "when",
   "yesterday",
+  "अघि",
   "अनि",
   "अलि",
   "अस्ति",
+  "अहि",
   "आइतबार",
   "आज",
   "आमा",
@@ -41,6 +48,9 @@
   "कहि",
   "किन",
   "केही",
+  "गएँ",
+  "गएको",
+  "गयो",
   "गरे",
   "गर्छु",
   "गर्नु",
@@ -50,7 +60,13 @@
   "तिमी",
   "त्यस",
   "त्यो",
+  "थाहा",
+  "थिए",
+  "थिएँ",
+  "थिएन",
+  "थिएनन्",
   "थियो",
+  "थियौ",
   "धेरै",
   "बिहीबार",
   "बुधबार",
@@ -58,7 +74,9 @@
   "बुवा",
   "भएको",
   "भने",
+  "भनेँ",
   "भन्नु",
+  "भन्नुभयो",
   "भयो",
   "भोलि",
   "मंगलबार",
@@ -66,9 +84,17 @@
   "राम्रो",
   "शनिबार",
   "शुक्रबार",
+  "सम्झना",
+  "सम्झनु",
+  "सम्झनुभयो",
+  "सम्झनुहुन्छ",
+  "सम्झिनुहुन्छ",
+  "सम्झे",
   "सोमबार",
   "हजुर",
-  "हिजो"
+  "हिजो",
+  "हुन्छ",
+  "हुन्थ्यो"
  ],
  "ends": [
   "हरूको",
@@ -87,6 +113,15 @@
   "पनि"
  ],
  "asks": "[?？]|(?<![\\u0900-\\u097f])(?:के|कति|कहिले|कहाँ|को|कसले|कसरी|किन|कस्तो|कुन)(?![\\u0900-\\u097f])",
+ "thinks": "कस्तो|कसरी|होला|राम्रो छ|के (?:गर|लगा|पका|बना|दि|भन्ने|किन्)[^ ]*(?:ूँ|ऊँ|ने|ौँ|ुँ|नु)(?![\\u0900-\\u097f])|कि न",
+ "own": "नु(?:भयो|भएको|भएन|हुँदै|हुन्छ|हुन्थ्यो|भा)|दिन कस्तो|what (?:did|are|do) you",
+ "today": "आज|अहिले|अघि|बिहान|दिउँसो|दिन|today|now",
+ "mine": "(?<![\\u0900-\\u097f])(?:मैले|मेरो|मेरी|मलाई|म)(?![\\u0900-\\u097f])|\\b(?:I|my)\\b",
+ "others": {
+  "aama": "बुवा|बुबा|बाबा",
+  "buwa": "आमा|ममी",
+  "": "(?<!पाईं)(?<!हजुर)(?<!हि)ले(?![\\u0900-\\u097f])|हरि|कमला|सानिमा|काका|दाइ|दिदी|भाइ|बहिनी|अंकल|आन्टी|साथी|छिमेकी|मामा|फुपू"
+ },
  "nothing": "nothing you were told or lived through is about this",
  "any": [
   "DA0A/QIBCv8JvAH83O729Rz4AhP5AP8RCPb+7/FE8+0P9PjvDw309vr+BP0O+BLy7xAe5AzzCwrv/f8XAAPyBN/8IA4CBw0DGBYFAOUTBRn/9wIRBfryEfb5Egf7BPjq9wEA+RYF/xEFGQkA6AP9hvoBA38QCxwD+xMZ/gr5FgHpAAD/9QsM8OfrK/3/AgQM7wgF8QgQAxb+7PsIHPL7H/wSDxEL7QIC9goFDwoFEBMCAgAD9f/38e8GCPv99fMP//YB/g8K6vQS/Pz/9wL9/+oKDPT///4RESkC8gYDD/X66gEQ/h797gz1IvbsAhUL9Pr4AhHg8RUR9gEW///u+QMF8QIACwELA/wB9ev9+Q8EA/T1BQH78AcMBAIBA/r7/wf/Dhn5AQLy/wH4CQr0+BX6/wUB+PUW/PMHCAsE+OPq//gE/P/9/QoLD/z2EBH6FRf9+gjE+QL2+e/9AhgIGf/2/wAKAP8P7w0H+wv2/Pbp+/oCDP4EAfoI9Rj6/fb4Df0CBPsOBHz5BwD/9wYFDv71Ag0RBgz1+v0BAgj89P8C+fX6+wQD9gr+APv67QMFBP0HDiL08wLs7Q/7CQf3BgMIA/X8CvoKAfjxA/f9+w3/8wYG+AzzDfcDBgP9B/r8/fP08AvwEPr07/wECwcB//j0Dgb4GBH0BgXyxgcXDQgUDgMGC/4GAP8AFvT+/Pz7BfL8//78APoBBAr97/8D+PMCEf7/Gfb9A/ub+vkC8voCCQ7u8gP8DO/2/RT89xX5DAEY/vv8/v35AfX4/Bb57wsF9QgLCwAEBgAB6gf5///oC/4S/gn9+An4APwCDQ4K7wLzBfcB+gUD+goSAvoACvgT8gIJFAL+8QP3AfXs5wIF+vID/QEL+e4J+xIHCAADC/38A/MIAfn3/QIFBv4K/fQKAggF7fz89vcEBhAC9goN/Pr6AAwJAfsICAT+////7/8B+Pjy/Af0Axb7TgcH+gL8+gP5BQgOAwAA+AIHAfkLAAME+gMH+wn/CQX2AQsL",
@@ -290,6 +325,5 @@
     "v": "/fb9DBcNAg8IuwTn7hQFBQfyBuoL6RQH/wEG9vdA5/IL/RkACgEP9AcF8AkDDg0GAQf81vUD9QABBPsNBAv+CfkGEfz8BAr1GwL+7uoJ/PTqCAcH9+MDC/MJFfnnBv7+9A0CEwD18PoGAQPk+/EDi+cM9X8K8xkEChwTCfETFffvBPYIBvz2Au3oK/T2GQMM+PkV8vsD/wf4AAPz++sGD+7x/AwC+ggDEvny/gIS+wP3+wr/B/gD9/sMBfzt9f71+/T9BgQM8wn+8gz84g749AEDF/v8/eAR+Sn2+xQGK//69A4T9Ar/+gbqF+nuDg4O8Pn5Dgr79wIABgUPA+4S/AwFB/cEBwIBC/gK+f/4/gISAAMH7vUF9/4A+AnrEQQI9wkCDgb4/QjyCgUD/wL8+hYD9foB6vT09v8QBP8BBOn/APUF+RD7+Qf+9QD2CQD+8w8AAv/L+fn9+vkDAQn/FAX3/AcT9vkC9w8J9PgE+P/4+AUFEQX//ggLCBgIARIGBvYP/fsEB3r9AwAG+w337vz8AwEKCAf3+/T28wgC/P388f0IAwYO+gn99+kFAREA+PIFAgr78Qf17AvyD/v17QQFAvED+wP///4DE/bx8/0G7/EGBPv+DAv7AwEQDQYBA/v/5AgDDQ77DQMI/AYMAwj7+/r3EwQE/RIDwQcTAP0O+g4BCBH76fsWFe8KB/0AAQX++v339QTz/gMFCvUA9fwCHgkED/f9FP+eA+7+7/QACwn98v78FusE+A8K/w31FQQQB/sEBQr69vYN9BX/Bg/z9Q0FA/P/DQf9Awv2Avf+AwoLCwT/Bfjv/P0MCgv6/AkJCQD6AQUB/P4L+fr3+/T37goHCgEDAfoDEfECAgX/BAcI+AQA+PUDA//9DvoCCQAJBAgGDfz0AAUQ6AUPBQf5/BAH8A/6C/4GBhcJB/0F/AECDPsB7wEBBAQA/Qj0/f0HCfYMAf70/hz8TRQB9/328AL7BPgHA//+/gYFA/jsEQkS+PwJAPsGCfUECQkG"
    }
   ]
- },
- "thinks": "कस्तो|कसरी|होला|राम्रो छ|के (?:गर|लगा|पका|बना|दि|भन्ने|किन्)[^ ]*(?:ूँ|ऊँ|ने|ौँ|ुँ|नु)(?![\\u0900-\\u097f])|कि न"
+ }
 }

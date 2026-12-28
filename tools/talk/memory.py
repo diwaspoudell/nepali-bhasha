@@ -20,7 +20,7 @@ def words(s):
     return [w for w in (stem(x) for x in re.findall(r"[a-z']+|[\u0900-\u0963]+", s.lower())) if len(w) > 2 and w not in two.DULL and w not in PLAIN]
 
 
-PLAIN = {stem(w) for w in "मलाई तिमी तपाईं हजुर गर्नु गर्छु गरेको भयो थियो छैन भएको आज हिजो भोलि अस्ति धेरै अलि राम्रो केही कति कहिले कहाँ किन कस्तो आमा बुवा बुबा त्यो त्यस एउटा अनि तर भन्नु भनेको hers their them about what when like want time day thing today yesterday आइतबार सोमबार मंगलबार बुधबार बिहीबार शुक्रबार शनिबार sunday monday tuesday wednesday thursday friday saturday told".split()}
+PLAIN = {stem(w) for w in "मलाई तिमी तपाईं हजुर गर्नु गर्छु गरेको भयो थियो छैन भएको आज हिजो भोलि अस्ति धेरै अलि राम्रो केही कति कहिले कहाँ किन कस्तो आमा बुवा बुबा त्यो त्यस एउटा अनि तर भन्नु भनेको hers their them about what when like want time day thing today yesterday आइतबार सोमबार मंगलबार बुधबार बिहीबार शुक्रबार शनिबार sunday monday tuesday wednesday thursday friday saturday told थिएँ थिए थियौ थिएन हुन्छ हुन्थ्यो भनेकी भनेँ भनेका भन्नुभयो सम्झना सम्झनु सम्झनुहुन्छ सम्झनुभयो सम्झिनुहुन्छ सम्झेको थाहा अहिले अघि गएको गएँ गयो थिएनन् remember was were did going".split()}
 alike = lambda a, b: a == b or min(len(a), len(b)) >= 4 and (a.startswith(b) or b.startswith(a))
 
 
@@ -41,16 +41,19 @@ class Memory:
         """by: "them" (the learner), a person of the family, or "" for what's simply so. knows: who was there or was told."""
         v = s.m.keep(ne, en); hub = [float(b @ v) for b in s.m.any]; s.all.append({"en": en, "ne": ne, "by": by, "knows": set(knows), "day": day, "talk": talk, "secret": secret, "via": via, "v": v, "hub": HUB * sum(hub) / len(hub), "words": words(ne + " " + en)})
 
-    def find(s, line, who, most=2, not_from="", floor=None, own=False):
-        """What this line brings up for this person, best first. Lines of the talk that's going on (not_from) aren't looked for, the model still has them in front of it. own: only what was said in a talk."""
+    def find(s, line, who, most=2, not_from="", floor=None, own=False, mine=False):
+        """What this line brings up for this person, best first. Lines of the talk that's going on (not_from) aren't looked for, the model still has them in front of it. own: only what was said in a talk. mine: only what the learner said, and when nothing of it stands out, the newest two."""
         k = [x for x in s.all if who in x["knows"] and not (not_from and x["talk"] == not_from) and (own and x["by"] or not own and x["by"] != who)]
+        k = [x for x in k if not (x["by"] == "them" and asking(x["ne"] or x["en"]))]    # what they only asked tells nothing about them
+        if mine: k = [x for x in k if x["by"] == "them"]
         if not k: return []
         q = s.m.ask(line); near = [float(q @ x["v"]) - x["hub"] for x in k]; mid = sum(near) / len(near); score = [(n - mid) / SPREAD if len(k) > 2 else 0 for n in near]
         for w in set(words(line)):
             h = [any(alike(w, t) for t in x["words"]) for x in k]; n = sum(h)
-            if n: rare = math.log((len(k) + 1) / n) / math.log(len(k) + 1); score = [a + WORDS * rare * b for a, b in zip(score, h)]
+            if n: rare = math.log((len(k) + 1) / n) / math.log(len(k) + 1); score = [a + (1.5 if mine else 1) * WORDS * rare * b for a, b in zip(score, h)]
         best = sorted(zip(score, range(len(k))), key=lambda x: -x[0]); top = best[0][0]
-        return [{**k[i], "score": round(a, 1)} for a, i in best[:most] if a >= (FLOOR if floor is None else floor) and a >= .6 * top]
+        got = [{**k[i], "score": round(a, 1)} for a, i in best[:most] if a >= (FLOOR if floor is None else floor) and a >= .6 * top]
+        return got or ([{**x, "score": 0} for x in k[::-1][:most]] if mine else [])
 
 
 ASKS = re.compile(r"[?？]|(?<![\u0900-\u097f])(?:के|कति|कहिले|कहाँ|को|कसले|कसरी|किन|कस्तो|कुन)(?![\u0900-\u097f])")   # \\b would find को in अर्को
@@ -58,7 +61,17 @@ ASKS = re.compile(r"[?？]|(?<![\u0900-\u097f])(?:के|कति|कहिल�
 THINKS = re.compile(r"कस्तो|कसरी|होला|राम्रो छ|के (?:गर|लगा|पका|बना|दि|भन्ने|किन्)[^ ]*(?:ूँ|ऊँ|ने|ौँ|ुँ|नु)(?![\u0900-\u097f])|कि न")
 
 
+# About themselves: what they did, or are doing. They always know that, so "nothing was told" would have them say "I don't know" to "what did you do today?". Not when somebody else is named.
+OWN = re.compile(r"नु(?:भयो|भएको|भएन|हुँदै|हुन्छ|हुन्थ्यो|भा)|दिन कस्तो|what (?:did|are|do) you", re.I)
+OTHERS = {"aama": "बुवा|बुबा|बाबा", "buwa": "आमा|ममी", "": r"(?<!पाईं)(?<!हजुर)(?<!हि)ले(?![\u0900-\u097f])|हरि|कमला|सानिमा|काका|दाइ|दिदी|भाइ|बहिनी|अंकल|आन्टी|साथी|छिमेकी|मामा|फुपू"}
+TODAY = re.compile(r"आज|अहिले|अघि|बिहान|दिउँसो|दिन|today|now", re.I)
+def own(l, who): return bool(OWN.search(l)) and not re.search(OTHERS[who] + "|" + OTHERS[""], l)
+
+
 NOTHING = "nothing you were told or lived through is about this"
+
+
+asking = lambda l: bool(ASKS.search(l) or two.LOST.search(l))
 
 
 def told(x, who, now=""):
@@ -70,11 +83,20 @@ def told(x, who, now=""):
     return f'They told you{day}: "{line}"' + (" It's a secret between you two: the others at home don't know, and you told nobody." if x["secret"] else "")
 
 
-def recall(memory, l, who, id=""):
-    """What goes beside a line. A question that nothing answers gets that said, or the model makes something up. Asked what they said themselves, the learner's own lines are looked through, and less is enough."""
+MINE = re.compile(r"(?<![\u0900-\u097f])(?:मैले|मेरो|मेरी|मलाई|म)(?![\u0900-\u097f])|\b(?:I|my)\b")
+
+
+def look(memory, l, who, id=""):
+    """Asked what they said themselves, the learner's own lines are looked through, and less is enough."""
+    back = bool(agent.PAST.search(l)); return memory.find(l, who, not_from=id, own=back, floor=FLOOR - 1.5 if back else None, mine=back and asking(l) and bool(MINE.search(l)))
+
+
+def recall(memory, l, who, id="", day=()):
+    """What goes beside a line. A question that nothing answers gets that said, or the model makes something up."""
     if two.LOST.search(l): return []
-    back = bool(agent.PAST.search(l)); got = memory.find(l, who, not_from=id, own=back, floor=FLOOR - 1.5 if back else None)
-    return [told(x, who) for x in got] or ([NOTHING] if ASKS.search(l) and not THINKS.search(l) else [])
+    if day and ASKS.search(l) and own(l, who) and TODAY.search(l): return ["today: " + x for x in day]
+    got = look(memory, l, who, id)
+    return [told(x, who) for x in got] or ([NOTHING] if ASKS.search(l) and not THINKS.search(l) and not own(l, who) else [])
 
 
 def talk(who, said, memory, when, lex, id="", day="", port=0, rag=True, front=(), show=print):
@@ -94,7 +116,7 @@ def tried(f):
     d = json.loads(pathlib.Path(f).read_text(encoding="utf-8")); m = Memory(Meaning()); n = {"right first": 0, "right, second": 0, "missed": 0, "wrong one given": 0, "rightly nothing": 0, "given for nothing": 0, "told a secret": 0}; ms = []
     for k in d["kept"]: m.add(k["en"], k.get("ne", ""), k.get("by", ""), k.get("knows") or ["aama"], k.get("day", ""), "", k.get("secret", False)); m.all[-1]["id"] = k["id"]
     for q in d["asked"]:
-        a = time.time(); got = m.find(q["line"], q.get("who", "aama")); ms.append(1000 * (time.time() - a)); ids = [x["id"] for x in got]; w = q.get("want", "")
+        a = time.time(); got = look(m, q["line"], q.get("who", "aama")); ms.append(1000 * (time.time() - a)); ids = [x["id"] for x in got]; w = q.get("want", "")
         key = ("rightly nothing" if not ids else "given for nothing") if not w else "missed" if not ids else "right first" if ids[0] == w else "right, second" if w in ids else "wrong one given"; n[key] += 1
         n["told a secret"] += any(x["secret"] and q.get("who", "aama") not in x["knows"] for x in got)
         if "-v" in sys.argv or key in ("missed", "wrong one given", "given for nothing"): print(q["line"], "|", w or "-", "|", " ".join(f'{x["id"]} {x["score"]}' for x in got) or "nothing", "|", key)
