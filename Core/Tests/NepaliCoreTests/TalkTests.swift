@@ -110,7 +110,7 @@ struct TalkTests {
         #expect(first.map(\.ne) == ["भित्र आऊ।"]); #expect(first[0].en == "Come in."); #expect(r.line.en == "Come in. The food is ready."); #expect(r.line.ne == "भित्र आऊ। खाना तयार छ।"); #expect(t.turns.count == 2); #expect(t.records.last?.means == "I'm home"); #expect(t.records.last?.first != nil)
     }
     @MainActor @Test func aPoorReplyIsWrittenAgain() async throws {
-        let m = Told([said("Eat. Eat now.", "मिर्चौटी खुन्दाल।|खाऊ।"), said("Sit down. Eat.", "ल बस।|खाना खाऊ।")]), t = talk(m); var first: [Line] = []
+        let m = Told([said("Chew. Chew now.", "मिर्चौटी खुन्दाल।|खाऊ।"), said("Sit down. Eat.", "ल बस।|खाना खाऊ।")]), t = talk(m); var first: [Line] = []
         let r = try await t.answer("भोक लाग्यो") { first.append($0) }
         #expect(first.map(\.ne) == ["ल बस।"]); #expect(r.line.ne == "ल बस। खाना खाऊ।"); #expect(t.records.last?.tries == 2); #expect(await m.asked.last!.hasPrefix("again: भोक लाग्यो")); #expect(await m.asked.last!.hasSuffix("(Say it another way.)"))
     }
