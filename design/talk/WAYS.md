@@ -26,4 +26,4 @@ What a person lived through is kept in English and in Nepali. With English alone
 
 `usual.py` picked lines that could be said at home out of 15,294 real ones, the half that listens put them into English, the clumsiest third was left out, and `tune.py` went over them twice beside our own phrases. On 45 answers of Gemma it never saw, more come out whole:
 "Spinach, tomatoes, and chillies" was "पाल्काको टमाटरको मरिचको" and is "पाल्तु टमाटर अनि खुर्सानी", "Drink some hot tea then" was "तातो तातो चिया खानु है" and is "तातो चिया पिऊ न" (read by Claude, not blind).
-In four bits a number 27 of the 45 changed, mostly for the worse, so it's eight. The iPhone then gives it as computed here or nearly: on this server 32 of 45 stay word for word, and a server without the newer instructions rounds more coarsely.
+Then 315 single house words beside them ("पालुङ्गो" for spinach, "कम्बल" for blanket). For the phone every number becomes a byte, and Nepali pieces that no known word is made of go. The first cut went by a list that writes ी as ि, so साथी was gone and a third of the sentences changed. Now 35 of 36 sentences come out word for word as before.
