@@ -47,9 +47,10 @@ class MT(nn.Module):
         for _ in range(most):
             past=None if live[0][2] is None else [tuple((torch.cat([l[2][i][j][0] for l in live]),torch.cat([l[2][i][j][1] for l in live])) for j in (0,1)) for i in range(18)]
             x,new=s.decoder(torch.tensor([[l[1][-1]] for l in live]),s.cs,past=past,mem=mem.expand(len(live),-1,-1)); p=F.log_softmax(x[:,-1]@s.decoder.embed_tokens.weight.T,-1)
-            sc=p+torch.tensor([l[0] for l in live])[:,None]; v,i=sc.flatten().topk(2*beams); nxt=[]
+            sc=p+torch.tensor([l[0] for l in live])[:,None]; v,i=sc.flatten().topk(2*beams+3); nxt=[]
             for a,b in zip(v.tolist(),i.tolist()):
                 r,c=divmod(b,p.shape[1]); seq=live[r][1]+[c]
+                if any(seq[-n:]==seq[-2*n:-n]==seq[-3*n:-2*n] for n in (1,2,3) if len(seq)>3*n): continue   # बिस्तारै बिस्तारै is fine, three times is stuck
                 if c==2: done.append((a/len(seq),seq))
                 elif len(nxt)<beams: nxt.append((a,seq,[tuple((q[0][r:r+1],q[1][r:r+1]) for q in lay) for lay in new]))
             live=nxt
