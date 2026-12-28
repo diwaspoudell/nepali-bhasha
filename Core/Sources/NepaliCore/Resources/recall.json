@@ -86,7 +86,7 @@
   "नै",
   "पनि"
  ],
- "asks": "[?？]|\\b(?:के|कति|कहिले|कहाँ|को|कसले|कसरी|किन|कस्तो|कुन)\\b",
+ "asks": "[?？]|(?<![\\u0900-\\u097f])(?:के|कति|कहिले|कहाँ|को|कसले|कसरी|किन|कस्तो|कुन)(?![\\u0900-\\u097f])",
  "nothing": "nothing you were told or lived through is about this",
  "any": [
   "DA0A/QIBCv8JvAH83O729Rz4AhP5AP8RCPb+7/FE8+0P9PjvDw309vr+BP0O+BLy7xAe5AzzCwrv/f8XAAPyBN/8IA4CBw0DGBYFAOUTBRn/9wIRBfryEfb5Egf7BPjq9wEA+RYF/xEFGQkA6AP9hvoBA38QCxwD+xMZ/gr5FgHpAAD/9QsM8OfrK/3/AgQM7wgF8QgQAxb+7PsIHPL7H/wSDxEL7QIC9goFDwoFEBMCAgAD9f/38e8GCPv99fMP//YB/g8K6vQS/Pz/9wL9/+oKDPT///4RESkC8gYDD/X66gEQ/h797gz1IvbsAhUL9Pr4AhHg8RUR9gEW///u+QMF8QIACwELA/wB9ev9+Q8EA/T1BQH78AcMBAIBA/r7/wf/Dhn5AQLy/wH4CQr0+BX6/wUB+PUW/PMHCAsE+OPq//gE/P/9/QoLD/z2EBH6FRf9+gjE+QL2+e/9AhgIGf/2/wAKAP8P7w0H+wv2/Pbp+/oCDP4EAfoI9Rj6/fb4Df0CBPsOBHz5BwD/9wYFDv71Ag0RBgz1+v0BAgj89P8C+fX6+wQD9gr+APv67QMFBP0HDiL08wLs7Q/7CQf3BgMIA/X8CvoKAfjxA/f9+w3/8wYG+AzzDfcDBgP9B/r8/fP08AvwEPr07/wECwcB//j0Dgb4GBH0BgXyxgcXDQgUDgMGC/4GAP8AFvT+/Pz7BfL8//78APoBBAr97/8D+PMCEf7/Gfb9A/ub+vkC8voCCQ7u8gP8DO/2/RT89xX5DAEY/vv8/v35AfX4/Bb57wsF9QgLCwAEBgAB6gf5///oC/4S/gn9+An4APwCDQ4K7wLzBfcB+gUD+goSAvoACvgT8gIJFAL+8QP3AfXs5wIF+vID/QEL+e4J+xIHCAADC/38A/MIAfn3/QIFBv4K/fQKAggF7fz89vcEBhAC9goN/Pr6AAwJAfsICAT+////7/8B+Pjy/Af0Axb7TgcH+gL8+gP5BQgOAwAA+AIHAfkLAAME+gMH+wn/CQX2AQsL",

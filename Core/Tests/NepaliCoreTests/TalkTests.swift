@@ -162,7 +162,7 @@ struct TalkTests {
     /// The same memories come up here as in tools/talk/memory.py, with the same numbers, and nobody is given what they don't know.
     @Test func theSameMemoriesComeUp() throws {
         struct K: Decodable { var id, en, ne, by, v: String, knows: [String], secret: Bool }; struct Q: Decodable { var line, who, v: String, words, found, own: [String], score: Double }; struct F: Decodable { var kept: [K], asked: [Q] }
-        let f = try JSONDecoder().decode(F.self, from: Data(contentsOf: Bundle.module.url(forResource: "memory", withExtension: "json", subdirectory: "Fixtures")!)), r = Recall.shared; #expect(r.any.count == 60)
+        let f = try JSONDecoder().decode(F.self, from: Data(contentsOf: Bundle.module.url(forResource: "memory", withExtension: "json", subdirectory: "Fixtures")!)), r = Recall.shared; #expect(r.any.count == 60); #expect(["अर्को महिना सर्छौँ", "केही छैन", "को आयो", "आज कस्तो भयो", "छ?"].map(r.isQuestion) == [false, false, true, true, true])
         for q in f.asked {
             #expect(r.words(q.line) == q.words, "\(q.line)"); let v = FamilyMemory.numbers(Data(base64Encoded: q.v)!)
             let look = { (own: Bool) -> ([String], Double) in let k = f.kept.filter { $0.knows.contains(q.who) && (own ? !$0.by.isEmpty : $0.by != q.who) }, got = r.find(q.line, v, in: k.map { r.entry(FamilyMemory.Kept(ne: $0.ne, en: $0.en, by: $0.by, knows: $0.knows, day: "", talk: 0, secret: $0.secret, v: Data(base64Encoded: $0.v)!)) }, floor: own ? r.file.floor - 1.5 : nil); return (got.map { k[$0.at].id }, got.first?.score ?? 0) }

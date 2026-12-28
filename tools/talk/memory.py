@@ -53,7 +53,7 @@ class Memory:
         return [{**k[i], "score": round(a, 1)} for a, i in best[:most] if a >= (FLOOR if floor is None else floor) and a >= .6 * top]
 
 
-ASKS = re.compile(r"[?？]|\b(?:के|कति|कहिले|कहाँ|को|कसले|कसरी|किन|कस्तो|कुन)\b")
+ASKS = re.compile(r"[?？]|(?<![\u0900-\u097f])(?:के|कति|कहिले|कहाँ|को|कसले|कसरी|किन|कस्तो|कुन)(?![\u0900-\u097f])")   # \\b would find को in अर्को
 
 
 NOTHING = "nothing you were told or lived through is about this"

@@ -37,7 +37,13 @@ For a free talk
 Gemma 4 E4B, the model that makes up what people say
 Google LLC, published under the Apache License 2.0. Used unchanged, in the form made by the LiteRT community.
 
-LiteRT-LM, which runs that model
+EmbeddingGemma 2 Text 270M, which tells what a line is about, for the family's memory
+Google LLC, published under the Apache License 2.0. Used unchanged, in the form made by the LiteRT community.
+
+The small model that says it in Nepali: IndicTrans2, rotary version, English to Indic, 200 million numbers
+AI4Bharat, IIT Madras, and Raj Dabre, published under the MIT License. Taught further for this app with lines out of "IndicVoices" by AI4Bharat, published under CC BY 4.0 (creativecommons.org/licenses/by/4.0): written the usual way, and put into English by a model.
+
+LiteRT-LM, which runs the two models by Google
 Google LLC, published under the Apache License 2.0.
 
 The mother's voice: Piper voice ne_NP google (medium), speaker 15
