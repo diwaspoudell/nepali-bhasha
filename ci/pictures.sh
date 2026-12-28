@@ -8,11 +8,14 @@ say() { echo "[$((SECONDS - ZERO))] $*"; }
 play() { # phone, name, then settings for the app
   local U=$1 N=$2 D=$PWD/pictures/$2; shift 2; mkdir -p "$D"; local FROM=$SECONDS
   say "$N: installing"; sim 40 uninstall "$U" $ID; sim 150 install "$U" "$APP" || { say "$N: not installed, once more"; sleep 20; sim 240 install "$U" "$APP"; } || { echo "NOT FINISHED $N: not installed"; return; }
+  if [ -n "${BRING:-}" ]; then local T; T="$(sim 20 get_app_container "$U" $ID data)/Library/Application Support/Talk"; mkdir -p "$T"; cp -c "$BRING"/* "$T/" && ls -l "$T" || say "$N: nothing brought"; fi # what the app would fetch itself
   env $(printf 'SIMCTL_CHILD_%s ' "$@") SIMCTL_CHILD_SHOTS="$D" perl -e 'alarm 120; exec @ARGV' xcrun simctl launch "$U" $ID || say "$N: not launched"; say "$N: playing"
-  local END=$((SECONDS + ${LONG:-850})); while [ $SECONDS -lt $END ] && [ ! -e "$D/finished" ]; do
+  local SEEN=0 END=$((SECONDS + ${LONG:-850})); while [ $SECONDS -lt $END ] && [ ! -e "$D/finished" ]; do
     for W in "$D"/want-*; do [ -e "$W" ] || continue; local P; P=$(basename "$W" | cut -c6-)
       [ -z "$BLIND" ] && sim 15 io "$U" screenshot --type=jpeg ${SCREEN:-} "$D/$P.jpg" > shot.log 2>&1 || { [ -n "$BLIND" ] || { BLIND=1; say "no pictures from outside, so the app draws its own: $(tail -3 shot.log)"; }; mv "$D/mine-$P.jpg" "$D/$P.jpg" || say "$N: no picture of $P"; }
-      rm -f "$D/mine-$P.jpg" "$W"; done; sleep 0.1
+      rm -f "$D/mine-$P.jpg" "$W"; done
+    [ "$N" = real ] && { local M; M=$(ls "$D"/note-* 2> /dev/null | wc -l); [ "$M" -gt "$SEEN" ] && { ls -tr "$D"/note-* | tail -$((M - SEEN)) | while read -r F; do say "$(head -c 700 "$F")"; done; SEEN=$M; }; } # a long run tells as it goes
+    sleep 0.1
   done
   [ -e "$D/finished" ] || sample NepaliBhasha 3 -file "$D/sample.txt" > /dev/null 2>&1 && head -90 "$D/sample.txt" 2> /dev/null | cut -c1-200 # where it hangs, if it does
   [ -e "$D/finished" ] && echo "PLAYED $N in $((SECONDS - FROM))" || { echo "NOT FINISHED $N"; ls -t ~/Library/Logs/DiagnosticReports/NepaliBhasha* 2>/dev/null | head -1 | xargs head -c 3000; }
@@ -34,7 +37,7 @@ case ${PLAY:-scenes} in
   scenes-small) xcrun simctl shutdown "$UDID"; S=$(phone small "iPhone SE (3rd generation)") && { LONG=100 play "$S" small-talk BOT=quick SCENE=talk; LONG=420 play "$S" small-slow BOT=slow SCENE=visit SCENES=2; LONG=300 play "$S" small-muted BOT=muted SCENE=visit SCENES=2 MOST=16; xcrun simctl shutdown "$S"; };;
   scenes-large) xcrun simctl shutdown "$UDID"; L=$(phone large "iPhone 17 Pro Max") && { for T in 1 2 3; do sim 60 ui "$L" content_size accessibility-large; [ "$(sim 60 ui "$L" content_size)" = accessibility-large ] && break; sleep 5; done; echo "text size: $(sim 60 ui "$L" content_size)"; LONG=100 play "$L" large-talk BOT=quick SCENE=talk; LONG=420 play "$L" large-text BOT=some SCENE=visit SCENES=2 MOST=26; sim 60 ui "$L" content_size large; LONG=200 play "$L" large-child BOT=some SCENE=child SCENES=1 MOST=14; LONG=120 play "$L" large-pages BOT=quick SCENE=pages; xcrun simctl shutdown "$L"; };;
   pages) LONG=120 play "$UDID" pages BOT=quick SCENE=pages;;
-  real) LONG=3300 play "$UDID" real BOT=fluent SCENE=real;;
+  real) LONG=3300 BRING=${BRING:-} play "$UDID" real BOT=fluent SCENE=real PART=${PART:-};;
   motion) moving "$UDID" motion;;
 esac
 sleep 3 # the last lines of the log get lost without it

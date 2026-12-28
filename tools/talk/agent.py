@@ -6,7 +6,7 @@ A home is a dictionary, kept as a file: {"aama": {"kept": [{"by": "you"|"them", 
 python3 tools/talk/agent.py <home.json> <person> <2026-12-26T19:10> "line" ...    one visit: they speak first, then answer each line, then remember"""
 import datetime, json, os, pathlib, re, sys
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
-import check, free, one, two
+import check, free, one, teacher, two
 
 REPLY = one.reply if os.environ.get("ONE") else free.reply
 
@@ -72,6 +72,26 @@ def recall(home, who, now, talk):
     return [f'{"They told you" if x["by"] == "them" else "You told them"} ({ago(x["day"], now)}): {x["en"]}' for x in got]
 
 
+HUSH = re.compile(r"नभन(?!े)|नसुना|थाहा नदि|थाहा नहोस्|भन्नु ?(हुन्न|हुँदैन|भएन)|भन्नुहुन्न|गोप्य|सेक्रेट|don.?t (tell|let)|do not tell|\bsecret|between (us|you and me)|to yourself|mustn.?t know", re.I)
+
+
+ASKED = "asked you to tell nobody: "
+
+
+def open_to_all(kept, told):
+    """What may be mentioned at home: nothing that shares a word with what they asked to keep quiet, on this day or an earlier one."""
+    quiet = [two.bag(k["en"][len(ASKED):]) - two.DULL for k in kept if k["en"].startswith(ASKED)]; return [t for t in told if not any(q & two.bag(t["en"]) for q in quiet)]
+
+
+def hushed(talk):
+    """What they asked to keep quiet. No model is trusted with it: from such a talk nothing is passed on at home."""
+    mine = [i for i, m in enumerate(talk) if m["role"] == "user"]
+    for n, i in enumerate(mine):
+        after = talk[i + 1].get("means") or "" if i + 1 < len(talk) else ""
+        if HUSH.search(talk[i]["content"]) or HUSH.search(after): b = talk[mine[n - 1] + 1].get("means") if n else ""; return ASKED + (b or after or "what you talked about")
+    return ""
+
+
 REMEMBER = "\n\nBelow is a talk you just had. Which few things would you still know next week? Write at most five lines in simple English, at most twelve words each, only what was really said, each starting with \"They:\" or \"I:\":\n\"They: ...\" for what they told you about their own life.\n\"I: ...\" for what you told them about yourself or promised.\nWrite \"they\" for the person, never he or she. Say when, if it was about a day. Not what they only asked. No greetings, no food offered, no feelings about the talk."
 PASS = "You are {me} in a Nepali family. Which of these things, that {them} told you, would you naturally mention to {other} at home? Not what they asked you to keep to yourself, and not what's private or embarrassing. Answer with the numbers only, or \"none\"."
 
@@ -85,26 +105,16 @@ def remember(home, who, talk, now, port=0):
         if m and not re.match(r"(they )?asked\b", m[2], re.I) and not any(same(m[2], k["en"]) for k in new):
             me["kept"] = [k for k in me["kept"] if not (same(m[2], k["en"]) or same(k["en"], m[2]))]     # what's newer takes the place of what it's about: was buying, has bought
             new.append({"by": "them" if m[1] == "They" else "you", "en": m[2].strip(), "day": now.date().isoformat()})
-    new = new[:5]; me["kept"] = (me["kept"] + new)[-KEEP:]; me["talks"] += 1
-    theirs = [k for k in new if k["by"] == "them"]
-    if theirs:
+    quiet = hushed(talk)
+    new = new[:5]
+    if quiet: new.append({"by": "them", "en": quiet, "day": now.date().isoformat()})
+    me["kept"] = (me["kept"] + new)[-KEEP:]; me["talks"] += 1
+    theirs = open_to_all(me["kept"], [k for k in new if k["by"] == "them"])
+    if theirs and not quiet:
         r = free.ask([{"role": "system", "content": PASS.format(me=NAME[who], them="someone younger in the family", other=NAME[ALSO[who]])}, {"role": "user", "content": "\n".join(f"{i + 1}. {k['en']}" for i, k in enumerate(theirs))}], port, temperature=0, max_tokens=12)
         for i in {int(x) for x in re.findall(r"\d", r["text"])}:
             if 0 < i <= len(theirs): home.setdefault("family", []).append({"from": who, "en": theirs[i - 1]["en"], "day": now.date().isoformat()})
     return new
-
-
-TEACH = """You are the teacher of someone who learns to speak Nepali. You don't talk to them; you read their talk with {name} and quietly give {name} one small aim for the next turns. What this learner can do: {can}. Words they learned lately: {words}.
-Answer with one line in English, at most fifteen words, starting with "Aim:". For example: use the word for tomorrow once; say back what they meant, the right way, inside your answer; use a word of theirs again in another sentence; speak shorter. Nothing that {name} has already asked or said. If the talk goes well by itself, answer "Aim: none"."""
-
-
-def told_lines(who, talk): return [f'{"Learner" if m["role"] == "user" else NAME[who]}: {m["content"]}' + (f' ({m["en"]})' if m.get("en") else "") for m in talk[-6:]]
-
-
-def aim(who, talk, can, words=(), port=0):
-    said = "\n".join(told_lines(who, talk))
-    r = free.ask([{"role": "system", "content": TEACH.format(name=NAME[who], can=can, words=", ".join(words) or "none yet")}, {"role": "user", "content": said}], port, temperature=.2, seed=1, max_tokens=30)
-    t = r["text"].strip().split("\n")[0].partition("Aim:")[2].strip(); return "" if t.lower().startswith("none") else t
 
 
 BACK = "Say in plain English what this Nepali sentence means, exactly as it stands, also when it's odd. One short line."
@@ -126,13 +136,12 @@ def close(a, b):
     x, y = two.bag(a) - two.DULL, two.bag(re.split(r"[(\n]", b)[0]) - two.DULL; return len(x & y) / max(1, len(x | y)) - (.5 if ODD.search(b) else 0)
 
 
-def visit(home, who, now, said, lex, level="", can="talks in whole sentences", port=0, show=print, teacher=False):
+def visit(home, who, now, said, lex, level="", can="talks in whole sentences", port=0, show=print, hints=True):
     day(home, who, now, port); once = mind(home, who, now, [], port=port); head = (lambda t, a="": {**once, "aim": a}) if REPLY is one.reply else (lambda t, a="": mind(home, who, now, t, a, port)); talk = [{"role": "user", "content": two.ENTER}]; r = opener(who, talk, lex, level, port, head(talk)) if REPLY is one.reply else REPLY(who, talk, lex, level, port=port, mind=head(talk)); show(f"-- {when(now)}\n  {who}: {r['text']}  ({r['en']})  {'; '.join(r['faults'])}")
-    talk = [{"role": "assistant", "content": r["text"], "en": r["en"], "faults": r["faults"]}]; hint = ""
+    talk = [{"role": "assistant", "content": r["text"], "en": r["en"], "faults": r["faults"]}]
     for l in said:
-        talk.append({"role": "user", "content": l}); talk[-1]["note"] = one.note(talk, head(talk, hint), recall(home, who, now, talk)); r = REPLY(who, talk, lex, level, port=port, mind=head(talk, hint)); talk.append({"role": "assistant", "content": r["text"], "means": r["means"], "en": r["en"], "faults": r["faults"], "ms": r["ms"], "tokens": [r.get("in"), r.get("out")], "others": [t["text"] for t in r["tries"] if t["text"] != r["text"]], **({"aim": hint} if hint else {})}); used, hint = hint, ""
+        talk.append({"role": "user", "content": l}); hint = teacher.aim(talk) if hints else ""; talk[-1]["note"] = one.note(talk, head(talk, hint), recall(home, who, now, talk)); r = REPLY(who, talk, lex, level, port=port, mind=head(talk, hint)); talk.append({"role": "assistant", "content": r["text"], "means": r["means"], "en": r["en"], "faults": r["faults"], "ms": r["ms"], "tokens": [r.get("in"), r.get("out")], "others": [t["text"] for t in r["tries"] if t["text"] != r["text"]], **({"aim": hint} if hint else {})}); used, hint = hint, ""
         show(f"  you: {l}  ({r['means']})\n  {who}: {r['text']}  ({r['en']})  [{r['ms']} ms{', ' + '; '.join(r['faults']) if r['faults'] else ''}]" + (f"  aim: {used}" if used else ""))
-        if teacher and len(talk) % 4 == 1: hint = aim(who, talk, can, port=port)
     new = remember(home, who, talk, now, port); show("  keeps: " + " / ".join(f'{k["by"]}: {k["en"]}' for k in new) + "\n  family: " + " / ".join(f'{f["from"]}: {f["en"]}' for f in home.get("family", [])))
     return talk
 
@@ -140,5 +149,5 @@ def visit(home, who, now, said, lex, level="", can="talks in whole sentences", p
 if __name__ == "__main__":
     f = pathlib.Path(sys.argv[1]); home = json.loads(f.read_text(encoding="utf-8")) if f.exists() else {}
     lex = check.load(pathlib.Path(__file__).resolve().parents[2] / "Core/Sources/NepaliCore/Resources/words.txt")
-    t = visit(home, sys.argv[2], datetime.datetime.fromisoformat(sys.argv[3]), sys.argv[4:], lex, os.environ.get("LEVEL", ""), show=lambda s: print(s, flush=True), teacher=bool(os.environ.get("TEACHER"))); home.setdefault("visits", []).append({"who": sys.argv[2], "at": sys.argv[3], "talk": t})
+    t = visit(home, sys.argv[2], datetime.datetime.fromisoformat(sys.argv[3]), sys.argv[4:], lex, os.environ.get("LEVEL", ""), show=lambda s: print(s, flush=True), hints=not os.environ.get("ALONE")); home.setdefault("visits", []).append({"who": sys.argv[2], "at": sys.argv[3], "talk": t})
     f.write_text(json.dumps(home, ensure_ascii=False, indent=1), encoding="utf-8")

@@ -1,0 +1,31 @@
+# talk | said in Nepali | what it means | as our small model understood it. Made up for this test, by Claude
+A1|म त आज बसमा छाता बिर्सेर आएछु|I left my umbrella on the bus today.|I forgot my umbrella and came on the bus today.
+A1|अनि नयाँ जुत्ताले खुट्टा काट्यो|And my new shoes gave me blisters.|And the new shoes cut my legs.
+A1|तल्लो घरमा बच्चा जन्मियो रे, थाहा छ?|I heard there's a new baby in the house below us, did you know?|Did you know there was a baby in the house?
+A1|बुबाको जन्मदिनमा घडी दिऊँ भनेको, उहाँलाई नभन्नु है|I want to give Buwa a watch for his birthday. Don't tell him, okay?|I said I will give the clock on my father's birthday don't tell him.
+A1|कस्तो घडी मन पर्ला उहाँलाई?|What kind of watch would he like?|What time did she like it?
+A1|यो महिना बत्तीको बिल धेरै आयो|The electricity bill is high this month.|The bill was high this month.
+A1|मैले मःम बनाउन सिकेँ, तर सबै फुट्यो|I learned to make momo, but they all fell apart.|I learned how to make mango but it all broke down.
+A1|ल म सुत्न जान्छु, आँखै खुलेन|I'm going to bed, I can't keep my eyes open.|I'm going to bed with my eyes open.
+A2|घडी किनेँ, हेर्नुस् त|I bought the watch. Look!|I bought a watch look at it.
+A2|बुबाले थाहा पाउनुभयो कि?|Did Buwa find out?|Did your father know?
+A2|छाता त भेटिएन|I never found the umbrella.|I couldn't find an umbrella.
+A2|अस्ति मैले के बनाएको थिएँ, याद छ?|Do you remember what I cooked the other day?|Yes remember what I made?
+A2|आमा, सानो हुँदा के खेल्नुहुन्थ्यो?|What did you play when you were little?|Mommy what did you play when you were young?
+A2|साथीले पैसा सापट माग्यो, के गरूँ?|A friend asked to borrow money from me. What should I do?|The friend asked for money what should I do?
+A2|मेरो सर्टको टाँक झर्‍यो|A button came off my shirt.|My shirt is torn.
+A2|कमला सानिमाको फोन आयो?|Did your sister Kamala call?|Did you get a call from Kamla Sanima?
+B1|बुबा, के सोचिरहनुभएको?|What are you thinking about?|What were you thinking?
+B1|आमा र मैले के कुरा गरेको, सुन्नुभयो?|Did you hear what Aama and I were talking about?|What were we talking about? Did you hear me.
+B1|जन्मदिनमा के चाहिन्छ हजुरलाई?|What would you like for your birthday?|What do you want for your birthday?
+B1|आज बैंकमा दुई घण्टा लाइन बसेँ|I stood in line at the bank for two hours today.|I was in line at the bank for two hours today.
+B1|साथीहरूसँग फुटबल खेल्दा खुट्टा मर्कियो|I twisted my ankle playing football with friends.|My legs hurt while playing football with my friends.
+B1|भित्तामा भएको त्यो फोटोमा को को हो?|Who are the people in that photo on the wall?|Who is in that photo on the wall?
+B1|भान्जीको जाँच छ भोलि, डराइरहेकी छे|My niece has an exam tomorrow and she's nervous.|Your niece has an exam tomorrow she is scared.
+B1|एक गेम चेस खेल्ने हो?|Shall we play a game of chess?|You want to play chess one game?
+L1|म... काम गर्छु... अस्पताल|I... work... hospital.|I.. work.. hospital.
+L1|हिजो पानी पर्छ, म भिज्छु|Yesterday it rains, I get wet.|It rained yesterday I'll get wet.
+L1|बिस्तारै भन्नुस् न|Please say it slowly.|Say it slowly.
+L1|यो मिठो छैन... होइन, मिठो छ!|This isn't tasty... no, it is tasty!|It's not sweet.. No it's sweet.
+L1|मलाई झ्याल बन्द|Me window close.|Close the window for me.
+L1|आज म थाक्यो|Today I tired.|I'm tired today.

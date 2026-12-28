@@ -7,7 +7,7 @@ import NepaliCore
 import os
 import UIKit
 
-/// What a free talk needs beside the app: the model that makes up what they say, and the two voices. 3.6 GB, so it only comes when someone asks for it.
+/// What a free talk needs beside the app: the model that makes up what they say, the two voices, and what tells which memory a line is about. 3.9 GB, so it only comes when someone asks for it.
 /// One fixed version of each, and nothing is used that differs from it by a byte.
 @MainActor @Observable final class Supplies {
     struct Part: Sendable { let name: String, bytes: Int64, hash: String, from: URL }
@@ -16,7 +16,8 @@ import UIKit
     nonisolated static let parts: [Part] = [
         Part(name: "gemma-4-E4B-it.litertlm", bytes: 3_486_040_064, hash: "5fe10535721076d52470ace26f54952b1648fbbaf5e56f707e5432a74dc5bd1d", from: URL(string: "https://huggingface.co/litert-community/gemma-4-E4B-it-litert-lm/resolve/b36a48015f01c40eb6f973fc4dd3b7e67d1f734e/gemma-4-E4B-it.litertlm")!),
         Part(name: "mother.onnx", bytes: 76_786_611, hash: "4c917f2346a79d2f8d66eac1ecf5e7ca88777036e5930564d514c1e01f1e833c", from: URL(string: "https://huggingface.co/rhasspy/piper-voices/resolve/6992629d6fdfcf57cbf19cae34e747a532a390f6/ne/ne_NP/google/medium/ne_NP-google-medium.onnx")!),
-        Part(name: "father.onnx", bytes: 63_221_984, hash: "093c497b0cbe9385bb3af2f2cf3fbc400fe1e07803b2ab43e369c49991ba7e82", from: URL(string: "https://huggingface.co/rhasspy/piper-voices/resolve/6992629d6fdfcf57cbf19cae34e747a532a390f6/ne/ne_NP/chitwan/medium/ne_NP-chitwan-medium.onnx")!)]
+        Part(name: "father.safetensors", bytes: 159_142_672, hash: "52755248892a422350bc738874bb5454f669dbaa86fc913fedc58744cbfbc374", from: URL(string: "https://huggingface.co/paudelapil/nepali_tts/resolve/f20d12ae29ea77f59e6b067d706be59031eddb22/model.safetensors")!),
+        Part(name: "meaning.litertlm", bytes: 164_626_432, hash: "2d079ee2f6f066b1f368e8d7c819f55214eaef1d0513b312321901f30ab286fb", from: URL(string: "https://huggingface.co/litert-community/embeddinggemma-2-text-270m-litert-lm/resolve/9be6e8b90982095dc05c2bd162e4b954ee4dbac7/embeddinggemma-2-text-270m.litertlm")!)]
     nonisolated static let total = parts.map(\.bytes).reduce(0, +)
     nonisolated static let folder: URL = {
         var u = URL.applicationSupportDirectory.appending(path: "Talk", directoryHint: .isDirectory); try? FileManager.default.createDirectory(at: u, withIntermediateDirectories: true)
@@ -24,34 +25,60 @@ import UIKit
     }()
     nonisolated static func file(_ name: String) -> URL { folder.appending(path: name) }
     /// A file only gets its name once it was checked.
-    nonisolated static var isHere: Bool { parts.allSatisfy { ((try? FileManager.default.attributesOfItem(atPath: file($0.name).path)[.size]) as? NSNumber)?.int64Value == $0.bytes } }
+    nonisolated static var isAll: Bool { parts.allSatisfy(isWhole) }
+    /// Enough for a talk. Without the last part the memory goes by the words alone, so nobody has to wait for that one.
+    nonisolated static var isHere: Bool { parts.dropLast().allSatisfy(isWhole) }
 
     private(set) var state: State = Supplies.isHere ? .ready : .missing
-    @ObservationIgnored private var work: Task<Void, Never>?
+    /// Bytes that came in so far, by part.
+    @ObservationIgnored private var bytes: [String: Int64] = [:]
+    @ObservationIgnored private var isChecking = false
+    @ObservationIgnored private lazy var courier = Courier()
+    /// They asked for it, and it isn't all here: it goes on whenever the app opens.
+    @ObservationIgnored private var isWanted: Bool { get { UserDefaults.standard.bool(forKey: "supplies") } set { UserDefaults.standard.set(newValue, forKey: "supplies") } }
+    private init() {
+        // The model is here, and only something small was changed by an update: that comes without asking again.
+        if state != .ready, let model = Self.parts.first, Self.isWhole(model) { isWanted = true }
+        try? FileManager.default.removeItem(at: Self.file("father.onnx")) // the father's voice up to build 22
+        if state == .ready, !Self.isAll { isWanted = true }
+        if isWanted { if state != .ready { state = .coming(0) }; Task { await goOn() } }
+    }
 
     func fetch() {
-        guard work == nil, state != .ready else { return }
+        guard state != .ready else { return }
+        let has = Self.parts.reduce(Int64(0)) { $0 + (Self.isWhole($1) ? $1.bytes : 0) }
         let free = (try? Self.folder.resourceValues(forKeys: [.volumeAvailableCapacityForImportantUsageKey]))?.volumeAvailableCapacityForImportantUsage ?? .max
-        guard free > Self.total + 1_000_000_000 else { state = .stopped("There isn't enough room on this iPhone. It takes 3.6 GB, and a little more while it comes in."); return }
-        state = .coming(0); UIApplication.shared.isIdleTimerDisabled = true
-        work = Task {
-            defer { work = nil; UIApplication.shared.isIdleTimerDisabled = false }
-            do {
-                var before: Int64 = 0
-                for p in Self.parts {
-                    let to = Self.file(p.name); defer { before += p.bytes }
-                    if ((try? FileManager.default.attributesOfItem(atPath: to.path)[.size]) as? NSNumber)?.int64Value == p.bytes { continue }
-                    let start = before, got = try await Fetch.run(p) { n in Task { @MainActor in if case .coming = Supplies.shared.state { Supplies.shared.state = .coming(Double(start + n) / Double(Self.total)) } } }
-                    state = .checking; guard try await Self.isRight(got, p) else { try? FileManager.default.removeItem(at: got); throw Trouble.changed }
-                    try? FileManager.default.removeItem(at: to); try FileManager.default.moveItem(at: got, to: to); state = .coming(Double(before + p.bytes) / Double(Self.total))
-                }
-                state = .ready
-            } catch is CancellationError { state = .missing } catch Trouble.changed { state = .stopped("What came in isn't the file we expect, so it was thrown away.") } catch { state = .stopped("It stopped on the way. What's here already is kept.") }
+        guard free > Self.total - has + 1_000_000_000 else { state = .stopped("There isn't enough room on this iPhone. It takes 3.9 GB, and a little more while it comes in."); return }
+        isWanted = true; state = .coming(0); Task { await goOn() }
+    }
+    func stop() { isWanted = false; state = .missing; Task { await courier.stop() } }
+    func remove() { stop(); for p in Self.parts { try? FileManager.default.removeItem(at: Self.file(p.name)); try? FileManager.default.removeItem(at: Self.file(p.name + ".part")) }; try? FileManager.default.removeItem(at: Self.folder.appending(path: "cache")); state = .missing }
+
+    /// Takes up whatever is still on its way, looks through what came in, and asks for the rest.
+    fileprivate func goOn() async {
+        guard isWanted, !isChecking else { return }; isChecking = true; defer { isChecking = false }
+        while isWanted {
+            while let p = Self.parts.first(where: Self.isIn) {
+                if p.bytes > 1_000_000_000 { state = .checking }
+                let got = Self.file(p.name + ".part")
+                guard (try? await Self.isRight(got, p)) == true else { try? FileManager.default.removeItem(at: got); isWanted = false; if !Self.isHere { state = .stopped("What came in isn't the file we expect, so it was thrown away.") }; return }
+                try? FileManager.default.removeItem(at: Self.file(p.name)); try? FileManager.default.moveItem(at: got, to: Self.file(p.name))
+            }
+            if Self.isHere, state != .ready { state = .ready }; if Self.isAll { isWanted = false; return }
+            await courier.bring(Self.parts.filter { !Self.isWhole($0) && !Self.isIn($0) })
+            if !Self.parts.contains(where: Self.isIn) { if isWanted, !Self.isHere { show() }; return } // one may have come in meanwhile
         }
     }
-    func stop() { work?.cancel() }
-    func remove() { stop(); for p in Self.parts { try? FileManager.default.removeItem(at: Self.file(p.name)) }; try? FileManager.default.removeItem(at: Self.folder.appending(path: "cache")); state = .missing }
-    private enum Trouble: Error { case changed }
+    /// It came in, and nobody has looked at it yet.
+    private nonisolated static func isIn(_ p: Part) -> Bool { !isWhole(p) && FileManager.default.fileExists(atPath: file(p.name + ".part").path) }
+    private func show() { state = .coming(Double(Self.parts.reduce(Int64(0)) { $0 + (Self.isWhole($1) ? $1.bytes : min($1.bytes, bytes[$1.name] ?? 0)) }) / Double(Self.total)) }
+    @ObservationIgnored private var tries = 0
+    fileprivate func came(_ n: Int64, of name: String) { if n > bytes[name] ?? 0 { tries = 0 }; bytes[name] = n; if case .coming = state { show() } }
+    fileprivate func broke(_ e: any Error) { guard isWanted else { return }; Openings.note("the download broke off: \(e)"); tries += 1; if tries > 2 { courier.isOwn = true }
+        guard tries < 12 else { tries = 0; if !Self.isHere { state = .stopped("It stopped on the way. What's here already is kept.") }; return }
+        Task { try? await Task.sleep(for: .seconds(2 << min(tries, 5))); await goOn() } // a line that breaks off for a moment is nothing to tell anybody
+    }
+    nonisolated static func isWhole(_ p: Part) -> Bool { ((try? FileManager.default.attributesOfItem(atPath: file(p.name).path)[.size]) as? NSNumber)?.int64Value == p.bytes }
 
     private nonisolated static func isRight(_ u: URL, _ p: Part) async throws -> Bool {
         try await Task.detached(priority: .utility) {
@@ -62,28 +89,40 @@ import UIKit
     }
 }
 
-/// One file from the network, going on where it stopped.
-private final class Fetch: NSObject, URLSessionDownloadDelegate, @unchecked Sendable {
-    private let part: Supplies.Part, tell: @Sendable (Int64) -> Void
-    private var done: CheckedContinuation<URL, any Error>?, got: URL?, task: URLSessionDownloadTask?
-    private var rest: URL { Supplies.file(part.name + ".rest") }
-    private init(_ p: Supplies.Part, _ t: @escaping @Sendable (Int64) -> Void) { part = p; tell = t }
+/// Brings the files over Wi-Fi. The iPhone itself does it, so it goes on when the app is closed, and it takes up again what broke off.
+private final class Courier: NSObject, URLSessionDownloadDelegate, @unchecked Sendable {
+    private lazy var steady = make(.background(withIdentifier: "com.diwaspoudel.nepalibhasha.talk"))
+    /// The iPhone's own way broke off again and again without a byte: then the app fetches it itself, as long as it's open.
+    private lazy var own = make(.default)
+    @MainActor var isOwn = false
+    private func make(_ c: URLSessionConfiguration) -> URLSession {
+        c.allowsExpensiveNetworkAccess = false; c.allowsCellularAccess = false; c.isDiscretionary = false; c.sessionSendsLaunchEvents = true
+        return URLSession(configuration: c, delegate: self, delegateQueue: nil)
+    }
+    private static func rest(_ n: String) -> URL { Supplies.file(n + ".rest") }
 
-    static func run(_ p: Supplies.Part, tell: @escaping @Sendable (Int64) -> Void) async throws -> URL {
-        let f = Fetch(p, tell), c = URLSessionConfiguration.default; c.waitsForConnectivity = true; c.allowsExpensiveNetworkAccess = false // over Wi-Fi only
-        let s = URLSession(configuration: c, delegate: f, delegateQueue: nil); defer { s.finishTasksAndInvalidate() }
-        let t = (try? Data(contentsOf: f.rest)).map { s.downloadTask(withResumeData: $0) } ?? s.downloadTask(with: p.from); f.task = t
-        return try await withTaskCancellationHandler { try await withCheckedThrowingContinuation { f.done = $0; t.resume() } } onCancel: { t.cancel { d in try? d?.write(to: f.rest) } }
+    func bring(_ parts: [Supplies.Part]) async {
+        let isMine = await isOwn, session = isMine ? own : steady
+        if isMine { for t in await steady.allTasks { t.cancel() } }
+        let on = Set(await session.allTasks.filter { $0.state == .running || $0.state == .suspended }.compactMap(\.taskDescription))
+        for p in parts where !on.contains(p.name) {
+            let t = (try? Data(contentsOf: Self.rest(p.name))).map { session.downloadTask(withResumeData: $0) } ?? session.downloadTask(with: p.from)
+            t.taskDescription = p.name; t.countOfBytesClientExpectsToReceive = p.bytes; t.resume()
+        }
     }
-    func urlSession(_: URLSession, downloadTask _: URLSessionDownloadTask, didWriteData _: Int64, totalBytesWritten n: Int64, totalBytesExpectedToWrite _: Int64) { tell(n) }
+    func stop() async { for t in await steady.allTasks + own.allTasks { if let d = t as? URLSessionDownloadTask, let n = d.taskDescription, let r = await d.cancelByProducingResumeData() { try? r.write(to: Self.rest(n)) } else { t.cancel() } } }
+
+    func urlSession(_: URLSession, downloadTask t: URLSessionDownloadTask, didWriteData _: Int64, totalBytesWritten n: Int64, totalBytesExpectedToWrite _: Int64) { if let p = t.taskDescription { Task { @MainActor in Supplies.shared.came(n, of: p) } } }
+    func urlSession(_: URLSession, downloadTask t: URLSessionDownloadTask, didResumeAtOffset n: Int64, expectedTotalBytes _: Int64) { if let p = t.taskDescription { Task { @MainActor in Supplies.shared.came(n, of: p) } } }
     func urlSession(_: URLSession, downloadTask t: URLSessionDownloadTask, didFinishDownloadingTo u: URL) {
-        guard (t.response as? HTTPURLResponse).map({ (200..<300).contains($0.statusCode) }) == true else { return }
-        let keep = Supplies.file(part.name + ".part"); try? FileManager.default.removeItem(at: keep); if (try? FileManager.default.moveItem(at: u, to: keep)) != nil { got = keep }
+        guard let n = t.taskDescription, (t.response as? HTTPURLResponse).map({ (200..<300).contains($0.statusCode) }) ?? true else { return }
+        let to = Supplies.file(n + ".part"); try? FileManager.default.removeItem(at: to); try? FileManager.default.moveItem(at: u, to: to)
     }
-    func urlSession(_: URLSession, task _: URLSessionTask, didCompleteWithError e: (any Error)?) {
-        if let e { if let d = (e as NSError).userInfo[NSURLSessionDownloadTaskResumeData] as? Data { try? d.write(to: rest) }; done?.resume(throwing: (e as? URLError)?.code == .cancelled ? CancellationError() : e) }
-        else if let got { try? FileManager.default.removeItem(at: rest); done?.resume(returning: got) } else { try? FileManager.default.removeItem(at: rest); done?.resume(throwing: URLError(.badServerResponse)) }
-        done = nil
+    func urlSession(_: URLSession, task t: URLSessionTask, didCompleteWithError e: (any Error)?) {
+        guard let n = t.taskDescription else { return }
+        if let e { if (e as? URLError)?.code == .cancelled { return }; if let d = (e as NSError).userInfo[NSURLSessionDownloadTaskResumeData] as? Data { try? d.write(to: Self.rest(n)) } else { try? FileManager.default.removeItem(at: Self.rest(n)) }; Task { @MainActor in Supplies.shared.broke(e) }; return }
+        try? FileManager.default.removeItem(at: Self.rest(n)); let isHere = FileManager.default.fileExists(atPath: Supplies.file(n + ".part").path)
+        Task { @MainActor in if isHere { await Supplies.shared.goOn() } else { Supplies.shared.broke(URLError(.badServerResponse)) } }
     }
 }
 
@@ -91,41 +130,109 @@ private final class Fetch: NSObject, URLSessionDownloadDelegate, @unchecked Send
 /// Google's Gemma 4 E4B on this iPhone. It makes up what the people in a free talk say. No network, no account.
 actor Talker: Mind {
     static let shared = Talker()
+    enum Trouble: Error { case noModel, letGo }
     private var engine: Engine?, watch: Task<Void, Never>?
-    enum Trouble: Error { case noModel }
+    /// Only one opening and one letting go at a time, and never both. How many answers are being written with the engine right now.
+    private var opening: Task<Void, any Error>?, leaving: Task<Void, Never>?, uses = 0
 
-    /// Opening takes several seconds, and longer the first time.
+    /// Opening takes several seconds, and longer the first time. Whoever asks while it opens waits for the same opening.
     func wake() async throws {
-        if engine != nil { return }
+        while true {
+            if let leaving { await leaving.value; continue }
+            if engine != nil { return }
+            if opening == nil { opening = Task { defer { opening = nil }; try await openUp() } }
+            try await opening?.value
+        }
+    }
+    private func openUp() async throws {
         guard Supplies.isHere else { throw Trouble.noModel }
-        let cache = Supplies.folder.appending(path: "cache", directoryHint: .isDirectory); try? FileManager.default.createDirectory(at: cache, withIntermediateDirectories: true)
+        let cache = Supplies.folder.appending(path: "cache", directoryHint: .isDirectory), file = Supplies.file(Supplies.parts[0].name).path
         // The quickest way first. Where a phone won't have it, the next one, so that a talk is slow at worst.
         var ways: [(String, Backend, Bool)] = [("processor", .cpu(), true)]
         #if !targetEnvironment(simulator)
         ways = [("graphics chip", .gpu, true), ("graphics chip, one word at a time", .gpu, false), ("processor", .cpu(), false)]
         #endif
-        var why: (any Error)?
-        for (name, on, ahead) in ways {
-            do {
-                let file = Supplies.file(Supplies.parts[0].name).path
-                let e = Engine(engineConfig: ahead ? try EngineConfig(modelPath: file, backend: on, maxNumTokens: 4096, cacheDir: cache.path, speculativeDecodingConfig: SpeculativeDecodingConfig(mode: .adaptive)) : try EngineConfig(modelPath: file, backend: on, maxNumTokens: 4096, cacheDir: cache.path))
-                try await e.initialize(); engine = e; UserDefaults.standard.set(name, forKey: "talker"); why = nil; break
-            } catch { try Task.checkCancellation(); print("the model didn't open on the \(name): \(error)"); why = error }
+        var why: any Error = Trouble.noModel
+        for round in 0..<2 { // the second time without what the first openings left on the disk, in case that's broken
+            if round == 1 { try? FileManager.default.removeItem(at: cache) }
+            try? FileManager.default.createDirectory(at: cache, withIntermediateDirectories: true)
+            for (name, on, ahead) in ways {
+                let had = Self.left, at = ContinuousClock.now, took = { Int((ContinuousClock.now - at) / .milliseconds(1)) }
+                do {
+                    let e = Engine(engineConfig: ahead ? try EngineConfig(modelPath: file, backend: on, maxNumTokens: 4096, cacheDir: cache.path, speculativeDecodingConfig: SpeculativeDecodingConfig(mode: .adaptive)) : try EngineConfig(modelPath: file, backend: on, maxNumTokens: 4096, cacheDir: cache.path))
+                    try await e.initialize(); engine = e; UserDefaults.standard.set(name, forKey: "talker"); Openings.note("opened on the \(name) in \(took()) ms, \(had) MB left before, \(Self.left) after, \(heldMegabytes()) MB held"); look(); return
+                } catch { why = error; Openings.note("didn't open on the \(name) after \(took()) ms, \(had) MB left before, \(Self.left) after: \(error)") }
+                await settle()
+            }
         }
-        if let why { throw why }
-        if watch == nil { watch = Task { for await _ in NotificationCenter.default.notifications(named: UIApplication.didEnterBackgroundNotification).map({ _ in true }) { rest() } } } // iOS closes an app that holds this much in the background
+        throw why
     }
+    /// iOS closes an app that holds this much in the background. A look at something else for half a minute keeps it, a longer one doesn't.
+    private func look() {
+        guard watch == nil else { return }
+        watch = Task {
+            await withTaskGroup(of: Void.self) { g in
+                g.addTask { for await _ in NotificationCenter.default.notifications(named: UIApplication.didEnterBackgroundNotification).map({ _ in true }) { await self.away() } }
+                g.addTask { for await _ in NotificationCenter.default.notifications(named: UIApplication.willEnterForegroundNotification).map({ _ in true }) { await self.back() } }
+            }
+        }
+    }
+    private var grace: Task<Void, Never>?
+    private func away() {
+        for c in running { try? c.cancel() } // the graphics chip isn't for apps in the background
+        grace?.cancel(); grace = Task {
+            let id = await UIApplication.shared.beginBackgroundTask(withName: "talk"); defer { Task { await UIApplication.shared.endBackgroundTask(id) } }
+            // As long as iOS lets the app work on, about half a minute: then it has to be gone, or iOS closes the whole app.
+            for _ in 0..<120 where !Task.isCancelled { if await UIApplication.shared.backgroundTimeRemaining < 9 { break }; try? await Task.sleep(for: .milliseconds(500)) }
+            if !Task.isCancelled { await rest("in the background") }
+        }
+    }
+    private func back() { grace?.cancel(); grace = nil }
+
     /// The talk that's going on, and how it was before the last line, in case the answer to that doesn't count.
     private var now: Conversation?, before: Conversation?
-    func rest() { now?.close(); before?.close(); now = nil; before = nil; engine = nil }
+    private var running: [Conversation] = []
+    /// Lets the model go, and only comes back once it's really gone: a second one beside it wouldn't fit.
+    func rest(_ why: String = "asked to") async {
+        if leaving == nil { leaving = Task { await letGo(why); leaving = nil } }
+        await leaving?.value
+    }
+    private func letGo(_ why: String) async {
+        _ = try? await opening?.value; guard engine != nil else { return }
+        let had = Self.left; for c in running { try? c.cancel() }
+        while uses > 0 { try? await Task.sleep(for: .milliseconds(20)) }
+        end(); await Sayer.shared.rest(); await Senses.shared.rest(); weak var old = engine; engine = nil; var n = 0
+        while old != nil, n < 200 { n += 1; try? await Task.sleep(for: .milliseconds(25)) }
+        await settle(); Openings.note("let go, \(why): \(had) MB left before, \(Self.left) after\(old == nil ? "" : ", and something still held it")")
+    }
+    /// The talk is over: what was read for it needn't stay beside what's worked out afterwards.
+    func end() { now?.close(); before?.close(); now = nil; before = nil }
+    /// The phone gives memory back a little later than the app does.
+    private func settle() async { var last = -1, n = 0; while abs(Self.left - last) > 20, n < 20 { last = Self.left; n += 1; try? await Task.sleep(for: .milliseconds(150)) } }
+    private nonisolated static var left: Int { os_proc_available_memory() / 1_048_576 }
 
-    private func open(_ r: Request, _ messages: [Part], seed: Int) async throws -> Conversation {
-        try await wake(); try Task.checkCancellation(); guard let engine else { throw Trouble.noModel }
+    /// Everything that writes goes through here, so that nobody lets go of the engine under it.
+    private func using<T>(_ work: (Engine) async throws -> T) async throws -> T {
+        while true {
+            try await wake(); guard leaving == nil, let engine else { continue }
+            uses += 1; defer { uses -= 1 }
+            let r = try await work(engine); try Task.checkCancellation(); if leaving != nil { throw Trouble.letGo }; return r
+        }
+    }
+    private func open(_ e: Engine, _ r: Request, _ messages: [Part], seed: Int) async throws -> Conversation {
         let how = try SamplerConfig(topK: r.warmth == 0 ? 1 : 64, topP: 0.95, temperature: Float(max(r.warmth, 0.01)), seed: seed)
         let all = messages.map { Message($0.text, role: $0.fromModel ? .model : .user) }
-        return try await engine.createConversation(with: ConversationConfig(systemMessage: Message(r.system, role: .system), initialMessages: all, samplerConfig: how))
+        return try await e.createConversation(with: ConversationConfig(systemMessage: Message(r.system, role: .system), initialMessages: all, samplerConfig: how))
     }
-    func load(_ r: Request) async throws { now?.close(); before?.close(); before = nil; now = nil; now = try await open(r, r.messages, seed: 5) }
+    /// One line out of a conversation. Broken off in the middle is an error, never a shorter line.
+    private func hear(_ c: Conversation, _ text: String, _ most: Int, _ tell: (String) -> Void = { _ in }) async throws -> String {
+        running.append(c); defer { running.removeAll { $0 === c } }; var out = "", isWhole = false
+        for try await m in c.sendMessageStream(Message(text), maxOutputTokens: most) { try Task.checkCancellation(); if m.finishReason != nil { isWhole = true }; let t = m.toString; if !t.isEmpty { out += t; tell(out) } }
+        try Task.checkCancellation(); if !isWhole { throw Trouble.letGo }; return out
+    }
+
+    func load(_ r: Request) async throws { end(); try await using { e in now = try await open(e, r, r.messages, seed: 5) } }
+    func isLoaded() -> Bool { leaving == nil && now?.isAlive == true }
     nonisolated func say(_ text: String, most: Int, again: Bool) -> AsyncThrowingStream<String, any Error> {
         AsyncThrowingStream { c in
             let t = Task { do { try await self.answer(text, most, again) { c.yield($0) }; c.finish() } catch { c.finish(throwing: error) } }
@@ -134,24 +241,64 @@ actor Talker: Mind {
     }
     private func answer(_ text: String, _ most: Int, _ again: Bool, _ tell: (String) -> Void) async throws {
         if again, let b = before { now?.close(); now = b; before = nil }
-        guard let c = now, c.isAlive else { throw Trouble.noModel }
-        before?.close(); before = try c.clone(); var out = ""
-        for try await m in c.sendMessageStream(Message(text), maxOutputTokens: most) { try Task.checkCancellation(); let t = m.toString; if !t.isEmpty { out += t; tell(out) } }
+        try await using { _ in
+            guard let c = now, c.isAlive else { throw Trouble.letGo }
+            before?.close(); before = try c.clone(); _ = try await hear(c, text, most, tell)
+        }
     }
 
+    /// The small models read and write on the processor, so that Gemma has the graphics chip for itself.
+    nonisolated func nepali(_ english: String) async throws -> [String] { try await Sayer.shared.say(english) }
+    nonisolated func sense(_ text: String) async -> [Float]? { await Senses.shared.of(text) }
+
     func write(_ r: Request, seed: Int) async throws -> String {
-        let c = try await open(r, Array(r.messages.dropLast()), seed: seed); defer { c.close() }
-        var out = ""
-        for try await m in c.sendMessageStream(Message(r.messages.last!.text), maxOutputTokens: r.most) { out += m.toString }
-        return out
+        try await using { e in
+            let c = try await open(e, r, Array(r.messages.dropLast()), seed: seed); defer { c.close() }
+            return try await hear(c, r.messages.last!.text, r.most)
+        }
     }
+}
+/// Google's EmbeddingGemma 2, 270 million numbers: says in numbers what a line is about. For finding what a line brings up in the family's memory.
+actor Senses {
+    static let shared = Senses()
+    private var engine: EmbeddingEngine?, isBroken = false
+    func wake() async {
+        guard engine == nil, !isBroken, let p = Supplies.parts.first(where: { $0.name == "meaning.litertlm" }), Supplies.isWhole(p) else { return }
+        let at = ContinuousClock.now, cache = Supplies.folder.appending(path: "cache", directoryHint: .isDirectory); try? FileManager.default.createDirectory(at: cache, withIntermediateDirectories: true)
+        do { let e = EmbeddingEngine(config: try EmbeddingEngineConfig(modelPath: Supplies.file(p.name).path, backend: .cpu(threadCount: 2), cacheDir: cache.path, maxInputLength: 256)); try await e.initialize(); engine = e; Openings.note("the meaning opened in \(Int((ContinuousClock.now - at) / .milliseconds(1))) ms, \(heldMegabytes()) MB held") }
+        catch { isBroken = true; Openings.note("the meaning didn't open: \(error)") }
+    }
+    func of(_ text: String) async -> [Float]? { await wake(); return try? await engine?.computeEmbedding(contents: [.text(text)]).embedding }
+    /// It's small and quick to open, but in the background every bit counts.
+    func rest() { engine = nil }
 }
 #else
 /// Google's runtime doesn't run on the simulator of an Intel Mac, so a build for that one goes without it.
-actor Talker: Mind { static let shared = Talker(); enum Trouble: Error { case noModel }; func wake() async throws { throw Trouble.noModel }; func rest() {}; func write(_: Request, seed: Int) async throws -> String { throw Trouble.noModel }; func load(_: Request) async throws { throw Trouble.noModel }; nonisolated func say(_: String, most: Int, again: Bool) -> AsyncThrowingStream<String, any Error> { .init { $0.finish(throwing: Trouble.noModel) } } }
+actor Talker: Mind { static let shared = Talker(); enum Trouble: Error { case noModel }; func wake() async throws { throw Trouble.noModel }; func rest(_ why: String = "") {}; func end() {}; func isLoaded() -> Bool { false }; func write(_: Request, seed: Int) async throws -> String { throw Trouble.noModel }; func load(_: Request) async throws { throw Trouble.noModel }; func nepali(_: String) async throws -> [String] { throw Trouble.noModel }; nonisolated func say(_: String, most: Int, again: Bool) -> AsyncThrowingStream<String, any Error> { .init { $0.finish(throwing: Trouble.noModel) } } }
+actor Senses { static let shared = Senses(); func wake() async {}; func of(_: String) async -> [Float]? { nil }; func rest() {} }
 #endif
 
 extension Talker {
     /// How much room is left for the app beside the model, for whoever tries it.
-    nonisolated static var room: String { "Memory left: \(os_proc_available_memory() / 1_048_576) MB. " + (UserDefaults.standard.string(forKey: "talker").map { "Runs on the \($0)." } ?? "") }
+    nonisolated static var room: String { "Memory left: \(os_proc_available_memory() / 1_048_576) MB, held: \(heldMegabytes()) MB. " + (UserDefaults.standard.string(forKey: "talker").map { "Runs on the \($0)." } ?? "") }
+}
+
+/// What happened each time the model was opened or let go, the newest sixty lines. It stays on this iPhone and goes along when the learner sends their talks.
+enum Openings {
+    static var all: [String] { UserDefaults.standard.stringArray(forKey: "openings") ?? [] }
+    static func note(_ s: String) { print(s); UserDefaults.standard.set(Array((all + ["\(Date.now.formatted(.iso8601)) \(s)"]).suffix(60)), forKey: "openings") }
+}
+
+/// Our own small model on this iPhone: an English line in, the same in Nepali out, the way people talk at home. It's part of the app, 165 MB. tools/small taught it.
+actor Sayer {
+    static let shared = Sayer()
+    private var model: Pair?
+    private var before: [String: [String]] = [:]
+    func wake() throws { if model == nil { let at = ContinuousClock.now; model = try Pair(listen: Self.file("listen"), say: Self.file("say"), threads: 2); Openings.note("the small model opened in \(Int((ContinuousClock.now - at) / .milliseconds(1))) ms, \(heldMegabytes()) MB held") } }
+    private static func file(_ n: String) throws -> String { guard let u = Bundle.main.url(forResource: n, withExtension: "onnx") else { throw Runtime.Trouble(text: "\(n) isn't in the app") }; return u.path }
+    func say(_ english: String) throws -> [String] {
+        if let b = before[english] { return b }; try wake(); let s = Saying.shared; guard let model else { return [] }
+        try model.hear(s.numbers(english)); let out = try s.best { last, from in try model.next(last, from) }; model.end(); if before.count > 200 { before = [:] }; before[english] = out; return out
+    }
+    func rest() { model = nil }
 }

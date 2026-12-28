@@ -19,6 +19,8 @@ fs.writeFileSync(R + "content.json", JSON.stringify(content, null, 1));
 const V = new Function("window", read("voice.js") + "\nreturn window.VOICE;")({}), clips = {}; fs.rmSync(R + "voices", { recursive: true, force: true }); fs.mkdirSync(R + "voices");
 const F = new Function("window", read("voice-family.js") + "\nreturn window.VOICE_FAMILY;")({}); for (const k of Object.keys(F)) V[k] = { ...V[k], ...F[k] }; // the calls bring a father's voice, and more lines for the others
 const N = JSON.parse(fs.readFileSync("design/scenes/recorded.json")); for (const k of "fmksyp") V[k] = { ...V[k], ...N[k] }; // and the scenes a child and a shopkeeper
+const EARLIER = { ...V.y }; // Core's tests go on with the recordings that the shapes and the listening's answers were made from
+const A = JSON.parse(fs.readFileSync("design/voices/again.json")); for (const k of "mfyp") for (const l of Object.keys(V[k])) if (A[k]?.[l]) V[k][l] = A[k][l]; else throw Error("say it again with tools/voice/again.py: " + k + " " + l); // all of them said again on 27 December, in the voices the owner picked and read the Nepali way
 const role = { y: "you", d: "driver", m: "mother", p: "passenger", f: "father", k: "child", s: "shop" }; for (const [k, name] of Object.entries(role)) { clips[name] = {}; Object.entries(V[k]).forEach(([t, b], i) => { const f = `${name}-${i}.mp3`; fs.writeFileSync(`${R}voices/${f}`, Buffer.from(b, "base64")); clips[name][t] = f; }); }
 fs.writeFileSync(R + "voices.json", JSON.stringify({ clips, shapes: V.ear }));
 
@@ -104,7 +106,7 @@ fs.writeFileSync(X + "course.json", JSON.stringify({ topics: tops, paths: some, 
 // speech: a few recordings, the frames made from them, and which line they are nearest to
 try {
   const say = ["कति?", "महँगो", "दाइ", "पुग्यो", "अलि महँगो भयो दाइ।"], refs = Object.fromEntries(Object.keys(V.ear).slice(0, 14).concat(say).map(t => [t, V.ear[t].map(EAR.open)])), out = [];
-  say.forEach((t, n) => { const f = `heard-${n}.pcm`; execFileSync("ffmpeg", ["-loglevel", "error", "-y", "-i", `${R}voices/${clips.you[t]}`, "-ac", "1", "-ar", "16000", "-f", "s16le", X + f]); const b = fs.readFileSync(X + f), pcm = Float32Array.from({ length: b.length / 2 }, (_, i) => b.readInt16LE(i * 2) / 32768), G = EAR.frames(pcm), R1 = EAR.rank(G, refs); out.push({ file: f, line: t, count: G.length, first: G[0], middle: G[G.length >> 1], rank: R1.slice(0, 4) }); });
+  say.forEach((t, n) => { const f = `heard-${n}.pcm`; execFileSync("ffmpeg", ["-loglevel", "error", "-y", "-i", "-", "-ac", "1", "-ar", "16000", "-f", "s16le", X + f], { input: Buffer.from(EARLIER[t], "base64") }); const b = fs.readFileSync(X + f), pcm = Float32Array.from({ length: b.length / 2 }, (_, i) => b.readInt16LE(i * 2) / 32768), G = EAR.frames(pcm), R1 = EAR.rank(G, refs); out.push({ file: f, line: t, count: G.length, first: G[0], middle: G[G.length >> 1], rank: R1.slice(0, 4) }); });
   fs.writeFileSync(X + "speech.json", JSON.stringify({ lines: Object.keys(refs), cases: out })); console.log(out.map(o => [o.line, o.count, o.rank[0][0], o.rank[0][1].toFixed(2), o.rank[1][1].toFixed(2)].join(" ")).join("\n"));
 } catch (e) { console.log("sound fixtures unchanged:", e.message.slice(0, 200)); }
 console.log(content.items.length, "items", traces.reduce((a, t) => a + t.length, 0), "steps");

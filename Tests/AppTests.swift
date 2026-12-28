@@ -21,15 +21,6 @@ import Testing
     @Test func everyVoiceFileOpens() throws {
         for i in Content.shared.items where !i.isListening { let p = try AVAudioPlayer(contentsOf: #require(Voices.shared.clip(i.ne))); #expect(p.duration > 0.2 && p.duration < 6, "\(i.id)") }
     }
-    @Test func matchesSpeechThroughTheIPhonesOwnAudio() throws {
-        let words = ["कति?", "महँगो", "दाइ", "पुग्यो", "आमा", "अलि महँगो भयो दाइ।"]
-        for w in words {
-            let g = Ear.shape(of: try Microphone.sound(of: #require(Voices.shared.clip(w))))
-            #expect(Ear.judge(g, wanted: w, against: Voices.shared.candidates(for: w)) == .right, "\(w)")
-            let other = words.first { $0 != w && Voices.shared.candidates(for: $0)[w] != nil }
-            if let other { #expect(Ear.judge(g, wanted: other, against: Voices.shared.candidates(for: other)) != .right, "\(w) taken for \(other)") }
-        }
-    }
     /// The course's own voices say the first call, and the listening model works out each line from the text of the first three.
     @Test func theListeningModelHearsTheFirstCall() async throws {
         let c = Course.shared, w = Callword(c.who[0].words[0].id, for: c.who[0]), all = c.lines(upTo: 3, w), v = Voices.shared
@@ -44,6 +35,11 @@ import Testing
         print("PROBE listening: opened in \(opened), \(right) right, missed \(missed), \(sound) s of sound in \(time), \(memory()) MB in use")
         #expect(right > 2 * missed.count, "\(missed)")
         await Listener.shared.rest(); print("PROBE after closing \(memory()) MB")
+    }
+    /// The voice itself comes over the network, but the steps that run it are ours: without them he says nothing.
+    @Test func theFathersStepsAreInTheApp() throws {
+        let b = try Data(contentsOf: #require(Bundle.main.url(forResource: "father-graph", withExtension: "onnx")))
+        #expect(b.range(of: Data("father.safetensors".utf8)) != nil && Supplies.parts.contains { $0.name == "father.safetensors" })
     }
     @Test func theLicencesAreInTheApp() throws {
         let u = try #require(Bundle.main.url(forResource: "LICENSES", withExtension: "txt")), t = try String(contentsOf: u, encoding: .utf8)

@@ -23,17 +23,19 @@ public struct Request: Sendable, Equatable { public var system: String, messages
 public struct Fault: Codable, Sendable, Equatable { public var weight: Int, what: String }
 
 public final class TalkRules: @unchecked Sendable { // nothing here changes once it's read
-    public struct Person: Decodable, Sendable { public var says, who, how, others: String; public var always, wants: [String]; var show: [[String]] }
-    struct File: Decodable { var version: String, people: [String: Person], places: [Place], says, names, calls: [String: String], bonds: [String: [String]], rules, one, order, enter, day, remember, pass, teach, lost, past, back, odd, yes: String, plain: [String], heads: [String: String], style: [[String]], areas: [String], levels: [String: String], dull: [String], glossary: [[String]], hindi, book, stems, helps, tails, ends: [String], third, later: String, small, keep: [String] }
+    public struct Person: Decodable, Sendable { public var says, who, how, others: String; public var always, wants: [String] }
+    struct File: Decodable { var version: String, people: [String: Person], places: [Place], says, names, calls: [String: String], bonds: [String: [String]], rules, one, enter, day, remember, pass, lost, past, hush, back, odd, yes, feel, should: String, spoken: [String], plain: [String], areas: [String], aims: [String: String], levels: [String: String], dull: [String], glossary, acts: [[String]], hindi, book, stems, helps, tails, ends: [String], third, later: String, small, happens, besides: [String], sounds: Sounding }
+    /// What the reading aloud goes by: tools/talk/sounds.py says what each list is for.
+    struct Sounding: Decodable { var keep, not, both, after, maybe, give, endings: [String] }
     /// Whom a verb form speaks of.
-    struct Tags: OptionSet { let rawValue: Int; static let i = Tags(rawValue: 1), we = Tags(rawValue: 2), low = Tags(rawValue: 4), timi = Tags(rawValue: 8), tapai = Tags(rawValue: 16), they = Tags(rawValue: 128), order = Tags(rawValue: 256), nobody = Tags(rawValue: 512) }
+    struct Tags: OptionSet { let rawValue: Int; static let i = Tags(rawValue: 1), we = Tags(rawValue: 2), low = Tags(rawValue: 4), timi = Tags(rawValue: 8), tapai = Tags(rawValue: 16), plainly = Tags(rawValue: 32), they = Tags(rawValue: 128), order = Tags(rawValue: 256), nobody = Tags(rawValue: 512) }
 
     public static let shared: TalkRules = {
         let text = { (n: String) in try String(contentsOf: Bundle.module.url(forResource: n, withExtension: "txt")!, encoding: .utf8) }
         do { return try TalkRules(Data(contentsOf: Bundle.module(named: "talk")), words: text("words"), english: text("english")) } catch { fatalError("talk.json can't be read: \(error)") }
     }()
     let file: File, forms: [String: Tags], words: Set<String>, english: Set<String>
-    private let stems: Set<String>, hindi: Set<String>, small: Set<String>, dull: Set<String>, common: Set<String>, odd: NSRegularExpression, lost: NSRegularExpression, past: NSRegularExpression, third: NSRegularExpression, later: NSRegularExpression
+    private let spokenOut: [NSRegularExpression], should: NSRegularExpression, happens: Set<String>, stems: Set<String>, hindi: Set<String>, small: Set<String>, dull: Set<String>, common: Set<String>, acts: [(NSRegularExpression, String)], odd: NSRegularExpression, lost: NSRegularExpression, past: NSRegularExpression, hushed: NSRegularExpression, third: NSRegularExpression, later: NSRegularExpression
     public var version: String { file.version }
     public var people: [String: Person] { file.people }
     public var places: [Place] { file.places }
@@ -47,8 +49,9 @@ public final class TalkRules: @unchecked Sendable { // nothing here changes once
             if p.count > 1, let bits = Int(p[1], radix: 16) { f[word] = Tags(rawValue: bits) }
         }
         forms = f; words = all
-        stems = Set(file.stems); hindi = Set(file.hindi); small = Set(file.small); dull = Set(file.dull); common = Set(file.plain); odd = try NSRegularExpression(pattern: file.odd, options: [.caseInsensitive])
-        lost = try NSRegularExpression(pattern: file.lost, options: [.caseInsensitive]); past = try NSRegularExpression(pattern: file.past, options: [.caseInsensitive]); third = try NSRegularExpression(pattern: file.third); later = try NSRegularExpression(pattern: file.later)
+        should = try NSRegularExpression(pattern: file.should); spokenOut = try file.spoken.map { try NSRegularExpression(pattern: $0, options: [.caseInsensitive]) }
+        stems = Set(file.stems); hindi = Set(file.hindi); small = Set(file.small); dull = Set(file.dull); happens = Set(file.happens); common = Set(file.plain); odd = try NSRegularExpression(pattern: file.odd, options: [.caseInsensitive])
+        acts = try file.acts.map { (try NSRegularExpression(pattern: $0[0]), $0[1]) }; lost = try NSRegularExpression(pattern: file.lost, options: [.caseInsensitive]); past = try NSRegularExpression(pattern: file.past, options: [.caseInsensitive]); hushed = try NSRegularExpression(pattern: file.hush, options: [.caseInsensitive]); third = try NSRegularExpression(pattern: file.third); later = try NSRegularExpression(pattern: file.later)
     }
 
     // MARK: - Words
@@ -114,6 +117,7 @@ public final class TalkRules: @unchecked Sendable { // nothing here changes once
     func isKnown(_ word: String) -> Bool {
         let w = Self.plain(word); if words.contains(w) || !tags(w).isEmpty { return true }
         let n = w.unicodeScalars.count
+        if w.unicodeScalars.last == "ै" { let b = w.dropping(scalars: 1); if ["", "ा", "ो", "े", "ि", "ु"].contains(where: { words.contains(b + $0) || !tags(b + $0).isEmpty }) { return true } } // निद्रै, खबरै, रित्तै: said with weight
         return file.tails.contains { t in let k = t.unicodeScalars.count; return n > k + 1 && w.hasSuffix(scalars: t) && words.contains(w.dropping(scalars: k)) }
     }
 
@@ -157,6 +161,9 @@ public final class TalkRules: @unchecked Sendable { // nothing here changes once
         return Array(file.glossary.filter { g in String(g[1].prefix { $0 != "(" }).split(separator: ",").contains { let b = Self.bag(String($0)); return !b.isEmpty && b.isSubset(of: q) } }.prefix(8))
     }
     /// Whether the learner speaks of something from before.
+    func isHush(_ line: String) -> Bool { hushed.firstMatch(in: line, range: NSRange(line.startIndex..., in: line)) != nil }
+    /// What a line does, read off its verb: बन्द गरिदिनुस् न asks them to do it, बनाइदिऊँ? asks if one should. Nil for all others.
+    func act(_ line: String) -> String? { isLost(line) ? nil : acts.first { $0.0.firstMatch(in: line, range: NSRange(line.startIndex..., in: line)) != nil }?.1 }
     func looksBack(_ line: String) -> Bool { past.firstMatch(in: line, range: NSRange(line.startIndex..., in: line)) != nil }
     func isLost(_ line: String) -> Bool { lost.firstMatch(in: line, range: NSRange(line.startIndex..., in: line)) != nil }
     /// Who this person is to the learner: age, role, for the brief, for the wording.
@@ -173,38 +180,46 @@ public final class TalkRules: @unchecked Sendable { // nothing here changes once
         return "\(filled(who, p.who, m)) You are \(p.how). \(p.always.joined(separator: " "))\n\(filled(who, p.others, m))\n\(file.rules)" + (m.when.isEmpty ? "" : "\n\nIt's \(m.when).") + part("Your day today, in your words. Tell it only if it fits, and one thing at a time:", m.day) + part("On your mind these days:", m.wants)
             + part("From your earlier talks with them, all still true. Don't tell it again as if it were new, ask how it went:", m.kept) + part("What you heard at home:", m.heard) + (m.aim.isEmpty ? "" : "\n\nA hint, only if it fits what they just said: \(m.aim)")
     }
-    /// Everything the model reads before the learner's next line: the person, how things are said at home, examples and the talk so far. It stays the same for the whole talk, so it's read once.
+    /// Everything the model reads before the learner's next line: the person, how to answer and the talk so far. It stays the same for the whole talk, so it's read once. No examples and no phrases: it thinks in English, and `Mind.nepali` says it the way people talk at home.
     public func loaded(_ who: String, _ talk: [TalkTurn], level: String = "", head: Head = Head()) -> Request {
         let p = file.people[who]!, b = bond(who, head); var m = head; m.aim = ""
-        let rule = file.one.replacing("{role}", with: b[1]).replacing("{to}", with: b[3]).replacing("{says}", with: file.says[p.says]!).replacing("{phrases}", with: file.style.map { "\($0[0]) = \($0[1])" }.joined(separator: "\n"))
-        let show = p.show.flatMap { x -> [Part] in let q = x[1].dropFirst("They mean: ".count).components(separatedBy: "\nI answer: "); return [Part(x[0]), Part(lines(q[0], q[1], x[2]), fromModel: true)] }
-        let said = talk.map { t in t.isLearner ? Part(t.text + (t.note ?? "")) : Part(lines((t.means ?? "").isEmpty ? "nothing yet" : t.means!, t.english ?? "", t.text), fromModel: true) }
-        return Request(system: brief(who, m) + file.levels[level]! + rule, messages: show + (talk.first?.isLearner == false ? [Part(file.enter)] : []) + said, warmth: 0.4, most: 130)
+        let rule = file.one.replacing("{role}", with: b[1]).replacing("{to}", with: b[3]).replacing("{says}", with: file.says[p.says]!)
+        let said = talk.map { t in t.isLearner ? Part(t.text + (t.note ?? "")) : Part(((t.means ?? "").isEmpty ? "nothing yet" : t.means!) + "\n" + (t.english ?? ""), fromModel: true) }
+        return Request(system: brief(who, m) + file.levels[level]! + rule, messages: (talk.first?.isLearner == false ? [Part(file.enter)] : []) + said, warmth: 0.4, most: 90)
     }
-    private func lines(_ means: String, _ english: String, _ nepali: String) -> String { file.order.map { "\(file.heads[String($0)]!) \($0 == "m" ? means : $0 == "e" ? english : nepali)" }.joined(separator: "\n") }
     /// What only this turn needs. It goes with the learner's line, after everything that stays.
     func note(_ talk: [TalkTurn], aim: String = "", recall: [String] = []) -> String {
         let line = talk.last?.text ?? ""; var out: [String] = []; let hard = words(in: line) + words(for: line)
         if let last = talk.last(where: { !($0.english ?? "").isEmpty })?.english, isLost(line) { out.append("They didn't understand your last line, \"\(last)\". Say it again, shorter and easier, nothing new.") }
-        if line == file.enter { out.append("You speak first: one thing of your day, or what they told you last time. At most seven words. Not \"come in\", not \"sit\".") }
+        if line == file.enter { out.append("They said nothing yet, so your first line is only: nothing yet. Your second line opens the talk: tell one thing of your day, or ask about what they told you last time. At most seven words, and they weren't there, so say what it's about. Not \"come in\", not \"sit\".") }
+        if let a = act(line) { out.append(a) }
         if !hard.isEmpty { out.append(hard.map { "\($0[0]) = \($0[1])" }.joined(separator: "; ")) }
         if !recall.isEmpty { out.append("What you remember, use only what this line is about: " + recall.joined(separator: " / ")) }
         if !aim.isEmpty { out.append("Hint: " + aim) }
         return out.isEmpty ? "" : "\n(\(out.joined(separator: " ")))"
     }
-    /// What the model has written so far, also when it's still writing.
-    func read(_ text: String) -> (means: String, english: String, nepali: String) {
-        let part = { (k: String) -> String in
-            guard let r = text.range(of: self.file.heads[k]!) else { return "" }
-            return text[r.upperBound...].drop { $0 == " " || $0 == "\t" }.split(separator: "\n", maxSplits: 1, omittingEmptySubsequences: false).first.map { $0.trimmingCharacters(in: .whitespaces) } ?? ""
+    /// What the model has written so far, also when it's still writing: what the learner meant, then the sentences of the answer that are finished, and whether that's all of them.
+    func read(_ text: String) -> (said: [String], isWhole: Bool, means: String) {
+        let l = text.split(separator: "\n", omittingEmptySubsequences: true).map { $0.trimmingCharacters(in: .whitespaces) }.filter { !$0.isEmpty }
+        guard l.count > 1 else { return ([], false, l.first ?? "") }
+        let isWhole = l.count > 2 || text.hasSuffix("\n"), all = Self.sentences(spoken(l[1])); return (isWhole ? all : Array(all.dropLast()), isWhole, l[0])
+    }
+    /// "You forgot your umbrella?" after "I forgot my umbrella": they know what they said. "A bike?" is fine. The first sentence counts, when most of its words are theirs and it adds one at most.
+    func isEcho(_ english: String, of means: String) -> Bool { let a = meaning(Self.sentences(english).first ?? ""), b = meaning(means); return a.count > 1 && Double(a.intersection(b).count) >= 0.6 * Double(a.count) && a.subtracting(b).count < 2 }
+    /// What only a written English answer has goes: sighs, pet names, stars, a remark in brackets.
+    func spoken(_ en: String) -> String {
+        var t = en.replacing("\u{2019}", with: "'").replacing("\u{2018}", with: "'").replacing("\u{201C}", with: "").replacing("\u{201D}", with: "").replacing("\"", with: "").replacing("\u{2026}", with: ".")
+        for x in spokenOut { t = x.stringByReplacingMatches(in: t, range: NSRange(t.startIndex..., in: t), withTemplate: "") }
+        t = t.split(whereSeparator: \.isWhitespace).joined(separator: " ").trimmingCharacters(in: CharacterSet(charactersIn: " ,"))
+        for m in should.matches(in: t, range: NSRange(t.startIndex..., in: t)).reversed() { // "you should wear a shawl" is a lecture in Nepali too, "wear a shawl" isn't
+            guard let whole = Range(m.range, in: t), let verb = Range(m.range(at: 2), in: t) else { continue }; let start = Range(m.range(at: 1), in: t).map { String(t[$0]) } ?? ""; t.replaceSubrange(whole, with: start + t[verb].prefix(1).uppercased() + t[verb].dropFirst())
         }
-        var e = part("e"); let n = part("n") // it sometimes leaves the first heading out
-        if e.isEmpty, let r = text.range(of: file.heads["n"]!) { e = text[..<r.lowerBound].trimmingCharacters(in: .whitespacesAndNewlines).split(separator: "\n").last.map { $0.trimmingCharacters(in: .whitespaces) } ?? "" }
-        return (part("m"), e, n)
+        return t.prefix(1).uppercased() + t.dropFirst()
     }
     /// गाडी चलाउनुभएको छ? is answered with छैन, not होइन. The word goes when nobody asked हो?; what follows it says it all.
     func straight(_ said: String, after line: String) -> String {
-        let reply = said.replacingOccurrences(of: "\u{0947}\u{0902}", with: "\u{0947}\u{0901}", options: .literal)     // किनें is written किनेँ, and sounds the same
+        let felt = said.replacing(try! Regex(file.feel, as: (Substring, Substring, Substring).self)) { $0.output.1 + ($0.output.2 == "म" ? "मलाई" : $0.output.2 + "लाई") } // hunger and cold come to somebody: मलाई भोक लाग्यो
+        let reply = felt.replacingOccurrences(of: "\u{0947}\u{0902}", with: "\u{0947}\u{0901}", options: .literal)     // किनें is written किनेँ, and sounds the same
         guard Set(Self.nepali(line)).isDisjoint(with: ["हो", "होइन", "हैन", "होला"]) else { return reply }
         return reply.replacing(try! Regex(file.yes), maxReplacements: 1) { _ in "" }
     }
@@ -219,14 +234,6 @@ public final class TalkRules: @unchecked Sendable { // nothing here changes once
     func again(_ english: String, after talk: [TalkTurn]) -> String? {
         let replies = talk.filter { !$0.isLearner }, mine = replies.filter { !($0.english ?? "").isEmpty }.suffix(3).map { Self.bag($0.english!) }, theirs = replies.suffix(2).reduce(into: Set<String>()) { $0.formUnion(Self.bag($1.means ?? "")) }
         return meaning(english).subtracting(common).subtracting(theirs).filter { w in mine.count { $0.contains(w) } > 1 }.min()
-    }
-    /// The first sentence, once it's surely over: something follows it, or nothing more comes.
-    static func first(of nepali: String, isWhole: Bool) -> String? {
-        if let i = nepali.firstIndex(where: { "।?!".contains($0) }) {
-            var j = nepali.index(after: i); while j < nepali.endIndex, "।?!".contains(nepali[j]) { j = nepali.index(after: j) }
-            if j < nepali.endIndex || isWhole { return String(nepali[..<j]) }
-        }
-        return isWhole && !nepali.isEmpty ? nepali : nil
     }
     /// The words of an English line that carry its meaning.
     func meaning(_ s: String) -> Set<String> { Self.bag(s).subtracting(dull) }
@@ -259,18 +266,23 @@ public final class TalkRules: @unchecked Sendable { // nothing here changes once
         for s in reply.split(whereSeparator: { "।?!".contains($0) }) {
             let q = Self.nepali(String(s)).map(Self.plain); guard q.count > 1 else { continue }
             let verb = { (not: [String]) in q.reversed().first { !self.tags($0).isEmpty && !not.contains($0) } }
-            if ["म", "मैले"].contains(q[0]), !s.contains(","), let v = verb(["न", "नि"]), tags(v).isDisjoint(with: [.i, .we, .nobody, .order]) { add(3, "म with " + v) }
+            if ["म", "मैले"].contains(q[0]), !s.contains(","), !file.besides.contains(where: { Self.plain(String(s)).contains($0) }), let v = verb(["न", "नि"]), tags(v).isDisjoint(with: [.i, .we, .nobody, .order]) { add(3, "म with " + v) }
             let raw = Self.nepali(String(s)); if says == "2m", raw.last == "न", raw[raw.count - 2].hasSuffix(scalars: "नु") { add(1, "not an order: " + raw[raw.count - 2]) } // जाऊ न, जानुस् न or जानु है, never जानु न
+            if let i = q.dropFirst().dropLast().firstIndex(of: "जुन"), !["पनि", "दिन", "सुकै"].map(Self.plain).contains(q[i + 1]) { add(3, "put together like English: जुन") }
+            if q.count > 2, [Self.plain("हो"), Self.plain("होइन")].contains(q.last!), q.prefix(2).contains(where: Set(["उसले", "उनले", "यसले", "त्यसले", "तिमीले", "उहाँले"].map(Self.plain)).contains), !q.dropLast().contains(where: { tags($0).contains(.nobody) }) { add(3, "ले with हो") }
+            if ["बुवा", "बुवाले", "आमा", "आमाले"].map(Self.plain).contains(q[0]), !s.contains(","), !q.contains(where: { $0.hasSuffix(scalars: Self.plain("ेको")) || $0.hasSuffix(scalars: Self.plain("एको")) }), let v = verb(["न", "नि", "त"]), tags(v) == .plainly, !happens.contains(v) { add(2, "no respect for them: " + v) } // बुवा क्रिकेट हेर्यो: about him it's हेर्नुभयो
+            if q.contains(where: [Self.plain("तिमी"), Self.plain("तपाईं")].contains), let x = zip(raw, q).first(where: { $1 == Self.plain("राम्री") || $1.unicodeScalars.count > 3 && $1.hasSuffix(scalars: Self.plain("ेकी")) })?.0 { add(3, "takes them for a woman: " + x) }
+            if raw.last == "माया", raw.count > 1, s.split(separator: ",").count > 1, s.split(separator: ",").last!.trimmingCharacters(in: .whitespaces) == "माया" { add(3, "a pet name: माया") }
             let whole = q.joined(separator: " ")
             if later.firstMatch(in: whole, range: NSRange(whole.startIndex..., in: whole)) != nil, let v = Self.nepali(String(s)).reversed().first(where: { !["न", "नि", "है"].contains($0) && !self.tags(Self.plain($0)).isEmpty }) {
                 let t = tags(Self.plain(v)); if t.contains(.timi), t.contains(.order) || v.hasSuffix(scalars: "ऊ") || v.hasSuffix(scalars: "उ") { add(1, "an order for later: " + v) }
             }
-            if [Self.plain("तिमी"), Self.plain("तिमीले")].contains(q[0]), let v = verb(["न", "नि", "त"]), tags(v).isDisjoint(with: [.timi, .nobody, .order]), v != Self.plain("होला") { add(3, "तिमी with " + v) }
+            if [Self.plain("तिमी"), Self.plain("तिमीले")].contains(q[0]), !s.contains(","), let v = verb(["न", "नि", "त"]), tags(v).isDisjoint(with: [.timi, .nobody, .order]), v != Self.plain("होला") { add(3, "तिमी with " + v) }
         }
         // When the English is about the speaker, the Nepali has to be too: सुनिनँ, not सुनेन.
         for (a, b) in zip(Self.sentences(english), reply.split(whereSeparator: { "।?!".contains($0) }).filter({ !$0.allSatisfy(\.isWhitespace) })) where ["I ", "I'll ", "I'm ", "I'd ", "I've "].contains(where: { a.hasPrefix($0) }) {
             guard let v = Self.nepali(String(b)).reversed().first(where: { let p = Self.plain($0); return !["न", "नि", "त"].contains(p) && !self.tags(p).isEmpty }) else { continue }
-            let t = tags(Self.plain(v)), l = Self.plain(String(b)); if t.isDisjoint(with: [.i, .we, .order, .nobody]), !["छ", "छैन", "थियो", "थिएन"].contains(where: { Self.plain($0) == Self.plain(v) }), !["मलाई", "मेर", "हाम"].contains(where: { l.contains(Self.plain($0)) }) { add(3, "not about me: " + v) }
+            let t = tags(Self.plain(v)), l = Self.plain(String(b)); if t.isDisjoint(with: [.i, .we, .order, .nobody]), !happens.contains(Self.plain(v)), !["मलाई", "मेर", "हाम"].contains(where: { l.contains(Self.plain($0)) }) { add(3, "not about me: " + v) }
         }
         let me = Set(ps).subtracting(small)
         for old in mine.suffix(6) {

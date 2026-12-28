@@ -39,7 +39,7 @@ SAY = "You say in Nepali, the way it's spoken at home in Kathmandu, what you're 
 
 
 DULL = bag("you i me it is are the a to and that this not do don't of in for so well oh yes no we he she they have has be good just with your my on at")
-LOST = re.compile(r"बुझिन|बुझेन|फेरि भन|के भन्नु ?भ|don't understand|didn't understand|say (it|that) again|what does that mean", re.I)
+LOST = re.compile(r"बुझिन|बुझेन|फेरि भन|के भन्नु ?भ|सुनिएन|(?:बिस्तारै|ढिलो|चर्को|ठूलो स्वरमा|फेरि) ?(?:भन|बोल)|say it slow|speak (?:slow|up|loud)|slower|louder|don't understand|didn't understand|say (it|that) again|what does that mean", re.I)
 LEVELS = {"": "", "beginner": "\nThey are learning Nepali and know only a few words. Use very short, easy sentences. When they get stuck or ask for a word, give them exactly the word from the list below and go on. When they slip, say it back the right way inside your answer, without correcting them."}
 
 

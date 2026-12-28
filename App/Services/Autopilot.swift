@@ -29,14 +29,16 @@ import SwiftUI
         private let all = [("nothing yet", "The wind was cold on the roof today.", "आज छतमा चिसो हावा थियो।"), ("I'm home", "You look tired. Sit down for a bit.", "थाकेको देखिन्छौ। एकछिन बस न।"), ("what did you do today", "I watered the plants. The tomatoes are ripe already.", "बिरुवामा पानी हालेँ। गोलभेँडा पाकिसकेछ।")]
         func write(_ r: Request, seed: Int) async throws -> String { r.most == 90 ? "You watered the plants." : "" }
         func load(_ r: Request) async throws {}
-        private func next() -> String { n += 1; let a = all[n % 3]; return "They mean: \(a.0)\nI answer: \(a.1)\nIn Nepali: \(a.2)" }
+        private func next() -> String { n += 1; let a = all[n % 3]; return "\(a.0)\n\(a.1)" }
+        func nepali(_ english: String) async throws -> [String] { for a in all { if let i = Self.parts(a.1).firstIndex(of: english) { return [Self.parts(a.2)[i]] } }; return ["ल हुन्छ।"] }
+        private static func parts(_ s: String) -> [String] { var out = [""]; for c in s { if c == " ", let l = out.last?.last, ".?!।".contains(l) { out.append("") } else { out[out.count - 1].append(c) } }; return out }
         nonisolated func say(_ text: String, most: Int, again: Bool) -> AsyncThrowingStream<String, any Error> {
             AsyncThrowingStream { c in Task { let t = await self.next(); for i in stride(from: 20, to: t.count, by: 20) { c.yield(String(t.prefix(i))); try? await Task.sleep(for: .milliseconds(40)) }; c.yield(t); c.finish() } }
         }
     }
     static func talk() -> Talking? {
         guard kind != nil else { return nil }
-        let t = Talking(TalkRules.shared.places[0], isNew: kind != "fluent", mind: Written()); var lines = ["म आइपुगेँ", "आज के गर्नुभयो त?"]
+        let t = Talking(TalkRules.shared.places[0], speaks: kind == "fluent" ? .well : .new, mind: Written()); var lines = ["म आइपुगेँ", "आज के गर्नुभयो त?"]
         t.stand = { await rest(0.6); await photo("talk-listening"); guard !lines.isEmpty else { await rest(0.5); times["finished"] = 1; try? Data().write(to: folder.appending(path: "finished")); try? await Task.sleep(for: .seconds(600)); return nil }; return lines.removeFirst() }
         Task { await rest(0.4); await photo("talk-start") }
         return t
@@ -44,14 +46,33 @@ import SwiftUI
     /// The whole thing with the real model: fetch it, talk, remember, talk again. Only for a Mac with Apple's own chip. No microphone: what the learner says is written here.
     private static func real() async {
         func note(_ s: String) { number += 1; tell(s) }
-        let s = Supplies.shared, a = Date.now; s.fetch(); while s.state != .ready { if case .stopped(let w) = s.state { note("fetching stopped: \(w)"); break }; await rest(1) }
+        let s = Supplies.shared, a = Date.now; s.fetch(); while s.state != .ready || !Supplies.isAll { if case .stopped(let w) = s.state { note("fetching stopped: \(w)"); try? Data().write(to: folder.appending(path: "finished")); return }; await rest(1) }
         note("fetched in \(Int(Date.now.timeIntervalSince(a))) s. \(Talker.room)")
-        for lines in [["आमा, म आइपुगेँ। आज अफिसमा धेरै बिजी थिएँ", "भोलि म एउटा गितार किन्न जाँदै छु", "तपाईंले आज के गर्नुभयो?", "बुझिनँ", "How do I say \"expensive\"?", "ल म सुत्न गएँ"], ["हिजो मैले के किन्ने भनेको थिएँ, सम्झना छ?", "हो, अलि महँगो पर्‍यो"]] {
-            var left = lines, isOver = false; let t = Talking(TalkRules.shared.places[0], isNew: false, kin: ["mother": Relation(who: "my mother", word: "aama")])
-            t.stand = { if left.isEmpty { isOver = true; try? await Task.sleep(for: .seconds(3600)); return nil }; return left.removeFirst() }
-            let b = Date.now; t.start(); while !isOver, Date.now.timeIntervalSince(b) < 900 { if case .stuck(let w) = t.state { note("stuck: \(w)"); break }; await rest(0.5) }
-            note("began with \(t.first ?? "nothing"), over after \(Int(Date.now.timeIntervalSince(b))) s, \(Talker.room)"); t.leave(); while Remembered.work != nil { await rest(0.5) }
+        for role in [Voices.Role.mother, .father] {
+            let b = Date.now, v = await Speaker.shared.say("हेलो, सन्चै छौ?", as: role)
+            let why = await Speaker.shared.trouble
+            note("voice of the \(role): \(v.map { String(format: "%.1f s of sound", Double($0.sound.count) / $0.rate) } ?? "NOTHING SAID, \(why)") in \(String(format: "%.1f", Date.now.timeIntervalSince(b))) s")
         }
+        for e in ["You forgot your umbrella?", "Is the baby healthy?", "A watch?", "I will not tell anyone.", "Drink some hot tea then.", "Just a quiet evening is fine.", "You made mustard pickle, didn't you?", "Next month we move to a new room."] {
+            let b = Date.now, t: String; do { t = try await Sayer.shared.say(e).joined(separator: " / ") } catch { t = "NOTHING SAID, \(error)" }; note("\(e) | \(t) | \(Int(Date.now.timeIntervalSince(b) * 1000)) ms")
+        }
+        do { let b = Date.now, a = await Senses.shared.of(Recall.shared.asking("नयाँ जुत्ता")), c = await Senses.shared.of(Recall.shared.asking("नयाँ जुत्ता")); note(a == nil || a != c ? "the meaning: NOTHING SAID" : "the meaning: \(a!.count) numbers, twice in \(Int(Date.now.timeIntervalSince(b) * 1000)) ms") }
+        if env["PART"] != "openings", env["PART"] != "voices" { for lines in [["आमा, म आइपुगेँ। आज अफिसमा धेरै बिजी थिएँ", "भोलि म एउटा गितार किन्न जाँदै छु", "तपाईंले आज के गर्नुभयो?", "बुझिनँ", "How do I say \"expensive\"?", "ल म सुत्न गएँ"], ["हिजो मैले के किन्ने भनेको थिएँ, सम्झना छ?", "हो, अलि महँगो पर्‍यो"]] {
+            var left = lines, isOver = false; let t = Talking(TalkRules.shared.places[0], speaks: .well, kin: ["mother": Relation(who: "my mother", word: "aama")])
+            t.stand = { if left.isEmpty { isOver = true; try? await Task.sleep(for: .seconds(3600)); return nil }; return left.removeFirst() }
+            let b = Date.now; t.start(); while !isOver, Date.now.timeIntervalSince(b) < 1500 { if case .stuck(let w) = t.state { note("stuck: \(w)"); break }; await rest(0.5) }
+            note("began with \(t.first ?? "nothing"), over after \(Int(Date.now.timeIntervalSince(b))) s, \(Talker.room)"); t.leave(); while Remembered.work != nil { await rest(0.5) }
+        } }
+        // Open, talk, leave and open again, many times: straight away while the last talk is still being remembered, after a short look at something else, and after a long one.
+        if env["PART"] != "talks", env["PART"] != "voices" { for i in 0..<4 { // a line takes two minutes on GitHub's Mac, so once each way
+            var isOver = false, n = 0; let t = Talking(TalkRules.shared.places[i % 2], speaks: .well, kin: ["mother": Relation(who: "my mother", word: "aama"), "father": Relation(who: "my father", word: "buwa")])
+            t.stand = { n += 1; if n > 1 { isOver = true; try? await Task.sleep(for: .seconds(3600)); return nil }; return "आज के गर्नुभयो?" }
+            if i > 0 { Remembered.thinkAhead(speaks: ""); while Remembered.work != nil { await rest(0.5) } } // after the first one each has something ready
+            let b = Date.now; t.start(); var line: Double?; while !isOver, Date.now.timeIntervalSince(b) < 600 { if line == nil, t.line != nil { line = Date.now.timeIntervalSince(b) }; if case .stuck(let w) = t.state { note("round \(i) stuck: \(w)"); break }; await rest(0.2) }
+            note("round \(i): first line after \(line ?? -1) s, \(isOver ? "answered" : "NOT ANSWERED"), \(Talker.room)"); t.leave()
+            if i % 4 > 1 { NotificationCenter.default.post(name: UIApplication.didEnterBackgroundNotification, object: nil); await rest(i % 4 == 2 ? 3 : 25); NotificationCenter.default.post(name: UIApplication.willEnterForegroundNotification, object: nil) } else if i % 4 == 1 { while Remembered.work != nil { await rest(0.5) } }
+        } }
+        note(Openings.all.joined(separator: "\n"))
         let e = JSONEncoder(); e.outputFormatting = [.prettyPrinted, .withoutEscapingSlashes]; for x in [try? e.encode(Kept.all), try? e.encode(Remembered.home)] { if let x { note(String(decoding: x, as: UTF8.self)) } }
         await rest(0.5); try? Data().write(to: folder.appending(path: "finished"))
     }
@@ -101,10 +122,10 @@ import SwiftUI
             store.family { f in for (l, w) in [("namaste", Happened.alone), ("fine", .alone), ("ate", .helped), ("busy", .meant), ("tasty", .built)] { f.standing.note(l, w, in: "first") }; f.standing.finish("first", isFirst: true); f.standing.note("namaste", .alone, in: "shop"); f.standing.finish("tea"); f.hasVisited = true; f.kin["mother"] = Relation(who: "grandmother", word: "bajai"); f.change { $0.pick("grandmother", in: .people); $0.pick("food and cooking", in: .wants) } }
             go("noticed"); await rest(1.5); await photo("noticed"); go("home"); await rest(1.6); await photo("home")
         }
-        go("ready"); await rest(1.4); await photo("ready"); go("you"); await rest(1.6); await photo("you"); go("understood"); await rest(1.6); await photo("understood"); go("heard"); await rest(1.6); await photo("heard")
+        store.family { $0.kin["mother"] = Relation(who: "my mother", word: "aama") }; go("start"); await rest(1.4); await photo("start"); go("speaks"); await rest(1.4); await photo("speaks"); go("arriving"); await rest(1.4); await photo("arriving"); go("people"); await rest(4); await photo("people"); go("you"); await rest(1.6); await photo("you"); go("understood"); await rest(1.6); await photo("understood"); go("heard"); await rest(1.6); await photo("heard")
         // Two free talks that were never held, so that there's something to show.
-        let kept = { (b: Bool, t: String) in #"{"byLearner":\#(b),"english":"\#(t)","day":"2026-12-26"}"# }
-        let home = #"{"members":{"aama":{"kept":[\#(kept(true, "Bought a guitar, it was a bit expensive.")),\#(kept(false, "The milk boiled over while I was on the phone."))],"days":{},"talks":1}},"family":[],"bonds":{},"calls":{},"owed":[]}"#
+        let kept = { (ne: String, en: String, by: String, more: String) in #"{"ne":"\#(ne)","en":"\#(en)","by":"\#(by)","knows":["aama"\#(more)],"day":"2026-12-26","talk":1,"secret":false}"# }
+        let home = #"{"members":{},"family":[],"bonds":{},"calls":{},"owed":[],"kept":{"all":[\#(kept("भोलि म गितार किन्न जान्छु", "I'm going to buy a guitar tomorrow", "them", "")),\#(kept("मलाई बजाएर सुनाउनु है!", "Play for me!", "aama", ""))]}}"#
         let turn = { (ms: Int) in #"{"heard":"भोलि म गितार किन्न जान्छु","means":"I'm going to buy a guitar","plan":"A guitar? Play for me!","reply":"गिटार? मलाई बजाएर सुनाउनु है!","ms":\#(ms + 900),"tries":1,"check":[],"signs":[],"first":\#(ms),"sound":\#(ms + 200),"pause":700}"# }
         if let h = try? JSONDecoder().decode(Household.self, from: Data(home.utf8)) { Remembered.home = h }
         Kept.put(Data(#"[{"app":"0","model":"m","prompt":"p","person":"aama","goal":"g","level":"","turns":[\#(turn(1300)),\#(turn(2100))],"sent":false}]"#.utf8))
@@ -120,7 +141,7 @@ import SwiftUI
     private static var folder: URL { URL(filePath: env["SHOTS"] ?? NSTemporaryDirectory(), directoryHint: .isDirectory) }
     private static func photo(_ s: String) async {
         times[s, default: 0] += 1 // each kind of screen a few times is enough
-        guard env["SHOTS"] != nil, times[s]! < 3, number < Int(env["MOST"] ?? "40")! || ["noticed", "home", "you", "understood", "heard", "questions", "ready", "who", "remembered", "quick"].contains(s) else { return }
+        guard env["SHOTS"] != nil, times[s]! < 3, number < Int(env["MOST"] ?? "40")! || ["noticed", "home", "you", "understood", "heard", "questions", "start", "speaks", "arriving", "people", "who", "remembered", "quick"].contains(s) else { return }
         number += 1; let n = "\(String(format: "%02d", number))-\(s)", f = folder.appending(path: "want-\(n)"); try? mine()?.write(to: folder.appending(path: "mine-\(n).jpg")); try? Data().write(to: f)
         for _ in 0..<600 where FileManager.default.fileExists(atPath: f.path) { await rest(0.1) }
     }

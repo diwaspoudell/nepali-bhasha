@@ -49,3 +49,42 @@ final class Runtime {
         throw Trouble(text: api.pointee.GetErrorMessage(s).map { String(cString: $0) } ?? "unknown")
     }
 }
+
+/// The two halves of the small Nepali model. The first reads the English line once, the second writes piece after piece. What it has written before stays inside, so nothing is copied out but how likely each next piece is. Not for two threads at once: `Sayer` sees to that.
+final class Pair {
+    private let api: UnsafePointer<OrtApi>
+    private var env: OpaquePointer?, how: OpaquePointer?, listen: OpaquePointer?, write: OpaquePointer?, memory: OpaquePointer?
+    private var line: OpaquePointer?, before: OpaquePointer?
+    private static let layers: Int64 = 36, heads: Int64 = 8, width: Int64 = 64
+
+    init(listen l: String, say w: String, threads: Int) throws {
+        guard let a = OrtGetApiBase()?.pointee.GetApi(UInt32(ORT_API_VERSION)) else { throw Runtime.Trouble(text: "no ONNX Runtime of this version") }
+        api = a; try check(a.pointee.CreateEnv(ORT_LOGGING_LEVEL_WARNING, "saying", &env)); try check(a.pointee.CreateSessionOptions(&how)); try check(a.pointee.SetIntraOpNumThreads(how, Int32(threads)))
+        try check(a.pointee.CreateSession(env, l, how, &listen)); try check(a.pointee.CreateSession(env, w, how, &write)); try check(a.pointee.CreateCpuMemoryInfo(OrtArenaAllocator, OrtMemTypeDefault, &memory))
+    }
+    deinit { end(); api.pointee.ReleaseMemoryInfo(memory); api.pointee.ReleaseSession(listen); api.pointee.ReleaseSession(write); api.pointee.ReleaseSessionOptions(how); api.pointee.ReleaseEnv(env) }
+    func end() { api.pointee.ReleaseValue(line); api.pointee.ReleaseValue(before); line = nil; before = nil }
+
+    func hear(_ ids: [Int64]) throws {
+        end(); var ids = ids
+        try ids.withUnsafeMutableBytes { b in
+            var v: OpaquePointer?; defer { api.pointee.ReleaseValue(v) }; try check(api.pointee.CreateTensorWithDataAsOrtValue(memory, b.baseAddress, b.count, [1, Int64(b.count / 8)], 2, ONNX_TENSOR_ELEMENT_DATA_TYPE_INT64, &v))
+            try "ids".withCString { i in try "line".withCString { o in try check(api.pointee.Run(listen, nil, [i], [v], 1, [o], 1, &line)) } }
+        }
+    }
+    /// The last piece of every line that's being written, and which of the former lines each goes on from. Back comes how likely each next piece is, one line after the other.
+    func next(_ last: [Int64], _ from: [Int64]) throws -> [Float] {
+        var last = last, from = from, was = before; before = nil; defer { api.pointee.ReleaseValue(was) }
+        if was == nil { var a: UnsafeMutablePointer<OrtAllocator>?; try check(api.pointee.GetAllocatorWithDefaultOptions(&a)); try check(api.pointee.CreateTensorAsOrtValue(a, [Self.layers, 1, Self.heads, 0, Self.width], 5, ONNX_TENSOR_ELEMENT_DATA_TYPE_FLOAT, &was)) }
+        return try last.withUnsafeMutableBytes { l in try from.withUnsafeMutableBytes { f in
+            var a: OpaquePointer?, b: OpaquePointer?, info: OpaquePointer?, out: [OpaquePointer?] = [nil, nil]; let shape = [Int64(l.count / 8)]
+            defer { for v in [a, b, out[0]] { api.pointee.ReleaseValue(v) }; api.pointee.ReleaseTensorTypeAndShapeInfo(info) }
+            try check(api.pointee.CreateTensorWithDataAsOrtValue(memory, l.baseAddress, l.count, shape, 1, ONNX_TENSOR_ELEMENT_DATA_TYPE_INT64, &a)); try check(api.pointee.CreateTensorWithDataAsOrtValue(memory, f.baseAddress, f.count, shape, 1, ONNX_TENSOR_ELEMENT_DATA_TYPE_INT64, &b))
+            var names: [UnsafePointer<CChar>?] = []; for n in ["last", "beam", "before", "line", "next", "after"] { names.append(UnsafePointer(strdup(n))) }; defer { for x in names { free(UnsafeMutablePointer(mutating: x)) } }
+            try check(api.pointee.Run(write, nil, Array(names[..<4]), [a, b, was, line], 4, Array(names[4...]), 2, &out)); before = out[1]
+            var count = 0, p: UnsafeMutableRawPointer?; try check(api.pointee.GetTensorTypeAndShape(out[0], &info)); try check(api.pointee.GetTensorShapeElementCount(info, &count)); try check(api.pointee.GetTensorMutableData(out[0], &p))
+            return Array(UnsafeBufferPointer(start: p?.assumingMemoryBound(to: Float.self), count: p == nil ? 0 : count))
+        } }
+    }
+    private func check(_ s: OpaquePointer?) throws { guard let s else { return }; defer { api.pointee.ReleaseStatus(s) }; throw Runtime.Trouble(text: api.pointee.GetErrorMessage(s).map { String(cString: $0) } ?? "unknown") }
+}

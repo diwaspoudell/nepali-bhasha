@@ -1,8 +1,9 @@
-name: Nepali support
+name: Apple's model on a runner
+# The test of tools/mac on GitHub's Macs. They can't run Apple's model, so this shows that it builds, stops with a clear line, and (pretending) goes all the way through.
 on:
   workflow_dispatch:
   push:
-    paths: [ci/probe.swift, .github/workflows/probe.yml]
+    paths: [tools/mac/**, .github/workflows/probe.yml]
 permissions:
   contents: read
 jobs:
@@ -12,14 +13,10 @@ jobs:
       matrix:
         os: [macos-26, xcode-27]
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 20
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
       - run: |
-          xcodebuild -version; xcrun simctl list runtimes; which xcodegen || true
-          mkdir p && cp ci/probe.swift p/main.swift
-          SDK=$(xcrun --sdk iphonesimulator --show-sdk-path)
-          xcrun swiftc -sdk "$SDK" -target arm64-apple-ios26.0-simulator p/main.swift -o probe
-          UDID=$(xcrun simctl list devices available -j | python3 -c "import json,sys;d=json.load(sys.stdin)['devices'];print(next(x['udid'] for k in d if 'iOS' in k for x in d[k] if x['name'].startswith('iPhone')))")
-          xcrun simctl boot "$UDID"; xcrun simctl bootstatus "$UDID" >/dev/null
-          xcrun simctl spawn "$UDID" "$PWD/probe"
+          sw_vers; xcodebuild -version
+          R=0; bash tools/mac/run.sh || R=$?; test $R = 3
+          for N in 1 2; do bash tools/mac/run.sh $N pretend | tail -3; done; bash tools/mac/run.sh pretend | tail -3; plutil -p tools/mac/results.json | grep -E '\"(asked|hint)\"' | tail -60

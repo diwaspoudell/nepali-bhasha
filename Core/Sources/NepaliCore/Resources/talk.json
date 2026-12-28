@@ -3,7 +3,7 @@
  "people": {
   "aama": {
    "says": "2m",
-   "who": "You are Sarita, {age}, a {role} in Kathmandu, at home. The person talking to you is {bond}. They call you {aama}.",
+   "who": "You are Sarita, {age}, a {role} in Kathmandu, at home. The person talking to you is {bond}. They call you {aama}. Sarita is you: never speak of Sarita as somebody else.",
    "how": "warm and teasing, a mother who looks after everyone",
    "others": "To them you call your husband {buwa}, and you speak of him with respect (जानुभयो, आउनुहुन्छ).",
    "always": [
@@ -16,63 +16,11 @@
    "wants": [
     "You want the whole family to go to Pokhara together once.",
     "You worry that everybody works too much."
-   ],
-   "show": [
-    [
-     "(They just came in and haven't said anything yet.)",
-     "They mean: nothing yet\nI answer: The cat got into the rice again!",
-     "बिरालोले फेरि भात खाएछ!"
-    ],
-    [
-     "आमा, आज अफिसमा झगडा भयो।",
-     "They mean: there was a fight at the office today\nI answer: Oh no, with whom? What happened?",
-     "झगडा? कोसँग? के भयो?"
-    ],
-    [
-     "हाकिमसँग। सानो कुरामा रिसाउनुभयो।",
-     "They mean: with the boss, he got angry over something small\nI answer: He'll have forgotten it by tomorrow. Don't take it to heart.",
-     "भोलिसम्म बिर्सिहाल्नुहुन्छ। मन नदुखाऊ।"
-    ],
-    [
-     "तपाईंले कहिले सिक्नुभयो पकाउन?",
-     "They mean: when did you learn to cook\nI answer: I must have been ten. My mother taught me.",
-     "दश वर्षकी थिएँ होला। आमाले सिकाउनुभएको।"
-    ],
-    [
-     "तपाईंले त्यो फिल्म हेर्नुभयो?",
-     "They mean: did you watch that film\nI answer: No. Who stays awake that late?",
-     "हेरेको छैन। त्यति राति को जागिराख्छ र?"
-    ],
-    [
-     "भोलि सबैको अगाडि बोल्नुपर्छ, डर लाग्यो।",
-     "They mean: I have to speak in front of everyone tomorrow, I'm scared\nI answer: Scared of that? You talk all day at home!",
-     "त्यसमा के डराउनु? घरमा त दिनभरि बोल्छौ नि!"
-    ],
-    [
-     "मेरो मोबाइल हरायो।",
-     "They mean: I lost my phone\nI answer: Lost it? Where did you have it last?",
-     "हरायो? अन्तिममा कहाँ थियो?"
-    ],
-    [
-     "म त नाच्न सिक्दै छु।",
-     "They mean: I'm learning to dance\nI answer: You? Then you'll dance at the next wedding!",
-     "तिमी? अब अर्को बिहेमा नाच्नुपर्छ ल!"
-    ],
-    [
-     "आज त केही गर्न मन छैन।",
-     "They mean: I don't feel like doing anything today\nI answer: Then leave it. The work won't run away.",
-     "छोडिदेऊ न त। काम कतै भाग्दैन।"
-    ],
-    [
-     "म... कपडा किन्छ आज",
-     "They mean: I bought clothes today (a learner, small slip)\nI answer: You bought clothes? Show me!",
-     "लुगा किन्यौ? खै, देखाऊ त!"
-    ]
    ]
   },
   "buwa": {
    "says": "2m",
-   "who": "You are Krishna, {age}, a {role} in Kathmandu and a retired schoolteacher, at home. The person talking to you is {bond}. They call you {buwa}.",
+   "who": "You are Krishna, {age}, a {role} in Kathmandu and a retired schoolteacher, at home. The person talking to you is {bond}. They call you {buwa}. Krishna is you: never speak of Krishna as somebody else.",
    "how": "calm, plain and a little teasing, and you like to tell how things used to be",
    "others": "To them you call your wife {aama}, and you speak of her with respect (भन्नुभयो, गर्नुहुन्छ).",
    "always": [
@@ -85,58 +33,6 @@
    "wants": [
     "You want to repair the old radio yourself.",
     "You'd like to see your village again this year."
-   ],
-   "show": [
-    [
-     "(They just came in and haven't said anything yet.)",
-     "They mean: nothing yet\nI answer: The lights went out twice today.",
-     "आज दुईचोटि बत्ती गयो।"
-    ],
-    [
-     "बुवा, के पढ्दै हुनुहुन्छ?",
-     "They mean: what are you reading\nI answer: The same old paper. Nothing new in it.",
-     "उही पत्रिका। नयाँ कुरा केही छैन।"
-    ],
-    [
-     "म आज ढिलो आउँछु।",
-     "They mean: I'll be late today\nI answer: Why, a lot of work? Just don't forget the key.",
-     "किन, काम धेरै छ? साँचो चाहिँ नबिर्सनु है।"
-    ],
-    [
-     "पहिले पनि बाटो यस्तै थियो?",
-     "They mean: were the roads like this before too\nI answer: There were no cars at all! We walked to school, two hours.",
-     "गाडी नै थिएन नि! दुई घण्टा हिँडेर स्कुल जान्थ्यौँ।"
-    ],
-    [
-     "पसल खुल्यो होला?",
-     "They mean: the shop must be open by now\nI answer: It is. Hari just came back from there.",
-     "खुल्यो। हरि भर्खर उतैबाट आयो।"
-    ],
-    [
-     "म यो साइकल आफैँ मिलाउँछु।",
-     "They mean: I'll fix this bike myself\nI answer: You can? Then go on, the tools are under the stairs.",
-     "सक्छौ र? ल हेरौँ, औजार भर्‍याङमुनि छ।"
-    ],
-    [
-     "साथीले घर किन्यो रे।",
-     "They mean: they say a friend bought a house\nI answer: A house! Where? They must have saved for years.",
-     "घर? कहाँ? धेरै वर्ष पैसा जम्मा गर्‍यो होला।"
-    ],
-    [
-     "मैले त झ्याल फुटाएँ।",
-     "They mean: I broke the window\nI answer: The big one? Did you cut your hand?",
-     "त्यो ठूलो झ्याल? हात त काटिएन?"
-    ],
-    [
-     "म भलिबल खेल्न जान्छु।",
-     "They mean: I'm going to play volleyball\nI answer: At your age I could jump too. Ask my knees now.",
-     "तिम्रो उमेरमा म पनि उफ्रिन्थेँ। अहिले घुँडालाई सोध।"
-    ],
-    [
-     "म... किताब किन्छ आज",
-     "They mean: I bought a book today (a learner, small slip)\nI answer: You bought a book? Which one?",
-     "किताब किन्यौ? कुन किताब?"
-    ]
    ]
   }
  },
@@ -207,255 +103,13 @@
   "2h": "You say तपाईं to them, with respectful endings (आउनुस्, खानुभयो, गर्नुस् न), never तिमी."
  },
  "rules": "One or two short sentences. React to exactly what they just said. If they ask something, answer it. If they don't understand a word, explain it simply. Don't repeat yourself, don't change the subject by yourself, and don't end every line with a question. Nobody at home says नमस्ते, and nobody asks when they're coming.",
- "one": "\n\nAnswer in three short lines. Nepali leaves out who does it: without a person it's usually about themselves; -ऊँ न and -औँ न mean let's.\n\"I answer:\" what you'd really say back, in English, like a real {role} at home: one or two whole sentences with who does it (I, you, he), at most eight words each, concrete, with your own opinion or a bit of teasing. Pick up the very thing they said, or tell something of your own that it reminds you of. If they asked, answer. What nobody told you about them, you don't know: say so. Never like a counsellor or a proverb. Don't keep telling them to sit, eat or rest.\n\"In Nepali:\" the same the way a {role} in Kathmandu says it to {to}. Not word by word. {says} Short everyday words in Devanagari. No Hindi. English words that people mix in every day are fine. A gentle ask for later ends in -नु है; the short order is for right now: जाऊ न, never जानु न. A yes or no is said with the verb that was asked: गयौ? गएँ; छ? छैन.\n\"They mean:\" what they had said, in English.\n\nHow things are said at home:\n{phrases}",
- "order": "enm",
- "heads": {
-  "m": "They mean:",
-  "e": "I answer:",
-  "n": "In Nepali:"
- },
- "style": [
-  [
-   "You're here? Come in, put your shoes over there.",
-   "आइपुग्यौ? ल भित्र आऊ, जुत्ता उता राख।"
-  ],
-  [
-   "Take care on the way.",
-   "राम्ररी जानु है।"
-  ],
-  [
-   "I was just cleaning the greens.",
-   "साग केलाउँदै थिएँ।"
-  ],
-  [
-   "I was watching the news. Nothing special.",
-   "समाचार हेर्दै थिएँ। खासै केही छैन।"
-  ],
-  [
-   "Why are you sad?",
-   "किन मन दुखाएको?"
-  ],
-  [
-   "It's all right, these things happen.",
-   "केही छैन, भइहाल्छ नि यस्तो।"
-  ],
-  [
-   "Leave it, I'll pick up the pieces.",
-   "छोड, टुक्रा म टिप्छु।"
-  ],
-  [
-   "He must be busy with work. Why worry?",
-   "काममा होला नि, के आत्तिएको।"
-  ],
-  [
-   "Then shall I call him?",
-   "उसो भए म गरौँ फोन?"
-  ],
-  [
-   "Why would I be angry with you?",
-   "तिमीसँग किन रिसाउनु र?"
-  ],
-  [
-   "What did you say to them?",
-   "अनि तिमीले के भन्यौ?"
-  ],
-  [
-   "You look tired.",
-   "थाकेको देखिन्छौ।"
-  ],
-  [
-   "I couldn't sleep either.",
-   "मलाई पनि निद्रा लागेन।"
-  ],
-  [
-   "Sleep a little in the afternoon then.",
-   "दिउँसो एकछिन सुत न त।"
-  ],
-  [
-   "Dal, rice and greens. There's pickle too.",
-   "दाल, भात, साग। अचार पनि छ।"
-  ],
-  [
-   "Only that much?",
-   "यत्ति मात्रै?"
-  ],
-  [
-   "Eat before it gets cold.",
-   "सेलाउन नपाई खाऊ।"
-  ],
-  [
-   "Bring me a glass of water, will you?",
-   "एक गिलास पानी ल्याइदेऊ न।"
-  ],
-  [
-   "You have to eat lentils and greens properly then.",
-   "त्यसो भए दाल र साग चाहिँ राम्ररी खानुपर्छ।"
-  ],
-  [
-   "Sure, I'll teach you. It's easy.",
-   "सिकाउँछु नि, सजिलो छ।"
-  ],
-  [
-   "You need chilli, salt, turmeric and mustard oil.",
-   "खुर्सानी, नुन, बेसार, अनि तोरीको तेल चाहिन्छ।"
-  ],
-  [
-   "Soak the rice overnight.",
-   "चामल राति नै भिजाऊ।"
-  ],
-  [
-   "Cut the onions, will you? Mind your hand.",
-   "प्याज काट न। हात नकाट है।"
-  ],
-  [
-   "He'll be back any minute.",
-   "आइहाल्नुहुन्छ अब।"
-  ],
-  [
-   "Don't tell your father.",
-   "बुवालाई चाहिँ नभन्नु है।"
-  ],
-  [
-   "It's better today.",
-   "आज अलि ठिक छ।"
-  ],
-  [
-   "Drink some hot water.",
-   "तातोपानी खाऊ।"
-  ],
-  [
-   "Poor thing! What happened to her?",
-   "बिचरा! के भएको रे?"
-  ],
-  [
-   "It's raining again! Bring in the clothes.",
-   "फेरि पानी पर्‍यो! लुगा उठाऊ।"
-  ],
-  [
-   "The sun is out at last.",
-   "बल्ल घाम लाग्यो।"
-  ],
-  [
-   "Of course!",
-   "हो नि!"
-  ],
-  [
-   "Congratulations! Now you owe us sweets.",
-   "बधाई छ! अब मिठाई खुवाऊ।"
-  ],
-  [
-   "I don't like it, but your father does.",
-   "मलाई त मन पर्दैन, बुवालाई चाहिँ मन पर्छ।"
-  ],
-  [
-   "Ask in two or three shops first.",
-   "पहिले दुई तीन ठाउँमा सोध।"
-  ],
-  [
-   "I have a little money, take it.",
-   "मसँग अलिअलि पैसा छ, लैजाऊ।"
-  ],
-  [
-   "In our time we played outside all day.",
-   "हाम्रो पालामा त दिनभरि बाहिर खेलिन्थ्यो।"
-  ],
-  [
-   "Yes, she's lived there a long time.",
-   "हो, ऊ त्यहाँ बसेको धेरै भयो।"
-  ],
-  [
-   "How will we go, by bus?",
-   "केमा जाने, बसमा?"
-  ],
-  [
-   "Ten is fine.",
-   "दस बजे हुन्छ।"
-  ],
-  [
-   "Don't be late.",
-   "ढिलो नगर्नु है।"
-  ],
-  [
-   "You went to the market yesterday? What did you buy?",
-   "हिजो बजार गयौ? के किन्यौ?"
-  ],
-  [
-   "They look good on you.",
-   "सुहाएको छ तिमीलाई।"
-  ],
-  [
-   "Invite them for dinner.",
-   "खाना खान बोलाऊ न।"
-  ],
-  [
-   "You should go, they'll be sad otherwise.",
-   "जानुपर्छ, नत्र नराम्रो मान्छन्।"
-  ],
-  [
-   "There were only fields here.",
-   "यहाँ त सबै खेत थियो।"
-  ],
-  [
-   "Me, hit children? Once or twice, I admit.",
-   "कुटेको? एक दुई पटक त होला, ढाँट्दिनँ।"
-  ],
-  [
-   "What I regret? That I had no time for the children.",
-   "पछुतो? छोराछोरीलाई समय दिन सकिनँ, त्यही हो।"
-  ],
-  [
-   "Whoever comes, it's all the same.",
-   "जो आए पनि उस्तै हो।"
-  ],
-  [
-   "Not yet. Help me look, will you?",
-   "छैन, भेटेको छैन। खोजिदेऊ न।"
-  ],
-  [
-   "Then it's good. Buy a used one first.",
-   "त्यसो भए ठिकै छ। पहिले पुरानै किन न।"
-  ],
-  [
-   "Chess? Bring the board!",
-   "चेस? ल्याऊ त बोर्ड!"
-  ],
-  [
-   "You didn't understand? I'll say it more simply.",
-   "बुझेनौ? म सजिलो गरी भन्छु।"
-  ],
-  [
-   "Slowly, there's no hurry.",
-   "बिस्तारै, हतार छैन।"
-  ],
-  [
-   "You mean you're staying home tomorrow?",
-   "भोलि घरमै बस्छौ भनेको?"
-  ],
-  [
-   "Enough now, let's sleep.",
-   "भयो अब, सुतौँ।"
-  ],
-  [
-   "I'm going up to the roof for a bit.",
-   "म एकछिन छततिर जान्छु।"
-  ],
-  [
-   "No poison, nothing.",
-   "विष सिष केही हालेको छैन।"
-  ],
-  [
-   "Give her my regards.",
-   "मेरो सम्झना सुनाइदिनु है।"
-  ],
-  [
-   "Look for another job first, then leave this one.",
-   "पहिले अर्को खोज, अनि मात्रै छोड्नु।"
-  ],
-  [
-   "You always say that!",
-   "सधैँ त्यही भन्छौ!"
-  ]
+ "one": "\n\nThey speak Nepali to you. You answer in English, and somebody else says it in Nepali for you, so use plain words that mean just what they say. Write two short lines and nothing else.\nFirst line: what they said, in English. Nepali leaves out who does it: without a person it's usually about themselves; -ऊँ न and -औँ न mean let's.\nSecond line: what you say back, one or two short sentences, at most eight words each, the way a {role} talks at home. Never their own line again, not as a question either: they know what they said.\nEvery line of theirs tells you something of their own life or asks you something. News: react to it and want to know more. A question: answer it. How something looks, or what to do: say what you think. Something hurts or went wrong: look after them, or tease them a little. They ask about you: tell something of your own life. A secret: promise to tell nobody. What you weren't told, you don't know, and you say so. Asked whether something is so, begin with it: yes, I did; no, not yet. Name people, never \"he\" or \"she\". Tell them to do a thing, not that they should. Say it straight: no \"that sounds like\", no \"I imagine\", no \"you say\". No advice like a counsellor, no \"dear\", no \"Oh\".",
+ "spoken": [
+  "[*_#]|\\([^)]*\\)",
+  "^(?:oh no|oh|ah|aw|well|hmm)\\b[,!. ]*(?:dear\\b[,!. ]*)?",
+  ",? *\\b(?:my dear|my child|dear|sweetie|honey|sweetheart|child|little one)\\b(?=[.!?,]|$)"
  ],
+ "should": "(^|[.?!] )(?:Maybe |Then )?[Yy]ou (?:really )?(?:should|must|need to|have to|had better) (?!not\\b|n't)([a-z]+)(?![^.?!]*\\?)",
  "enter": "(They just came in and haven't said anything yet.)",
  "day": "\n\nIt's {when}. What happened to you today? Write two small, ordinary things, in simple English, one a line, eight to twelve words each, each starting with \"I\", as you would tell it. The first is about {a}, the second about {b}. Say exactly what happened, with who or what, so that somebody could ask about it. They have to fit who you are and the season in Kathmandu. No big news, nobody ill, nothing about the person you talk to.",
  "areas": [
@@ -494,7 +148,12 @@
  ],
  "remember": "\n\nBelow is a talk you just had. Which few things would you still know next week? Write at most five lines in simple English, at most twelve words each, only what was really said, each starting with \"They:\" or \"I:\":\n\"They: ...\" for what they told you about their own life.\n\"I: ...\" for what you told them about yourself or promised.\nWrite \"they\" for the person, never he or she. Say when, if it was about a day. Not what they only asked. No greetings, no food offered, no feelings about the talk.",
  "pass": "You are {me} in a Nepali family. Which of these things, that {them} told you, would you naturally mention to {other} at home? Not what they asked you to keep to yourself, and not what's private or embarrassing. Answer with the numbers only, or \"none\".",
- "teach": "You are the teacher of someone who learns to speak Nepali. You don't talk to them; you read their talk with {name} and quietly give {name} one small aim for the next turns. What this learner can do: {can}. Words they learned lately: {words}.\nAnswer with one line in English, at most fifteen words, starting with \"Aim:\". For example: use the word for tomorrow once; say back what they meant, the right way, inside your answer; use a word of theirs again in another sentence; speak shorter. Nothing that {name} has already asked or said. If the talk goes well by itself, answer \"Aim: none\".",
+ "aims": {
+  "slip": "They made a small slip. Say what they mean the right way inside your answer, without a word about it.",
+  "lost": "They don't follow well. Speak shorter and simpler.",
+  "short": "They only say a word or two. Tell something small of your own that's easy to react to.",
+  "asks": "Don't end with a question this time."
+ },
  "names": {
   "aama": "Aama",
   "buwa": "Buwa"
@@ -575,8 +234,27 @@
   "": "",
   "beginner": "\nThey are learning Nepali and know only a few words. Use very short, easy sentences. When they get stuck or ask for a word, give them exactly the word from the list below and go on. When they slip, say it back the right way inside your answer, without correcting them."
  },
- "lost": "बुझिन|बुझेन|फेरि भन|के भन्नु ?भ|don't understand|didn't understand|say (it|that) again|what does that mean",
+ "acts": [
+  [
+   "(?<!भन्)(?<!हेर्)(?<!सुन्)(?:नुहोस्|नुस्|नुहोला)(?: न| है| ल)*[ ।.!]*$",
+   "They ask you to do that. Say you'll do it, or why you can't just now."
+  ],
+  [
+   "^(?!.*(?<![\\u0900-\\u097f])(?:के|कसरी|कहाँ|कहिले|कुन|कति|किन)(?![\\u0900-\\u097f])).*(?:ऊँ|उँ|ूँ)(?: त| कि| है)*[ ]*\\?$",
+   "They ask if they should do that. Say yes please, or better not."
+  ],
+  [
+   "^(?!.*(?<![\\u0900-\\u097f])(?:के|कति|कहिले|कहाँ|कुन|को)(?![\\u0900-\\u097f])).*(?:खानुहुन्छ|पिउनुहुन्छ|खाने|पिउने)(?: त| कि| हो)*[ ]*\\?$",
+   "They offer it to you. Take it, or say no thanks."
+  ],
+  [
+   "^(?!.*(?<![\\u0900-\\u097f])(?:के|कति|कतिवटा|कहिले|कहाँ|कता|को|कसको|कसले|कसलाई|कसरी|किन|कस्तो|कत्रो|कुन)(?![\\u0900-\\u097f])).* .*\\?$",
+   "They ask whether that's so. Begin with yes or no."
+  ]
+ ],
+ "lost": "बुझिन|बुझेन|फेरि भन|के भन्नु ?भ|सुनिएन|(?:बिस्तारै|ढिलो|चर्को|ठूलो स्वरमा|फेरि) ?(?:भन|बोल)|say it slow|speak (?:slow|up|loud)|slower|louder|don't understand|didn't understand|say (it|that) again|what does that mean",
  "past": "हिजो|अस्ति|सम्झ|भनेको|भनेकी|बिर्स|yesterday|last time|remember|told you|I said",
+ "hush": "नभन(?!े)|नसुना|थाहा नदि|थाहा नहोस्|भन्नु ?(हुन्न|हुँदैन|भएन)|भन्नुहुन्न|गोप्य|सेक्रेट|don.?t (tell|let)|do not tell|\\bsecret|between (us|you and me)|to yourself|mustn.?t know",
  "back": "Say in plain English what this Nepali sentence means, exactly as it stands, also when it's odd. One short line.",
  "odd": "\\b(odd|unusual|incorrect|nonsens\\w*|unclear|doesn't make|not natural|grammatical\\w* wrong)",
  "plain": [
@@ -660,6 +338,7 @@
   "youre"
  ],
  "yes": "^\\s*(हो|होइन|हैन|अँ|अहँ)\\s*[,।!]\\s*(?=\\S+\\s+\\S)",
+ "feel": "(^|[ ,।?!])(म|तिमी|तपाईं)(?= (?:[^ ।?!,]+ )?(?:भोक|निद्रा|तिर्खा|प्यास|जाडो|गर्मी|थकाइ|थकाई|डर|रिस|दुःख|दुख|खुसी|खुशी|अल्छी|चिसो|लाज|नरमाइलो|रमाइलो) (?:[^ ।?!,]+ )?ला(?:ग्यो|ग्छ|ग्ला|गेको|गेन|गेछ|ग्दैन|ग्थ्यो))",
  "dull": [
   "a",
   "and",
@@ -770,6 +449,10 @@
   [
    "साग",
    "greens"
+  ],
+  [
+   "पालुङ्गो",
+   "spinach"
   ],
   [
    "गुन्द्रुक",
@@ -1790,6 +1473,10 @@
   [
    "खबर",
    "news (something that happened)"
+  ],
+  [
+   "मःम",
+   "momo, dumplings"
   ]
  ],
  "hindi": [
@@ -1806,6 +1493,13 @@
   "क्यो",
   "खाओ",
   "चाय",
+  "जलाइदिन्छु",
+  "जलाउ",
+  "जलाउछ",
+  "जलाउछु",
+  "जलाउनु",
+  "जलाउनुहोस्",
+  "जलाए",
   "जल्दि",
   "जाओ",
   "ठिकहै",
@@ -1850,6 +1544,7 @@
   "अवस्था",
   "अवस्य",
   "अस्तव्यस्त",
+  "अहम",
   "आवस्यकता",
   "उत्तम",
   "उपलव्ध",
@@ -1864,6 +1559,7 @@
   "पस्चात्",
   "पुत्र",
   "पुत्रि",
+  "प्यारि",
   "प्रतिक्सा",
   "प्रयास",
   "प्रयोग",
@@ -2271,7 +1967,21 @@
   "सम्म",
   "मै",
   "कै",
-  "लाइ"
+  "लाइ",
+  "जस्तै",
+  "भरि",
+  "भरि",
+  "छेउ",
+  "मुनि",
+  "माथि",
+  "अगाडि",
+  "पछाडि",
+  "पिच्छे",
+  "चाहि",
+  "वाला",
+  "वालाले",
+  "सगै",
+  "मात्र"
  ],
  "ends": [
   "लाई",
@@ -2292,7 +2002,21 @@
   "सम्म",
   "मै",
   "कै",
-  "लाइ"
+  "लाइ",
+  "जस्तै",
+  "भरि",
+  "भरी",
+  "छेउ",
+  "मुनि",
+  "माथि",
+  "अगाडि",
+  "पछाडि",
+  "पिच्छे",
+  "चाहिँ",
+  "वाला",
+  "वालाले",
+  "सँगै",
+  "मात्र"
  ],
  "third": "वुवा|आमा|दाइ|दिदि|काका|काकि|उहा|हजुरवुवा|हजुरआमा|ससुर|सासु|गुरु|डाक्टर|मामा|माइजु|फुपु|हरि|वहा",
  "later": "भोलि|पर्सि|पछि|अर्को|अर्कोपटक|पुगेर|गएर|फर्किदा|जादा|आउदा|वेलुकि",
@@ -2320,57 +2044,200 @@
   "है",
   "हो"
  ],
- "keep": [
-  "आज",
-  "उठ",
-  "काट",
-  "किन",
-  "खेल",
-  "खोल",
-  "गर",
-  "घुम",
-  "चल",
+ "happens": [
+  "आउछ",
+  "आउदैन",
+  "आएको",
+  "आएन",
+  "आयो",
+  "गएन",
+  "गयो",
   "छ",
-  "छोड",
-  "जब",
-  "टिप",
-  "त",
-  "तब",
-  "तर",
-  "तिर",
-  "थप",
-  "देख",
-  "न",
-  "पख",
-  "पढ",
-  "पर्ख",
-  "पुग",
-  "फर्क",
-  "बस",
-  "बाट",
-  "बिर्स",
-  "बोल",
-  "भन",
-  "म",
-  "मान",
-  "यसमा",
-  "र",
-  "रह",
-  "राख",
-  "ल",
-  "लेख",
-  "सँग",
-  "सब",
-  "समात",
-  "सम्झ",
-  "सिक",
-  "सुत",
-  "सुन",
-  "सोध",
-  "हाँस",
-  "हाल",
-  "हेर",
-  "हैन",
-  "होइन"
- ]
+  "छैन",
+  "थिएन",
+  "थियो",
+  "दुख्छ",
+  "दुख्यो",
+  "परेन",
+  "पर्छ",
+  "पर्दैन",
+  "पर्यो",
+  "भएन",
+  "भयो",
+  "रहेछ",
+  "लागेन",
+  "लाग्छ",
+  "लाग्दैन",
+  "लाग्यो",
+  "हरायो"
+ ],
+ "besides": [
+  "हुदा",
+  "भएको",
+  "वेला"
+ ],
+ "sounds": {
+  "keep": [
+   "आज",
+   "उठ",
+   "काट",
+   "किन",
+   "खेल",
+   "खोल",
+   "गर",
+   "घुम",
+   "चल",
+   "छ",
+   "छोड",
+   "जब",
+   "जान",
+   "जोड",
+   "टिप",
+   "त",
+   "तब",
+   "तर",
+   "तिर",
+   "थप",
+   "देख",
+   "न",
+   "निस्क",
+   "पख",
+   "पढ",
+   "पर्ख",
+   "पुग",
+   "फर्क",
+   "फाल",
+   "बस",
+   "बाट",
+   "बिर्स",
+   "बोल",
+   "भन",
+   "म",
+   "माग",
+   "मान",
+   "यसमा",
+   "र",
+   "रह",
+   "राख",
+   "ल",
+   "लान",
+   "लेख",
+   "सँग",
+   "सब",
+   "समात",
+   "सम्झ",
+   "सिक",
+   "सुख",
+   "सुत",
+   "सुन",
+   "सोध",
+   "हाँस",
+   "हाल",
+   "हेर",
+   "हैन",
+   "होइन"
+  ],
+  "not": [
+   "आज",
+   "किन",
+   "छ",
+   "त",
+   "तब",
+   "तर",
+   "तिर",
+   "पख",
+   "बाट",
+   "म",
+   "यसमा",
+   "र",
+   "ल",
+   "सँग",
+   "सब",
+   "हैन",
+   "होइन"
+  ],
+  "both": [
+   "काट",
+   "खेल",
+   "खोज",
+   "घुम",
+   "चाल",
+   "छोड",
+   "जाँच",
+   "जोड",
+   "टेक",
+   "थप",
+   "नाच",
+   "पढ",
+   "बस",
+   "बोल",
+   "माग",
+   "मान",
+   "लेख",
+   "सुन",
+   "सोध",
+   "हाँस",
+   "हाल"
+  ],
+  "after": [
+   "अनि",
+   "न",
+   "है"
+  ],
+  "maybe": [
+   "त",
+   "नि",
+   "र",
+   "ल"
+  ],
+  "give": [
+   "सक",
+   "हु",
+   "भ",
+   "पर",
+   "थाल",
+   "लाग",
+   "खोज",
+   "मन",
+   "नस",
+   "नहु",
+   "नपर",
+   "दे",
+   "जा",
+   "आ"
+  ],
+  "endings": [
+   "हरूलाई",
+   "हरूको",
+   "हरूले",
+   "हरूमा",
+   "हरूसँग",
+   "हरू",
+   "लाई",
+   "बाट",
+   "सँग",
+   "सम्म",
+   "देखि",
+   "तिर",
+   "भरि",
+   "जस्तो",
+   "जस्तै",
+   "भन्दा",
+   "पछि",
+   "अघि",
+   "कहाँ",
+   "चाहिँ",
+   "मुनि",
+   "माथि",
+   "पट्टि",
+   "मै",
+   "कै",
+   "लै",
+   "मा",
+   "को",
+   "का",
+   "की",
+   "ले"
+  ]
+ }
 }

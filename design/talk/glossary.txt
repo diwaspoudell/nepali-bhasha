@@ -17,6 +17,7 @@
 सिमी | beans
 केराउ | peas
 साग | greens
+पालुङ्गो | spinach
 गुन्द्रुक | gundruk, dried sour greens
 तामा | bamboo shoots
 मस्यौरा | lentil and vegetable balls
@@ -272,3 +273,4 @@
 ब्याट्री | battery
 बिल | bill
 खबर | news (something that happened)
+मःम | momo, dumplings

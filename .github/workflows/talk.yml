@@ -7,7 +7,19 @@ on:
 permissions:
   contents: read
 jobs:
+  what:
+    runs-on: ubuntu-latest
+    outputs: { parts: "${{ steps.w.outputs.parts }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - id: w
+        run: echo "parts=$(tail -1 ci/talk.txt | jq -Rc 'split(" ")|map(select(test("^(voices|openings|talks)$")))')" | tee -a "$GITHUB_OUTPUT"
   talk:
+    needs: what
+    strategy:
+      fail-fast: false
+      matrix:
+        part: ${{ fromJSON(needs.what.outputs.parts) }}
     runs-on: macos-26
     timeout-minutes: 75
     steps:
@@ -17,8 +29,15 @@ jobs:
         run: |
           set -o pipefail
           GIT_LFS_SKIP_SMUDGE=1 xcodebuild build -project NepaliBhasha.xcodeproj -scheme NepaliBhasha -destination 'generic/platform=iOS Simulator' -derivedDataPath build ARCHS=arm64 CODE_SIGNING_ALLOWED=NO > build.log 2>&1 || { grep -E -A12 'error|Undefined symbols' build.log | grep -vE '^    (cd|export|/)' | sed 's|.*/nepali-bhasha/||' | sort -u | head -60 | tee errors; echo "::error::$(paste -sd '~' errors | head -c 7000)"; exit 1; }
+      # Simulators often can't fetch in the background ("unknown error"), and this run is about the talks, not the fetching.
+      - name: Fetch the model and the voices
+        run: |
+          mkdir -p "$RUNNER_TEMP/talk"; grep -oE 'Part\(name: "[^"]+"|URL\(string: "[^"]+"' App/Services/Talker.swift | sed -E 's/.*"(.*)"/\1/' | paste - - > parts.txt; cat parts.txt
+          while read -r N U; do curl -fsSL --retry 8 --retry-all-errors -C - -o "$RUNNER_TEMP/talk/$N" "$U" & done < parts.txt; wait; ls -l "$RUNNER_TEMP/talk"
       - name: Talk
         run: |
+          export BRING="$RUNNER_TEMP/talk"
           UDID=$(xcrun simctl list devices available -j | python3 -c "import json,sys;d=json.load(sys.stdin)['devices'];print([x['udid'] for k in sorted(d) if 'iOS-26' in k for x in d[k] if x['name'].startswith('iPhone 1') and 'Max' not in x['name']][-1])")
           xcrun simctl boot "$UDID"; xcrun simctl bootstatus "$UDID" > /dev/null
-          UDID="$UDID" PLAY=real bash ci/pictures.sh "$(find build/Build/Products -name NepaliBhasha.app -path '*simulator*' | head -1)"
+          UDID="$UDID" PLAY=real PART=${{ matrix.part }} bash ci/pictures.sh "$(find build/Build/Products -name NepaliBhasha.app -path '*simulator*' | head -1)" | tee said.log
+          W=$(grep -aE "NOT ANSWERED|NOTHING SAID|stuck:|fetching stopped" said.log | cut -c1-600 || true); [ -z "$W" ] || { echo "$W"; exit 1; }; grep -aq "PLAYED real" said.log; [ ${{ matrix.part }} != openings ] || grep -aq "round 3: " said.log

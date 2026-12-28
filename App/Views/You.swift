@@ -3,18 +3,17 @@ import SwiftUI
 
 /// Everything about the learner in one place: what they can do and say, who their people are, what they want, and the tools beside the scenes.
 struct You: View {
-    let again: () -> Void, done: () -> Void
+    let again: () -> Void, practise: () -> Void, done: () -> Void
     @Environment(Store.self) private var store
     @State private var sheet: Sheet?
-    private enum Sheet: Identifiable, Hashable { case kin(String), wants, understood, lens, film, heard, remembered, quick, licences; var id: Self { self } }
+    private enum Sheet: Identifiable, Hashable { case kin(String), abilities, wants, understood, lens, film, heard, remembered, quick, licences; var id: Self { self } }
     private let c = Situations.shared, course = Course.shared
     private var f: Family { store.family }
 
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 30) {
-                part("What you can do") { Abilities(); Text("When you talk, I go by what you meant, in whatever words. I can't judge your accent.").font(.footnote).opacity(0.85).padding(.top, 14) }
-                part("How much is new each time") { Pace(); link("I know more than this", "Sit down with him again. What you answer on your own counts at once.", go: again).padding(.top, 8) }
+                part("Your Nepali") { Ease() }
                 if !said.isEmpty { part("What you say") { ForEach(said, id: \.0) { id, l in row(id, l) } } }
                 part("Your people") {
                     ForEach([("mother", "The woman in the kitchen"), ("father", "The man at the table")], id: \.0) { v, name in
@@ -26,12 +25,17 @@ struct You: View {
                     if f.wish.asked.isEmpty { link("Say what you want Nepali for", "A few questions, so that the right scenes come first") { sheet = .wants } }
                     else { link("What I understood", course.isMade(f.wish) ? course.opening(f.wish) : "Everyday family talk, until you say more") { sheet = .understood }; if f.wish.open != nil { link("Answer the other questions", "They're still open") { sheet = .wants } } }
                 }
-                part("Beside the scenes") {
+                part("Your talks") {
+                    if !Remembered.home.isEmpty { link("What they remember", "From your talks. You can make them forget") { sheet = .remembered } }
+                    if Kept.all.contains(where: { !$0.turns.isEmpty }) { link("How quick they were", "The time each answer took") { sheet = .quick } }
+                    if Remembered.home.isEmpty, Kept.all.isEmpty { Text("Nothing yet. It starts with your first talk.").font(.callout).opacity(0.88) }
+                }
+                part("Practise") {
+                    link("Set lines", "Short scenes with fixed lines, to warm up. They aren't the talk", go: practise)
+                    if store.family.standing.n > 0 { link("What you can do there", "From the set lines you've said") { sheet = .abilities } }
                     link("Name things around you", "A Nepali word, and the camera to find the thing") { sheet = .lens }
                     link("Film yourself", "Introduce yourself, and watch the first time beside the newest") { sheet = .film }
                     link("What I heard", "Your last answers, the way I wrote them down") { sheet = .heard }
-                    if !Remembered.home.isEmpty { link("What they remember", "From your free talks. You can make them forget") { sheet = .remembered } }
-                    if Kept.all.contains(where: { !$0.turns.isEmpty }) { link("How quick they were", "The time each answer took in your free talks") { sheet = .quick } }
                     link("Licences", "Who made the listening, the model and the voices") { sheet = .licences }
                 }
                 Text("Your voice and your answers stay on this iPhone. The voices and the people are computer-made, and nobody who grew up with Nepali has checked the lines yet.").font(.footnote).opacity(0.85)
@@ -42,6 +46,7 @@ struct You: View {
         .fullScreenCover(item: $sheet) { s in
             switch s {
             case .kin(let v): framed { ScrollView { Who(they: v == "father" ? "he" : "she") { k in store.family { $0.kin[v] = k }; sheet = nil }.padding(22) } }
+            case .abilities: framed { ScrollView { VStack(alignment: .leading, spacing: 26) { Text("What you can do there").font(.title2.weight(.bold)); Abilities(); Pace(); Button("I know more than this") { sheet = nil; again() }.font(.body.weight(.semibold)).frame(minHeight: 44) }.padding(22).frame(maxWidth: .infinity, alignment: .leading) } }
             case .wants: Questions { sheet = nil }.preferredColorScheme(.dark)
             case .understood: Understood().preferredColorScheme(.dark)
             case .lens: framed { Lens() }
@@ -74,6 +79,18 @@ struct You: View {
     private func framed(@ViewBuilder _ inside: () -> some View) -> some View {
         VStack(alignment: .trailing, spacing: 0) { Button("Done") { sheet = nil }.font(.body.weight(.semibold)).frame(minWidth: 60, minHeight: 44).padding(.horizontal, 14); inside().frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top) }
             .foregroundStyle(Color.cream).background(Color("Night")).preferredColorScheme(.dark)
+    }
+}
+
+/// How the learner says they speak. The talk itself goes by how it really goes.
+struct Ease: View {
+    @Environment(Store.self) private var store
+    var body: some View {
+        VStack(alignment: .leading, spacing: 0) { ForEach(Speaks.allCases) { x in
+            let isOn = (store.family.speaks ?? .some) == x
+            Button { store.family { $0.speaks = x } } label: { HStack { VStack(alignment: .leading, spacing: 2) { Text(x.name).font(.body.weight(.semibold)); Text(x.note).font(.footnote).opacity(0.88) }.multilineTextAlignment(.leading); Spacer(minLength: 8); if isOn { Image(systemName: "checkmark") } }.padding(.vertical, 12).frame(minHeight: 56).contentShape(.rect) }
+                .buttonStyle(.plain).accessibilityAddTraits(isOn ? .isSelected : []).overlay(alignment: .top) { Color.cream.opacity(0.22).frame(height: 0.5) }
+        } }
     }
 }
 
@@ -117,11 +134,18 @@ struct Memories: View {
             VStack(alignment: .leading, spacing: 26) {
                 Text("What they remember").font(.largeTitle.weight(.bold)).accessibilityAddTraits(.isHeader)
                 Text("They keep this between your free talks, on this iPhone. Each of them knows only what you told them, or what the other one passed on.").opacity(0.9).fixedSize(horizontal: false, vertical: true)
-                ForEach(home.members.keys.sorted(), id: \.self) { who in
-                    if let m = home.members[who], !m.kept.isEmpty {
-                        VStack(alignment: .leading, spacing: 12) {
+                ForEach(TalkRules.shared.people.keys.sorted(), id: \.self) { who in
+                    let kept = home.memory.all.filter { $0.knows.contains(who) }
+                    if !kept.isEmpty {
+                        LazyVStack(alignment: .leading, spacing: 12) {
                             Text(name(who)).font(.title2.weight(.bold)).accessibilityAddTraits(.isHeader)
-                            ForEach(Array(m.kept.reversed().enumerated()), id: \.offset) { _, k in VStack(alignment: .leading, spacing: 2) { Text(k.byLearner ? "You said" : "They said").font(.footnote).opacity(0.8); Text(k.english).fixedSize(horizontal: false, vertical: true) }.accessibilityElement(children: .combine) }
+                            ForEach(Array(kept.reversed().enumerated()), id: \.offset) { _, k in
+                                VStack(alignment: .leading, spacing: 2) {
+                                    Text(k.by == "them" ? (k.via.map { $0 == who ? "You said" : "Heard from \(name($0))" } ?? (k.secret ? "You said, just between you two" : "You said")) : "They said").font(.footnote).opacity(0.8)
+                                    if !k.ne.isEmpty { Text(k.ne.mixed(nepali: 19)).fixedSize(horizontal: false, vertical: true) }
+                                    if !k.en.isEmpty { Text(k.en).font(k.ne.isEmpty ? .body : .callout).opacity(k.ne.isEmpty ? 1 : 0.85).fixedSize(horizontal: false, vertical: true) }
+                                }.accessibilityElement(children: .combine)
+                            }
                             Button("Make them forget") { asks = who }.font(.body.weight(.semibold)).frame(minHeight: 44)
                         }
                     }
@@ -140,7 +164,7 @@ struct Quick: View {
     private func middle(_ x: [Int]) -> Int? { x.isEmpty ? nil : x.sorted()[x.count / 2] }
     /// Everything as text, for the learner to send to whoever should look at it. Nothing goes anywhere by itself.
     private var written: String {
-        Kept.all.map { t in "\(t.person), build \(t.app), \(t.prompt)\n" + t.turns.map { r in "You: \(r.heard)\nThey: \(r.reply)\n   meant: \(r.means); answered: \(r.plan); heard after \(s(gap(r))), written in \(s(r.ms))\(r.check.isEmpty ? "" : "; " + r.check.joined(separator: ", "))\(r.signs.isEmpty ? "" : "; " + r.signs.map(\.rawValue).joined(separator: ", "))" }.joined(separator: "\n") }.joined(separator: "\n\n")
+        Kept.all.map { t in "\(t.person), build \(t.app), \(t.prompt)\n" + t.turns.map { r in "You: \(r.heard)\nThey: \(r.reply)\n   meant: \(r.means); answered: \(r.plan); heard after \(s(gap(r))), written in \(s(r.ms))\(r.check.isEmpty ? "" : "; " + r.check.joined(separator: ", "))\(r.signs.isEmpty ? "" : "; " + r.signs.map(\.rawValue).joined(separator: ", "))" }.joined(separator: "\n") }.joined(separator: "\n\n") + "\n\nOpening and letting go of the model:\n" + Openings.all.reversed().joined(separator: "\n")
     }
     private func gap(_ r: Record) -> Int? { r.sound.map { $0 + (r.pause ?? 0) } }
     var body: some View {
@@ -150,6 +174,7 @@ struct Quick: View {
                 Text("Half of the answers could be heard \(s(middle(all.compactMap(gap)))) after you stopped talking, or sooner.").font(.title3.weight(.semibold)).fixedSize(horizontal: false, vertical: true)
                 ShareLink("Send these talks", item: written).font(.body.weight(.semibold)).frame(minHeight: 44)
                 Text("Slowest \(s(all.compactMap(gap).max())). \(all.count) answers. \(Talker.room)").font(.footnote).opacity(0.88)
+                if let o = Openings.all.last(where: { $0.contains("a talk began") || $0.contains("opened on") }) { Text(o).font(.footnote).opacity(0.88).fixedSize(horizontal: false, vertical: true) }
                 ForEach(Array(all.enumerated()), id: \.offset) { _, r in
                     VStack(alignment: .leading, spacing: 2) {
                         Text(r.reply).font(.nepali(20)).fixedSize(horizontal: false, vertical: true)

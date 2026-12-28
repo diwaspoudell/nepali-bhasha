@@ -8,7 +8,8 @@ struct TalkTests {
     struct Msg: Decodable { var role, content: String }
     struct Wrong: Decodable { var at, weight: Int; var what: [String] }
     struct Talk: Decodable { var who, level: String; var turns: [Row], faults: [Wrong], notes: [String] }
-    struct File: Decodable { var sounds, plain, english: [[String]]; var reading: [Msg], teach: String, drawn: [[String]]; var talks: [Talk]; var close: [Close], again: [Again] }
+    struct Slip: Decodable { let line: String, isSlip: Bool; init(from d: any Decoder) throws { var c = try d.unkeyedContainer(); line = try c.decode(String.self); isSlip = try c.decode(Bool.self) } }
+    struct File: Decodable { var sounds, plain, english: [[String]]; var reading: [Msg], slips: [Slip], drawn: [[String]]; var talks: [Talk]; var close: [Close], again: [Again], spoken: [[String]] }
     struct Close: Decodable { var a, b: String, score: Double; init(from d: Decoder) throws { var c = try d.unkeyedContainer(); a = try c.decode(String.self); b = try c.decode(String.self); score = try c.decode(Double.self) } }
     struct Again: Decodable { var talk: [[String]], english, found: String; init(from d: Decoder) throws { var c = try d.unkeyedContainer(); talk = try c.decode([[String]].self); english = try c.decode(String.self); found = try c.decode(String.self) } }
     let f = try! JSONDecoder().decode(File.self, from: Data(contentsOf: Bundle.module.url(forResource: "talk", withExtension: "json", subdirectory: "Fixtures")!)), rules = TalkRules.shared
@@ -17,7 +18,7 @@ struct TalkTests {
         #expect(r.system == m[0].content); #expect(r.messages.map(\.text) == m.dropFirst().map(\.content)); #expect(r.messages.map(\.fromModel) == m.dropFirst().map { $0.role == "assistant" })
     }
 
-    let head = Head(when: "Saturday, 26 December, evening", day: ["You saw a kite on the roof."], wants: ["You want to repair the radio."], kept: ["They told you (yesterday): They bought a guitar."], heard: ["Buwa told you (2 days ago): They have a new office."], aim: "ask about yesterday", bond: "my mother", calls: ["aama": "मामु"])
+    let head = Head(when: "Saturday, 26 December, evening", aim: "ask about yesterday", bond: "my mother", calls: ["aama": "मामु"])
 
     @Test func soundsAreTheSame() { for x in f.sounds { #expect(Sounds.say(x[0]) == x[1], "\(x[0])"); #expect(Sounds.latin(x[0]) == x[2], "\(x[0])") } }
     @Test func spellingIsTheSame() { for x in f.plain { #expect(TalkRules.plain(x[0]) == x[1]) } }
@@ -31,7 +32,17 @@ struct TalkTests {
         for x in f.again { #expect(rules.again(x.english, after: x.talk.map { TalkTurn(reply: "x", means: $0[1], english: $0[0]) }) ?? "" == x.found, "\(x.english)") }
     }
     @Test func aDayIsAboutTheSame() { for x in f.drawn { let p = x[1].split(separator: "-").map { Int($0)! }, d = Household.drawn(x[0], cal.date(from: DateComponents(year: p[0], month: p[1], day: p[2], hour: 20))!, rules, cal); #expect([d.0, d.1] == [x[2], x[3]], "\(x)") } }
-    @Test func theTeacherReadsTheSame() { #expect(Household.aimRequest("aama", Array(turns(f.talks[0])[..<8]), can: "", words: [], rules).messages[0].text == f.teach) }
+    /// What a model that thinks in English lets slip.
+    @Test func translatedNepaliIsHeard() {
+        for (l, w) in [("त्यो साग हो जुन म काट्दै थिएँ।", "put together like English: जुन"), ("ओहो, उसले राम्रो मान्छे हो।", "ले with हो"), ("अलि थोरै थप, माया।", "a pet name: माया"), ("तिमी राम्री देखिन्छौ।", "takes them for a woman: राम्री")] { #expect(rules.faults(l, after: [], english: "").map(\.what).contains(w), "\(l)") }
+        for l in ["जुन पनि हुन्छ।", "उसले भनेको हो।", "उसले किनेको घर हो।", "मेरी आमा राम्री।"] { #expect(!rules.faults(l, after: [], english: "").contains { $0.weight > 2 }, "\(l)") }
+    }
+    @Test func theTeacherHearsTheSameSlips() {
+        for s in f.slips { #expect(rules.hasSlip(s.line) == s.isSlip, "\(s.line)") }
+        let a = rules.file.aims, she = { (l: String) in TalkTurn(reply: l, means: "", english: "x") }, me = { (l: String) in TalkTurn(learner: l) }
+        #expect(rules.hint([she("के किन्यौ?"), me("मैले आलु किन्यो")]) == a["slip"]); #expect(rules.hint([she("के किन्यौ?"), me("मैले आलु किनेँ")]).isEmpty); #expect(rules.hint([she("ल।"), me("बुझिनँ")]).isEmpty)
+        #expect(rules.hint([me("बुझिनँ"), she("आलु।"), me("बुझिनँ")]) == a["lost"]); #expect(rules.hint([me("हो"), she("ल।"), me("ठिक छ"), she("ल।"), me("अँ")]) == a["short"]); #expect(rules.hint([she("किन?"), me("काम थियो"), she("कहाँ?"), me("अफिसमा धेरै काम थियो")]) == a["asks"])
+    }
     @Test func englishWordsSoundTheSame() { for x in f.english { #expect(TalkRules.englishKey(x[0]) == x[1], "\(x[0])") } }
     @Test func everydayEnglishIsLetIn() {
         for l in ["म आज बिजी छु।", "टेन्सनले मरेँ।", "विकेन्डमा मुभी हेरौँ।"] { #expect(rules.faults(l, after: []).allSatisfy { $0.weight < 2 }, "\(l)") }
@@ -46,51 +57,92 @@ struct TalkTests {
         for t in f.talks { let all = turns(t); for w in t.faults { let got = rules.faults(all[w.at].text, after: Array(all[..<w.at]), english: all[w.at].english ?? ""); #expect(got.map(\.what) == w.what, "\(all[w.at].text)"); #expect(got.map(\.weight).reduce(0, +) == w.weight) } }
     }
     @Test func anAnswerIsReadWhileItsWritten() {
-        #expect(rules.read("They mean: I'm tired\nI answer: Sit down.\nIn Nepali: बस न।\nMore").nepali == "बस न।"); #expect(rules.read("They mean: I'm ti").english == ""); #expect(rules.read("Frost on the greens.\nIn Nepali: ओस पर्यो।").english == "Frost on the greens.")
+        for x in f.spoken { #expect(rules.spoken(x[0]) == x[1]) }
+        #expect(rules.read("I'm tired\nOh, sit down. The tea").said == ["Sit down."]); #expect(rules.read("I'm tired\nSit do").said == []); #expect(rules.read("I'm tired. So tired.").said == []); #expect(rules.read("I'm tired\n\nSit down. Tea?\n").said == ["Sit down.", "Tea?"]); #expect(rules.read("I'm tired\nSit down.\nMore").means == "I'm tired"); #expect(!rules.read("x\nSit down. Tea.").isWhole); #expect(rules.read("").said == [])
+        #expect(rules.isEcho("You forgot your umbrella?", of: "I forgot my umbrella on the bus") && !rules.isEcho("Buy a new umbrella tomorrow.", of: "I forgot my umbrella on the bus") && !rules.isEcho("Go and look again.", of: "I forgot my umbrella") && !rules.isEcho("Sit.", of: ""))
+        #expect(rules.straight("तिमी भोक लाग्यो? केही खाऊ।", after: "x") == "तिमीलाई भोक लाग्यो? केही खाऊ।"); #expect(rules.straight("आज म धेरै जाडो लाग्यो।", after: "x") == "आज मलाई धेरै जाडो लाग्यो।"); #expect(rules.straight("मलाई भोक लाग्यो।", after: "x") == "मलाई भोक लाग्यो।"); #expect(rules.straight("म घर गएँ, भोक लाग्यो।", after: "x") == "म घर गएँ, भोक लाग्यो।")
         #expect(rules.straight("होइन, म गाडीमा मात्र चढेको छु।", after: "गाडी चलाउनुभएको छ?") == "म गाडीमा मात्र चढेको छु।" && rules.straight("हो, त्यही हो।", after: "यो तपाईंको हो?") == "हो, त्यही हो।" && rules.straight("हो।", after: "छ?") == "हो।" && rules.straight("अदुवा किनें।", after: "") == "अदुवा किनेँ।")
         #expect(!rules.faults("झगडा कोसँग?", after: []).contains { $0.what.hasPrefix("too low") })
-        #expect(TalkRules.first(of: "बस न। चिया", isWhole: false) == "बस न।"); #expect(TalkRules.first(of: "बस न।", isWhole: false) == nil); #expect(TalkRules.first(of: "बस न।", isWhole: true) == "बस न।"); #expect(TalkRules.first(of: "हो?! ल", isWhole: false) == "हो?!"); #expect(TalkRules.first(of: "", isWhole: true) == nil)
     }
-    /// A model that says what it's told to, one thing after the other, a few letters at a time.
+    /// A model that says what it's told to, one thing after the other, a few letters at a time. What `said` wrote behind a line is how the small model says it, sentence by sentence.
     actor Told: Mind {
-        var lines: [String], asked: [String] = [], loaded: [Request] = []
-        init(_ l: [String]) { lines = l }
+        var lines: [String], asked: [String] = [], loaded: [Request] = [], nepali: [String: String] = [:], isSensing: Bool
+        init(_ l: [String], isSensing: Bool = false) {
+            self.isSensing = isSensing; lines = []; for x in l { let p = x.components(separatedBy: "\u{1}"); lines.append(p[0]); if p.count > 1 { let en = TalkRules.sentences(TalkRules.shared.spoken(p[0].components(separatedBy: "\n")[1])), ne = p[1].components(separatedBy: "|"); for (a, b) in zip(en, ne) { nepali[a] = b } } }
+        }
         func write(_ r: Request, seed: Int) async throws -> String { asked.append(r.messages.last!.text); return lines.isEmpty ? "" : lines.removeFirst() }
         func load(_ r: Request) async throws { loaded.append(r) }
+        func nepali(_ english: String) async throws -> [String] { (nepali[english] ?? "छ।").components(separatedBy: "/") }
+        /// Lines are alike when they share letters. That's enough to see that the numbers are asked for and kept.
+        func sense(_ t: String) async -> [Float]? { guard isSensing else { return nil }; var v = [Float](repeating: 0, count: 768); for c in t.unicodeScalars { v[Int(c.value) % 768] += 1 }; return v }
         private func next(_ t: String, _ again: Bool) -> String { asked.append((again ? "again: " : "") + t); return lines.isEmpty ? "" : lines.removeFirst() }
         nonisolated func say(_ text: String, most: Int, again: Bool) -> AsyncThrowingStream<String, any Error> {
             AsyncThrowingStream { c in Task { let t = await self.next(text, again); for i in 1...max(1, t.count) { c.yield(String(t.prefix(i))) }; c.finish() } }
         }
     }
+    /// What they open with is thought of while nobody waits, is said at once, and only once. Another part of the day, another word for them, or a wish to forget, and it's gone.
+    @MainActor @Test func theyHaveSomethingToSayBeforeTheTap() async throws {
+        let noon = Date(timeIntervalSince1970: 1_798_437_600), p = rules.places[0], m = Told(["I bought ginger.", said("I bought sweet ginger.", "मीठो अदुवा किनेँ।"), "I bought sweet ginger."])
+        var h = Household(); h.bonds[p.person] = "my mother"
+        let made = try await FreeTalk(p, home: h, mind: m, now: { noon }).thinkAhead(), l = made.opening(p.person, "", noon); #expect(l != nil)
+        let t = FreeTalk(p, home: made, mind: Told([said("Eat.", "खाना खाऊ।", means: "I'm hungry")]), now: { noon }), first = t.beginAtOnce()
+        #expect(first == l); #expect(t.turns.map(\.text) == [l?.ne]); #expect(t.home.opening(p.person, "", noon) == nil); #expect(t.beginAtOnce() == nil)
+        try await t.settle(); let r = try await t.answer("भोक लाग्यो"); #expect(r.line.ne == "खाना खाऊ।")
+        #expect(made.opening(p.person, "", noon.addingTimeInterval(9 * 3600)) == nil); #expect(made.opening(p.person, "beginner", noon) == nil)
+        var other = made; other.bonds[p.person] = "my partner's mother"; #expect(other.opening(p.person, "", noon) == nil); other = made; other.forget(p.person); #expect(other.opening(p.person, "", noon) == nil)
+        #expect(try JSONDecoder().decode(Household.self, from: JSONEncoder().encode(made)) == made)
+        #expect(try JSONDecoder().decode(Household.self, from: Data(#"{"bonds":{},"calls":{},"members":{},"family":[],"owed":[]}"#.utf8)) == Household()) // as build 22 kept it
+    }
     /// A first line that doesn't come back as what it was meant to be isn't said.
     @MainActor @Test func anOddFirstLineIsNeverHeard() async throws {
         let odd = "How much sweet turmeric did I buy? (It's slightly odd.)", m = Told(["I bought ginger."] + (0..<3).flatMap { _ in [said("I bought sweet ginger.", "मीठो बेसार कति किनेँ।"), odd] }), t = talk(m), l = try await t.begin()
-        #expect(rules.places[0].opens.contains(l)); #expect(t.turns.map(\.text) == [l.ne]); #expect(await m.loaded.last!.messages.contains { $0.text.contains(l.ne) })
+        #expect(rules.places[0].opens.contains(l)); #expect(t.turns.map(\.text) == [l.ne]); #expect(await m.loaded.last!.messages.contains { $0.text.contains(l.en) })
     }
     @MainActor @Test func aReplyThatHarpsOnOneThingIsWrittenAgain() async throws {
         let m = Told([said("Fix the radio first.", "पहिले रेडियो मिलाऊ।", means: "I'm tired"), said("That radio needs a wire.", "त्यसलाई तार चाहिन्छ।", means: "I'm learning to swim"), said("Maybe the radio helps.", "सायद रेडियोले मद्दत गर्छ।"), said("Whose dog is it?", "कसको कुकुर हो त्यो?")]), t = talk(m)
         for l in ["थाकेँ", "पौडी सिक्दै छु"] { _ = try await t.answer(l) }; #expect(try await t.answer("कुकुर भुक्छ").line.en == "Whose dog is it?"); #expect(await m.asked.last!.contains("Not about radio again"))
     }
-    private func said(_ en: String, _ ne: String, means: String = "x") -> String { "They mean: \(means)\nI answer: \(en)\nIn Nepali: \(ne)" }
+    private func said(_ en: String, _ ne: String, means: String = "x") -> String { "\(means)\n\(en)\u{1}\(ne)" }
     @MainActor private func talk(_ m: any Mind) -> FreeTalk { FreeTalk(rules.places[0], mind: m) }
 
     @MainActor @Test func theFirstSentenceIsThereBeforeTheRest() async throws {
-        let m = Told([said("Come in. The food is ready.", "भित्र आऊ। खाना तयार छ।", means: "I'm home")]), t = talk(m); var first: [Line] = []
+        let m = Told([said("Come in. The food is ready.", "भित्र आऊ।|खाना तयार छ।", means: "I'm home")]), t = talk(m); var first: [Line] = []
         let r = try await t.answer("म आइपुगेँ") { first.append($0) }
-        #expect(first.map(\.ne) == ["भित्र आऊ।"]); #expect(first[0].en == "Come in. The food is ready."); #expect(r.line.ne == "भित्र आऊ। खाना तयार छ।"); #expect(t.turns.count == 2); #expect(t.records.last?.means == "I'm home"); #expect(t.records.last?.first != nil)
+        #expect(first.map(\.ne) == ["भित्र आऊ।"]); #expect(first[0].en == "Come in."); #expect(r.line.en == "Come in. The food is ready."); #expect(r.line.ne == "भित्र आऊ। खाना तयार छ।"); #expect(t.turns.count == 2); #expect(t.records.last?.means == "I'm home"); #expect(t.records.last?.first != nil)
     }
     @MainActor @Test func aPoorReplyIsWrittenAgain() async throws {
-        let m = Told([said("Eat.", "मिर्चौटी खुन्दाल। खाऊ।"), said("Sit down, eat.", "ल बस। खाना खाऊ।")]), t = talk(m); var first: [Line] = []
+        let m = Told([said("Chew. Chew now.", "मिर्चौटी खुन्दाल।|खाऊ।"), said("Sit down. Eat.", "ल बस।|खाना खाऊ।")]), t = talk(m); var first: [Line] = []
         let r = try await t.answer("भोक लाग्यो") { first.append($0) }
         #expect(first.map(\.ne) == ["ल बस।"]); #expect(r.line.ne == "ल बस। खाना खाऊ।"); #expect(t.records.last?.tries == 2); #expect(await m.asked.last!.hasPrefix("again: भोक लाग्यो")); #expect(await m.asked.last!.hasSuffix("(Say it another way.)"))
     }
     /// What's wrong after the first sentence isn't said.
     @MainActor @Test func aPoorSecondSentenceIsLeftOut() async throws {
-        let t = talk(Told([said("Come in.", "भित्र आऊ। मिर्चौटी खुन्दाल।")])); #expect(try await t.answer("म आएँ").line.ne == "भित्र आऊ।")
+        let t = talk(Told([said("Come in. Sit.", "भित्र आऊ।|मिर्चौटी खुन्दाल।")])); #expect(try await t.answer("म आएँ").line.ne == "भित्र आऊ।")
     }
     @MainActor @Test func whenTheModelGivesNothingTheTalkIsAsItWas() async {
         let t = talk(Told([])); t.open(rules.places[0].opens[0])
         await #expect(throws: (any Error).self) { try await t.answer("के गर्दै हुनुहुन्छ?") }; #expect(t.turns.count == 1); #expect(t.records.isEmpty)
+    }
+    /// Said in a few ways, the one without a fault is taken: she doesn't call her own child तपाईं.
+    @MainActor @Test func theWayWithoutAFaultIsSaid() async throws { #expect(try await talk(Told([said("Sit down.", "बस्नुहोस्।/बस न।")])).answer("म आएँ").line.ne == "बस न।") }
+    /// Asked to close the window, they don't tell the learner to close it.
+    @Test func whatALineAsksOfThem() {
+        #expect(["झ्याल बन्द गरिदिनुस् न।", "ढोका लगाउनुहोस्", "चिया बनाइदिऊँ?", "पानी खानुहुन्छ?", "के गरूँ?", "के खानुहुन्छ?", "अलि बिस्तारै भन्नुस् न", "म आउँछु।", "खाना पाक्यो?"].map { l in rules.file.acts.firstIndex { $0[1] == rules.act(l) } } == [0, 0, 1, 2, nil, nil, nil, nil, 3])
+    }
+    /// Of their husband or wife they speak with respect.
+    @Test func eldersAreSpokenOfWithRespect() {
+        #expect(["बुवा क्रिकेट हेर्यो।", "बुवा क्रिकेट हेर्नुभयो।", "बुवाको चस्मा हरायो।", "आमाले बनाएको अचार बिग्रियो।", "आमा, यो बिग्रियो।"].map { rules.faults($0, after: []).contains { $0.what.hasPrefix("no respect") } } == [true, false, false, false, false])
+    }
+    /// "You bought a guitar?" isn't an answer.
+    @MainActor @Test func theirOwnLineIsNoAnswer() async throws {
+        let m = Told([said("You bought a guitar?", "गितार किन्यौ?", means: "I bought a guitar"), said("Play me an old song.", "पुरानो गीत बजाऊ न।", means: "I bought a guitar")]), t = talk(m); var first: [Line] = []
+        #expect(try await t.answer("मैले गितार किनेँ") { first.append($0) }.line.en == "Play me an old song."); #expect(!first.map(\.en).contains("You bought a guitar?")); #expect(await m.asked.last!.hasSuffix("(That's only what they said. What do you say to it?)"))
+    }
+    /// They went on after a pause: the answer to the first half never happened, and the model forgets it too.
+    @MainActor @Test func anAnswerThatNobodyHeardIsTakenBack() async throws {
+        let m = Told([said("Come in.", "भित्र आऊ।"), said("A bike?", "बाइक?", means: "I want a bike"), said("Which colour?", "कुन रङ?", means: "I want a red bike")]), t = talk(m)
+        _ = try await t.answer("म आएँ"); let was = t.home; _ = try await t.answer("मलाई बाइक"); t.takeBack(); #expect(t.home == was); #expect(t.turns.count == 2 && t.records.count == 1); t.takeBack(); #expect(t.turns.count == 2)
+        _ = try await t.answer("मलाई बाइक चाहियो रातो"); #expect(await m.asked.last!.hasPrefix("again: मलाई बाइक चाहियो")); #expect(t.home.memory.all.filter { $0.by == "them" }.map(\.ne) == ["म आएँ", "मलाई बाइक चाहियो रातो"])
     }
     @MainActor @Test func signsLandOnTheReplyBefore() async throws {
         let t = talk(Told([said("Come in.", "भित्र आऊ।"), said("Come here.", "यता आऊ।")]))
@@ -104,28 +156,70 @@ struct TalkTests {
     }
 
     private var cal: Calendar { var c = Calendar(identifier: .gregorian); c.timeZone = TimeZone(identifier: "UTC")!; return c }
-    /// Three visits: she remembers, her days differ, and he knows only what she passed on.
+    /// Three visits: she remembers every line as it was said, her days differ, and he knows only what she passed on.
     @MainActor @Test func eachRemembersOnlyWhatTheyWereTold() async throws {
         let c = cal, d1 = c.date(from: DateComponents(year: 2026, month: 12, day: 26, hour: 19))!, d2 = d1.addingTimeInterval(86400), aama = rules.places.first { $0.person == "aama" }!, buwa = rules.places.first { $0.person == "buwa" }!
-        let m = Told(["I dried chillies.\n- I swept the yard.\nI slept too long.", said("I milked the moon.", "छतमा चिसो छ।", means: "nothing yet"), "It's cold on the roof.", said("It's cold on the roof.", "छतमा चिसो छ।", means: "nothing yet"), "It is cold on the roof. (It's normal.)", said("Play something.", "ल बजाऊ त।", means: "I bought a guitar"), "They: They bought a guitar.\nThey: They are afraid of the boss.\nI: My sister may visit.", "1"])
+        let m = Told(["I dried chillies.\n- I swept the yard.\nI slept too long.", said("I milked the moon.", "छतमा चिसो छ।", means: "nothing yet"), "It's cold on the roof.", said("It's cold on the roof.", "छतमा चिसो छ।", means: "nothing yet"), "It is cold on the roof. (It's normal.)", said("Play something.", "ल बजाऊ त।", means: "I bought a guitar"), said("Is he strict?", "कडा छन्?", means: "I'm afraid of the boss"), "1"], isSensing: true)
         let t = FreeTalk(aama, mind: m, calendar: c, now: { d1 })
         #expect(try await t.begin().en == "It's cold on the roof."); #expect(t.turns.count == 1); #expect(t.records.isEmpty); #expect(await m.asked.contains { $0.hasPrefix("again: ") && $0.hasSuffix("(Something else.)") })
-        _ = try await t.answer("मैले गितार किनेँ"); _ = t.close(); #expect(t.home.owed.count == 1); let home = try await t.remember(); #expect(home.owed.isEmpty)
-        #expect(home.members["aama"]?.days["2026-12-26"] == ["I dried chillies.", "I swept the yard."]); #expect(home.members["aama"]?.kept.count == 3); #expect(home.family.map(\.english) == ["They bought a guitar."])
-        let hers = home.head("aama", d2, rules, c), his = home.head("buwa", d2, rules, c)
-        #expect(hers.kept.first == "They told you (yesterday): They bought a guitar."); #expect(hers.day.isEmpty); #expect(hers.heard.isEmpty)
-        #expect(his.kept.isEmpty); #expect(his.heard == ["Aama told you (yesterday) about the person you talk to now: They bought a guitar."]); #expect(!rules.loaded("buwa", [], head: his).system.contains("afraid"))
+        _ = try await t.answer("मैले गितार किनेँ"); #expect(t.home.memory.all.map(\.ne) == ["मैले गितार किनेँ", "ल बजाऊ त।"]); _ = try await t.answer("हाकिमसँग डर लाग्छ")
+        _ = t.close(); #expect(t.home.owed.count == 1); #expect(t.home.memory.bare.count == 4); let home = try await t.remember(); #expect(home.owed.isEmpty); #expect(home.memory.bare.isEmpty)
+        #expect(home.members["aama"]?.days["2026-12-26"] == ["I dried chillies.", "I swept the yard."]); #expect(home.memory.all.filter { $0.knows.contains("buwa") }.map(\.ne) == ["मैले गितार किनेँ"])
+        #expect(home.head("aama", d2, c) == Head(when: "Sunday, 27 December, evening"))
         #expect(home.dayRequest("aama", d2, rules, c) != nil); #expect(home.dayRequest("aama", d1, rules, c) == nil)
-        var later = home; #expect(later.keep("aama", "They sold the guitar they bought.\nI: My knee aches.", d2, rules, c) == ["sold the guitar they bought."]); #expect(later.members["aama"]?.kept.map(\.english) == ["They are afraid of the boss.", "My sister may visit.", "sold the guitar they bought.", "My knee aches."])
-        for i in 0..<8 { _ = later.keep("aama", "They: Plan number\(["one", "two", "three", "four", "five", "six", "seven", "eight"][i]) \(["cat", "dog", "bus", "tea", "sun", "pen", "cup", "hat"][i]).", d2, rules, c) }
-        #expect(later.recall("aama", d2, [TalkTurn(learner: "साथी"), TalkTurn(reply: "x", means: "", english: "The boss?")], rules, c).first == "They told you (yesterday): They are afraid of the boss.")
-        #expect(home.recall("aama", d2, [TalkTurn(learner: "हिजो मैले के भनेको थिएँ?")], rules, c).contains("They told you (yesterday): They bought a guitar."))
+        // the next day: her own words come back, he has it from her, and what nobody told him he doesn't know
+        let hers = Told([said("You did.", "किन्यौ।"), said("I don't know.", "थाहा छैन।")]), a = FreeTalk(aama, home: home, mind: hers, calendar: c, now: { d2 }); _ = try await a.answer("गितार बिग्रियो"); #expect(await hers.asked.last!.contains("They told you (yesterday): \"मैले गितार किनेँ\"")); #expect(await !hers.asked.last!.contains("हाकिम"))
+        _ = try await a.answer("मेरो जहाज कहिले उड्छ?"); #expect(await hers.asked.last!.contains(Recall.shared.file.nothing)); #expect(await hers.loaded.allSatisfy { !$0.system.contains("गितार") })
+        // asked about her own day she has it at hand, and never "nothing was told"; asked what they said, she gets what they said, not what they asked
+        let own = Told([said("I swept.", "आँगन बढारेँ।"), said("A guitar.", "गितार।"), said("I ate rice.", "भात खाएँ।")]), o = FreeTalk(aama, home: home, mind: own, calendar: c, now: { d1 }); _ = try await o.answer("तपाईंले आज के गर्नुभयो?"); #expect(await own.asked.last!.contains("today: I dried chillies. / today: I swept the yard."))
+        _ = try await o.answer("मैले के भनेको थिएँ, सम्झना छ?"); #expect(await own.asked.last!.contains("मैले गितार किनेँ")); #expect(await !own.asked.last!.contains("के गर्नुभयो")); _ = try await o.answer("तपाईंले हिजो के खानुभयो?"); #expect(await !own.asked.last!.contains(Recall.shared.file.nothing))
+        #expect([("आमा आज के गर्नुभयो", "aama"), ("बुवाले आज के गर्नुभयो?", "aama"), ("कमला सानिमाले के भन्नुभयो?", "buwa"), ("अहिले के गर्दै हुनुहुन्छ?", "buwa")].map { Recall.shared.isAboutThem($0.0, $0.1) } == [true, false, false, true])
+        let his = Told([said("From Aama.", "आमाले।"), said("No.", "छैन।")]), b = FreeTalk(buwa, home: home, mind: his, calendar: c, now: { d2 }); _ = try await b.answer("गितार बजाऊँ?"); #expect(await his.asked.last!.contains("Aama told you (yesterday) what they had said: \"मैले गितार किनेँ\"")); _ = try await b.answer("हाकिम रिसाए"); #expect(await !his.asked.last!.contains("डर"))
         var h = home; h.forget("aama"); #expect(h.isEmpty); #expect(FreeTalk(buwa, home: h, mind: m).home == h)
         #expect(try JSONDecoder().decode(Household.self, from: JSONEncoder().encode(home)) == home)
+    }
+    /// What build 22 kept is still there: its notes, what was passed on, a secret, and a talk that nobody had gone through.
+    @Test func whatAnEarlierBuildKeptIsStillThere() throws {
+        let old = #"{"bonds":{"aama":"my mother"},"calls":{},"members":{"aama":{"kept":[{"byLearner":true,"english":"They bought a guitar.","day":"2026-12-26"},{"byLearner":false,"english":"My sister may visit.","day":"2026-12-26"},{"byLearner":true,"english":"asked you to tell nobody: They're buying a bike","day":"2026-12-26"}],"days":{"2026-12-26":["I dried chillies."]},"talks":2}},"family":[{"from":"aama","english":"They bought a guitar.","day":"2026-12-26"}],"owed":[{"who":"buwa","turns":[{"isLearner":true,"text":"चेस खेलौँ"},{"isLearner":false,"text":"ल हुन्छ।","means":"Let's play chess","english":"Alright."}],"at":788000000}]}"#
+        let h = try JSONDecoder().decode(Household.self, from: Data(old.utf8)).movedIn(rules, cal), m = h.memory.all; #expect(h.movedIn(rules, cal) == h); #expect(h.bonds["aama"] == "my mother"); #expect(h.members["aama"]?.days.count == 1)
+        #expect(m.map(\.en) == ["They bought a guitar.", "My sister may visit.", "They're buying a bike", "Let's play chess", "Alright."]); #expect(m.filter { $0.knows.contains("buwa") }.map(\.en) == ["They bought a guitar.", "Let's play chess", "Alright."]); #expect(m[2].secret && m[0].via == "aama"); #expect(h.owed.first?.talk == m[3].talk)
+        var gone = h; gone.forget("aama"); #expect(gone.memory.all.map(\.en) == ["Let's play chess", "Alright."]); gone.forget(); #expect(gone.isEmpty)
+    }
+    /// The same memories come up here as in tools/talk/memory.py, with the same numbers, and nobody is given what they don't know.
+    @Test func theSameMemoriesComeUp() throws {
+        struct K: Decodable { var id, en, ne, by, v: String, knows: [String], secret: Bool }; struct Q: Decodable { var line, who, v: String, words, found, own: [String], score: Double }; struct F: Decodable { var kept: [K], asked: [Q] }
+        let f = try JSONDecoder().decode(F.self, from: Data(contentsOf: Bundle.module.url(forResource: "memory", withExtension: "json", subdirectory: "Fixtures")!)), r = Recall.shared; #expect(r.any.count == 60); #expect(["अर्को महिना सर्छौँ", "केही छैन", "को आयो", "आज कस्तो भयो", "छ?"].map(r.isQuestion) == [false, false, true, true, true]); #expect(["कपाल काटेँ, कस्तो देखियो?", "जागिर छोडौँ कि नछोडौँ?", "भोलि के पकाउने?", "मैले के बनाएको थिएँ?", "के किन्नुभयो?"].map(r.isAboutAView) == [true, true, true, false, false]); #expect(["अलि चर्को बोल्नुस् न, सुनिएन", "अलि बिस्तारै भन्नुस् न", "कमला सानिमाको फोन आयो? मैले त सुनिनँ"].map(rules.isLost) == [true, true, false])
+        for q in f.asked {
+            #expect(r.words(q.line) == q.words, "\(q.line)"); let v = FamilyMemory.numbers(Data(base64Encoded: q.v)!)
+            let look = { (own: Bool) -> ([String], Double) in let k = f.kept.filter { $0.knows.contains(q.who) && (own ? !$0.by.isEmpty : $0.by != q.who) }, got = r.find(q.line, v, in: k.map { r.entry(FamilyMemory.Kept(ne: $0.ne, en: $0.en, by: $0.by, knows: $0.knows, day: "", talk: 0, secret: $0.secret, v: Data(base64Encoded: $0.v)!)) }, floor: own ? r.file.floor - 1.5 : nil); return (got.map { k[$0.at].id }, got.first?.score ?? 0) }
+            let a = look(false); #expect(a.0 == q.found, "\(q.line)"); #expect(abs(a.1 - q.score) < 0.11, "\(q.line)"); #expect(look(true).0 == q.own, "\(q.line)")
+        }
+    }
+    /// English into pieces, and the search for the best line.
+    @Test func theSmallModelReadsTheSamePieces() throws {
+        struct X: Decodable { let text: String, ids: [Int64]; init(from d: any Decoder) throws { var c = try d.unkeyedContainer(); text = try c.decode(String.self); ids = try c.decode([Int64].self) } }
+        let s = Saying.shared; for x in try JSONDecoder().decode([X].self, from: Data(contentsOf: Bundle.module.url(forResource: "saying", withExtension: "json", subdirectory: "Fixtures")!)) { #expect(s.numbers(x.text) == x.ids, "\(x.text)") }
+        // the first step likes 10 a little better than 11, but only 11 goes on well: the best whole line wins
+        let next = { (last: [Int64], from: [Int64]) -> [Float] in last.flatMap { l -> [Float] in var p = [Float](repeating: -20, count: 40); switch l { case 2: p[10] = -0.6; p[11] = -0.8; case 10: p[12] = -5; case 11: p[13] = -0.1; case 13: p[2] = -0.1; case 12: p[2] = -1; default: p[2] = -3 }; return p } }
+        #expect(s.best(next: next).first == s.text([11, 13]))
+        #expect(s.best(most: 12) { l, _ in l.flatMap { _ in var p = [Float](repeating: -30, count: 40); p[10] = -0.1; p[2] = -4; return p } }.first == s.text([10, 10])) // the same word a third time is never tried
+    }
+
+    /// "Don't tell Buwa" is kept, and nothing from that talk is passed on, whatever the model would do.
+    @MainActor @Test func aSecretStaysWhereItWasTold() async throws {
+        let c = cal, d = c.date(from: DateComponents(year: 2026, month: 12, day: 26, hour: 19))!, aama = rules.places.first { $0.person == "aama" }!, buwa = rules.places.first { $0.person == "buwa" }!
+        for l in ["मैले केही नभनेको", "आमाले भन्नुभयो"] { #expect(!rules.isHush(l)) }; #expect(rules.isHush("don't tell Dad"))
+        let m = Told([said("A bike?", "बाइक?", means: "I'm buying a bike"), said("I won't.", "भन्दिनँ।", means: "nothing yet"), "1"]), t = FreeTalk(aama, mind: m, calendar: c, now: { d })
+        _ = try await t.answer("म बाइक किन्दै छु"); _ = try await t.answer("बुवालाई नभन्नु है"); _ = t.close(); let home = try await t.remember()
+        #expect(home.memory.all.filter(\.secret).map(\.ne) == ["म बाइक किन्दै छु", "बुवालाई नभन्नु है"]); #expect(!home.memory.all.contains { $0.knows.contains("buwa") })
+        // another talk, and the same thing without a word about secrets: it still stays with her, the rest may be told
+        let n = Told([said("When?", "कहिले?", means: "The bike costs a lot"), said("Good.", "राम्रो।", means: "I had many meetings today"), "12"]), u = FreeTalk(aama, home: home, mind: n, calendar: c, now: { d.addingTimeInterval(3600) })
+        _ = try await u.answer("बाइक महँगो रहेछ"); #expect(await n.asked.last!.contains("It's a secret between you two")); _ = try await u.answer("आज मिटिङ धेरै भयो"); _ = u.close(); let after = try await u.remember(); #expect(after.memory.all.filter { $0.knows.contains("buwa") }.map(\.ne) == ["आज मिटिङ धेरै भयो"])
+        let his = Told([said("What bike?", "कुन बाइक?")]), b = FreeTalk(buwa, home: after, mind: his, calendar: c, now: { d.addingTimeInterval(7200) }); _ = try await b.answer("बाइकबारे थाहा छ?"); #expect(await his.asked.last!.contains(Recall.shared.file.nothing)); #expect(await !his.asked.last!.contains("किन्दै"))
     }
 
     /// Nobody says namaste to family, and nobody keeps asking when someone comes.
     @Test func nobodyGreetsFamilyLikeATextbook() {
-        for l in rules.file.style.map({ $0[1] }) + rules.places.flatMap({ $0.opens.map(\.ne) }) { #expect(!l.contains("नमस्ते")); #expect(!l.contains("कहिले आउ")) }
+        for l in rules.places.flatMap({ $0.opens.map(\.ne) }) { #expect(!l.contains("नमस्ते")); #expect(!l.contains("कहिले आउ")) }
     }
 }

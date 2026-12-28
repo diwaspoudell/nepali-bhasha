@@ -1,0 +1,322 @@
+{
+ "kept": [
+  {
+   "id": "umbrella",
+   "by": "them",
+   "ne": "म त आज बसमा छाता बिर्सेर आएछु",
+   "en": "They left their umbrella on the bus."
+  },
+  {
+   "id": "shoes",
+   "by": "them",
+   "ne": "नयाँ जुत्ताले खुट्टा काट्यो",
+   "en": "Their new shoes gave them blisters."
+  },
+  {
+   "id": "baby",
+   "by": "them",
+   "ne": "तल्लो घरमा बच्चा जन्मियो रे",
+   "en": "There's a new baby in the house below."
+  },
+  {
+   "id": "watch",
+   "by": "them",
+   "ne": "बुबाको जन्मदिनमा घडी दिऊँ भनेको, उहाँलाई नभन्नु है",
+   "en": "They want to give Buwa a watch for his birthday, and it's a secret."
+  },
+  {
+   "id": "bill",
+   "by": "them",
+   "ne": "यो महिना बत्तीको बिल धेरै आयो",
+   "en": "The electricity bill was high this month."
+  },
+  {
+   "id": "momo",
+   "by": "them",
+   "ne": "मैले मःम बनाउन सिकेँ, तर सबै फुट्यो",
+   "en": "They learned to make momo, but they all fell apart."
+  },
+  {
+   "id": "boss",
+   "by": "them",
+   "ne": "मेरो बोस साह्रै कडा छ, छुट्टी नै दिँदैन",
+   "en": "Their boss is very strict and gives no leave."
+  },
+  {
+   "id": "trip",
+   "by": "them",
+   "ne": "अर्को महिना पोखरा घुम्न जाने सोचेका छौँ",
+   "en": "They want to travel to Pokhara next month."
+  },
+  {
+   "id": "sister",
+   "by": "them",
+   "ne": "मेरी बहिनीले क्यानडाको भिसा पाई",
+   "en": "Their younger sister got a visa for Canada."
+  },
+  {
+   "id": "cat",
+   "by": "them",
+   "ne": "छिमेकीको बिरालोले मेरो चप्पल लगेछ",
+   "en": "The neighbour's cat carried off their slipper."
+  },
+  {
+   "id": "gym",
+   "by": "them",
+   "ne": "मैले जिम सुरु गरेँ, हप्ताको तीन दिन",
+   "en": "They started going to the gym three days a week."
+  },
+  {
+   "id": "laptop",
+   "by": "them",
+   "ne": "ल्यापटप बिग्रियो, मर्मत गर्न दिएको छु",
+   "en": "Their laptop broke and is being repaired."
+  },
+  {
+   "id": "fight",
+   "by": "them",
+   "ne": "साथी विवेकसँग झगडा भयो, बोल्दै बोल्दैन",
+   "en": "They had a fight with their friend Bibek, who won't talk to them."
+  },
+  {
+   "id": "guitar",
+   "by": "them",
+   "ne": "गितार सिक्दैछु, औँला दुख्छ",
+   "en": "They are learning the guitar and their fingers hurt."
+  },
+  {
+   "id": "bitter",
+   "by": "them",
+   "ne": "मलाई करेला मन पर्दैन",
+   "en": "They don't like bitter gourd."
+  },
+  {
+   "id": "party",
+   "by": "them",
+   "ne": "शुक्रबार अफिसको पार्टी छ",
+   "en": "There's an office party on Friday."
+  },
+  {
+   "id": "rent",
+   "by": "them",
+   "ne": "घरबेटीले भाडा बढाउने भन्यो",
+   "en": "The landlord said he'll raise the rent."
+  },
+  {
+   "id": "glasses",
+   "by": "you",
+   "ne": "",
+   "en": "Buwa, your husband, is a retired maths teacher, calm, loves cricket and always loses his glasses."
+  },
+  {
+   "id": "kamala",
+   "by": "you",
+   "ne": "कमलाको घुँडा ठिक भयो, छोरीले होटलमा काम पाई",
+   "en": "Your sister Kamala called on Friday from Pokhara: her knee is better and her daughter has a job at a hotel."
+  },
+  {
+   "id": "mina",
+   "by": "you",
+   "ne": "",
+   "en": "Mina, the neighbour, comes by for tea and brings the news of the street."
+  },
+  {
+   "id": "roof",
+   "by": "you",
+   "ne": "",
+   "en": "You grow spinach, tomatoes and chillies on the roof."
+  },
+  {
+   "id": "village",
+   "by": "you",
+   "ne": "",
+   "en": "You grew up in a village near Pokhara with four brothers and sisters."
+  },
+  {
+   "id": "trees",
+   "by": "you",
+   "ne": "",
+   "en": "As a girl you played with stones and climbed guava trees."
+  },
+  {
+   "id": "sewing",
+   "by": "you",
+   "ne": "",
+   "en": "You left school at fourteen and learned to sew from your mother."
+  },
+  {
+   "id": "debts",
+   "by": "you",
+   "ne": "",
+   "en": "You are careful with money and don't like debts."
+  },
+  {
+   "id": "songs",
+   "by": "you",
+   "ne": "",
+   "en": "You like old songs on the radio."
+  },
+  {
+   "id": "gas",
+   "by": "you",
+   "ne": "मंगलबार ग्यास सकियो, दुई दिन हिटरमा पकाएँ",
+   "en": "The gas ran out on Tuesday, and you cooked on the small electric stove for two days."
+  },
+  {
+   "id": "wedding",
+   "by": "you",
+   "ne": "बिहे भोज गएको, खुट्टा अझै दुख्छ",
+   "en": "You went to a neighbour family's wedding on Thursday and your feet still hurt."
+  },
+  {
+   "id": "blankets",
+   "by": "you",
+   "ne": "",
+   "en": "Yesterday you washed all the blankets."
+  },
+  {
+   "id": "pickle",
+   "by": "you",
+   "ne": "मुलाको अचार हालेँ",
+   "en": "Today you made mustard pickle with radish, chilli and lemon."
+  }
+ ],
+ "asked": [
+  {
+   "line": "विवेकसँग कुरा भयो आज",
+   "want": "fight"
+  },
+  {
+   "line": "औँला त अझै दुखिरहेको छ",
+   "want": "guitar"
+  },
+  {
+   "line": "त्यो मर्मतवालाले फोन गर्‍यो",
+   "want": "laptop"
+  },
+  {
+   "line": "आज तौल नापेको, तीन किलो घटेछ",
+   "want": "gym"
+  },
+  {
+   "line": "बहिनीलाई एयरपोर्ट पुर्‍याउन जानुपर्छ",
+   "want": "sister"
+  },
+  {
+   "line": "घुम्न जाने होटल बुक गरेँ",
+   "want": "trip"
+  },
+  {
+   "line": "घरबेटी आएको थियो बिहान",
+   "want": "rent"
+  },
+  {
+   "line": "हिजो अफिसकाहरूसँग राति अबेरसम्म नाचियो",
+   "want": "party"
+  },
+  {
+   "line": "त्यो बिरालो फेरि आयो",
+   "want": "cat"
+  },
+  {
+   "line": "नयाँ छाता किनेँ",
+   "want": "umbrella"
+  },
+  {
+   "line": "आज त मःम राम्रो भयो",
+   "want": "momo"
+  },
+  {
+   "line": "घडीको फित्ता अलि ठूलो भएछ",
+   "want": "watch"
+  },
+  {
+   "line": "बत्तीको लाइन काटिदियो",
+   "want": "bill"
+  },
+  {
+   "line": "हाकिमले आज एक दिन बिदा दियो",
+   "want": "boss"
+  },
+  {
+   "line": "कमला सानिमा कस्तो हुनुहुन्छ?",
+   "want": "kamala"
+  },
+  {
+   "line": "लुगा सिलाउन कहाँ सिक्नुभयो?",
+   "want": "sewing"
+  },
+  {
+   "line": "छतको गोलभेँडा पाक्यो?",
+   "want": "roof"
+  },
+  {
+   "line": "सानोमा रुख चढ्नुहुन्थ्यो?",
+   "want": "trees"
+  },
+  {
+   "line": "अचार त सकियो नि",
+   "want": "pickle"
+  },
+  {
+   "line": "ग्यास आयो त?",
+   "want": "gas"
+  },
+  {
+   "line": "तल्लो घरको सानो कति रुन्छ",
+   "want": "baby"
+  },
+  {
+   "line": "बिहेमा धेरै मान्छे थिए?",
+   "want": "wedding"
+  },
+  {
+   "line": "पानी पर्‍यो बाहिर",
+   "want": ""
+  },
+  {
+   "line": "हजुर",
+   "want": ""
+  },
+  {
+   "line": "आज मंगलबार हो?",
+   "want": ""
+  },
+  {
+   "line": "एक गिलास पानी दिनुस् न",
+   "want": ""
+  },
+  {
+   "line": "टीभी बन्द गरिदिऊँ?",
+   "want": ""
+  },
+  {
+   "line": "के गर्दै हुनुहुन्छ?",
+   "want": ""
+  },
+  {
+   "line": "बाहिर धुलो कति धेरै",
+   "want": ""
+  },
+  {
+   "line": "म एकछिन पसल जान्छु",
+   "want": ""
+  },
+  {
+   "line": "हाहा, ठिक छ",
+   "want": ""
+  },
+  {
+   "line": "ढोका कसले ढकढक्यायो?",
+   "want": ""
+  },
+  {
+   "line": "भोलि बिहान चाँडै उठ्नुपर्छ",
+   "want": ""
+  },
+  {
+   "line": "यो गीत कसको हो?",
+   "want": "songs"
+  }
+ ]
+}

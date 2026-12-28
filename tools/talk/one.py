@@ -3,9 +3,10 @@ The person's instructions, the examples and the phrases stay the same for a whol
 Order "men": meant, English, Nepali. Order "enm": English, Nepali, and what was meant last, while the person already speaks."""
 import os, pathlib, re, sys
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
-import free, two
+import bank, free, two
 
-ORDER = os.environ.get("ORDER", "enm"); STYLE = int(os.environ.get("STYLE", "60"))
+BANK = int(os.environ.get("BANK", "0")); NEAR = "How people talk about such things, for the words and the sound, not to repeat: "
+ORDER = os.environ.get("ORDER", "e"); STYLE = int(os.environ.get("STYLE", "0")); SHOWS = int(os.environ.get("SHOWS", "0"))
 HEAD = {"m": "They mean:", "e": "I answer:", "n": "In Nepali:"}
 RULE = """
 
@@ -20,14 +21,47 @@ How things are said at home:
 
 def style():
     """The same for everybody and every turn: phrases from all over the list."""
+    if not STYLE: return []
     step = max(1, len(two.P) // STYLE); return two.P[::step][:STYLE]
 
 
-def lines(m, e, n): d = {"m": m, "e": e, "n": n}; return "\n".join(f"{HEAD[k]} {d[k]}" for k in ORDER)
+def lines(m, e, n):
+    if ORDER == "nem": return f"{n}\n{e}\n{m}"
+    if ORDER == "e": return f"{m}\n{e}"
+    d = {"m": m, "e": e, "n": n}; return "\n".join(f"{HEAD[k]} {d[k]}" for k in ORDER)
+
+
+# The Nepali comes first, so that it can be spoken while the English is still being written, and nothing is put into English before it's said.
+FIRST = """
+
+Answer with three short lines and nothing else.
+First line: what you say back in Nepali, like a real {role} at home in Kathmandu to {to}: one or two short sentences, at most eight words each. Pick up the very thing they said: react to it, have an opinion, tease a little, or tell something of your own that it reminds you of. If they asked, answer. What nobody told you about them, you don't know: say so. Never like a counsellor or a proverb. {says} Short everyday words in Devanagari. No Hindi. English words that people mix in every day are fine. A gentle ask for later ends in -नु है; the short order is for right now: जाऊ न, never जानु न. A yes or no is said with the verb that was asked: गयौ? गएँ; छ? छैन.
+Second line: the same in English.
+Third line: what they had said, in English. Nepali leaves out who does it: without a person it's usually about themselves; -ऊँ न and -औँ न mean let's."""
+
+
+# The answer is thought up in English only, and a small model of ours that learned from real home talk says it in Nepali (tools/small). No examples of how things are said are needed in front.
+THINK = """
+
+They speak Nepali to you. You answer in English, and somebody else says it in Nepali for you, so use plain words that mean just what they say. Write two short lines and nothing else.
+First line: what they said, in English. Nepali leaves out who does it: without a person it's usually about themselves; -ऊँ न and -औँ न mean let's.
+Second line: what you say back, one or two short sentences, at most eight words each, the way a {role} talks at home. Never their own line again, not as a question either: they know what they said.
+Every line of theirs tells you something of their own life or asks you something. News: react to it and want to know more. A question: answer it. How something looks, or what to do: say what you think. Something hurts or went wrong: look after them, or tease them a little. They ask about you: tell something of your own life. A secret: promise to tell nobody. What you weren't told, you don't know, and you say so. Asked whether something is so, begin with it: yes, I did; no, not yet. Name people, never "he" or "she". Tell them to do a thing, not that they should. Say it straight: no "that sounds like", no "I imagine", no "you say". No advice like a counsellor, no "dear", no "Oh"."""
+
+
+# No word on how to answer which kind of line. Shorter still (without "react", "opinion", "their own line") she only said their line back: "You went to the temple."
+BARE = """
+
+They speak Nepali to you. You answer in English, and somebody else says it in Nepali for you, so use plain words that mean just what they say. Answer with two short lines and nothing else.
+Second line: what you really say back to them as this {role}, one or two short sentences, at most eight words each. React to the very thing they said, with your own opinion or because you want to know more. Don't tell them their own line again. What stands nowhere here, you don't know. Not like a counsellor.
+First line, before that: what they said, in English. Nepali leaves out who does it: without a person it's usually about themselves; -ऊँ न and -औँ न mean let's."""
 
 
 def rule():
-    return RULE if ORDER == "men" else RULE.replace('Answer in three short lines.\n"They mean:" what they just said, in English. Nepali leaves out who does it: without a person it\'s usually about themselves; -ऊँ न and -औँ न mean let\'s.\n', "Answer in three short lines. Nepali leaves out who does it: without a person it's usually about themselves; -ऊँ न and -औँ न mean let's.\n").replace("\n\nHow things", '\n"They mean:" what they had said, in English.\n\nHow things')
+    if ORDER == "e": return BARE if os.environ.get("BARE") else THINK
+    if ORDER == "nem": out = FIRST + "\n\nHow things are said at home:\n{phrases}"
+    else: out = RULE if ORDER == "men" else RULE.replace('Answer in three short lines.\n"They mean:" what they just said, in English. Nepali leaves out who does it: without a person it\'s usually about themselves; -ऊँ न and -औँ न mean let\'s.\n', "Answer in three short lines. Nepali leaves out who does it: without a person it's usually about themselves; -ऊँ न and -औँ न mean let's.\n").replace("\n\nHow things", '\n"They mean:" what they had said, in English.\n\nHow things')
+    return out if STYLE else out.split("\n\nHow things are said at home:")[0]
 
 
 def system(who, mind=None, level=""):
@@ -35,19 +69,30 @@ def system(who, mind=None, level=""):
     return free.brief(who, m) + two.LEVELS[level] + rule().format(role=k[1], to=k[3], says=free.SAYS[free.PEOPLE[who]["says"]], phrases="\n".join(f"{a} = {b}" for a, b in style()))
 
 
+# What a line does, read off its verb: बन्द गरिदिनुस् न asks them to do it, बनाइदिऊँ? offers it. Without this they give the order back.
+ACTS = [[r"(?<!भन्)(?<!हेर्)(?<!सुन्)(?:नुहोस्|नुस्|नुहोला)(?: न| है| ल)*[ ।.!]*$", "They ask you to do that. Say you'll do it, or why you can't just now."],
+        [r"^(?!.*(?<![\u0900-\u097f])(?:के|कसरी|कहाँ|कहिले|कुन|कति|किन)(?![\u0900-\u097f])).*(?:ऊँ|उँ|ूँ)(?: त| कि| है)*[ ]*\?$", "They ask if they should do that. Say yes please, or better not."],
+        [r"^(?!.*(?<![\u0900-\u097f])(?:के|कति|कहिले|कहाँ|कुन|को)(?![\u0900-\u097f])).*(?:खानुहुन्छ|पिउनुहुन्छ|खाने|पिउने)(?: त| कि| हो)*[ ]*\?$", "They offer it to you. Take it, or say no thanks."],
+        [r"^(?!.*(?<![\u0900-\u097f])(?:के|कति|कतिवटा|कहिले|कहाँ|कता|को|कसको|कसले|कसलाई|कसरी|किन|कस्तो|कत्रो|कुन)(?![\u0900-\u097f])).* .*\?$", "They ask whether that's so. Begin with yes or no."]]
+def act(l): return "" if two.LOST.search(l) else next((t for p, t in ACTS if re.search(p, l)), "")
+
+
 def note(talk, mind=None, recall=()):
     """What only this turn needs. It goes with the learner's line, after everything that stays."""
     l = talk[-1]["content"]; w = two.words_in(l) + two.words_for(l); out = []; last = next((m["en"] for m in reversed(talk) if m.get("en")), "")
     if last and two.LOST.search(l): out.append(f'They didn\'t understand your last line, "{last}". Say it again, shorter and easier, nothing new.')
-    if l == two.ENTER: out.append("You speak first: one thing of your day, or what they told you last time. At most seven words. Not \"come in\", not \"sit\".")
+    if l == two.ENTER: out.append("They said nothing yet, so your first line is only: nothing yet. Your second line opens the talk: tell one thing of your day, or ask about what they told you last time. At most seven words, and they weren't there, so say what it's about. Not \"come in\", not \"sit\".")
+    if act(l): out.append(act(l))
     if w: out.append("; ".join(f"{a} = {b}" for a, b in w))
+    b = bank.near(l) if BANK and l != two.ENTER and not two.LOST.search(l) else []
+    if b: out.append(NEAR + " / ".join(f"{x} = {y}" for x, y in b))
     if recall: out.append("What you remember, use only what this line is about: " + " / ".join(recall))
     if mind and mind.get("aim"): out.append("Hint: " + mind["aim"])
     return f"\n({' '.join(out)})" if out else ""
 
 
 def reading(who, talk, level="", mind=None):
-    show = [m for q, x, ne in two.SHOW[who] for me, en in [x.replace("They mean: ", "").split("\nI answer: ")] for m in ({"role": "user", "content": q}, {"role": "assistant", "content": lines(me, en, ne)})]
+    show = [m for q, x, ne in (two.SHOW[who] if SHOWS else []) for me, en in [x.replace("They mean: ", "").split("\nI answer: ")] for m in ({"role": "user", "content": q}, {"role": "assistant", "content": lines(me, en, ne)})]
     out = [{"role": "system", "content": system(who, mind, level)}, *show]
     for i, m in enumerate(talk):
         if m["role"] == "assistant": out.append({"role": "assistant", "content": lines(m.get("means") or "nothing yet", m["en"], m["content"])})
@@ -56,29 +101,76 @@ def reading(who, talk, level="", mind=None):
     return out
 
 
+# Stars and remarks in brackets go, then a sigh at the beginning, then a pet name.
+SPOKEN = [r"[*_#]|\([^)]*\)", r"^(?:oh no|oh|ah|aw|well|hmm)\b[,!. ]*(?:dear\b[,!. ]*)?", r",? *\b(?:my dear|my child|dear|sweetie|honey|sweetheart|child|little one)\b(?=[.!?,]|$)"]
+
+
+# "You should wear a shawl" is a lecture in Nepali too (लगाउनुपर्छ). At home it's "wear a shawl": लगाऊ न.
+SHOULD = r"(^|[.?!] )(?:Maybe |Then )?[Yy]ou (?:really )?(?:should|must|need to|have to|had better) (?!not\b|n't)([a-z]+)(?![^.?!]*\?)"
+
+
+def spoken(en):
+    """What only a written English answer has: sighs, pet names, stars, a remark in brackets. It goes before the line is said in Nepali."""
+    en = en.replace("’", "'").replace("‘", "'").replace("“", "").replace("”", "").replace('"', "").replace("…", ".")
+    for x in SPOKEN: en = re.sub(x, "", en, flags=re.I)
+    en = re.sub(r"\s+", " ", en).strip(" ,"); en = re.sub(SHOULD, lambda m: (m[1] or "") + m[2][:1].upper() + m[2][1:], en); return en[:1].upper() + en[1:]
+
+
+def SAYER(en):
+    """The small model, taught with home talk and real spoken lines."""
+    global _small
+    if "_small" not in globals():
+        sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / "small")); import mt, torch
+        torch.set_num_threads(2); _small = mt.ne(); _small.load_state_dict(torch.load(os.environ.get("SAYS", mt.AT + "/home-real.pt"), weights_only=True))
+    return " ".join(pick([re.sub(r"\s+([।?!,])", r"\1", y) for y in _small.say(x, beams=4, n=3, most=35)], x) for x in re.split(r"(?<=[.?!])\s+", en) if x)
+
+
+JUDGE = lambda ne, en: 0    # reply() puts check.py here: how much is wrong with a sentence, for this person and this talk
+
+
+def pick(ways, en):
+    """The small model says it three ways. The likeliest one with the fewest faults is said: तिमी and not तपाईं, a word that exists, an ending that fits."""
+    return min(ways, key=lambda w: JUDGE(w, en))
+
+
 YES = re.compile(r"^\s*(हो|होइन|हैन|अँ|अहँ)\s*[,।!]\s*(?=\S+\s+\S)")
+
+
+# Hunger, cold and sleep come to somebody: मलाई भोक लाग्यो, never म भोक लाग्यो. "तिमी मन पर्छ" is left alone, it means "I like you".
+FEEL = re.compile(r"(^|[ ,।?!])(म|तिमी|तपाईं)(?= (?:[^ ।?!,]+ )?(?:भोक|निद्रा|तिर्खा|प्यास|जाडो|गर्मी|थकाइ|थकाई|डर|रिस|दुःख|दुख|खुसी|खुशी|अल्छी|चिसो|लाज|नरमाइलो|रमाइलो) (?:[^ ।?!,]+ )?ला(?:ग्यो|ग्छ|ग्ला|गेको|गेन|गेछ|ग्दैन|ग्थ्यो))")
 
 
 def straight(text, line):
     """गाडी चलाउनुभएको छ? is answered with छैन, not होइन. The word goes when nobody asked हो?; what follows it says it all."""
-    text = text.replace("ें", "ेँ")                    # किनें is written किनेँ, and sounds the same
+    text = FEEL.sub(lambda m: m[1] + ("मलाई" if m[2] == "म" else m[2] + "लाई"), text).replace("ें", "ेँ")    # किनें is written किनेँ, and sounds the same
     return text if set(re.findall(r"[\u0900-\u0963]+", line)) & {"हो", "होइन", "हैन", "होला"} else YES.sub("", text)
 
 
 def parse(t):
+    if ORDER == "e": l = [x.strip() for x in t.split("\n") if x.strip()] + ["", ""]; en = spoken(l[1]); return {"means": l[0], "en": en, "text": SAYER(en) if en else ""}
+    if ORDER == "nem":
+        l = [re.sub(r'^\s*(?:(?:first|second|third) line|in nepali|i answer|they mean|[1-3][.)])\s*:?\s*|^["“”\s]+|["“”\s]+$', "", x, flags=re.I) for x in t.split("\n") if x.strip()] + ["", "", ""]; ok = bool(re.search(r"[\u0900-\u097f]", l[0]))
+        return {"means": l[2] if ok else "", "en": l[1] if ok else "", "text": l[0] if ok else ""}
     g = lambda k: (re.search(re.escape(HEAD[k]) + r"[ \t]*(.*)", t) or [None, ""])[1].strip(); en = g("e")
     if not en and HEAD["n"] in t: en = t.split(HEAD["n"])[0].strip().split("\n")[-1].strip()                # it sometimes leaves the first heading out
     return {"means": g("m"), "en": en, "text": g("n")}
 
 
+def echo(en, means):
+    """You forgot your umbrella? after "I forgot my umbrella": they know what they said. "A bike?" is fine. The first sentence counts, when most of its words are theirs and it adds one at most."""
+    a, b = two.bag(re.split(r"(?<=[.?!])\s", en)[0]) - two.DULL, two.bag(means) - two.DULL; return len(a) > 1 and len(a & b) >= .6 * len(a) and len(a - b) < 2
+
+
 def reply(who, talk, lex, level="", tries=2, port=0, mind=None):
     """Written once. Only a heavy fault (3 or more) has it written again."""
     import check
+    global JUDGE; line = talk[-1]["content"]; old = [] if two.LOST.search(line) else talk[:-1]; JUDGE = lambda ne, en: sum(w for w, _ in check.check(straight(ne, line), old, free.PEOPLE[who]["says"], lex, en) if w > 1)
     ms, all_ = 0, []
     for i in range(tries):
         q = reading(who, talk, level, mind)
-        if i: a = next((y[13:] for y in all_[-1]["faults"] if y.startswith("again about: ")), ""); q[-1]["content"] += f" (Not about {a} again, answer what they said.)" if a else " (Say it another way.)"
+        if i: a = next((y[13:] for y in all_[-1]["faults"] if y.startswith("again about: ")), ""); q[-1]["content"] += f" (Not about {a} again, answer what they said.)" if a else " (That's only what they said. What do you say to it?)" if "their own line" in all_[-1]["faults"] else " (Say it another way.)"
         r = free.ask(q, port, temperature=.4 if i == 0 else .8, seed=5 + i + len(talk) + 100 * int(os.environ.get("SEED", "0")), max_tokens=130); ms += r["ms"]; p = parse(r["text"]); p["text"] = straight(p["text"], talk[-1]["content"])
         f = check.check(p["text"], [] if two.LOST.search(talk[-1]["content"]) else talk[:-1], free.PEOPLE[who]["says"], lex, p["en"]); all_.append({**p, "faults": [y for _, y in f], "w": sum(x for x, _ in f), "out": r.get("out"), "in": r.get("in")})
+        if ORDER == "e" and echo(p["en"], p["means"]): all_[-1]["w"] += 3; all_[-1]["faults"].append("their own line")
         if all_[-1]["w"] < 3 and p["en"]: break
     b = min(all_, key=lambda x: x["w"]); return {**b, "ms": ms, "tries": all_}

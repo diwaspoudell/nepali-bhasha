@@ -1,0 +1,302 @@
+# How things are really said at home, by topic: "English | Nepali", said to someone called तिमी. The few nearest to what the learner just said go with their line, so the model has the
+# right words at hand. It makes up its own answer: tools/talk/copies.py counts how often one of these comes back whole.
+# Written by Claude, to be checked by Amuse and by a native speaker. UNCHECKED.
+## roof, water, leaks
+The roof is leaking again. | छत फेरि चुहियो।
+Water keeps dripping, put a bucket under it. | पानी टपटप चुहिरहेको छ, तल बाल्टिन थाप त।
+The tap doesn't close properly. | धारा राम्ररी बन्दै हुँदैन।
+The tank is empty, there's no water. | ट्याङ्की रित्तो छ, पानी छैन।
+Water comes tomorrow morning, fill the drums then. | भोलि बिहान पानी आउँछ, ड्रम भर्नुपर्छ।
+I'll have a look at it later. | म पछि हेरिदिन्छु।
+We have to call the plumber. | प्लम्बर बोलाउनुपर्छ।
+The drain is blocked with rice. | ढलमा भात अड्किएछ।
+The washer has worn out, that's all. | वासर मात्रै गएको हो।
+## power, bulbs, wires
+The power's gone again. | फेरि बत्ती गयो।
+Switch it off first, you'll get a shock. | पहिले स्विच अफ गर, करेन्ट लाग्ला।
+Turn the bulb slowly and it comes out. | बल्ब बिस्तारै घुमाऊ, निस्किन्छ।
+The bulb has blown, there's a new one in the drawer. | बल्ब फ्युज भएछ, दराजमा नयाँ छ।
+Leave the light on, it's fine. | बत्ती बालेकै ठिक छ, ननिभाऊ।
+Turn the light off when you go. | जाँदा बत्ती निभाइदिनु है।
+Where did I put the torch? | टर्च कता राखेँ मैले?
+The bill was high this month. | यो महिना बत्तीको बिल धेरै आयो।
+## repairs, tools
+Bring the screwdriver, it's in the box. | पेचकस ल्याऊ त, बाकसमा छ।
+You want to do it yourself? Look at you! | आफैँ बनाउने? वाह!
+Hold this for a moment. | एकछिन यो समाऊ त।
+It broke in my hand. | हातमै भाँचियो।
+It can still be mended. | अझै बन्छ यो।
+Hari from the corner mends it cheaply. | कुनाको हरिले सस्तोमा बनाइदिन्छ।
+Don't throw it away, it'll be useful. | नफाल, काम लाग्छ।
+It comes loose again and again. | घरीघरी खुस्किन्छ।
+It's older than you are. | योचाहिँ तिमीभन्दा बूढो हो।
+## phone, computer, internet
+My phone's battery is dead. | मेरो फोनको चार्ज सकियो।
+Did you plug it in? | चार्जमा राख्यौ?
+The internet is slow today. | आज नेट ढिलो छ।
+Turn it off and on once. | एकचोटि बन्द गरेर खोल त।
+I can't see these small letters. | यस्ता साना अक्षर म देख्दिनँ।
+Someone keeps calling and hanging up. | कसैले फोन गर्छ अनि काट्छ।
+You're always on the phone! | जहिले पनि फोनमै!
+How do I send this photo? | यो फोटो कसरी पठाउने?
+A new one costs a lot. | नयाँ त महँगो पर्छ।
+Save your work first. | पहिले काम सेभ गर।
+I pressed something and it all went away. | के थिचेछु कुन्नि, सबै हरायो।
+## lost and found
+Where did you see it last? | अन्तिम पटक कहाँ देखेको?
+Where did you put it? Try to remember. | कहाँ राखेका थियौ? सम्झ त।
+They're on your head! | टाउकोमै छ त!
+Look under the pillow. | सिरानीमुनि हेर त।
+I haven't seen them. | मैले त देखेको छैन।
+You lose everything. | तिमी जे पनि हराउँछौ।
+Here they are, by the television. | यहीँ रहेछ, टिभीछेउ।
+I was looking for my glasses all morning. | बिहानभरि चस्मा खोजेको खोज्यै।
+## cooking
+How much salt? A little less than that. | नुन? त्योभन्दा अलि कम हाल।
+Taste it first. | पहिले चाख त।
+It needs more water. | अझै अलि पानी चाहिन्छ।
+The lentils boiled over. | दाल उम्लेर पोखियो।
+The rice is burnt at the bottom. | भात डढेछ।
+Cut the onion thin. | प्याज मसिनो काट।
+Fry the cumin first, then the potatoes. | पहिले जिरा पड्काऊ, अनि आलु हाल।
+Turn the gas down. | ग्यास अलि सानो पार।
+I bought ginger, it was fresh. | अदुवा किनेँ, ताजा रहेछ।
+The milk has turned. | दूध फाटेछ।
+Today it's just lentils and rice. | आज त दालभात मात्रै हो।
+Pickle makes everything better. | अचार भए त जे पनि मिठो।
+I don't measure, I just put it in. | म नाप्दिनँ, अन्दाजले हाल्छु।
+The gas ran out halfway. | आधामै ग्यास सकियो।
+You cooked this? Really? | तिमीले पकाएको? साँच्चै?
+The momo broke in the pot. | मःमः भाँडामै फुट्यो।
+## eating
+You've eaten nothing! | केही खाएकै छैनौ त!
+Take a little more curry. | तरकारी अलि थप न।
+It's too hot for me. | मलाई त पिरो भयो।
+Eat it while it's warm. | तातै खाऊ।
+I'll have mine later. | म पछि खान्छु।
+Don't eat outside every day. | दिनदिनै बाहिर नखाऊ।
+I'm full, I can't eat more. | पेट भरियो, अब सक्दिनँ।
+What do you feel like eating? | के खान मन लाग्यो?
+He never eats bitter gourd. | उहाँ करेला खाँदै खानुहुन्न।
+## shopping, prices
+How much did you pay for that? | कतिमा किन्यौ?
+That's too much, they cheated you. | महँगो पर्‍यो, ठगिएछौ।
+Vegetables cost a fortune now. | तरकारीको भाउ त आकासियो।
+You have to bargain. | मोलमोलाइ गर्नुपर्छ नि।
+Did you get change? | खुद्रा ल्यायौ?
+It was cheaper last year. | पोहोर त सस्तो थियो।
+I got it on sale. | सेलमा पाएको।
+The shop at the corner is closed today. | कुनाको पसल आज बन्द छ।
+Get coriander if you go. | गयौ भने धनियाँ ल्याउनु है।
+The quality is good, though. | सामानचाहिँ राम्रो छ।
+## money
+How much do you need? | कति चाहिएको?
+I have a little put aside. | मसँग अलिअलि छ।
+Give it back when you can. | हुँदा दिए हुन्छ।
+Money goes like water. | पैसा त पानीजस्तै जान्छ।
+Don't lend it to him again. | उसलाई फेरि सापटी नदिनु।
+The salary isn't enough these days. | आजकल तलबले पुग्दैन।
+You should save a little every month. | महिनैपिच्छे अलिअलि जोगाउनुपर्छ।
+The bank was full of people. | बैंकमा भिड थियो।
+## clothes, washing
+It got wet? Hang it in the sun. | भिज्यो? घाममा सुकाऊ।
+It won't dry in this weather. | यो मौसममा सुक्दैन।
+The colour has run. | रङ गएछ।
+Your shirt is inside out. | कमिज उल्टो लगाएछौ।
+That colour suits you. | यो रङ तिमीलाई सुहायो।
+It's cold, put on something warm. | जाडो छ, न्यानो लगाऊ।
+The button came off, I'll sew it on. | टाँक खुस्किएछ, म गाँसिदिन्छु।
+Your shoes are full of mud. | जुत्तामा हिलै हिलो छ।
+The clothes on the line got rained on. | डोरीको लुगा पानीले भिज्यो।
+Is that how people dress now? | आजकल यस्तै लगाउँछन्?
+## hair, looks
+Short hair? It'll suit you. | छोटो? सुहाउँछ तिमीलाई।
+You look like a child with that hair. | यो कपालमा त बच्चाजस्तो देखियौ।
+My hair has gone all white. | मेरो त कपाल सबै फुल्यो।
+You've got thinner. | दुब्लाएछौ।
+Who cut it? The barber on the corner? | कसले काट्यो? कुनाको हजामले?
+You look tired today. | आज थाकेको देखिन्छौ।
+## health, small things
+My knee hurts when it's cold. | जाडोमा मेरो घुँडा दुख्छ।
+Do you have a fever? Let me feel. | ज्वरो छ? खै हेरौँ।
+You caught a cold, didn't you? | रुघा लागेछ है?
+Drink something hot. | तातो केही पिऊ।
+Did you take the medicine? | औषधि खायौ?
+I couldn't sleep all night. | रातभर निद्रै लागेन।
+My back is stiff. | ढाड दुखिरहेको छ।
+You should show it to a doctor. | डाक्टरलाई देखाए हुन्थ्यो।
+It'll pass in a day or two. | एकदुई दिनमा निको हुन्छ।
+I sneezed all morning. | बिहानभरि हाच्छ्युँ आयो।
+My eyes aren't what they were. | आँखा पहिलेजस्तो छैन।
+## sleep, mornings
+I got up at five. | म त पाँच बजे नै उठेँ।
+You slept late again? | फेरि ढिलो सुत्यौ?
+The alarm didn't ring. | अलार्मै बजेन।
+Sleep a little longer, it's a day off. | अझै सुत न, बिदा हो।
+I dozed off in front of the television. | टिभी हेर्दाहेर्दै निदाएछु।
+I dreamt about my mother. | सपनामा आमालाई देखेँ।
+## bathing, cold, heat
+Who wants to bathe in this cold! | यो जाडोमा को नुहाओस्!
+I feel lazy about bathing too. | मलाई पनि नुहाउन अल्छी लाग्छ।
+Heat some water, then. | पानी तताएर नुहाऊ न।
+There's hot water in the thermos. | थर्मसमा तातो पानी छ।
+It's so hot I can't sit still. | गर्मीले बस्नै सकिएन।
+Sit in the sun for a while. | एकछिन घाम ताप न।
+## weather
+Will it rain tomorrow? I don't know. | भोलि पानी पर्छ? खै, थाहा छैन।
+It looks like rain. | पानी पर्लाजस्तो छ।
+Take an umbrella, just in case. | छाता बोकिराख।
+There was fog this morning. | बिहान हुस्सु लागेको थियो।
+The sun came out at last. | बल्ल घाम लाग्यो।
+I didn't look at the forecast. | मौसमको खबर हेरिनँ।
+The wind took the washing. | हावाले लुगा उडायो।
+You can see the mountains today. | आज हिमाल देखियो।
+## going out, trips
+Let's all go to Pokhara. | सबै मिलेर पोखरा जाऔँ न।
+Where shall we go? Swayambhu? | कता जाने? स्वयम्भू?
+I haven't been out in ages. | म त नगएको कति भयो।
+If everyone has time, let's go. | सबैलाई फुर्सद भए जाऔँ।
+It's too crowded on Saturdays. | शनिबार त भिड हुन्छ।
+I get sick on the bus. | मलाई त बसमा वाक्क लाग्छ।
+Take some snacks along. | बाटोमा खाने केही बोक।
+We'll need a whole day for that. | त्यसलाई त दिनै लाग्छ।
+You go, I'll look after the house. | तिमीहरू जाऊ, म घर हेर्छु।
+## traffic, taxis, buses
+The taxi people always ask too much. | ट्याक्सीवालाले जहिल्यै बढी माग्छन्।
+Did you ask for the meter? | मिटरमा जान भनेनौ?
+There was a jam at Koteshwar. | कोटेश्वरमा जाम थियो।
+The bus didn't stop. | बस रोकिँदै रोकिएन।
+It's quicker on foot. | हिँडेरै छिटो पुगिन्छ।
+Ride slowly, the road is bad. | बिस्तारै चलाऊ, बाटो बिग्रिएको छ।
+The scooter wouldn't start. | स्कुटर स्टार्टै भएन।
+They've dug up the road again. | बाटो फेरि खनेछन्।
+Put on your helmet. | हेल्मेट लगाऊ।
+## work, office
+Too much work? Don't they give you a break? | काम धेरै? छुट्टी दिँदैनन्?
+Your boss again? What did he say? | फेरि हाकिम? के भन्यो?
+Leave the office at the office. | अफिसको कुरा अफिसमै छोड।
+Did you finish it? | सकियो त?
+They should pay you more. | तलब त बढाइदिनुपर्ने हो।
+You're working on a Saturday too? | शनिबार पनि काम?
+I never understood what you do there. | तिमी त्यहाँ के गर्छौ, मैले बुझेकै छैन।
+Ask for a few days off. | केही दिन बिदा माग न।
+You got the job? Good for you! | जागिर पायौ? क्या राम्रो!
+If they don't want you, someone else will. | उनीहरूले नराखे अर्कैले राख्छ।
+## school, learning
+Maths never went into my head either. | गणित त मेरो दिमागमा पनि छिरेन।
+You'll learn, it isn't that hard. | सिक्छौ नि, त्यति गाह्रो छैन।
+How was the exam? | जाँच कस्तो भयो?
+I only studied up to class eight. | मैले आठ कक्षासम्म मात्रै पढेँ।
+Read it again slowly. | फेरि बिस्तारै पढ त।
+Your Nepali is getting good. | तिम्रो नेपाली राम्रो हुँदै छ।
+You said that nicely! | क्या मिठो बोल्यौ!
+Who taught you that word? | यो शब्द कसले सिकायो?
+## swimming, sports, football, cricket
+Swimming? Can you float yet? | पौडी? तैरिन आयो?
+I nearly drowned once as a boy. | सानोमा म झन्डै डुबेको।
+Nepal is batting now. | अहिले नेपालको ब्याटिङ छ।
+We lost by three runs. | तीन रनले हारियो।
+What a catch that was! | क्या क्याच थियो!
+Who's playing tonight? | आज राति कसको खेल?
+My team never wins. | मेरो टिम त जित्दै जित्दैन।
+You run every morning? I get tired just watching. | दिनैपिच्छे दौडिन्छौ? मलाई त हेर्दै थकाइ लाग्छ।
+## music, films, television
+I like the old songs, Narayan Gopal's. | मलाई पुराना गीत मन पर्छ, नारायण गोपालका।
+Those were songs! | गीत त त्यो बेलाका पो!
+Turn it down a little. | अलि सानो पार न।
+The one who sings on the radio in the morning. | बिहान रेडियोमा गाउने।
+I've forgotten the film's name. | फिल्मको नामै बिर्सेँ।
+I cried at the end. | अन्तिममा त रोएँ म।
+That serial never ends. | त्यो सिरियल सकिँदै सकिँदैन।
+Sing one for me. | एउटा गाऊ न।
+You bought a guitar? Play something! | गिटार किन्यौ? बजाऊ न एउटा!
+## stories, old days
+We played outside all day. | हामी दिनभरि बाहिरै खेल्थ्यौँ।
+I liked running and marbles most. | मलाई दौडिन र गुच्चा खेल्न मन पर्थ्यो।
+There was no television then. | त्यो बेला टिभी कहाँ थियो र।
+We walked two hours to school. | स्कुल जान दुई घण्टा हिँड्थ्यौँ।
+My father was strict. | मेरा बुवा कडा हुनुहुन्थ्यो।
+I stole guavas from the neighbour once. | एकचोटि छिमेकीको अम्बा चोरेको छु।
+I don't feel like telling a story today. | आज कथा भन्ने मुड छैन।
+I'll tell you one: there was once a fox. | ल सुन, एउटा स्याल थियो रे।
+When I was young, all this was fields. | म सानो हुँदा यहाँ सबै खेत थियो।
+We got married in the month of Mangsir. | हाम्रो बिहे मङ्सिरमा भएको।
+## neighbours, noise
+Whose dog is that? It barks all night. | कसको कुकुर हो त्यो? रातभरि भुक्छ।
+They're building again next door. | छेउमा फेरि घर बनाउँदै छन्।
+She talks a lot, but she's kind. | बोल्छिन् धेरै, तर मन राम्रो छ।
+Did you hear? Their son is getting married. | सुन्यौ? उनीहरूको छोराको बिहे रे।
+It's only birds. | चरा कराएको हो।
+Someone's at the door, go and see. | ढोकामा को हो, हेर त।
+They park in front of our gate every day. | सधैँ हाम्रै गेटअगाडि गाडी राख्छन्।
+Don't tell anyone I told you. | मैले भनेको नभन्नु है।
+## animals, garden
+The cat got into the kitchen. | बिरालो भान्छामा पसेछ।
+The tomatoes have turned red. | गोलभेँडा रातो भयो।
+The plants need water. | बोटलाई पानी हाल्नुपर्‍यो।
+Birds ate all the seeds. | बिउ सबै चराले खायो।
+I planted garlic on the roof. | छतमा लसुन रोपेँ।
+The marigolds are out. | सयपत्री फुल्यो।
+The mango tree gave nothing this year. | यसपालि आँप फलेन।
+## festivals
+Where shall we be for Dashain? | यसपालि दसैँ कहाँ मनाउने?
+Maybe we'll go to Gorkha. | गोर्खा जाने कि भनेको।
+The air there is something else. | त्यहाँको हावापानी नै बेग्लै।
+The house is empty without everyone. | सबै नभए घर सुनसान हुन्छ।
+Will you play the swing this time? | यसपालि पिङ खेल्छौ?
+Who'll make the sel roti? My hands hurt. | सेल कसले पकाउने? मेरो त हात दुख्छ।
+Tihar is my favourite, all those lights. | मलाई त तिहार मन पर्छ, झिलीमिली।
+We ate too much, as always. | सधैँजस्तै बढी खाइयो।
+## children
+The little one doesn't sleep. | सानो सुत्दै सुत्दैन।
+She has your nose. | नाक त तिम्रै परेछ।
+He walks already? | हिँड्न थालिसक्यो?
+Don't shout at him, he's small. | नकराऊ, सानै छ।
+You were just the same. | तिमी पनि यस्तै थियौ।
+Children today only want the phone. | अहिलेका केटाकेटीलाई फोन भए पुग्छ।
+## quarrels, worries, feelings
+With your brother? What happened? | दाइसँग? के भयो र?
+Call him yourself, he's stubborn. | आफैँ फोन गर, ऊ जिद्दी छ।
+You two always make up in the end. | तिमीहरू लडे पनि मिलिहाल्छौ।
+Don't be angry over such a small thing. | यत्ति कुरामा नरिसाऊ।
+I was worried about you. | मलाई त चिन्ता लागिरहेको थियो।
+It's not your fault. | तिम्रो गल्ती होइन।
+Let it go. | छोडिदेऊ न त।
+Cry if you feel like it. | रुन मन लागे रोऊ।
+I miss them too. | मलाई पनि याद आउँछ।
+You did well. | राम्रो गर्‍यौ।
+Don't be scared, I'm here. | नडराऊ, म छु नि।
+I'm proud of you. | मलाई त गर्व लाग्यो।
+## guests, visiting
+Who's coming? How many? | को आउने? कति जना?
+Tell me before, so that I can cook. | पहिल्यै भन्नु, पकाउनुपर्छ नि।
+They came without telling. | खबरै नगरी आए।
+They stayed till ten. | दस बजेसम्म बसे।
+The house is a mess. | घर लथालिङ्ग छ।
+## leaving, coming back
+Go and take your call. | जाऊ, कुरा गर।
+Don't take too long. | धेरै बेर नलगाउनु।
+The food will get cold. | खाना सेलाउँछ।
+Call when you get there. | पुगेर फोन गर्नु है।
+You forgot your keys. | साँचो बिर्सियौ।
+Back so soon? | यति छिट्टै फर्क्यौ?
+I waited for you to eat. | तिमीलाई कुरेर खाएकी छैन।
+## small answers, agreeing, not knowing
+I don't know, I didn't ask. | खै, मैले सोधिनँ।
+Maybe, I'm not sure. | होला, पक्का छैन।
+Of course I can. | किन नसक्नु!
+Not now, my hands are full. | अहिले होइन, हात फुर्सद छैन।
+That's true. | त्यो त हो।
+Is that so? I hadn't heard. | हो र? मैले त सुनेकै थिइनँ।
+What are you saying! | के भनेको!
+As you like. | तिम्रो जो मर्जी।
+You decide. | तिमी नै भन।
+I'd forgotten all about it. | मैले त बिर्सिसकेको।
+No need, leave it. | पर्दैन, छोडिदेऊ।
+It's fine the way it is. | यस्तै ठिक छ।
+I was joking! | ठट्टा गरेको नि!
+You always say that. | तिमी सधैँ त्यसै भन्छौ।
+What was I doing? Nothing much. | के गर्नु, बसिरहेको।
+I went as far as the square and came back. | चोकसम्म गएर आएको।
+I was in the garden all day. | दिनभरि बारीमै थिएँ।
+I've only just sat down. | भर्खर बसेको।
