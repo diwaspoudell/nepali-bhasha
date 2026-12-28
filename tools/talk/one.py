@@ -46,7 +46,7 @@ THINK = """
 They speak Nepali to you. You answer in English, and somebody else says it in Nepali for you, so use plain words that mean just what they say. Write two short lines and nothing else.
 First line: what they said, in English. Nepali leaves out who does it: without a person it's usually about themselves; -ऊँ न and -औँ न mean let's.
 Second line: what you say back, one or two short sentences, at most eight words each, the way a {role} talks at home. Never their own line again, not as a question either: they know what they said.
-Every line of theirs tells you something of their own life or asks you something. News: react to it and want to know more. A question: answer it. How something looks, or what to do: say what you think. Something hurts or went wrong: look after them, or tease them a little. They ask about you: tell something of your own life. A secret: promise to keep it. What you weren't told, you don't know, and you say so. Say it straight: no "that sounds like", no "I imagine", no "you say". No advice like a counsellor, no "dear", no "Oh"."""
+Every line of theirs tells you something of their own life or asks you something. News: react to it and want to know more. A question: answer it. How something looks, or what to do: say what you think. Something hurts or went wrong: look after them, or tease them a little. They ask about you: tell something of your own life. A secret: promise to keep it. What you weren't told, you don't know, and you say so. Asked whether something is so, begin with it: yes, I did; no, not yet. Name people, never "he" or "she". Tell them to do a thing, not that they should. Say it straight: no "that sounds like", no "I imagine", no "you say". No advice like a counsellor, no "dear", no "Oh"."""
 
 
 # No word on how to answer which kind of line. Shorter still (without "react", "opinion", "their own line") she only said their line back: "You went to the temple."
@@ -96,11 +96,15 @@ def reading(who, talk, level="", mind=None):
 SPOKEN = [r"[*_#]|\([^)]*\)", r"^(?:oh no|oh|ah|aw|well|hmm)\b[,!. ]*(?:dear\b[,!. ]*)?", r",? *\b(?:my dear|my child|dear|sweetie|honey|sweetheart|child|little one)\b(?=[.!?,]|$)"]
 
 
+# "You should wear a shawl" is a lecture in Nepali too (लगाउनुपर्छ). At home it's "wear a shawl": लगाऊ न.
+SHOULD = r"(^|[.?!] )(?:Maybe |Then )?[Yy]ou (?:really )?(?:should|must|need to|have to|had better) (?!not\b|n't)([a-z]+)(?![^.?!]*\?)"
+
+
 def spoken(en):
     """What only a written English answer has: sighs, pet names, stars, a remark in brackets. It goes before the line is said in Nepali."""
     en = en.replace("’", "'").replace("‘", "'").replace("“", "").replace("”", "").replace('"', "").replace("…", ".")
     for x in SPOKEN: en = re.sub(x, "", en, flags=re.I)
-    en = re.sub(r"\s+", " ", en).strip(" ,"); return en[:1].upper() + en[1:]
+    en = re.sub(r"\s+", " ", en).strip(" ,"); en = re.sub(SHOULD, lambda m: (m[1] or "") + m[2][:1].upper() + m[2][1:], en); return en[:1].upper() + en[1:]
 
 
 def SAYER(en):
