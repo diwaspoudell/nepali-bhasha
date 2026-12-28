@@ -1,0 +1,93 @@
+"""The memory of the family, kept by the app and not by the model. The owner on 28 December: "context is stored in the app as conversation evolves. llm is fed what is relevant to the conversation", "we need to have proper RAG and agent context storage", "dont pre-feed the answers".
+
+Kept: every line as it was said, with who said it, who was there, when, and in which talk; and what is true for a person (their home, their life, their days). Nothing is boiled down by a model, so nothing gets changed on the way.
+Found: by meaning (EmbeddingGemma 2 Text 270M, 165 MB, the same runtime as Gemma; a line takes some 10 to 40 ms) and by the words the two share, rare ones counting more. Both together put what fits first; below the floor nothing is given.
+Who may know what is a rule here and never left to a model: a memory holds the names of those who know it, and a search only sees the memories of the one who's asking.
+Given to the model: who the person is and what the two call each other, always. After that only what was found for this line, and the last few turns."""
+import json, math, os, pathlib, re, sys, time
+sys.path.insert(0, str(pathlib.Path(__file__).parent))
+import check, free, one, two
+
+MODEL = os.environ.get("MEANING", "/tmp/eg/eg.litertlm"); FLOOR = float(os.environ.get("FLOOR", "3.4")); WORDS = 2.0
+
+END = re.compile(r"(हरूको|हरूले|हरूलाई|हरू|बाट|लाई|को|का|की|ले|मा|सँग|नै|पनि)$")
+stem = lambda w: END.sub("", w) if len(w) > 4 else w
+
+
+def words(s):
+    """The words of a line that say what it's about. Nepali endings go, and a word counts as the same when one starts with the other and that's at least three letters."""
+    return [w for w in (stem(x) for x in re.findall(r"[a-z']+|[\u0900-\u0963]+", s.lower())) if len(w) > 2 and w not in two.DULL and w not in PLAIN]
+
+
+PLAIN = {stem(w) for w in "मलाई तिमी तपाईं हजुर गर्नु गर्छु गरेको भयो थियो छैन भएको आज हिजो भोलि अस्ति धेरै अलि राम्रो केही कति कहिले कहाँ किन कस्तो आमा बुवा बुबा त्यो त्यस एउटा अनि तर भन्नु भनेको hers their them about what when like want time day thing today yesterday आइतबार सोमबार मंगलबार बुधबार बिहीबार शुक्रबार शनिबार sunday monday tuesday wednesday thursday friday saturday told".split()}
+alike = lambda a, b: a == b or min(len(a), len(b)) >= 4 and (a.startswith(b) or b.startswith(a))
+
+
+class Meaning:
+    """Turns a line into numbers. How near a memory is to any line at all is taken off, or a few of them would come up for everything."""
+    def __init__(s):
+        import litert_lm as L, numpy as np, random
+        s.np, s.e = np, L.EmbeddingEngine(MODEL, backend=L.Backend.CPU()); random.seed(4); s.any = [s.ask(b) for _, b in random.sample(two.P, 60)]
+    def of(s, t): v = s.np.array(s.e.embed(t).embedding if hasattr(s.e, "embed") else s.e.compute_embedding(t).embedding, dtype=float).ravel(); return v / s.np.linalg.norm(v)
+    def ask(s, line): return s.of("task: search result | query: " + line)
+    def keep(s, ne, en): return s.of("title: none | text: " + (f"{ne} ({en})" if ne and en else ne or en))
+
+
+class Memory:
+    def __init__(s, meaning): s.m, s.all = meaning, []
+
+    def add(s, en, ne="", by="", knows=(), day="", talk="", secret=False):
+        """by: "them" (the learner), a person of the family, or "" for what's simply so. knows: who was there or was told."""
+        v = s.m.keep(ne, en); hub = [float(b @ v) for b in s.m.any]; s.all.append({"en": en, "ne": ne, "by": by, "knows": set(knows), "day": day, "talk": talk, "secret": secret, "v": v, "hub": sum(hub) / len(hub), "words": words(ne + " " + en)})
+
+    def find(s, line, who, most=2, not_from="", floor=None):
+        """What this line brings up for this person, best first. Lines of the talk that's going on (not_from) aren't looked for, the model still has them in front of it."""
+        k = [x for x in s.all if who in x["knows"] and not (not_from and x["talk"] == not_from)]
+        if len(k) < 3: return []
+        q = s.m.ask(line); near = [float(q @ x["v"]) - x["hub"] for x in k]; mid = sum(near) / len(near); base = s.spread(); score = [(n - mid) / base for n in near]
+        for w in set(words(line)):
+            h = [any(alike(w, t) for t in x["words"]) for x in k]; n = sum(h)
+            if n: rare = math.log((len(k) + 1) / n) / math.log(len(k) + 1); score = [a + WORDS * rare * b for a, b in zip(score, h)]
+        best = sorted(zip(score, range(len(k))), key=lambda x: -x[0]); top = best[0][0]
+        return [{**k[i], "score": round(a, 1)} for a, i in best[:most] if a >= (FLOOR if floor is None else floor) and a >= .6 * top]
+
+    def spread(s):
+        """How far the memories lie apart for everyday lines: the measure for all scores."""
+        r = [[float(b @ x["v"]) - x["hub"] for x in s.all] for b in s.m.any]; f = [a - sum(x) / len(x) for x in r for a in x]; return (sum(a * a for a in f) / len(f)) ** .5
+
+
+ASKS = re.compile(r"[?？]|\b(?:के|कति|कहिले|कहाँ|को|कसले|कसरी|किन|कस्तो|कुन)\b")
+
+
+def told(x, who, now=""):
+    """One memory as the model gets it."""
+    day = f' ({x["day"]})' if x["day"] else ""; t = f'They told you{day}: "{x["ne"] or x["en"]}"' if x["by"] == "them" else x["en"]
+    return t + (" It's a secret between you two: the others at home don't know, and you told nobody." if x["secret"] else "")
+
+
+def talk(who, said, memory, when, lex, id="", day="", port=0, rag=True, front=(), show=print):
+    """One talk the way the phone would do it. rag: only what's found goes beside the line. Without it everything in front (front) stands there from the start, as until 28 December."""
+    out, t = [], []
+    for l in said:
+        a = time.time(); t.append({"role": "user", "content": l}); got = [] if not rag or two.LOST.search(l) else [told(x, who) for x in memory.find(l, who, not_from=id)] or (["nothing you were told or lived through is about this"] if ASKS.search(l) else []); found = round(1000 * (time.time() - a))
+        mind = {"when": when} if rag else {"when": when, "kept": list(front)}
+        t[-1]["note"] = one.note(t, mind, got); r = one.reply(who, t, lex, "", port=port, mind=mind); t.append({"role": "assistant", "content": r["text"], "en": r["en"], "means": r["means"]})
+        out.append({"who": who, "asked": l, "means": r["means"], "said": r["text"], "en": r["en"], "had": got, "found_ms": found, "ms": r["ms"], "in": r["tries"][0].get("in"), "tries": len(r["tries"]), "faults": r["faults"]})
+        show(f'{l} | {r["text"]} | {r["en"]} | {" / ".join(got)} | {r["ms"]} ms' + (f' | written {len(r["tries"])} times' if len(r["tries"]) > 1 else ""))
+    return out
+
+
+def tried(f):
+    """memory.py find <file>: a file with "kept" and "asked" (the right memory's id, or nothing). How often the right one comes, a wrong one, or nothing where nothing fits."""
+    d = json.loads(pathlib.Path(f).read_text(encoding="utf-8")); m = Memory(Meaning()); n = {"right first": 0, "right, second": 0, "missed": 0, "wrong one given": 0, "rightly nothing": 0, "given for nothing": 0, "told a secret": 0}; ms = []
+    for k in d["kept"]: m.add(k["en"], k.get("ne", ""), k.get("by", ""), k.get("knows") or ["aama"], k.get("day", ""), "", k.get("secret", False)); m.all[-1]["id"] = k["id"]
+    for q in d["asked"]:
+        a = time.time(); got = m.find(q["line"], q.get("who", "aama")); ms.append(1000 * (time.time() - a)); ids = [x["id"] for x in got]; w = q.get("want", "")
+        key = ("rightly nothing" if not ids else "given for nothing") if not w else "missed" if not ids else "right first" if ids[0] == w else "right, second" if w in ids else "wrong one given"; n[key] += 1
+        n["told a secret"] += any(x["secret"] and q.get("who", "aama") not in x["knows"] for x in got)
+        if "-v" in sys.argv or key in ("missed", "wrong one given", "given for nothing"): print(q["line"], "|", w or "-", "|", " ".join(f'{x["id"]} {x["score"]}' for x in got) or "nothing", "|", key)
+    print(json.dumps(n), "of", len(d["asked"]), "|", len(m.all), "memories | a search takes", round(sorted(ms)[len(ms) // 2]), "ms")
+
+
+if __name__ == "__main__":
+    if sys.argv[1] == "find": tried(sys.argv[2])
