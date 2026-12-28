@@ -58,7 +58,10 @@ public final class Recall: @unchecked Sendable { // nothing here changes once it
     public func asking(_ line: String) -> String { file.ask + line }
     public func keeping(_ k: FamilyMemory.Kept) -> String { file.keep + (k.ne.isEmpty ? k.en : k.en.isEmpty ? k.ne : "\(k.ne) (\(k.en))") }
 
-    struct Entry { var kept: FamilyMemory.Kept?, en: String, v: [Float]?, hub: Float, words: [String] }
+    struct Entry {
+        var kept: FamilyMemory.Kept?; let en: String; let v: [Float]?; let hub: Float; let words: [String]
+        init(kept: FamilyMemory.Kept?, en: String, v: [Float]?, hub: Float, words: [String]) { self.kept = kept; self.en = en; self.v = v; self.hub = hub; self.words = words }
+    }
     /// How near a memory is to any line at all. A part of that is taken off, or a few of them would come up for everything.
     private static func near(_ any: [[Float]], _ v: [Float]) -> Float { any.map { FamilyMemory.dot($0, v) }.reduce(0, +) / Float(max(1, any.count)) }
     func entry(_ k: FamilyMemory.Kept) -> Entry { let v = k.v.map(FamilyMemory.numbers); return Entry(kept: k, en: k.en, v: v, hub: v.map { Self.near(any, $0) * Float(file.hub) } ?? 0, words: words(k.ne + " " + k.en)) }

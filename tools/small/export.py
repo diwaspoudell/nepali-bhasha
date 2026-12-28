@@ -1,7 +1,8 @@
-"""Puts the small model, as tune.py taught it, into the two files that the iPhone runs with ONNX Runtime: python3 tools/small/export.py <home.pt> <folder>
+"""Puts the small model, as tune.py taught it, into the two files that the iPhone runs with ONNX Runtime: python3 tools/small/export.py <home.pt> <folder>. Four bits a number, 165 MB. Needs onnxscript and onnxruntime.
 listen.onnx   the English line -> what the decoder needs of it (keys and values of all layers)
 say.onnx      the last piece of each beam, which beam each one goes on from, and what was before -> how likely each next piece is
-Left out: every Nepali piece that home talk, the course and the word list never need (KEEP), which makes it a good third smaller and quicker."""
+Left out: every Nepali piece that home talk, the course and the word list never need, which makes it a good third smaller and quicker.
+Which pieces stay is written down in Core/Sources/NepaliCore/Resources/saying.json and goes by that from then on, or the app would read other pieces than the model writes."""
 import json, pathlib, re, sys, torch, torch.nn as nn, torch.nn.functional as F
 sys.path.insert(0, str(pathlib.Path(__file__).parent)); import mt
 ROOT = pathlib.Path(__file__).resolve().parents[2]
@@ -9,6 +10,8 @@ ROOT = pathlib.Path(__file__).resolve().parents[2]
 
 def kept(m):
     """The pieces that can come up: all of what the word list, the phrases and the lines of the course break into, every single letter, and the signs."""
+    f = ROOT / "Core/Sources/NepaliCore/Resources/saying.json"
+    if f.exists(): return [m.tv[p] for p in json.loads(f.read_text(encoding="utf-8"))["ne"]]
     use = {0, 1, 2, 3}; words = [w.split()[0] for w in (ROOT / "Core/Sources/NepaliCore/Resources/words.txt").read_text(encoding="utf-8").splitlines() if w.strip()]
     lines = [l.split("|")[1] for f in ("phrases.txt", "bank.txt") for l in (ROOT / "design/talk" / f).read_text(encoding="utf-8").splitlines() if "|" in l and l[0] != "#"]
     for t in words + lines: use.update(m.tv[p] for p in m.b.EncodeAsPieces(re.sub(r"([।?!,])", r" \1", t)) if p in m.tv)
@@ -45,4 +48,9 @@ if __name__ == "__main__":
         torch.onnx.export(listen, (ids,), str(to / "listen.onnx"), input_names=["ids"], output_names=["line"], dynamic_shapes={"ids": {1: x("n", min=3, max=200)}}, opset_version=20, dynamo=True)
         torch.onnx.export(say, (a, torch.tensor([0, 1]), b, line), str(to / "say.onnx"), input_names=["last", "beam", "before", "line"], output_names=["next", "after"], opset_version=20, dynamo=True,
                           dynamic_shapes={"last": {0: x("b", min=1, max=16)}, "beam": {0: x("b", min=1, max=16)}, "before": {1: x("a", min=1, max=16), 3: x("t", min=1, max=100)}, "line": {3: x("n", min=3, max=200)}})
-    (to / "pieces.json").write_text(json.dumps([m.back[i] for i in keep], ensure_ascii=False), encoding="utf-8")
+    import onnx
+    from onnxruntime.quantization.matmul_nbits_quantizer import MatMulNBitsQuantizer
+    for f in ("listen", "say"):
+        q = MatMulNBitsQuantizer(onnx.load(str(to / f"{f}.onnx")), bits=4, block_size=32, is_symmetric=True, accuracy_level=4, op_types_to_quantize=("MatMul", "Gather")); q.process(); o = q.model.model; o.ir_version = 10
+        for x in (f"{f}.onnx", f"{f}.onnx.data"): (to / x).unlink(missing_ok=True)
+        onnx.save(o, str(to / f"{f}.onnx")); print(f, (to / f"{f}.onnx").stat().st_size)
