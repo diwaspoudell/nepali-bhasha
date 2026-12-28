@@ -27,3 +27,16 @@ What a person lived through is kept in English and in Nepali. With English alone
 `usual.py` picked lines that could be said at home out of 15,294 real ones, the half that listens put them into English, the clumsiest third was left out, and `tune.py` went over them twice beside our own phrases. On 45 answers of Gemma it never saw, more come out whole:
 "Spinach, tomatoes, and chillies" was "पाल्काको टमाटरको मरिचको" and is "पाल्तु टमाटर अनि खुर्सानी", "Drink some hot tea then" was "तातो तातो चिया खानु है" and is "तातो चिया पिऊ न" (read by Claude, not blind).
 Then 315 single house words beside them ("पालुङ्गो" for spinach, "कम्बल" for blanket). For the phone every number becomes a byte, and Nepali pieces that no known word is made of go. The first cut went by a list that writes ी as ि, so साथी was gone and a third of the sentences changed. Now 35 of 36 sentences come out word for word as before.
+
+## The second blind count (028)
+
+Since the first one: the model writes down first what the learner meant and then its answer (before, an answer often was their own line as a question), such an echo is thrown out, and the small model is the one with the house words. Amuse marked 90 replies, not knowing which way made them, more strictly than the first time:
+
+| | Replies | Fit | Sound like home |
+| --- | --- | --- | --- |
+| Build 22, on the 30 lines | 30 | 26 | 8 |
+| The new way, on the same lines | 30 | 20 | 8 |
+| The new way, on 30 others | 30 | 17 | 9 |
+
+**So it's quicker and knows what was said, but it doesn't sound more like home, and it misses the point more often.** What the marks name most: lectures (गर्नुपर्छ), "he" for the father without respect, bookish words (गोप्य, रहस्य, प्रयास). After that count "you should" becomes "do it" in code, people are named, and a secret is "I'll tell nobody". Those changes were looked at on the same lines, so they need a third count on new ones.
+What would help most is in the small model: more real lines (job 025), and a better first half, the thought.
