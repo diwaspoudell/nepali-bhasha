@@ -46,13 +46,17 @@ import SwiftUI
     /// The whole thing with the real model: fetch it, talk, remember, talk again. Only for a Mac with Apple's own chip. No microphone: what the learner says is written here.
     private static func real() async {
         func note(_ s: String) { number += 1; tell(s) }
-        let s = Supplies.shared, a = Date.now; s.fetch(); while s.state != .ready { if case .stopped(let w) = s.state { note("fetching stopped: \(w)"); try? Data().write(to: folder.appending(path: "finished")); return }; await rest(1) }
+        let s = Supplies.shared, a = Date.now; s.fetch(); while s.state != .ready || !Supplies.isAll { if case .stopped(let w) = s.state { note("fetching stopped: \(w)"); try? Data().write(to: folder.appending(path: "finished")); return }; await rest(1) }
         note("fetched in \(Int(Date.now.timeIntervalSince(a))) s. \(Talker.room)")
         for role in [Voices.Role.mother, .father] {
             let b = Date.now, v = await Speaker.shared.say("हेलो, सन्चै छौ?", as: role)
             let why = await Speaker.shared.trouble
             note("voice of the \(role): \(v.map { String(format: "%.1f s of sound", Double($0.sound.count) / $0.rate) } ?? "NOTHING SAID, \(why)") in \(String(format: "%.1f", Date.now.timeIntervalSince(b))) s")
         }
+        for e in ["You forgot your umbrella?", "Is the baby healthy?", "A watch?", "I will not tell anyone.", "Drink some hot tea then.", "Just a quiet evening is fine.", "You made mustard pickle, didn't you?", "Next month we move to a new room."] {
+            let b = Date.now, t: String; do { t = try await Sayer.shared.say(e) } catch { t = "NOTHING SAID, \(error)" }; note("\(e) | \(t) | \(Int(Date.now.timeIntervalSince(b) * 1000)) ms")
+        }
+        do { let b = Date.now, a = await Senses.shared.of(Recall.shared.asking("नयाँ जुत्ता")), c = await Senses.shared.of(Recall.shared.asking("नयाँ जुत्ता")); note(a == nil || a != c ? "the meaning: NOTHING SAID" : "the meaning: \(a!.count) numbers, twice in \(Int(Date.now.timeIntervalSince(b) * 1000)) ms") }
         if env["PART"] != "openings", env["PART"] != "voices" { for lines in [["आमा, म आइपुगेँ। आज अफिसमा धेरै बिजी थिएँ", "भोलि म एउटा गितार किन्न जाँदै छु", "तपाईंले आज के गर्नुभयो?", "बुझिनँ", "How do I say \"expensive\"?", "ल म सुत्न गएँ"], ["हिजो मैले के किन्ने भनेको थिएँ, सम्झना छ?", "हो, अलि महँगो पर्‍यो"]] {
             var left = lines, isOver = false; let t = Talking(TalkRules.shared.places[0], speaks: .well, kin: ["mother": Relation(who: "my mother", word: "aama")])
             t.stand = { if left.isEmpty { isOver = true; try? await Task.sleep(for: .seconds(3600)); return nil }; return left.removeFirst() }

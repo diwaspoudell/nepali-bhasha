@@ -12,15 +12,15 @@ Nor is what a free talk is made from (`talk.json`, `words.txt`): it stands in `d
 
 | Where it comes from | Pieces |
 | --- | ---: |
-| course list (`course.json`) | 5155 |
+| course list (`course.json`) | 5156 |
 | earlier lessons (`content.json`, `things.json`, `answers.json`) | 3376 |
-| neither | 27017 |
+| neither | 27021 |
 
 Course and earlier include a line with the learner's own word for a
 relative in the place the list gives for it. Spaces, commas and the full stop
 don't make a line different; everything else does.
 
-## Neither list: 22286 lines
+## Neither list: 22288 lines
 
 Every line that stands in neither list, once, with everywhere it stands.
 "Seen or heard" is by where it stands: a screen, the app or the course code
@@ -1081,8 +1081,8 @@ word) can stand here and still be the one people hear.
 | आचेन | seen | `Core/Sources/NepaliCore/Resources/said.json:1` |
 | आचेनमा | seen | `Core/Sources/NepaliCore/Resources/said.json:1` |
 | आछ | seen | `Core/Sources/NepaliCore/Resources/saying.json:1` |
-| आज के गर्नुभयो त? | seen | `App/Services/Autopilot.swift:39` |
-| आज के गर्नुभयो? | seen | `App/Services/Autopilot.swift:63` |
+| आज के गर्नुभयो त? | seen | `App/Services/Autopilot.swift:41` |
+| आज के गर्नुभयो? | seen | `App/Services/Autopilot.swift:69` |
 | आज छतमा चिसो हावा थियो। | seen | `App/Services/Autopilot.swift:29` |
 | आज त बिदा हो | neither | `Core/Tests/NepaliCoreTests/PlaythroughTests.swift:73` |
 | आज त मःम राम्रो भयो | neither | `Core/Tests/NepaliCoreTests/Fixtures/memory.json:520` |
@@ -1272,7 +1272,7 @@ word) can stand here and still be the one people hear.
 | आमहत्या | seen | `Core/Sources/NepaliCore/Resources/said.json:1` |
 | आमा तिम्रो श्रीमती भान्छै चलाउँछिन् सबैलाई हाँस्छ अनि खाना नखाउँदा चिन्ता गर्छ। | seen | `Core/Sources/NepaliCore/Resources/recall.json:239` |
 | आमा बुबा बुवा बा बाबा बाबु बाबुजी ममी मुमा माँ माई ड्याडी दाइ दाजु भाइ दिदी बहिनी काका काकी मामा माइजू फुपू फुपाजु ठूलोबुबा ठूलीआमा सानिमा सानोबुबा अङ्कल अंकल आन्टी छोरा छोरी श्रीमान श्रीमती लोग्ने स्वास्नी ससुरा सासु सम्धी सम्धिनी भाउजू देवर नन्द जेठान ज्वाइँ बुहारी भतिजा भतिजी भान्जा भान्जी नाति नातिनी हजुरआमा हजुरबुबा सर मिस म्याडम | neither | `Core/Tests/NepaliCoreTests/CoreTests.swift:271` |
-| आमा, म आइपुगेँ। आज अफिसमा धेरै बिजी थिएँ | seen | `App/Services/Autopilot.swift:54` |
+| आमा, म आइपुगेँ। आज अफिसमा धेरै बिजी थिएँ | seen | `App/Services/Autopilot.swift:60` |
 | आमाको | seen | `Core/Sources/NepaliCore/Resources/saying.json:1` |
 | आमासँग बाल्यकालमा बिहे गरेको। तिम्रो परिवारले व्यवस्था गऱ्यो। | seen | `Core/Sources/NepaliCore/Resources/recall.json:279` |
 | आमिर | seen | `Core/Sources/NepaliCore/Resources/saying.json:1` |
@@ -4613,7 +4613,7 @@ word) can stand here and still be the one people hear.
 | गि | seen | `Core/Sources/NepaliCore/Resources/saying.json:1`<br>`Core/Sources/NepaliCore/Resources/saying.json:1` |
 | गिज | seen | `Core/Sources/NepaliCore/Resources/saying.json:1` |
 | गिटार | seen | `Core/Sources/NepaliCore/Resources/saying.json:1` |
-| गिटार? मलाई बजाएर सुनाउनु है! | seen | `App/Services/Autopilot.swift:123` |
+| गिटार? मलाई बजाएर सुनाउनु है! | seen | `App/Services/Autopilot.swift:129` |
 | गित | seen | `Core/Sources/NepaliCore/Resources/saying.json:1`<br>`Core/Sources/NepaliCore/Resources/saying.json:1` |
 | गितार सिक्दैछु, औँला दुख्छ | neither | `Core/Tests/NepaliCoreTests/Fixtures/memory.json:149` |
 | गिद | seen | `Core/Sources/NepaliCore/Resources/saying.json:1` |
@@ -7627,7 +7627,7 @@ word) can stand here and still be the one people hear.
 | तपाईँका विद्यार्थीहरूले अझै पनि सडकमा स्वागत गर्छन्। | seen | `Core/Sources/NepaliCore/Resources/recall.json:259` |
 | तपाईंलाई कस्तो छ? | neither | `Core/Tests/NepaliCoreTests/Fixtures/scenes.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/scenes.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/scenes.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/scenes.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/scenes.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/scenes.json:1` |
 | तपाईंले | seen | `Core/Sources/NepaliCore/Teacher.swift:8` |
-| तपाईंले आज के गर्नुभयो? | seen | `App/Services/Autopilot.swift:54` |
+| तपाईंले आज के गर्नुभयो? | seen | `App/Services/Autopilot.swift:60` |
 | तपो | seen | `Core/Sources/NepaliCore/Resources/saying.json:1` |
 | तपोवन | seen | `Core/Sources/NepaliCore/Resources/said.json:1` |
 | तफ | seen | `Core/Sources/NepaliCore/Resources/saying.json:1` |
@@ -9326,6 +9326,7 @@ word) can stand here and still be the one people hear.
 | नयनराज | seen | `Core/Sources/NepaliCore/Resources/said.json:1` |
 | नया | seen | `Core/Sources/NepaliCore/Resources/saying.json:1` |
 | नयाँ छाता किनेँ | neither | `Core/Tests/NepaliCoreTests/Fixtures/memory.json:501` |
+| नयाँ जुत्ता | seen | `App/Services/Autopilot.swift:59`<br>`App/Services/Autopilot.swift:59` |
 | नयाँ जुत्ताले खुट्टा काट्यो | neither | `Core/Tests/NepaliCoreTests/Fixtures/memory.json:17` |
 | नयाँबानेश्वरस्थित | seen | `Core/Sources/NepaliCore/Resources/said.json:1` |
 | नयाँवर्ष | seen | `Core/Sources/NepaliCore/Resources/said.json:1` |
@@ -13146,8 +13147,8 @@ word) can stand here and still be the one people hear.
 | भोला | seen | `Core/Sources/NepaliCore/Resources/saying.json:1` |
 | भोलि | seen | `Core/Sources/NepaliCore/Resources/recall.json:63`<br>`Core/Sources/NepaliCore/Resources/saying.json:1`<br>`Core/Sources/NepaliCore/Teacher.swift:18` |
 | भोलि बिहान चाँडै उठ्नुपर्छ | neither | `Core/Tests/NepaliCoreTests/Fixtures/memory.json:845` |
-| भोलि म एउटा गितार किन्न जाँदै छु | seen | `App/Services/Autopilot.swift:54` |
-| भोलि म गितार किन्न जान्छु | seen | `App/Services/Autopilot.swift:123` |
+| भोलि म एउटा गितार किन्न जाँदै छु | seen | `App/Services/Autopilot.swift:60` |
+| भोलि म गितार किन्न जान्छु | seen | `App/Services/Autopilot.swift:128`<br>`App/Services/Autopilot.swift:129` |
 | भोले | seen | `Core/Sources/NepaliCore/Resources/saying.json:1` |
 | भौ | seen | `Core/Sources/NepaliCore/Resources/saying.json:1`<br>`Core/Sources/NepaliCore/Resources/saying.json:1` |
 | भौगोलिक | seen | `Core/Sources/NepaliCore/Resources/saying.json:1` |
@@ -13188,7 +13189,7 @@ word) can stand here and still be the one people hear.
 | मँ | seen | `Core/Sources/NepaliCore/Resources/saying.json:1` |
 | मं | seen | `Core/Sources/NepaliCore/Resources/saying.json:1`<br>`Core/Sources/NepaliCore/Resources/saying.json:1` |
 | मः | seen | `Core/Sources/NepaliCore/Resources/saying.json:1` |
-| म आइपुगेँ | seen | `App/Services/Autopilot.swift:39` |
+| म आइपुगेँ | seen | `App/Services/Autopilot.swift:41` |
 | म एकछिन पसल जान्छु | neither | `Core/Tests/NepaliCoreTests/Fixtures/memory.json:805` |
 | म ठिकै छु, हजुरलाई नि | neither | `Core/Tests/NepaliCoreTests/PlaythroughTests.swift:73` |
 | म त आज बसमा छाता बिर्सेर आएछु | neither | `Core/Tests/NepaliCoreTests/Fixtures/memory.json:6` |
@@ -13510,6 +13511,7 @@ word) can stand here and still be the one people hear.
 | मलहोत्रा | seen | `Core/Sources/NepaliCore/Resources/said.json:1` |
 | मलाई करेला मन पर्दैन | neither | `Core/Tests/NepaliCoreTests/Fixtures/memory.json:160` |
 | मलाई नेपाली राम्ररी आउँछ। | heard | `Core/Sources/NepaliCore/Resources/voices.json:1`<br>`Core/Sources/NepaliCore/Resources/voices.json:1`<br>`design/mockup/voice.js:1`<br>`design/mockup/voice.js:1` |
+| मलाई बजाएर सुनाउनु है! | seen | `App/Services/Autopilot.swift:128` |
 | मलिक | seen | `Core/Sources/NepaliCore/Resources/saying.json:1` |
 | मलिन | seen | `Core/Sources/NepaliCore/Resources/saying.json:1` |
 | मले | seen | `Core/Sources/NepaliCore/Resources/saying.json:1` |
@@ -14707,7 +14709,7 @@ word) can stand here and still be the one people hear.
 | येनकेन | seen | `Core/Sources/NepaliCore/Resources/said.json:1` |
 | येल | seen | `Core/Sources/NepaliCore/Resources/saying.json:1` |
 | यै | seen | `Core/Sources/NepaliCore/Resources/saying.json:1`<br>`Core/Sources/NepaliCore/Resources/saying.json:1` |
-| यो | seen | `App/Services/Autopilot.swift:54`<br>`Core/Sources/NepaliCore/Resources/pieces.txt:41`<br>`Core/Sources/NepaliCore/Resources/pieces.txt:129`<br>`Core/Sources/NepaliCore/Resources/saying.json:1`<br>`Core/Sources/NepaliCore/Resources/saying.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/memory.json:370` |
+| यो | seen | `App/Services/Autopilot.swift:60`<br>`Core/Sources/NepaliCore/Resources/pieces.txt:41`<br>`Core/Sources/NepaliCore/Resources/pieces.txt:129`<br>`Core/Sources/NepaliCore/Resources/saying.json:1`<br>`Core/Sources/NepaliCore/Resources/saying.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/memory.json:370` |
 | यो गीत कसको हो? | neither | `Core/Tests/NepaliCoreTests/Fixtures/memory.json:858` |
 | यो त मेरो चिया हो | neither | `Core/Tests/NepaliCoreTests/PlaythroughTests.swift:73` |
 | यो बाहिर | neither | `Core/Tests/NepaliCoreTests/Fixtures/memory.json:721` |
@@ -15726,7 +15728,7 @@ word) can stand here and still be the one people hear.
 | लं | seen | `Core/Sources/NepaliCore/Resources/saying.json:1`<br>`Core/Sources/NepaliCore/Resources/saying.json:1` |
 | लः | seen | `Core/Sources/NepaliCore/Resources/saying.json:1` |
 | ़ल | seen | `Core/Sources/NepaliCore/Resources/saying.json:1` |
-| ल म सुत्न गएँ | seen | `App/Services/Autopilot.swift:54` |
+| ल म सुत्न गएँ | seen | `App/Services/Autopilot.swift:60` |
 | ल, फोन राख्छु है। | heard | `Core/Sources/NepaliCore/Resources/voices.json:1`<br>`Core/Sources/NepaliCore/Resources/voices.json:1`<br>`Core/Sources/NepaliCore/Resources/voices.json:1`<br>`design/mockup/voice-family.js:2`<br>`design/mockup/voice-family.js:2`<br>`design/mockup/voice-family.js:2` |
 | लइ | seen | `Core/Sources/NepaliCore/Resources/saying.json:1`<br>`Core/Sources/NepaliCore/Resources/saying.json:1` |
 | लई | seen | `Core/Sources/NepaliCore/Resources/saying.json:1` |
@@ -20361,7 +20363,7 @@ word) can stand here and still be the one people hear.
 | हिज | seen | `Core/Sources/NepaliCore/Resources/saying.json:1` |
 | हिजो अफिसकाहरूसँग राति अबेरसम्म नाचियो | neither | `Core/Tests/NepaliCoreTests/Fixtures/memory.json:465` |
 | हिजो के गर् | seen and heard | `Core/Sources/NepaliCore/Resources/scenes.json:296`<br>`Core/Sources/NepaliCore/Resources/voices.json:1`<br>`Core/Sources/NepaliCore/Resources/voices.json:1`<br>`Core/Tests/NepaliCoreTests/PlaythroughTests.swift:37`<br>`design/scenes/recorded.json:1`<br>`design/scenes/recorded.json:1`<br>`design/scenes/scenes.js:15` |
-| हिजो मैले के किन्ने भनेको थिएँ, सम्झना छ? | seen | `App/Services/Autopilot.swift:54` |
+| हिजो मैले के किन्ने भनेको थिएँ, सम्झना छ? | seen | `App/Services/Autopilot.swift:60` |
 | हिजोआज | seen | `Core/Sources/NepaliCore/Resources/said.json:1` |
 | हिट | seen | `Core/Sources/NepaliCore/Resources/saying.json:1` |
 | हिटलर | seen | `Core/Sources/NepaliCore/Resources/said.json:1`<br>`Core/Sources/NepaliCore/Resources/saying.json:1` |
@@ -20622,7 +20624,7 @@ word) can stand here and still be the one people hear.
 | हैसियत | seen | `Core/Sources/NepaliCore/Resources/saying.json:1` |
 | हॉ | seen | `Core/Sources/NepaliCore/Resources/saying.json:1` |
 | हॊ | seen | `Core/Sources/NepaliCore/Resources/saying.json:1`<br>`Core/Sources/NepaliCore/Resources/saying.json:1` |
-| हो, अलि महँगो पर् | seen | `App/Services/Autopilot.swift:54` |
+| हो, अलि महँगो पर् | seen | `App/Services/Autopilot.swift:60` |
 | होइ | seen | `Core/Sources/NepaliCore/Resources/saying.json:1` |
 | होउ | seen | `Core/Sources/NepaliCore/Resources/saying.json:1` |
 | होगा | seen | `Core/Sources/NepaliCore/Resources/saying.json:1` |

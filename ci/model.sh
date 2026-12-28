@@ -12,6 +12,16 @@ get() { # where to, its hash, from where
 }
 get App/Resources/Listening/nepali.onnx d0ebb2298f49af137296169a9b2e7511e0aae62a780649a941ec7e10d2071513 \
   https://huggingface.co/OpenVoiceOS/ai4bharat-indicconformer-ne-onnx/resolve/5b29dcf7cf27dfc6dbd2e5d2f72583cb9001ddb6/model.int8.onnx
+# Our own small model that says it in Nepali, 200 MB: in pieces on the branch "models" of this repository, because of the same limit.
+M=https://raw.githubusercontent.com/diwaspoudell/nepali-bhasha/035e543fdbab69fd6abdd84e2594da3387f68a80
+mkdir -p App/Resources/Saying
+whole() { # its name, its hash, how many pieces
+  W=App/Resources/Saying/$1; good() { [ -e "$1" ] && echo "$2  $1" | shasum -a 256 -c - > /dev/null 2>&1; }
+  good "$W" "$2" && return; rm -f "$W"; for I in $(seq 0 $(($3 - 1))); do curl -fsSL --retry 4 --retry-all-errors "$M/$1.$I" >> "$W"; done
+  good "$W" "$2" || { rm -f "$W"; echo "::error::$W isn't the file expected"; exit 1; }
+}
+whole listen.onnx 0ec62d6a7a1560c49efad3447e92e583207b3fbeb27011065e640e4715d44a81 2
+whole say.onnx 320e127dadca22f296e4e1c6a59b36568ad9068e02430ea3b9b95c99286fc8c5 3
 if [ ! -e Frameworks/1.28.0 ]; then
   T=$(mktemp -d); mkdir -p Frameworks
   get "$T/ort.zip" 769d1d3ea8ab6cd69f737c9dd4d4462aa4ad0ccfa106eaf506efc40d7bead5db https://api.nuget.org/v3-flatcontainer/microsoft.ml.onnxruntime/1.28.0/microsoft.ml.onnxruntime.1.28.0.nupkg

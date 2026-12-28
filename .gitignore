@@ -13,3 +13,4 @@ App/Resources/Listening/*.onnx
 !App/Resources/Listening/father-graph.onnx
 Frameworks/
 tools/mac/results.json
+App/Resources/Saying/*.onnx
