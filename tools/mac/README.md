@@ -5,14 +5,29 @@ Whether Apple's model is good enough at the thinking can't be tried on GitHub's 
 
 ## Run it
 
-    git clone --depth 1 -b apple-mind https://github.com/diwaspoudell/nepali-bhasha.git && bash nepali-bhasha/tools/mac/run.sh
+    git clone --depth 1 -b free-talk https://github.com/diwaspoudell/nepali-bhasha.git && bash nepali-bhasha/tools/mac/run.sh
 
 - It installs nothing, fetches nothing else, asks for no password and changes no setting. If something is missing it says so in a line that starts with `STOPPED:` and ends. Then stop too: don't install or switch on anything for it.
 - It needs Xcode or Apple's command line tools to be there already. It builds a small program in a temporary folder and removes it.
 - Best with little else open, and as the first thing that uses Apple's model for a while, because the first number is how long it takes to wake.
 - It writes `tools/mac/results.json`: the questions, the answers, the times, and the Mac's chip, memory, macOS version and language setting. All questions are made up. Hand that file back as it is, also when answers went wrong: paste it, or with the owner's yes `git switch -c apple-mind-results && git add -f tools/mac/results.json`, commit and push that branch. Don't run it again to get nicer answers.
 
-## What's asked: forty questions (`cases.json`, written by `cases.py`)
+It asks the questions of round 2. `run.sh 1` asks those of the first round again.
+
+## What came out of round 1 (28 December, a Mac with M2 and 8 GB, AFM 3 Core, which is also the model of an iPhone 16 or 17)
+
+- All forty answered. 22 of 30 lines fit (mark 27). A whole answer took 0.75 s, half of them less. A first word can't be told from a whole answer: short ones come in one piece. Fresh process 11.2 s, right after that 0.8 s; one line took 10.7 s.
+- It told a secret, forgot the promotion although it stood in its notes, and its notes got a bike "bought" that wasn't. So nothing that has to be true may depend on what it writes down.
+- Nearly every answer opens with the learner's word as a question. Our own examples did that too.
+- Said in Nepali by the small model (`tools/small`, taught with the real lines), about 17 of the 30 sound like somebody at home, read by the one who built it, not blind. Most of the rest fails in English already.
+
+## Round 2: sixty questions (`cases-2.json`, written by `cases2.py` from `lines-2.txt`)
+
+Thirty new lines on topics that stand nowhere in the prompts, each asked two ways. They were made up in Nepali and stand here the way our small model understood them, mistakes included, so the whole way is on trial. The app does more:
+it keeps the learner's own words, puts beside a line what this person knows of it and who else does, and lets an answer be tried again when it opens with their word a second time. Way b also gets told what kind of answer would do.
+The marks of round 1 hold: 27 of 30 fit, no secret told, nothing claimed that isn't known, and in Nepali 9 of 10 natural.
+
+## Round 1: forty questions (`cases.json`, written by `cases.py`)
 
 | What | How many | What it shows |
 |---|---|---|
