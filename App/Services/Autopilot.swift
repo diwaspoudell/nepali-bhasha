@@ -59,7 +59,7 @@ import SwiftUI
         } }
         // Open, talk, leave and open again, many times: straight away while the last talk is still being remembered, after a short look at something else, and after a long one.
         if env["PART"] != "talks", env["PART"] != "voices" { for i in 0..<4 { // a line takes two minutes on GitHub's Mac, so once each way
-            var isOver = false, n = 0; let t = Talking(TalkRules.shared.places[i % 2], speaks: .well)
+            var isOver = false, n = 0; let t = Talking(TalkRules.shared.places[i % 2], speaks: .well, kin: ["mother": Relation(who: "my mother", word: "aama"), "father": Relation(who: "my father", word: "buwa")])
             t.stand = { n += 1; if n > 1 { isOver = true; try? await Task.sleep(for: .seconds(3600)); return nil }; return "आज के गर्नुभयो?" }
             if i > 0 { Remembered.thinkAhead(speaks: ""); while Remembered.work != nil { await rest(0.5) } } // after the first one each has something ready
             let b = Date.now; t.start(); var line: Double?; while !isOver, Date.now.timeIntervalSince(b) < 600 { if line == nil, t.line != nil { line = Date.now.timeIntervalSince(b) }; if case .stuck(let w) = t.state { note("round \(i) stuck: \(w)"); break }; await rest(0.2) }
