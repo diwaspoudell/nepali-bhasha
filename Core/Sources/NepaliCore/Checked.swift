@@ -4,8 +4,8 @@ import Foundation
 /// Which ones, and what "checked" means, stands in tools/checked.py, which makes the list.
 struct Checked: Sendable {
     struct Entry: Decodable, Sendable { let ne: String, asks: [String], v: String }
-    /// From here on a line means as good as the same. Tried on 52 questions: above it none was wrong, below it most were.
-    static let near: Float = 0.9
+    /// From here on a line means as good as the same. Tried on 90 questions: above it none was wrong. At 0.9 "are you hungry?" got "have you eaten?".
+    static let near: Float = 0.93
     static let shared: Checked = { do { return try Checked(Data(contentsOf: Bundle.module.url(forResource: "checked", withExtension: "json")!)) } catch { fatalError("checked.json can't be read: \(error)") } }()
     let all: [Entry]
     private let v: [[Float]], bags: [[Set<String>]]
@@ -19,7 +19,7 @@ struct Checked: Sendable {
         let fits = { (i: Int) in !rules.faults(all[i].ne, after: [], says: "2h", english: "").contains { $0.weight > 1 } }, made = { (i: Int, a: Int) in Line(ne: all[i].ne, ro: Sounds.latin(all[i].ne), en: all[i].asks[a]) }
         for i in all.indices { if let a = bags[i].firstIndex(of: b), fits(i) { return made(i, a) } }
         guard let q else { return nil }
-        let best = all.indices.map { ($0, FamilyMemory.dot(q, v[$0])) }.filter { $0.1 >= Self.near && Self.isNo(bags[$0.0][0]) == Self.isNo(b) }.sorted { $0.1 > $1.1 }
+        let best = all.indices.map { ($0, FamilyMemory.dot(q, v[$0])) }.filter { $0.1 >= Self.near && !all[$0.0].asks[0].contains(". ") && Self.isNo(bags[$0.0][0]) == Self.isNo(b) }.sorted { $0.1 > $1.1 }
         return best.first { fits($0.0) }.map { made($0.0, 0) }
     }
     /// What a word or a line of the list means.
