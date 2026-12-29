@@ -39,9 +39,9 @@ import SwiftUI
     static func talk() -> Talking? {
         guard kind != nil else { return nil }
         let t = Talking(TalkRules.shared.places[0], speaks: kind == "fluent" ? .well : .new, mind: Written()); var lines = ["म आइपुगेँ", "आज के गर्नुभयो त?", "म आज थाक्यो", "How do I say expensive?", "How do I say \"my bees are angry\"?"]
-        let end = { times["finished"] = 1; try? Data().write(to: folder.appending(path: "finished")) }
+        let end: () -> Void = { times["finished"] = 1; try? Data().write(to: folder.appending(path: "finished")) }
         t.stand = {
-            await rest(0.6); await photo("talk-listening"); guard !lines.isEmpty else { await rest(0.5); end(); try? await Task.sleep(for: .seconds(600)); return nil }
+            await rest(0.6); await photo(lines.count > 3 ? "talk-listening" : ["talk-end", "talk-expensive", "talk-slip", "talk-day"][lines.count]); guard !lines.isEmpty else { await rest(0.5); end(); try? await Task.sleep(for: .seconds(600)); return nil }
             if lines.count == 1 { Task { await rest(1.5); await photo("talk-no-line"); end() } } // there's no checked line for that, and the app says so and waits
             return lines.removeFirst()
         }
