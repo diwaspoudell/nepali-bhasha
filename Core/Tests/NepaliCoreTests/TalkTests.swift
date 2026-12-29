@@ -129,6 +129,12 @@ struct TalkTests {
     @Test func whatALineAsksOfThem() {
         #expect(["झ्याल बन्द गरिदिनुस् न।", "ढोका लगाउनुहोस्", "चिया बनाइदिऊँ?", "पानी खानुहुन्छ?", "के गरूँ?", "के खानुहुन्छ?", "अलि बिस्तारै भन्नुस् न", "म आउँछु।", "खाना पाक्यो?"].map { l in rules.file.acts.firstIndex { $0[1] == rules.act(l) } } == [0, 0, 1, 2, nil, nil, nil, nil, 3])
     }
+    /// The button "How do I say…": the word itself, and never "ask your father". To an elder nobody says तिमी.
+    @MainActor @Test func howDoISay() async throws {
+        #expect(["How do I say \"expensive\"?", "How do you say \"I'm tired\"?", "how do I say help me in Nepali", "What's the Nepali word for window?", "म आएँ"].map(rules.howTo) == ["expensive", "I'm tired", "help me", "window", nil])
+        let m = Told([said("Eat.", "खाना खाऊ।", means: "I'm hungry")]), t = talk(m); #expect(try await t.answer("How do I say \"expensive\"?").line == Line(ne: "महँगो", ro: Sounds.latin("महँगो"), en: "expensive")); #expect(await m.asked.isEmpty)
+        #expect(t.home.memory.all.isEmpty); #expect(t.turns.count == 2); #expect(try await t.answer("भोक लाग्यो").line.ne == "खाना खाऊ।")
+    }
     /// Of their husband or wife they speak with respect.
     @Test func eldersAreSpokenOfWithRespect() {
         #expect(["बुवा क्रिकेट हेर्यो।", "बुवा क्रिकेट हेर्नुभयो।", "बुवाको चस्मा हरायो।", "आमाले बनाएको अचार बिग्रियो।", "आमा, यो बिग्रियो।"].map { rules.faults($0, after: []).contains { $0.what.hasPrefix("no respect") } } == [true, false, false, false, false])
