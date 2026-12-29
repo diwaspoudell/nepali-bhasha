@@ -14,13 +14,13 @@ Nor is what a free talk is made from (`talk.json`, `words.txt`): it stands in `d
 | --- | ---: |
 | course list (`course.json`) | 5392 |
 | earlier lessons (`content.json`, `things.json`, `answers.json`) | 3432 |
-| neither | 43896 |
+| neither | 43899 |
 
 Course and earlier include a line with the learner's own word for a
 relative in the place the list gives for it. Spaces, commas and the full stop
 don't make a line different; everything else does.
 
-## Neither list: 36620 lines
+## Neither list: 36622 lines
 
 Every line that stands in neither list, once, with everywhere it stands.
 "Seen or heard" is by where it stands: a screen, the app or the course code
@@ -1187,6 +1187,7 @@ word) can stand here and still be the one people hear.
 | अलि महँगो भयो राजु बुवा। | neither | `Core/Tests/NepaliCoreTests/Fixtures/scenes.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/scenes.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/scenes.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/scenes.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/scenes.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/scenes.json:1` |
 | अलिअलि बोल्छु | neither | `Core/Tests/NepaliCoreTests/PlaythroughTests.swift:73` |
 | अलिक | seen | `Core/Sources/NepaliCore/Resources/saying.json:1` |
+| अलिक आराम गर। | seen | `App/Services/Autopilot.swift:29` |
 | अलिकति थप है? | seen and heard | `Core/Sources/NepaliCore/Resources/scenes.json:326`<br>`Core/Sources/NepaliCore/Resources/voices.json:1`<br>`design/scenes/recorded.json:1`<br>`design/scenes/scenes.js:16` |
 | अलिकति दिनुस् न | neither | `Core/Tests/NepaliCoreTests/PlaythroughTests.swift:73` |
 | अलिकति मात्रै दिनुस् न। | heard | `Core/Sources/NepaliCore/Resources/voices.json:1`<br>`Core/Sources/NepaliCore/Resources/voices.json:1`<br>`design/mockup/voice.js:1`<br>`design/mockup/voice.js:1` |
@@ -1536,6 +1537,7 @@ word) can stand here and still be the one people hear.
 | आइपि | seen | `Core/Sources/NepaliCore/Resources/saying.json:1` |
 | आइपिएल | seen | `Core/Sources/NepaliCore/Resources/saying.json:1` |
 | आइपु | seen | `Core/Sources/NepaliCore/Resources/saying.json:1` |
+| आइपुगेँ | seen | `App/Services/Autopilot.swift:32` |
 | आइफोन | seen | `Core/Sources/NepaliCore/Resources/saying.json:1` |
 | आइयो | seen | `Core/Sources/NepaliCore/Resources/saying.json:1` |
 | आइरन | seen | `Core/Sources/NepaliCore/Resources/saying.json:1` |
@@ -3496,7 +3498,6 @@ word) can stand here and still be the one people hear.
 | एकछत्र | seen | `Core/Sources/NepaliCore/Resources/said.json:1` |
 | एकछाक | seen | `Core/Sources/NepaliCore/Resources/said.json:1` |
 | एकछिन | seen | `Core/Sources/NepaliCore/Resources/checked.json:355`<br>`Core/Sources/NepaliCore/Resources/said.json:1`<br>`Core/Tests/NepaliCoreTests/Fixtures/memory.json:808` |
-| एकछिन बस न। | seen | `App/Services/Autopilot.swift:29` |
 | एकज | seen | `Core/Sources/NepaliCore/Resources/saying.json:1` |
 | एकजन | seen | `Core/Sources/NepaliCore/Resources/saying.json:1` |
 | एकजना | seen | `Core/Sources/NepaliCore/Resources/said.json:1`<br>`Core/Sources/NepaliCore/Resources/saying.json:1` |
@@ -7083,7 +7084,7 @@ word) can stand here and still be the one people hear.
 | गर्नुपर्छ | seen | `Core/Sources/NepaliCore/Resources/saying.json:1` |
 | गर्नुपर्ने | seen | `Core/Sources/NepaliCore/Resources/saying.json:1` |
 | गर्नुभएको | seen | `Core/Sources/NepaliCore/Resources/saying.json:1` |
-| गर्नुभयो | seen | `Core/Sources/NepaliCore/Resources/saying.json:1` |
+| गर्नुभयो | seen | `App/Services/Autopilot.swift:32`<br>`Core/Sources/NepaliCore/Resources/saying.json:1` |
 | गर्नुहुन | seen | `Core/Sources/NepaliCore/Resources/said.json:1` |
 | गर्नुहुन्छ | seen | `Core/Sources/NepaliCore/Resources/saying.json:1` |
 | गर्नुहोस् | seen | `Core/Sources/NepaliCore/Resources/saying.json:1` |
@@ -12676,6 +12677,7 @@ word) can stand here and still be the one people hear.
 | थाकेको देखिन्छौ। एकछिन बस न। | seen | `App/Services/Autopilot.swift:29` |
 | थाकेन | seen | `Core/Sources/NepaliCore/Resources/saying.json:1` |
 | थाको | seen | `Core/Sources/NepaliCore/Resources/saying.json:1` |
+| थाक्यो | seen | `App/Services/Autopilot.swift:32` |
 | थाङदेन | seen | `Core/Sources/NepaliCore/Resources/said.json:1` |
 | थाङ्क | seen | `Core/Sources/NepaliCore/Resources/said.json:1` |
 | थातथलो | seen | `Core/Sources/NepaliCore/Resources/said.json:1` |

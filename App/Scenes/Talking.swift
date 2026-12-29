@@ -88,7 +88,7 @@ import SwiftUI
                 let rest = r.line.ne.dropFirst(first.ne.count).trimmingCharacters(in: .whitespaces); if !rest.isEmpty { try await say(Line(ne: rest, ro: "", en: ""), shows: false) }
             } else { try await say(r.line) }
             talk.waited(sound: sounded ?? 0, pause: ears.pause.map { Int($0 * 1000) }); try await talk.tidy()
-        } catch let e as FreeTalk.Trouble { saying?.cancel(); state = .waiting(e == .unchecked ? "I have no checked line for that yet, and I won't make one up. Ask it in other words, or just go on talking." : "I lost the thread there. Say it again, or in other words.") }
+        } catch let e as FreeTalk.Trouble { saying?.cancel(); if e == .unchecked { line = nil }; state = .waiting(e == .unchecked ? "I have no checked line for that yet, and I won't make one up. Ask it in other words, or just go on talking." : "I lost the thread there. Say it again, or in other words.") }
     }
     /// The learner's own words, spoken or typed. Nil when it goes round again.
     private func listen() async throws -> String? {
@@ -159,7 +159,8 @@ struct TalkingView: View {
 
     @ViewBuilder private func low(_ short: Bool) -> some View {
         VStack(alignment: .leading, spacing: short ? 10 : 14) {
-            if let l = talking.line {
+            if talking.line == nil, !talking.heard.isEmpty { Text(talking.heard.mixed(nepali: 18)).font(.callout).opacity(0.85).lineLimit(2).accessibilityLabel("I heard: \(talking.heard)") }
+            else if let l = talking.line {
                 if !talking.heard.isEmpty { Text(talking.heard.mixed(nepali: 18)).font(.callout).opacity(0.85).lineLimit(2).accessibilityLabel("I heard: \(talking.heard)") }
                 if let b = talking.better { Text("Usually said: \(b.ne)".mixed(nepali: 18)).font(.callout).fixedSize(horizontal: false, vertical: true).accessibilityLabel("Usually said: \(b.ro)") }
                 VStack(alignment: .leading, spacing: 2) {
@@ -172,7 +173,7 @@ struct TalkingView: View {
                 Text(talking.place.where_).opacity(0.9).fixedSize(horizontal: false, vertical: true)
             }
             status
-            if talking.line != nil { if isTyping { typing } else { helps } }
+            if talking.line != nil || !talking.heard.isEmpty { if isTyping { typing } else { helps } }
         }.frame(maxWidth: .infinity, alignment: .leading).padding(.horizontal, 22).padding(.bottom, 12)
     }
     @ViewBuilder private var status: some View {
