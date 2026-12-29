@@ -259,6 +259,11 @@ public final class TalkRules: @unchecked Sendable { // nothing here changes once
     func isSame(_ a: String, _ b: String) -> Bool { let x = meaning(a); return !x.isEmpty && Double(x.intersection(meaning(b)).count) >= 0.6 * Double(x.count) }
     // MARK: - What's wrong with a reply
 
+    /// तिमी, तिम्रो, तेरो, or तँ itself. In the plain spelling तँ is just त, and that begins तपाईं and तिर्खा too.
+    private static let you = ["तिमी", "तिम्र", "तेरो"].map(plain)
+    private static func isYou(_ word: String, _ p: String) -> Bool { word.hasPrefix(scalars: "तँ") || you.contains { p.hasPrefix(scalars: $0) } }
+    /// Said to an elder it would be too familiar: तिमी, or a verb that goes with it.
+    func isTooFamiliar(_ s: String) -> Bool { Self.nepali(s).contains { let p = Self.plain($0), t = tags(p); return Self.isYou($0, p) || !t.isEmpty && t.isSubset(of: [.timi, .order]) } }
     /// Nothing found isn't the same as good Nepali.
     public func faults(_ reply: String, after talk: [TalkTurn], says: String = "2m", english: String = "") -> [Fault] {
         let ws = Self.nepali(reply), ps = ws.map(Self.plain), mine = talk.filter { !$0.isLearner }.map(\.text); var out: [Fault] = []
@@ -279,7 +284,7 @@ public final class TalkRules: @unchecked Sendable { // nothing here changes once
                 if t.isSubset(of: [.low, .order]) { add(3, "too low: " + w) }
             }
         } else {
-            if ps.contains(where: { p in ["तिमी", "तिम्र", "तँ", "तेरो"].contains { p.hasPrefix(scalars: Self.plain($0)) } }) { add(4, "says तिमी") }
+            if zip(ws, ps).contains(where: { Self.isYou($0, $1) }) { add(4, "says तिमी") }
             for (w, p) in zip(ws, ps) { let t = tags(p); if !t.isEmpty, t.isSubset(of: [.timi, .order]) { add(3, "too familiar: " + w) } }
         }
         for s in reply.split(whereSeparator: { "।?!".contains($0) }) {

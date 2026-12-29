@@ -13,7 +13,7 @@ Nor is what a free talk is made from (`talk.json`, `words.txt`): it stands in `d
 | Where it comes from | Pieces |
 | --- | ---: |
 | course list (`course.json`) | 5393 |
-| earlier lessons (`content.json`, `things.json`, `answers.json`) | 3432 |
+| earlier lessons (`content.json`, `things.json`, `answers.json`) | 3433 |
 | neither | 43910 |
 
 Course and earlier include a line with the learner's own word for a

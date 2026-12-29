@@ -33,7 +33,7 @@ def lines():
 
 
 if __name__ == "__main__":
-    L = lines(); W = [{"ne": w, "asks": asks(re.sub(r"\s*\(.*?\)", "", e))} for w, e in json.loads((R / "design/talk/words-checked.json").read_text(encoding="utf-8")).items()]
+    L = lines(); W = [{"ne": w, "asks": asks(re.sub(r"\s*\(.*?\)", "", e)), "word": True} for w, e in json.loads((R / "design/talk/words-checked.json").read_text(encoding="utf-8")).items()]
     P = R / "design/talk/read-by-owner.json"; L += [{"ne": x["ne"], "asks": x["asks"]} for x in (json.loads(P.read_text(encoding="utf-8")) if P.exists() else []) if x.get("ok")]    # read by the owner, who grew up with Nepali
     have = {key(x["ne"]) for x in L}; L += [w for w in W if key(w["ne"]) not in have]; m = memory.Meaning()
     for x in L: x["v"] = small(m.keep("", x["asks"][0]))
