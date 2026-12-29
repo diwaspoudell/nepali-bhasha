@@ -121,7 +121,7 @@ public struct Record: Codable, Sendable, Equatable {
         let these = k.indices.filter { k[$0].kept?.talk == began }; for i in these.suffix(here).reversed() { k.remove(at: i) } // what the model still has in front of it isn't looked for
         if !asked { k = k.filter { $0.kept != nil } } // their own life comes up when they're asked about it, not when the learner tells some news
         k = k.filter { back ? $0.kept != nil : $0.kept?.by != who }.filter { e in guard let x = e.kept, x.by == "them" else { return !mine }; let l = x.ne.isEmpty ? x.en : x.ne; return !look.isQuestion(l) && !rules.isLost(l) && e.words.count > 1 } // what they only asked, or हजुर, tells nothing about them
-        var got = look.find(line, await mind.sense(look.asking(line)), in: k, floor: back ? look.file.floor - 1.5 : nil, words: mine ? 1.5 : 1).map { $0.at }
+        var got = look.find(line, await mind.sense(look.asking(line)), in: k, floor: back ? look.file.floor - 1.5 : nil, words: mine ? 1.5 : 1, life: look.isAboutOldDays(line) ? nil : look.file.lifeFloor).map { $0.at }
         if got.isEmpty, mine { got = Array(k.indices.suffix(2).reversed()) } // nothing stands out: the newest two things they told
         let told = got.map { i in k[i].kept.map { Household.told($0, who, now(), rules, calendar) } ?? k[i].en }
         return told.isEmpty && asked && (back || look.couldBeTold(line, who)) && !own && !look.isAboutAView(line) && [nil, rules.file.acts.last?[1]].contains(rules.act(line)) ? [look.file.nothing] : told

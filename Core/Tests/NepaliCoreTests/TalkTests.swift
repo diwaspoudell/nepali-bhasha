@@ -182,6 +182,8 @@ struct TalkTests {
         // two hours at the bank bring up no story of his way to school, a question about it does
         let bank = Told([said("That's long.", "धेरै भयो।"), said("Two hours.", "दुई घण्टा।")], isSensing: true), q = FreeTalk(buwa, mind: bank, calendar: c, now: { d1 }); _ = try await q.answer("आज बैंकमा दुई घण्टा लाइन बसेँ"); #expect(await !bank.asked.last!.contains("walked two hours"))
         _ = try await q.answer("स्कुल जान दुई घण्टा हिँड्नुहुन्थ्यो?"); #expect(await bank.asked.last!.contains("walked two hours"))
+        // the neighbour comes by for tea, which is no answer to a walk in the tea garden
+        let tea = Told([said("No, I'm busy.", "हैन, काममा छु।")], isSensing: true); _ = try await FreeTalk(aama, mind: tea, calendar: c, now: { d1 }).answer("चिया बगान घुम्न मन लाग्छ तपाईंलाई?"); #expect(await !tea.asked.last!.contains("Mina"))
         #expect([("आमा आज के गर्नुभयो", "aama"), ("बुवाले आज के गर्नुभयो?", "aama"), ("कमला सानिमाले के भन्नुभयो?", "buwa"), ("अहिले के गर्दै हुनुहुन्छ?", "buwa")].map { Recall.shared.isAboutThem($0.0, $0.1) } == [true, false, false, true])
         let his = Told([said("From Aama.", "आमाले।"), said("No.", "छैन।")]), b = FreeTalk(buwa, home: home, mind: his, calendar: c, now: { d2 }); _ = try await b.answer("गितार बजाऊँ?"); #expect(await his.asked.last!.contains("Aama told you (yesterday) what they had said: \"मैले गितार किनेँ\"")); _ = try await b.answer("हाकिम रिसाए"); #expect(await !his.asked.last!.contains("डर"))
         var h = home; h.forget("aama"); #expect(h.isEmpty); #expect(FreeTalk(buwa, home: h, mind: m).home == h)
