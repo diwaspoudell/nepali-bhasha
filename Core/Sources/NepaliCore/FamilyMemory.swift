@@ -61,7 +61,7 @@ public final class Recall: @unchecked Sendable { // nothing here changes once it
     public func keeping(_ k: FamilyMemory.Kept) -> String { file.keep + (k.ne.isEmpty ? k.en : k.en.isEmpty ? k.ne : "\(k.ne) (\(k.en))") }
 
     struct Entry {
-        var kept: FamilyMemory.Kept?; let en: String; let v: [Float]?; let hub: Float; let words: [String]
+        var kept: FamilyMemory.Kept?, isDay = false; let en: String; let v: [Float]?; let hub: Float; let words: [String]
         init(kept: FamilyMemory.Kept?, en: String, v: [Float]?, hub: Float, words: [String]) { self.kept = kept; self.en = en; self.v = v; self.hub = hub; self.words = words }
     }
     /// How near a memory is to any line at all. A part of that is taken off, or a few of them would come up for everything.
@@ -88,7 +88,7 @@ public final class Recall: @unchecked Sendable { // nothing here changes once it
             let h = k.map { $0.words.contains { Self.alike(w, $0) } }, n = h.filter { $0 }.count; guard n > 0 else { continue }
             let rare = log(Double(k.count + 1) / Double(n)) / log(Double(k.count + 1)); for i in k.indices where h[i] { score[i] += weight * file.words * rare }
         }
-        if let life, q != nil { for i in k.indices where k[i].kept == nil && score[i] < life { score[i] = -9 } } // something of their own life has to fit well: a neighbour who comes for tea is no answer to "shall we go to the tea garden?"
+        if let life, q != nil { for i in k.indices where k[i].kept == nil && !k[i].isDay && score[i] < life { score[i] = -9 } } // something of their own life has to fit well: a neighbour who comes for tea is no answer to "shall we go to the tea garden?"
         let best = score.indices.sorted { score[$0] == score[$1] ? $0 < $1 : score[$0] > score[$1] }, top = score[best[0]], least = q == nil ? min(floor ?? 1.5, 1.5) : floor ?? file.floor
         return best.prefix(most).filter { score[$0] >= least && score[$0] >= 0.6 * top }.map { ($0, score[$0]) }
     }

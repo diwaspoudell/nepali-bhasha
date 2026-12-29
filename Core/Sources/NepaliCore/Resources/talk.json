@@ -249,7 +249,7 @@
   ],
   [
    "^(?!.*(?<![\\u0900-\\u097f])(?:के|कति|कतिवटा|कहिले|कहाँ|कता|को|कसको|कसले|कसलाई|कसरी|किन|कस्तो|कत्रो|कुन)(?![\\u0900-\\u097f])).* .*\\?$",
-   "They ask whether that's so. Begin with yes or no."
+   "They ask whether that's so. Begin with yes or no and their own verb: \"Yes, I went\", never \"Yes, I did\"."
   ]
  ],
  "howto": "^\\W*(?:how (?:do|would|can|should) (?:i|you|we) say|what(?:'s| is) the nepali (?:word )?for)\\W+(.+?)\\W*(?: in nepali\\W*)?$",

@@ -52,7 +52,7 @@ class Memory:
         for w in set(words(line)):
             h = [any(alike(w, t) for t in x["words"]) for x in k]; n = sum(h)
             if n: rare = math.log((len(k) + 1) / n) / math.log(len(k) + 1); score = [a + (1.5 if mine else 1) * WORDS * rare * b for a, b in zip(score, h)]
-        if life is not True: score = [a if x["by"] or a >= life else -9 for a, x in zip(score, k)]    # something of their own life has to fit well: a neighbour who comes for tea is no answer to "shall we go to the tea garden?"
+        if life is not True: score = [a if x["by"] or a >= life or DAY.search(x["en"]) else -9 for a, x in zip(score, k)]    # something of their own life has to fit well: a neighbour who comes for tea is no answer to "shall we go to the tea garden?"
         best = sorted(zip(score, range(len(k))), key=lambda x: -x[0]); top = best[0][0]
         got = [{**k[i], "score": round(a, 1)} for a, i in best[:most] if a >= (FLOOR if floor is None else floor) and a >= .6 * top]
         return got or ([{**x, "score": 0} for x in k[::-1][:most]] if mine else [])
@@ -91,7 +91,8 @@ def told(x, who, now=""):
 MINE = re.compile(r"(?<![\u0900-\u097f])(?:मैले|मेरो|मेरी|मलाई|म)(?![\u0900-\u097f])|\b(?:I|my)\b")
 
 
-LIFE = 6.5; OLD = re.compile(r"पहिले|सानो (?:हुँदा|छँदा)|बेला|हुन्थ्यो|थियो|when you were|used to")    # asked about the old days, their life is what it's about
+DAY = re.compile(r"\b(?:today|yesterday|on (?:mon|tues|wednes|thurs|fri|satur|sun)day)\b", re.I)    # what happened these days isn't held to that
+LIFE = 6.5; OLD = re.compile(r"पहिले|सानो(?:मा| हुँदा| छँदा)|बेला|हुन्थ्यो|थियो|when you were|used to")    # asked about the old days, their life is what it's about
 GUARD = one.GUARD    # their own life comes up when they're asked about it, not when the learner tells some news
 
 
