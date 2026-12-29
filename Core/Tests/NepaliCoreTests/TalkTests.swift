@@ -140,6 +140,11 @@ struct TalkTests {
         let c = Checked.shared; #expect(c.all.count > 300)
         #expect(["are you well?", "I'm tired", "window", "honey bee keeper", ""].map { c.line(for: $0, nil, rules)?.ne } == ["सन्चै हुनुहुन्छ?", "थकाइ लाग्यो।", "झ्याल", nil, nil]); #expect(c.meaning(of: "महँगो")?.en == "expensive")
         #expect(["what does महँगो mean?", "महँगो भनेको के हो?", "window लाई नेपालीमा के भन्छन्?"].map { rules.asksMeaning($0) ?? rules.howTo($0) } == ["महँगो", "महँगो", "window"]); #expect(rules.asksMeaning("आमाले भनेको कुरा के हो?") == nil)
+        // The twelve lines the owner passed on 29 December, each for every way it's asked, and never for the near miss.
+        for (ne, ways) in [("धन्यवाद।", ["thank you", "thanks"]), ("भोक लाग्यो।", ["I'm hungry"]), ("तिर्खा लाग्यो।", ["I'm thirsty"]), ("निद्रा लाग्यो।", ["I'm sleepy"]), ("अलि बिस्तारै भन्नुस् न।", ["please speak slowly", "slowly, please"]), ("फेरि भन्नुस् न।", ["say that again", "can you repeat that?"]), ("कति हो?", ["how much is it?", "how much is this?"]), ("एकछिन है।", ["wait a moment", "one moment"]), ("ढिलो भयो, सरी है।", ["sorry I'm late"]), ("भोलि भेटौँला।", ["see you tomorrow"]), ("आफ्नो ख्याल राख्नुस् है।", ["take care"]), ("तपाईंको याद आयो।", ["I missed you"])] {
+            for w in ways { #expect(c.line(for: w, nil, rules)?.ne == ne, "\(w)"); #expect(rules.howTo("How do I say \(w)").flatMap { c.line(for: $0, nil, rules)?.ne } == ne, "how do I say \(w)") }
+        }
+        #expect(["are you hungry?", "I'm not hungry", "don't say that again"].allSatisfy { c.line(for: $0, nil, rules) == nil })
         let m = Told([]), t = talk(m); await #expect(throws: FreeTalk.Trouble.unchecked) { try await t.answer("How do I say \"my bees are angry\"?") }; #expect(t.turns.isEmpty); #expect(await m.asked.isEmpty)
         let r = try await t.answer("What does महँगो mean?"); #expect(r.isLesson && r.line.en == "expensive")
         let s = talk(Told([said("Rest a little.", "अलिक आराम गर।", means: "I'm tired"), said("Good.", "राम्रो।", means: "I bought potatoes")])), a = try await s.answer("म आज थाक्यो"); #expect(a.better?.ne == "थकाइ लाग्यो।"); #expect(!a.isLesson); #expect(try await s.answer("मैले आलु किन्यो").better == nil)
