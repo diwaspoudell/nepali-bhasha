@@ -24,7 +24,7 @@ public struct Fault: Codable, Sendable, Equatable { public var weight: Int, what
 
 public final class TalkRules: @unchecked Sendable { // nothing here changes once it's read
     public struct Person: Decodable, Sendable { public var says, who, how, others: String; public var always, wants: [String] }
-    struct File: Decodable { var version: String, people: [String: Person], places: [Place], says, names, calls: [String: String], bonds: [String: [String]], rules, one, enter, day, remember, pass, lost, howto, howtoNe, means, past, hush, back, odd, yes, feel, should: String, spoken: [String], plain: [String], areas: [String], aims: [String: String], levels: [String: String], dull: [String], glossary, acts: [[String]], hindi, book, stems, helps, tails, ends: [String], third, later: String, small, happens, besides: [String], sounds: Sounding }
+    struct File: Decodable { var version: String, people: [String: Person], places: [Place], says, names, calls: [String: String], bonds: [String: [String]], rules, one, enter, day, remember, pass, lost, howto, howtoNe, means: String, misses, missHints: [String: String], noPeople: [String], past, hush, back, odd, yes, feel, should: String, spoken: [String], plain: [String], areas: [String], aims: [String: String], levels: [String: String], dull: [String], glossary, acts: [[String]], hindi, book, stems, helps, tails, ends: [String], third, later: String, small, happens, besides: [String], sounds: Sounding }
     /// What the reading aloud goes by: tools/talk/sounds.py says what each list is for.
     struct Sounding: Decodable { var keep, not, both, after, maybe, give, endings: [String] }
     /// Whom a verb form speaks of.
@@ -35,7 +35,7 @@ public final class TalkRules: @unchecked Sendable { // nothing here changes once
         do { return try TalkRules(Data(contentsOf: Bundle.module(named: "talk")), words: text("words"), english: text("english")) } catch { fatalError("talk.json can't be read: \(error)") }
     }()
     let file: File, forms: [String: Tags], words: Set<String>, english: Set<String>
-    private let spokenOut: [NSRegularExpression], should: NSRegularExpression, happens: Set<String>, stems: Set<String>, hindi: Set<String>, small: Set<String>, dull: Set<String>, common: Set<String>, acts: [(NSRegularExpression, String)], odd: NSRegularExpression, howto: NSRegularExpression, howtoNe: NSRegularExpression, means: NSRegularExpression, lost: NSRegularExpression, past: NSRegularExpression, hushed: NSRegularExpression, third: NSRegularExpression, later: NSRegularExpression
+    private let spokenOut: [NSRegularExpression], should: NSRegularExpression, happens: Set<String>, stems: Set<String>, hindi: Set<String>, small: Set<String>, dull: Set<String>, common: Set<String>, acts: [(NSRegularExpression, String)], odd: NSRegularExpression, howto: NSRegularExpression, howtoNe: NSRegularExpression, means: NSRegularExpression, misses: [String: NSRegularExpression], lost: NSRegularExpression, past: NSRegularExpression, hushed: NSRegularExpression, third: NSRegularExpression, later: NSRegularExpression
     public var version: String { file.version }
     public var people: [String: Person] { file.people }
     public var places: [Place] { file.places }
@@ -51,7 +51,7 @@ public final class TalkRules: @unchecked Sendable { // nothing here changes once
         forms = f; words = all
         should = try NSRegularExpression(pattern: file.should); spokenOut = try file.spoken.map { try NSRegularExpression(pattern: $0, options: [.caseInsensitive]) }
         stems = Set(file.stems); hindi = Set(file.hindi); small = Set(file.small); dull = Set(file.dull); happens = Set(file.happens); common = Set(file.plain); odd = try NSRegularExpression(pattern: file.odd, options: [.caseInsensitive])
-        acts = try file.acts.map { (try NSRegularExpression(pattern: $0[0]), $0[1]) }; howto = try NSRegularExpression(pattern: file.howto, options: [.caseInsensitive]); howtoNe = try NSRegularExpression(pattern: file.howtoNe); means = try NSRegularExpression(pattern: file.means, options: [.caseInsensitive]); lost = try NSRegularExpression(pattern: file.lost, options: [.caseInsensitive]); past = try NSRegularExpression(pattern: file.past, options: [.caseInsensitive]); hushed = try NSRegularExpression(pattern: file.hush, options: [.caseInsensitive]); third = try NSRegularExpression(pattern: file.third); later = try NSRegularExpression(pattern: file.later)
+        acts = try file.acts.map { (try NSRegularExpression(pattern: $0[0]), $0[1]) }; howto = try NSRegularExpression(pattern: file.howto, options: [.caseInsensitive]); howtoNe = try NSRegularExpression(pattern: file.howtoNe); means = try NSRegularExpression(pattern: file.means, options: [.caseInsensitive]); misses = try file.misses.reduce(into: [:]) { $0[$1.key] = try NSRegularExpression(pattern: $1.value, options: ["person", "story"].contains($1.key) ? [] : [.caseInsensitive]) }; lost = try NSRegularExpression(pattern: file.lost, options: [.caseInsensitive]); past = try NSRegularExpression(pattern: file.past, options: [.caseInsensitive]); hushed = try NSRegularExpression(pattern: file.hush, options: [.caseInsensitive]); third = try NSRegularExpression(pattern: file.third); later = try NSRegularExpression(pattern: file.later)
     }
 
     // MARK: - Words
@@ -209,6 +209,21 @@ public final class TalkRules: @unchecked Sendable { // nothing here changes once
         let isWhole = l.count > 2 || text.hasSuffix("\n"), all = Self.sentences(spoken(l[1])); return (isWhole ? all : Array(all.dropLast()), isWhole, l[0])
     }
     /// "You forgot your umbrella?" after "I forgot my umbrella": they know what they said. "A bike?" is fine. The first sentence counts, when most of its words are theirs and it adds one at most.
+    private func has(_ k: String, _ s: String) -> Bool { misses[k]!.firstMatch(in: s, range: NSRange(s.startIndex..., in: s)) != nil }
+    /// What's missing in an answer, or nothing: a yes or no, a name, or it gives the order back. The same as miss() in tools/talk/answers.py, where it stands how often it's right.
+    func miss(_ means: String, _ english: String) -> String? {
+        let all = english.trimmingCharacters(in: .whitespacesAndNewlines), said = Self.sentences(all), first = said.first ?? "", asks = means.contains("?")
+        if has("order", means), has("back", all), !all.prefix(while: { $0 != "." }).hasSuffix("?") { return "an order back" }
+        if has("asks", means), !has("says", first) { return "yes or no" }
+        if asks, said.count == 1, all.hasSuffix("?"), !has("wants", means) { return "a question back" }
+        if has("who", means) {
+            let people = misses["person"]!.matches(in: all, range: NSRange(all.startIndex..., in: all)).compactMap { Range($0.range, in: all).map { String(all[$0]) } }
+            if people.allSatisfy(file.noPeople.contains) { return "who" }
+        }
+        return !asks && !has("told", means) && has("story", all) ? "another story" : nil
+    }
+    /// Whether that can only be told when all of the answer is there: it asks for a person, or the answer begins with a question.
+    func needsAll(_ means: String, _ first: String) -> Bool { has("who", means) || means.contains("?") && first.hasSuffix("?") }
     func isEcho(_ english: String, of means: String) -> Bool { let a = meaning(Self.sentences(english).first ?? ""), b = meaning(means); return a.count > 1 && Double(a.intersection(b).count) >= 0.6 * Double(a.count) && a.subtracting(b).count < 2 }
     /// What only a written English answer has goes: sighs, pet names, stars, a remark in brackets.
     func spoken(_ en: String) -> String {

@@ -7,7 +7,7 @@ I = re.I
 ASKS = re.compile(r"^(?:(?:and|so|but|aama|buwa|ma|dad),? )*(?:did|do|does|are|is|was|were|can|could|shall|should|will|would|have|has|had|want)\b.*\?", I)
 SAYS = re.compile(r"\b(?:yes|no|not|nothing|never|of course|sure|maybe|perhaps|probably|okay|alright|let's|already|\w+n't)\b|^(?:i|you|he|she|it|they|we|aama|buwa|\w+) (?:do|did|does|will|can|am|is|are|was|were|has|have|remember|forgot|heard|know|knows|like|want|think|went|ate|said|came|called)\b", I)
 WHO, PERSON = re.compile(r"^who\b", I), re.compile(r"\b(?:I|me|you|we|us|nobody|somebody|someone|(?:my|your|our|the|a) (?:\w+ )?(?:brother|sister|friend|neighbour|neighbor|uncle|aunt|child|man|woman|father|mother|boy|girl|son|daughter)|don't know|do not know|[A-Z][a-z]+)\b(?! ?$)")
-ORDER = re.compile(r"^(?:please|can you|could you|will you|i want the)\b", I); BACK = re.compile(r"^(?:please )?(?:close|open|speak|say|put|give|tell|wait|bring|turn|wake)\b", I)
+ORDER = re.compile(r"^(?:please|can you|could you|will you|i want the)\b", I); WANTS = re.compile(r"^(?:shall|should|do you want|want)\b", I); TOLD = re.compile(r"^(?:what|when|where|who|how|why|did|do|are|is|tell)\b", I); BACK = re.compile(r"^(?:please )?(?:close|open|speak|say|put|give|tell|wait|bring|turn|wake)\b", I)
 PLACES = {"Gorkha", "Pokhara", "Kathmandu", "Nepal", "That", "This", "The", "It", "In", "There"}
 STORY = re.compile(r"^(?:In Gorkha|When I was|My (?:feet|foot|leg|radio|sister|friend|brother)|Hari and I|I (?:walked|played|used to|taught|married|grew))\b")
 
@@ -19,10 +19,13 @@ def miss(means, english):
     first = re.split(r"(?<=[.?!])\s", english.strip())[0]
     if ORDER.search(means) and BACK.search(english) and not english.split(".")[0].endswith("?"): return "an order back"
     if ASKS.search(means) and not SAYS.search(first): return "yes or no"
-    if "?" in means and re.fullmatch(r"[^.?!]+\?", english.strip()) and not re.match(r"(?:shall|should|do you want|want)\b", means, I): return "a question back"
+    if "?" in means and re.fullmatch(r"[^.?!]+\?", english.strip()) and not WANTS.search(means): return "a question back"
     if WHO.search(means) and not [p for p in PERSON.findall(english) if p not in PLACES]: return "who"
-    if "?" not in means and not re.match(r"(?:what|when|where|who|how|why|did|do|are|is|tell)\b", means, I) and STORY.search(english): return "another story"
+    if "?" not in means and not TOLD.search(means) and STORY.search(english): return "another story"
     return ""
+
+# For the app: the same rules, and what each finds in a few pairs.
+RULES = {k: v.pattern for k, v in (("asks", ASKS), ("says", SAYS), ("who", WHO), ("person", PERSON), ("order", ORDER), ("back", BACK), ("wants", WANTS), ("told", TOLD), ("story", STORY))}
 
 
 if __name__ == "__main__":

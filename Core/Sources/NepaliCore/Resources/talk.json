@@ -251,6 +251,36 @@
    "They ask whether that's so. Begin with yes or no and their own verb: \"Yes, I went\", never \"Yes, I did\"."
   ]
  ],
+ "misses": {
+  "asks": "^(?:(?:and|so|but|aama|buwa|ma|dad),? )*(?:did|do|does|are|is|was|were|can|could|shall|should|will|would|have|has|had|want)\\b.*\\?",
+  "says": "\\b(?:yes|no|not|nothing|never|of course|sure|maybe|perhaps|probably|okay|alright|let's|already|\\w+n't)\\b|^(?:i|you|he|she|it|they|we|aama|buwa|\\w+) (?:do|did|does|will|can|am|is|are|was|were|has|have|remember|forgot|heard|know|knows|like|want|think|went|ate|said|came|called)\\b",
+  "who": "^who\\b",
+  "person": "\\b(?:I|me|you|we|us|nobody|somebody|someone|(?:my|your|our|the|a) (?:\\w+ )?(?:brother|sister|friend|neighbour|neighbor|uncle|aunt|child|man|woman|father|mother|boy|girl|son|daughter)|don't know|do not know|[A-Z][a-z]+)\\b(?! ?$)",
+  "order": "^(?:please|can you|could you|will you|i want the)\\b",
+  "back": "^(?:please )?(?:close|open|speak|say|put|give|tell|wait|bring|turn|wake)\\b",
+  "wants": "^(?:shall|should|do you want|want)\\b",
+  "told": "^(?:what|when|where|who|how|why|did|do|are|is|tell)\\b",
+  "story": "^(?:In Gorkha|When I was|My (?:feet|foot|leg|radio|sister|friend|brother)|Hari and I|I (?:walked|played|used to|taught|married|grew))\\b"
+ },
+ "missHints": {
+  "yes or no": "They asked whether it's so: begin with yes or no.",
+  "a question back": "They asked you something. Answer it, don't ask it back.",
+  "who": "They asked who: name the person.",
+  "an order back": "They asked you to do it. Say that you will.",
+  "another story": "That's a story of your own. Say something to what they just told you."
+ },
+ "noPeople": [
+  "Gorkha",
+  "In",
+  "It",
+  "Kathmandu",
+  "Nepal",
+  "Pokhara",
+  "That",
+  "The",
+  "There",
+  "This"
+ ],
  "howto": "^\\W*(?:how (?:do|would|can|should) (?:i|you|we) say|what(?:'s| is) the nepali (?:word )?for)\\W+(.+?)\\W*(?: in nepali\\W*)?$",
  "howtoNe": "^\\W*(.+?)\\s*(?:लाई)?\\s+नेपालीमा\\s+(?:के|कसरी)\\s+भन्(?:छ|छन्|ने|नु|छौँ)[^ ]*\\W*$",
  "means": "^\\W*(?:what does\\W+(.+?)\\W+mean\\W*|(.+?)\\s+(?:भनेको|को अर्थ|को मतलब)\\s+के(?:\\s+(?:हो|नि|हो नि))?\\W*)$",

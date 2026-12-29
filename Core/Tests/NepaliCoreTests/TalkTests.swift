@@ -9,7 +9,7 @@ struct TalkTests {
     struct Wrong: Decodable { var at, weight: Int; var what: [String] }
     struct Talk: Decodable { var who, level: String; var turns: [Row], faults: [Wrong], notes: [String] }
     struct Slip: Decodable { let line: String, isSlip: Bool; init(from d: any Decoder) throws { var c = try d.unkeyedContainer(); line = try c.decode(String.self); isSlip = try c.decode(Bool.self) } }
-    struct File: Decodable { var sounds, plain, english: [[String]]; var reading: [Msg], slips: [Slip], drawn: [[String]]; var talks: [Talk]; var close: [Close], again: [Again], spoken: [[String]] }
+    struct File: Decodable { var sounds, plain, english: [[String]]; var reading: [Msg], slips: [Slip], drawn: [[String]]; var talks: [Talk]; var close: [Close], again: [Again], spoken, misses: [[String]] }
     struct Close: Decodable { var a, b: String, score: Double; init(from d: Decoder) throws { var c = try d.unkeyedContainer(); a = try c.decode(String.self); b = try c.decode(String.self); score = try c.decode(Double.self) } }
     struct Again: Decodable { var talk: [[String]], english, found: String; init(from d: Decoder) throws { var c = try d.unkeyedContainer(); talk = try c.decode([[String]].self); english = try c.decode(String.self); found = try c.decode(String.self) } }
     let f = try! JSONDecoder().decode(File.self, from: Data(contentsOf: Bundle.module.url(forResource: "talk", withExtension: "json", subdirectory: "Fixtures")!)), rules = TalkRules.shared
@@ -147,6 +147,12 @@ struct TalkTests {
     /// Of their husband or wife they speak with respect.
     @Test func eldersAreSpokenOfWithRespect() {
         #expect(["बुवा क्रिकेट हेर्यो।", "बुवा क्रिकेट हेर्नुभयो।", "बुवाको चस्मा हरायो।", "आमाले बनाएको अचार बिग्रियो।", "आमा, यो बिग्रियो।"].map { rules.faults($0, after: []).contains { $0.what.hasPrefix("no respect") } } == [true, false, false, false, false])
+    }
+    /// The same misses as in Python, and an answer that misses is written again before anybody hears it.
+    @MainActor @Test func anAnswerHasToAnswer() async throws {
+        for x in f.misses { #expect(rules.miss(x[0], x[1]) ?? "" == x[2], "\(x)") }
+        let m = Told([said("Aama made good food.", "आमाले मिठो बनायो।", means: "Did you eat?"), said("Yes, I ate.", "अँ खाएँ।", means: "Did you eat?")]), t = talk(m); var first: [String] = []
+        #expect(try await t.answer("खाना खानुभयो?") { first.append($0.en) }.line.ne == "अँ खाएँ।"); #expect(first == ["Yes, I ate."]); #expect(await m.asked.last!.hasSuffix("(They asked whether it's so: begin with yes or no.)"))
     }
     /// "You bought a guitar?" isn't an answer.
     @MainActor @Test func theirOwnLineIsNoAnswer() async throws {

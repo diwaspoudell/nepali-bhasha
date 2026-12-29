@@ -171,7 +171,11 @@ public struct Record: Codable, Sendable, Equatable {
     private func once(_ heard: String, first: (Line) -> Void) async throws -> Reply {
         let clock = ContinuousClock(), start = clock.now, before = turns, who = place.person, says = rules.people[who]!.says; var asked = TalkTurn(learner: heard)
         aim = rules.hint(before + [asked]); asked.note = rules.note(before + [asked], aim: aim, recall: await recalled(heard)); turns.append(asked)
-        let echo = { (s: String, m: String) -> [Fault] in self.rules.isEcho(s, of: m) ? [Fault(weight: 3, what: "their own line")] : [] }
+        /// Their own line said back, or something that doesn't answer it.
+        let echo = { [rules] (s: String, m: String) -> [Fault] in
+            if rules.isEcho(s, of: m) { return [Fault(weight: 3, what: "their own line")] }
+            guard !rules.isLost(heard), heard != rules.file.enter, let x = rules.miss(m, s) else { return [] }; return [Fault(weight: 3, what: "missing: " + x)]
+        }
         let weight = { (f: [Fault]) in f.map(\.weight).reduce(0, +) }, passed = { Int((clock.now - start) / .milliseconds(1)) }, old = rules.isLost(heard) ? [] : before
         do {
             var best: (means: String, english: String, nepali: String, faults: [Fault])?, spoken: (en: String, ne: String)?, at: Int?, tries = 0
@@ -179,13 +183,13 @@ public struct Record: Codable, Sendable, Equatable {
                 var text = "", said: [String: String] = [:], isOff: String?; tries += 1; let again = isLoose; isLoose = true
                 let nepali = { (s: String) async throws -> String in if let n = said[s] { return n }; let n = self.picked(try await self.mind.nepali(s).map { self.rules.straight($0, after: heard) }, s, old); said[s] = n; return n }
                 for try await t in mind.say(heard + (asked.note ?? "") + (i > 0 ? hint(best?.faults ?? []) : ""), most: 100, again: again) {
-                    text = t; let r = rules.read(t); guard spoken == nil, let s = r.said.first, said[s] == nil else { continue }
+                    text = t; let r = rules.read(t); guard spoken == nil, let s = r.said.first, said[s] == nil, !rules.needsAll(r.means, s) else { continue }
                     let n = try await nepali(s), f = rules.faults(n, after: old, says: says, english: s) + echo(s, r.means); if weight(f) >= 3 { isOff = s; break }
                     spoken = (s, n); at = passed(); first(Line(ne: n, ro: Sounds.latin(n), en: s))
                 }
                 try Task.checkCancellation(); let r = rules.read(text + "\n"); var en = r.said; if let x = isOff ?? (en.first != spoken?.en ? spoken?.en : nil) { en = [x] }; guard !en.isEmpty else { continue }
                 var ne: [String] = []; for s in en { ne.append(try await nepali(s)) }
-                var f = rules.faults(ne.joined(separator: " "), after: old, says: says, english: en.joined(separator: " ")) + (spoken == nil ? echo(en[0], r.means) : [])
+                var f = rules.faults(ne.joined(separator: " "), after: old, says: says, english: en.joined(separator: " ")) + (spoken == nil ? echo(en.joined(separator: " "), r.means) : [])
                 if let spoken, weight(f) >= 3 { ne = [spoken.ne]; en = [spoken.en]; f = rules.faults(spoken.ne, after: old, says: says, english: spoken.en) } // what's wrong stands in the rest: that isn't said
                 if best == nil || weight(f) < weight(best!.faults) { best = (r.means, en.joined(separator: " "), ne.joined(separator: " "), f) }
             }
@@ -215,6 +219,7 @@ public struct Record: Codable, Sendable, Equatable {
     }
     private func hint(_ f: [Fault]) -> String {
         if f.contains(where: { $0.what == "their own line" }) { return " (That's only what they said. What do you say to it?)" }
+        if let m = f.first(where: { $0.what.hasPrefix("missing: ") }), let h = rules.file.missHints[String(m.what.dropFirst(9))] { return " (\(h))" }
         guard let a = f.first(where: { $0.what.hasPrefix("again about: ") }) else { return " (Say it another way.)" }
         return " (Not about \(a.what.dropFirst(13)) again, answer what they said.)"
     }
