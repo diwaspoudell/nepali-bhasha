@@ -6,7 +6,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).parent))
 import check, two
 from words import plain
 
-AIMS = {"slip": "They made a small slip. Say what they mean the right way inside your answer, without a word about it.", "lost": "They don't follow well. Speak shorter and simpler.",
+AIMS = {"lost": "They don't follow well. Speak shorter and simpler.",
         "short": "They only say a word or two. Tell something small of your own that's easy to react to.", "asks": "Don't end with a question this time."}
 WHO = {**{plain(w): {"1"} for w in ("म", "मैले")}, **{plain(w): {"2m"} for w in ("तिमी", "तिमीले")}, **{plain(w): {"2h"} for w in ("तपाईं", "तपाईंले", "तपाई", "तपाइँ")}}
 TODAY = re.compile("(छु|छौ|न्छ|न्छन्|छौं)$".replace("ं", "[ंँ]?")); DONE = re.compile("(को|का|की|दै)$")
@@ -27,12 +27,11 @@ def slip(line):
 
 
 def aim(talk):
-    """The hint for the answer to the last line in this talk, or nothing."""
+    """The hint for the answer to the last line in this talk, or nothing. A slip gives none: how it's said right comes from the checked lines (Checked.swift), not from a model."""
     mine = [m["content"] for m in talk if m["role"] == "user" and m["content"] != two.ENTER]; theirs = [m["content"] for m in talk if m["role"] == "assistant"]
     if not mine: return ""
     if len([l for l in mine[-3:] if two.LOST.search(l)]) > 1: return AIMS["lost"]
     if two.LOST.search(mine[-1]): return ""                                                      # that has a rule of its own
-    if slip(mine[-1]): return AIMS["slip"]
     if len(mine) > 2 and all(len(check.WORD.findall(l)) < 3 for l in mine[-3:]): return AIMS["short"]
     return AIMS["asks"] if len(theirs) > 1 and all(t.strip().endswith("?") for t in theirs[-2:]) else ""
 

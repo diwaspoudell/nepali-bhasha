@@ -50,3 +50,14 @@ After it: asked to close the window they close it instead of giving the order ba
 | The way in the next build | 30 | 19 | 10 | 9 |
 
 They're other lines than before, so 8 and 10 can't be held against each other as a gain. The mark of 27 is far off. What misses the point most: a question about something small in the house, where the model takes hold of a memory instead of answering.
+
+## Fourth blind count, 29 December
+
+Thirty fresh lines, one at a time, no talk before them. Build 23 against the version after it, where something of the parent's own life has to fit the question well before the model gets to read it, and a yes comes with its verb.
+
+| | fits | sounds like home | both |
+| --- | --- | --- | --- |
+| Build 23 | 21 of 30 | 10 of 30 | 10 of 30 |
+| Next version | 24 of 30 | 14 of 30 | 14 of 30 |
+
+Marked by the other agent without knowing which was which. Not by a native speaker.

@@ -1,0 +1,14 @@
+[
+ {"ne": "धन्यवाद।", "asks": ["thank you", "thanks"], "ok": true},
+ {"ne": "भोक लाग्यो।", "asks": ["I'm hungry"], "ok": true},
+ {"ne": "तिर्खा लाग्यो।", "asks": ["I'm thirsty"], "ok": true},
+ {"ne": "निद्रा लाग्यो।", "asks": ["I'm sleepy"], "ok": true},
+ {"ne": "अलि बिस्तारै भन्नुस् न।", "asks": ["please speak slowly", "slowly, please"], "ok": true},
+ {"ne": "फेरि भन्नुस् न।", "asks": ["say that again", "can you repeat that?"], "ok": true},
+ {"ne": "कति हो?", "asks": ["how much is it?", "how much is this?"], "ok": true},
+ {"ne": "एकछिन है।", "asks": ["wait a moment", "one moment"], "ok": true},
+ {"ne": "ढिलो भयो, सरी है।", "asks": ["sorry I'm late"], "ok": true},
+ {"ne": "भोलि भेटौँला।", "asks": ["see you tomorrow"], "ok": true},
+ {"ne": "आफ्नो ख्याल राख्नुस् है।", "asks": ["take care"], "ok": true},
+ {"ne": "तपाईंको याद आयो।", "asks": ["I missed you"], "ok": true}
+]

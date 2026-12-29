@@ -44,14 +44,14 @@ public struct FamilyMemory: Codable, Sendable, Equatable {
 /// How the memory is searched, and what's true for each person of the family from the start. Out of recall.json, which tools/talk/recall.py writes.
 public final class Recall: @unchecked Sendable { // nothing here changes once it's read
     struct Fact: Decodable { var en, ne, v: String }
-    struct File: Decodable { var model, ask, keep: String, floor, words, hub, spread: Double, plain, ends: [String], asks, thinks, own, today, mine, heard, nothing: String, others: [String: String], any: [String], life: [String: [Fact]] }
+    struct File: Decodable { var model, ask, keep: String, floor, words, hub, spread, lifeFloor: Double, plain, ends: [String], asks, thinks, own, today, mine, old, heard, nothing: String, others: [String: String], any: [String], life: [String: [Fact]] }
     public static let shared: Recall = { do { return try Recall(Data(contentsOf: Bundle.module.url(forResource: "recall", withExtension: "json")!), dull: TalkRules.shared.file.dull) } catch { fatalError("recall.json can't be read: \(error)") } }()
     let file: File, any: [[Float]]
-    private let plain: Set<String>, dull: Set<String>, ends: [String], asks: NSRegularExpression, thinks: NSRegularExpression, own: NSRegularExpression, today: NSRegularExpression, mine: NSRegularExpression, heard: NSRegularExpression, others: [String: NSRegularExpression], life: [String: [Entry]]
+    private let plain: Set<String>, dull: Set<String>, ends: [String], asks: NSRegularExpression, thinks: NSRegularExpression, own: NSRegularExpression, today: NSRegularExpression, mine: NSRegularExpression, old: NSRegularExpression, heard: NSRegularExpression, others: [String: NSRegularExpression], life: [String: [Entry]]
     init(_ d: Data, dull: [String]) throws {
         file = try JSONDecoder().decode(File.self, from: d); let any = file.any.map { FamilyMemory.numbers(Data(base64Encoded: $0)!) }; self.any = any
         plain = Set(file.plain); self.dull = Set(dull); ends = file.ends.sorted { $0.unicodeScalars.count > $1.unicodeScalars.count }; asks = try NSRegularExpression(pattern: file.asks); thinks = try NSRegularExpression(pattern: file.thinks)
-        own = try NSRegularExpression(pattern: file.own, options: [.caseInsensitive]); today = try NSRegularExpression(pattern: file.today, options: [.caseInsensitive]); mine = try NSRegularExpression(pattern: file.mine); heard = try NSRegularExpression(pattern: file.heard, options: [.caseInsensitive])
+        own = try NSRegularExpression(pattern: file.own, options: [.caseInsensitive]); today = try NSRegularExpression(pattern: file.today, options: [.caseInsensitive]); mine = try NSRegularExpression(pattern: file.mine); old = try NSRegularExpression(pattern: file.old, options: [.caseInsensitive]); heard = try NSRegularExpression(pattern: file.heard, options: [.caseInsensitive])
         others = try file.others.mapValues { try NSRegularExpression(pattern: $0) }
         let (p, u, e, h) = (plain, self.dull, ends, Float(file.hub))
         life = file.life.mapValues { $0.map { f in let v = FamilyMemory.numbers(Data(base64Encoded: f.v)!); return Entry(kept: nil, en: f.en, v: v, hub: Self.near(any, v) * h, words: Self.words(f.ne + " " + f.en, e, p, u)) } }
@@ -61,7 +61,7 @@ public final class Recall: @unchecked Sendable { // nothing here changes once it
     public func keeping(_ k: FamilyMemory.Kept) -> String { file.keep + (k.ne.isEmpty ? k.en : k.en.isEmpty ? k.ne : "\(k.ne) (\(k.en))") }
 
     struct Entry {
-        var kept: FamilyMemory.Kept?; let en: String; let v: [Float]?; let hub: Float; let words: [String]
+        var kept: FamilyMemory.Kept?, isDay = false; let en: String; let v: [Float]?; let hub: Float; let words: [String]
         init(kept: FamilyMemory.Kept?, en: String, v: [Float]?, hub: Float, words: [String]) { self.kept = kept; self.en = en; self.v = v; self.hub = hub; self.words = words }
     }
     /// How near a memory is to any line at all. A part of that is taken off, or a few of them would come up for everything.
@@ -80,7 +80,7 @@ public final class Recall: @unchecked Sendable { // nothing here changes once it
     private static func alike(_ a: String, _ b: String) -> Bool { a == b || min(a.unicodeScalars.count, b.unicodeScalars.count) >= 4 && (a.hasPrefix(scalars: b) || b.hasPrefix(scalars: a)) }
 
     /// What a line brings up, best first, and nothing when nothing is near enough. Without numbers for the line only the words count, and one rare word is then enough.
-    func find(_ line: String, _ q: [Float]?, in k: [Entry], most: Int = 2, floor: Double? = nil, words weight: Double = 1) -> [(at: Int, score: Double)] {
+    func find(_ line: String, _ q: [Float]?, in k: [Entry], most: Int = 2, floor: Double? = nil, words weight: Double = 1, life: Double? = nil) -> [(at: Int, score: Double)] {
         guard !k.isEmpty else { return [] }
         let near = k.map { e in q.flatMap { q in e.v.map { Double(FamilyMemory.dot(q, $0) - e.hub) } } }, there = near.compactMap { $0 }, mid = there.reduce(0, +) / Double(max(1, there.count))
         var score = near.map { k.count > 2 ? (($0 ?? mid) - mid) / file.spread : 0 }
@@ -88,6 +88,7 @@ public final class Recall: @unchecked Sendable { // nothing here changes once it
             let h = k.map { $0.words.contains { Self.alike(w, $0) } }, n = h.filter { $0 }.count; guard n > 0 else { continue }
             let rare = log(Double(k.count + 1) / Double(n)) / log(Double(k.count + 1)); for i in k.indices where h[i] { score[i] += weight * file.words * rare }
         }
+        if let life, q != nil { for i in k.indices where k[i].kept == nil && !k[i].isDay && score[i] < life { score[i] = -9 } } // something of their own life has to fit well: a neighbour who comes for tea is no answer to "shall we go to the tea garden?"
         let best = score.indices.sorted { score[$0] == score[$1] ? $0 < $1 : score[$0] > score[$1] }, top = score[best[0]], least = q == nil ? min(floor ?? 1.5, 1.5) : floor ?? file.floor
         return best.prefix(most).filter { score[$0] >= least && score[$0] >= 0.6 * top }.map { ($0, score[$0]) }
     }
@@ -103,5 +104,7 @@ public final class Recall: @unchecked Sendable { // nothing here changes once it
     func isAboutToday(_ l: String) -> Bool { Self.has(today, l) }
     /// The learner asks about something of their own.
     func isTheirs(_ l: String) -> Bool { Self.has(mine, l) }
+    /// How it used to be: their own life is then what the question is about.
+    func isAboutOldDays(_ l: String) -> Bool { Self.has(old, l) }
     func life(of who: String) -> [Entry] { life[who] ?? [] }
 }

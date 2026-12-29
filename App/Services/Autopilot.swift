@@ -25,21 +25,26 @@ import SwiftUI
     }
     /// A free talk without the model, so that its screens can be looked at: what it would say is written here.
     private actor Written: Mind {
-        private var n = -1
-        private let all = [("nothing yet", "The wind was cold on the roof today.", "आज छतमा चिसो हावा थियो।"), ("I'm home", "You look tired. Sit down for a bit.", "थाकेको देखिन्छौ। एकछिन बस न।"), ("what did you do today", "I watered the plants. The tomatoes are ripe already.", "बिरुवामा पानी हालेँ। गोलभेँडा पाकिसकेछ।")]
+
+        private let all = [("nothing yet", "The wind was cold on the roof today.", "आज छतमा चिसो हावा थियो।"), ("I'm home", "You look tired. Sit down for a bit.", "थाकेको देखिन्छौ। एकछिन बस न।"), ("what did you do today", "I watered the plants. The tomatoes are ripe already.", "बिरुवामा पानी हालेँ। गोलभेँडा पाकिसकेछ।"), ("I'm tired", "Rest a little.", "अलिक आराम गर।")]
         func write(_ r: Request, seed: Int) async throws -> String { r.most == 90 ? "You watered the plants." : "" }
         func load(_ r: Request) async throws {}
-        private func next() -> String { n += 1; let a = all[n % 3]; return "\(a.0)\n\(a.1)" }
+        private func next(_ t: String) -> String { let a = all[t.contains("आइपुगेँ") ? 1 : t.contains("गर्नुभयो") ? 2 : t.contains("थाक्यो") ? 3 : 0]; return "\(a.0)\n\(a.1)" }
         func nepali(_ english: String) async throws -> [String] { for a in all { if let i = Self.parts(a.1).firstIndex(of: english) { return [Self.parts(a.2)[i]] } }; return ["ल हुन्छ।"] }
         private static func parts(_ s: String) -> [String] { var out = [""]; for c in s { if c == " ", let l = out.last?.last, ".?!।".contains(l) { out.append("") } else { out[out.count - 1].append(c) } }; return out }
         nonisolated func say(_ text: String, most: Int, again: Bool) -> AsyncThrowingStream<String, any Error> {
-            AsyncThrowingStream { c in Task { let t = await self.next(); for i in stride(from: 20, to: t.count, by: 20) { c.yield(String(t.prefix(i))); try? await Task.sleep(for: .milliseconds(40)) }; c.yield(t); c.finish() } }
+            AsyncThrowingStream { c in Task { let t = await self.next(text); for i in stride(from: 20, to: t.count, by: 20) { c.yield(String(t.prefix(i))); try? await Task.sleep(for: .milliseconds(40)) }; c.yield(t); c.finish() } }
         }
     }
     static func talk() -> Talking? {
         guard kind != nil else { return nil }
-        let t = Talking(TalkRules.shared.places[0], speaks: kind == "fluent" ? .well : .new, mind: Written()); var lines = ["म आइपुगेँ", "आज के गर्नुभयो त?"]
-        t.stand = { await rest(0.6); await photo("talk-listening"); guard !lines.isEmpty else { await rest(0.5); times["finished"] = 1; try? Data().write(to: folder.appending(path: "finished")); try? await Task.sleep(for: .seconds(600)); return nil }; return lines.removeFirst() }
+        let t = Talking(TalkRules.shared.places[0], speaks: kind == "fluent" ? .well : .new, mind: Written()); var lines = ["म आइपुगेँ", "आज के गर्नुभयो त?", "म आज थाक्यो", "How do I say expensive?", "How do I say \"my bees are angry\"?"]
+        let end: () -> Void = { times["finished"] = 1; try? Data().write(to: folder.appending(path: "finished")) }
+        t.stand = {
+            await rest(0.6); await photo(lines.count > 3 ? "talk-listening" : ["talk-end", "talk-expensive", "talk-slip", "talk-day"][lines.count]); guard !lines.isEmpty else { await rest(0.5); end(); try? await Task.sleep(for: .seconds(600)); return nil }
+            if lines.count == 1 { Task { await rest(1.5); await photo("talk-no-line"); end() } } // there's no checked line for that, and the app says so and waits
+            return lines.removeFirst()
+        }
         Task { await rest(0.4); await photo("talk-start") }
         return t
     }

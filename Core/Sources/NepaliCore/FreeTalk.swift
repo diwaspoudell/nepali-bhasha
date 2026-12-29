@@ -40,7 +40,12 @@ public struct Record: Codable, Sendable, Equatable {
 
 /// A talk that nobody wrote beforehand. The person answers what was just said, remembers the talk and follows it anywhere.
 @MainActor public final class FreeTalk {
-    public struct Reply: Sendable, Equatable { public var line: Line, faults: [Fault] }
+    public struct Reply: Sendable, Equatable { public var line: Line, faults: [Fault]
+        /// The answer to "How do I say …?", so its meaning belongs to it.
+        public var isLesson = false
+        /// How the learner's own line is usually said, when it had a slip and there's a checked line for it.
+        public var better: Line?
+    }
     public let place: Place
     /// Empty, or "beginner": then they keep to short, easy sentences.
     public var level: String
@@ -109,7 +114,7 @@ public struct Record: Codable, Sendable, Equatable {
     }
     private func everything() async -> [Recall.Entry] {
         if let known { return known }; let who = place.person; var k = look.life(of: who)
-        for d in home.members[who]?.days[Household.key(now(), calendar)] ?? [] { let x = FamilyMemory.Kept(ne: "", en: d, by: "", knows: [who], day: "", talk: 0, v: await mind.sense(look.keeping(FamilyMemory.Kept(ne: "", en: d, by: "", knows: [who], day: "", talk: 0))).map(FamilyMemory.packed)); var e = look.entry(x); e.kept = nil; k.append(e) } // their day is simply so, like the rest of their life
+        for d in home.members[who]?.days[Household.key(now(), calendar)] ?? [] { let x = FamilyMemory.Kept(ne: "", en: d, by: "", knows: [who], day: "", talk: 0, v: await mind.sense(look.keeping(FamilyMemory.Kept(ne: "", en: d, by: "", knows: [who], day: "", talk: 0))).map(FamilyMemory.packed)); var e = look.entry(x); e.kept = nil; e.isDay = true; k.append(e) } // their day is simply so, like the rest of their life
         k += home.memory.all.filter { $0.knows.contains(who) }.map(look.entry); known = k; return k
     }
     /// What goes beside a line, and nothing else does: what this line brings up. A question that nothing answers gets that said, or the model makes something up. Asked what was said before, only what was said is looked through, and less is enough. The same as recall() in tools/talk/memory.py.
@@ -121,7 +126,7 @@ public struct Record: Codable, Sendable, Equatable {
         let these = k.indices.filter { k[$0].kept?.talk == began }; for i in these.suffix(here).reversed() { k.remove(at: i) } // what the model still has in front of it isn't looked for
         if !asked { k = k.filter { $0.kept != nil } } // their own life comes up when they're asked about it, not when the learner tells some news
         k = k.filter { back ? $0.kept != nil : $0.kept?.by != who }.filter { e in guard let x = e.kept, x.by == "them" else { return !mine }; let l = x.ne.isEmpty ? x.en : x.ne; return !look.isQuestion(l) && !rules.isLost(l) && e.words.count > 1 } // what they only asked, or हजुर, tells nothing about them
-        var got = look.find(line, await mind.sense(look.asking(line)), in: k, floor: back ? look.file.floor - 1.5 : nil, words: mine ? 1.5 : 1).map { $0.at }
+        var got = look.find(line, await mind.sense(look.asking(line)), in: k, floor: back ? look.file.floor - 1.5 : nil, words: mine ? 1.5 : 1, life: look.isAboutOldDays(line) ? nil : look.file.lifeFloor).map { $0.at }
         if got.isEmpty, mine { got = Array(k.indices.suffix(2).reversed()) } // nothing stands out: the newest two things they told
         let told = got.map { i in k[i].kept.map { Household.told($0, who, now(), rules, calendar) } ?? k[i].en }
         return told.isEmpty && asked && (back || look.couldBeTold(line, who)) && !own && !look.isAboutAView(line) && [nil, rules.file.acts.last?[1]].contains(rules.act(line)) ? [look.file.nothing] : told
@@ -154,7 +159,7 @@ public struct Record: Codable, Sendable, Equatable {
     /// What they say back. Written once, and `first` gets the first sentence as soon as it's there and nothing is wrong with it. Only a heavy fault has it written again.
     public func answer(_ heard: String, first: (Line) -> Void = { _ in }) async throws -> Reply {
         past = (turns, home.memory, records, known)
-        if let x = rules.howTo(heard), let r = try await word(for: x, asked: heard) { first(r.line); return r }
+        if let r = try await taught(heard) { first(r.line); return r }
         do { if await !mind.isLoaded() { try await load() }; return try await once(heard, first: first) }
         catch let e where e is CancellationError || e is Trouble { throw e }
         catch { try Task.checkCancellation(); try await load(); return try await once(heard, first: first) } // the model broke off or was let go: read it all again, once
@@ -166,7 +171,11 @@ public struct Record: Codable, Sendable, Equatable {
     private func once(_ heard: String, first: (Line) -> Void) async throws -> Reply {
         let clock = ContinuousClock(), start = clock.now, before = turns, who = place.person, says = rules.people[who]!.says; var asked = TalkTurn(learner: heard)
         aim = rules.hint(before + [asked]); asked.note = rules.note(before + [asked], aim: aim, recall: await recalled(heard)); turns.append(asked)
-        let echo = { (s: String, m: String) -> [Fault] in self.rules.isEcho(s, of: m) ? [Fault(weight: 3, what: "their own line")] : [] }
+        /// Their own line said back, or something that doesn't answer it.
+        let echo = { [rules] (s: String, m: String) -> [Fault] in
+            if rules.isEcho(s, of: m) { return [Fault(weight: 3, what: "their own line")] }
+            guard !rules.isLost(heard), heard != rules.file.enter, let x = rules.miss(m, s) else { return [] }; return [Fault(weight: 3, what: "missing: " + x)]
+        }
         let weight = { (f: [Fault]) in f.map(\.weight).reduce(0, +) }, passed = { Int((clock.now - start) / .milliseconds(1)) }, old = rules.isLost(heard) ? [] : before
         do {
             var best: (means: String, english: String, nepali: String, faults: [Fault])?, spoken: (en: String, ne: String)?, at: Int?, tries = 0
@@ -174,30 +183,33 @@ public struct Record: Codable, Sendable, Equatable {
                 var text = "", said: [String: String] = [:], isOff: String?; tries += 1; let again = isLoose; isLoose = true
                 let nepali = { (s: String) async throws -> String in if let n = said[s] { return n }; let n = self.picked(try await self.mind.nepali(s).map { self.rules.straight($0, after: heard) }, s, old); said[s] = n; return n }
                 for try await t in mind.say(heard + (asked.note ?? "") + (i > 0 ? hint(best?.faults ?? []) : ""), most: 100, again: again) {
-                    text = t; let r = rules.read(t); guard spoken == nil, let s = r.said.first, said[s] == nil else { continue }
+                    text = t; let r = rules.read(t); guard spoken == nil, let s = r.said.first, said[s] == nil, !rules.needsAll(r.means, s) else { continue }
                     let n = try await nepali(s), f = rules.faults(n, after: old, says: says, english: s) + echo(s, r.means); if weight(f) >= 3 { isOff = s; break }
                     spoken = (s, n); at = passed(); first(Line(ne: n, ro: Sounds.latin(n), en: s))
                 }
                 try Task.checkCancellation(); let r = rules.read(text + "\n"); var en = r.said; if let x = isOff ?? (en.first != spoken?.en ? spoken?.en : nil) { en = [x] }; guard !en.isEmpty else { continue }
                 var ne: [String] = []; for s in en { ne.append(try await nepali(s)) }
-                var f = rules.faults(ne.joined(separator: " "), after: old, says: says, english: en.joined(separator: " ")) + (spoken == nil ? echo(en[0], r.means) : [])
+                var f = rules.faults(ne.joined(separator: " "), after: old, says: says, english: en.joined(separator: " ")) + (spoken == nil ? echo(en.joined(separator: " "), r.means) : [])
                 if let spoken, weight(f) >= 3 { ne = [spoken.ne]; en = [spoken.en]; f = rules.faults(spoken.ne, after: old, says: says, english: spoken.en) } // what's wrong stands in the rest: that isn't said
                 if best == nil || weight(f) < weight(best!.faults) { best = (r.means, en.joined(separator: " "), ne.joined(separator: " "), f) }
             }
             guard let b = best else { throw Trouble.nothingToSay }
             isLoose = false; let reply = TalkTurn(reply: b.nepali, means: b.means, english: b.english); turns.append(reply); keep(asked, reply); note(heard, b.means, b.english, b.nepali, passed(), tries, b.faults, before); records[records.count - 1].first = at ?? passed()
-            return Reply(line: Line(ne: b.nepali, ro: Sounds.latin(b.nepali), en: b.english), faults: b.faults)
+            return Reply(line: Line(ne: b.nepali, ro: Sounds.latin(b.nepali), en: b.english), faults: b.faults, better: rules.isLost(heard) ? nil : await better(than: heard, b.means))
         } catch { turns = before; throw error }
     }
-    /// "How do I say …?": the words themselves, said the way the learner says them to an elder. No thinking is needed for it, and it's nothing to remember.
-    private func word(for english: String, asked heard: String) async throws -> Reply? {
-        let clock = ContinuousClock(), start = clock.now, before = turns; var ne = rules.houseWord(english) ?? ""
-        if ne.isEmpty { // the ways without a तिमी in them, the likeliest first
-            let ways = try await mind.nepali(english).map { $0.trimmingCharacters(in: .whitespaces) }, bad = { (w: String) in self.rules.faults(w, after: [], says: "2h", english: "").filter { $0.weight > 1 }.map(\.weight).reduce(0, +) }
-            guard let w = ways.filter({ !$0.isEmpty }).min(by: { bad($0) < bad($1) }), bad(w) < 3 else { return nil }; ne = w
-        }
-        let line = Line(ne: ne, ro: Sounds.latin(ne), en: english), ms = Int((clock.now - start) / .milliseconds(1)); turns += [TalkTurn(learner: heard), TalkTurn(reply: ne, means: heard, english: english)]
-        note(heard, heard, english, ne, ms, 1, [], before); records[records.count - 1].first = ms; return Reply(line: line, faults: [])
+    /// "How do I say …?" and "What does … mean?": a checked line, said the way the learner says it to an elder, or nothing. No model makes one up. It's nothing to remember.
+    private func taught(_ heard: String) async throws -> Reply? {
+        let clock = ContinuousClock(), start = clock.now, before = turns, l: Line?
+        if let x = rules.howTo(heard) { let q = await mind.sense(look.asking(x)); l = Checked.shared.line(for: x, q, rules) }
+        else if let x = rules.asksMeaning(heard), !TalkRules.nepali(x).isEmpty { l = Checked.shared.meaning(of: x) } else { return nil }
+        guard let l else { throw Trouble.unchecked }
+        let ms = Int((clock.now - start) / .milliseconds(1)); turns += [TalkTurn(learner: heard), TalkTurn(reply: l.ne, means: heard, english: l.en)]
+        note(heard, heard, l.en, l.ne, ms, 1, [], before); records[records.count - 1].first = ms; return Reply(line: l, faults: [], isLesson: true)
+    }
+    /// The learner's line had a slip. What they meant, as it's usually said, when a checked line says just that.
+    private func better(than heard: String, _ means: String) async -> Line? {
+        guard rules.hasSlip(heard), let l = Checked.shared.line(for: means, await mind.sense(look.asking(means)), rules), Checked.key(l.ne) != Checked.key(heard) else { return nil }; return l
     }
     /// The likeliest way with the fewest faults: तिमी and not तपाईं, a word that exists, an ending that fits.
     private func picked(_ ways: [String], _ english: String, _ old: [TalkTurn]) -> String {
@@ -207,12 +219,17 @@ public struct Record: Codable, Sendable, Equatable {
     }
     private func hint(_ f: [Fault]) -> String {
         if f.contains(where: { $0.what == "their own line" }) { return " (That's only what they said. What do you say to it?)" }
+        if let m = f.first(where: { $0.what.hasPrefix("missing: ") }), let h = rules.file.missHints[String(m.what.dropFirst(9))] { return " (\(h))" }
         guard let a = f.first(where: { $0.what.hasPrefix("again about: ") }) else { return " (Say it another way.)" }
         return " (Not about \(a.what.dropFirst(13)) again, answer what they said.)"
     }
     /// How long the learner waited, as the app measured it.
     public func waited(sound: Int, pause: Int?) { guard let i = records.indices.last else { return }; records[i].sound = sound; records[i].pause = pause }
-    public enum Trouble: Error { case nothingToSay }
+    public enum Trouble: Error {
+        case nothingToSay
+        /// They asked how something is said, and there's no checked line for it.
+        case unchecked
+    }
 
     private func note(_ heard: String, _ means: String, _ plan: String, _ reply: String, _ ms: Int, _ tries: Int, _ f: [Fault], _ before: [TalkTurn]) {
         var signs: [Record.Sign] = []; let small = { (s: String) in Set(TalkRules.nepali(s).map(TalkRules.plain)) }

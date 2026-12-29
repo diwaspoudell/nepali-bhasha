@@ -108,7 +108,8 @@ def check(reply, talk, says, lex, en=""):
             if t and t <= {"2h", "imp"} or (t and t <= {"2h", "3h"} and not third): out.append((4, "respect that doesn't fit: " + w))
             if t and t <= {"2l", "imp"} and "2m" not in t: out.append((3, "too low: " + w))
     else:
-        if any(re.match(plain(x), p) for x in ("तिमी", "तिम्र", "तँ", "तेरो") for p in ps): out.append((4, "says तिमी"))
+        if any(w.startswith("तँ") or re.match("|".join(plain(x) for x in ("तिमी", "तिम्र", "तेरो")), p) for w, p in zip(ws, ps)):      # तँ itself; in the plain spelling it's त, which begins तपाईं too
+            out.append((4, "says तिमी"))
         for w, p in zip(ws, ps):
             t = tags(p)
             if t and t <= {"2m", "imp"} : out.append((3, "too familiar: " + w))

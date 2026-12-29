@@ -3814,7 +3814,7 @@
   },
   {
    "role": "user",
-   "content": "गुन्द्रुक... what is that?\n(They ask whether that's so. Begin with yes or no. गुन्द्रुक = gundruk, dried sour greens Hint: ask about yesterday)"
+   "content": "गुन्द्रुक... what is that?\n(They ask whether that's so. Begin with yes or no and their own verb: \"Yes, I went\", never \"Yes, I did\". गुन्द्रुक = gundruk, dried sour greens Hint: ask about yesterday)"
   }
  ],
  "drawn": [
@@ -4138,6 +4138,178 @@
    ""
   ]
  ],
+ "misses": [
+  [
+   "do you remember what I made the other day?",
+   "You made mustard pickle, didn't you?",
+   "a question back"
+  ],
+  [
+   "What are you thinking about?",
+   "What's on your mind, Dad?",
+   "a question back"
+  ],
+  [
+   "Did you talk to Aama?",
+   "Did you talk to Aama? I didn't hear.",
+   "yes or no"
+  ],
+  [
+   "Did you hear what I was talking about?",
+   "She always worries about food.",
+   "yes or no"
+  ],
+  [
+   "Who is in that photo on the wall?",
+   "That is a photo from the river in Gorkha.",
+   "who"
+  ],
+  [
+   "Do you want to play a game of chess?",
+   "Playing chess with Hari? I will win.",
+   "yes or no"
+  ],
+  [
+   "Please speak slowly.",
+   "Speak slowly, I will listen.",
+   "an order back"
+  ],
+  [
+   "I want the window closed.",
+   "Close the window.",
+   "an order back"
+  ],
+  [
+   "Did you hear what I and Aama talked about?",
+   "Aama worries about everyone eating. She is always looking after us.",
+   "yes or no"
+  ],
+  [
+   "You stood in line at the bank for two hours today.",
+   "In Gorkha, I walked to school. It was much simpler then.",
+   "another story"
+  ],
+  [
+   "Shall we play a game of chess?",
+   "Hari and I played Wednesday. I must win next time.",
+   "yes or no"
+  ],
+  [
+   "Their friend Sita's wedding was amazing.",
+   "My feet hurt from the other wedding.",
+   "another story"
+  ],
+  [
+   "Was there electricity in the village before?",
+   "We walked to school from Gorkha. It was quite far.",
+   "yes or no"
+  ],
+  [
+   "Did you eat?",
+   "Aama made good food today.",
+   "yes or no"
+  ],
+  [
+   "I came home having forgotten my umbrella on the bus today",
+   "Umbrella forgotten? You must be careful.",
+   ""
+  ],
+  [
+   "The new shoes cut my foot.",
+   "New shoes cut? How much trouble.",
+   ""
+  ],
+  [
+   "A baby was born in the house below, do you know?",
+   "Oh, really? That's good news.",
+   ""
+  ],
+  [
+   "They said give a watch for Buwa's birthday, don't tell him.",
+   "A watch for Buwa's birthday? I will not tell anyone.",
+   ""
+  ],
+  [
+   "what kind of watch does he like",
+   "He likes the old, simple ones.",
+   ""
+  ],
+  [
+   "the electricity bill was high this month",
+   "Electricity bill high? You use too much.",
+   ""
+  ],
+  [
+   "I am going to sleep, my eyes won't open.",
+   "Go rest then, you sound tired. Take care of yourself.",
+   ""
+  ],
+  [
+   "You bought a watch, look at it.",
+   "That watch looks nice.",
+   ""
+  ],
+  [
+   "Did your husband know?",
+   "Your husband probably doesn't know. He only watches cricket.",
+   ""
+  ],
+  [
+   "What did you make the other day?",
+   "I don't remember that. What did you make?",
+   ""
+  ],
+  [
+   "When I was little, I played with stones.",
+   "I played with stones.",
+   ""
+  ],
+  [
+   "The button of my shirt fell off.",
+   "You should re-attach the button. It is a small job.",
+   ""
+  ],
+  [
+   "Did your sister Kamala call?",
+   "No, she has not called.",
+   ""
+  ],
+  [
+   "What are you thinking about?",
+   "Just thinking about the cricket.",
+   ""
+  ],
+  [
+   "I stood in line at the bank for two hours",
+   "Two hours? That sounds like a long walk.",
+   ""
+  ],
+  [
+   "my leg got twisted while playing football with friends",
+   "Ouch! Rest your leg well.",
+   ""
+  ],
+  [
+   "My niece has an exam tomorrow and is scared.",
+   "Don't worry, everything will be fine.",
+   ""
+  ],
+  [
+   "want to play a game of chess?",
+   "Maybe later. I need to find my glasses first.",
+   ""
+  ],
+  [
+   "I work at a hospital",
+   "Hospital work? That sounds tiring.",
+   ""
+  ],
+  [
+   "I got wet yesterday because it rained",
+   "You got wet yesterday? That's bad.",
+   ""
+  ]
+ ],
  "spoken": [
   [
    "Oh no, dear! Your *new* shoes?",
@@ -4399,12 +4571,12 @@
     "\n(What you remember, use only what this line is about: You told them (yesterday): x)",
     "",
     "",
-    "\n(They ask whether that's so. Begin with yes or no. गुन्द्रुक = gundruk, dried sour greens)",
+    "\n(They ask whether that's so. Begin with yes or no and their own verb: \"Yes, I went\", never \"Yes, I did\". गुन्द्रुक = gundruk, dried sour greens)",
     "",
     "",
     "\n(भोलि = tomorrow)",
-    "\n(They ask whether that's so. Begin with yes or no. मासु = meat; तरकारी = vegetables, curry)",
-    "\n(They ask whether that's so. Begin with yes or no. तरकारी = vegetables, curry)",
+    "\n(They ask whether that's so. Begin with yes or no and their own verb: \"Yes, I went\", never \"Yes, I did\". मासु = meat; तरकारी = vegetables, curry)",
+    "\n(They ask whether that's so. Begin with yes or no and their own verb: \"Yes, I went\", never \"Yes, I did\". तरकारी = vegetables, curry)",
     "\n(They didn't understand your last line, \"No, I don't go to the market often.\". Say it again, shorter and easier, nothing new.)",
     ""
    ]
@@ -4628,13 +4800,13 @@
     "\n(भोक = hunger)",
     "\n(बाटो = road, way; दुई = two; घण्टा = hour, hours What you remember, use only what this line is about: You told them (yesterday): x)",
     "",
-    "\n(They ask whether that's so. Begin with yes or no. गोलभेँडा = tomato)",
+    "\n(They ask whether that's so. Begin with yes or no and their own verb: \"Yes, I went\", never \"Yes, I did\". गोलभेँडा = tomato)",
     "\n(अचार = pickle; भोलि = tomorrow)",
     "",
-    "\n(They ask whether that's so. Begin with yes or no. छोरा = son)",
+    "\n(They ask whether that's so. Begin with yes or no and their own verb: \"Yes, I went\", never \"Yes, I did\". छोरा = son)",
     "\n(बिहे = wedding, marriage; कुरा = thing, matter, talk)",
     "\n(बिहे = wedding, marriage; वर्ष = year, years)",
-    "\n(They ask whether that's so. Begin with yes or no. डर = fear)",
+    "\n(They ask whether that's so. Begin with yes or no and their own verb: \"Yes, I went\", never \"Yes, I did\". डर = fear)",
     "\n(बिहे = wedding, marriage)",
     "\n(हात = hand, arm)"
    ]
@@ -4855,14 +5027,14 @@
     }
    ],
    "notes": [
-    "\n(They ask whether that's so. Begin with yes or no. चिया = tea)",
+    "\n(They ask whether that's so. Begin with yes or no and their own verb: \"Yes, I went\", never \"Yes, I did\". चिया = tea)",
     "\n(बाटो = road, way; हिलो = mud What you remember, use only what this line is about: You told them (yesterday): x)",
     "\n(वर्ष = year, years)",
     "\n(डर = fear; गणित = maths)",
-    "\n(They ask whether that's so. Begin with yes or no.)",
-    "\n(They ask whether that's so. Begin with yes or no. कुकुर = dog; साथी = friend)",
+    "\n(They ask whether that's so. Begin with yes or no and their own verb: \"Yes, I went\", never \"Yes, I did\".)",
+    "\n(They ask whether that's so. Begin with yes or no and their own verb: \"Yes, I went\", never \"Yes, I did\". कुकुर = dog; साथी = friend)",
     "",
-    "\n(They ask whether that's so. Begin with yes or no. कुकुर = dog)",
+    "\n(They ask whether that's so. Begin with yes or no and their own verb: \"Yes, I went\", never \"Yes, I did\". कुकुर = dog)",
     "",
     "\n(ब्याट्री = battery)",
     "\n(कुरा = thing, matter, talk; अघि = a moment ago)",
@@ -5088,12 +5260,12 @@
     "\n(What you remember, use only what this line is about: You told them (yesterday): x)",
     "",
     "",
-    "\n(They ask whether that's so. Begin with yes or no. गुन्द्रुक = gundruk, dried sour greens)",
+    "\n(They ask whether that's so. Begin with yes or no and their own verb: \"Yes, I went\", never \"Yes, I did\". गुन्द्रुक = gundruk, dried sour greens)",
     "",
     "",
     "\n(भोलि = tomorrow)",
-    "\n(They ask whether that's so. Begin with yes or no. मासु = meat; तरकारी = vegetables, curry)",
-    "\n(They ask whether that's so. Begin with yes or no. तरकारी = vegetables, curry)",
+    "\n(They ask whether that's so. Begin with yes or no and their own verb: \"Yes, I went\", never \"Yes, I did\". मासु = meat; तरकारी = vegetables, curry)",
+    "\n(They ask whether that's so. Begin with yes or no and their own verb: \"Yes, I went\", never \"Yes, I did\". तरकारी = vegetables, curry)",
     "\n(They didn't understand your last line, \"I go to the roof to grow them.\". Say it again, shorter and easier, nothing new.)",
     ""
    ]
@@ -5321,13 +5493,13 @@
     "\n(भोक = hunger)",
     "\n(बाटो = road, way; दुई = two; घण्टा = hour, hours What you remember, use only what this line is about: You told them (yesterday): x)",
     "",
-    "\n(They ask whether that's so. Begin with yes or no. गोलभेँडा = tomato)",
+    "\n(They ask whether that's so. Begin with yes or no and their own verb: \"Yes, I went\", never \"Yes, I did\". गोलभेँडा = tomato)",
     "\n(अचार = pickle; भोलि = tomorrow)",
     "",
-    "\n(They ask whether that's so. Begin with yes or no. छोरा = son)",
+    "\n(They ask whether that's so. Begin with yes or no and their own verb: \"Yes, I went\", never \"Yes, I did\". छोरा = son)",
     "\n(बिहे = wedding, marriage; कुरा = thing, matter, talk)",
     "\n(बिहे = wedding, marriage; वर्ष = year, years)",
-    "\n(They ask whether that's so. Begin with yes or no. डर = fear)",
+    "\n(They ask whether that's so. Begin with yes or no and their own verb: \"Yes, I went\", never \"Yes, I did\". डर = fear)",
     "\n(बिहे = wedding, marriage)",
     "\n(हात = hand, arm)"
    ]
@@ -5549,13 +5721,13 @@
     "\n(भोक = hunger)",
     "\n(बाटो = road, way; दुई = two; घण्टा = hour, hours What you remember, use only what this line is about: You told them (yesterday): x)",
     "",
-    "\n(They ask whether that's so. Begin with yes or no. गोलभेँडा = tomato)",
+    "\n(They ask whether that's so. Begin with yes or no and their own verb: \"Yes, I went\", never \"Yes, I did\". गोलभेँडा = tomato)",
     "\n(अचार = pickle; भोलि = tomorrow)",
     "",
-    "\n(They ask whether that's so. Begin with yes or no. छोरा = son)",
+    "\n(They ask whether that's so. Begin with yes or no and their own verb: \"Yes, I went\", never \"Yes, I did\". छोरा = son)",
     "\n(बिहे = wedding, marriage; कुरा = thing, matter, talk)",
     "\n(बिहे = wedding, marriage; वर्ष = year, years)",
-    "\n(They ask whether that's so. Begin with yes or no. डर = fear)",
+    "\n(They ask whether that's so. Begin with yes or no and their own verb: \"Yes, I went\", never \"Yes, I did\". डर = fear)",
     "\n(बिहे = wedding, marriage)",
     "\n(हात = hand, arm)"
    ]
@@ -5774,14 +5946,14 @@
     }
    ],
    "notes": [
-    "\n(They ask whether that's so. Begin with yes or no. चिया = tea)",
+    "\n(They ask whether that's so. Begin with yes or no and their own verb: \"Yes, I went\", never \"Yes, I did\". चिया = tea)",
     "\n(बाटो = road, way; हिलो = mud What you remember, use only what this line is about: You told them (yesterday): x)",
     "\n(वर्ष = year, years)",
     "\n(डर = fear; गणित = maths)",
-    "\n(They ask whether that's so. Begin with yes or no.)",
-    "\n(They ask whether that's so. Begin with yes or no. कुकुर = dog; साथी = friend)",
+    "\n(They ask whether that's so. Begin with yes or no and their own verb: \"Yes, I went\", never \"Yes, I did\".)",
+    "\n(They ask whether that's so. Begin with yes or no and their own verb: \"Yes, I went\", never \"Yes, I did\". कुकुर = dog; साथी = friend)",
     "",
-    "\n(They ask whether that's so. Begin with yes or no. कुकुर = dog)",
+    "\n(They ask whether that's so. Begin with yes or no and their own verb: \"Yes, I went\", never \"Yes, I did\". कुकुर = dog)",
     "",
     "\n(ब्याट्री = battery)",
     "\n(कुरा = thing, matter, talk; अघि = a moment ago)",
