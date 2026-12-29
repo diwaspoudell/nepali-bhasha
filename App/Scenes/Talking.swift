@@ -10,6 +10,10 @@ import SwiftUI
     /// What they said last. Its meaning stands there once it's asked for, or always for a beginner.
     private(set) var line: Line?
     var isMeant: Bool
+    /// The line on the screen answers "How do I say …?".
+    private(set) var isLesson = false
+    /// How the learner's last line is usually said, from the checked lines.
+    private(set) var better: Line?
     /// What the listening made of the learner's last words, so that they see when it went wrong.
     private(set) var heard = ""
     private(set) var isOff = false
@@ -75,16 +79,16 @@ import SwiftUI
     private func turn() async throws {
         isSure = false; guess = nil; saying = nil; sounded = nil
         guard let said = try await listen(), !said.isEmpty else { guess?.work?.cancel(); if (try? await guess?.work?.value) != nil { talk.takeBack() }; return }
-        heard = said; state = .thinking; isOff = false; Player.shared.resume(); heardAt = .now; think(said); isSure = true
+        heard = said; state = .thinking; isOff = false; isLesson = false; better = nil; Player.shared.resume(); heardAt = .now; think(said); isSure = true
         guard let a = guess, let work = a.work else { return }; if let l = a.first { begin(l) }
         do {
-            let r = try await withTaskCancellationHandler { try await work.value } onCancel: { work.cancel() }
+            let r = try await withTaskCancellationHandler { try await work.value } onCancel: { work.cancel() }; isLesson = r.isLesson; better = r.better
             if let first = a.first {
                 begin(first); try await saying?.value; line = r.line
                 let rest = r.line.ne.dropFirst(first.ne.count).trimmingCharacters(in: .whitespaces); if !rest.isEmpty { try await say(Line(ne: rest, ro: "", en: ""), shows: false) }
             } else { try await say(r.line) }
             talk.waited(sound: sounded ?? 0, pause: ears.pause.map { Int($0 * 1000) }); try await talk.tidy()
-        } catch let e as FreeTalk.Trouble { _ = e; saying?.cancel(); state = .waiting("I lost the thread there. Say it again, or in other words.") }
+        } catch let e as FreeTalk.Trouble { saying?.cancel(); state = .waiting(e == .unchecked ? "I have no checked line for that yet, and I won't make one up. Ask it in other words, or just go on talking." : "I lost the thread there. Say it again, or in other words.") }
     }
     /// The learner's own words, spoken or typed. Nil when it goes round again.
     private func listen() async throws -> String? {
@@ -157,10 +161,11 @@ struct TalkingView: View {
         VStack(alignment: .leading, spacing: short ? 10 : 14) {
             if let l = talking.line {
                 if !talking.heard.isEmpty { Text(talking.heard.mixed(nepali: 18)).font(.callout).opacity(0.85).lineLimit(2).accessibilityLabel("I heard: \(talking.heard)") }
+                if let b = talking.better { Text("Usually said: \(b.ne)".mixed(nepali: 18)).font(.callout).fixedSize(horizontal: false, vertical: true).accessibilityLabel("Usually said: \(b.ro)") }
                 VStack(alignment: .leading, spacing: 2) {
                     Text(l.ne).font(.nepali(short ? 28 : 33)).fixedSize(horizontal: false, vertical: true)
                     Text(l.ro).font(.callout).opacity(0.92).fixedSize(horizontal: false, vertical: true)
-                    if talking.isMeant { Text(l.en).font(.callout).opacity(0.92).fixedSize(horizontal: false, vertical: true) }
+                    if talking.isMeant || talking.isLesson { Text(l.en).font(.callout).opacity(0.92).fixedSize(horizontal: false, vertical: true) }
                 }.accessibilityElement(children: .combine).id(l.ne).transition(.comes)
             } else {
                 Text(talking.place.title).font(.largeTitle.weight(.bold)).fixedSize(horizontal: false, vertical: true).accessibilityAddTraits(.isHeader)
@@ -183,7 +188,7 @@ struct TalkingView: View {
         Flow(spacing: 9) {
             Button("I didn't get that") { talking.simpler() }.buttonStyle(Chip())
             Button("Hear it slowly") { talking.again() }.buttonStyle(Chip())
-            if !talking.isMeant { Button("What does it mean?") { talking.isMeant = true }.buttonStyle(Chip()) }
+            if !talking.isMeant, !talking.isLesson { Button("What does it mean?") { talking.isMeant = true }.buttonStyle(Chip()) }
             Button("How do I say…") { talking.hold(); isTyping = true; isWriting = true }.buttonStyle(Chip())
             Button(talking.isOff ? "Noted" : "That sounds off") { talking.off() }.buttonStyle(Chip(quiet: true)).disabled(talking.isOff)
         }

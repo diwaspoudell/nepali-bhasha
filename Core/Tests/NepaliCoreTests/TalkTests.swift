@@ -40,7 +40,7 @@ struct TalkTests {
     @Test func theTeacherHearsTheSameSlips() {
         for s in f.slips { #expect(rules.hasSlip(s.line) == s.isSlip, "\(s.line)") }
         let a = rules.file.aims, she = { (l: String) in TalkTurn(reply: l, means: "", english: "x") }, me = { (l: String) in TalkTurn(learner: l) }
-        #expect(rules.hint([she("के किन्यौ?"), me("मैले आलु किन्यो")]) == a["slip"]); #expect(rules.hint([she("के किन्यौ?"), me("मैले आलु किनेँ")]).isEmpty); #expect(rules.hint([she("ल।"), me("बुझिनँ")]).isEmpty)
+        #expect(rules.hint([she("के किन्यौ?"), me("मैले आलु किन्यो")]).isEmpty); #expect(rules.hint([she("के किन्यौ?"), me("मैले आलु किनेँ")]).isEmpty); #expect(rules.hint([she("ल।"), me("बुझिनँ")]).isEmpty)
         #expect(rules.hint([me("बुझिनँ"), she("आलु।"), me("बुझिनँ")]) == a["lost"]); #expect(rules.hint([me("हो"), she("ल।"), me("ठिक छ"), she("ल।"), me("अँ")]) == a["short"]); #expect(rules.hint([she("किन?"), me("काम थियो"), she("कहाँ?"), me("अफिसमा धेरै काम थियो")]) == a["asks"])
     }
     @Test func englishWordsSoundTheSame() { for x in f.english { #expect(TalkRules.englishKey(x[0]) == x[1], "\(x[0])") } }
@@ -134,6 +134,15 @@ struct TalkTests {
         #expect(["How do I say \"expensive\"?", "How do you say \"I'm tired\"?", "how do I say help me in Nepali", "What's the Nepali word for window?", "म आएँ"].map(rules.howTo) == ["expensive", "I'm tired", "help me", "window", nil])
         let m = Told([said("Eat.", "खाना खाऊ।", means: "I'm hungry")]), t = talk(m); #expect(try await t.answer("How do I say \"expensive\"?").line == Line(ne: "महँगो", ro: Sounds.latin("महँगो"), en: "expensive")); #expect(await m.asked.isEmpty)
         #expect(t.home.memory.all.isEmpty); #expect(t.turns.count == 2); #expect(try await t.answer("भोक लाग्यो").line.ne == "खाना खाऊ।")
+    }
+    /// It teaches only from checked lines: with none for it, nobody makes one up. And a slip gets the checked line beside it, not a model's.
+    @MainActor @Test func itTeachesOnlyCheckedLines() async throws {
+        let c = Checked.shared; #expect(c.all.count > 300)
+        #expect(["are you well?", "I'm tired", "window", "honey bee keeper", ""].map { c.line(for: $0, nil, rules)?.ne } == ["सन्चै हुनुहुन्छ?", "थकाइ लाग्यो।", "झ्याल", nil, nil]); #expect(c.meaning(of: "महँगो")?.en == "expensive")
+        #expect(["what does महँगो mean?", "महँगो भनेको के हो?", "window लाई नेपालीमा के भन्छन्?"].map { rules.asksMeaning($0) ?? rules.howTo($0) } == ["महँगो", "महँगो", "window"]); #expect(rules.asksMeaning("आमाले भनेको कुरा के हो?") == nil)
+        let m = Told([]), t = talk(m); await #expect(throws: FreeTalk.Trouble.unchecked) { try await t.answer("How do I say \"my bees are angry\"?") }; #expect(t.turns.isEmpty); #expect(await m.asked.isEmpty)
+        let r = try await t.answer("What does महँगो mean?"); #expect(r.isLesson && r.line.en == "expensive")
+        let s = talk(Told([said("Rest a little.", "अलिक आराम गर।", means: "I'm tired"), said("Good.", "राम्रो।", means: "I bought potatoes")])), a = try await s.answer("म आज थाक्यो"); #expect(a.better?.ne == "थकाइ लाग्यो।"); #expect(!a.isLesson); #expect(try await s.answer("मैले आलु किन्यो").better == nil)
     }
     /// Of their husband or wife they speak with respect.
     @Test func eldersAreSpokenOfWithRespect() {

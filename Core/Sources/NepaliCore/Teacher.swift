@@ -32,12 +32,11 @@ extension TalkRules {
         }
         return false
     }
-    /// The hint for the answer to the last line in this talk, or nothing.
+    /// The hint for the answer to the last line in this talk, or nothing. A slip gives none: how it's said right comes from the checked lines, not from a model.
     func hint(_ talk: [TalkTurn]) -> String {
         let mine = talk.filter { $0.isLearner && $0.text != file.enter }.map(\.text), theirs = talk.filter { !$0.isLearner }.map(\.text); guard let l = mine.last else { return "" }
         if mine.suffix(3).filter(isLost).count > 1 { return file.aims["lost"] ?? "" }
         if isLost(l) { return "" } // that has a rule of its own
-        if hasSlip(l) { return file.aims["slip"] ?? "" }
         if mine.count > 2, mine.suffix(3).allSatisfy({ Self.splitWords($0[...]).count < 3 }) { return file.aims["short"] ?? "" }
         return theirs.count > 1 && theirs.suffix(2).allSatisfy { $0.trimmingCharacters(in: .whitespacesAndNewlines).hasSuffix("?") } ? file.aims["asks"] ?? "" : ""
     }

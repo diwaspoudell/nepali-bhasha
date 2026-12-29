@@ -1,0 +1,28 @@
+import Foundation
+
+/// The only lines a free talk teaches with: "How do I say …?" and the right way to say something. The owner on 29 December: it teaches only from checked lines, and the talk itself stays free.
+/// Which ones, and what "checked" means, stands in tools/checked.py, which makes the list.
+struct Checked: Sendable {
+    struct Entry: Decodable, Sendable { let ne: String, asks: [String], v: String }
+    /// From here on a line means as good as the same. Tried on 52 questions: above it none was wrong, below it most were.
+    static let near: Float = 0.9
+    static let shared: Checked = { do { return try Checked(Data(contentsOf: Bundle.module.url(forResource: "checked", withExtension: "json")!)) } catch { fatalError("checked.json can't be read: \(error)") } }()
+    let all: [Entry]
+    private let v: [[Float]], bags: [[Set<String>]]
+    init(_ d: Data) throws { all = try JSONDecoder().decode([Entry].self, from: d); v = all.map { FamilyMemory.numbers(Data(base64Encoded: $0.v)!) }; bags = all.map { $0.asks.map(TalkRules.bag) } }
+
+    private static let no: Set<String> = ["not", "no", "never"]
+    private static func isNo(_ b: Set<String>) -> Bool { b.contains { no.contains($0) || $0.hasSuffix("n't") || $0 == "dont" || $0 == "cant" } }
+    /// The checked line for something in English, the way the learner says it to an elder, with the English that goes with it. Nil when there's none: then nothing is made up.
+    func line(for english: String, _ q: [Float]?, _ rules: TalkRules) -> Line? {
+        let b = TalkRules.bag(english); guard !b.isEmpty else { return nil }
+        let fits = { (i: Int) in !rules.faults(all[i].ne, after: [], says: "2h", english: "").contains { $0.weight > 1 } }, made = { (i: Int, a: Int) in Line(ne: all[i].ne, ro: Sounds.latin(all[i].ne), en: all[i].asks[a]) }
+        for i in all.indices { if let a = bags[i].firstIndex(of: b), fits(i) { return made(i, a) } }
+        guard let q else { return nil }
+        let best = all.indices.map { ($0, FamilyMemory.dot(q, v[$0])) }.filter { $0.1 >= Self.near && Self.isNo(bags[$0.0][0]) == Self.isNo(b) }.sorted { $0.1 > $1.1 }
+        return best.first { fits($0.0) }.map { made($0.0, 0) }
+    }
+    /// What a word or a line of the list means.
+    func meaning(of ne: String) -> Line? { let k = Self.key(ne); return k.isEmpty ? nil : all.first { Self.key($0.ne) == k }.map { Line(ne: $0.ne, ro: Sounds.latin($0.ne), en: $0.asks[0]) } }
+    static func key(_ s: String) -> [String] { TalkRules.nepali(s).map(TalkRules.plain) }
+}
