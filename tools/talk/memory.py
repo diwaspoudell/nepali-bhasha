@@ -41,10 +41,11 @@ class Memory:
         """by: "them" (the learner), a person of the family, or "" for what's simply so. knows: who was there or was told."""
         v = s.m.keep(ne, en); hub = [float(b @ v) for b in s.m.any]; s.all.append({"en": en, "ne": ne, "by": by, "knows": set(knows), "day": day, "talk": talk, "secret": secret, "via": via, "v": v, "hub": HUB * sum(hub) / len(hub), "words": words(ne + " " + en)})
 
-    def find(s, line, who, most=2, not_from="", floor=None, own=False, mine=False):
+    def find(s, line, who, most=2, not_from="", floor=None, own=False, mine=False, life=True):
         """What this line brings up for this person, best first. Lines of the talk that's going on (not_from) aren't looked for, the model still has them in front of it. own: only what was said in a talk. mine: only what the learner said, and when nothing of it stands out, the newest two."""
         k = [x for x in s.all if who in x["knows"] and not (not_from and x["talk"] == not_from) and (own and x["by"] or not own and x["by"] != who)]
         k = [x for x in k if not (x["by"] == "them" and (asking(x["ne"] or x["en"]) or len(x["words"]) < 2))]    # what they only asked, or हजुर, tells nothing about them
+        if not life: k = [x for x in k if x["by"]]
         if mine: k = [x for x in k if x["by"] == "them"]
         if not k: return []
         q = s.m.ask(line); near = [float(q @ x["v"]) - x["hub"] for x in k]; mid = sum(near) / len(near); score = [(n - mid) / SPREAD if len(k) > 2 else 0 for n in near]
@@ -89,9 +90,12 @@ def told(x, who, now=""):
 MINE = re.compile(r"(?<![\u0900-\u097f])(?:मैले|मेरो|मेरी|मलाई|म)(?![\u0900-\u097f])|\b(?:I|my)\b")
 
 
+GUARD = one.GUARD    # their own life comes up when they're asked about it, not when the learner tells some news
+
+
 def look(memory, l, who, id=""):
     """Asked what they said themselves, the learner's own lines are looked through, and less is enough."""
-    back = bool(agent.PAST.search(l)); return memory.find(l, who, not_from=id, own=back, floor=FLOOR - 1.5 if back else None, mine=back and asking(l) and bool(MINE.search(l)))
+    back = bool(agent.PAST.search(l)); return memory.find(l, who, not_from=id, own=back, floor=FLOOR - 1.5 if back else None, mine=back and asking(l) and bool(MINE.search(l)), life=not GUARD or asking(l))
 
 
 def recall(memory, l, who, id="", day=()):
