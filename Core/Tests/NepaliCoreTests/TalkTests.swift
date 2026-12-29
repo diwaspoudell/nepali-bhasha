@@ -145,7 +145,7 @@ struct TalkTests {
             for w in ways { #expect(c.line(for: w, nil, rules)?.ne == ne, "\(w)"); #expect(rules.howTo("How do I say \(w)").flatMap { c.line(for: $0, nil, rules)?.ne } == ne, "how do I say \(w)") }
         }
         // तपाईं, त्यो and तरकारी begin like तँ in the plain spelling and were held back for it; what's only said to someone younger still is.
-        #expect(["what's your name?", "What's that?", "vegetables", "flower", "did you go to school?"].map { c.line(for: $0, nil, rules)?.ne } == ["तपाईंको नाम के हो?", "त्यो के हो?", "तरकारी", "फूल", nil])
+        #expect(["what's your name?", "What's that?", "vegetables", "flower", "Have you eaten?", "did you go to school?", "where are you?"].map { c.line(for: $0, nil, rules)?.ne } == ["तपाईंको नाम के हो?", "त्यो के हो?", "तरकारी", "फूल", "खाना खानुभयो?", nil, nil])
         #expect(["तपाईंलाई", "तिर्खा", "तँलाई", "तिम्रो"].map { rules.faults($0, after: [], says: "2h").contains { $0.what == "says तिमी" } } == [false, false, true, true])
         #expect(["are you hungry?", "I'm not hungry", "don't say that again"].allSatisfy { c.line(for: $0, nil, rules) == nil })
         let m = Told([]), t = talk(m); await #expect(throws: FreeTalk.Trouble.unchecked) { try await t.answer("How do I say \"my bees are angry\"?") }; #expect(t.turns.isEmpty); #expect(await m.asked.isEmpty)

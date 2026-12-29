@@ -8,18 +8,19 @@ struct Checked: Sendable {
     static let near: Float = 0.93
     static let shared: Checked = { do { return try Checked(Data(contentsOf: Bundle.module.url(forResource: "checked", withExtension: "json")!)) } catch { fatalError("checked.json can't be read: \(error)") } }()
     let all: [Entry]
-    private let v: [[Float]], bags: [[Set<String>]]
-    init(_ d: Data) throws { all = try JSONDecoder().decode([Entry].self, from: d); v = all.map { FamilyMemory.numbers(Data(base64Encoded: $0.v)!) }; bags = all.map { $0.asks.map(TalkRules.bag) } }
+    private let v: [[Float]], said: [[[String]]]
+    init(_ d: Data) throws { all = try JSONDecoder().decode([Entry].self, from: d); v = all.map { FamilyMemory.numbers(Data(base64Encoded: $0.v)!) }; said = all.map { $0.asks.map(TalkRules.stems) } }
 
     private static let no: Set<String> = ["not", "no", "never"]
-    private static func isNo(_ b: Set<String>) -> Bool { b.contains { no.contains($0) || $0.hasSuffix("n't") || $0 == "dont" || $0 == "cant" } }
+    private static func isNo(_ b: [String]) -> Bool { b.contains { no.contains($0) || $0.hasSuffix("n't") || $0 == "dont" || $0 == "cant" } }
     /// The checked line for something in English, the way the learner says it to an elder, with the English that goes with it. The list is checked already, so the rules for what the model makes up don't apply to it, only the one on how an elder is spoken to; for single words not even that one (फूल looks like a verb to it). Nil when there's none: then nothing is made up.
     func line(for english: String, _ q: [Float]?, _ rules: TalkRules) -> Line? {
-        let b = TalkRules.bag(english); guard !b.isEmpty else { return nil }
+        let b = TalkRules.stems(english) // in their order: "where are you" isn't "where you are"
+       ; guard !b.isEmpty else { return nil }
         let fits = { (i: Int) in all[i].word == true || !rules.isTooFamiliar(all[i].ne) }, made = { (i: Int, a: Int) in Line(ne: all[i].ne, ro: Sounds.latin(all[i].ne), en: all[i].asks[a]) }
-        for i in all.indices { if let a = bags[i].firstIndex(of: b), fits(i) { return made(i, a) } }
+        for i in all.indices { if let a = said[i].firstIndex(of: b), fits(i) { return made(i, a) } }
         guard let q else { return nil }
-        let best = all.indices.map { ($0, FamilyMemory.dot(q, v[$0])) }.filter { $0.1 >= Self.near && !all[$0.0].asks[0].contains(". ") && Self.isNo(bags[$0.0][0]) == Self.isNo(b) }.sorted { $0.1 > $1.1 }
+        let best = all.indices.map { ($0, FamilyMemory.dot(q, v[$0])) }.filter { $0.1 >= Self.near && !all[$0.0].asks[0].contains(". ") && Self.isNo(said[$0.0][0]) == Self.isNo(b) }.sorted { $0.1 > $1.1 }
         return best.first { fits($0.0) }.map { made($0.0, 0) }
     }
     /// What a word or a line of the list means.

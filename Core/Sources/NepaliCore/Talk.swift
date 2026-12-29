@@ -83,10 +83,12 @@ public final class TalkRules: @unchecked Sendable { // nothing here changes once
         for e in ends where w.hasSuffix(e) { let r = String(w.dropLast(e.count)); return r.isEmpty ? w : r }
         return w
     }
-    static func bag(_ s: String) -> Set<String> {
-        var out: Set<String> = [], now = ""
-        for c in s.lowercased().unicodeScalars { if (c.value >= 97 && c.value <= 122) || c == "'" { now.unicodeScalars.append(c) } else if !now.isEmpty { out.insert(stem(now)); now = "" } }
-        if !now.isEmpty { out.insert(stem(now)) }
+    static func bag(_ s: String) -> Set<String> { Set(stems(s)) }
+    /// The words of an English line in their order, without their endings.
+    static func stems(_ s: String) -> [String] {
+        var out: [String] = [], now = ""
+        for c in s.lowercased().unicodeScalars { if (c.value >= 97 && c.value <= 122) || c == "'" { now.unicodeScalars.append(c) } else if !now.isEmpty { out.append(stem(now)); now = "" } }
+        if !now.isEmpty { out.append(stem(now)) }
         return out
     }
 
@@ -263,7 +265,7 @@ public final class TalkRules: @unchecked Sendable { // nothing here changes once
     private static let you = ["तिमी", "तिम्र", "तेरो"].map(plain)
     private static func isYou(_ word: String, _ p: String) -> Bool { word.hasPrefix(scalars: "तँ") || you.contains { p.hasPrefix(scalars: $0) } }
     /// Said to an elder it would be too familiar: तिमी, or a verb that goes with it.
-    func isTooFamiliar(_ s: String) -> Bool { Self.nepali(s).contains { let p = Self.plain($0), t = tags(p); return Self.isYou($0, p) || !t.isEmpty && t.isSubset(of: [.timi, .order]) } }
+    func isTooFamiliar(_ s: String) -> Bool { Self.nepali(s).contains { w in let p = Self.plain(w), t = tags(p); return Self.isYou(w, p) || w.unicodeScalars.count > 1 && ["यौ", "छौ", "ऊ"].contains { w.hasSuffix(scalars: $0) } || !t.isEmpty && t.isSubset(of: [.timi, .order]) } }
     /// Nothing found isn't the same as good Nepali.
     public func faults(_ reply: String, after talk: [TalkTurn], says: String = "2m", english: String = "") -> [Fault] {
         let ws = Self.nepali(reply), ps = ws.map(Self.plain), mine = talk.filter { !$0.isLearner }.map(\.text); var out: [Fault] = []
