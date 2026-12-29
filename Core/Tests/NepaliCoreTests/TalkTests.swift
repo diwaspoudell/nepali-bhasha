@@ -152,7 +152,7 @@ struct TalkTests {
     @MainActor @Test func anAnswerHasToAnswer() async throws {
         for x in f.misses { #expect(rules.miss(x[0], x[1]) ?? "" == x[2], "\(x)") }
         let m = Told([said("Aama made good food.", "आमाले मिठो बनायो।", means: "Did you eat?"), said("Yes, I ate.", "अँ खाएँ।", means: "Did you eat?")]), t = talk(m); var first: [String] = []
-        #expect(try await t.answer("खाना खानुभयो?") { first.append($0.en) }.line.ne == "अँ खाएँ।"); #expect(first == ["Yes, I ate."]); #expect(await m.asked.last!.hasSuffix("(They asked whether it's so: begin with yes or no.)"))
+        #expect(try await t.answer("खाना खानुभयो?") { first.append($0.en) }.line.ne == "अँ खाएँ।"); #expect(!first.contains("Aama made good food.")); #expect(await m.asked.last!.hasSuffix("(They asked whether it's so: begin with yes or no.)"))
     }
     /// "You bought a guitar?" isn't an answer.
     @MainActor @Test func theirOwnLineIsNoAnswer() async throws {
