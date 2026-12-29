@@ -161,16 +161,20 @@ def echo(en, means):
     a, b = two.bag(re.split(r"(?<=[.?!])\s", en)[0]) - two.DULL, two.bag(means) - two.DULL; return len(a) > 1 and len(a & b) >= .6 * len(a) and len(a - b) < 2
 
 
+GUARD = os.environ.get("GUARD", "1") == "1"    # answers.py: does the answer answer?
+
+
 def reply(who, talk, lex, level="", tries=2, port=0, mind=None):
     """Written once. Only a heavy fault (3 or more) has it written again."""
-    import check
+    import answers, check
     global JUDGE; line = talk[-1]["content"]; old = [] if two.LOST.search(line) else talk[:-1]; JUDGE = lambda ne, en: sum(w for w, _ in check.check(straight(ne, line), old, free.PEOPLE[who]["says"], lex, en) if w > 1)
     ms, all_ = 0, []
     for i in range(tries):
         q = reading(who, talk, level, mind)
-        if i: a = next((y[13:] for y in all_[-1]["faults"] if y.startswith("again about: ")), ""); q[-1]["content"] += f" (Not about {a} again, answer what they said.)" if a else " (That's only what they said. What do you say to it?)" if "their own line" in all_[-1]["faults"] else " (Say it another way.)"
+        if i: a = next((y[13:] for y in all_[-1]["faults"] if y.startswith("again about: ")), ""); q[-1]["content"] += f" (Not about {a} again, answer what they said.)" if a else " (That's only what they said. What do you say to it?)" if "their own line" in all_[-1]["faults"] else next((f" ({answers.HINTS[y[9:]]})" for y in all_[-1]["faults"] if y.startswith("missing: ")), " (Say it another way.)")
         r = free.ask(q, port, temperature=.4 if i == 0 else .8, seed=5 + i + len(talk) + 100 * int(os.environ.get("SEED", "0")), max_tokens=130); ms += r["ms"]; p = parse(r["text"]); p["text"] = straight(p["text"], talk[-1]["content"])
         f = check.check(p["text"], [] if two.LOST.search(talk[-1]["content"]) else talk[:-1], free.PEOPLE[who]["says"], lex, p["en"]); all_.append({**p, "faults": [y for _, y in f], "w": sum(x for x, _ in f), "out": r.get("out"), "in": r.get("in")})
         if ORDER == "e" and echo(p["en"], p["means"]): all_[-1]["w"] += 3; all_[-1]["faults"].append("their own line")
+        elif ORDER == "e" and GUARD and p["en"] and (x := answers.miss(p["means"], p["en"])): all_[-1]["w"] += 3; all_[-1]["faults"].append("missing: " + x)
         if all_[-1]["w"] < 3 and p["en"]: break
     b = min(all_, key=lambda x: x["w"]); return {**b, "ms": ms, "tries": all_}

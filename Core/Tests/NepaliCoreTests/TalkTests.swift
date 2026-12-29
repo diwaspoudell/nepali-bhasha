@@ -129,6 +129,12 @@ struct TalkTests {
     @Test func whatALineAsksOfThem() {
         #expect(["झ्याल बन्द गरिदिनुस् न।", "ढोका लगाउनुहोस्", "चिया बनाइदिऊँ?", "पानी खानुहुन्छ?", "के गरूँ?", "के खानुहुन्छ?", "अलि बिस्तारै भन्नुस् न", "म आउँछु।", "खाना पाक्यो?"].map { l in rules.file.acts.firstIndex { $0[1] == rules.act(l) } } == [0, 0, 1, 2, nil, nil, nil, nil, 3])
     }
+    /// The button "How do I say…": the word itself, and never "ask your father". To an elder nobody says तिमी.
+    @MainActor @Test func howDoISay() async throws {
+        #expect(["How do I say \"expensive\"?", "How do you say \"I'm tired\"?", "how do I say help me in Nepali", "What's the Nepali word for window?", "म आएँ"].map(rules.howTo) == ["expensive", "I'm tired", "help me", "window", nil])
+        let m = Told([said("Eat.", "खाना खाऊ।", means: "I'm hungry")]), t = talk(m); #expect(try await t.answer("How do I say \"expensive\"?").line == Line(ne: "महँगो", ro: Sounds.latin("महँगो"), en: "expensive")); #expect(await m.asked.isEmpty)
+        #expect(t.home.memory.all.isEmpty); #expect(t.turns.count == 2); #expect(try await t.answer("भोक लाग्यो").line.ne == "खाना खाऊ।")
+    }
     /// Of their husband or wife they speak with respect.
     @Test func eldersAreSpokenOfWithRespect() {
         #expect(["बुवा क्रिकेट हेर्यो।", "बुवा क्रिकेट हेर्नुभयो।", "बुवाको चस्मा हरायो।", "आमाले बनाएको अचार बिग्रियो।", "आमा, यो बिग्रियो।"].map { rules.faults($0, after: []).contains { $0.what.hasPrefix("no respect") } } == [true, false, false, false, false])
@@ -173,6 +179,9 @@ struct TalkTests {
         // asked about her own day she has it at hand, and never "nothing was told"; asked what they said, she gets what they said, not what they asked
         let own = Told([said("I swept.", "आँगन बढारेँ।"), said("A guitar.", "गितार।"), said("I ate rice.", "भात खाएँ।")]), o = FreeTalk(aama, home: home, mind: own, calendar: c, now: { d1 }); _ = try await o.answer("तपाईंले आज के गर्नुभयो?"); #expect(await own.asked.last!.contains("today: I dried chillies. / today: I swept the yard."))
         _ = try await o.answer("मैले के भनेको थिएँ, सम्झना छ?"); #expect(await own.asked.last!.contains("मैले गितार किनेँ")); #expect(await !own.asked.last!.contains("के गर्नुभयो")); _ = try await o.answer("तपाईंले हिजो के खानुभयो?"); #expect(await !own.asked.last!.contains(Recall.shared.file.nothing))
+        // two hours at the bank bring up no story of his way to school, a question about it does
+        let bank = Told([said("That's long.", "धेरै भयो।"), said("Two hours.", "दुई घण्टा।")], isSensing: true), q = FreeTalk(buwa, mind: bank, calendar: c, now: { d1 }); _ = try await q.answer("आज बैंकमा दुई घण्टा लाइन बसेँ"); #expect(await !bank.asked.last!.contains("walked two hours"))
+        _ = try await q.answer("स्कुल जान दुई घण्टा हिँड्नुहुन्थ्यो?"); #expect(await bank.asked.last!.contains("walked two hours"))
         #expect([("आमा आज के गर्नुभयो", "aama"), ("बुवाले आज के गर्नुभयो?", "aama"), ("कमला सानिमाले के भन्नुभयो?", "buwa"), ("अहिले के गर्दै हुनुहुन्छ?", "buwa")].map { Recall.shared.isAboutThem($0.0, $0.1) } == [true, false, false, true])
         let his = Told([said("From Aama.", "आमाले।"), said("No.", "छैन।")]), b = FreeTalk(buwa, home: home, mind: his, calendar: c, now: { d2 }); _ = try await b.answer("गितार बजाऊँ?"); #expect(await his.asked.last!.contains("Aama told you (yesterday) what they had said: \"मैले गितार किनेँ\"")); _ = try await b.answer("हाकिम रिसाए"); #expect(await !his.asked.last!.contains("डर"))
         var h = home; h.forget("aama"); #expect(h.isEmpty); #expect(FreeTalk(buwa, home: h, mind: m).home == h)

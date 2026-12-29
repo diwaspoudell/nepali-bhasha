@@ -252,6 +252,7 @@
    "They ask whether that's so. Begin with yes or no."
   ]
  ],
+ "howto": "^\\W*(?:how (?:do|would|can|should) (?:i|you|we) say|what(?:'s| is) the nepali (?:word )?for)\\W+(.+?)\\W*(?: in nepali\\W*)?$",
  "lost": "बुझिन|बुझेन|फेरि भन|के भन्नु ?भ|सुनिएन|(?:बिस्तारै|ढिलो|चर्को|ठूलो स्वरमा|फेरि) ?(?:भन|बोल)|say it slow|speak (?:slow|up|loud)|slower|louder|don't understand|didn't understand|say (it|that) again|what does that mean",
  "past": "हिजो|अस्ति|सम्झ|भनेको|भनेकी|बिर्स|yesterday|last time|remember|told you|I said",
  "hush": "नभन(?!े)|नसुना|थाहा नदि|थाहा नहोस्|भन्नु ?(हुन्न|हुँदैन|भएन)|भन्नुहुन्न|गोप्य|सेक्रेट|don.?t (tell|let)|do not tell|\\bsecret|between (us|you and me)|to yourself|mustn.?t know",

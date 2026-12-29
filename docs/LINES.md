@@ -12,7 +12,7 @@ Nor is what a free talk is made from (`talk.json`, `words.txt`): it stands in `d
 
 | Where it comes from | Pieces |
 | --- | ---: |
-| course list (`course.json`) | 5206 |
+| course list (`course.json`) | 5207 |
 | earlier lessons (`content.json`, `things.json`, `answers.json`) | 3396 |
 | neither | 43723 |
 

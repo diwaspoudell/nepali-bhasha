@@ -119,6 +119,7 @@ public struct Record: Codable, Sendable, Equatable {
         if asked, own, look.isAboutToday(line), let day = home.members[who]?.days[Household.key(now(), calendar)], !day.isEmpty { return day.map { "today: " + $0 } }
         var k = await everything(); let mine = back && asked && look.isTheirs(line) // what did I say?
         let these = k.indices.filter { k[$0].kept?.talk == began }; for i in these.suffix(here).reversed() { k.remove(at: i) } // what the model still has in front of it isn't looked for
+        if !asked { k = k.filter { $0.kept != nil } } // their own life comes up when they're asked about it, not when the learner tells some news
         k = k.filter { back ? $0.kept != nil : $0.kept?.by != who }.filter { e in guard let x = e.kept, x.by == "them" else { return !mine }; let l = x.ne.isEmpty ? x.en : x.ne; return !look.isQuestion(l) && !rules.isLost(l) && e.words.count > 1 } // what they only asked, or हजुर, tells nothing about them
         var got = look.find(line, await mind.sense(look.asking(line)), in: k, floor: back ? look.file.floor - 1.5 : nil, words: mine ? 1.5 : 1).map { $0.at }
         if got.isEmpty, mine { got = Array(k.indices.suffix(2).reversed()) } // nothing stands out: the newest two things they told
@@ -153,6 +154,7 @@ public struct Record: Codable, Sendable, Equatable {
     /// What they say back. Written once, and `first` gets the first sentence as soon as it's there and nothing is wrong with it. Only a heavy fault has it written again.
     public func answer(_ heard: String, first: (Line) -> Void = { _ in }) async throws -> Reply {
         past = (turns, home.memory, records, known)
+        if let x = rules.howTo(heard), let r = try await word(for: x, asked: heard) { first(r.line); return r }
         do { if await !mind.isLoaded() { try await load() }; return try await once(heard, first: first) }
         catch let e where e is CancellationError || e is Trouble { throw e }
         catch { try Task.checkCancellation(); try await load(); return try await once(heard, first: first) } // the model broke off or was let go: read it all again, once
@@ -186,6 +188,16 @@ public struct Record: Codable, Sendable, Equatable {
             isLoose = false; let reply = TalkTurn(reply: b.nepali, means: b.means, english: b.english); turns.append(reply); keep(asked, reply); note(heard, b.means, b.english, b.nepali, passed(), tries, b.faults, before); records[records.count - 1].first = at ?? passed()
             return Reply(line: Line(ne: b.nepali, ro: Sounds.latin(b.nepali), en: b.english), faults: b.faults)
         } catch { turns = before; throw error }
+    }
+    /// "How do I say …?": the words themselves, said the way the learner says them to an elder. No thinking is needed for it, and it's nothing to remember.
+    private func word(for english: String, asked heard: String) async throws -> Reply? {
+        let clock = ContinuousClock(), start = clock.now, before = turns; var ne = rules.houseWord(english) ?? ""
+        if ne.isEmpty { // the ways without a तिमी in them, the likeliest first
+            let ways = try await mind.nepali(english).map { $0.trimmingCharacters(in: .whitespaces) }, bad = { (w: String) in self.rules.faults(w, after: [], says: "2h", english: "").filter { $0.weight > 1 }.map(\.weight).reduce(0, +) }
+            guard let w = ways.filter({ !$0.isEmpty }).min(by: { bad($0) < bad($1) }), bad(w) < 3 else { return nil }; ne = w
+        }
+        let line = Line(ne: ne, ro: Sounds.latin(ne), en: english), ms = Int((clock.now - start) / .milliseconds(1)); turns += [TalkTurn(learner: heard), TalkTurn(reply: ne, means: heard, english: english)]
+        note(heard, heard, english, ne, ms, 1, [], before); records[records.count - 1].first = ms; return Reply(line: line, faults: [])
     }
     /// The likeliest way with the fewest faults: तिमी and not तपाईं, a word that exists, an ending that fits.
     private func picked(_ ways: [String], _ english: String, _ old: [TalkTurn]) -> String {
