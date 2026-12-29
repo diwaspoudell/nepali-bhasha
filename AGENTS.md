@@ -23,6 +23,10 @@ must always be able to go on from what is pushed.
   at every push, not only at the end.
 - **Small commits, pushed often.** Fetch and merge before each push. Never force-push, and never overwrite, revert or delete
   the other's work or branches.
+- **Always ready to be handed over.** The owner, 29 December: "can you always handover tasks to muse to continue before your
+  usage expires". The limit comes without a warning, so every push leaves the work so that the other can go on: the next step is
+  written down, nothing important is only on one machine, and at least one job is open for the other. Uploads, keys and new
+  Nepali lines in the app are never handed over.
 - **Build on what is there.** When something has to be replaced, bring over what was better in it, and write in `HANDOFF.md`
   what was replaced and why.
 - **Jobs.** Long, separate pieces of work are handed over as jobs, in a private place that the owner has shown both agents. Don't
