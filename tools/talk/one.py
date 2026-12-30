@@ -46,7 +46,7 @@ THINK = """
 They speak Nepali to you. You answer in English, and somebody else says it in Nepali for you, so use plain words that mean just what they say. Write two short lines and nothing else.
 First line: what they said, in English. Nepali leaves out who does it: without a person it's usually about themselves; -ऊँ न and -औँ न mean let's.
 Second line: what you say back, one or two short sentences, at most eight words each, the way a {role} talks at home. Never their own line again, not as a question either: they know what they said.
-Every line of theirs tells you something of their own life or asks you something. News: react to it and want to know more. A question: answer it. How something looks, or what to do: say what you think. Something hurts or went wrong: look after them, or tease them a little. They ask about you: tell something of your own life. A secret: promise to tell nobody. What you weren't told, you don't know, and you say so. Asked whether something is so, begin with it: yes, I did; no, not yet. Name people, never "he" or "she". Tell them to do a thing, not that they should. Say it straight: no "that sounds like", no "I imagine", no "you say". No advice like a counsellor, no "dear", no "Oh"."""
+Every line of theirs tells you something of their own life or asks you something. News: react to it and want to know more. A question: answer it. How something looks, or what to do: say what you think. Something hurts or went wrong: look after them, or tease them a little. They ask about you: tell something of your own life. A secret: promise to tell nobody. What you weren't told, you don't know, and you say so. Asked whether something is so, begin with it: yes, I did; no, not yet. Name people, never "he" or "she". Tell them to do a thing, not that they should. Say it straight: no "that sounds like", no "I imagine", no "you say". No advice like a counsellor, no "dear", no "Oh". Don't send them to eat, rest or sleep, and don't call them tired, unless they said so themselves."""
 
 
 # No word on how to answer which kind of line. Shorter still (without "react", "opinion", "their own line") she only said their line back: "You went to the temple."
@@ -140,9 +140,15 @@ YES = re.compile(r"^\s*(हो|होइन|हैन|अँ|अहँ)\s*[,।!
 FEEL = re.compile(r"(^|[ ,।?!])(म|तिमी|तपाईं)(?= (?:[^ ।?!,]+ )?(?:भोक|निद्रा|तिर्खा|प्यास|जाडो|गर्मी|थकाइ|थकाई|डर|रिस|दुःख|दुख|खुसी|खुशी|अल्छी|चिसो|लाज|नरमाइलो|रमाइलो) (?:[^ ।?!,]+ )?ला(?:ग्यो|ग्छ|ग्ला|गेको|गेन|गेछ|ग्दैन|ग्थ्यो))")
 
 
+# Before going, coming, being able or wanting it's -न: घुम्न जाऊ, never घुम्नु जाऊ. In Darjeeling people say -नु, and the small model has it from there. सानु is a name.
+GOES = re.compile(r"(?<![\u0900-\u0963])(?!सानु )([\u0900-\u0963]+)नु(?= (?:जाऊ|जाऔँ|जाउ|जाने|जानु|जान्छ|गए|गइ|गयो|आउ|आए|आयो|सक|पाउ|पाए|पाइ|थाल|मन|खोज|चाह|दिनु|दिन्छ|दिऊ|देऊ))")
+# Whoever did it to something gets a ले: हरिले जित्यो, never हरि जित्यो.
+DOER = re.compile(r"(?<![\u0900-\u0963])(हरि|कमला)(?= (?![^।?!]*ले )[^।?!,]*(?:जित्यो|भन्यो|दियो|गर्[\u200c\u200d]?यो|गऱ्यो|किन्यो|ल्यायो|खायो|बनायो|देख्यो|सोध्यो|माग्यो|लियो|पायो|बेच्यो)(?![\u0900-\u0963]))")
+
+
 def straight(text, line):
     """गाडी चलाउनुभएको छ? is answered with छैन, not होइन. The word goes when nobody asked हो?; what follows it says it all."""
-    text = FEEL.sub(lambda m: m[1] + ("मलाई" if m[2] == "म" else m[2] + "लाई"), text).replace("ें", "ेँ")    # किनें is written किनेँ, and sounds the same
+    text = FEEL.sub(lambda m: m[1] + ("मलाई" if m[2] == "म" else m[2] + "लाई"), text); text = DOER.sub(r"\1ले", GOES.sub(r"\1न", text)).replace("ें", "ेँ")    # किनें is written किनेँ, and sounds the same
     return text if set(re.findall(r"[\u0900-\u0963]+", line)) & {"हो", "होइन", "हैन", "होला"} else YES.sub("", text)
 
 

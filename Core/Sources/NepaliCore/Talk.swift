@@ -24,7 +24,7 @@ public struct Fault: Codable, Sendable, Equatable { public var weight: Int, what
 
 public final class TalkRules: @unchecked Sendable { // nothing here changes once it's read
     public struct Person: Decodable, Sendable { public var says, who, how, others: String; public var always, wants: [String] }
-    struct File: Decodable { var version: String, people: [String: Person], places: [Place], says, names, calls: [String: String], bonds: [String: [String]], rules, one, enter, day, remember, pass, lost, howto, howtoNe, means: String, misses, missHints: [String: String], noPeople: [String], past, hush, back, odd, yes, feel, should: String, spoken: [String], plain: [String], areas: [String], aims: [String: String], levels: [String: String], dull: [String], glossary, acts: [[String]], hindi, book, stems, helps, tails, ends: [String], third, later: String, small, happens, besides: [String], sounds: Sounding }
+    struct File: Decodable { var version: String, people: [String: Person], places: [Place], says, names, calls: [String: String], bonds: [String: [String]], rules, one, enter, day, remember, pass, lost, howto, howtoNe, means: String, misses, missHints: [String: String], noPeople: [String], past, hush, back, odd, yes, feel, goes, doer, should: String, spoken: [String], plain: [String], areas: [String], aims: [String: String], levels: [String: String], dull: [String], glossary, acts: [[String]], hindi, book, stems, helps, tails, ends: [String], third, later: String, small, happens, besides: [String], sounds: Sounding }
     /// What the reading aloud goes by: tools/talk/sounds.py says what each list is for.
     struct Sounding: Decodable { var keep, not, both, after, maybe, give, endings: [String] }
     /// Whom a verb form speaks of.
@@ -241,7 +241,9 @@ public final class TalkRules: @unchecked Sendable { // nothing here changes once
     /// गाडी चलाउनुभएको छ? is answered with छैन, not होइन. The word goes when nobody asked हो?; what follows it says it all.
     func straight(_ said: String, after line: String) -> String {
         let felt = said.replacing(try! Regex(file.feel, as: (Substring, Substring, Substring).self)) { $0.output.1 + ($0.output.2 == "म" ? "मलाई" : $0.output.2 + "लाई") } // hunger and cold come to somebody: मलाई भोक लाग्यो
-        let reply = felt.replacingOccurrences(of: "\u{0947}\u{0902}", with: "\u{0947}\u{0901}", options: .literal)     // किनें is written किनेँ, and sounds the same
+        let sub = { (t: String, p: String, by: String) in try! NSRegularExpression(pattern: p).stringByReplacingMatches(in: t, range: NSRange(t.startIndex..., in: t), withTemplate: by) }
+        let reply = sub(sub(felt, file.goes, "$1न"), file.doer, "$1ले") // घुम्न जाऊ, never घुम्नु जाऊ; हरिले जित्यो, never हरि जित्यो
+            .replacingOccurrences(of: "\u{0947}\u{0902}", with: "\u{0947}\u{0901}", options: .literal)     // किनें is written किनेँ, and sounds the same
         guard Set(Self.nepali(line)).isDisjoint(with: ["हो", "होइन", "हैन", "होला"]) else { return reply }
         return reply.replacing(try! Regex(file.yes), maxReplacements: 1) { _ in "" }
     }
@@ -291,7 +293,7 @@ public final class TalkRules: @unchecked Sendable { // nothing here changes once
             for (w, p) in zip(ws, ps) { let t = tags(p); if !t.isEmpty, t.isSubset(of: [.timi, .order]) { add(3, "too familiar: " + w) } }
         }
         for s in reply.split(whereSeparator: { "।?!".contains($0) }) {
-            let q = Self.nepali(String(s)).map(Self.plain); guard q.count > 1 else { continue }
+            let q = Self.nepali(String(s)).map(Self.plain); if q.first == Self.plain("मैले"), q.dropFirst().allSatisfy({ $0 == "त" }) { add(3, "who, and not what") }; guard q.count > 1 else { continue }
             let verb = { (not: [String]) in q.reversed().first { !self.tags($0).isEmpty && !not.contains($0) } }
             if ["म", "मैले"].contains(q[0]), !s.contains(","), !file.besides.contains(where: { Self.plain(String(s)).contains($0) }), let v = verb(["न", "नि"]), tags(v).isDisjoint(with: [.i, .we, .nobody, .order]) { add(3, "म with " + v) }
             let raw = Self.nepali(String(s)); if says == "2m", raw.last == "न", raw[raw.count - 2].hasSuffix(scalars: "नु") { add(1, "not an order: " + raw[raw.count - 2]) } // जाऊ न, जानुस् न or जानु है, never जानु न

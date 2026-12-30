@@ -116,6 +116,7 @@ def check(reply, talk, says, lex, en=""):
     # म with someone else's verb at the end
     for s in re.split(r"[।?!]", reply):
         q = [plain(w) for w in WORD.findall(s)]
+        if q[:1] == [plain("मैले")] and set(q[1:]) <= {"त"}: out.append((3, "who, and not what"))    # "I did." isn't मैले।
         if len(q) > 1 and q[0] in ("म", plain("मैले")) and not ("," in s or any(plain(x) in plain(s) for x in ELSE)):
             v = next((x for x in reversed(q) if tags(x) and x not in ("न", "नि")), None); t = tags(v) if v else set()
             if t and not t & {"1", "1p", "x", "imp"} : out.append((3, "म with " + v))
