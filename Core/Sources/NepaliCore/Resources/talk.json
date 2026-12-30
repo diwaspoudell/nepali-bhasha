@@ -401,16 +401,24 @@
    "$1Very good."
   ],
   [
-   "(^|[.?!] )Good (?:job|work)[.!](?= |$)",
+   "(^|[.?!] )Good (?:job|work|choice)[.!?](?= |$)",
    "$1Very good."
   ],
   [
-   "(^|[.?!] )Good (?:job|work), ",
+   "(^|[.?!] )Good (?:job|work|choice), ",
    "$1Good, "
   ],
   [
    "\\bWhat kind of ",
    "Which "
+  ],
+  [
+   "\\bKeep it up\\b",
+   "Keep going"
+  ],
+  [
+   "(^|[.?!] )(?:How unfortunate|(?:That(?: is|'s) |What )?bad luck)[.!](?= |$)",
+   "$1How bad!"
   ],
   [
    "\\bStop (cry|worry|shout|laugh|think|talk|complain|fight|push|hurry)ing\\b",

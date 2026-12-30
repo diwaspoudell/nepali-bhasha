@@ -64,6 +64,7 @@ struct TalkTests {
         #expect(rules.straight("होइन, म गाडीमा मात्र चढेको छु।", after: "गाडी चलाउनुभएको छ?") == "म गाडीमा मात्र चढेको छु।" && rules.straight("हो, त्यही हो।", after: "यो तपाईंको हो?") == "हो, त्यही हो।" && rules.straight("हो।", after: "छ?") == "हो।" && rules.straight("अदुवा किनें।", after: "") == "अदुवा किनेँ।")
         #expect(!rules.faults("झगडा कोसँग?", after: []).contains { $0.what.hasPrefix("too low") })
         #expect(["अँ घुम्नु गएको।", "भेट्नु जाऊ, काम गर्नु पर्छ।", "सानु जान्छ।", "हरि जित्यो, म हारेँ।", "हरि आयो।", "छिटो दौडिएको हुन्छ।", "खाएको हुन्छ र?"].map { rules.straight($0, after: "x") } == ["अँ घुम्न गएको।", "भेट्न जाऊ, काम गर्नु पर्छ।", "सानु जान्छ।", "हरिले जित्यो, म हारेँ।", "हरि आयो।", "छिटो दौडिएको होला।", "खाएको हुन्छ र?"])
+        #expect(["हाकिमलाई बिरामी छु भनेँ", "मालिक आउनुभयो"].map { rules.straight("मालिकले के भने?", after: $0) } == ["हाकिमले के भने?", "मालिकले के भने?"])
         #expect(rules.faults("मैले। त्यहाँ डाक्टर भेटियो।", after: []).contains { $0.what == "who, and not what" } && !rules.faults("मैले गरेँ।", after: []).contains { $0.what == "who, and not what" })
     }
     /// A model that says what it's told to, one thing after the other, a few letters at a time. What `said` wrote behind a line is how the small model says it, sentence by sentence.

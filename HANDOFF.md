@@ -101,6 +101,17 @@ Free talk is the app, but nothing in it decided what a learner comes to next. No
 
 **Slips.** `teacher.SLIP` holds seven more that textbooks warn English speakers of (मैले गएँ, मको, दुईवटा छोरी, मसँग दाइ छ, उहाँ आयो, म भोको छु, कहिल्यै without a no). In 15,231 real spoken lines they find two. The learner sees how it's usually said only when a checked line says just that.
 
+**Two to four words (30 December).** Amuse marks our answers blind, and until now about 12 of 30 sounded like home whatever we changed. Real family talk mixed in got 14 of 15 from the same reader, so the marks are fair. Of our own marked answers those of two or three Nepali words sound like home in 33 of 50, those of six and more in 9 of 36. So the person answers in one line of two to four words now, asks more and orders less (`THINK` in `tools/talk/one.py`). On 30 new lines, blind:
+
+| | Build 25 | Now |
+| --- | --- | --- |
+| fits | 20 | 21 |
+| sounds like home | 10 | 17 |
+| both | 9 | 15 |
+| leaves the learner something to say | 7 | 24 |
+
+The mark is 27 of 30 for "sounds like home". What's left: a question that has nothing to do with the line, and words from books (व्यवहार, दुर्भाग्य). A list of words nobody says in 15,231 real lines was tried and doesn't tell good answers from bad ones (45 of 100 either way). `one.LOOSE` puts English set phrases into plain ones before they're said in Nepali ("Good job" had become a job, जागिर). `check.opposite` holds back a sentence that forbids what the English asks for ("make sure you take medicine" had become औषधि खानु हुँदैन).
+
 **Said so that it means the same.** The small model says each sentence four ways. When the likeliest is far from the English in meaning and another clearly nearer, that one is said (`FreeTalk.closer`, `one.pick`; EmbeddingGemma, which is on the phone for the memory anyway). "I think it's brave" came out as मलाई त साह्रै लाग्छ and is now मलाई त साहसी लाग्छ. The limits (0.82 and 0.045) were set on 60 sentences and looked at on 88 more: it speaks up in about 1 of 20. Two of the small model's habits are put right by rule in `one.straight`: घुम्नु जाऊ to घुम्न जाऊ, हरि जित्यो to हरिले जित्यो.
 
 `tools/talk/ability.py` has the same rules and checks the file, 134 lines that show something, 43 that must not, and 192 made-up learners. `--trace` writes the learners that the Swift test goes through. Change a pattern in `abilities.json`, add a line to the test file, run it.
