@@ -53,7 +53,7 @@
    {"id": "want", "can": "say what you feel like", "topic": "A free afternoon", "shows": "^(?!(.* )?(तपाईंलाई|तपैलाई|तिमीलाई|के|कुन|कस्तो|कति|किन)( |$)).*मन (छ|छैन|लाग)", "needs": ["like"]}
   ]},
   {"id": "L8", "step": 2, "title": "What did you do this week?", "abilities": [
-   {"id": "past", "can": "say what you did", "topic": "You wonder about their yesterday", "shows": "(?!राखेँ|रुपेँ|खाएँ|खाइसकेँ|बुझेँ|बिर्सेँ)[^ ]+(एँ|ेँ)( |$)", "needs": ["day"]},
+   {"id": "past", "can": "say what you did", "topic": "You wonder what they did yesterday", "shows": "(?!राखेँ|रुपेँ|खाएँ|खाइसकेँ|बुझेँ|बिर्सेँ)[^ ]+(एँ|ेँ)( |$)", "needs": ["day"]},
    {"id": "notpast", "can": "say what you didn't do", "topic": "A thing they meant to do", "shows": "(?!बुझिनँ|सुनिनँ|छुइनँ|छिनँ)[^ ]*[^द]िनँ( |$)|[^ ]+इनँ( |$)", "needs": ["past"]}
   ]},
   {"id": "L9", "step": 2, "title": "Are you all right?", "abilities": [
