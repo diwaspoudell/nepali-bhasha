@@ -115,7 +115,7 @@ LOOSE = [[r"(^|[.?!] )That(?: is|'s) (?:very |so |really |quite )?(?:a )?(?:good
          [r"(^|[.?!] )That(?: is|'s) (?:very |so |really |quite |too )?(?:bad|terrible|awful|not good)(?: news)?[.!](?= |$)", "$1How bad!"],
          [r"(^|[.?!] )That(?: is|'s) (?:very |so |really |quite )?(?:strange|odd|weird)[.!](?= |$)", "$1How strange!"],
          [r"(^|[.?!] )That(?: is|'s) (?:very |so |really |quite )?(scary|hard|difficult|expensive|beautiful)[.!](?= |$)", "$1How $2!"],
-         [r"(^|[.?!] )(?:You (?:must|can) t|T|Now t|Please t|Come, t|Come t)ell me (?:some |all |a bit |a little )?(?:more|about it|about that)(?: about (?:it|that|this))?[.!](?= |$)", "$1Tell me."],
+         [r"(^|[.?!] )(?:You (?:must|can) t|T|Now t|Please t|Come, t|Come t)ell me (?:some |all |a bit |a little )?(?:more|about it|about that)(?: about (?:it|that|this))?[.!](?= |$)", "$1Tell me."], [r"(?<=ell me )(?:some |a bit |a little )?more (?=about )", ""],    # बिहेको कुरा भन न।, never बिहेको बारेमा थप
          [r"(^|[.?!] )You must be ([^.?!,]+)[.!](?= |$)", "$1Are you $2?"], [r"(^|[.?!] )You must have been ([^.?!,]+)[.!](?= |$)", "$1Were you $2?"],
          *[[r"(^|[.?!] )You should have " + a + r"([^.?!]*)[.!](?= |$)", "$1Did you not " + b + "?"] for a, b in ((r"(ask|call|check|clean|cook|help|look|open|pack|turn|wait|wash|watch)ed\b", "$2$3"), (r"(clos|us|sav)ed\b", "$2e$3"), (r"told\b", "tell$2"), (r"(gone)\b", "go$3"), (r"(take|see)n\b", "$2$3"), (r"come\b", "come$2"))]]    # खुसी भएको हुन्छ। is no way to say it
 

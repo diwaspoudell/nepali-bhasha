@@ -53,6 +53,7 @@ HOME = {plain(w) for f in ("bank", "phrases", "exchanges") for l in (pathlib.Pat
 TAILS = ("लाई", "ले", "को", "का", "की", "मा", "बाट", "सँग", "हरू", "हरूको", "पनि", "नै", "तिर", "भन्दा", "जस्तो", "सम्म", "मै", "कै", "लाइ", "जस्तै", "भरि", "भरी", "छेउ", "मुनि", "माथि", "अगाडि", "पछाडि", "पिच्छे", "चाहिँ", "वाला", "वालाले", "सँगै", "मात्र")
 THIRD = "|".join(plain(x) for x in "बुवा आमा दाइ दिदि काका काकि उहा हजुरवुवा हजुरआमा ससुर सासु गुरु डाक्टर मामा माइजु फुपु हरि वहा".split())
 HAPPENS = {plain(w) for w in "छ छैन थियो थिएन भयो भएन आयो आएन आउँछ आउँदैन आएको लाग्यो लागेन लाग्छ लाग्दैन हरायो रहेछ दुख्छ दुख्यो गयो गएन पर्छ पर्दैन पर्‍यो परेन".split()}      # said of oneself too: भोक लाग्यो, चस्मा हरायो
+TO_YOU = HAPPENS - {plain(w) for w in "आयो आएन आउँछ आउँदैन गयो गएन".split()} | {plain(w) for w in "चाहियो चाहिन्छ चाहिँदैन पुग्यो पुगेन दुखेन".split()}      # what comes to somebody and not what they do
 ELSE = ("हुँदा", "भएको", "बेला")
 SMALL = {plain(w) for w in "म त नि है न अनि तिमी तिम्रो मेरो छ हो के पनि यो त्यो अलि भयो गर ल मलाई तिमीलाई हुन्छ".split()}
 
@@ -135,6 +136,7 @@ def check(reply, talk, says, lex, en=""):
     for a, b in zip(re.split(r"(?<=[.?!])\s+", en), [x for x in re.split(r"[।?!]", reply) if x.strip()]):
         q = [w for w in WORD.findall(b) if tags(w) and plain(w) not in ("न", "नि", "त")]; t = tags(q[-1]) if q else set()
         if re.match(r"I('ll|'m|'d|'ve)? ", a) and t and t <= {"3l", "3m", "2m", "2l", "3h", "2h"} and not plain(q[-1]) in HAPPENS and not re.search("|".join(plain(x) for x in ("मलाई", "मेर", "हाम")), plain(b)): out.append((3, "not about me: " + q[-1]))
+        if says == "2m" and re.search(r"\b(?:did|do|have|are|were|will) you\b", a, re.I) and t and t <= {"1", "1p", "3l", "3m", "3h", "2h"} and not plain(q[-1]) in TO_YOU and not re.search("|".join(plain(x) for x in ("तिमीलाई", "तिम्रो")), plain(b)): out.append((2, "not about them: " + q[-1]))    # How far did you go?: गयौ, not गयो
     small = SMALL; me = set(ps) - small
     for old in mine[-6:]:
         o = {plain(w) for w in WORD.findall(old)} - small
