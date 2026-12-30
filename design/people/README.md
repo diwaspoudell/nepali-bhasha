@@ -35,5 +35,8 @@ Hugging Face, plus `torch diffusers transformers pillow opencv-python-headless<5
    For the scenes: `5-pack.py ../scenes/people-2.js` with the five `v-`, and `../scenes/people-3.js` with the `n-`, the `s-` and `tea-near` (a close cut of `tea`: 290, 200 to 590, 800, made 640 wide).
    Each picture gets a strip below it with the mouth, the eyes and a depth map, which `film.js` puts back in place.
    `focus.json` says which part must stay in view.
+5. A tilted head: `5-pack.py` cuts the mouth and the eyes from fixed places, so one eye may stay open. Read their middles off the picture and
+   run `python 6-recut.py f-tea 283 276 298 212` (needs only opencv). **Look at a whole blink and an open mouth of every new picture.** The test
+   `bothEyesCloseInABlink` catches a wink.
 
 Never put a real person in here, and no readable words.

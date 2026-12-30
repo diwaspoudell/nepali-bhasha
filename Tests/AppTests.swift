@@ -2,6 +2,7 @@ import AVFoundation
 import os
 @testable import NepaliCore
 import Testing
+import UIKit
 @testable import NepaliBhasha
 
 /// One after the other, because they share one player and one microphone.
@@ -147,6 +148,21 @@ import Testing
         }
         let stock = try #require(FilmStock.shared), s = Situations.shared
         for n in Set(([s.first] + s.list).flatMap { $0.pics.values } + ["tea-near"]) { #expect(await stock.load(n) != nil, "\(n)") }
+    }
+    /// The owner on build 24: the father winked. His head is tilted, and the closed eyes reached only one of them. The change has to be about as big on both sides.
+    @Test func bothEyesCloseInABlink() throws {
+        for (n, i) in Picture.all {
+            guard let e = i.eyes else { continue }
+            let u = try #require(Bundle.main.url(forResource: n, withExtension: "jpg")), g = try #require(UIImage(contentsOfFile: u.path)?.cgImage), w = g.width, h = g.height
+            var px = [UInt8](repeating: 0, count: w * h)
+            let c = try #require(CGContext(data: &px, width: w, height: h, bitsPerComponent: 8, bytesPerRow: w, space: CGColorSpaceCreateDeviceGray(), bitmapInfo: CGImageAlphaInfo.none.rawValue)); c.draw(g, in: CGRect(x: 0, y: 0, width: w, height: h))
+            let b = e.map(Int.init); var left: Float = 0, right: Float = 0
+            for y in 0..<b[3] { for x in 0..<b[2] {
+                let r = hypot((Float(x) / e[2] - 0.5) * 2, (Float(y) / e[3] - 0.5) * 2), t = min(1, max(0, (r - 0.62) / 0.38)) // as in Film.metal
+                let d = Float(abs(Int(px[(b[1] + y) * w + b[0] + x]) - Int(px[(b[5] + y) * w + b[4] + x]))) * (1 - t * t * (3 - 2 * t)); if x * 2 < b[2] { left += d } else { right += d }
+            } }
+            #expect(left > 0.5 * right && right > 0.5 * left, "\(n) winks: \(left / right)")
+        }
     }
     @Test func theWidgetAsksOnlyForLinesYouHaveMet() throws {
         let f = URL.temporaryDirectory.appending(path: "\(UUID()).json"), c = Content.shared, a = Store(file: f); var night = Tonight("taxi")
