@@ -105,8 +105,8 @@ def reading(who, talk, level="", mind=None):
 SPOKEN = [r"[*_#]|\([^)]*\)", r"^(?:oh no|oh|ah|aw|well|hmm)\b[,!. ]*(?:dear\b[,!. ]*)?", r",? *\b(?:my dear|my child|dear|sweetie|honey|sweetheart|child|little one)\b(?=[.!?,]|$)"]
 
 
-# "You should wear a shawl" is a lecture in Nepali too (लगाउनुपर्छ). At home it's "wear a shawl": लगाऊ न.
-SHOULD = r"(^|[.?!] )(?:Maybe |Then )?[Yy]ou (?:really )?(?:should|must|need to|have to|had better) (?!not\b|n't)([a-z]+)(?![^.?!]*\?)"
+# "You should wear a shawl" is a lecture in Nepali too (लगाउनुपर्छ). At home it's "wear a shawl": लगाऊ न. "You must have run fast" and "you must be happy" are guesses, and stay.
+SHOULD = r"(^|[.?!] )(?:Maybe |Then )?[Yy]ou (?:really )?(?:must (?!be\b|have\b)|(?:should|need to|have to|had better) (?!have (?:been|gone|done|come|told|said|seen|known|asked|[a-z]+ed)\b))(?!not\b|n't)([a-z]+)(?![^.?!]*\?)"
 
 
 # What English says about news and nobody at home does. "That is good news. Tell me more about it." came out as त्यो त राम्रो खबर हो। यसबारे थप भन न।, now कति राम्रो! भन न।
@@ -115,7 +115,8 @@ LOOSE = [[r"(^|[.?!] )That(?: is|'s) (?:very |so |really |quite )?(?:a )?(?:good
          [r"(^|[.?!] )That(?: is|'s) (?:very |so |really |quite |too )?(?:bad|terrible|awful|not good)(?: news)?[.!](?= |$)", "$1How bad!"],
          [r"(^|[.?!] )That(?: is|'s) (?:very |so |really |quite )?(?:strange|odd|weird)[.!](?= |$)", "$1How strange!"],
          [r"(^|[.?!] )That(?: is|'s) (?:very |so |really |quite )?(scary|hard|difficult|expensive|beautiful)[.!](?= |$)", "$1How $2!"],
-         [r"(^|[.?!] )(?:You (?:must|can) t|T|Now t|Please t|Come, t|Come t)ell me (?:some |all |a bit |a little )?(?:more|about it|about that)(?: about (?:it|that|this))?[.!](?= |$)", "$1Tell me."]]
+         [r"(^|[.?!] )(?:You (?:must|can) t|T|Now t|Please t|Come, t|Come t)ell me (?:some |all |a bit |a little )?(?:more|about it|about that)(?: about (?:it|that|this))?[.!](?= |$)", "$1Tell me."],
+         [r"(^|[.?!] )You must be ([^.?!,]+)[.!](?= |$)", "$1Are you $2?"], [r"(^|[.?!] )You must have been ([^.?!,]+)[.!](?= |$)", "$1Were you $2?"]]    # खुसी भएको हुन्छ। is no way to say it
 
 
 def spoken(en):
@@ -165,11 +166,13 @@ FEEL = re.compile(r"(^|[ ,।?!])(म|तिमी|तपाईं)(?= (?:[^ ।
 GOES = re.compile(r"(?<![\u0900-\u0963])(?!सानु )([\u0900-\u0963]+)नु(?= (?:जाऊ|जाऔँ|जाउ|जाने|जानु|जान्छ|गए|गइ|गयो|आउ|आए|आयो|सक|पाउ|पाए|पाइ|थाल|मन|खोज|चाह|दिनु|दिन्छ|दिऊ|देऊ))")
 # Whoever did it to something gets a ले: हरिले जित्यो, never हरि जित्यो.
 DOER = re.compile(r"(?<![\u0900-\u0963])(हरि|कमला)(?= (?![^।?!]*ले )[^।?!,]*(?:जित्यो|भन्यो|दियो|गर्[\u200c\u200d]?यो|गऱ्यो|किन्यो|ल्यायो|खायो|बनायो|देख्यो|सोध्यो|माग्यो|लियो|पायो|बेच्यो)(?![\u0900-\u0963]))")
+# A guess ends in होला: छिटो दौडिएको होला, never दौडिएको हुन्छ.
+GUESS = re.compile(r"((?:ए|े)को) हुन्छ(?=$|[।!])")
 
 
 def straight(text, line):
     """गाडी चलाउनुभएको छ? is answered with छैन, not होइन. The word goes when nobody asked हो?; what follows it says it all."""
-    text = FEEL.sub(lambda m: m[1] + ("मलाई" if m[2] == "म" else m[2] + "लाई"), text); text = DOER.sub(r"\1ले", GOES.sub(r"\1न", text)).replace("ें", "ेँ")    # किनें is written किनेँ, and sounds the same
+    text = FEEL.sub(lambda m: m[1] + ("मलाई" if m[2] == "म" else m[2] + "लाई"), text); text = DOER.sub(r"\1ले", GOES.sub(r"\1न", GUESS.sub(r"\1 होला", text))).replace("ें", "ेँ")    # किनें is written किनेँ, and sounds the same
     return text if set(re.findall(r"[\u0900-\u0963]+", line)) & {"हो", "होइन", "हैन", "होला"} else YES.sub("", text)
 
 

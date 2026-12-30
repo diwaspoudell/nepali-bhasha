@@ -109,7 +109,7 @@
   "^(?:oh no|oh|ah|aw|well|hmm)\\b[,!. ]*(?:dear\\b[,!. ]*)?",
   ",? *\\b(?:my dear|my child|dear|sweetie|honey|sweetheart|child|little one)\\b(?=[.!?,]|$)"
  ],
- "should": "(^|[.?!] )(?:Maybe |Then )?[Yy]ou (?:really )?(?:should|must|need to|have to|had better) (?!not\\b|n't)([a-z]+)(?![^.?!]*\\?)",
+ "should": "(^|[.?!] )(?:Maybe |Then )?[Yy]ou (?:really )?(?:must (?!be\\b|have\\b)|(?:should|need to|have to|had better) (?!have (?:been|gone|done|come|told|said|seen|known|asked|[a-z]+ed)\\b))(?!not\\b|n't)([a-z]+)(?![^.?!]*\\?)",
  "enter": "(They just came in and haven't said anything yet.)",
  "day": "\n\nIt's {when}. What happened to you today? Write two small, ordinary things, in simple English, one a line, eight to twelve words each, each starting with \"I\", as you would tell it. The first is about {a}, the second about {b}. Say exactly what happened, with who or what, so that somebody could ask about it. They have to fit who you are and the season in Kathmandu. No big news, nobody ill, nothing about the person you talk to.",
  "areas": [
@@ -395,11 +395,20 @@
   [
    "(^|[.?!] )(?:You (?:must|can) t|T|Now t|Please t|Come, t|Come t)ell me (?:some |all |a bit |a little )?(?:more|about it|about that)(?: about (?:it|that|this))?[.!](?= |$)",
    "$1Tell me."
+  ],
+  [
+   "(^|[.?!] )You must be ([^.?!,]+)[.!](?= |$)",
+   "$1Are you $2?"
+  ],
+  [
+   "(^|[.?!] )You must have been ([^.?!,]+)[.!](?= |$)",
+   "$1Were you $2?"
   ]
  ],
  "slip": "(?:^| )मैले (?:(?![^ ]*(?:एर|ेर|दै) )[^ ।?!,]+ ){0,2}(?:गए|आए|वसे|सुते|उठे|पुगे|थाके|हिडे|रोए|जन्मे)(?![\\u0900-\\u0963])|(?:^| )(?:मको|हामिको|तिमिको)(?![\\u0900-\\u0963])|(?:^| )कहिल्यै (?![^।?!]*(?:न|न)(?:$|[ ।?!]))[^।?!]*(?:न्छु|छु|न्छ|न्छौ)(?:$|[।?!])|वटा (?:छोरि|छोरा|दाइ|दिदि|भाइ|वहिनि|साथि|मान्छे|मानिस|वच्चा)(?![\\u0900-\\u0963])|(?:^| )(?:मसग|मसित) (?:[^ ।?!,]+ ){0,3}(?:दाइ|दिदि|भाइ|वहिनि|छोरि|छोरा|वुवा|आमा|परिवार) (?:छ|छन्|छे)(?:$|[।?! ])|(?:^| )(?:उहा|वहा|उहाले) (?:[^ ।?!,]+ ){0,2}(?:आयो|गयो|खायो|भन्यो|वस्यो|दियो|गर्छ|जान्छ|आउछ)(?:$|[।?!])|(?:^| )म (?:भोको|भोक|तिर्खा|जाडो|निद्रा|मन पर्छ|मन पर्छु)(?: |$)",
  "goes": "(?<![\\u0900-\\u0963])(?!सानु )([\\u0900-\\u0963]+)नु(?= (?:जाऊ|जाऔँ|जाउ|जाने|जानु|जान्छ|गए|गइ|गयो|आउ|आए|आयो|सक|पाउ|पाए|पाइ|थाल|मन|खोज|चाह|दिनु|दिन्छ|दिऊ|देऊ))",
  "doer": "(?<![\\u0900-\\u0963])(हरि|कमला)(?= (?![^।?!]*ले )[^।?!,]*(?:जित्यो|भन्यो|दियो|गर्[\\u200c\\u200d]?यो|गऱ्यो|किन्यो|ल्यायो|खायो|बनायो|देख्यो|सोध्यो|माग्यो|लियो|पायो|बेच्यो)(?![\\u0900-\\u0963]))",
+ "guess": "((?:ए|े)को) हुन्छ(?=$|[।!])",
  "dull": [
   "a",
   "and",
