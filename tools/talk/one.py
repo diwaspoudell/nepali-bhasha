@@ -125,6 +125,7 @@ def spoken(en):
     en = en.replace("’", "'").replace("‘", "'").replace("“", "").replace("”", "").replace('"', "").replace("…", ".")
     for x in SPOKEN: en = re.sub(x, "", en, flags=re.I)
     en = re.sub(r"\s+", " ", en).strip(" ,"); en = re.sub(SHOULD, lambda m: (m[1] or "") + (m[2] if m[1][:1] == "," else m[2][:1].upper() + m[2][1:]), en)
+    en = en[:1].upper() + en[1:]    # "Oh, that is not good": the sigh is gone
     for p, to in LOOSE: en = re.sub(p, to.replace("$", "\\"), en)
     return en[:1].upper() + en[1:]
 
