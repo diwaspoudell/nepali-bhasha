@@ -5,7 +5,7 @@ import Foundation
 public struct TalkCourse: Sendable {
     public struct Ability: Decodable, Sendable {
         /// `can` follows "You managed to". `with`: only where there are such people, so nobody at home is led to it.
-        public var id, can, shows: String, topics: [String], needs: [String], with: String?
+        public var id, can, shows: String, topics: [String], needs: [String], with: String?, to: String?, offer: [String]?
     }
     struct Lesson: Decodable, Sendable { var id: String, step: Int, title: String, abilities: [Ability] }
     private struct File: Decodable { var wants: [String: [String]], lessons: [Lesson] }
@@ -14,13 +14,13 @@ public struct TalkCourse: Sendable {
     /// In the course's order.
     public let order: [String]
     let lessons: [Lesson], wants: [String: [String]], all: [String: (lesson: Int, ability: Ability)]
-    private let patterns: [String: NSRegularExpression]
+    private let patterns: [String: NSRegularExpression], answers: [(String, NSRegularExpression)]
 
     init(_ d: Data) throws {
         let f = try JSONDecoder().decode(File.self, from: d); lessons = f.lessons; wants = f.wants
-        var o: [String] = [], a: [String: (lesson: Int, ability: Ability)] = [:], p: [String: NSRegularExpression] = [:]
-        for (i, l) in f.lessons.enumerated() { for x in l.abilities { o.append(x.id); a[x.id] = (i, x); p[x.id] = try NSRegularExpression(pattern: "(?:^|(?<= ))(?:" + Self.plain(x.shows) + ")") } } // a pattern begins where a word begins
-        order = o; all = a; patterns = p
+        var o: [String] = [], a: [String: (lesson: Int, ability: Ability)] = [:], p: [String: NSRegularExpression] = [:], t: [(String, NSRegularExpression)] = []
+        for (i, l) in f.lessons.enumerated() { for x in l.abilities { o.append(x.id); a[x.id] = (i, x); p[x.id] = try NSRegularExpression(pattern: "(?:^|(?<= ))(?:" + Self.plain(x.shows) + ")"); if let to = x.to { t.append((x.id, try NSRegularExpression(pattern: to, options: [.caseInsensitive]))) } } } // a pattern begins where a word begins
+        order = o; all = a; patterns = p; answers = t
     }
     public subscript(_ id: String) -> Ability? { all[id]?.ability }
 
@@ -43,6 +43,8 @@ public struct TalkCourse: Sendable {
         return out
     }
     public func shown(_ line: String) -> [String] { let m = matches(line); return order.filter { m[$0] != nil } }
+    /// What somebody would do who answers this, in English: "Did you eat?" wants to hear whether you've eaten.
+    func answering(_ english: String) -> String? { answers.first { $0.1.firstMatch(in: english, range: NSRange(english.startIndex..., in: english)) != nil }?.0 }
     /// Whether these words were in a line already. A pattern may end inside a word, and even inside a letter as Swift counts them, so it's looked for by code.
     static func has(_ words: String, in line: String) -> Bool { parts(line).contains { (" " + $0).range(of: " " + words, options: .literal) != nil } }
 }

@@ -45,6 +45,10 @@ def check():
     for k, a in AB.items():
         for n in a["needs"]: ok(n in home, k, "needs what isn't there, or what nobody at home leads to:", n)
         ok(all(a["topics"]) and a["topics"] and a["can"] and not re.search("[\u0900-\u097f]", "".join(a["topics"]) + a["can"]), k, "has no English topic: Nepali there would feed an answer")
+    checked = {x["ne"] for x in json.loads((R / "Core/Sources/NepaliCore/Resources/checked.json").read_text(encoding="utf-8"))}
+    for k, a in AB.items():
+        for l in a.get("offer", []): ok(l in checked and k in shown(l), k, "offers a line that isn't checked, or that doesn't do it:", l)
+        ok("to" not in a or a.get("offer"), k, "is what somebody asks for, and has no line to offer")
     T = json.loads((R / "Core/Tests/NepaliCoreTests/Fixtures/abilities-lines.json").read_text(encoding="utf-8")); ok(set(T["shows"]) == set(AB), "no test line for", set(AB) - set(T["shows"]))
     for k, v in T["shows"].items():
         for t in v: ok(k in shown(t), "missed:", k, t, shown(t))

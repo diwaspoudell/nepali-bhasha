@@ -68,6 +68,15 @@ public struct Record: Codable, Sendable, Equatable {
     public private(set) var room: String?
     private var topic: String? { room.flatMap { home.growth.topic($0) } }
     private var noticed = Noticing(), isCounted = false
+    /// How many times in a row the learner said nothing, or didn't follow.
+    private var stuck = 0
+    /// For somebody who's stuck: a checked line or two that would answer what was just said, or that belong to what this talk makes room for, or that ask for help. To hear and to say. The talk goes on without them.
+    public func offers() -> [Line] {
+        guard stuck >= (level == "beginner" ? 1 : 2) else { return [] }
+        let last = turns.last { !$0.isLearner }?.english ?? "", c = TalkCourse.shared
+        for k in [c.answering(last), room, "repair"].compactMap({ $0 }) { let l = (c[k]?.offer ?? []).compactMap { Checked.shared.meaning(of: $0) }; if !l.isEmpty { for x in l { noticed.show(x.ne) }; return l } }
+        return []
+    }
     /// All that this person knows, ready to be searched. Worked out once for a talk, and grows with it.
     private var known: [Recall.Entry]?
 
@@ -174,8 +183,9 @@ public struct Record: Codable, Sendable, Equatable {
     /// What they say back. Written once, and `first` gets the first sentence as soon as it's there and nothing is wrong with it. Only a heavy fault has it written again.
     /// `isTapped`: a button said it for them, so it's nothing they managed.
     public func answer(_ heard: String, isTapped: Bool = false, first: (Line) -> Void = { _ in }) async throws -> Reply {
-        past = (turns, home.memory, records, known, noticed); let theirs = turns.filter { !$0.isLearner }.map(\.text), r = try await reply(to: heard, first: first)
+        past = (turns, home.memory, records, known, noticed, stuck); let theirs = turns.filter { !$0.isLearner }.map(\.text), r = try await reply(to: heard, first: first)
         if !isTapped { noticed.hear(heard, after: theirs, isAsking: rules.howTo(heard) != nil || rules.asksMeaning(heard) != nil) }
+        stuck = rules.isLost(heard) ? stuck + 1 : 0
         if r.isLesson { noticed.show(r.line.ne) }; if let b = r.better { noticed.show(b.ne) }; return r
     }
     private func reply(to heard: String, first: (Line) -> Void) async throws -> Reply {
@@ -185,9 +195,9 @@ public struct Record: Codable, Sendable, Equatable {
         catch { try Task.checkCancellation(); try await load(); return try await once(heard, first: first) } // the model broke off or was let go: read it all again, once
     }
     /// How it all was before the last line.
-    private var past: (turns: [TalkTurn], memory: FamilyMemory, records: [Record], known: [Recall.Entry]?, noticed: Noticing)?
+    private var past: (turns: [TalkTurn], memory: FamilyMemory, records: [Record], known: [Recall.Entry]?, noticed: Noticing, stuck: Int)?
     /// The learner hadn't finished: what was answered already, before anybody heard it, never happened, neither here nor in the memory nor for the model.
-    public func takeBack() { guard let p = past, turns.count > p.turns.count else { return }; turns = p.turns; home.memory = p.memory; records = p.records; known = p.known; noticed = p.noticed; past = nil; isLoose = true }
+    public func takeBack() { guard let p = past, turns.count > p.turns.count else { return }; turns = p.turns; home.memory = p.memory; records = p.records; known = p.known; noticed = p.noticed; stuck = p.stuck; past = nil; isLoose = true }
     private func once(_ heard: String, first: (Line) -> Void) async throws -> Reply {
         let clock = ContinuousClock(), start = clock.now, before = turns, who = place.person, says = rules.people[who]!.says; var asked = TalkTurn(learner: heard)
         aim = rules.hint(before + [asked]); asked.note = rules.note(before + [asked], aim: aim, recall: await recalled(heard)); turns.append(asked)
@@ -260,5 +270,5 @@ public struct Record: Codable, Sendable, Equatable {
         records.append(Record(heard: heard, means: means, plan: plan, reply: reply, ms: ms, tries: tries, check: f.map(\.what), signs: [], aim: aim.isEmpty ? nil : aim))
     }
     /// The learner said nothing, or tapped "That's off".
-    public func mark(_ s: Record.Sign) { guard let i = records.indices.last, !records[i].signs.contains(s) else { return }; records[i].signs.append(s) }
+    public func mark(_ s: Record.Sign) { if s == .silent { stuck += 1 }; guard let i = records.indices.last, !records[i].signs.contains(s) else { return }; records[i].signs.append(s) }
 }

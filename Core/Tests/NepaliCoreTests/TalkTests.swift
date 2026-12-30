@@ -231,6 +231,14 @@ struct TalkTests {
         let day = { ["I bought ginger.", self.said("I bought sweet ginger.", "मीठो अदुवा किनेँ।"), "I bought sweet ginger."] }, a = FreeTalk(aama, mind: Told(day()), calendar: c, now: { d }), h = try await a.thinkAhead(), b = FreeTalk(buwa, home: h, mind: Told(day()), calendar: c, now: { d }); _ = try await b.thinkAhead(); #expect(a.room == "ate" && b.room == "repair")
         let again = FreeTalk(aama, home: h, mind: m, calendar: c, now: { d }); #expect(again.beginAtOnce() != nil); #expect(again.room == "ate")
     }
+    /// Twice without a way on, and there's a line that would answer what was just said. A beginner gets it the first time. Said after that, it's with help.
+    @MainActor @Test func somebodyWhoIsStuckGetsALineToSay() async throws {
+        let more = (0..<4).map { _ in said("Good.", "राम्रो।") }, aama = rules.places.first { $0.person == "aama" }!
+        let t = FreeTalk(aama, mind: Told([said("Did you eat?", "खाना खायौ?"), said("Did you eat?", "खायौ त?")] + more)); try await t.settle(); #expect(t.offers().isEmpty)
+        _ = try await t.answer("बुझिनँ"); #expect(t.offers().isEmpty); t.mark(.silent); #expect(t.offers().map(\.ne) == ["खाएँ।", "खाएको छैन।"]); #expect(t.offers().first?.en == "I ate, yes")
+        _ = try await t.answer("खाएँ"); #expect(t.offers().isEmpty); #expect(t.close().growth.at("ate") == 1)
+        let b = FreeTalk(aama, level: "beginner", mind: Told([said("It's cold.", "जाडो छ।")] + more)); try await b.settle(); b.mark(.silent); #expect(b.offers().map(\.ne) == ["खाएँ।", "खाएको छैन।"]) // nothing was asked, so it's what the talk makes room for
+    }
     /// What build 22 kept is still there: its notes, what was passed on, a secret, and a talk that nobody had gone through.
     @Test func whatAnEarlierBuildKeptIsStillThere() throws {
         let old = #"{"bonds":{"aama":"my mother"},"calls":{},"members":{"aama":{"kept":[{"byLearner":true,"english":"They bought a guitar.","day":"2026-12-26"},{"byLearner":false,"english":"My sister may visit.","day":"2026-12-26"},{"byLearner":true,"english":"asked you to tell nobody: They're buying a bike","day":"2026-12-26"}],"days":{"2026-12-26":["I dried chillies."]},"talks":2}},"family":[{"from":"aama","english":"They bought a guitar.","day":"2026-12-26"}],"owed":[{"who":"buwa","turns":[{"isLearner":true,"text":"चेस खेलौँ"},{"isLearner":false,"text":"ल हुन्छ।","means":"Let's play chess","english":"Alright."}],"at":788000000}]}"#

@@ -18,6 +18,11 @@ struct GrowthTests {
     @Test func noTopicFeedsAnAnswer() {
         for k in course.order { let a = course[k]!; #expect(!(a.topics.joined() + a.can).unicodeScalars.contains { (0x900...0x97F).contains($0.value) }, "\(k)"); #expect(!a.topics.isEmpty && !a.topics.contains("") && !a.can.isEmpty); for n in a.needs { #expect(course[n] != nil && course[n]!.with == nil, "\(k) needs \(n)") } }
     }
+    /// What's offered to somebody who's stuck is a checked line, and it does what it's offered for.
+    @Test func whatIsOfferedIsChecked() {
+        for k in course.order { let a = course[k]!; for l in a.offer ?? [] { #expect(Checked.shared.meaning(of: l) != nil && course.shown(l).contains(k), "\(k): \(l)") }; #expect(a.to == nil || a.offer?.isEmpty == false, "\(k)") }
+        #expect(["Did you eat something good?", "You look tired, are you hungry?", "What did you do yesterday?", "How are you today?", "Hari called."].map(course.answering) == ["ate", "state", "past", "well", nil])
+    }
     @Test func theSameLearnersAreLedTheSameWay() throws {
         enum Bit: Decodable { case text(String), number(Int); init(from d: any Decoder) throws { let c = try d.singleValueContainer(); if let n = try? c.decode(Int.self) { self = .number(n) } else { self = .text(try c.decode(String.self)) } } }
         struct L: Decodable { var wants: [String], steps: [[Bit]], states: [String: Int] }
