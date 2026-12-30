@@ -130,8 +130,8 @@ JUDGE = lambda ne, en: 0    # reply() puts check.py here: how much is wrong with
 
 def pick(ways, en):
     """The small model says it four ways. The likeliest one with the fewest faults is said: तिमी and not तपाईं, a word that exists, an ending that fits.
-    When that one is far from what the English means and another as faultless one clearly nearer, that one. "I think it's brave" came out as मलाई त साह्रै लाग्छ."""
-    n = [JUDGE(w, en) for w in ways]; good = [w for w, x in zip(ways, n) if x == min(n)]
+    When that one is far from what the English means and another one with nothing worse than a bookish word clearly nearer, that one. "I think it's brave" came out as मलाई त साह्रै लाग्छ."""
+    n = [JUDGE(w, en) for w in ways]; i = n.index(min(n)); good = [ways[i]] + [w for j, w in enumerate(ways) if j != i and n[j] <= n[i] + 2]    # a bookish word is better than the wrong one
     if NEAR_BY and len(good) > 1 and len(en.split()) > 2 and two.bag(en) - two.DULL:
         near = [NEAR_BY(en, w) for w in good]
         if near[0] < .82 and max(near) >= near[0] + .045: return good[near.index(max(near))]

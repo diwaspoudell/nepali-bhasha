@@ -245,7 +245,8 @@ public struct Record: Codable, Sendable, Equatable {
     private func picked(_ ways: [String], _ english: String, _ old: [TalkTurn]) async -> String {
         let says = rules.people[place.person]!.says, wrong = ways.map { rules.faults($0, after: old, says: says, english: english).filter { $0.weight > 1 }.map(\.weight).reduce(0, +) }
         guard let least = wrong.min(), let i = wrong.firstIndex(of: least) else { return "" }
-        let good = ways.indices.filter { wrong[$0] == least }.map { ways[$0] }; guard good.count > 1, TalkRules.isLongEnough(english), !rules.meaning(english).isEmpty else { return ways[i] }
+        let good = [ways[i]] + ways.indices.filter { $0 != i && wrong[$0] <= least + 2 }.map { ways[$0] }; guard good.count > 1, // a bookish word is better than the wrong one
+              TalkRules.isLongEnough(english), !rules.meaning(english).isEmpty else { return ways[i] }
         return await closer(good, english) ?? ways[i]
     }
     /// The small model sometimes loses the one word that matters: "I think it's brave" came out as "मलाई त साह्रै लाग्छ". Then another of its ways means more of what the English does, and the meaning model sees it. It speaks up only when the likeliest one is far off and another is clearly nearer, so it seldom does.
