@@ -66,6 +66,7 @@ public struct Record: Codable, Sendable, Equatable {
     private let wants: [String]
     /// What this talk makes room for. The person has only its topic on their mind, and the learner hears nothing of it.
     public private(set) var room: String?
+    private var topic: String? { room.flatMap { TalkCourse.shared[$0]?.topic } }
     private var noticed = Noticing(), isCounted = false
     /// All that this person knows, ready to be searched. Worked out once for a talk, and grows with it.
     private var known: [Recall.Entry]?
@@ -95,7 +96,8 @@ public struct Record: Codable, Sendable, Equatable {
     }
     /// The first line has time: nobody waits for an answer yet. Each try is read back into English, and what comes back differently, or odd, isn't said.
     private func opener() async throws -> Line? {
-        var asked = TalkTurn(learner: rules.file.enter), best: (line: Line, means: String, score: Double, at: Int)?, last = 0; asked.note = rules.note([asked], recall: news())
+        var asked = TalkTurn(learner: rules.file.enter), best: (line: Line, means: String, score: Double, at: Int)?, last = 0; let told = lastTold()
+        if let topic, told == nil || home.growth.n % 2 == 0 { asked.note = rules.note([asked], topic: topic) } else { asked.note = rules.note([asked], recall: today() + [told].compactMap { $0 }) } // every other time they go on from what they were told
         for i in 0..<3 where (best?.score ?? -1) < 0.4 {
             var text = ""; let again = isLoose; isLoose = true; last = i
             for try await t in mind.say(asked.text + (asked.note ?? "") + (i > 0 ? " (Something else.)" : ""), most: 50, again: again) { text = t }
@@ -113,11 +115,11 @@ public struct Record: Codable, Sendable, Equatable {
 
     // MARK: what comes to mind
 
-    /// What they could begin with: their day, and what the learner told them last.
-    private func news() -> [String] {
-        let who = place.person, day = home.members[who]?.days[Household.key(now(), calendar)] ?? []
-        let last = home.memory.all.last { $0.by == "them" && $0.knows.contains(who) && $0.talk != began && !look.isQuestion($0.ne) && look.words($0.ne + " " + $0.en).count > 1 }
-        return day.map { "today: " + $0 } + (last.map { [Household.told($0, who, now(), rules, calendar)] } ?? [])
+    /// Their day, and what the learner told them last: what they could begin with, when it isn't what the talk makes room for.
+    private func today() -> [String] { (home.members[place.person]?.days[Household.key(now(), calendar)] ?? []).map { "today: " + $0 } }
+    private func lastTold() -> String? {
+        let who = place.person
+        return home.memory.all.last { $0.by == "them" && $0.knows.contains(who) && $0.talk != began && !look.isQuestion($0.ne) && look.words($0.ne + " " + $0.en).count > 1 }.map { Household.told($0, who, now(), rules, calendar) }
     }
     private func everything() async -> [Recall.Entry] {
         if let known { return known }; let who = place.person; var k = look.life(of: who)
@@ -163,7 +165,7 @@ public struct Record: Codable, Sendable, Equatable {
     }
 
     private func load() async throws {
-        if room == nil { room = home.aim(place.person, wants) }; var head = home.head(place.person, now(), calendar); head.wants = [room.flatMap { TalkCourse.shared[$0]?.topic }].compactMap { $0 }
+        if room == nil { room = home.aim(place.person, wants) }; var head = home.head(place.person, now(), calendar); head.wants = [topic].compactMap { $0 }
         isLoose = false; try await mind.load(rules.loaded(place.person, Array(turns[from...]), level: level, head: head))
     }
     /// After a reply, while they still speak: a talk that got long is read again from its newest turns.

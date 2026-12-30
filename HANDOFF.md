@@ -93,7 +93,7 @@ save has to open, and they may come back as a later course. Their screens are in
 
 Free talk is the app, but nothing in it decided what a learner comes to next. Now something does, quietly, and no line of a course is ever put into the model.
 
-1. **One aim a talk.** `Growth.next` picks one of 55 abilities (`abilities.json`: 29 lessons in 4 steps). The person gets only its English topic as something on their mind, like "You wonder whether they have eaten" (`FreeTalk.room`, `Head.wants`). The learner isn't told. Aama and Buwa never get ready for the same one.
+1. **One aim a talk.** `Growth.next` picks one of 55 abilities (`abilities.json`: 29 lessons in 4 steps). The person gets only its English topic as something on their mind, like "You wonder whether they have eaten yet" (`FreeTalk.room`, `Head.wants`), and what they open with comes out of it: "I wore my shirt inside out today" leaves room for a why. As a hint alone the model mostly ignored it. Every other talk opens with what the learner told them last, when there is something. The learner isn't told the aim. Aama and Buwa never get ready for the same one.
 2. **Noticing.** `TalkCourse.matches` looks at each line the learner says. Alone: neither the app nor the person had shown it in this talk (`Noticing`). Learned: alone in two places, so with another person, another aim or another topic. Talks are counted, never days. What a button says for them, and what's taken back, doesn't count.
 3. **One sentence afterwards**, on the first page under the person they talked with: what they managed for the first time, and what to try next. Nothing when nothing was new (`Household.afterTalk`).
 
