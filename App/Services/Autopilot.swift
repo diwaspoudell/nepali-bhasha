@@ -130,11 +130,11 @@ import SwiftUI
         store.family { $0.kin["mother"] = Relation(who: "my mother", word: "aama") }; go("start"); await rest(1.4); await photo("start"); go("speaks"); await rest(1.4); await photo("speaks"); go("arriving"); await rest(1.4); await photo("arriving"); go("people"); await rest(4); await photo("people"); go("you"); await rest(1.6); await photo("you"); go("understood"); await rest(1.6); await photo("understood"); go("heard"); await rest(1.6); await photo("heard")
         // Two free talks that were never held, so that there's something to show.
         let kept = { (ne: String, en: String, by: String, more: String) in #"{"ne":"\#(ne)","en":"\#(en)","by":"\#(by)","knows":["aama"\#(more)],"day":"2026-12-26","talk":1,"secret":false}"# }
-        let home = #"{"members":{},"family":[],"bonds":{},"calls":{},"owed":[],"kept":{"all":[\#(kept("भोलि म गितार किन्न जान्छु", "I'm going to buy a guitar tomorrow", "them", "")),\#(kept("मलाई बजाएर सुनाउनु है!", "Play for me!", "aama", ""))]}}"#
+        let home = #"{"members":{},"family":[],"bonds":{},"calls":{},"owed":[],"grown":{"n":1,"marks":{"ate":{"state":2,"places":["aama/ate/the kitchen"],"last":0,"gap":0},"askate":{"state":2,"places":["aama/ate/the kitchen"],"last":0,"gap":0}},"tried":{"ate":0},"last":"ate","new":["ate","askate"],"who":"aama"},"kept":{"all":[\#(kept("भोलि म गितार किन्न जान्छु", "I'm going to buy a guitar tomorrow", "them", "")),\#(kept("मलाई बजाएर सुनाउनु है!", "Play for me!", "aama", ""))]}}"#
         let turn = { (ms: Int) in #"{"heard":"भोलि म गितार किन्न जान्छु","means":"I'm going to buy a guitar","plan":"A guitar? Play for me!","reply":"गिटार? मलाई बजाएर सुनाउनु है!","ms":\#(ms + 900),"tries":1,"check":[],"signs":[],"first":\#(ms),"sound":\#(ms + 200),"pause":700}"# }
         if let h = try? JSONDecoder().decode(Household.self, from: Data(home.utf8)) { Remembered.home = h }
         Kept.put(Data(#"[{"app":"0","model":"m","prompt":"p","person":"aama","goal":"g","level":"","turns":[\#(turn(1300)),\#(turn(2100))],"sent":false}]"#.utf8))
-        for x in ["who", "remembered", "quick"] { go(x); await rest(1.4); await photo(x) }
+        for x in ["people", "who", "remembered", "quick"] { go(x); await rest(1.4); await photo(x) }
         times["finished"] = 1; try? Data().write(to: folder.appending(path: "finished"))
     }
     /// The app's own drawing of its window, for a Mac whose simulator can't be photographed from outside.

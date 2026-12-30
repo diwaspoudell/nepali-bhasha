@@ -99,7 +99,7 @@ struct People: View {
     private let home = Remembered.home
 
     var body: some View {
-        VStack(spacing: 2) { ForEach(TalkRules.shared.places) { p in Half(place: p, name: store.family.called(p.voice), last: last(p.person)) { talk(p) } } }
+        VStack(spacing: 2) { ForEach(TalkRules.shared.places) { p in Half(place: p, name: store.family.called(p.voice), last: last(p.person), new: home.growth.who == p.person ? home.afterTalk(store.family.wish.wants ?? []) : nil) { talk(p) } } }
             .ignoresSafeArea()
             .overlay(alignment: .topTrailing) { Corner("You", go: you).padding(.horizontal, 14).padding(.top, 8) }
             .foregroundStyle(Color.cream).tint(Color.cream).preferredColorScheme(.dark).background(Color("Night"))
@@ -108,7 +108,9 @@ struct People: View {
     private func last(_ who: String) -> String? { home.memory.all.last { $0.by == "them" && $0.knows.contains(who) && $0.via != "aama" && $0.via != "buwa" && !$0.en.isEmpty }?.en }
 
     private struct Half: View {
-        let place: Place, name: String?, last: String?, go: () -> Void
+        let place: Place, name: String?, last: String?
+        /// What they managed in the talk just now, for the first time.
+        let new: String?, go: () -> Void
         @State private var reel = Reel()
         var body: some View {
             Button(action: go) {
@@ -116,11 +118,11 @@ struct People: View {
                     FilmView(reel: reel).accessibilityHidden(true)
                     VStack(alignment: .leading, spacing: 4) {
                         Text(name ?? (place.voice == "father" ? "The man at the table" : "The woman in the kitchen")).font(.largeTitle.weight(.bold))
-                        if let last { Text("Remembers: \(last)").font(.callout).opacity(0.92).lineLimit(2) }
+                        if let new { Text(new).font(.callout.weight(.medium)).lineLimit(6).minimumScaleFactor(0.8) } else if let last { Text("Remembers: \(last)").font(.callout).opacity(0.92).lineLimit(2) }
                         Label("Talk", systemImage: "mic.fill").font(.body.weight(.semibold)).padding(.horizontal, 20).frame(minHeight: 48).foregroundStyle(Color(hex: 0x16050B)).background(Color.cream, in: .capsule).padding(.top, 6)
                     }.multilineTextAlignment(.leading).padding(.horizontal, 22).padding(.bottom, place.voice == "father" ? 40 : 18).frame(maxWidth: .infinity, alignment: .leading).background(alignment: .bottom) { Shade() }
                 }.contentShape(.rect).clipped()
-            }.buttonStyle(.plain).accessibilityElement(children: .combine).accessibilityLabel("Talk with \(name ?? (place.voice == "father" ? "the man at the table" : "the woman in the kitchen"))").onAppear { reel.look(place.picture, zoom: 1.02) }
+            }.buttonStyle(.plain).accessibilityElement(children: .combine).accessibilityLabel("Talk with \(name ?? (place.voice == "father" ? "the man at the table" : "the woman in the kitchen"))").accessibilityValue(new ?? "").onAppear { reel.look(place.picture, zoom: 1.02) }
         }
     }
 }

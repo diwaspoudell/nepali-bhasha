@@ -62,10 +62,15 @@ public struct Record: Codable, Sendable, Equatable {
     private let now: @Sendable () -> Date, calendar: Calendar, look = Recall.shared
     /// Which talk this is, in the memory.
     private let began: Int
+    /// What the learner wants to talk about, from the questions at the start.
+    private let wants: [String]
+    /// What this talk makes room for. The person has only its topic on their mind, and the learner hears nothing of it.
+    public private(set) var room: String?
+    private var noticed = Noticing(), isCounted = false
     /// All that this person knows, ready to be searched. Worked out once for a talk, and grows with it.
     private var known: [Recall.Entry]?
 
-    public init(_ place: Place, level: String = "", home: Household = Household(), mind: any Mind, rules: TalkRules = .shared, calendar: Calendar = .current, now: @escaping @Sendable () -> Date = { Date() }) { self.place = place; self.level = level; self.home = home.movedIn(rules, calendar); self.mind = mind; self.rules = rules; self.calendar = calendar; self.now = now; began = Int(now().timeIntervalSince1970) }
+    public init(_ place: Place, level: String = "", home: Household = Household(), wants: [String] = [], mind: any Mind, rules: TalkRules = .shared, calendar: Calendar = .current, now: @escaping @Sendable () -> Date = { Date() }) { self.place = place; self.wants = wants; self.level = level; self.home = home.movedIn(rules, calendar); self.mind = mind; self.rules = rules; self.calendar = calendar; self.now = now; began = Int(now().timeIntervalSince1970) }
 
     /// What the family knows by now, before the talk begins.
     public func remind(_ h: Household) { if turns.isEmpty { home = h.movedIn(rules, calendar); known = nil } }
@@ -73,13 +78,13 @@ public struct Record: Codable, Sendable, Equatable {
     public func open(_ line: Line) { turns.append(TalkTurn(reply: line.ne, means: "", english: line.en)) }
     /// They speak at once, with what was thought of before. Nil when there is nothing. The model still has to read the talk: `settle` before the first answer.
     public func beginAtOnce() -> Line? {
-        guard turns.isEmpty, let l = home.opening(place.person, level, now(), calendar) else { return nil }; home.opened(place.person); open(l); return l
+        guard turns.isEmpty, let l = home.opening(place.person, level, now(), calendar) else { return nil }; room = home.aim(place.person, wants); home.opened(place.person); open(l); return l
     }
     public func settle() async throws { try await load() }
     /// Thinks of what they'll open with next time, and changes nothing else. For when nobody is waiting.
     public func thinkAhead() async throws -> Household {
         guard turns.isEmpty, home.opening(place.person, level, now(), calendar) == nil else { return home }
-        let l = try await begin(); home.getReady(place.person, l, level, now(), calendar); turns = []; return home
+        let l = try await begin(); home.getReady(place.person, l, level, aim: room, now(), calendar); turns = []; return home
     }
     /// They speak first, with something of their day or of the last talk. Falls back on a line of the place.
     public func begin() async throws -> Line {
@@ -140,7 +145,10 @@ public struct Record: Codable, Sendable, Equatable {
     // MARK: after the talk
 
     /// The talk is over. What was said is in the memory already. What of it they'd tell at home is owed until `remember` has gone through it, also when the app is closed in between.
-    public func close() -> Household { if turns.contains(where: \.isLearner) { home.owe(place.person, began, now()) }; return home }
+    public func close() -> Household {
+        if turns.contains(where: \.isLearner) { home.owe(place.person, began, now()) }
+        if noticed.count > 0, !isCounted { isCounted = true; home.grow(place.person, noticed, aim: room, about: Household.drawn(place.person, now(), rules, calendar).0) }; return home
+    }
     /// After the talk: every new line gets its numbers, and what may be known at home is passed on.
     public func remember() async throws -> Household {
         for i in home.memory.bare { try Task.checkCancellation(); guard let v = await mind.sense(look.keeping(home.memory.all[i])) else { break }; home.memory.set(i, v) }
@@ -152,22 +160,30 @@ public struct Record: Codable, Sendable, Equatable {
         return home
     }
 
-    private func load() async throws { isLoose = false; try await mind.load(rules.loaded(place.person, Array(turns[from...]), level: level, head: home.head(place.person, now(), calendar))) }
+    private func load() async throws {
+        if room == nil { room = home.aim(place.person, wants) }; var head = home.head(place.person, now(), calendar); head.wants = [room.flatMap { TalkCourse.shared[$0]?.topic }].compactMap { $0 }
+        isLoose = false; try await mind.load(rules.loaded(place.person, Array(turns[from...]), level: level, head: head))
+    }
     /// After a reply, while they still speak: a talk that got long is read again from its newest turns.
     public func tidy() async throws { guard turns.count - from > Self.most else { return }; from = turns.count - Self.stays; if turns[from].isLearner { from += 1 }; try await load() }
 
     /// What they say back. Written once, and `first` gets the first sentence as soon as it's there and nothing is wrong with it. Only a heavy fault has it written again.
-    public func answer(_ heard: String, first: (Line) -> Void = { _ in }) async throws -> Reply {
-        past = (turns, home.memory, records, known)
+    /// `isTapped`: a button said it for them, so it's nothing they managed.
+    public func answer(_ heard: String, isTapped: Bool = false, first: (Line) -> Void = { _ in }) async throws -> Reply {
+        past = (turns, home.memory, records, known, noticed); let r = try await reply(to: heard, first: first), theirs = past!.turns.filter { !$0.isLearner }.map(\.text)
+        if !isTapped { noticed.hear(heard, after: theirs, isAsking: rules.howTo(heard) != nil || rules.asksMeaning(heard) != nil) }
+        if r.isLesson { noticed.show(r.line.ne) }; if let b = r.better { noticed.show(b.ne) }; return r
+    }
+    private func reply(to heard: String, first: (Line) -> Void) async throws -> Reply {
         if let r = try await taught(heard) { first(r.line); return r }
         do { if await !mind.isLoaded() { try await load() }; return try await once(heard, first: first) }
         catch let e where e is CancellationError || e is Trouble { throw e }
         catch { try Task.checkCancellation(); try await load(); return try await once(heard, first: first) } // the model broke off or was let go: read it all again, once
     }
     /// How it all was before the last line.
-    private var past: (turns: [TalkTurn], memory: FamilyMemory, records: [Record], known: [Recall.Entry]?)?
+    private var past: (turns: [TalkTurn], memory: FamilyMemory, records: [Record], known: [Recall.Entry]?, noticed: Noticing)?
     /// The learner hadn't finished: what was answered already, before anybody heard it, never happened, neither here nor in the memory nor for the model.
-    public func takeBack() { guard let p = past, turns.count > p.turns.count else { return }; turns = p.turns; home.memory = p.memory; records = p.records; known = p.known; past = nil; isLoose = true }
+    public func takeBack() { guard let p = past, turns.count > p.turns.count else { return }; turns = p.turns; home.memory = p.memory; records = p.records; known = p.known; noticed = p.noticed; past = nil; isLoose = true }
     private func once(_ heard: String, first: (Line) -> Void) async throws -> Reply {
         let clock = ContinuousClock(), start = clock.now, before = turns, who = place.person, says = rules.people[who]!.says; var asked = TalkTurn(learner: heard)
         aim = rules.hint(before + [asked]); asked.note = rules.note(before + [asked], aim: aim, recall: await recalled(heard)); turns.append(asked)

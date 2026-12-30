@@ -18,10 +18,12 @@ import SwiftUI
     private(set) var heard = ""
     private(set) var isOff = false
     let reel = Reel(), ears = Microphone()
-    private let talk: FreeTalk, mind: any Mind, kin: [String: Relation]
+    private let talk: FreeTalk, mind: any Mind, kin: [String: Relation], wants: [String]
     @ObservationIgnored private var work: Task<Void, Never>?
     @ObservationIgnored private var typed: String?
     @ObservationIgnored private var isTalking = false
+    /// What a button said for the learner.
+    @ObservationIgnored private var byButton: String?
     @ObservationIgnored private var isHeld = false
     /// A test run answers by itself.
     @ObservationIgnored var stand: (() async -> String?)?
@@ -29,9 +31,9 @@ import SwiftUI
     /// What they began with.
     var first: String? { talk.turns.first?.text }
 
-    init(_ p: Place, speaks: Speaks, kin: [String: Relation] = [:], mind: any Mind = Talker.shared) {
-        self.kin = kin;
-        place = p; self.mind = mind; isMeant = speaks != .well; talk = FreeTalk(p, level: speaks == .new ? "beginner" : "", home: Remembered.home, mind: mind)
+    init(_ p: Place, speaks: Speaks, kin: [String: Relation] = [:], wants: [String] = [], mind: any Mind = Talker.shared) {
+        self.kin = kin; self.wants = wants
+        place = p; self.mind = mind; isMeant = speaks != .well; talk = FreeTalk(p, level: speaks == .new ? "beginner" : "", home: Remembered.home, wants: wants, mind: mind)
         reel.speaking = { [weak self] in self?.isTalking == true ? Player.shared.mouth : 0 }
     }
     func start() {
@@ -70,8 +72,8 @@ import SwiftUI
 
     /// They paused for a moment: think of an answer already.
     private func think(_ t: String) {
-        guard guess?.to != t else { return }; let old = guess, a = Answer(t); guess = a
-        a.work = Task { old?.work?.cancel(); if (try? await old?.work?.value) != nil { talk.takeBack() }; try Task.checkCancellation(); if let settling { do { try await settling.value } catch { await (mind as? Talker)?.rest("to read the talk again") } }; return try await talk.answer(t) { l in a.first = l; if isSure, guess === a { begin(l) } } }
+        guard guess?.to != t else { return }; let old = guess, a = Answer(t), tapped = t == byButton; guess = a
+        a.work = Task { old?.work?.cancel(); if (try? await old?.work?.value) != nil { talk.takeBack() }; try Task.checkCancellation(); if let settling { do { try await settling.value } catch { await (mind as? Talker)?.rest("to read the talk again") } }; return try await talk.answer(t, isTapped: tapped) { l in a.first = l; if isSure, guess === a { begin(l) } } }
     }
     /// The first sentence is spoken while the rest is still being written.
     private func begin(_ l: Line) { guard saying == nil else { return }; saying = Task { try await say(l) } }
@@ -79,7 +81,7 @@ import SwiftUI
     private func turn() async throws {
         isSure = false; guess = nil; saying = nil; sounded = nil
         guard let said = try await listen(), !said.isEmpty else { guess?.work?.cancel(); if (try? await guess?.work?.value) != nil { talk.takeBack() }; return }
-        heard = said; state = .thinking; isOff = false; isLesson = false; better = nil; Player.shared.resume(); heardAt = .now; think(said); isSure = true
+        heard = said; state = .thinking; isOff = false; isLesson = false; better = nil; Player.shared.resume(); heardAt = .now; think(said); if said == byButton { byButton = nil }; isSure = true
         guard let a = guess, let work = a.work else { return }; if let l = a.first { begin(l) }
         do {
             let r = try await withTaskCancellationHandler { try await work.value } onCancel: { work.cancel() }; isLesson = r.isLesson; better = r.better
@@ -117,7 +119,7 @@ import SwiftUI
     func goOn() { state = .listening }
     /// Typed: Nepali or English, also "How do I say …?"
     func send(_ t: String) { let t = t.trimmingCharacters(in: .whitespacesAndNewlines); guard !t.isEmpty else { return }; typed = t; if case .waiting = state { state = .listening } else { ears.stop() } }
-    func simpler() { isMeant = true; send("बुझिनँ") }
+    func simpler() { isMeant = true; byButton = "बुझिनँ"; send("बुझिनँ") }
     func hold() { if state == .listening { isHeld = true; ears.stop() } }
     func again() { guard state == .listening || isWaiting, let line else { return }; hold(); Task { try? await Task.sleep(for: .milliseconds(250)); try? await say(line, slowly: true); state = .waiting("") ; goOn() } }
     private var isWaiting: Bool { if case .waiting = state { true } else { false } }
@@ -125,8 +127,8 @@ import SwiftUI
     func off() { isOff = true; talk.mark(.thatsOff) }
     func leave() { work?.cancel(); settling?.cancel(); guess?.work?.cancel(); saying?.cancel(); ears.stop(); Player.shared.stop(); Player.shared.resume(); guard !talk.records.isEmpty else { return }; Kept.add(talk)
         // What stays with them is worked out once the learner is out of the talk. Until then nobody else opens one. If the app is closed before, it's done at the start of the next talk.
-        let talk = talk, was = guess?.work, mind = mind; Remembered.home = talk.close()
-        Remembered.work = Task { _ = try? await was?.value; await (mind as? Talker)?.end(); do { let h = try await talk.remember(); try Task.checkCancellation(); Remembered.home = h } catch { print("not remembered yet: \(error)") }; if !Task.isCancelled { await Remembered.ahead(talk.level, mind) }; Remembered.work = nil }
+        let talk = talk, was = guess?.work, mind = mind, wants = wants; Remembered.home = talk.close()
+        Remembered.work = Task { _ = try? await was?.value; await (mind as? Talker)?.end(); do { let h = try await talk.remember(); try Task.checkCancellation(); Remembered.home = h } catch { print("not remembered yet: \(error)") }; if !Task.isCancelled { await Remembered.ahead(talk.level, mind, wants) }; Remembered.work = nil }
     }
 }
 
@@ -217,13 +219,13 @@ struct TalkingView: View {
         set { now = newValue; try? FileManager.default.createDirectory(at: file.deletingLastPathComponent(), withIntermediateDirectories: true); try? JSONEncoder().encode(newValue).write(to: file, options: .atomic) }
     }
     /// While nobody talks, each of them thinks of what they'll say next time the learner comes. A tap ends it, and what's done so far is kept.
-    static func thinkAhead(speaks level: String, mind: any Mind = Talker.shared) {
-        guard work == nil, Supplies.isHere else { return }; work = Task { try? await (mind as? Talker)?.wake(); if !Task.isCancelled { await ahead(level, mind) }; work = nil }
+    static func thinkAhead(speaks level: String, wants: [String] = [], mind: any Mind = Talker.shared) {
+        guard work == nil, Supplies.isHere else { return }; work = Task { try? await (mind as? Talker)?.wake(); if !Task.isCancelled { await ahead(level, mind, wants) }; work = nil }
     }
-    static func ahead(_ level: String, _ mind: any Mind) async {
+    static func ahead(_ level: String, _ mind: any Mind, _ wants: [String] = []) async {
         for p in TalkRules.shared.places where home.bonds[p.person] != nil && home.opening(p.person, level) == nil && !Task.isCancelled {
             let was = home // the learner may have it forget something meanwhile, and that counts
-            do { let h = try await FreeTalk(p, level: level, home: was, mind: mind).thinkAhead(); if Task.isCancelled || home != was { break }; home = h } catch { print("nothing thought of yet: \(error)"); break }
+            do { let h = try await FreeTalk(p, level: level, home: was, wants: wants, mind: mind).thinkAhead(); if Task.isCancelled || home != was { break }; home = h } catch { print("nothing thought of yet: \(error)"); break }
         }
         await (mind as? Talker)?.end()
     }

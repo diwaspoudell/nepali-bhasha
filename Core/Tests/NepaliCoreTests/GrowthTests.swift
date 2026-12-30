@@ -1,0 +1,40 @@
+import Foundation
+import Testing
+@testable import NepaliCore
+
+/// The course inside the talk: the same rules as tools/talk/ability.py, on the same lines and the same learners.
+struct GrowthTests {
+    private let course = TalkCourse.shared
+    private func file<T: Decodable>(_ n: String, _ t: T.Type) throws -> T { try JSONDecoder().decode(t, from: Data(contentsOf: Bundle.module.url(forResource: n, withExtension: "json", subdirectory: "Fixtures")!)) }
+
+    @Test func everyLineShowsWhatItShows() throws {
+        struct F: Decodable { var shows: [String: [String]], shows_not: [[String]] }
+        let f = try file("abilities-lines", F.self); #expect(Set(f.shows.keys) == Set(course.order))
+        for (k, l) in f.shows { for x in l { #expect(course.shown(x).contains(k), "\(k): \(x)") } }
+        for x in f.shows_not { #expect(!course.shown(x[0]).contains(x[1]), "\(x[1]): \(x[0])") }
+        #expect(course.shown("How do I say goodbye?").isEmpty && course.shown("").isEmpty)
+    }
+    /// What the person gets of an ability is English, and nobody at home is led to what needs a child or a shop.
+    @Test func noTopicFeedsAnAnswer() {
+        for k in course.order { let a = course[k]!; #expect(!(a.topic + a.can).unicodeScalars.contains { (0x900...0x97F).contains($0.value) }, "\(k)"); #expect(!a.topic.isEmpty && !a.can.isEmpty); for n in a.needs { #expect(course[n] != nil && course[n]!.with == nil, "\(k) needs \(n)") } }
+    }
+    @Test func theSameLearnersAreLedTheSameWay() throws {
+        enum Bit: Decodable { case text(String), number(Int); init(from d: any Decoder) throws { let c = try d.singleValueContainer(); if let n = try? c.decode(Int.self) { self = .number(n) } else { self = .text(try c.decode(String.self)) } } }
+        struct L: Decodable { var wants: [String], steps: [[Bit]], states: [String: Int] }
+        for l in try file("abilities-trace", [L].self) {
+            var g = Growth()
+            for (i, s) in l.steps.enumerated() {
+                guard case .text(let k) = s[0], case .number(let how) = s[1], case .text(let place) = s[2] else { Issue.record("a step can't be read"); return }
+                let mine = g.next(l.wants, but: Set([g.last].compactMap { $0 })); #expect(mine == k, "\(l.wants), talk \(i)"); guard mine == k else { break }
+                g.note("aama", place, alone: how == 2 ? [k] : [], helped: how == 1 ? [k] : [], aim: k)
+            }
+            #expect(l.states.allSatisfy { g.at($0.key) == $0.value }); #expect(g.n == l.steps.count)
+        }
+    }
+    @Test func whatIsSaidAfterwards() {
+        var g = Growth(); #expect(g.says(next: "ate") == nil)
+        g.note("aama", "a", alone: ["ate", "state", "why", "who"], aim: "why"); #expect(g.says(next: nil) == "You managed to ask why and say you've eaten, on your own for the first time, and 2 other things too.")
+        g.note("aama", "b", alone: ["ate"], helped: ["day"], aim: "day"); #expect(g.says(next: "day") == nil); #expect(g.at("ate") == 3 && g.at("day") == 1)
+        g.note("aama", "c", alone: ["day"]); #expect(g.says(next: "well") == "You managed to talk about your day, on your own for the first time. Next, try to say how you are.")
+    }
+}
