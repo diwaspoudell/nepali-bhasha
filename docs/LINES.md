@@ -14,13 +14,13 @@ Nor is what a free talk is made from (`talk.json`, `words.txt`): it stands in `d
 | --- | ---: |
 | course list (`course.json`) | 5608 |
 | earlier lessons (`content.json`, `things.json`, `answers.json`) | 3477 |
-| neither | 44519 |
+| neither | 44520 |
 
 Course and earlier include a line with the learner's own word for a
 relative in the place the list gives for it. Spaces, commas and the full stop
 don't make a line different; everything else does.
 
-## Neither list: 36924 lines
+## Neither list: 36925 lines
 
 Every line that stands in neither list, once, with everywhere it stands.
 "Seen or heard" is by where it stands: a screen, the app or the course code
@@ -5386,7 +5386,7 @@ word) can stand here and still be the one people hear.
 | कित्त | seen | `Core/Sources/NepaliCore/Resources/saying.json:1` |
 | कित्ता | seen | `Core/Sources/NepaliCore/Resources/saying.json:1` |
 | किद | seen | `Core/Sources/NepaliCore/Resources/saying.json:1` |
-| किन | seen | `Core/Sources/NepaliCore/Resources/abilities.json:35`<br>`Core/Sources/NepaliCore/Resources/abilities.json:54`<br>`Core/Sources/NepaliCore/Resources/abilities.json:61`<br>`Core/Sources/NepaliCore/Resources/abilities.json:81`<br>`Core/Sources/NepaliCore/Resources/abilities.json:88`<br>`Core/Sources/NepaliCore/Resources/abilities.json:98`<br>`Core/Sources/NepaliCore/Resources/abilities.json:112`<br>`Core/Sources/NepaliCore/Resources/recall.json:49`<br>`Core/Sources/NepaliCore/Resources/recall.json:115`<br>`Core/Sources/NepaliCore/Resources/said.json:1`<br>`Core/Sources/NepaliCore/Resources/saying.json:1`<br>`Core/Sources/NepaliCore/Resources/saying.json:1`<br>`Core/Sources/NepaliCore/Teacher.swift:25` |
+| किन | seen | `Core/Sources/NepaliCore/Resources/abilities.json:35`<br>`Core/Sources/NepaliCore/Resources/abilities.json:54`<br>`Core/Sources/NepaliCore/Resources/abilities.json:61`<br>`Core/Sources/NepaliCore/Resources/abilities.json:81`<br>`Core/Sources/NepaliCore/Resources/abilities.json:88`<br>`Core/Sources/NepaliCore/Resources/abilities.json:98`<br>`Core/Sources/NepaliCore/Resources/abilities.json:112`<br>`Core/Sources/NepaliCore/Resources/recall.json:49`<br>`Core/Sources/NepaliCore/Resources/recall.json:115`<br>`Core/Sources/NepaliCore/Resources/said.json:1`<br>`Core/Sources/NepaliCore/Resources/saying.json:1`<br>`Core/Sources/NepaliCore/Resources/saying.json:1`<br>`Core/Sources/NepaliCore/Teacher.swift:26` |
 | किन जानुभएन? | neither | `Core/Tests/NepaliCoreTests/Fixtures/abilities-lines.json:15` |
 | किन? | neither | `Core/Tests/NepaliCoreTests/Fixtures/abilities-lines.json:15` |
 | किनकि | seen | `Core/Sources/NepaliCore/Resources/abilities.json:109`<br>`Core/Sources/NepaliCore/Resources/saying.json:1` |
@@ -9240,7 +9240,7 @@ word) can stand here and still be the one people hear.
 | छोराछोरी | seen | `Core/Sources/NepaliCore/Resources/saying.json:1` |
 | छोरी | seen | `Core/Sources/NepaliCore/Resources/checked.json:353`<br>`Core/Sources/NepaliCore/Resources/saying.json:1`<br>`Core/Sources/NepaliCore/Resources/saying.json:1` |
 | छोर्तेन | seen | `Core/Sources/NepaliCore/Resources/said.json:1` |
-| छौं | seen | `Core/Sources/NepaliCore/Resources/saying.json:1`<br>`Core/Sources/NepaliCore/Resources/saying.json:1`<br>`Core/Sources/NepaliCore/Teacher.swift:30` |
+| छौं | seen | `Core/Sources/NepaliCore/Resources/saying.json:1`<br>`Core/Sources/NepaliCore/Resources/saying.json:1`<br>`Core/Sources/NepaliCore/Teacher.swift:31` |
 | छ् | seen | `Core/Sources/NepaliCore/Resources/saying.json:1` |
 | छ्यतविछ्यत | seen | `Core/Sources/NepaliCore/Resources/said.json:1` |
 | छ्यमतायुक्त | seen | `Core/Sources/NepaliCore/Resources/said.json:1` |
@@ -15789,8 +15789,8 @@ word) can stand here and still be the one people hear.
 | न्ग | seen | `Core/Sources/NepaliCore/Resources/saying.json:1` |
 | न्गे | seen | `Core/Sources/NepaliCore/Resources/saying.json:1` |
 | न्च | seen | `Core/Sources/NepaliCore/Resources/saying.json:1` |
-| न्छ | seen | `Core/Sources/NepaliCore/Resources/abilities.json:98`<br>`Core/Sources/NepaliCore/Resources/pieces.txt:124`<br>`Core/Sources/NepaliCore/Resources/saying.json:1`<br>`Core/Sources/NepaliCore/Teacher.swift:30` |
-| न्छन् | seen | `Core/Sources/NepaliCore/Resources/saying.json:1`<br>`Core/Sources/NepaliCore/Teacher.swift:30` |
+| न्छ | seen | `Core/Sources/NepaliCore/Resources/abilities.json:98`<br>`Core/Sources/NepaliCore/Resources/pieces.txt:124`<br>`Core/Sources/NepaliCore/Resources/saying.json:1`<br>`Core/Sources/NepaliCore/Teacher.swift:31` |
+| न्छन् | seen | `Core/Sources/NepaliCore/Resources/saying.json:1`<br>`Core/Sources/NepaliCore/Teacher.swift:31` |
 | न्छु | seen | `Core/Sources/NepaliCore/Resources/abilities.json:58`<br>`Core/Sources/NepaliCore/Resources/saying.json:1` |
 | न्ज | seen | `Core/Sources/NepaliCore/Resources/saying.json:1` |
 | न्जर | seen | `Core/Sources/NepaliCore/Resources/saying.json:1` |
@@ -21751,7 +21751,7 @@ word) can stand here and still be the one people hear.
 | भोर | seen | `Core/Sources/NepaliCore/Resources/saying.json:1` |
 | भोल | seen | `Core/Sources/NepaliCore/Resources/saying.json:1` |
 | भोला | seen | `Core/Sources/NepaliCore/Resources/saying.json:1` |
-| भोलि | seen | `Core/Sources/NepaliCore/Resources/abilities.json:79`<br>`Core/Sources/NepaliCore/Resources/abilities.json:80`<br>`Core/Sources/NepaliCore/Resources/abilities.json:80`<br>`Core/Sources/NepaliCore/Resources/abilities.json:92`<br>`Core/Sources/NepaliCore/Resources/checked.json:395`<br>`Core/Sources/NepaliCore/Resources/recall.json:81`<br>`Core/Sources/NepaliCore/Resources/saying.json:1`<br>`Core/Sources/NepaliCore/Teacher.swift:18` |
+| भोलि | seen | `Core/Sources/NepaliCore/Resources/abilities.json:79`<br>`Core/Sources/NepaliCore/Resources/abilities.json:80`<br>`Core/Sources/NepaliCore/Resources/abilities.json:80`<br>`Core/Sources/NepaliCore/Resources/abilities.json:92`<br>`Core/Sources/NepaliCore/Resources/checked.json:395`<br>`Core/Sources/NepaliCore/Resources/recall.json:81`<br>`Core/Sources/NepaliCore/Resources/saying.json:1`<br>`Core/Sources/NepaliCore/Teacher.swift:19` |
 | भोलि आऊ है। | neither | `Core/Tests/NepaliCoreTests/GrowthTests.swift:50`<br>`Core/Tests/NepaliCoreTests/GrowthTests.swift:51`<br>`Core/Tests/NepaliCoreTests/GrowthTests.swift:52` |
 | भोलि छ बजे आउँछु। | neither | `Core/Tests/NepaliCoreTests/Fixtures/abilities-lines.json:85` |
 | भोलि त मिल्दैन। | neither | `Core/Tests/NepaliCoreTests/Fixtures/abilities-lines.json:40` |
@@ -23703,6 +23703,7 @@ word) can stand here and still be the one people hear.
 | मैला | seen | `Core/Sources/NepaliCore/Resources/saying.json:1` |
 | मैले काम गरेँ। | neither | `Core/Tests/NepaliCoreTests/Fixtures/abilities-lines.json:32` |
 | मैले खाइसकेँ। | neither | `Core/Tests/NepaliCoreTests/Fixtures/abilities-lines.json:7` |
+| मैले गएँ, मको, दुईवटा छोरी | seen | `Core/Sources/NepaliCore/Teacher.swift:18` |
 | मैले जिम सुरु गरेँ, हप्ताको तीन दिन | neither | `Core/Tests/NepaliCoreTests/Fixtures/memory.json:116` |
 | मैले देखिनँ। | neither | `Core/Tests/NepaliCoreTests/Fixtures/abilities-lines.json:33` |
 | मैले मःम बनाउन सिकेँ, तर सबै फुट्यो | neither | `Core/Tests/NepaliCoreTests/Fixtures/memory.json:61` |
@@ -26479,7 +26480,7 @@ word) can stand here and still be the one people hear.
 | लूट | seen | `Core/Sources/NepaliCore/Resources/saying.json:1` |
 | लॅ | seen | `Core/Sources/NepaliCore/Resources/saying.json:1`<br>`Core/Sources/NepaliCore/Resources/saying.json:1` |
 | लॆ | seen | `Core/Sources/NepaliCore/Resources/saying.json:1`<br>`Core/Sources/NepaliCore/Resources/saying.json:1` |
-| ले | seen | `Core/Sources/NepaliCore/Resources/pieces.txt:12`<br>`Core/Sources/NepaliCore/Resources/recall.json:109`<br>`Core/Sources/NepaliCore/Resources/recall.json:123`<br>`Core/Sources/NepaliCore/Resources/saying.json:1`<br>`Core/Sources/NepaliCore/Resources/saying.json:1`<br>`Core/Sources/NepaliCore/Teacher.swift:24` |
+| ले | seen | `Core/Sources/NepaliCore/Resources/pieces.txt:12`<br>`Core/Sources/NepaliCore/Resources/recall.json:109`<br>`Core/Sources/NepaliCore/Resources/recall.json:123`<br>`Core/Sources/NepaliCore/Resources/saying.json:1`<br>`Core/Sources/NepaliCore/Resources/saying.json:1`<br>`Core/Sources/NepaliCore/Teacher.swift:25` |
 | लेँ | seen | `Core/Sources/NepaliCore/Resources/saying.json:1` |
 | लें | seen | `Core/Sources/NepaliCore/Resources/saying.json:1` |
 | लेआ | seen | `Core/Sources/NepaliCore/Resources/saying.json:1`<br>`Core/Sources/NepaliCore/Resources/saying.json:1` |
@@ -33133,7 +33134,7 @@ word) can stand here and still be the one people hear.
 | हामफाल्ने | seen | `Core/Sources/NepaliCore/Resources/said.json:1` |
 | हामला | seen | `Core/Sources/NepaliCore/Resources/saying.json:1` |
 | हामिद | seen | `Core/Sources/NepaliCore/Resources/saying.json:1` |
-| हामी | seen | `Core/Sources/NepaliCore/Resources/saying.json:1`<br>`Core/Sources/NepaliCore/Teacher.swift:18` |
+| हामी | seen | `Core/Sources/NepaliCore/Resources/saying.json:1`<br>`Core/Sources/NepaliCore/Teacher.swift:19` |
 | हामी सँगै खेल्थ्यौँ। | neither | `Core/Tests/NepaliCoreTests/Fixtures/abilities-lines.json:58` |
 | हामी सबै सन्चै छौँ। | neither | `Core/Tests/NepaliCoreTests/Fixtures/abilities-lines.json:87` |
 | हामीमाझ | seen | `Core/Sources/NepaliCore/Resources/said.json:1` |

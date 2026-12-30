@@ -15,6 +15,7 @@ extension TalkRules {
 
     /// The verb doesn't go with म, तिमी or तपाईं, or it speaks of now although the line says yesterday.
     func hasSlip(_ line: String) -> Bool {
+        let all = Self.plain(line); if slip.firstMatch(in: all, range: NSRange(all.startIndex..., in: all)) != nil { return true } // मैले गएँ, मको, दुईवटा छोरी
         let we = Self.plain("हामी"), yesterday = Self.plain("हिजो"), others = Set(["आज", "भोलि", "अहिले"].map(Self.plain))
         for part in line.replacingOccurrences(of: "..", with: "।").split(whereSeparator: { "।?!,…".contains($0) }) {
             let w = Self.splitWords(part), p = w.map(Self.plain), at = w.indices.filter { Self.subjects[p[$0]] != nil }

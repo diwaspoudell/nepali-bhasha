@@ -11,9 +11,21 @@ AIMS = {"lost": "They don't follow well. Speak shorter and simpler.",
 WHO = {**{plain(w): {"1"} for w in ("म", "मैले")}, **{plain(w): {"2m"} for w in ("तिमी", "तिमीले")}, **{plain(w): {"2h"} for w in ("तपाईं", "तपाईंले", "तपाई", "तपाइँ")}}
 TODAY = re.compile("(छु|छौ|न्छ|न्छन्|छौं)$".replace("ं", "[ंँ]?")); DONE = re.compile("(को|का|की|दै)$")
 
+# What textbooks warn English speakers of, as far as a pattern can tell it. In 15,231 lines of people who grew up with Nepali these find four.
+END = r"(?![\u0900-\u0963])"
+SLIP = re.compile("|".join(plain(x) for x in (
+    r"(?:^| )मैले (?:(?![^ ]*(?:एर|ेर|दै) )[^ ।?!,]+ ){0,2}(?:गएँ|आएँ|बसेँ|सुतेँ|उठेँ|पुगेँ|थाकेँ|हिँडेँ|रोएँ|जन्मेँ)" + END,       # म गएँ
+    r"(?:^| )(?:मको|हामीको|तिमीको)" + END,                                                                                      # मेरो, हाम्रो, तिम्रो
+    r"(?:^| )कहिल्यै (?![^।?!]*(?:न|नँ)(?:$|[ ।?!]))[^।?!]*(?:न्छु|छु|न्छ|न्छौँ)(?:$|[।?!])",                                             # never goes with a no
+    r"वटा (?:छोरी|छोरा|दाइ|दिदी|भाइ|बहिनी|साथी|मान्छे|मानिस|बच्चा)" + END,                                                              # people are counted with जना
+    r"(?:^| )(?:मसँग|मसित) (?:[^ ।?!,]+ ){0,3}(?:दाइ|दिदी|भाइ|बहिनी|छोरी|छोरा|बुवा|आमा|परिवार) (?:छ|छन्|छे)(?:$|[।?! ])",              # मेरो दाइ
+    r"(?:^| )(?:उहाँ|वहाँ|उहाँले) (?:[^ ।?!,]+ ){0,2}(?:आयो|गयो|खायो|भन्यो|बस्यो|दियो|गर्छ|जान्छ|आउँछ)(?:$|[।?!])",                             # respect in the ending too
+    r"(?:^| )म (?:भोको|भोक|तिर्खा|जाडो|निद्रा|मन पर्छ|मन पर्छु)(?: |$)")))                                                            # मलाई
+
 
 def slip(line):
-    """The verb doesn't go with म, तिमी or तपाईं, or it speaks of now although the line says yesterday."""
+    """The verb doesn't go with म, तिमी or तपाईं, it speaks of now although the line says yesterday, or it's one of the usual slips above."""
+    if SLIP.search(plain(line)): return True
     for part in re.split(r"[।?!,…]|\.\.+", line):
         w = check.WORD.findall(part); at = [i for i, x in enumerate(w) if plain(x) in WHO]
         for n, i in enumerate(at):
