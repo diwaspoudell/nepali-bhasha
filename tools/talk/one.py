@@ -171,11 +171,13 @@ GOES = re.compile(r"(?<![\u0900-\u0963])(?!सानु )([\u0900-\u0963]+)न�
 DOER = re.compile(r"(?<![\u0900-\u0963])(हरि|कमला)(?= (?![^।?!]*ले )[^।?!,]*(?:जित्यो|भन्यो|दियो|गर्[\u200c\u200d]?यो|गऱ्यो|किन्यो|ल्यायो|खायो|बनायो|देख्यो|सोध्यो|माग्यो|लियो|पायो|बेच्यो)(?![\u0900-\u0963]))")
 # A guess ends in होला: छिटो दौडिएको होला, never दौडिएको हुन्छ.
 GUESS = re.compile(r"((?:ए|े)को) हुन्छ(?=$|[।!])")
+# बुवा कहाँ हुनुहुन्छ? was answered with क्रिकेट हेरिरहेको छ, as if he were a child. What nobody does (rain, a pain) stays.
+ELDER = re.compile(r"(?<![\u0900-\u0963])(?:बुवा|बुबा|आमा)(?![\u0900-\u0963]).*नु(?:हु|भ)"); BUSY = re.compile(r"(?<!पर)(?<!भ)(?<!चल)(?<!लाग)(?<!दुख)(?<!बल)(ि|इ)रहे(?:को छ|का छन्|छ)(?![\u0900-\u0963])")
 
 
 def straight(text, line):
     """गाडी चलाउनुभएको छ? is answered with छैन, not होइन. The word goes when nobody asked हो?; what follows it says it all."""
-    text = FEEL.sub(lambda m: m[1] + ("मलाई" if m[2] == "म" else m[2] + "लाई"), text); text = text.replace("मालिक", "हाकिम") if "हाकिम" in line else text; text = DOER.sub(r"\1ले", GOES.sub(r"\1न", GUESS.sub(r"\1 होला", text))).replace("ें", "ेँ")    # किनें is written किनेँ, and sounds the same
+    text = FEEL.sub(lambda m: m[1] + ("मलाई" if m[2] == "म" else m[2] + "लाई"), text); text = BUSY.sub(r"\1रहनुभएको छ", text) if ELDER.search(line) else text; text = text.replace("मालिक", "हाकिम") if "हाकिम" in line else text; text = DOER.sub(r"\1ले", GOES.sub(r"\1न", GUESS.sub(r"\1 होला", text))).replace("ें", "ेँ")    # किनें is written किनेँ, and sounds the same
     return text if set(re.findall(r"[\u0900-\u0963]+", line)) & {"हो", "होइन", "हैन", "होला"} else YES.sub("", text)
 
 
