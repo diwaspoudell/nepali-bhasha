@@ -16,7 +16,7 @@ struct GrowthTests {
     }
     /// What the person gets of an ability is English, and nobody at home is led to what needs a child or a shop.
     @Test func noTopicFeedsAnAnswer() {
-        for k in course.order { let a = course[k]!; #expect(!(a.topic + a.can).unicodeScalars.contains { (0x900...0x97F).contains($0.value) }, "\(k)"); #expect(!a.topic.isEmpty && !a.can.isEmpty); for n in a.needs { #expect(course[n] != nil && course[n]!.with == nil, "\(k) needs \(n)") } }
+        for k in course.order { let a = course[k]!; #expect(!(a.topics.joined() + a.can).unicodeScalars.contains { (0x900...0x97F).contains($0.value) }, "\(k)"); #expect(!a.topics.isEmpty && !a.topics.contains("") && !a.can.isEmpty); for n in a.needs { #expect(course[n] != nil && course[n]!.with == nil, "\(k) needs \(n)") } }
     }
     @Test func theSameLearnersAreLedTheSameWay() throws {
         enum Bit: Decodable { case text(String), number(Int); init(from d: any Decoder) throws { let c = try d.singleValueContainer(); if let n = try? c.decode(Int.self) { self = .number(n) } else { self = .text(try c.decode(String.self)) } } }
@@ -35,6 +35,7 @@ struct GrowthTests {
         var g = Growth(); #expect(g.says(next: "ate") == nil)
         g.note("aama", "a", alone: ["ate", "state", "why", "who"], aim: "why"); #expect(g.says(next: nil) == "You managed to ask why and say you've eaten, on your own for the first time, and 2 other things too.")
         g.note("aama", "b", alone: ["ate"], helped: ["day"], aim: "day"); #expect(g.says(next: "day") == nil); #expect(g.at("ate") == 3 && g.at("day") == 1)
+        #expect(g.topic("why") != Growth().topic("why") && g.topic("ate") == Growth().topic("ate")) // the same thing isn't on their mind twice
         g.note("aama", "c", alone: ["day"]); #expect(g.says(next: "well") == "You managed to talk about your day, on your own for the first time. Next, try to say how you are.")
     }
 }

@@ -66,7 +66,7 @@ public struct Record: Codable, Sendable, Equatable {
     private let wants: [String]
     /// What this talk makes room for. The person has only its topic on their mind, and the learner hears nothing of it.
     public private(set) var room: String?
-    private var topic: String? { room.flatMap { TalkCourse.shared[$0]?.topic } }
+    private var topic: String? { room.flatMap { home.growth.topic($0) } }
     private var noticed = Noticing(), isCounted = false
     /// All that this person knows, ready to be searched. Worked out once for a talk, and grows with it.
     private var known: [Recall.Entry]?

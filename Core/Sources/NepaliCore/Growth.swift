@@ -1,11 +1,11 @@
 import Foundation
 
 /// What a learner can come to do in a talk: the lessons, each with a few abilities, and for each the pattern that notices it. The same rules as tools/talk/ability.py, on the same file.
-/// The person never gets a line of it, only the English topic of one ability, as something on their mind.
+/// The person never gets a line of it, only an English topic for one ability, as something on their mind.
 public struct TalkCourse: Sendable {
     public struct Ability: Decodable, Sendable {
         /// `can` follows "You managed to". `with`: only where there are such people, so nobody at home is led to it.
-        public var id, can, topic, shows: String, needs: [String], with: String?
+        public var id, can, shows: String, topics: [String], needs: [String], with: String?
     }
     struct Lesson: Decodable, Sendable { var id: String, step: Int, title: String, abilities: [Ability] }
     private struct File: Decodable { var wants: [String: [String]], lessons: [Lesson] }
@@ -87,6 +87,8 @@ public struct Growth: Codable, Sendable, Equatable {
         let (a, b) = n % 3 == 2 ? (again, ready) : (ready, again) // every third talk belongs to something they've said before
         return a.first(where: rested) ?? b.first(where: rested) ?? a.first ?? b.first ?? may.first
     }
+    /// What the person has on their mind when a talk makes room for this. Another time it's mostly something else, and it stays the same until such a talk was held.
+    func topic(_ k: String, _ c: TalkCourse = .shared) -> String? { c[k].map { $0.topics[((tried[k] ?? -1) + 1) % $0.topics.count] } }
     /// What there is to say after a talk: what they did for the first time, and what to try next. Nothing when nothing was new.
     public func says(next: String?, _ c: TalkCourse = .shared) -> String? {
         guard !new.isEmpty else { return nil }

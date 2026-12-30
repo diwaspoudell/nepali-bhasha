@@ -1,119 +1,119 @@
 {
- "about": "What a learner can come to do in a talk, and how the app notices it. `can` follows \"You managed to\". `topic` is all the person gets of it: something on their mind, in English, never a line to say. Their first words come out of it, so it's a small situation that leaves the learner room. `shows` is a pattern over the learner's line in plain spelling (tools/talk/ability.py), beginning where a word begins. `needs`: what comes before. `with`: only where there are such people, so nobody at home is led to it.",
+ "about": "What a learner can come to do in a talk, and how the app notices it. `can` follows \"You managed to\". `topics` is all the person gets of it, one at a time: something on their mind, in English, never a line to say. Their first words come out of it, so it's a small situation that leaves the learner room. `shows` is a pattern over the learner's line in plain spelling (tools/talk/ability.py), beginning where a word begins. `needs`: what comes before. `with`: only where there are such people, so nobody at home is led to it.",
  "wants": {"everyone at home": ["L5", "N3"], "showing my life": ["L6", "N3"], "food and cooking": ["L7", "L14"], "their week and mine": ["L8", "N5"], "health and feelings": ["L9", "N4"], "children": ["L10"], "visits and plans": ["L11", "L24"]},
  "lessons": [
   {"id": "L1", "step": 1, "title": "Hello, are you well?", "abilities": [
-   {"id": "hello", "can": "say hello", "topic": "They have just come in or picked up", "shows": "नमस्ते|नमस्कार|हेलो|हलो|के छ खबर", "needs": [], "with": "visitors"},
-   {"id": "well", "can": "say how you are", "topic": "They look different today, and you wonder how they are", "shows": "(सन्चै|ठिकै?|राम्रै) छु", "needs": ["ate"]},
-   {"id": "askwell", "can": "ask how someone is", "topic": "You didn't sleep well last night", "shows": "(तपाईं|हजुर)(लाई)? नि( |$)|सन्चै हुनुहुन्छ|(कस्तो|कसरी) हुनुहुन्छ|तपाईंलाई (अहिले )?कस्तो छ", "needs": ["ate"]}
+   {"id": "hello", "can": "say hello", "topics": ["They have just come in or picked up"], "shows": "नमस्ते|नमस्कार|हेलो|हलो|के छ खबर", "needs": [], "with": "visitors"},
+   {"id": "well", "can": "say how you are", "topics": ["They look different today, and you wonder how they are"], "shows": "(सन्चै|ठिकै?|राम्रै) छु", "needs": ["ate"]},
+   {"id": "askwell", "can": "ask how someone is", "topics": ["You didn't sleep well last night"], "shows": "(तपाईं|हजुर)(लाई)? नि( |$)|सन्चै हुनुहुन्छ|(कस्तो|कसरी) हुनुहुन्छ|तपाईंलाई (अहिले )?कस्तो छ", "needs": ["ate"]}
   ]},
   {"id": "L2", "step": 1, "title": "Have you eaten?", "abilities": [
-   {"id": "ate", "can": "say you've eaten", "topic": "You wonder whether they have eaten yet", "shows": "खाएँ|खाएको (छु|छैन)|खाइसकेँ|खाँदै छु", "needs": []},
-   {"id": "askate", "can": "ask if they've eaten", "topic": "You are just about to eat", "shows": "खानु ?भयो( |$)|के खानुभयो|खाजा खानु", "needs": ["ate"]}
+   {"id": "ate", "can": "say you've eaten", "topics": ["You wonder whether they have eaten yet"], "shows": "खाएँ|खाएको (छु|छैन)|खाइसकेँ|खाँदै छु", "needs": []},
+   {"id": "askate", "can": "ask if they've eaten", "topics": ["You are just about to eat"], "shows": "खानु ?भयो( |$)|के खानुभयो|खाजा खानु", "needs": ["ate"]}
   ]},
   {"id": "L3", "step": 1, "title": "What are you doing?", "abilities": [
-   {"id": "day", "can": "talk about your day", "topic": "You wonder what they did today", "shows": "(?!बोल्दै )[^ ]+दै छु|(?<!के )काम (छ|थियो)|घरमै( छु| थिएँ|$)", "needs": ["ate"]},
-   {"id": "askday", "can": "ask what they're doing", "topic": "You are busy with something in your hands right now", "shows": "के [^ ]+दै (हुनुहुन्छ|छौ)|के गर्नुहुन्छ|के गर्नुभयो|के गर्दै", "needs": ["day"]}
+   {"id": "day", "can": "talk about your day", "topics": ["You wonder what they did today"], "shows": "(?!बोल्दै )[^ ]+दै छु|(?<!के )काम (छ|थियो)|घरमै( छु| थिएँ|$)", "needs": ["ate"]},
+   {"id": "askday", "can": "ask what they're doing", "topics": ["You are busy with something in your hands right now"], "shows": "के [^ ]+दै (हुनुहुन्छ|छौ)|के गर्नुहुन्छ|के गर्नुभयो|के गर्दै", "needs": ["day"]}
   ]},
   {"id": "N1", "step": 1, "title": "Stay in Nepali", "abilities": [
-   {"id": "repair", "can": "say you didn't catch it", "topic": "Hari next door sold his old car and got more for it than he had paid", "shows": "फेरि भन|बुझिनँ|सुनिनँ|बिस्तारै( (भन|बोल)|$)|^(ए |हजुर |आमा |बुवा )*के रे$|के भन्नुभ[^ ]*$|आवाज आएन", "needs": []},
-   {"id": "meaning", "can": "ask what a word means", "topic": "You are making a dish or using a tool that they may not know by name", "shows": "[^ ]+लाई (नेपालिमा )?के भन्|नेपालिमा के( |$)|[^ ]+ भनेको के( हो)?$|को मतलब|मतलब के( हो)?$", "needs": ["repair"]},
-   {"id": "gotit", "can": "say you got it, or forgot", "topic": "You found out today how to stop the tap from dripping", "shows": "बुझेँ|बिर्सेँ|मलाई थाहा (छ|छैन)|(?<!लाई )थाहा (छ|छैन)", "needs": ["repair"]}
+   {"id": "repair", "can": "say you didn't catch it", "topics": ["Hari next door sold his old car and got more for it than he had paid", "The wedding next door has been moved from Friday to Sunday, because the hall was full", "The water in the street will be off tomorrow from ten to two, so you filled the buckets"], "shows": "फेरि भन|बुझिनँ|सुनिनँ|बिस्तारै( (भन|बोल)|$)|^(ए |हजुर |आमा |बुवा )*के रे$|के भन्नुभ[^ ]*$|आवाज आएन", "needs": []},
+   {"id": "meaning", "can": "ask what a word means", "topics": ["You are making a dish or using a tool that they may not know by name"], "shows": "[^ ]+लाई (नेपालिमा )?के भन्|नेपालिमा के( |$)|[^ ]+ भनेको के( हो)?$|को मतलब|मतलब के( हो)?$", "needs": ["repair"]},
+   {"id": "gotit", "can": "say you got it, or forgot", "topics": ["You found out how to stop the tap from dripping: a small rubber ring was old", "You learned how to keep ginger fresh: in a pot with sand", "You found out how to make the letters on the phone bigger"], "shows": "बुझेँ|बिर्सेँ|मलाई थाहा (छ|छैन)|(?<!लाई )थाहा (छ|छैन)", "needs": ["repair"]}
   ]},
   {"id": "L4", "step": 1, "title": "Tired, cold, a lot of work", "abilities": [
-   {"id": "state", "can": "say you're tired, hungry or cold", "topic": "They sound worn out, and you wonder if they are tired or hungry", "shows": "(थकाइ|भोक|तिर्खा|निद्रा|अल्छि|जाडो|गर्मि)( [^ ]+)? ?(लाग|छ)|थाक(ेँ|्यो|ेको)", "needs": ["well"]}
+   {"id": "state", "can": "say you're tired, hungry or cold", "topics": ["They sound worn out, and you wonder if they are tired or hungry"], "shows": "(थकाइ|भोक|तिर्खा|निद्रा|अल्छि|जाडो|गर्मि)( [^ ]+)? ?(लाग|छ)|थाक(ेँ|्यो|ेको)", "needs": ["well"]}
   ]},
   {"id": "N2", "step": 1, "title": "Ask back", "abilities": [
-   {"id": "why", "can": "ask why", "topic": "You did something odd today", "shows": "किन( (?!भन्दा|भने)|$)", "needs": ["askday"]},
-   {"id": "who", "can": "ask who", "topic": "Somebody came by this morning, and you don't say who", "shows": "को (हो|हुनु|पर्न|आ|थियो|बोल|गए|गयो)[^ ]*|कोसँग|कसले|कसलाई|कसको( |$)", "needs": ["askday"]},
-   {"id": "howwas", "can": "ask how, and how it was", "topic": "You tried something new today", "shows": "कसरी|कस्तो (लाग्यो|भयो|थियो)", "needs": ["askday"]},
-   {"id": "react", "can": "show you're listening", "topic": "The neighbours bought a new motorbike", "shows": "हो र( |$)|^(ए )?साँच्चै( हो)?( र)?$|^ए हो( |$)|^(ए |हजुर )?अनि( के (भयो|गर[^ ]*|भन[^ ]*))?$|^(ए |हजुर )*हो नि( |$)", "needs": ["askday"]}
+   {"id": "why", "can": "ask why", "topics": ["You wore your shirt inside out all day, because you got dressed in the dark", "You put salt in the tea this morning, because the two jars look the same", "You came home by the long way today, because a dog slept in the middle of the road"], "shows": "किन( (?!भन्दा|भने)|$)", "needs": ["askday"]},
+   {"id": "who", "can": "ask who", "topics": ["Somebody came by this morning. It was Hari from next door, who wanted to borrow a ladder. Begin without saying who", "Somebody rang the bell at lunch. It was a girl from the school, who sells calendars. Begin without saying who", "Somebody phoned early today. It was your old friend Gopal, who is in Kathmandu for a week. Begin without saying who"], "shows": "को (हो|हुनु|पर्न|आ|थियो|बोल|गए|गयो)[^ ]*|कोसँग|कसले|कसलाई|कसको( |$)", "needs": ["askday"]},
+   {"id": "howwas", "can": "ask how, and how it was", "topics": ["You tried a new kind of tea today, with lemon grass, and it was too strong for you", "You rode the new electric bus today for the first time, and it was quiet and clean", "You tried to do yoga from a video this morning, and now your back is stiff"], "shows": "कसरी|कस्तो (लाग्यो|भयो|थियो)", "needs": ["askday"]},
+   {"id": "react", "can": "show you're listening", "topics": ["The neighbours bought a red motorbike, and the son can't ride it yet", "The shop at the corner will close next month, because the owner moves to Chitwan", "Hari next door found a cat in his kitchen and has kept it"], "shows": "हो र( |$)|^(ए )?साँच्चै( हो)?( र)?$|^ए हो( |$)|^(ए |हजुर )?अनि( के (भयो|गर[^ ]*|भन[^ ]*))?$|^(ए |हजुर )*हो नि( |$)", "needs": ["askday"]}
   ]},
   {"id": "L5", "step": 2, "title": "How is everyone at home?", "abilities": [
-   {"id": "home", "can": "ask after the others", "topic": "A relative phoned you this morning, and you don't say how they are", "shows": "सबैलाई (सन्चै|ठिक|कस्तो)|सबै (कस्तो|सन्चै हुनु|ठिकै? हुनु)|(?<!तपाईं )(?<!तपाईंहरू )(कहाँ|कता) (हुनुहुन्छ|जानुभ)|उहाँ[^?]*(कस्तो|सन्चै|कहाँ)", "needs": ["askwell"]}
+   {"id": "home", "can": "ask after the others", "topics": ["Your cousin Sita phoned this morning. She is well, her son has a cold. Begin only with the call", "Your sister wrote a message today. They are all fine and had snow. Begin only with the message"], "shows": "सबैलाई (सन्चै|ठिक|कस्तो)|सबै (कस्तो|सन्चै हुनु|ठिकै? हुनु)|(?<!तपाईं )(?<!तपाईंहरू )(कहाँ|कता) (हुनुहुन्छ|जानुभ)|उहाँ[^?]*(कस्तो|सन्चै|कहाँ)", "needs": ["askwell"]}
   ]},
   {"id": "N3", "step": 2, "title": "Who's who", "abilities": [
-   {"id": "whos", "can": "say who someone is", "topic": "You saw a photo of theirs and wonder who the person in it is", "shows": "को (हुनुहुन्छ|हो|पर्न)[^ ]*|(मेरो|मेरि) [^ ]+ (हुनुहुन्छ|हो)( |$)", "needs": ["who"]},
-   {"id": "live", "can": "say where you live and what you do", "topic": "A neighbour asked you where they live now, and you didn't know", "shows": "[^ ]+मा (बस्छु|बस्छौँ|बस्नुहुन्छ|काम गर्छु|काम गर्दै छु|काम गर्नुहुन्छ)|कहाँ बस|के काम गर्नु", "needs": ["day"]},
-   {"id": "howmany", "can": "say how many and how old", "topic": "You don't know how many people live in their house", "shows": "(एक|दुइ|तिन|चार|पाँच|छ|सात|आठ|नौ|दस|कति) ?(जना|वर्ष)", "needs": ["whos"]}
+   {"id": "whos", "can": "say who someone is", "topics": ["You saw a photo of theirs and wonder who the person in it is"], "shows": "को (हुनुहुन्छ|हो|पर्न)[^ ]*|(मेरो|मेरि) [^ ]+ (हुनुहुन्छ|हो)( |$)", "needs": ["who"]},
+   {"id": "live", "can": "say where you live and what you do", "topics": ["A neighbour asked you where they live now, and you didn't know"], "shows": "[^ ]+मा (बस्छु|बस्छौँ|बस्नुहुन्छ|काम गर्छु|काम गर्दै छु|काम गर्नुहुन्छ)|कहाँ बस|के काम गर्नु", "needs": ["day"]},
+   {"id": "howmany", "can": "say how many and how old", "topics": ["You don't know how many people live in their house"], "shows": "(एक|दुइ|तिन|चार|पाँच|छ|सात|आठ|नौ|दस|कति) ?(जना|वर्ष)", "needs": ["whos"]}
   ]},
   {"id": "L6", "step": 2, "title": "Look at this", "abilities": [
-   {"id": "name", "can": "say what something is", "topic": "You see something in their hand and wonder what it is", "shows": "(यो|त्यो) (?!पनि )[^ ]+ हो$|मेरो ([^ ]+ ){1,2}हो$", "needs": ["ate"]},
-   {"id": "learning", "can": "say you're learning Nepali", "topic": "You are glad that they speak Nepali with you", "shows": "(नेपालि|अलि अलि)[^?]*(बोल|सिक(्दै|्छु|्न|ेँ|ेको|िर))|सिक्दै छु$", "needs": ["askwell"]}
+   {"id": "name", "can": "say what something is", "topics": ["You see something in their hand and wonder what it is"], "shows": "(यो|त्यो) (?!पनि )[^ ]+ हो$|मेरो ([^ ]+ ){1,2}हो$", "needs": ["ate"]},
+   {"id": "learning", "can": "say you're learning Nepali", "topics": ["You are glad that they speak Nepali with you"], "shows": "(नेपालि|अलि अलि)[^?]*(बोल|सिक(्दै|्छु|्न|ेँ|ेको|िर))|सिक्दै छु$", "needs": ["askwell"]}
   ]},
   {"id": "L7", "step": 2, "title": "What are you cooking?", "abilities": [
-   {"id": "taste", "can": "praise the food", "topic": "You cooked something new today and aren't sure that it's any good", "shows": "मिठो( |$)|स्वादिलो", "needs": ["ate"]},
-   {"id": "like", "can": "say what you like", "topic": "You wonder what to cook next, and what they like", "shows": "^(?!(.* )?(तपाईंलाई|तपैलाई|तिमीलाई|के|कुन|कस्तो|कति|किन)( |$)).*मन ?पर(्छ|्यो|्दैन|ेन)", "needs": ["ate"]},
-   {"id": "offer", "can": "answer when someone serves you", "topic": "There is food left, and you'd like them to eat some more", "shows": "^(भो |अब |मलाई |हजुर )*पुग्यो( |$)|^भो( |$)|(अलि|अलिकति) (थप|दिनु)|थप्नु", "needs": ["ate"]}
+   {"id": "taste", "can": "praise the food", "topics": ["You made pumpkin with a lot of chilli today and aren't sure that it's any good", "You made pickle from radish for the first time and aren't sure that it's any good"], "shows": "मिठो( |$)|स्वादिलो", "needs": ["ate"]},
+   {"id": "like", "can": "say what you like", "topics": ["You wonder what to cook next, and what they like"], "shows": "^(?!(.* )?(तपाईंलाई|तपैलाई|तिमीलाई|के|कुन|कस्तो|कति|किन)( |$)).*मन ?पर(्छ|्यो|्दैन|ेन)", "needs": ["ate"]},
+   {"id": "offer", "can": "answer when someone serves you", "topics": ["There is food left, and you'd like them to eat some more"], "shows": "^(भो |अब |मलाई |हजुर )*पुग्यो( |$)|^भो( |$)|(अलि|अलिकति) (थप|दिनु)|थप्नु", "needs": ["ate"]}
   ]},
   {"id": "L14", "step": 2, "title": "Helping in the kitchen", "abilities": [
-   {"id": "helpout", "can": "offer to do something", "topic": "You have too much to do today", "shows": "म सघा[^ ]*|म (गर्छु|गरौँ|गरुम)|[^ ]+(इदि|िदि)(न्छु|ऊँ)", "needs": ["askday"]},
-   {"id": "askfavour", "can": "ask someone to do something for you", "topic": "You are about to go to the shop", "shows": "[^ ]+(इ|ि|र्|न्)दिनु(स्|होस्|हुन्छ)?( (?!सक|पनि सक)|$)|दिनु(स्|होस्) न", "needs": ["helpout"]},
-   {"id": "can", "can": "say what you can and can't do", "topic": "There is a heavy flower pot on the roof that you can't move alone", "shows": "[^ ]*सक्(छु|दिनँ)( |$)|[^ ]*सकिनँ|आउँदैन( |$)", "needs": ["helpout"]},
-   {"id": "want", "can": "say what you feel like", "topic": "You wonder what they'd like to do on a free afternoon", "shows": "^(?!(.* )?(तपाईंलाई|तपैलाई|तिमीलाई|के|कुन|कस्तो|कति|किन)( |$)).*मन (छ|छैन|लाग)", "needs": ["like"]}
+   {"id": "helpout", "can": "offer to do something", "topics": ["You have too much to do today"], "shows": "म सघा[^ ]*|म (गर्छु|गरौँ|गरुम)|[^ ]+(इदि|िदि)(न्छु|ऊँ)", "needs": ["askday"]},
+   {"id": "askfavour", "can": "ask someone to do something for you", "topics": ["You are about to go to the shop"], "shows": "[^ ]+(इ|ि|र्|न्)दिनु(स्|होस्|हुन्छ)?( (?!सक|पनि सक)|$)|दिनु(स्|होस्) न", "needs": ["helpout"]},
+   {"id": "can", "can": "say what you can and can't do", "topics": ["There is a heavy flower pot on the roof that you can't move alone"], "shows": "[^ ]*सक्(छु|दिनँ)( |$)|[^ ]*सकिनँ|आउँदैन( |$)", "needs": ["helpout"]},
+   {"id": "want", "can": "say what you feel like", "topics": ["You wonder what they'd like to do on a free afternoon"], "shows": "^(?!(.* )?(तपाईंलाई|तपैलाई|तिमीलाई|के|कुन|कस्तो|कति|किन)( |$)).*मन (छ|छैन|लाग)", "needs": ["like"]}
   ]},
   {"id": "L8", "step": 2, "title": "What did you do this week?", "abilities": [
-   {"id": "past", "can": "say what you did", "topic": "You wonder what they did yesterday", "shows": "(?!राखेँ|रुपेँ|खाएँ|खाइसकेँ|बुझेँ|बिर्सेँ)[^ ]+(एँ|ेँ)( |$)", "needs": ["day"]},
-   {"id": "notpast", "can": "say what you didn't do", "topic": "You wonder whether they finished their work this week", "shows": "(?!बुझिनँ|सुनिनँ|छुइनँ|छिनँ)[^ ]*[^द]िनँ( |$)|[^ ]+इनँ( |$)", "needs": ["past"]}
+   {"id": "past", "can": "say what you did", "topics": ["You wonder what they did yesterday"], "shows": "(?!राखेँ|रुपेँ|खाएँ|खाइसकेँ|बुझेँ|बिर्सेँ)[^ ]+(एँ|ेँ)( |$)", "needs": ["day"]},
+   {"id": "notpast", "can": "say what you didn't do", "topics": ["You wonder whether they finished their work this week"], "shows": "(?!बुझिनँ|सुनिनँ|छुइनँ|छिनँ)[^ ]*[^द]िनँ( |$)|[^ ]+इनँ( |$)", "needs": ["past"]}
   ]},
   {"id": "L9", "step": 2, "title": "Are you all right?", "abilities": [
-   {"id": "ill", "can": "say what hurts", "topic": "They look pale, and you wonder what hurts", "shows": "[^ ]*(टाउको|पेट|घाँटि|दाँत|ढाड|खुट्टा|घुँडा)[^ ]*( [^ ]+)? दुख|दुख्यो|दुखे|ज्वरो|सन्चो छैन|रुघा|खोकि", "needs": ["state"]},
-   {"id": "care", "can": "help someone who isn't well", "topic": "You don't feel quite well today", "shows": "^([^ ]+ )?के भयो( तपाईंलाई)?$|औषधि (खानु|लिनु)|आराम (गर|गर्नु)[^ेँ ]*( |$)|[^ ]* ?ख्याल राख", "needs": ["askwell"]}
+   {"id": "ill", "can": "say what hurts", "topics": ["They look pale, and you wonder what hurts"], "shows": "[^ ]*(टाउको|पेट|घाँटि|दाँत|ढाड|खुट्टा|घुँडा)[^ ]*( [^ ]+)? दुख|दुख्यो|दुखे|ज्वरो|सन्चो छैन|रुघा|खोकि", "needs": ["state"]},
+   {"id": "care", "can": "help someone who isn't well", "topics": ["You don't feel quite well today"], "shows": "^([^ ]+ )?के भयो( तपाईंलाई)?$|औषधि (खानु|लिनु)|आराम (गर|गर्नु)[^ेँ ]*( |$)|[^ ]* ?ख्याल राख", "needs": ["askwell"]}
   ]},
   {"id": "N4", "step": 2, "title": "Cheering someone up", "abilities": [
-   {"id": "feeling", "can": "say what you feel", "topic": "You miss somebody in the family who lives far away", "shows": "(याद|खुसि|रिस|डर|चिन्ता|दिक्क|लाज|दुःख|टेन्सन) ?(लाग|आ|उठ|छु|भएँ)[^ ]*", "needs": ["state"]},
-   {"id": "cheer", "can": "cheer someone up", "topic": "Something small went wrong today, and it bothers you", "shows": "चिन्ता न|टेन्सन न|ठिकै? हुन्छ|केहि हुँदैन|^(हजुर |आमा |बुवा )*केहि छैन$", "needs": ["care"]}
+   {"id": "feeling", "can": "say what you feel", "topics": ["You miss somebody in the family who lives far away"], "shows": "(याद|खुसि|रिस|डर|चिन्ता|दिक्क|लाज|दुःख|टेन्सन) ?(लाग|आ|उठ|छु|भएँ)[^ ]*", "needs": ["state"]},
+   {"id": "cheer", "can": "cheer someone up", "topics": ["You dropped your favourite cup this morning, and it broke", "You burnt the lentils today, and the pot is still black", "You lost your umbrella on the bus today"], "shows": "चिन्ता न|टेन्सन न|ठिकै? हुन्छ|केहि हुँदैन|^(हजुर |आमा |बुवा )*केहि छैन$", "needs": ["care"]}
   ]},
   {"id": "L10", "step": 2, "title": "Pass me to the children", "abilities": [
-   {"id": "kid", "can": "chat with a child", "topic": "(a child's own talk)", "shows": "[^ ]*छौ( |$)|[^ ]+यौ( |$)|तिम्रो|तिमि", "needs": ["ate"], "with": "child"}
+   {"id": "kid", "can": "chat with a child", "topics": ["(a child's own talk)"], "shows": "[^ ]*छौ( |$)|[^ ]+यौ( |$)|तिम्रो|तिमि", "needs": ["ate"], "with": "child"}
   ]},
   {"id": "L11", "step": 2, "title": "Making a plan", "abilities": [
-   {"id": "plan", "can": "make a plan", "topic": "You'd like to go out somewhere together soon", "shows": "(भोलि|पर्सि|भरे|[^ ]+बार|[^ ]*हप्ता|[^ ]*महिना) ([^ ]+ ){0,5}[^ ]+(छु|छौँ|ऊँ)( |$)", "needs": ["past"]},
-   {"id": "cantplan", "can": "say it doesn't suit you", "topic": "You want them to come along very early tomorrow morning", "shows": "(भोलि|आज|भरे|पर्सि|[^ ]+बार|मलाई) (त )?मिल्दैन|^(अहँ |हजुर |त )*मिल्दैन|भ्याउँदिनँ|(भोलि|आज|भरे|पर्सि|[^ ]+बार) त? ?हुँदैन|फुर्सद छैन|काम छ( |$)", "needs": ["plan"]},
-   {"id": "maybe", "can": "say maybe", "topic": "You wonder if it will rain tomorrow", "shows": "^(?!(.* )?(के|को|कहाँ|कता|कति|कस्तो|कहिले|कुन|किन)( |$))(.* )?(होला|सायद)", "needs": ["plan"]},
-   {"id": "leave", "can": "say you have to go", "topic": "It's getting late, and you wonder if they have time to stay", "shows": "^(म |अब |अहिले |ल |मलाई |आमा |बुवा |घर )*जानु ?पर्(छ|यो)( है| नि| होला)*$|पछि (कुरा|भेट)|(^|ल |फोन |है )राखेँ", "needs": ["ate"]}
+   {"id": "plan", "can": "make a plan", "topics": ["You'd like to go out somewhere together soon"], "shows": "(भोलि|पर्सि|भरे|[^ ]+बार|[^ ]*हप्ता|[^ ]*महिना) ([^ ]+ ){0,5}[^ ]+(छु|छौँ|ऊँ)( |$)", "needs": ["past"]},
+   {"id": "cantplan", "can": "say it doesn't suit you", "topics": ["You want them to come along very early tomorrow morning"], "shows": "(भोलि|आज|भरे|पर्सि|[^ ]+बार|मलाई) (त )?मिल्दैन|^(अहँ |हजुर |त )*मिल्दैन|भ्याउँदिनँ|(भोलि|आज|भरे|पर्सि|[^ ]+बार) त? ?हुँदैन|फुर्सद छैन|काम छ( |$)", "needs": ["plan"]},
+   {"id": "maybe", "can": "say maybe", "topics": ["You wonder if it will rain tomorrow"], "shows": "^(?!(.* )?(के|को|कहाँ|कता|कति|कस्तो|कहिले|कुन|किन)( |$))(.* )?(होला|सायद)", "needs": ["plan"]},
+   {"id": "leave", "can": "say you have to go", "topics": ["It's getting late, and you wonder if they have time to stay"], "shows": "^(म |अब |अहिले |ल |मलाई |आमा |बुवा |घर )*जानु ?पर्(छ|यो)( है| नि| होला)*$|पछि (कुरा|भेट)|(^|ल |फोन |है )राखेँ", "needs": ["ate"]}
   ]},
   {"id": "L12", "step": 3, "title": "The whole catch-up", "abilities": [
-   {"id": "news", "can": "react to news", "topic": "The neighbours have a new baby girl", "shows": "बधाइ|खुसि लाग्यो|शुभकामना", "needs": ["react"]}
+   {"id": "news", "can": "react to news", "topics": ["The neighbours have a new baby girl, born on Tuesday", "The daughter next door is getting married next month"], "shows": "बधाइ|खुसि लाग्यो|शुभकामना", "needs": ["react"]}
   ]},
   {"id": "N5", "step": 3, "title": "Passing it on", "abilities": [
-   {"id": "told", "can": "pass on what someone said", "topic": "You haven't seen the neighbour for days, and wonder if they heard anything", "shows": "(?<!के )(?<!कति )(?<!कहाँ )(?<!कसले )(?<!किन )(?<!कसरी )(?<!कहाँनिर )(?<!काँनिर )(भन्नुभयो|भन्यो)( है| नि)?$|[^ ]*(छ|छन्|यो|छु) रे( |$)", "needs": ["home"]},
-   {"id": "message", "can": "ask someone to pass it on", "topic": "You will phone somebody in the family tonight", "shows": "(?!मलाई|तपाईंलाई)[^ ]+लाई ([^ ]+ )?(भन्दिनु|भनिदिनु|सोधिदिनु|भनिदिऊ)", "needs": ["told"]}
+   {"id": "told", "can": "pass on what someone said", "topics": ["You haven't seen the neighbour for days, and wonder if they heard anything"], "shows": "(?<!के )(?<!कति )(?<!कहाँ )(?<!कसले )(?<!किन )(?<!कसरी )(?<!कहाँनिर )(?<!काँनिर )(भन्नुभयो|भन्यो)( है| नि)?$|[^ ]*(छ|छन्|यो|छु) रे( |$)", "needs": ["home"]},
+   {"id": "message", "can": "ask someone to pass it on", "topics": ["You will phone your sister in Pokhara tonight", "You will see Hari from next door tomorrow morning"], "shows": "(?!मलाई|तपाईंलाई)[^ ]+लाई ([^ ]+ )?(भन्दिनु|भनिदिनु|सोधिदिनु|भनिदिऊ)", "needs": ["told"]}
   ]},
   {"id": "L13", "step": 3, "title": "My usual day", "abilities": [
-   {"id": "routine", "can": "say what a normal day is like", "topic": "You wonder when they get up these days", "shows": "^(?!(.* )?(भोलि|पर्सि|भरे|आज|कति)( |$)).* बजे ([^ ]+ )*[^ ]+(छु|छौँ)$|सधैँ( |$)|प्रायः?( |$)|कहिलेकाहिँ", "needs": ["day"]}
+   {"id": "routine", "can": "say what a normal day is like", "topics": ["You wonder when they get up these days"], "shows": "^(?!(.* )?(भोलि|पर्सि|भरे|आज|कति)( |$)).* बजे ([^ ]+ )*[^ ]+(छु|छौँ)$|सधैँ( |$)|प्रायः?( |$)|कहिलेकाहिँ", "needs": ["day"]}
   ]},
   {"id": "L15", "step": 3, "title": "Telling a day out", "abilities": [
-   {"id": "story", "can": "tell something from start to end", "topic": "You want to hear the whole story of their last outing", "shows": "(?:(?!भनेर|लिएर|भएर)[^ ]+(?:ेर|एर)|पहिला) (?:[^ ]+ )*(?:(?!भनेर|लिएर|भएर|गरेर दिए)[^ ]+(?:ेर|एर)|त्यसपछि|अनि)( [^ ]+)* [^ ]*(एँ|ेँ|यो|यौँ|ए)$", "needs": ["past"]}
+   {"id": "story", "can": "tell something from start to end", "topics": ["You want to hear the whole story of their last outing"], "shows": "(?:(?!भनेर|लिएर|भएर)[^ ]+(?:ेर|एर)|पहिला) (?:[^ ]+ )*(?:(?!भनेर|लिएर|भएर|गरेर दिए)[^ ]+(?:ेर|एर)|त्यसपछि|अनि)( [^ ]+)* [^ ]*(एँ|ेँ|यो|यौँ|ए)$", "needs": ["past"]}
   ]},
   {"id": "L19", "step": 3, "title": "Something's wrong", "abilities": [
-   {"id": "need", "can": "say what you need", "topic": "You are going to the shop, and wonder what they need", "shows": "^(?!(.* )?(तपाईंलाई|तपैलाई|तिमीलाई|के|कुन|कस्तो|कति|किन)( |$)).*चाहि(न्छ|एको|यो|ँदैन)", "needs": ["want"]},
-   {"id": "broken", "can": "say that something doesn't work", "topic": "You tried to phone them yesterday and nobody answered", "shows": "बिग्र(ियो|ेको(?! छैन))|हरायो|चल्दैन|चलेन|काम गर्दैन", "needs": ["notpast"]},
-   {"id": "must", "can": "say what has to be done", "topic": "You got a letter from an office and don't know what has to be done", "shows": "[^ ]*नु ?पर्(छ|यो|दैन)(?! भने)", "needs": ["leave"]}
+   {"id": "need", "can": "say what you need", "topics": ["You are going to the shop, and wonder what they need"], "shows": "^(?!(.* )?(तपाईंलाई|तपैलाई|तिमीलाई|के|कुन|कस्तो|कति|किन)( |$)).*चाहि(न्छ|एको|यो|ँदैन)", "needs": ["want"]},
+   {"id": "broken", "can": "say that something doesn't work", "topics": ["You tried to phone them yesterday and nobody answered"], "shows": "बिग्र(ियो|ेको(?! छैन))|हरायो|चल्दैन|चलेन|काम गर्दैन", "needs": ["notpast"]},
+   {"id": "must", "can": "say what has to be done", "topics": ["A letter came from the electricity office: the bill has to be paid by Friday", "A letter came from the ward office: they want to see a paper about the house"], "shows": "[^ ]*नु ?पर्(छ|यो|दैन)(?! भने)", "needs": ["leave"]}
   ]},
   {"id": "L20", "step": 3, "title": "Plans that depend", "abilities": [
-   {"id": "if", "can": "make a plan with an if", "topic": "You want to go out tomorrow, but it looks like rain", "shows": "(?<!के )[^ ]*(छ|छु|छौ|छन्|यो|ए|ँ|न|नु|हो) भने( |$)|त्यसो भए", "needs": ["plan"]}
+   {"id": "if", "can": "make a plan with an if", "topics": ["You want to go out tomorrow, but it looks like rain"], "shows": "(?<!के )[^ ]*(छ|छु|छौ|छन्|यो|ए|ँ|न|नु|हो) भने( |$)|त्यसो भए", "needs": ["plan"]}
   ]},
   {"id": "L16", "step": 3, "title": "Swapping experiences", "abilities": [
-   {"id": "ever", "can": "say what you've done and never done", "topic": "You have never seen Rara lake, and would like to", "shows": "कहिल्यै|(?![^ ]*(रहे|राखे|दिए|दिस|सके))[^ ]+(एको|ेको) छु( |$)|पहिलो पटक", "needs": ["past"]}
+   {"id": "ever", "can": "say what you've done and never done", "topics": ["You have never seen Rara lake, and would like to"], "shows": "कहिल्यै|(?![^ ]*(रहे|राखे|दिए|दिस|सके))[^ ]+(एको|ेको) छु( |$)|पहिलो पटक", "needs": ["past"]}
   ]},
   {"id": "L17", "step": 3, "title": "Opinions on a place or a dish", "abilities": [
-   {"id": "opinion", "can": "say what you think and why", "topic": "You can't decide whether life is better in a village or in a city", "shows": "(?<!घन्टा )(?<!घण्टा )(?<!मिनेट )(?<!कति )(?!घन्टा|घण्टा|मिनेट|कति)[^ ]* ?जस्तो लाग|मलाई [^ ]+ लाग्छ|किनभने|किनकि", "needs": ["like"]}
+   {"id": "opinion", "can": "say what you think and why", "topics": ["You can't decide whether life is better in a village or in a city", "You think that phones make people quiet at dinner, and wonder what they think"], "shows": "(?<!घन्टा )(?<!घण्टा )(?<!मिनेट )(?<!कति )(?!घन्टा|घण्टा|मिनेट|कति)[^ ]* ?जस्तो लाग|मलाई [^ ]+ लाग्छ|किनभने|किनकि", "needs": ["like"]}
   ]},
   {"id": "L18", "step": 3, "title": "Choosing between two things", "abilities": [
-   {"id": "compare", "can": "compare two things", "topic": "You can't decide between two colours for the wall", "shows": "(?!किन|धेरै)[^ ]+भन्दा( (?!खेरि)|$)|[^ ]+ भन्दा (राम्रो|ठुलो|सानो|बढि|कम|धेरै|छिटो|मिठो)|कुन चाहिँ|कुन चैँ", "needs": ["like"]}
+   {"id": "compare", "can": "compare two things", "topics": ["You can't decide between white and light green for the kitchen wall", "You can't decide whether to go to Pokhara by bus or by plane"], "shows": "(?!किन|धेरै)[^ ]+भन्दा( (?!खेरि)|$)|[^ ]+ भन्दा (राम्रो|ठुलो|सानो|बढि|कम|धेरै|छिटो|मिठो)|कुन चाहिँ|कुन चैँ", "needs": ["like"]}
   ]},
   {"id": "L21", "step": 4, "title": "Buying fruit and vegetables", "abilities": [
-   {"id": "shop", "can": "buy something", "topic": "(the shop)", "shows": "कति (हो|पर्छ)|किलो( |$)|महँगो|सस्तो", "needs": ["howmany"], "with": "shop"}
+   {"id": "shop", "can": "buy something", "topics": ["(the shop)"], "shows": "कति (हो|पर्छ)|किलो( |$)|महँगो|सस्तो", "needs": ["howmany"], "with": "shop"}
   ]},
   {"id": "L22", "step": 4, "title": "Finding a relative's house", "abilities": [
-   {"id": "way", "can": "find the way", "topic": "You want to visit them and don't know the way to their house", "shows": "बाटो (कता|कुन|कहाँ)|कुन (चाहिँ |चैँ )?बाटो|(?!कता)[^ ]+ कता (छ|पर्|हो)|नजिकै? ([^ ]+ )?छ|[^ ]+को (अगाडि|पछाडि|छेउमा?)( (छ|हो))?$|पुगेँ|आइपुगेँ|दायाँ|बायाँ", "needs": ["live"]}
+   {"id": "way", "can": "find the way", "topics": ["You want to visit them and don't know the way to their house"], "shows": "बाटो (कता|कुन|कहाँ)|कुन (चाहिँ |चैँ )?बाटो|(?!कता)[^ ]+ कता (छ|पर्|हो)|नजिकै? ([^ ]+ )?छ|[^ ]+को (अगाडि|पछाडि|छेउमा?)( (छ|हो))?$|पुगेँ|आइपुगेँ|दायाँ|बायाँ", "needs": ["live"]}
   ]},
   {"id": "L24", "step": 4, "title": "A family gathering", "abilities": [
-   {"id": "gather", "can": "take part in a gathering", "topic": "A festival is coming, and you think about who will be there", "shows": "(?<!के )(जाऊँ|जाऔँ|खाऊँ|खाऔँ|बसौँ|गरौँ)( न| है| ल)*$|शुभकामना|आशिर्वाद|टिका", "needs": ["plan"]}
+   {"id": "gather", "can": "take part in a gathering", "topics": ["A festival is coming, and you think about who will be there"], "shows": "(?<!के )(जाऊँ|जाऔँ|खाऊँ|खाऔँ|बसौँ|गरौँ)( न| है| ल)*$|शुभकामना|आशिर्वाद|टिका", "needs": ["plan"]}
   ]},
   {"id": "L23", "step": 4, "title": "When I was small", "abilities": [
-   {"id": "small", "can": "tell about when you were small", "topic": "You remember how you played hide and seek in the fields when you were small", "shows": "सानोमा|सानो (हुँदा|छँदा|बेला)|खेल्थ(ेँ|्यौँ)", "needs": ["story"]}
+   {"id": "small", "can": "tell about when you were small", "topics": ["You remember how you played hide and seek in the fields when you were small", "You remember how you walked to school without shoes when you were small"], "shows": "सानोमा|सानो (हुँदा|छँदा|बेला)|खेल्थ(ेँ|्यौँ)", "needs": ["story"]}
   ]}
  ]
 }

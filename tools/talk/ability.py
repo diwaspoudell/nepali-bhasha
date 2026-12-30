@@ -44,7 +44,7 @@ def check():
     bad = []; ok = lambda c, *w: None if c else bad.append(" ".join(map(str, w))); home = [k for k in AB if "with" not in AB[k]]
     for k, a in AB.items():
         for n in a["needs"]: ok(n in home, k, "needs what isn't there, or what nobody at home leads to:", n)
-        ok(a["topic"] and a["can"] and not re.search("[\u0900-\u097f]", a["topic"] + a["can"]), k, "has no English topic: Nepali there would feed an answer")
+        ok(all(a["topics"]) and a["topics"] and a["can"] and not re.search("[\u0900-\u097f]", "".join(a["topics"]) + a["can"]), k, "has no English topic: Nepali there would feed an answer")
     T = json.loads((R / "Core/Tests/NepaliCoreTests/Fixtures/abilities-lines.json").read_text(encoding="utf-8")); ok(set(T["shows"]) == set(AB), "no test line for", set(AB) - set(T["shows"]))
     for k, v in T["shows"].items():
         for t in v: ok(k in shown(t), "missed:", k, t, shown(t))
