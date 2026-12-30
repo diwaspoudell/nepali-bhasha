@@ -4444,6 +4444,14 @@
    "Very good. How far did you go?"
   ],
   [
+   "Make sure you take medicine.",
+   "Take medicine."
+  ],
+  [
+   "Good work, now sleep. What kind of cake?",
+   "Good, now sleep. Which cake?"
+  ],
+  [
    "That's good, keep practicing.",
    "Good, keep practicing."
   ],
@@ -4920,8 +4928,10 @@
     },
     {
      "at": 19,
-     "weight": 0,
-     "what": []
+     "weight": 3,
+     "what": [
+      "says the opposite"
+     ]
     },
     {
      "at": 21,
@@ -6054,8 +6064,10 @@
     },
     {
      "at": 13,
-     "weight": 0,
-     "what": []
+     "weight": 3,
+     "what": [
+      "says the opposite"
+     ]
     },
     {
      "at": 15,

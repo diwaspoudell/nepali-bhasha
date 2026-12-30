@@ -109,7 +109,7 @@
   "^(?:oh no|oh|ah|aw|well|hmm)\\b[,!. ]*(?:dear\\b[,!. ]*)?",
   ",? *\\b(?:my dear|my child|dear|sweetie|honey|sweetheart|child|little one)\\b(?=[.!?,]|$)"
  ],
- "should": "(^|[.?!,] )(?:Maybe |Then )?[Yy]ou (?:really )?(?:must (?!(?:be|have|look|seem|feel|know|like|love|think|miss|want)\\b)|(?:should|need to|have to|had better) (?!have (?:been|gone|done|come|told|said|seen|known|taken|eaten|given|brought|bought|slept|kept|left|made|thought|put|got|met|read|[a-z]+ed)\\b))(?!not\\b|n't)([a-z]+)(?![^.?!]*\\?)",
+ "should": "(^|[.?!,] )(?:(?:[Mm]ake|[Bb]e) sure (?:that )?(?:you |to )?|(?:Maybe |Then )?[Yy]ou (?:really )?(?:must (?!(?:be|have|look|seem|feel|know|like|love|think|miss|want)\\b)|(?:should|need to|have to|had better) (?!have (?:been|gone|done|come|told|said|seen|known|taken|eaten|given|brought|bought|slept|kept|left|made|thought|put|got|met|read|[a-z]+ed)\\b))(?!not\\b|n't))([a-z]+)(?![^.?!]*\\?)",
  "enter": "(They just came in and haven't said anything yet.)",
  "day": "\n\nIt's {when}. What happened to you today? Write two small, ordinary things, in simple English, one a line, eight to twelve words each, each starting with \"I\", as you would tell it. The first is about {a}, the second about {b}. Say exactly what happened, with who or what, so that somebody could ask about it. They have to fit who you are and the season in Kathmandu. No big news, nobody ill, nothing about the person you talk to.",
  "areas": [
@@ -399,6 +399,18 @@
   [
    "(^|[.?!] )Good for you[.!](?= |$)",
    "$1Very good."
+  ],
+  [
+   "(^|[.?!] )Good (?:job|work)[.!](?= |$)",
+   "$1Very good."
+  ],
+  [
+   "(^|[.?!] )Good (?:job|work), ",
+   "$1Good, "
+  ],
+  [
+   "\\bWhat kind of ",
+   "Which "
   ],
   [
    "(^|[.?!] )That(?: is|'s) (?:very |so |really )?(?:good|great|nice), ",
@@ -2204,6 +2216,45 @@
   "लाग्यो",
   "हरायो"
  ],
+ "no": {
+  "en": "\\b(?:not|no|never|nothing|nobody|none|cannot|without|nowhere)\\b|n't\\b(?! (?:you|it|we|they)\\?)",
+  "ends": [
+   "छैन",
+   "दैन",
+   "होइन",
+   "हैन",
+   "एन",
+   "ेन",
+   "यन",
+   "इन",
+   "िन",
+   "इन",
+   "दैनन्",
+   "छैनन्",
+   "एनन्",
+   "ेनन्",
+   "दैनौ",
+   "छैनौ",
+   "एनौ",
+   "ेनौ",
+   "दिन",
+   "न्न",
+   "न्न",
+   "छैन"
+  ],
+  "but": [
+   "अनि",
+   "अफिन",
+   "अफिस",
+   "एकछिन",
+   "किन",
+   "तिन",
+   "दिन",
+   "नया",
+   "मेसिन",
+   "लाइन"
+  ]
+ },
  "besides": [
   "हुदा",
   "भएको",

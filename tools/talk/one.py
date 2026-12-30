@@ -107,7 +107,7 @@ SPOKEN = [r"[*_#]|\([^)]*\)", r"^(?:oh no|oh|ah|aw|well|hmm)\b[,!. ]*(?:dear\b[,
 
 
 # "You should wear a shawl" is a lecture in Nepali too (लगाउनुपर्छ). At home it's "wear a shawl": लगाऊ न. "You must have run fast" and "you must be happy" are guesses, and stay.
-SHOULD = r"(^|[.?!,] )(?:Maybe |Then )?[Yy]ou (?:really )?(?:must (?!(?:be|have|look|seem|feel|know|like|love|think|miss|want)\b)|(?:should|need to|have to|had better) (?!have (?:been|gone|done|come|told|said|seen|known|taken|eaten|given|brought|bought|slept|kept|left|made|thought|put|got|met|read|[a-z]+ed)\b))(?!not\b|n't)([a-z]+)(?![^.?!]*\?)"
+SHOULD = r"(^|[.?!,] )(?:(?:[Mm]ake|[Bb]e) sure (?:that )?(?:you |to )?|(?:Maybe |Then )?[Yy]ou (?:really )?(?:must (?!(?:be|have|look|seem|feel|know|like|love|think|miss|want)\b)|(?:should|need to|have to|had better) (?!have (?:been|gone|done|come|told|said|seen|known|taken|eaten|given|brought|bought|slept|kept|left|made|thought|put|got|met|read|[a-z]+ed)\b))(?!not\b|n't))([a-z]+)(?![^.?!]*\?)"
 
 
 # What English says about news and nobody at home does. "That is good news. Tell me more about it." came out as त्यो त राम्रो खबर हो। यसबारे थप भन न।, now कति राम्रो! भन न।
@@ -116,7 +116,7 @@ LOOSE = [[r"(^|[.?!] )That(?: is|'s) (?:very |so |really |quite )?(?:a )?(?:good
          [r"(^|[.?!] )That(?: is|'s) (?:very |so |really |quite |too )?(?:bad|terrible|awful|not good)(?: news)?[.!](?= |$)", "$1How bad!"],
          [r"(^|[.?!] )That(?: is|'s) (?:very |so |really |quite )?(?:strange|odd|weird)[.!](?= |$)", "$1How strange!"],
          [r"(^|[.?!] )That(?: is|'s) (?:very |so |really |quite )?(scary|hard|difficult|expensive|beautiful)[.!](?= |$)", "$1How $2!"],
-         [r"(^|[.?!] )(?:You (?:must|can) t|T|Now t|Please t|Come, t|Come t)ell me (?:some |all |a bit |a little )?(?:more|about it|about that)(?: about (?:it|that|this))?[.!](?= |$)", "$1Tell me."], [r"(^|[.?!] )Good for you[.!](?= |$)", "$1Very good."], [r"(^|[.?!] )That(?: is|'s) (?:very |so |really )?(?:good|great|nice), ", "$1Good, "], [r"(?<=ell me )(?:some |a bit |a little )?more (?=about )", ""],    # बिहेको कुरा भन न।, never बिहेको बारेमा थप
+         [r"(^|[.?!] )(?:You (?:must|can) t|T|Now t|Please t|Come, t|Come t)ell me (?:some |all |a bit |a little )?(?:more|about it|about that)(?: about (?:it|that|this))?[.!](?= |$)", "$1Tell me."], [r"(^|[.?!] )Good for you[.!](?= |$)", "$1Very good."], [r"(^|[.?!] )Good (?:job|work)[.!](?= |$)", "$1Very good."], [r"(^|[.?!] )Good (?:job|work), ", "$1Good, "], [r"\bWhat kind of ", "Which "], [r"(^|[.?!] )That(?: is|'s) (?:very |so |really )?(?:good|great|nice), ", "$1Good, "], [r"(?<=ell me )(?:some |a bit |a little )?more (?=about )", ""],    # बिहेको कुरा भन न।, never बिहेको बारेमा थप
          [r"(^|[.?!] )You must be ([^.?!,]+)[.!](?= |$)", "$1Are you $2?"], [r"(^|[.?!] )You must have been ([^.?!,]+)[.!](?= |$)", "$1Were you $2?"],
          *[[r"(^|[.?!] )You should have " + a + r"([^.?!]*)[.!](?= |$)", "$1Did you not " + b + "?"] for a, b in ((r"(ask|call|check|clean|cook|help|look|open|pack|turn|wait|wash|watch)ed\b", "$2$3"), (r"(clos|us|sav)ed\b", "$2e$3"), (r"told\b", "tell$2"), (r"(gone)\b", "go$3"), (r"(take|see)n\b", "$2$3"), (r"come\b", "come$2"))]]    # खुसी भएको हुन्छ। is no way to say it
 

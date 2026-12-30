@@ -133,6 +133,7 @@ struct TalkTests {
             let m = Told([said(en, off + "/" + on)]); await m.means([en: [1, 0], off: a, on: b]); let t = FreeTalk(rules.places[0], mind: m); #expect(try await t.answer("साथीले जागिर छोडी").line.ne == best)
         }
         #expect([("कति टाढासम्म गयो?", "How far did you go?"), ("कति टाढासम्म गयौ?", "How far did you go?"), ("कुन कुकुर चाहिन्छ?", "Which dog do you want?"), ("छोरा कहाँ गयो?", "Where did your son go?")].map { rules.faults($0.0, after: [], english: $0.1).contains { $0.what.hasPrefix("not about them") } } == [true, false, false, false])
+        #expect([("Take medicine.", "औषधि खानु हुँदैन"), ("Don't listen.", "न सुन्नु न"), ("Don't hurry.", "हतार नगर"), ("Don't hurry.", "हतार गर"), ("See if it's there.", "हेर त छ कि छैन"), ("No, that's too much.", "त्यो त धेरै हुन्छ"), ("Come home.", "घर आऊ न"), ("Three days?", "तीन दिन")].map { rules.isOpposite($0.0, $0.1) } == [true, false, false, true, false, false, false, false])
         let m = Told([said(en, off + "/" + on)]); #expect(try await FreeTalk(rules.places[0], mind: m).answer("साथीले जागिर छोडी").line.ne == off) // nothing to compare with
     }
     /// Said in a few ways, the one without a fault is taken: she doesn't call her own child तपाईं.
