@@ -40,12 +40,13 @@ Second line: the same in English.
 Third line: what they had said, in English. Nepali leaves out who does it: without a person it's usually about themselves; -ऊँ न and -औँ न mean let's."""
 
 
+# Two to five words, since 30 December: in 115 real family exchanges the answer is mostly "एकदम ठिक", "को आए?", "काटेर धुने". Whole English sentences came out as translations, and short ones are easier to follow too.
 # The answer is thought up in English only, and a small model of ours that learned from real home talk says it in Nepali (tools/small). No examples of how things are said are needed in front.
 THINK = """
 
 They speak Nepali to you. You answer in English, and somebody else says it in Nepali for you, so use plain words that mean just what they say. Write two short lines and nothing else.
 First line: what they said, in English. Nepali leaves out who does it: without a person it's usually about themselves; -ऊँ न and -औँ न mean let's.
-Second line: what you say back, one or two short sentences, at most eight words each, the way a {role} talks at home. Never their own line again, not as a question either: they know what they said.
+Second line: what you say back, the way a {role} talks at home: two to five words, leaving out all that goes without saying. A second one just as short, if you want to know something. Never their own line again, not as a question either: they know what they said.
 Every line of theirs tells you something of their own life or asks you something. News: react to it and want to know more. A question: answer it. How something looks, or what to do: say what you think. Something hurts or went wrong: look after them, or tease them a little. They ask about you: tell something of your own life. A secret: promise to tell nobody. What you weren't told, you don't know, and you say so. Asked whether something is so, begin with it: yes, I did; no, not yet. Never "he" or "she": call people what they are, "your son", "the neighbour", "your boss". Tell them to do a thing only when they ask what to do. Otherwise ask one small thing about it, or tease them. Say it straight: no "that sounds like", no "I imagine", no "you say". No advice like a counsellor, no "dear", no "Oh". Don't send them to eat, rest or sleep, and don't call them tired, unless they said so themselves."""
 
 
@@ -115,7 +116,7 @@ LOOSE = [[r"(^|[.?!] )That(?: is|'s) (?:very |so |really |quite )?(?:a )?(?:good
          [r"(^|[.?!] )That(?: is|'s) (?:very |so |really |quite |too )?(?:bad|terrible|awful|not good)(?: news)?[.!](?= |$)", "$1How bad!"],
          [r"(^|[.?!] )That(?: is|'s) (?:very |so |really |quite )?(?:strange|odd|weird)[.!](?= |$)", "$1How strange!"],
          [r"(^|[.?!] )That(?: is|'s) (?:very |so |really |quite )?(scary|hard|difficult|expensive|beautiful)[.!](?= |$)", "$1How $2!"],
-         [r"(^|[.?!] )(?:You (?:must|can) t|T|Now t|Please t|Come, t|Come t)ell me (?:some |all |a bit |a little )?(?:more|about it|about that)(?: about (?:it|that|this))?[.!](?= |$)", "$1Tell me."], [r"(?<=ell me )(?:some |a bit |a little )?more (?=about )", ""],    # बिहेको कुरा भन न।, never बिहेको बारेमा थप
+         [r"(^|[.?!] )(?:You (?:must|can) t|T|Now t|Please t|Come, t|Come t)ell me (?:some |all |a bit |a little )?(?:more|about it|about that)(?: about (?:it|that|this))?[.!](?= |$)", "$1Tell me."], [r"(^|[.?!] )Good for you[.!](?= |$)", "$1Very good."], [r"(^|[.?!] )That(?: is|'s) (?:very |so |really )?(?:good|great|nice), ", "$1Good, "], [r"(?<=ell me )(?:some |a bit |a little )?more (?=about )", ""],    # बिहेको कुरा भन न।, never बिहेको बारेमा थप
          [r"(^|[.?!] )You must be ([^.?!,]+)[.!](?= |$)", "$1Are you $2?"], [r"(^|[.?!] )You must have been ([^.?!,]+)[.!](?= |$)", "$1Were you $2?"],
          *[[r"(^|[.?!] )You should have " + a + r"([^.?!]*)[.!](?= |$)", "$1Did you not " + b + "?"] for a, b in ((r"(ask|call|check|clean|cook|help|look|open|pack|turn|wait|wash|watch)ed\b", "$2$3"), (r"(clos|us|sav)ed\b", "$2e$3"), (r"told\b", "tell$2"), (r"(gone)\b", "go$3"), (r"(take|see)n\b", "$2$3"), (r"come\b", "come$2"))]]    # खुसी भएको हुन्छ। is no way to say it
 
