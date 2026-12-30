@@ -260,6 +260,8 @@ public final class TalkRules: @unchecked Sendable { // nothing here changes once
         return meaning(english).subtracting(common).subtracting(theirs).filter { w in mine.count { $0.contains(w) } > 1 }.min()
     }
     /// The words of an English line that carry its meaning.
+    /// Two words are said back the same way whatever they mean, and there's little in them to compare.
+    static func isLongEnough(_ english: String) -> Bool { english.split(separator: " ").count > 2 }
     func meaning(_ s: String) -> Set<String> { Self.bag(s).subtracting(dull) }
     func isSame(_ a: String, _ b: String) -> Bool { let x = meaning(a); return !x.isEmpty && Double(x.intersection(meaning(b)).count) >= 0.6 * Double(x.count) }
     // MARK: - What's wrong with a reply

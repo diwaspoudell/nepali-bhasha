@@ -122,15 +122,25 @@ def SAYER(en):
     if "_small" not in globals():
         sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / "small")); import mt, torch
         torch.set_num_threads(2); _small = mt.ne(); _small.load_state_dict(torch.load(os.environ.get("SAYS", mt.AT + "/home-real.pt"), weights_only=True))
-    return " ".join(pick([re.sub(r"\s+([।?!,])", r"\1", y) for y in _small.say(x, beams=4, n=3, most=35)], x) for x in re.split(r"(?<=[.?!])\s+", en) if x)
+    return " ".join(pick([re.sub(r"\s+([।?!,])", r"\1", y) for y in _small.say(x, beams=4, n=4, most=35)], x) for x in re.split(r"(?<=[.?!])\s+", en) if x)
 
 
 JUDGE = lambda ne, en: 0    # reply() puts check.py here: how much is wrong with a sentence, for this person and this talk
 
 
 def pick(ways, en):
-    """The small model says it three ways. The likeliest one with the fewest faults is said: तिमी and not तपाईं, a word that exists, an ending that fits."""
-    return min(ways, key=lambda w: JUDGE(w, en))
+    """The small model says it four ways. The likeliest one with the fewest faults is said: तिमी and not तपाईं, a word that exists, an ending that fits.
+    When that one is far from what the English means and another as faultless one clearly nearer, that one. "I think it's brave" came out as मलाई त साह्रै लाग्छ."""
+    n = [JUDGE(w, en) for w in ways]; good = [w for w, x in zip(ways, n) if x == min(n)]
+    if NEAR_BY and len(good) > 1 and len(en.split()) > 2 and two.bag(en) - two.DULL:
+        near = [NEAR_BY(en, w) for w in good]
+        if near[0] < .82 and max(near) >= near[0] + .045: return good[near.index(max(near))]
+    return good[0]
+
+
+NEAR_BY = None    # how alike an English and a Nepali sentence are in meaning, 0 to 1; meaning() puts it here
+def meaning():
+    global NEAR_BY; import memory; m = memory.Meaning(); v = lambda t: m.of("task: sentence similarity | query: " + t); NEAR_BY = lambda a, b: float(v(a) @ v(b))
 
 
 YES = re.compile(r"^\s*(हो|होइन|हैन|अँ|अहँ)\s*[,।!]\s*(?=\S+\s+\S)")

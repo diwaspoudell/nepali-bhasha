@@ -68,7 +68,7 @@ struct TalkTests {
     }
     /// A model that says what it's told to, one thing after the other, a few letters at a time. What `said` wrote behind a line is how the small model says it, sentence by sentence.
     actor Told: Mind {
-        var lines: [String], asked: [String] = [], loaded: [Request] = [], nepali: [String: String] = [:], isSensing: Bool
+        var lines: [String], asked: [String] = [], loaded: [Request] = [], nepali: [String: String] = [:], isSensing: Bool, meant: [String: [Float]] = [:]
         init(_ l: [String], isSensing: Bool = false) {
             self.isSensing = isSensing; lines = []; for x in l { let p = x.components(separatedBy: "\u{1}"); lines.append(p[0]); if p.count > 1 { let en = TalkRules.sentences(TalkRules.shared.spoken(p[0].components(separatedBy: "\n")[1])), ne = p[1].components(separatedBy: "|"); for (a, b) in zip(en, ne) { nepali[a] = b } } }
         }
@@ -76,7 +76,8 @@ struct TalkTests {
         func load(_ r: Request) async throws { loaded.append(r) }
         func nepali(_ english: String) async throws -> [String] { (nepali[english] ?? "छ।").components(separatedBy: "/") }
         /// Lines are alike when they share letters. That's enough to see that the numbers are asked for and kept.
-        func sense(_ t: String) async -> [Float]? { guard isSensing else { return nil }; var v = [Float](repeating: 0, count: 768); for c in t.unicodeScalars { v[Int(c.value) % 768] += 1 }; return v }
+        func means(_ m: [String: [Float]]) { meant = m }
+        func sense(_ t: String) async -> [Float]? { if !meant.isEmpty { return meant.first { t.hasSuffix(": " + $0.key) }?.value }; guard isSensing else { return nil }; var v = [Float](repeating: 0, count: 768); for c in t.unicodeScalars { v[Int(c.value) % 768] += 1 }; return v }
         private func next(_ t: String, _ again: Bool) -> String { asked.append((again ? "again: " : "") + t); return lines.isEmpty ? "" : lines.removeFirst() }
         nonisolated func say(_ text: String, most: Int, again: Bool) -> AsyncThrowingStream<String, any Error> {
             AsyncThrowingStream { c in Task { let t = await self.next(text, again); for i in 1...max(1, t.count) { c.yield(String(t.prefix(i))) }; c.finish() } }
@@ -124,6 +125,14 @@ struct TalkTests {
     @MainActor @Test func whenTheModelGivesNothingTheTalkIsAsItWas() async {
         let t = talk(Told([])); t.open(rules.places[0].opens[0])
         await #expect(throws: (any Error).self) { try await t.answer("के गर्दै हुनुहुन्छ?") }; #expect(t.turns.count == 1); #expect(t.records.isEmpty)
+    }
+    /// Of two ways without a fault the likelier one is said, unless it's far from what was meant and the other clearly nearer.
+    @MainActor @Test func theWayThatKeepsTheMeaning() async throws {
+        let en = "I think it's brave.", off = "मलाई त राम्रो लाग्छ।", on = "मलाई त साहसी लाग्छ।"
+        for (a, b, best) in [([0.7, 0.71414] as [Float], [0.8, 0.6] as [Float], on), ([0.7, 0.71414], [0.72, 0.69397], off), ([0.85, 0.52678], [0.95, 0.31225], off)] {
+            let m = Told([said(en, off + "/" + on)]); await m.means([en: [1, 0], off: a, on: b]); let t = FreeTalk(rules.places[0], mind: m); #expect(try await t.answer("साथीले जागिर छोडी").line.ne == best)
+        }
+        let m = Told([said(en, off + "/" + on)]); #expect(try await FreeTalk(rules.places[0], mind: m).answer("साथीले जागिर छोडी").line.ne == off) // nothing to compare with
     }
     /// Said in a few ways, the one without a fault is taken: she doesn't call her own child तपाईं.
     @MainActor @Test func theWayWithoutAFaultIsSaid() async throws { #expect(try await talk(Told([said("Sit down.", "बस्नुहोस्।/बस न।")])).answer("म आएँ").line.ne == "बस न।") }

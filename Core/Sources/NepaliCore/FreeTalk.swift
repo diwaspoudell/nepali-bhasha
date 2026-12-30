@@ -113,7 +113,7 @@ public struct Record: Codable, Sendable, Equatable {
             // now and then it writes both lines as one: "Nothing yet. Did you eat?"
             let start = "nothing yet", isOne = !text.contains("\n") && text.lowercased().hasPrefix(start); if isOne { text = start + "\n" + text.dropFirst(start.count).drop { !$0.isLetter } }
             let r = rules.read(text + "\n"); guard !r.said.isEmpty else { continue }
-            let english = r.said.joined(separator: " "); var nepali: [String] = []; for s in r.said { nepali.append(picked(try await mind.nepali(s).map { rules.straight($0, after: "") }, s, [])) }; let said = nepali.joined(separator: " ")
+            let english = r.said.joined(separator: " "); var nepali: [String] = []; for s in r.said { nepali.append(await picked(try await mind.nepali(s).map { rules.straight($0, after: "") }, s, [])) }; let said = nepali.joined(separator: " ")
             let bad = rules.faults(said, after: [], says: rules.people[place.person]!.says, english: english).map(\.weight).reduce(0, +), score = rules.closeness(english, try await mind.write(rules.backwards(said), seed: 1)) - 0.3 * Double(bad)
             if score > best?.score ?? -9 { best = (Line(ne: said, ro: Sounds.latin(said), en: english), r.means, score, isOne ? -1 : i) } // written as one it would go on like that, so the model reads it again in two
         }
@@ -211,7 +211,7 @@ public struct Record: Codable, Sendable, Equatable {
             var best: (means: String, english: String, nepali: String, faults: [Fault])?, spoken: (en: String, ne: String)?, at: Int?, tries = 0
             for i in 0..<2 where spoken == nil && (best.map { weight($0.faults) >= 3 } ?? true) {
                 var text = "", said: [String: String] = [:], isOff: String?; tries += 1; let again = isLoose; isLoose = true
-                let nepali = { (s: String) async throws -> String in if let n = said[s] { return n }; let n = self.picked(try await self.mind.nepali(s).map { self.rules.straight($0, after: heard) }, s, old); said[s] = n; return n }
+                let nepali = { (s: String) async throws -> String in if let n = said[s] { return n }; let n = await self.picked(try await self.mind.nepali(s).map { self.rules.straight($0, after: heard) }, s, old); said[s] = n; return n }
                 for try await t in mind.say(heard + (asked.note ?? "") + (i > 0 ? hint(best?.faults ?? []) : ""), most: 100, again: again) {
                     text = t; let r = rules.read(t); guard spoken == nil, let s = r.said.first, said[s] == nil, !rules.needsAll(r.means, s) else { continue }
                     let n = try await nepali(s), f = rules.faults(n, after: old, says: says, english: s) + echo(s, r.means); if weight(f) >= 3 { isOff = s; break }
@@ -242,11 +242,20 @@ public struct Record: Codable, Sendable, Equatable {
         guard rules.hasSlip(heard), let l = Checked.shared.line(for: means, await mind.sense(look.asking(means)), rules), Checked.key(l.ne) != Checked.key(heard) else { return nil }; return l
     }
     /// The likeliest way with the fewest faults: तिमी and not तपाईं, a word that exists, an ending that fits.
-    private func picked(_ ways: [String], _ english: String, _ old: [TalkTurn]) -> String {
-        let says = rules.people[place.person]!.says; var best = "", least = Int.max
-        for w in ways { let n = rules.faults(w, after: old, says: says, english: english).filter { $0.weight > 1 }.map(\.weight).reduce(0, +); if n < least { best = w; least = n } }
-        return best
+    private func picked(_ ways: [String], _ english: String, _ old: [TalkTurn]) async -> String {
+        let says = rules.people[place.person]!.says, wrong = ways.map { rules.faults($0, after: old, says: says, english: english).filter { $0.weight > 1 }.map(\.weight).reduce(0, +) }
+        guard let least = wrong.min(), let i = wrong.firstIndex(of: least) else { return "" }
+        let good = ways.indices.filter { wrong[$0] == least }.map { ways[$0] }; guard good.count > 1, TalkRules.isLongEnough(english), !rules.meaning(english).isEmpty else { return ways[i] }
+        return await closer(good, english) ?? ways[i]
     }
+    /// The small model sometimes loses the one word that matters: "I think it's brave" came out as "मलाई त साह्रै लाग्छ". Then another of its ways means more of what the English does, and the meaning model sees it. It speaks up only when the likeliest one is far off and another is clearly nearer, so it seldom does.
+    private func closer(_ ways: [String], _ english: String) async -> String? {
+        let ask = "task: sentence similarity | query: "; guard let e = await mind.sense(ask + english), let v = await mind.sense(ask + ways[0]) else { return nil }
+        let first = Self.alike(e, v); guard first < 0.82 else { return nil }; var best = (way: nil as String?, by: first + 0.045)
+        for w in ways.dropFirst() { if let v = await mind.sense(ask + w) { let n = Self.alike(e, v); if n >= best.by { best = (w, n) } } }
+        return best.way
+    }
+    private static func alike(_ a: [Float], _ b: [Float]) -> Float { let n = (FamilyMemory.dot(a, a) * FamilyMemory.dot(b, b)).squareRoot(); return n > 0 ? FamilyMemory.dot(a, b) / n : 0 }
     private func hint(_ f: [Fault]) -> String {
         if f.contains(where: { $0.what == "their own line" }) { return " (That's only what they said. What do you say to it?)" }
         if let m = f.first(where: { $0.what.hasPrefix("missing: ") }), let h = rules.file.missHints[String(m.what.dropFirst(9))] { return " (\(h))" }
