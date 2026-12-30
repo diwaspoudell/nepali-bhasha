@@ -63,11 +63,11 @@ public struct Household: Codable, Sendable, Equatable {
     func aim(_ who: String, _ wants: [String]) -> String? {
         if let a = ready?[who]?.aim, a != growth.last { return a }; return growth.next(wants, but: Set((ready ?? [:]).filter { $0.key != who }.compactMap(\.value.aim) + [growth.last].compactMap { $0 }))
     }
-    mutating func grow(_ who: String, _ x: Noticing, aim: String?, about: String) {
-        var g = growth; g.note(who, [who, aim ?? "", about].joined(separator: "/"), alone: x.alone, helped: x.helped, aim: x.count > 2 || aim.map(x.alone.contains) == true ? aim : nil); growth = g // two lines were no chance to get there
+    mutating func grow(_ who: String, _ x: Noticing, aim: String?, about: String, heard: [String] = []) {
+        var g = growth; g.note(who, [who, aim ?? "", about].joined(separator: "/"), alone: x.alone, helped: x.helped, aim: x.count > 2 || aim.map(x.alone.contains) == true ? aim : nil, heard: heard); growth = g // two lines were no chance to get there
     }
     /// One sentence after a talk, or nothing when there was nothing new in it.
-    public func afterTalk(_ wants: [String] = []) -> String? { growth.says(next: aim(growth.who, wants)) }
+    public func afterTalk(_ wants: [String] = []) -> String? { growth.says(next: aim(growth.who, wants)) ?? growth.explains() }
 
     static func key(_ d: Date, _ c: Calendar) -> String { let p = c.dateComponents([.year, .month, .day], from: d); return String(format: "%04d-%02d-%02d", p.year!, p.month!, p.day!) }
     static func when(_ d: Date, _ c: Calendar) -> String {

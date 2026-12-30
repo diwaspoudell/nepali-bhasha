@@ -160,7 +160,7 @@ public struct Record: Codable, Sendable, Equatable {
     /// The talk is over. What was said is in the memory already. What of it they'd tell at home is owed until `remember` has gone through it, also when the app is closed in between.
     public func close() -> Household {
         if turns.contains(where: \.isLearner) { home.owe(place.person, began, now()) }
-        if noticed.count > 0, !isCounted { isCounted = true; home.grow(place.person, noticed, aim: room, about: Household.drawn(place.person, now(), rules, calendar).0) }; return home
+        if noticed.count > 0, !isCounted { isCounted = true; home.grow(place.person, noticed, aim: room, about: Household.drawn(place.person, now(), rules, calendar).0, heard: turns.filter { !$0.isLearner }.map(\.text)) }; return home
     }
     /// After the talk: every new line gets its numbers, and what may be known at home is passed on.
     public func remember() async throws -> Household {

@@ -1,6 +1,14 @@
 {
- "about": "What a learner can come to do in a talk, and how the app notices it. `can` follows \"You managed to\". `topics` is all the person gets of it, one at a time: something on their mind, in English, never a line to say. Their first words come out of it, so it's a small situation that leaves the learner room. `shows` is a pattern over the learner's line in plain spelling (tools/talk/ability.py), beginning where a word begins. `to`: what the person says that it answers, so that a learner who is stuck can be shown a line that fits. `offer`: that line, or two, all of them from checked.json. `needs`: what comes before. `with`: only where there are such people, so nobody at home is led to it.",
+ "about": "What a learner can come to do in a talk, and how the app notices it. `can` follows \"You managed to\". `topics` is all the person gets of it, one at a time: something on their mind, in English, never a line to say. Their first words come out of it, so it's a small situation that leaves the learner room. `shows` is a pattern over the learner's line in plain spelling (tools/talk/ability.py), beginning where a word begins. `to`: what the person says that it answers, so that a learner who is stuck can be shown a line that fits. `offer`: that line, or two, all of them from checked.json. `needs`: what comes before. `with`: only where there are such people, so nobody at home is led to it. `small`: the little words that hold a talk together, in the order they get explained: `shows` is where the person has to have said one, `line` is from checked.json, never the person's own.",
  "wants": {"everyone at home": ["L5", "N3"], "showing my life": ["L6", "N3"], "food and cooking": ["L7", "L14"], "their week and mine": ["L8", "N5"], "health and feelings": ["L9", "N4"], "children": ["L10"], "visits and plans": ["L11", "L24"]},
+ "small": [
+  {"id": "and-you", "shows": "[^ ]+ नि$", "word": "नि", "says": "After a name or a place, with a question, it hands the question back", "line": "तपाईं नि?"},
+  {"id": "okay", "shows": "[^ ]+ है$", "word": "है", "says": "At the end of a line it asks for a quick okay", "line": "फोन गर है।"},
+  {"id": "too", "shows": "(?:[^ ]+ )?पनि(?: |$)", "word": "पनि", "says": "It means too, and stands after the word it belongs to", "line": "मलाई पनि।"},
+  {"id": "please", "shows": "[^ ]+(?:नुस्|नुहोस्|ऊ) न$", "word": "न", "says": "After asking for something it makes the ask softer", "line": "बस्नुस् न।"},
+  {"id": "bit", "shows": "अलि ", "word": "अलि", "says": "It means a bit, and makes a line gentler", "line": "अलि बिस्तारै भन्नुस् न।"},
+  {"id": "right", "shows": "^ल(?: |$)", "word": "ल", "says": "At the start it means all right, let's go on", "line": "ल, हुन्छ।"}
+ ],
  "lessons": [
   {"id": "L1", "step": 1, "title": "Hello, are you well?", "abilities": [
    {"id": "hello", "can": "say hello", "topics": ["They have just come in or picked up"], "shows": "नमस्ते|नमस्कार|हेलो|हलो|के छ खबर", "needs": [], "with": "visitors"},

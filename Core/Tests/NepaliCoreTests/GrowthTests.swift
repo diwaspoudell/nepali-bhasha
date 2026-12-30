@@ -43,4 +43,13 @@ struct GrowthTests {
         #expect(g.topic("why") != Growth().topic("why") && g.topic("ate") == Growth().topic("ate")) // the same thing isn't on their mind twice
         g.note("aama", "c", alone: ["day"]); #expect(g.says(next: "well") == "You managed to talk about your day, on your own for the first time. Next, try to say how you are.")
     }
+    /// A little word they heard, once each and only when they managed nothing new. A name with the same letters is no little word.
+    @Test func aLittleWordIsExplained() {
+        let c = TalkCourse.shared, all = c.small.map(\.id); #expect(c.small.allSatisfy { c.smallWord(in: [$0.line], but: all.filter { x in x != $0.id }) == $0.id })
+        #expect(c.smallWord(in: ["गोर्खा गएको।", "पनीर किनेँ।", "लसुन छैन।", "खान मन छैन"], but: []) == nil); #expect(c.smallWord(in: ["ल, भोलि आऊ है।"], but: ["okay"]) == "right")
+        var g = Growth(); g.note("aama", "a", alone: ["ate"], heard: ["भोलि आऊ है।"]); #expect(g.explains() == nil)
+        g.note("aama", "b", alone: ["ate"], heard: ["भोलि आऊ है।", "ल, हुन्छ।"]); #expect(g.explains() == "You heard है, \u{201C}hai\u{201D}. At the end of a line it asks for a quick okay: फोन गर है। Do call, okay?")
+        g.note("aama", "c", alone: [], heard: ["भोलि आऊ है।", "ल, हुन्छ।"]); #expect(g.explains()?.hasPrefix("You heard ल") == true); g.note("aama", "d", alone: [], heard: ["ल, हुन्छ है।"]); #expect(g.explains() == nil)
+        for k in all { var g = Growth(); g.note("aama", "a", alone: [], heard: [c.small.first { $0.id == k }!.line]); #expect(g.explains() != nil) }
+    }
 }

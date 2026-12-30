@@ -49,6 +49,8 @@ def check():
     for k, a in AB.items():
         for l in a.get("offer", []): ok(l in checked and k in shown(l), k, "offers a line that isn't checked, or that doesn't do it:", l)
         ok("to" not in a or a.get("offer"), k, "is what somebody asks for, and has no line to offer")
+    for x in C["small"]:
+        ok(x["line"] in checked and any(re.search("(?:^|(?<= ))(?:" + norm(x["shows"]) + ")", p) for p in parts(x["line"])), x["id"], "is explained with a line that isn't checked, or hasn't got it")
     T = json.loads((R / "Core/Tests/NepaliCoreTests/Fixtures/abilities-lines.json").read_text(encoding="utf-8")); ok(set(T["shows"]) == set(AB), "no test line for", set(AB) - set(T["shows"]))
     for k, v in T["shows"].items():
         for t in v: ok(k in shown(t), "missed:", k, t, shown(t))
