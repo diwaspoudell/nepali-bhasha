@@ -218,14 +218,14 @@ struct TalkTests {
     /// A talk makes room for one thing. The person has only its English topic on their mind, what the learner manages alone is noticed, and one sentence says so afterwards.
     @MainActor @Test func aTalkMakesRoomForOneThing() async throws {
         let c = cal, d = c.date(from: DateComponents(year: 2026, month: 12, day: 26, hour: 19))!, aama = rules.places.first { $0.person == "aama" }!, buwa = rules.places.first { $0.person == "buwa" }!
-        let m = Told([said("Good.", "राम्रो।"), said("I did.", "मैले खाएँ।"), said("It is.", "हो।"), said("I'll say it slowly.", "बिस्तारै भन्छु।"), said("Sit.", "बस।")]), t = FreeTalk(aama, mind: m, calendar: c, now: { d }); try await t.settle()
+        let m = Told([said("Good.", "राम्रो।"), said("I did.", "मैले खाएँ।"), said("It is.", "हो।"), said("I'll say it slowly.", "बिस्तारै भन्छु।"), said("Sit.", "बस।")] + (0..<4).map { _ in said("Good.", "राम्रो।") }), t = FreeTalk(aama, mind: m, calendar: c, now: { d }); try await t.settle()
         for l in ["मैले खाइसकेँ", "तपाईंले खाना खानुभयो?", "How do I say \"expensive\"?", "महँगो छ"] { _ = try await t.answer(l) }
         _ = try await t.answer("बुझिनँ", isTapped: true); _ = try await t.answer("भोक लाग्यो"); t.takeBack() // a button said it, and what was taken back was never said
         #expect(t.room == "ate"); let sent = await m.loaded.last!.system; #expect(sent.contains("You wonder whether they have eaten")); #expect(!sent.contains("खा")); #expect(await m.asked.allSatisfy { !$0.contains("wonder") })
         let g = t.close().growth; #expect(["ate", "askate", "shop", "repair", "state"].map(g.at) == [2, 2, 1, 0, 0]); #expect(g.n == 1 && g.last == "ate" && g.who == "aama"); #expect(t.close().growth == g)
         #expect(t.home.afterTalk() == "You managed to say you've eaten and ask if they've eaten, on your own for the first time. Next, try to say how you are.")
         // the next talk is about something else, and one in which nothing was new gets no sentence
-        let u = FreeTalk(aama, home: t.home, mind: Told([said("Good.", "राम्रो।"), said("Good.", "राम्रो।"), said("Good.", "राम्रो।")]), calendar: c, now: { d }); try await u.settle(); for l in ["हजुर", "हो", "मैले खाइसकेँ"] { _ = try await u.answer(l) }
+        let u = FreeTalk(aama, home: t.home, mind: Told([said("Good.", "राम्रो।"), said("Sit.", "बस।"), said("Eat.", "खाऊ।")] + (0..<4).map { _ in said("Good.", "राम्रो।") }), calendar: c, now: { d }); try await u.settle(); for l in ["हजुर", "हो", "मैले खाइसकेँ"] { _ = try await u.answer(l) }
         #expect(u.room == "well"); #expect(u.close().afterTalk() == nil); #expect(u.home.growth.at("ate") == 3); #expect(try JSONDecoder().decode(Household.self, from: JSONEncoder().encode(u.home)) == u.home)
         // what the two of them get ready for isn't the same thing
         let day = { ["I bought ginger.", self.said("I bought sweet ginger.", "मीठो अदुवा किनेँ।"), "I bought sweet ginger."] }, a = FreeTalk(aama, mind: Told(day()), calendar: c, now: { d }), h = try await a.thinkAhead(), b = FreeTalk(buwa, home: h, mind: Told(day()), calendar: c, now: { d }); _ = try await b.thinkAhead(); #expect(a.room == "ate" && b.room == "repair")

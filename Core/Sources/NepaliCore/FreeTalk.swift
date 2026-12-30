@@ -99,10 +99,12 @@ public struct Record: Codable, Sendable, Equatable {
         for i in 0..<3 where (best?.score ?? -1) < 0.4 {
             var text = ""; let again = isLoose; isLoose = true; last = i
             for try await t in mind.say(asked.text + (asked.note ?? "") + (i > 0 ? " (Something else.)" : ""), most: 50, again: again) { text = t }
+            // now and then it writes both lines as one: "Nothing yet. Did you eat?"
+            let start = "nothing yet", isOne = !text.contains("\n") && text.lowercased().hasPrefix(start); if isOne { text = start + "\n" + text.dropFirst(start.count).drop { !$0.isLetter } }
             let r = rules.read(text + "\n"); guard !r.said.isEmpty else { continue }
             let english = r.said.joined(separator: " "); var nepali: [String] = []; for s in r.said { nepali.append(picked(try await mind.nepali(s).map { rules.straight($0, after: "") }, s, [])) }; let said = nepali.joined(separator: " ")
             let bad = rules.faults(said, after: [], says: rules.people[place.person]!.says, english: english).map(\.weight).reduce(0, +), score = rules.closeness(english, try await mind.write(rules.backwards(said), seed: 1)) - 0.3 * Double(bad)
-            if score > best?.score ?? -9 { best = (Line(ne: said, ro: Sounds.latin(said), en: english), r.means, score, i) }
+            if score > best?.score ?? -9 { best = (Line(ne: said, ro: Sounds.latin(said), en: english), r.means, score, isOne ? -1 : i) } // written as one it would go on like that, so the model reads it again in two
         }
         guard let b = best, b.score > 0 else { return nil }
         open(b.line); if b.at == last { isLoose = false } else { try await load() } // the model has to know which of them was said
