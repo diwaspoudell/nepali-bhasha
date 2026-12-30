@@ -39,12 +39,12 @@ public struct TalkCourse: Sendable {
     /// What the line shows, and the words that show it.
     func matches(_ line: String) -> [String: String] {
         let p = Self.parts(line); var out: [String: String] = [:]
-        for (k, x) in patterns { for s in p { if let m = x.firstMatch(in: s, range: NSRange(s.startIndex..., in: s)), let r = Range(m.range, in: s) { out[k] = s[r].trimmingCharacters(in: .whitespaces); break } } }
+        for (k, x) in patterns { for s in p { if let m = x.firstMatch(in: s, range: NSRange(s.startIndex..., in: s)) { out[k] = NSString(string: s).substring(with: m.range).trimmingCharacters(in: .whitespaces); break } } }
         return out
     }
     public func shown(_ line: String) -> [String] { let m = matches(line); return order.filter { m[$0] != nil } }
-    /// Whether these words were in a line already.
-    static func has(_ words: String, in line: String) -> Bool { parts(line).contains { (" " + $0 + " ").contains(" " + words + " ") } }
+    /// Whether these words were in a line already. A pattern may end inside a word, and even inside a letter as Swift counts them, so it's looked for by code.
+    static func has(_ words: String, in line: String) -> Bool { parts(line).contains { (" " + $0).range(of: " " + words, options: .literal) != nil } }
 }
 
 /// How far a learner is. It counts talks, never days, and it's about what they said by themselves.
