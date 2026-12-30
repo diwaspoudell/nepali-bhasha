@@ -109,7 +109,7 @@
   "^(?:oh no|oh|ah|aw|well|hmm)\\b[,!. ]*(?:dear\\b[,!. ]*)?",
   ",? *\\b(?:my dear|my child|dear|sweetie|honey|sweetheart|child|little one)\\b(?=[.!?,]|$)"
  ],
- "should": "(^|[.?!] )(?:Maybe |Then )?[Yy]ou (?:really )?(?:must (?!be\\b|have\\b)|(?:should|need to|have to|had better) (?!have (?:been|gone|done|come|told|said|seen|known|asked|[a-z]+ed)\\b))(?!not\\b|n't)([a-z]+)(?![^.?!]*\\?)",
+ "should": "(^|[.?!,] )(?:Maybe |Then )?[Yy]ou (?:really )?(?:must (?!(?:be|have|look|seem|feel|know|like|love|think|miss|want)\\b)|(?:should|need to|have to|had better) (?!have (?:been|gone|done|come|told|said|seen|known|asked|[a-z]+ed)\\b))(?!not\\b|n't)([a-z]+)(?![^.?!]*\\?)",
  "enter": "(They just came in and haven't said anything yet.)",
  "day": "\n\nIt's {when}. What happened to you today? Write two small, ordinary things, in simple English, one a line, eight to twelve words each, each starting with \"I\", as you would tell it. The first is about {a}, the second about {b}. Say exactly what happened, with who or what, so that somebody could ask about it. They have to fit who you are and the season in Kathmandu. No big news, nobody ill, nothing about the person you talk to.",
  "areas": [

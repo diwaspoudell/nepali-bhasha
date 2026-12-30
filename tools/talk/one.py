@@ -106,7 +106,7 @@ SPOKEN = [r"[*_#]|\([^)]*\)", r"^(?:oh no|oh|ah|aw|well|hmm)\b[,!. ]*(?:dear\b[,
 
 
 # "You should wear a shawl" is a lecture in Nepali too (लगाउनुपर्छ). At home it's "wear a shawl": लगाऊ न. "You must have run fast" and "you must be happy" are guesses, and stay.
-SHOULD = r"(^|[.?!] )(?:Maybe |Then )?[Yy]ou (?:really )?(?:must (?!be\b|have\b)|(?:should|need to|have to|had better) (?!have (?:been|gone|done|come|told|said|seen|known|asked|[a-z]+ed)\b))(?!not\b|n't)([a-z]+)(?![^.?!]*\?)"
+SHOULD = r"(^|[.?!,] )(?:Maybe |Then )?[Yy]ou (?:really )?(?:must (?!(?:be|have|look|seem|feel|know|like|love|think|miss|want)\b)|(?:should|need to|have to|had better) (?!have (?:been|gone|done|come|told|said|seen|known|asked|[a-z]+ed)\b))(?!not\b|n't)([a-z]+)(?![^.?!]*\?)"
 
 
 # What English says about news and nobody at home does. "That is good news. Tell me more about it." came out as त्यो त राम्रो खबर हो। यसबारे थप भन न।, now कति राम्रो! भन न।
@@ -123,7 +123,7 @@ def spoken(en):
     """What only a written English answer has: sighs, pet names, stars, a remark in brackets. It goes before the line is said in Nepali."""
     en = en.replace("’", "'").replace("‘", "'").replace("“", "").replace("”", "").replace('"', "").replace("…", ".")
     for x in SPOKEN: en = re.sub(x, "", en, flags=re.I)
-    en = re.sub(r"\s+", " ", en).strip(" ,"); en = re.sub(SHOULD, lambda m: (m[1] or "") + m[2][:1].upper() + m[2][1:], en)
+    en = re.sub(r"\s+", " ", en).strip(" ,"); en = re.sub(SHOULD, lambda m: (m[1] or "") + (m[2] if m[1][:1] == "," else m[2][:1].upper() + m[2][1:]), en)
     for p, to in LOOSE: en = re.sub(p, to.replace("$", "\\"), en)
     return en[:1].upper() + en[1:]
 

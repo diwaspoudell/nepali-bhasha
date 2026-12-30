@@ -235,7 +235,7 @@ public final class TalkRules: @unchecked Sendable { // nothing here changes once
         for x in spokenOut { t = x.stringByReplacingMatches(in: t, range: NSRange(t.startIndex..., in: t), withTemplate: "") }
         t = t.split(whereSeparator: \.isWhitespace).joined(separator: " ").trimmingCharacters(in: CharacterSet(charactersIn: " ,"))
         for m in should.matches(in: t, range: NSRange(t.startIndex..., in: t)).reversed() { // "you should wear a shawl" is a lecture in Nepali too, "wear a shawl" isn't
-            guard let whole = Range(m.range, in: t), let verb = Range(m.range(at: 2), in: t) else { continue }; let start = Range(m.range(at: 1), in: t).map { String(t[$0]) } ?? ""; t.replaceSubrange(whole, with: start + t[verb].prefix(1).uppercased() + t[verb].dropFirst())
+            guard let whole = Range(m.range, in: t), let verb = Range(m.range(at: 2), in: t) else { continue }; let start = Range(m.range(at: 1), in: t).map { String(t[$0]) } ?? ""; t.replaceSubrange(whole, with: start + (start.hasPrefix(",") ? String(t[verb].prefix(1)) : t[verb].prefix(1).uppercased()) + t[verb].dropFirst())
         }
         for (x, to) in loose { t = x.stringByReplacingMatches(in: t, range: NSRange(t.startIndex..., in: t), withTemplate: to) } // "That is good news. Tell me more about it." is English: कति राम्रो! भन न।
         return t.prefix(1).uppercased() + t.dropFirst()
