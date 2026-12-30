@@ -109,11 +109,22 @@ SPOKEN = [r"[*_#]|\([^)]*\)", r"^(?:oh no|oh|ah|aw|well|hmm)\b[,!. ]*(?:dear\b[,
 SHOULD = r"(^|[.?!] )(?:Maybe |Then )?[Yy]ou (?:really )?(?:should|must|need to|have to|had better) (?!not\b|n't)([a-z]+)(?![^.?!]*\?)"
 
 
+# What English says about news and nobody at home does. "That is good news. Tell me more about it." came out as त्यो त राम्रो खबर हो। यसबारे थप भन न।, now कति राम्रो! भन न।
+LOOSE = [[r"(^|[.?!] )That(?: is|'s) (?:very |so |really |quite )?(?:a )?(?:good|great|nice|lovely|wonderful|fantastic)(?: news| thing)?(?: for you)?[.!](?= |$)", "$1How nice!"],
+         [r"(^|[.?!] )That sounds (?:very |so |really |quite )?(?:good|great|nice|lovely|wonderful|fantastic)[.!](?= |$)", "$1How nice!"],
+         [r"(^|[.?!] )That(?: is|'s) (?:very |so |really |quite |too )?(?:bad|terrible|awful|not good)(?: news)?[.!](?= |$)", "$1How bad!"],
+         [r"(^|[.?!] )That(?: is|'s) (?:very |so |really |quite )?(?:strange|odd|weird)[.!](?= |$)", "$1How strange!"],
+         [r"(^|[.?!] )That(?: is|'s) (?:very |so |really |quite )?(scary|hard|difficult|expensive|beautiful)[.!](?= |$)", "$1How $2!"],
+         [r"(^|[.?!] )(?:You (?:must|can) t|T|Now t|Please t|Come, t|Come t)ell me (?:some |all |a bit |a little )?(?:more|about it|about that)(?: about (?:it|that|this))?[.!](?= |$)", "$1Tell me."]]
+
+
 def spoken(en):
     """What only a written English answer has: sighs, pet names, stars, a remark in brackets. It goes before the line is said in Nepali."""
     en = en.replace("’", "'").replace("‘", "'").replace("“", "").replace("”", "").replace('"', "").replace("…", ".")
     for x in SPOKEN: en = re.sub(x, "", en, flags=re.I)
-    en = re.sub(r"\s+", " ", en).strip(" ,"); en = re.sub(SHOULD, lambda m: (m[1] or "") + m[2][:1].upper() + m[2][1:], en); return en[:1].upper() + en[1:]
+    en = re.sub(r"\s+", " ", en).strip(" ,"); en = re.sub(SHOULD, lambda m: (m[1] or "") + m[2][:1].upper() + m[2][1:], en)
+    for p, to in LOOSE: en = re.sub(p, to.replace("$", "\\"), en)
+    return en[:1].upper() + en[1:]
 
 
 def SAYER(en):
