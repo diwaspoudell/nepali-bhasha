@@ -204,7 +204,8 @@ public struct Record: Codable, Sendable, Equatable {
         let clock = ContinuousClock(), start = clock.now, before = turns, who = place.person, says = rules.people[who]!.says; var asked = TalkTurn(learner: heard)
         aim = rules.hint(before + [asked]); asked.note = rules.note(before + [asked], aim: aim, recall: await recalled(heard)); turns.append(asked)
         /// Their own line said back, or something that doesn't answer it.
-        let echo = { [rules] (s: String, m: String) -> [Fault] in
+        let echo = { [rules, look] (s: String, m: String) -> [Fault] in
+            if m.contains(" "), !m.contains("?"), heard != rules.file.enter, !rules.isLost(heard), look.isQuestion(heard) { return [Fault(weight: 3, what: "took a question for an answer")] } // कोसँग हार्नुभयो? isn't "Yes, I lost."
             if rules.isUnclear(heard), before.suffix(2).contains(where: { ($0.english).map(TalkRules.bag) == TalkRules.bag(s) }) { return [Fault(weight: 3, what: "the same words again")] }
             if rules.isEcho(s, of: m) { return [Fault(weight: 3, what: "their own line")] }
             guard !rules.isLost(heard), heard != rules.file.enter, let x = rules.miss(m, s) else { return [] }; return [Fault(weight: 3, what: "missing: " + x)]
@@ -261,6 +262,7 @@ public struct Record: Codable, Sendable, Equatable {
     }
     private static func alike(_ a: [Float], _ b: [Float]) -> Float { let n = (FamilyMemory.dot(a, a) * FamilyMemory.dot(b, b)).squareRoot(); return n > 0 ? FamilyMemory.dot(a, b) / n : 0 }
     private func hint(_ f: [Fault]) -> String {
+        if f.contains(where: { $0.what == "took a question for an answer" }) { return " (Their line is a question to you. Put the question into English first, then answer it.)" }
         if f.contains(where: { $0.what == "the same words again" }) { return " (They didn't understand that. Use other words.)" }
         if f.contains(where: { $0.what == "their own line" }) { return " (That's only what they said. What do you say to it?)" }
         if let m = f.first(where: { $0.what.hasPrefix("missing: ") }), let h = rules.file.missHints[String(m.what.dropFirst(9))] { return " (\(h))" }

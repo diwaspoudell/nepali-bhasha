@@ -14,13 +14,13 @@ Nor is what a free talk is made from (`talk.json`, `words.txt`): it stands in `d
 | --- | ---: |
 | course list (`course.json`) | 5673 |
 | earlier lessons (`content.json`, `things.json`, `answers.json`) | 3494 |
-| neither | 44768 |
+| neither | 44769 |
 
 Course and earlier include a line with the learner's own word for a
 relative in the place the list gives for it. Spaces, commas and the full stop
 don't make a line different; everything else does.
 
-## Neither list: 37018 lines
+## Neither list: 37019 lines
 
 Every line that stands in neither list, once, with everywhere it stands.
 "Seen or heard" is by where it stands: a screen, the app or the course code
@@ -6068,6 +6068,7 @@ word) can stand here and still be the one people hear.
 | कोष्ठ | seen | `Core/Sources/NepaliCore/Resources/saying.json:1` |
 | कोस | seen | `Core/Sources/NepaliCore/Resources/saying.json:1` |
 | कोसँग | seen | `Core/Sources/NepaliCore/Resources/abilities.json:36` |
+| कोसँग हार्नुभयो? | seen | `Core/Sources/NepaliCore/FreeTalk.swift:208` |
 | कोसिस | seen | `Core/Sources/NepaliCore/Resources/saying.json:1` |
 | कोसी | seen | `Core/Sources/NepaliCore/Resources/saying.json:1` |
 | कोस्ट | seen | `Core/Sources/NepaliCore/Resources/saying.json:1` |
@@ -22415,7 +22416,7 @@ word) can stand here and still be the one people hear.
 | मलाई करेला मन पर्दैन | neither | `Core/Tests/NepaliCoreTests/Fixtures/memory.json:160` |
 | मलाई जान मन छ। | seen | `Core/Sources/NepaliCore/Resources/abilities.json:61`<br>`Core/Sources/NepaliCore/Resources/checked.json:239` |
 | मलाई डर लाग्यो। | neither | `Core/Tests/NepaliCoreTests/Fixtures/abilities-lines.json:36` |
-| मलाई त साह्रै लाग्छ | seen | `Core/Sources/NepaliCore/FreeTalk.swift:255` |
+| मलाई त साह्रै लाग्छ | seen | `Core/Sources/NepaliCore/FreeTalk.swift:256` |
 | मलाई थाहा | seen | `Core/Sources/NepaliCore/Resources/abilities.json:29` |
 | मलाई नेपाली राम्ररी आउँछ। | heard | `Core/Sources/NepaliCore/Resources/voices.json:1`<br>`Core/Sources/NepaliCore/Resources/voices.json:1`<br>`design/mockup/voice.js:1`<br>`design/mockup/voice.js:1` |
 | मलाई पनि। | seen | `Core/Sources/NepaliCore/Resources/abilities.json:7`<br>`Core/Sources/NepaliCore/Resources/checked.json:105` |

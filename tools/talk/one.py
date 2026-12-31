@@ -180,7 +180,8 @@ DOER = re.compile(r"(?<![\u0900-\u0963])(हरि|कमला)(?= (?![^।?!]*
 # A guess ends in होला: छिटो दौडिएको होला, never दौडिएको हुन्छ.
 GUESS = re.compile(r"((?:ए|े)को) हुन्छ(?=$|[।!])")
 # बुवा कहाँ हुनुहुन्छ? was answered with क्रिकेट हेरिरहेको छ, as if he were a child. What nobody does (rain, a pain) stays.
-ELDER = re.compile(r"(?<![\u0900-\u0963])(?:बुवा|बुबा|आमा)(?![\u0900-\u0963]).*नु(?:हु|भ)"); BUSY = re.compile(r"(?<!पर)(?<!भ)(?<!चल)(?<!लाग)(?<!दुख)(?<!बल)(ि|इ)रहे(?:को छ|का छन्|छ)(?![\u0900-\u0963])")
+ELDER = re.compile(r"(?<![\u0900-\u0963])(?:बुवा|बुबा|आमा|आन्टी|अंकल|अङ्कल)(?![\u0900-\u0963]).*नु(?:हु|भ)"); FINE = re.compile(r"^((?:ठिकै|ठीकै|सन्चै|राम्रै)) छ(?=[ ।]|$)")    # मिना आन्टी कस्तो हुनुहुन्छ? ठिकै हुनुहुन्छ।
+BUSY = re.compile(r"(?<!पर)(?<!भ)(?<!चल)(?<!लाग)(?<!दुख)(?<!बल)(ि|इ)रहे(?:को छ|का छन्|छ)(?![\u0900-\u0963])")
 
 
 # भात राम्रो छ कि? hangs in the air when no "or not" follows, and चाहिएको छ is written: at home it's चाहियो. Both from Amuse's reading of our played talks.
@@ -191,7 +192,7 @@ FIX = [[r"(?<= )(छ|छौ|छन्) कि(?=\s*[?।]|\s*$)", "$1"], [r"च�
 
 def straight(text, line):
     """गाडी चलाउनुभएको छ? is answered with छैन, not होइन. The word goes when nobody asked हो?; what follows it says it all."""
-    text = FEEL.sub(lambda m: m[1] + ("मलाई" if m[2] == "म" else m[2] + "लाई"), text); text = BUSY.sub(r"\1रहनुभएको छ", text) if ELDER.search(line) else text; text = text.replace("मालिक", "हाकिम") if "हाकिम" in line else text; text = DOER.sub(r"\1ले", GOES.sub(r"\1न", GUESS.sub(r"\1 होला", text))).replace("ें", "ेँ"); text = called.said(text, line)
+    text = FEEL.sub(lambda m: m[1] + ("मलाई" if m[2] == "म" else m[2] + "लाई"), text); text = FINE.sub(r"\1 हुनुहुन्छ", BUSY.sub(r"\1रहनुभएको छ", text)) if ELDER.search(line) else text; text = text.replace("मालिक", "हाकिम") if "हाकिम" in line else text; text = DOER.sub(r"\1ले", GOES.sub(r"\1न", GUESS.sub(r"\1 होला", text))).replace("ें", "ेँ"); text = called.said(text, line)
     for p, to in FIX: text = re.sub(p, to.replace("$", "\\"), text)    # किनें is written किनेँ, and sounds the same
     return text if set(re.findall(r"[\u0900-\u0963]+", line)) & {"हो", "होइन", "हैन", "होला"} else YES.sub("", text)
 
@@ -216,15 +217,17 @@ GUARD = os.environ.get("GUARD", "1") == "1"    # answers.py: does the answer ans
 
 def reply(who, talk, lex, level="", tries=2, port=0, mind=None):
     """Written once. Only a heavy fault (3 or more) has it written again."""
-    import answers, check
+    import answers, check, memory
     global JUDGE; line = talk[-1]["content"]; old = [] if two.LOST.search(line) else talk[:-1]; JUDGE = lambda ne, en: sum(w for w, _ in check.check(straight(ne, line), old, free.PEOPLE[who]["says"], lex, en) if w > 1)
     ms, all_ = 0, []
     for i in range(tries):
         q = reading(who, talk, level, mind)
-        if i: a = next((y[13:] for y in all_[-1]["faults"] if y.startswith("again about: ")), ""); q[-1]["content"] += f" (Not about {a} again, answer what they said.)" if a else " (They didn't understand that. Use other words.)" if "the same words again" in all_[-1]["faults"] else " (That's only what they said. What do you say to it?)" if "their own line" in all_[-1]["faults"] else next((f" ({answers.HINTS[y[9:]]})" for y in all_[-1]["faults"] if y.startswith("missing: ")), " (Call them by name, the way your family does.)" if any(y.startswith("not by name") for y in all_[-1]["faults"]) else " (Say it another way.)")
+        if i: a = next((y[13:] for y in all_[-1]["faults"] if y.startswith("again about: ")), ""); q[-1]["content"] += f" (Not about {a} again, answer what they said.)" if a else " (Their line is a question to you. Put the question into English first, then answer it.)" if "took a question for an answer" in all_[-1]["faults"] else " (They didn't understand that. Use other words.)" if "the same words again" in all_[-1]["faults"] else " (That's only what they said. What do you say to it?)" if "their own line" in all_[-1]["faults"] else next((f" ({answers.HINTS[y[9:]]})" for y in all_[-1]["faults"] if y.startswith("missing: ")), " (Call them by name, the way your family does.)" if any(y.startswith("not by name") for y in all_[-1]["faults"]) else " (Say it another way.)")
         r = free.ask(q, port, temperature=.4 if i == 0 else .8, seed=5 + i + len(talk) + 100 * int(os.environ.get("SEED", "0")), max_tokens=130); ms += r["ms"]; p = parse(r["text"]); p["text"] = straight(p["text"], talk[-1]["content"])
         f = check.check(p["text"], [] if two.LOST.search(talk[-1]["content"]) else talk[:-1], free.PEOPLE[who]["says"], lex, p["en"]); all_.append({**p, "faults": [y for _, y in f], "w": sum(x for x, _ in f), "out": r.get("out"), "in": r.get("in")})
-        if ORDER == "e" and echo(p["en"], p["means"]): all_[-1]["w"] += 3; all_[-1]["faults"].append("their own line")
+        # "Whom did you lose to?" was put into English as "Yes, I lost", and then anything comes back. Of 45 questions in our played talks 3 went that way, and nothing else was taken for one.
+        if ORDER == "e" and GUARD and " " in p["means"] and "?" not in p["means"] and memory.ASKS.search(line) and not two.LOST.search(line) and line != two.ENTER: all_[-1]["w"] += 3; all_[-1]["faults"].append("took a question for an answer")
+        elif ORDER == "e" and echo(p["en"], p["means"]): all_[-1]["w"] += 3; all_[-1]["faults"].append("their own line")
         elif ORDER == "e" and GUARD and p["en"] and (x := answers.miss(p["means"], p["en"])): all_[-1]["w"] += 3; all_[-1]["faults"].append("missing: " + x)
         if two.UNCLEAR.search(line) and any(m.get("en") and two.bag(m["en"]) == two.bag(p["en"]) for m in talk[-3:]): all_[-1]["w"] += 3; all_[-1]["faults"].append("the same words again")
         if all_[-1]["w"] < 3 and p["en"]: break
