@@ -45,6 +45,8 @@ struct TalkTests {
         #expect(["भात राम्रो छ कि?", "ठिकै छौ कि?", "घरमा छ कि छैन?", "चिया चाहिएको छ?", "थकित छौ?", "कुकुरहरू एकदमै सानो छ।", "तरकारी हेरिरहेको थिएँ।", "म बसिरहेको छु।", "सीता आउनु भयो।"].map { rules.straight($0, after: "x") } == ["भात राम्रो छ?", "ठिकै छौ?", "घरमा छ कि छैन?", "चिया चाहियो?", "थाक्यौ?", "कुकुरहरू एकदमै साना छन्।", "तरकारी हेर्दै थिएँ।", "म बसिरहेको छु।", "सीता आउनुभयो।"])
         #expect(rules.straight("ठिकै छ त।", after: "मिना आन्टी कस्तो हुनुहुन्छ?") == "ठिकै हुनुहुन्छ त।" && rules.straight("ठिकै छ।", after: "तिम्रो घर कस्तो छ?") == "ठिकै छ।")
         #expect(rules.isUnclear("बुझिनँ") && rules.isUnclear("त्यो भनेको के हो?") && !rules.isUnclear("हजुर?") && !rules.isUnclear("फेरि भन्नुस् न")); #expect(rules.act("म भाँडा माझिदिन्छु।")?.contains("offer to do that") == true)
+        #expect(["हेलमेट लगाउँछ कि नाइँ?", "सुक्यो त?", "के खायो उसले", "खाना खानुभयो?", "भोक लाग्यो?", "तिमी जान्छौ?", "यो के हो?", "रोहन आयो"].map(rules.isAboutSomeoneElse) == [true, true, true, false, false, false, false, false])
+        #expect(["म खाना खाएँ", "चिया खाएँ नि।", "भात खान्छु", "को आयो?"].map { rules.note([TalkTurn(learner: $0)]).contains("Their last verb is past") } == [true, true, false, false])
         for w in ["aama", "buwa"] { #expect(!(rules.people[w]!.always + rules.people[w]!.wants).contains { $0.contains("Mrs") || $0.contains("nephew") }) }
         for l in TalkCourse.shared.lessons.flatMap(\.abilities).flatMap(\.topics) { #expect(!["Mrs", "Mr.", "nephew", "niece", "cousin"].contains(where: l.contains), "\(l)") }
     }

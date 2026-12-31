@@ -27,7 +27,7 @@ public final class TalkRules: @unchecked Sendable { // nothing here changes once
     /// How people are named at home: tools/talk/called.py says what each part is for.
     struct Called: Decodable { var nobody, spouse, wife, own, uncle: String, respect, after, they: [String: String], who, small, not, ends, `is`, alone: [String], elder, he: String }
     struct No: Decodable { var en: String, ends, but: [String] }
-    struct File: Decodable { var version: String, people: [String: Person], places: [Place], says, length, names, calls: [String: String], bonds: [String: [String]], rules, one, enter, day, remember, pass, lost, howto, howtoNe, means: String, loose, named, fix: [[String]], flat, unclear, done: String, called: Called, misses, missHints: [String: String], noPeople: [String], past, hush, back, odd, yes, feel, slip, goes, doer, guess, elder, busy, fine, should: String, toYou: [String], no: No, spoken: [String], plain: [String], areas: [String], aims: [String: String], levels: [String: String], dull: [String], glossary, acts: [[String]], hindi, book, stems, helps, tails, ends: [String], third, later: String, small, happens, besides: [String], sounds: Sounding }
+    struct File: Decodable { var version: String, people: [String: Person], places: [Place], says, length, names, calls: [String: String], bonds: [String: [String]], rules, one, enter, day, remember, pass, lost, howto, howtoNe, means: String, loose, named, fix: [[String]], flat, unclear, done, question: String, called: Called, misses, missHints: [String: String], noPeople: [String], past, hush, back, odd, yes, feel, slip, goes, doer, guess, elder, busy, fine, should: String, toYou: [String], no: No, spoken: [String], plain: [String], areas: [String], aims: [String: String], levels: [String: String], dull: [String], glossary, acts: [[String]], hindi, book, stems, helps, tails, ends: [String], third, later: String, small, happens, besides: [String], sounds: Sounding }
     /// What the reading aloud goes by: tools/talk/sounds.py says what each list is for.
     struct Sounding: Decodable { var keep, not, both, after, maybe, give, endings: [String] }
     /// Whom a verb form speaks of.
@@ -175,6 +175,12 @@ public final class TalkRules: @unchecked Sendable { // nothing here changes once
     /// A word or line whose meaning is asked for.
     func asksMeaning(_ line: String) -> String? { means.firstMatch(in: line, range: NSRange(line.startIndex..., in: line)).flatMap { m in [1, 2].lazy.compactMap { Range(m.range(at: $0), in: line) }.first }.map { String(line[$0]) } }
     func looksBack(_ line: String) -> Bool { past.firstMatch(in: line, range: NSRange(line.startIndex..., in: line)) != nil }
+    /// Whom a question is about, read off its last verb: लगाउँछ? is he, लगाउनुहुन्छ? is you.
+    func isAboutSomeoneElse(_ line: String) -> Bool {
+        guard line.range(of: file.question, options: .regularExpression) != nil, !isLost(line) else { return false }
+        guard let v = Self.nepali(line).map(Self.plain).reversed().first(where: { !["न", "नि", "त"].contains($0) && !self.tags($0).isEmpty }) else { return false }
+        return tags(v).isSubset(of: Tags(rawValue: 96)) && !happens.contains(v) && !["हो", "होइन", "होला", "हुन्छ"].map(Self.plain).contains(v)
+    }
     /// Said again in the same words doesn't help here. After हजुर? it does.
     func isUnclear(_ line: String) -> Bool { line.range(of: file.unclear, options: [.regularExpression, .caseInsensitive]) != nil }
     func isLost(_ line: String) -> Bool { lost.firstMatch(in: line, range: NSRange(line.startIndex..., in: line)) != nil }
@@ -207,6 +213,7 @@ public final class TalkRules: @unchecked Sendable { // nothing here changes once
         else if line == file.enter { out.append("They said nothing yet, so your first line is only: nothing yet. Your second line opens the talk: tell one thing of your day, or ask about what they told you last time. At most seven words, and they weren't there, so say what it's about. Not \"come in\", not \"sit\".") }
         if let a = act(line) { out.append(a) }
         if line.range(of: file.done, options: .regularExpression) != nil { out.append("Their last verb is past: they did that already, themselves.") }
+        if isAboutSomeoneElse(line) { out.append("Their question isn't about you: it asks about somebody or something else that was just spoken of.") }
         if !hard.isEmpty { out.append(hard.map { "\($0[0]) = \($0[1])" }.joined(separator: "; ")) }
         if !recall.isEmpty { out.append("What you remember, use only what this line is about: " + recall.joined(separator: " / ")) }
         if !aim.isEmpty { out.append("Hint: " + aim) }

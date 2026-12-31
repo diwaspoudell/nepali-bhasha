@@ -259,11 +259,12 @@
    "They are leaving now. Say goodbye the way one does at home, and ask nothing."
   ],
   [
-   "^(?!.*(?<![\\u0900-\\u097f])(?:के|कति|कतिवटा|कहिले|कहाँ|कता|को|कसको|कसले|कसलाई|कसरी|किन|कस्तो|कत्रो|कुन)(?![\\u0900-\\u097f])).* .*\\?$",
+   "^(?!.*(?<![\\u0900-\\u097f])(?:के|कति|कतिवटा|कहिले|कहाँ|कता|को|केको|कहिलेको|कसको|कसले|कसलाई|कसरी|किन|कस्तो|कत्रो|कुन)(?![\\u0900-\\u097f])).* .*\\?$",
    "They ask whether that's so. Begin with yes or no and their own verb: \"Yes, I went\", never \"Yes, I did\"."
   ]
  ],
  "done": "(?:[\\u0915-\\u0939]ेँ|[\\u0915-\\u0939]ें|एँ|एं)(?: नि| त| है| क्या)*[ ।.!]*$",
+ "question": "\\?\\s*$|(?<![\\u0900-\\u097f])(?:के|कि|को|कहाँ|कहिले|किन|कस्तो|कति)(?![\\u0900-\\u097f])",
  "misses": {
   "asks": "^(?:(?:and|so|but|aama|buwa|ma|dad),? )*(?:did|do|does|are|is|was|were|can|could|shall|should|will|would|have|has|had|want)\\b.*\\?",
   "says": "\\b(?:yes|no|not|nothing|never|of course|sure|maybe|perhaps|probably|okay|alright|let's|already|\\w+n't)\\b|^(?:i|you|he|she|it|they|we|aama|buwa|\\w+) (?:do|did|does|will|can|am|is|are|was|were|has|have|remember|forgot|heard|know|knows|like|want|think|went|ate|said|came|called)\\b",
@@ -548,6 +549,10 @@
   [
    "(?<= )(छ|छौ|छन्) कि(?=\\s*[?।]|\\s*$)",
    "$1"
+  ],
+  [
+   "(?<![\\u0900-\\u0963])व्यस्त(?![\\u0900-\\u0963])",
+   "बिजी"
   ],
   [
    "चाहिएको छ(?![\\u0900-\\u0963])",
@@ -3375,6 +3380,30 @@
   [
    "मिठो",
    "tasty, delicious (not sweet)"
+  ],
+  [
+   "केको",
+   "made of what"
+  ],
+  [
+   "कहिलेको",
+   "from which year or day"
+  ],
+  [
+   "कति जति",
+   "about how many"
+  ],
+  [
+   "सुक्यो",
+   "it dried, it is dry"
+  ],
+  [
+   "सर्दै",
+   "moving to another room or house"
+  ],
+  [
+   "टोक्यो",
+   "it bit (a dog)"
   ]
  ],
  "hindi": [

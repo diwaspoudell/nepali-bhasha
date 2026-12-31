@@ -3806,7 +3806,7 @@
   },
   {
    "role": "user",
-   "content": "आमा के पकाउँछ?\n(Hint: ask about yesterday)"
+   "content": "आमा के पकाउँछ?\n(Their question isn't about you: it asks about somebody or something else that was just spoken of. Hint: ask about yesterday)"
   },
   {
    "role": "assistant",
@@ -5086,13 +5086,13 @@
     "",
     "\n(What you remember, use only what this line is about: You told them (yesterday): x)",
     "",
-    "",
+    "\n(Their question isn't about you: it asks about somebody or something else that was just spoken of.)",
     "\n(They ask whether that's so. Begin with yes or no and their own verb: \"Yes, I went\", never \"Yes, I did\". गुन्द्रुक = gundruk, dried sour greens)",
     "\n(मिठो = tasty, delicious (not sweet))",
     "",
     "\n(भोलि = tomorrow)",
     "\n(They ask whether that's so. Begin with yes or no and their own verb: \"Yes, I went\", never \"Yes, I did\". मासु = meat; तरकारी = vegetables, curry)",
-    "\n(They ask whether that's so. Begin with yes or no and their own verb: \"Yes, I went\", never \"Yes, I did\". तरकारी = vegetables, curry)",
+    "\n(They ask whether that's so. Begin with yes or no and their own verb: \"Yes, I went\", never \"Yes, I did\". Their question isn't about you: it asks about somebody or something else that was just spoken of. तरकारी = vegetables, curry)",
     "\n(They don't understand your last line, \"No, I don't go to the market often.\". Say what you meant with other, easier words, nothing new, and not that line again.)",
     ""
    ]
@@ -5551,7 +5551,7 @@
     "\n(बाटो = road, way; हिलो = mud What you remember, use only what this line is about: You told them (yesterday): x)",
     "\n(वर्ष = year, years)",
     "\n(डर = fear; गणित = maths)",
-    "\n(They ask whether that's so. Begin with yes or no and their own verb: \"Yes, I went\", never \"Yes, I did\".)",
+    "\n(They ask whether that's so. Begin with yes or no and their own verb: \"Yes, I went\", never \"Yes, I did\". Their question isn't about you: it asks about somebody or something else that was just spoken of.)",
     "\n(They ask whether that's so. Begin with yes or no and their own verb: \"Yes, I went\", never \"Yes, I did\". कुकुर = dog; साथी = friend)",
     "",
     "\n(They ask whether that's so. Begin with yes or no and their own verb: \"Yes, I went\", never \"Yes, I did\". कुकुर = dog)",
@@ -5779,13 +5779,13 @@
     "",
     "\n(What you remember, use only what this line is about: You told them (yesterday): x)",
     "",
-    "",
+    "\n(Their question isn't about you: it asks about somebody or something else that was just spoken of.)",
     "\n(They ask whether that's so. Begin with yes or no and their own verb: \"Yes, I went\", never \"Yes, I did\". गुन्द्रुक = gundruk, dried sour greens)",
     "\n(मिठो = tasty, delicious (not sweet))",
     "",
     "\n(भोलि = tomorrow)",
     "\n(They ask whether that's so. Begin with yes or no and their own verb: \"Yes, I went\", never \"Yes, I did\". मासु = meat; तरकारी = vegetables, curry)",
-    "\n(They ask whether that's so. Begin with yes or no and their own verb: \"Yes, I went\", never \"Yes, I did\". तरकारी = vegetables, curry)",
+    "\n(They ask whether that's so. Begin with yes or no and their own verb: \"Yes, I went\", never \"Yes, I did\". Their question isn't about you: it asks about somebody or something else that was just spoken of. तरकारी = vegetables, curry)",
     "\n(They don't understand your last line, \"I go to the roof to grow them.\". Say what you meant with other, easier words, nothing new, and not that line again.)",
     ""
    ]
@@ -6472,7 +6472,7 @@
     "\n(बाटो = road, way; हिलो = mud What you remember, use only what this line is about: You told them (yesterday): x)",
     "\n(वर्ष = year, years)",
     "\n(डर = fear; गणित = maths)",
-    "\n(They ask whether that's so. Begin with yes or no and their own verb: \"Yes, I went\", never \"Yes, I did\".)",
+    "\n(They ask whether that's so. Begin with yes or no and their own verb: \"Yes, I went\", never \"Yes, I did\". Their question isn't about you: it asks about somebody or something else that was just spoken of.)",
     "\n(They ask whether that's so. Begin with yes or no and their own verb: \"Yes, I went\", never \"Yes, I did\". कुकुर = dog; साथी = friend)",
     "",
     "\n(They ask whether that's so. Begin with yes or no and their own verb: \"Yes, I went\", never \"Yes, I did\". कुकुर = dog)",

@@ -81,9 +81,17 @@ ACTS = [[r"(?<!भन्)(?<!हेर्)(?<!सुन्)(?:नुहोस्
         [r"^(?!.*(?<![\u0900-\u097f])(?:के|कति|कहिले|कहाँ|कुन|को)(?![\u0900-\u097f])).*(?:खानुहुन्छ|पिउनुहुन्छ|खाने|पिउने)(?: त| कि| हो)*[ ]*\?$", "They offer it to you. Take it, or say no thanks."],
         [r"(?:इ|ि)दिन्छु(?: है| नि| त| ल)*[ ।.!]*$", "They offer to do that for you. Say yes, thank you, or that you'll do it yourself."],
         [r"(?:पछि|भोलि|फेरि|अर्को) ?(?:भेटौँ|कुरा गरौँ)[^ ]*(?: है| ल)*[ ।.!]*$|^(?:ल|ए|अब|म|त|अहिले|आमा|बुवा|घर|फोन|मलाई|मैले|,| )*(?<![\u0900-\u097f])(?:जान्छु|जानुपर्छ|जानुपर्यो|जानुपर्‍यो|हिँडेँ|निस्किएँ|निस्कन्छु|राख्छु|राखेँ|लागेँ)(?: है| नि| त| अब| ल|,)*[ ।.!]*$", "They are leaving now. Say goodbye the way one does at home, and ask nothing."],
-        [r"^(?!.*(?<![\u0900-\u097f])(?:के|कति|कतिवटा|कहिले|कहाँ|कता|को|कसको|कसले|कसलाई|कसरी|किन|कस्तो|कत्रो|कुन)(?![\u0900-\u097f])).* .*\?$", "They ask whether that's so. Begin with yes or no and their own verb: \"Yes, I went\", never \"Yes, I did\"."]]
+        [r"^(?!.*(?<![\u0900-\u097f])(?:के|कति|कतिवटा|कहिले|कहाँ|कता|को|केको|कहिलेको|कसको|कसले|कसलाई|कसरी|किन|कस्तो|कत्रो|कुन)(?![\u0900-\u097f])).* .*\?$", "They ask whether that's so. Begin with yes or no and their own verb: \"Yes, I went\", never \"Yes, I did\"."]]
 # म खाना खाएँ was read as "I will eat food" three times out of three, and the answer was "what food do you want?". The ending says it: done, and by themselves.
 PAST = r"(?:[\u0915-\u0939]ेँ|[\u0915-\u0939]ें|एँ|एं)(?: नि| त| है| क्या)*[ ।.!]*$"
+QUESTION = r"\?\s*$|(?<![\u0900-\u097f])(?:के|कि|को|कहाँ|कहिले|किन|कस्तो|कति)(?![\u0900-\u097f])"
+NOT_THEIRS = ("हो", "होइन", "होला", "हुन्छ")
+def about(l):
+    """Whom a question is about, read off its last verb: लगाउँछ? is he, लगाउनुहुन्छ? is you. "हेलमेट लगाउँछ?" about Suresh was read as "do you wear a helmet?"."""
+    import check
+    if not re.search(QUESTION, l) or two.LOST.search(l): return False
+    w = [check.plain(x) for x in check.WORD.findall(l)]; v = next((x for x in reversed(w) if check.tags(x) and x not in ("न", "नि", "त")), None); t = check.tags(v) if v else set()
+    return bool(t) and t <= {"3l", "3m"} and v not in check.HAPPENS and v not in map(check.plain, NOT_THEIRS)
 def act(l): return "" if two.LOST.search(l) else next((t for p, t in ACTS if re.search(p, l)), "")
 
 
@@ -95,6 +103,7 @@ def note(talk, mind=None, recall=()):
     if l == two.ENTER: out.append("They said nothing yet, so your first line is only: nothing yet. Your second line opens the talk: tell one thing of your day, or ask about what they told you last time. At most seven words, and they weren't there, so say what it's about. Not \"come in\", not \"sit\".")
     if act(l): out.append(act(l))
     if re.search(PAST, l): out.append("Their last verb is past: they did that already, themselves.")
+    if about(l): out.append("Their question isn't about you: it asks about somebody or something else that was just spoken of.")
     if w: out.append("; ".join(f"{a} = {b}" for a, b in w))
     b = bank.near(l) if BANK and l != two.ENTER and not two.LOST.search(l) else []
     if b: out.append(NEAR + " / ".join(f"{x} = {y}" for x, y in b))
@@ -188,7 +197,7 @@ BUSY = re.compile(r"(?<!पर)(?<!भ)(?<!चल)(?<!लाग)(?<!दुख)(?
 
 
 # भात राम्रो छ कि? hangs in the air when no "or not" follows, and चाहिएको छ is written: at home it's चाहियो. Both from Amuse's reading of our played talks.
-FIX = [[r"(?<= )(छ|छौ|छन्) कि(?=\s*[?।]|\s*$)", "$1"], [r"चाहिएको छ(?![\u0900-\u0963])", "चाहियो"], [r"(?<![\u0900-\u0963])थकित छौ(?![\u0900-\u0963])", "थाक्यौ"], [r"(?<![\u0900-\u0963])मैले (?=(?:[^ ।?!,]+ )?[^ ।?!,]*(?:्छु|ँछु|दिनँ)(?: नि| त)?(?:[।?!]|$))", "म "], [r"नु (भयो|भएको|भएन|भएछ)(?![\u0900-\u0963])", "नु$1"],
+FIX = [[r"(?<= )(छ|छौ|छन्) कि(?=\s*[?।]|\s*$)", "$1"], [r"(?<![\u0900-\u0963])व्यस्त(?![\u0900-\u0963])", "बिजी"], [r"चाहिएको छ(?![\u0900-\u0963])", "चाहियो"], [r"(?<![\u0900-\u0963])थकित छौ(?![\u0900-\u0963])", "थाक्यौ"], [r"(?<![\u0900-\u0963])मैले (?=(?:[^ ।?!,]+ )?[^ ।?!,]*(?:्छु|ँछु|दिनँ)(?: नि| त)?(?:[।?!]|$))", "म "], [r"नु (भयो|भएको|भएन|भएछ)(?![\u0900-\u0963])", "नु$1"],
        *[[r"(हरू(?: [^ ।?!,]+){0,2} )" + w + r"ो छ(?=[ ।?!,]|$)", "$1" + w + "ा छन्"] for w in ("सान", "ठुल", "ठूल", "राम्र", "काल", "मिठ")],    # कुकुरहरू साना छन्, never सानो छ
        *[[r"(?<![\u0900-\u0963])" + w + r"िरहे(?:को|की) (छु|थिएँ)(?![\u0900-\u0963])", w + "्दै $1"] for w in "गर हेर सोच पढ लेख खोज सुन बोल किन कुर काट सिक खेल".split()]]    # तरकारी हेर्दै थिएँ, shorter than हेरिरहेको थिएँ, and right for a woman too. No $1 in front of a vowel sign: Swift takes the two for one letter
 
