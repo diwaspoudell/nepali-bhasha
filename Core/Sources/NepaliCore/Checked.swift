@@ -4,8 +4,8 @@ import Foundation
 /// Which ones, and what "checked" means, stands in tools/checked.py, which makes the list.
 struct Checked: Sendable {
     struct Entry: Decodable, Sendable { let ne: String, asks: [String], v: String; var word: Bool? }
-    /// From here on a line means as good as the same. Tried on 90 questions: above it none was wrong. At 0.9 "are you hungry?" got "have you eaten?".
-    static let near: Float = 0.93
+    /// From here on a line means as good as the same. Tried on 170 questions: above it none was wrong. At 0.9 "are you hungry?" got "have you eaten?", and at 0.93 "I can do it" got "I'll do it".
+    static let near: Float = 0.94
     static let shared: Checked = { do { return try Checked(Data(contentsOf: Bundle.module.url(forResource: "checked", withExtension: "json")!)) } catch { fatalError("checked.json can't be read: \(error)") } }()
     let all: [Entry]
     private let v: [[Float]], said: [[[String]]]
