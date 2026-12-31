@@ -5,7 +5,7 @@ import re
 import words
 from words import plain
 
-TELL = 'Call people the way a Nepali family does, by name: "Hari uncle", "Mina aunty", "Suresh dai", "Sita didi", and only the name for somebody younger: "Rohan", "Maya". Never "Mr." or "Mrs.", never "my nephew" or "your niece".'
+TELL = 'Call people the way a Nepali family does, by name: "Hari uncle" and "Mina aunty" for those of your own age, and only the name for everybody younger, like "Sita", "Suresh", "Rohan" or "Maya". Whom they call dai or didi, you call so too. Never "Mr." or "Mrs.", never "my nephew" or "your niece".'
 
 # [what the English says, what's said at home]. They go with one.LOOSE, before a line is said in Nepali.
 ENGLISH = [[r"\b(?:Mrs|Ms|Miss)\.? ([A-Z][a-z]+)\b", "$1 aunty"], [r"\bMr\.? ([A-Z][a-z]+)\b", "$1 uncle"], [r"\b[Aa]unt(?:y|ie)? (?!Sarita\b)([A-Z][a-z]+)\b", "$1 aunty"], [r"\bUncle ([A-Z][a-z]+)\b", "$1 uncle"],
