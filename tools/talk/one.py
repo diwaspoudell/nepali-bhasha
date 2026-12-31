@@ -60,7 +60,7 @@ First line, before that: what they said, in English. Nepali leaves out who does 
 
 # How long an answer is. Told two to four words and "very short", she gave a beginner scraps: "Tap fixed." "Tap good." Somebody who begins needs whole sentences more than anybody.
 LENGTH = {"": "two to four words, like people who know each other well and leave out all that goes without saying. One such line, no second one, and a question whenever you'd want to know more.",
-          "beginner": "one easy sentence of three to six everyday words, whole and with a verb, the way you'd say it to somebody who is learning. One such line, no second one, and mostly a small question about what they just said."}
+          "beginner": "one easy sentence of two to four everyday words, whole and with a verb, the way you'd say it to somebody who is learning. One such line, no second one, and mostly a small question about what they just said."}
 
 
 def rule():
@@ -79,6 +79,7 @@ def system(who, mind=None, level=""):
 ACTS = [[r"(?<!भन्)(?<!हेर्)(?<!सुन्)(?:नुहोस्|नुस्|नुहोला)(?: न| है| ल)*[ ।.!]*$", "They ask you to do that. Say you'll do it, or why you can't just now."],
         [r"^(?!.*(?<![\u0900-\u097f])(?:के|कसरी|कहाँ|कहिले|कुन|कति|किन)(?![\u0900-\u097f])).*(?:ऊँ|उँ|ूँ)(?: त| कि| है)*[ ]*\?$", "They ask if they should do that. Say yes please, or better not."],
         [r"^(?!.*(?<![\u0900-\u097f])(?:के|कति|कहिले|कहाँ|कुन|को)(?![\u0900-\u097f])).*(?:खानुहुन्छ|पिउनुहुन्छ|खाने|पिउने)(?: त| कि| हो)*[ ]*\?$", "They offer it to you. Take it, or say no thanks."],
+        [r"(?:इ|ि)दिन्छु(?: है| नि| त| ल)*[ ।.!]*$", "They offer to do that for you. Say yes, thank you, or that you'll do it yourself."],
         [r"(?:पछि|भोलि|फेरि|अर्को) ?(?:भेटौँ|कुरा गरौँ)[^ ]*(?: है| ल)*[ ।.!]*$|^(?:ल|ए|अब|म|त|अहिले|आमा|बुवा|घर|फोन|मलाई|मैले|,| )*(?<![\u0900-\u097f])(?:जान्छु|जानुपर्छ|जानुपर्यो|जानुपर्‍यो|हिँडेँ|निस्किएँ|निस्कन्छु|राख्छु|राखेँ|लागेँ)(?: है| नि| त| अब| ल|,)*[ ।.!]*$", "They are leaving now. Say goodbye the way one does at home, and ask nothing."],
         [r"^(?!.*(?<![\u0900-\u097f])(?:के|कति|कतिवटा|कहिले|कहाँ|कता|को|कसको|कसले|कसलाई|कसरी|किन|कस्तो|कत्रो|कुन)(?![\u0900-\u097f])).* .*\?$", "They ask whether that's so. Begin with yes or no and their own verb: \"Yes, I went\", never \"Yes, I did\"."]]
 def act(l): return "" if two.LOST.search(l) else next((t for p, t in ACTS if re.search(p, l)), "")
@@ -87,7 +88,8 @@ def act(l): return "" if two.LOST.search(l) else next((t for p, t in ACTS if re.
 def note(talk, mind=None, recall=()):
     """What only this turn needs. It goes with the learner's line, after everything that stays."""
     l = talk[-1]["content"]; w = two.words_in(l) + two.words_for(l); out = []; last = next((m["en"] for m in reversed(talk) if m.get("en")), "")
-    if last and two.LOST.search(l): out.append(f'They didn\'t understand your last line, "{last}". Say it again, shorter and easier, nothing new.')
+    if last and two.UNCLEAR.search(l): out.append(f'They don\'t understand your last line, "{last}". Say what you meant with other, easier words, nothing new, and not that line again.')
+    elif last and two.LOST.search(l): out.append(f'They didn\'t understand your last line, "{last}". Say it again, shorter and easier, nothing new.')
     if l == two.ENTER: out.append("They said nothing yet, so your first line is only: nothing yet. Your second line opens the talk: tell one thing of your day, or ask about what they told you last time. At most seven words, and they weren't there, so say what it's about. Not \"come in\", not \"sit\".")
     if act(l): out.append(act(l))
     if w: out.append("; ".join(f"{a} = {b}" for a, b in w))
@@ -181,9 +183,16 @@ GUESS = re.compile(r"((?:ए|े)को) हुन्छ(?=$|[।!])")
 ELDER = re.compile(r"(?<![\u0900-\u0963])(?:बुवा|बुबा|आमा)(?![\u0900-\u0963]).*नु(?:हु|भ)"); BUSY = re.compile(r"(?<!पर)(?<!भ)(?<!चल)(?<!लाग)(?<!दुख)(?<!बल)(ि|इ)रहे(?:को छ|का छन्|छ)(?![\u0900-\u0963])")
 
 
+# भात राम्रो छ कि? hangs in the air when no "or not" follows, and चाहिएको छ is written: at home it's चाहियो. Both from Amuse's reading of our played talks.
+FIX = [[r"(?<= )(छ|छौ|छन्) कि(?=\s*[?।]|\s*$)", "$1"], [r"चाहिएको छ(?![\u0900-\u0963])", "चाहियो"], [r"(?<![\u0900-\u0963])थकित छौ(?![\u0900-\u0963])", "थाक्यौ"],
+       [r"(हरू(?: [^ ।?!,]+){0,2}) (सान|ठुल|ठूल|राम्र|काल|मिठ)ो छ(?=[ ।?!,]|$)", "$1 $2ा छन्"],    # कुकुरहरू साना छन्, never सानो छ
+       [r"(?<![\u0900-\u0963])(?!बसि|सुति|लेटि|रहि)([\u0900-\u0963]*[\u0915-\u0939])िरहे(?:को|की) (छु|थिएँ)(?![\u0900-\u0963])", "$1्दै $2"]]    # तरकारी हेर्दै थिएँ, shorter than हेरिरहेको थिएँ, and right for a woman too
+
+
 def straight(text, line):
     """गाडी चलाउनुभएको छ? is answered with छैन, not होइन. The word goes when nobody asked हो?; what follows it says it all."""
-    text = FEEL.sub(lambda m: m[1] + ("मलाई" if m[2] == "म" else m[2] + "लाई"), text); text = BUSY.sub(r"\1रहनुभएको छ", text) if ELDER.search(line) else text; text = text.replace("मालिक", "हाकिम") if "हाकिम" in line else text; text = DOER.sub(r"\1ले", GOES.sub(r"\1न", GUESS.sub(r"\1 होला", text))).replace("ें", "ेँ"); text = called.said(text, line)    # किनें is written किनेँ, and sounds the same
+    text = FEEL.sub(lambda m: m[1] + ("मलाई" if m[2] == "म" else m[2] + "लाई"), text); text = BUSY.sub(r"\1रहनुभएको छ", text) if ELDER.search(line) else text; text = text.replace("मालिक", "हाकिम") if "हाकिम" in line else text; text = DOER.sub(r"\1ले", GOES.sub(r"\1न", GUESS.sub(r"\1 होला", text))).replace("ें", "ेँ"); text = called.said(text, line)
+    for p, to in FIX: text = re.sub(p, to.replace("$", "\\"), text)    # किनें is written किनेँ, and sounds the same
     return text if set(re.findall(r"[\u0900-\u0963]+", line)) & {"हो", "होइन", "हैन", "होला"} else YES.sub("", text)
 
 
@@ -212,10 +221,11 @@ def reply(who, talk, lex, level="", tries=2, port=0, mind=None):
     ms, all_ = 0, []
     for i in range(tries):
         q = reading(who, talk, level, mind)
-        if i: a = next((y[13:] for y in all_[-1]["faults"] if y.startswith("again about: ")), ""); q[-1]["content"] += f" (Not about {a} again, answer what they said.)" if a else " (That's only what they said. What do you say to it?)" if "their own line" in all_[-1]["faults"] else next((f" ({answers.HINTS[y[9:]]})" for y in all_[-1]["faults"] if y.startswith("missing: ")), " (Call them by name, the way your family does.)" if any(y.startswith("not by name") for y in all_[-1]["faults"]) else " (Say it another way.)")
+        if i: a = next((y[13:] for y in all_[-1]["faults"] if y.startswith("again about: ")), ""); q[-1]["content"] += f" (Not about {a} again, answer what they said.)" if a else " (They didn't understand that. Use other words.)" if "the same words again" in all_[-1]["faults"] else " (That's only what they said. What do you say to it?)" if "their own line" in all_[-1]["faults"] else next((f" ({answers.HINTS[y[9:]]})" for y in all_[-1]["faults"] if y.startswith("missing: ")), " (Call them by name, the way your family does.)" if any(y.startswith("not by name") for y in all_[-1]["faults"]) else " (Say it another way.)")
         r = free.ask(q, port, temperature=.4 if i == 0 else .8, seed=5 + i + len(talk) + 100 * int(os.environ.get("SEED", "0")), max_tokens=130); ms += r["ms"]; p = parse(r["text"]); p["text"] = straight(p["text"], talk[-1]["content"])
         f = check.check(p["text"], [] if two.LOST.search(talk[-1]["content"]) else talk[:-1], free.PEOPLE[who]["says"], lex, p["en"]); all_.append({**p, "faults": [y for _, y in f], "w": sum(x for x, _ in f), "out": r.get("out"), "in": r.get("in")})
         if ORDER == "e" and echo(p["en"], p["means"]): all_[-1]["w"] += 3; all_[-1]["faults"].append("their own line")
         elif ORDER == "e" and GUARD and p["en"] and (x := answers.miss(p["means"], p["en"])): all_[-1]["w"] += 3; all_[-1]["faults"].append("missing: " + x)
+        if two.UNCLEAR.search(line) and any(m.get("en") and two.bag(m["en"]) == two.bag(p["en"]) for m in talk[-3:]): all_[-1]["w"] += 3; all_[-1]["faults"].append("the same words again")
         if all_[-1]["w"] < 3 and p["en"]: break
     b = min(all_, key=lambda x: x["w"]); return {**b, "ms": ms, "tries": all_}

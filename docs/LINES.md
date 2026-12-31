@@ -22415,7 +22415,7 @@ word) can stand here and still be the one people hear.
 | मलाई करेला मन पर्दैन | neither | `Core/Tests/NepaliCoreTests/Fixtures/memory.json:160` |
 | मलाई जान मन छ। | seen | `Core/Sources/NepaliCore/Resources/abilities.json:61`<br>`Core/Sources/NepaliCore/Resources/checked.json:246` |
 | मलाई डर लाग्यो। | neither | `Core/Tests/NepaliCoreTests/Fixtures/abilities-lines.json:36` |
-| मलाई त साह्रै लाग्छ | seen | `Core/Sources/NepaliCore/FreeTalk.swift:254` |
+| मलाई त साह्रै लाग्छ | seen | `Core/Sources/NepaliCore/FreeTalk.swift:255` |
 | मलाई थाहा | seen | `Core/Sources/NepaliCore/Resources/abilities.json:29` |
 | मलाई नेपाली राम्ररी आउँछ। | heard | `Core/Sources/NepaliCore/Resources/voices.json:1`<br>`Core/Sources/NepaliCore/Resources/voices.json:1`<br>`design/mockup/voice.js:1`<br>`design/mockup/voice.js:1` |
 | मलाई पनि। | seen | `Core/Sources/NepaliCore/Resources/abilities.json:7`<br>`Core/Sources/NepaliCore/Resources/checked.json:109` |

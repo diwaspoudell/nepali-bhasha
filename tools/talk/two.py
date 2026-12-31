@@ -42,6 +42,8 @@ DULL = bag("you i me it is are the a to and that this not do don't of in for so 
 # "How do I say expensive?" gets the word itself, from the glossary or the small model, and never the big one, which said "ask your father".
 HOWTO = re.compile(r"""^\W*(?:how (?:do|would|can|should) (?:i|you|we) say|what(?:'s| is) the nepali (?:word )?for)\W+(.+?)\W*(?: in nepali\W*)?$""", re.I)
 LOST = re.compile(r"^\W*(?:(?:आमा|बुवा|ए|अँ|हँ)\W+)*(?:के रे|हजुर\s*\?)(?:\W*(?:आमा|बुवा))?\W*$|(?<![\u0900-\u097f])(?:त्यो|यो) ?(?:चाहिँ )?भनेको के|(?:त्यसको|यसको) (?:अर्थ|मतलब) के|बुझिन|बुझेन|फेरि भन|के भन्नु ?भ|सुनिएन|(?:बिस्तारै|ढिलो|चर्को|ठूलो स्वरमा|फेरि) ?(?:भन|बोल)|say it slow|speak (?:slow|up|loud)|slower|louder|don't understand|didn't understand|say (it|that) again|what does (?:that|this|it) mean", re.I)
+# Said again in the same words doesn't help here. After हजुर? it does.
+UNCLEAR = re.compile(r"बुझिन|बुझेन|(?<![\u0900-\u097f])(?:त्यो|यो) ?(?:चाहिँ )?भनेको के|(?:त्यसको|यसको) (?:अर्थ|मतलब) के|don't understand|didn't understand|what does (?:that|this|it) mean", re.I)
 # What does a word mean, or what is something in Nepali, asked in Nepali. That too is answered from the checked lines.
 MEANS = re.compile(r"""^\W*(?!what does (?:that|this|it) mean|(?:त्यो|यो|त्यस|यस|त्यसको|यसको|के)\s)(?:what does\W+(.+?)\W+mean\W*|(.+?)\s+(?:भनेको|को अर्थ|को मतलब)\s+के(?:\s+(?:हो|नि|हो नि))?\W*)$""", re.I)
 HOWTO_NE = re.compile(r"""^\W*(?!(?:यस|त्यस|यो|त्यो)(?:लाई)?\s)(.+?)\s*(?:लाई)?\s+नेपालीमा\s+(?:के|कसरी)\s+भन्(?:छ|छन्|ने|नु|छौँ)[^ ]*\W*$""")

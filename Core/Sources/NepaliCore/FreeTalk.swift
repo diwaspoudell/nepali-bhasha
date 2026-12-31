@@ -205,6 +205,7 @@ public struct Record: Codable, Sendable, Equatable {
         aim = rules.hint(before + [asked]); asked.note = rules.note(before + [asked], aim: aim, recall: await recalled(heard)); turns.append(asked)
         /// Their own line said back, or something that doesn't answer it.
         let echo = { [rules] (s: String, m: String) -> [Fault] in
+            if rules.isUnclear(heard), before.suffix(2).contains(where: { ($0.english).map(TalkRules.bag) == TalkRules.bag(s) }) { return [Fault(weight: 3, what: "the same words again")] }
             if rules.isEcho(s, of: m) { return [Fault(weight: 3, what: "their own line")] }
             guard !rules.isLost(heard), heard != rules.file.enter, let x = rules.miss(m, s) else { return [] }; return [Fault(weight: 3, what: "missing: " + x)]
         }
@@ -260,6 +261,7 @@ public struct Record: Codable, Sendable, Equatable {
     }
     private static func alike(_ a: [Float], _ b: [Float]) -> Float { let n = (FamilyMemory.dot(a, a) * FamilyMemory.dot(b, b)).squareRoot(); return n > 0 ? FamilyMemory.dot(a, b) / n : 0 }
     private func hint(_ f: [Fault]) -> String {
+        if f.contains(where: { $0.what == "the same words again" }) { return " (They didn't understand that. Use other words.)" }
         if f.contains(where: { $0.what == "their own line" }) { return " (That's only what they said. What do you say to it?)" }
         if let m = f.first(where: { $0.what.hasPrefix("missing: ") }), let h = rules.file.missHints[String(m.what.dropFirst(9))] { return " (\(h))" }
         if f.contains(where: { $0.what.hasPrefix("not by name") }) { return " (Call them by name, the way your family does.)" }

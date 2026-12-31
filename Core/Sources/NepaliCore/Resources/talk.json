@@ -235,7 +235,7 @@
  },
  "length": {
   "": "two to four words, like people who know each other well and leave out all that goes without saying. One such line, no second one, and a question whenever you'd want to know more.",
-  "beginner": "one easy sentence of three to six everyday words, whole and with a verb, the way you'd say it to somebody who is learning. One such line, no second one, and mostly a small question about what they just said."
+  "beginner": "one easy sentence of two to four everyday words, whole and with a verb, the way you'd say it to somebody who is learning. One such line, no second one, and mostly a small question about what they just said."
  },
  "acts": [
   [
@@ -249,6 +249,10 @@
   [
    "^(?!.*(?<![\\u0900-\\u097f])(?:के|कति|कहिले|कहाँ|कुन|को)(?![\\u0900-\\u097f])).*(?:खानुहुन्छ|पिउनुहुन्छ|खाने|पिउने)(?: त| कि| हो)*[ ]*\\?$",
    "They offer it to you. Take it, or say no thanks."
+  ],
+  [
+   "(?:इ|ि)दिन्छु(?: है| नि| त| ल)*[ ।.!]*$",
+   "They offer to do that for you. Say yes, thank you, or that you'll do it yourself."
   ],
   [
    "(?:पछि|भोलि|फेरि|अर्को) ?(?:भेटौँ|कुरा गरौँ)[^ ]*(?: है| ल)*[ ।.!]*$|^(?:ल|ए|अब|म|त|अहिले|आमा|बुवा|घर|फोन|मलाई|मैले|,| )*(?<![\\u0900-\\u097f])(?:जान्छु|जानुपर्छ|जानुपर्यो|जानुपर्‍यो|हिँडेँ|निस्किएँ|निस्कन्छु|राख्छु|राखेँ|लागेँ)(?: है| नि| त| अब| ल|,)*[ ।.!]*$",
@@ -531,6 +535,29 @@
    "$1Did you not come$2?"
   ]
  ],
+ "fix": [
+  [
+   "(?<= )(छ|छौ|छन्) कि(?=\\s*[?।]|\\s*$)",
+   "$1"
+  ],
+  [
+   "चाहिएको छ(?![\\u0900-\\u0963])",
+   "चाहियो"
+  ],
+  [
+   "(?<![\\u0900-\\u0963])थकित छौ(?![\\u0900-\\u0963])",
+   "थाक्यौ"
+  ],
+  [
+   "(हरू(?: [^ ।?!,]+){0,2}) (सान|ठुल|ठूल|राम्र|काल|मिठ)ो छ(?=[ ।?!,]|$)",
+   "$1 $2ा छन्"
+  ],
+  [
+   "(?<![\\u0900-\\u0963])(?!बसि|सुति|लेटि|रहि)([\\u0900-\\u0963]*[\\u0915-\\u0939])िरहे(?:को|की) (छु|थिएँ)(?![\\u0900-\\u0963])",
+   "$1्दै $2"
+  ]
+ ],
+ "unclear": "बुझिन|बुझेन|(?<![\\u0900-\\u097f])(?:त्यो|यो) ?(?:चाहिँ )?भनेको के|(?:त्यसको|यसको) (?:अर्थ|मतलब) के|don't understand|didn't understand|what does (?:that|this|it) mean",
  "named": [
   [
    "\\b(?:Mrs|Ms|Miss)\\.? ([A-Z][a-z]+)\\b",
@@ -3296,6 +3323,8 @@
   "उत्तम",
   "उपलव्ध",
   "कृपया",
+  "कोलाहल",
+  "चञ्चल",
   "चाहन्छ",
   "चिन्तित",
   "तथापि",
@@ -3318,12 +3347,14 @@
   "महसुस",
   "यद्यपि",
   "रात्रि",
+  "वाचा",
   "विस्राम",
   "व्यवस्थित",
   "व्यस्त",
   "समस्या",
   "सम्पुर्न",
   "सहायता",
+  "सावधान",
   "साहस",
   "सुनिस्चित",
   "सुन्दर",
