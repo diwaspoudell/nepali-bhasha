@@ -25,7 +25,7 @@ public struct Fault: Codable, Sendable, Equatable { public var weight: Int, what
 public final class TalkRules: @unchecked Sendable { // nothing here changes once it's read
     public struct Person: Decodable, Sendable { public var says, who, how, others: String; public var always, wants: [String] }
     /// How people are named at home: tools/talk/called.py says what each part is for.
-    struct Called: Decodable { var nobody, spouse, wife, own, uncle: String, respect, after: [String: String], who, small, not, ends, `is`: [String] }
+    struct Called: Decodable { var nobody, spouse, wife, own, uncle: String, respect, after, they: [String: String], who, small, not, ends, `is`, alone: [String] }
     struct No: Decodable { var en: String, ends, but: [String] }
     struct File: Decodable { var version: String, people: [String: Person], places: [Place], says, length, names, calls: [String: String], bonds: [String: [String]], rules, one, enter, day, remember, pass, lost, howto, howtoNe, means: String, loose, named, fix: [[String]], flat, unclear: String, called: Called, misses, missHints: [String: String], noPeople: [String], past, hush, back, odd, yes, feel, slip, goes, doer, guess, elder, busy, fine, should: String, toYou: [String], no: No, spoken: [String], plain: [String], areas: [String], aims: [String: String], levels: [String: String], dull: [String], glossary, acts: [[String]], hindi, book, stems, helps, tails, ends: [String], third, later: String, small, happens, besides: [String], sounds: Sounding }
     /// What the reading aloud goes by: tools/talk/sounds.py says what each list is for.
@@ -222,7 +222,8 @@ public final class TalkRules: @unchecked Sendable { // nothing here changes once
     /// What's missing in an answer, or nothing: a yes or no, a name, or it gives the order back. The same as miss() in tools/talk/answers.py, where it stands how often it's right.
     func miss(_ means: String, _ english: String) -> String? {
         let all = english.trimmingCharacters(in: .whitespacesAndNewlines), said = Self.sentences(all), first = said.first ?? "", asks = means.contains("?")
-        if has("empty", all) { return "what else" }
+        if has("empty", all) || has("stock", all) && !asks && means.split(whereSeparator: \.isWhitespace).count > 2 { return "what else" }
+        if has("habit", means), has("yet", all) { return "not yet" }
         if has("order", means), has("back", all), !all.prefix(while: { $0 != "." }).hasSuffix("?") { return "an order back" }
         if has("asks", means), !has("says", first) { return "yes or no" }
         if asks, said.count == 1, all.hasSuffix("?"), !has("wants", means) { return "a question back" }
@@ -260,20 +261,22 @@ public final class TalkRules: @unchecked Sendable { // nothing here changes once
         return english.range(of: file.called.own, options: [.regularExpression, .caseInsensitive]).map { english[$0].lowercased() }
     }
     /// मिना आन्टी आउनुभएको थियो, never आएकी थिइन्: an uncle and an aunty are spoken of with respect. Only the last verb, and only when nobody else can be meant by it.
-    func withRespect(_ sentence: String) -> String {
-        let c = file.called; var w = sentence.components(separatedBy: " "); let p = w.map { Self.plain($0.filter { !"।?!,".contains($0) }) }, who = p.indices.filter { c.who.contains(p[$0]) }
+    func withRespect(_ sentence: String, asked: Bool = false) -> String {
+        let c = file.called; var w = sentence.components(separatedBy: " "); if asked { w = w.map { c.they[Self.plain($0)] ?? $0 } } // asked how Mina aunty is: उहाँ, never उनी
+        let sentence = w.joined(separator: " "), p = w.map { Self.plain($0.filter { !"।?!,".contains($0) }) }, he = ["उहाँ", "उहाँले"].map(Self.plain); var who = p.indices.filter { c.who.contains(p[$0]) || asked && he.contains(p[$0]) }
+        if asked, who.isEmpty, p.allSatisfy({ c.alone.contains($0) || c.small.contains($0) || c.respect[$0] != nil || c.after[$0] != nil }) { who = [-1] } // आएको छैन।
         guard who.count == 1, let at = who.first, !sentence.contains(","), !p.contains(where: { $0.contains(Self.plain("नुभ")) || $0.contains(Self.plain("नुह")) }), !p.contains(where: { x in c.not.contains(x) || c.ends.contains(x) || x.unicodeScalars.count > 3 && c.ends.contains { x.hasSuffix(scalars: $0) } }) else { return sentence }
-        let done = Self.plain("भएको"), had = { (i: Int) in c.respect[p[i]].map { Self.plain($0).hasSuffix(scalars: done) } ?? false }
+        let done = Self.plain("भएको"), had = { (i: Int) in i < 0 ? false : c.respect[p[i]].map { Self.plain($0).hasSuffix(scalars: done) } ?? false }
         var i = p.count - 1; while i > at, c.small.contains(p[i]), !(p[i] == Self.plain("होला") && had(i - 1)) { i -= 1 }
         guard i > at, !(c.is.contains(p[i]) && i == at + 1), !(p[i] == Self.plain("भयो") && p.contains(Self.plain("के"))) else { return sentence }
         if i - 1 > at, had(i - 1), let a = c.after[p[i]] { w[i - 1] = c.respect[p[i - 1]]!; w[i] = a }
-        else if let r = c.respect[p[i]], !["रहेको", "रहेका", "रहेकी"].map(Self.plain).contains(where: { p[i - 1].hasSuffix(scalars: $0) }) { w[i] = r }
+        else if let r = c.respect[p[i]], !["रहेको", "रहेका", "रहेकी"].map(Self.plain).contains(where: { i > 0 && p[i - 1].hasSuffix(scalars: $0) }) { w[i] = r }
         return w.joined(separator: " ")
     }
     /// A neighbour is अंकल, काका is the father's brother. The learner's own काका stays.
     func called(_ text: String, after line: String, fix: Bool = false) -> String {
-        let t = line.contains("काका") ? text : swap(text, file.called.uncle, "अंकल"); var out = "", s = ""
-        let close = { let body = s.trimmingCharacters(in: .whitespaces); out += s.isEmpty || body.isEmpty ? s : s.replacingOccurrences(of: body, with: self.withRespect(body)); s = "" }
+        let asked = line.range(of: file.elder, options: .regularExpression) != nil, t = line.contains("काका") ? text : swap(text, file.called.uncle, "अंकल"); var out = "", s = ""
+        let close = { let body = s.trimmingCharacters(in: .whitespaces); out += s.isEmpty || body.isEmpty ? s : s.replacingOccurrences(of: body, with: self.withRespect(body, asked: asked)); s = "" }
         for u in t.unicodeScalars { if "।?!".unicodeScalars.contains(u) { close(); out.unicodeScalars.append(u) } else { s.unicodeScalars.append(u) } }
         close(); return fix ? file.fix.reduce(out) { swap($0, $1[0], $1[1]) } : out // भात राम्रो छ कि? hangs in the air
     }
@@ -287,11 +290,11 @@ public final class TalkRules: @unchecked Sendable { // nothing here changes once
     func straight(_ said: String, after line: String) -> String {
         let felt = said.replacing(try! Regex(file.feel, as: (Substring, Substring, Substring).self)) { $0.output.1 + ($0.output.2 == "म" ? "मलाई" : $0.output.2 + "लाई") } // hunger and cold come to somebody: मलाई भोक लाग्यो
         let sub = { (t: String, p: String, by: String) in try! NSRegularExpression(pattern: p).stringByReplacingMatches(in: t, range: NSRange(t.startIndex..., in: t), withTemplate: by) }
-        let reply = called(sub(sub(sub(line.range(of: file.elder, options: .regularExpression) == nil ? felt : sub(sub(felt, file.busy, "$1रहनुभएको छ"), file.fine, "$1 हुनुहुन्छ"), file.guess, "$1 होला"), file.goes, "$1न"), file.doer, "$1ले") // घुम्न जाऊ, never घुम्नु जाऊ; हरिले जित्यो, never हरि जित्यो
+        let reply = sub(sub(sub(line.range(of: file.elder, options: .regularExpression) == nil ? felt : sub(sub(felt, file.busy, "$1रहनुभएको छ"), file.fine, "$1 हुनुहुन्छ"), file.guess, "$1 होला"), file.goes, "$1न"), file.doer, "$1ले") // घुम्न जाऊ, never घुम्नु जाऊ; हरिले जित्यो, never हरि जित्यो
             .replacingOccurrences(of: line.contains("हाकिम") ? "मालिक" : "\u{0}", with: "हाकिम") // their own word for the boss
-            .replacingOccurrences(of: "\u{0947}\u{0902}", with: "\u{0947}\u{0901}", options: .literal), after: line, fix: true)     // किनें is written किनेँ, and sounds the same
-        guard Set(Self.nepali(line)).isDisjoint(with: ["हो", "होइन", "हैन", "होला"]) else { return reply }
-        return reply.replacing(try! Regex(file.yes), maxReplacements: 1) { _ in "" }
+            .replacingOccurrences(of: "\u{0947}\u{0902}", with: "\u{0947}\u{0901}", options: .literal)     // किनें is written किनेँ, and sounds the same
+        guard Set(Self.nepali(line)).isDisjoint(with: ["हो", "होइन", "हैन", "होला"]) else { return called(reply, after: line, fix: true) }
+        return called(reply.replacing(try! Regex(file.yes), maxReplacements: 1) { _ in "" }, after: line, fix: true)
     }
     /// What a Nepali line means, read by a model that isn't told what it was meant to say.
     func backwards(_ nepali: String) -> Request { Request(system: file.back, messages: [Part(nepali)], warmth: 0, most: 30) }

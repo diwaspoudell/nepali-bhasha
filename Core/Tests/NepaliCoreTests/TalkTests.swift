@@ -9,7 +9,7 @@ struct TalkTests {
     struct Wrong: Decodable { var at, weight: Int; var what: [String] }
     struct Talk: Decodable { var who, level: String; var turns: [Row], faults: [Wrong], notes: [String] }
     struct Slip: Decodable { let line: String, isSlip: Bool; init(from d: any Decoder) throws { var c = try d.unkeyedContainer(); line = try c.decode(String.self); isSlip = try c.decode(Bool.self) } }
-    struct File: Decodable { var sounds, plain, english: [[String]]; var reading: [Msg], slips: [Slip], drawn: [[String]]; var talks: [Talk]; var close: [Close], again: [Again], spoken, misses, said, fault: [[String]]; var days: [Day] }
+    struct File: Decodable { var sounds, plain, english: [[String]]; var reading: [Msg], slips: [Slip], drawn: [[String]]; var talks: [Talk]; var close: [Close], again: [Again], spoken, misses, said, asked, fault: [[String]]; var days: [Day] }
     struct Day: Decodable { var text: String, kept: [String]; init(from d: Decoder) throws { var c = try d.unkeyedContainer(); text = try c.decode(String.self); kept = try c.decode([String].self) } }
     struct Close: Decodable { var a, b: String, score: Double; init(from d: Decoder) throws { var c = try d.unkeyedContainer(); a = try c.decode(String.self); b = try c.decode(String.self); score = try c.decode(Double.self) } }
     struct Again: Decodable { var talk: [[String]], english, found: String; init(from d: Decoder) throws { var c = try d.unkeyedContainer(); talk = try c.decode([[String]].self); english = try c.decode(String.self); found = try c.decode(String.self) } }
@@ -35,6 +35,7 @@ struct TalkTests {
     /// The owner heard "मैले देखेँ श्रीमती शर्माको रातो चङ्गा" and "भतिजालाई आज मिठाई खाएको देखेँ" in build 27: nobody is called that at home, and nobody tells it.
     @Test func peopleAreCalledAsAtHome() {
         for x in f.said { #expect(rules.called(x[0], after: "") == x[1], "\(x[0])") }
+        for x in f.asked { #expect(rules.straight(x[1], after: x[0]) == x[2], "\(x[1])") }
         for x in f.fault { #expect(rules.calledWrong(x[0], x[1]).map { "not by name: " + $0 } ?? "" == x[2], "\(x[0])") }
         for x in f.days { #expect(rules.dayLines(x.text) == x.kept, "\(x.text)") }
         #expect(rules.faults("श्रीमती शर्माको रातो चङ्गा देखेँ।", after: [], english: "I saw Mrs. Sharma's red kite.").contains { $0.weight == 3 && $0.what.hasPrefix("not by name") })

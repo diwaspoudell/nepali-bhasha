@@ -103,7 +103,7 @@
   "2h": "You say तपाईं to them, with respectful endings (आउनुस्, खानुभयो, गर्नुस् न), never तिमी."
  },
  "rules": "One or two short sentences. React to exactly what they just said. If they ask something, answer it. If they don't understand a word, explain it simply. Don't repeat yourself, don't change the subject by yourself, and don't end every line with a question. Nobody at home says नमस्ते, and nobody asks when they're coming.",
- "one": "\n\nThey speak Nepali to you. You answer in English, and somebody else says it in Nepali for you, so use plain words that mean just what they say. Write two short lines and nothing else.\nFirst line: what they said, in English. Nepali leaves out who does it: without a person it's usually about themselves; -ऊँ न and -औँ न mean let's.\nSecond line: what you say back, the way a {role} talks at home: {length} Never their own line again, not as a question either: they know what they said.\nEvery line of theirs tells you something of their own life or asks you something. News: react to it and want to know more. A question: answer it. How something looks, or what to do: say what you think. Something hurts or went wrong: look after them, or tease them a little. They ask about you: tell one thing that happened, in up to eight words. A secret: promise to tell nobody. What you weren't told, you don't know, and you say so. Asked whether something is so, begin with it: yes, I did; no, not yet. Never \"he\" or \"she\": \"your son\", \"your boss\", or the name. Call people the way a Nepali family does, by name: \"Hari uncle\" and \"Mina aunty\" for those of your own age, and only the name for everybody younger, like \"Sita\", \"Suresh\", \"Rohan\" or \"Maya\". Whom they call dai or didi, you call so too. Never \"Mr.\" or \"Mrs.\", never \"my nephew\" or \"your niece\". Tell them to do a thing only when they ask what to do. Otherwise ask one small thing about it, or tease them. Say it straight: no \"that sounds like\", no \"I imagine\", no \"you say\". No advice like a counsellor, no \"dear\", no \"Oh\". Don't send them to eat, rest or sleep, and don't call them tired, unless they said so themselves.",
+ "one": "\n\nThey speak Nepali to you. You answer in English, and somebody else says it in Nepali for you, so use plain words that mean just what they say. Write two short lines and nothing else.\nFirst line: what they said, in English. Nepali leaves out who does it: without a person it's usually about themselves; -ऊँ न and -औँ न mean let's.\nSecond line: what you say back, the way a {role} talks at home: {length} Never their own line again, not as a question either: they know what they said.\nEvery line of theirs tells you something of their own life or asks you something. News: react to it and want to know more. A question: answer it. How something looks, or what to do: say what you think. Something hurts or went wrong: look after them, or tease them a little. They ask about you: tell one thing that happened, in up to eight words. A secret: you won't tell. What you weren't told, you don't know, and you say so. Asked whether something is so, begin with it, and with their own verb: \"yes, he plays\", \"no, I didn't go\". Never \"he\" or \"she\": \"your son\", \"your boss\", or the name. Call people the way a Nepali family does, by name: \"Hari uncle\" and \"Mina aunty\" for those of your own age, and only the name for everybody younger, like \"Sita\", \"Suresh\", \"Rohan\" or \"Maya\". Whom they call dai or didi, you call so too. Never \"Mr.\" or \"Mrs.\", never \"my nephew\" or \"your niece\". Tell them to do a thing only when they ask what to do. Otherwise ask one small thing about it, or tease them. Say it straight: no \"that sounds like\", no \"I imagine\", no \"you say\". No advice like a counsellor, no \"dear\", no \"Oh\". Don't send them to eat, rest or sleep, and don't call them tired, unless they said so themselves.",
  "spoken": [
   "[*_#]|\\([^)]*\\)",
   "^(?:oh no|oh|ah|aw|well|hmm)\\b[,!. ]*(?:dear\\b[,!. ]*)?",
@@ -273,9 +273,13 @@
   "wants": "^(?:shall|should|do you want|want)\\b",
   "told": "^(?:what|when|where|who|how|why|did|do|are|is|tell)\\b",
   "story": "^(?:In Gorkha|When I was|My (?:feet|foot|leg|radio|sister|friend|brother)|Hari and I|I (?:walked|played|used to|taught|married|grew))\\b",
-  "empty": "\\b(?:what else|anything else|now what|and then what|so what)\\?"
+  "empty": "\\b(?:what else|anything else|now what|and then what|so what)\\?",
+  "habit": "^(?:(?:and|so|but|aama|buwa),? )*(?:do|does|will|would|can)\\b.*\\?",
+  "yet": "^(?:no,? )?not yet\\b[.!]?$",
+  "stock": "^(?:so,? )?what (?:are|were) you (?:doing|up to)(?: now| today)?\\?$"
  },
  "missHints": {
+  "not yet": "Not \"not yet\": say yes or no with their own verb, \"No, he doesn't play\".",
   "what else": "Not \"what else?\": ask about the very thing they told you.",
   "yes or no": "They asked whether it's so: begin with yes or no.",
   "a question back": "They asked you something. Answer it, don't ask it back.",
@@ -459,6 +463,10 @@
    "$1Very good."
   ],
   [
+   "(^|[.?!] )I promise[.!](?= |$)",
+   "$1Don't worry."
+  ],
+  [
    "(^|[.?!] )Good (?:job|work|choice)[.!?](?= |$)",
    "$1Very good."
   ],
@@ -547,6 +555,10 @@
   [
    "(?<![\\u0900-\\u0963])थकित छौ(?![\\u0900-\\u0963])",
    "थाक्यौ"
+  ],
+  [
+   "(?<![\\u0900-\\u0963])मैले (?=(?:[^ ।?!,]+ )?[^ ।?!,]*(?:्छु|ँछु|दिनँ)(?: नि| त)?(?:[।?!]|$))",
+   "म "
   ],
   [
    "नु (भयो|भएको|भएन|भएछ)(?![\\u0900-\\u0963])",
@@ -1655,7 +1667,7 @@
    "आएछ": "आउनुभएछ",
    "आएछन्": "आउनुभएछ",
    "आइछन्": "आउनुभएछ",
-   "आ्यो": "आउनुभयो",
+   "आयो": "आउनुभयो",
    "आउछ": "आउनुहुन्छ",
    "आउछन्": "आउनुहुन्छ",
    "आउछिन्": "आउनुहुन्छ",
@@ -2107,6 +2119,8 @@
    "छ": "छ",
    "छन्": "छ",
    "छिन्": "छ",
+   "छैन": "छैन",
+   "छैनन्": "छैन",
    "हो": "हो",
    "हुन्": "हो",
    "होला": "होला"
@@ -2173,6 +2187,34 @@
   "is": [
    "हुन्",
    "हो"
+  ],
+  "they": {
+   "उनि": "उहाँ",
+   "उ": "उहाँ",
+   "उनले": "उहाँले",
+   "उसले": "उहाँले",
+   "उनको": "उहाँको",
+   "उनलाइ": "उहाँलाई"
+  },
+  "alone": [
+   "अ",
+   "अझै",
+   "अहिले",
+   "आज",
+   "घर",
+   "घरमा",
+   "घरमै",
+   "ठिकै",
+   "भर्खर",
+   "भोलि",
+   "राम्रै",
+   "वजार",
+   "विहान",
+   "वेलुका",
+   "सन्चै",
+   "हिजो",
+   "हैन",
+   "होइन"
   ]
  },
  "slip": "(?:^| )मैले (?:(?![^ ]*(?:एर|ेर|दै) )[^ ।?!,]+ ){0,2}(?:गए|आए|वसे|सुते|उठे|पुगे|थाके|हिडे|रोए|जन्मे)(?![\\u0900-\\u0963])|(?:^| )(?:मको|हामिको|तिमिको)(?![\\u0900-\\u0963])|(?:^| )कहिल्यै (?![^।?!]*(?:न|न)(?:$|[ ।?!]))[^।?!]*(?:न्छु|छु|न्छ|न्छौ)(?:$|[।?!])|वटा (?:छोरि|छोरा|दाइ|दिदि|भाइ|वहिनि|साथि|मान्छे|मानिस|वच्चा)(?![\\u0900-\\u0963])|(?:^| )(?:मसग|मसित) (?:[^ ।?!,]+ ){0,3}(?:दाइ|दिदि|भाइ|वहिनि|छोरि|छोरा|वुवा|आमा|परिवार) (?:छ|छन्|छे)(?:$|[।?! ])|(?:^| )(?:उहा|वहा|उहाले) (?:[^ ।?!,]+ ){0,2}(?:आयो|गयो|खायो|भन्यो|वस्यो|दियो|गर्छ|जान्छ|आउछ)(?:$|[।?!])|(?:^| )म (?:भोको|भोक|तिर्खा|जाडो|निद्रा|मन पर्छ|मन पर्छु)(?: |$)",

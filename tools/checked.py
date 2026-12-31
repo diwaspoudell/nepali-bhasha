@@ -14,7 +14,7 @@ NOTES = {"okay", "with respect", "politely", "on the phone", "where you are", "w
 AFTER = {"पिरो छ", "यहीँ हुनुहुन्छ", "छिट्टै आउँछु", "फोन राखेँ है", "खाना हो", "मैले पनि खाएँ"}
 # Right, and still nobody says it: gone through line by line on 31 December, after the owner asked whether anybody would say this, to this person, now.
 # नमस्ते with तिमी, "I'm well, bye", hello and at once what's your name, or when are you coming.
-POINTLESS = {"सन्चै छु ल फोन राखेँ है", "हेलो कहिले आउँछौ", "खाएँ बाइ", "ए राम्रो खाना खाँदै हुनुहुन्छ", "नमस्ते सन्चै छु तिमी नि", "हेलो तिम्रो नाम के हो", "खाएँ ल फोन गर है"}
+POINTLESS = {"गर्दै छौ", "छौँ", "खाना हो दाल भात", "ए हो ल काम गर्नुस्", "पकाउँदै", "गर्‍यौ", "छैन", "खेल्दै", "त", "रे", "सन्चै छु ल फोन राखेँ है", "हेलो कहिले आउँछौ", "खाएँ बाइ", "ए राम्रो खाना खाँदै हुनुहुन्छ", "नमस्ते सन्चै छु तिमी नि", "हेलो तिम्रो नाम के हो", "खाएँ ल फोन गर है"}
 key = lambda s: " ".join(re.findall(r"[\u0900-\u0963\u200d]+", s))
 
 

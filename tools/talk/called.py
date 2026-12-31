@@ -36,7 +36,7 @@ def respect():
     o = {}
     def put(inf, past, now, dai, sh):
         for a, b in (("एको", "भएको"), ("एकी", "भएको"), ("एका", "भएको"), ("ए", "भयो"), ("इन्", "भयो"), ("एन", "भएन"), ("एनन्", "भएन"), ("इनन्", "भएन"), ("एछ", "भएछ"), ("एछन्", "भएछ"), ("इछन्", "भएछ")): o[plain(join(past, a))] = inf + b
-        for y in ("्यो", "्‍यो") if past == sh and not past[-1] in "ाि" else ("यो",): o[plain(past + y)] = inf + "भयो"
+        for y in ("्यो", "्‍यो") if past == sh and not past[-1] in "ािआ" else ("यो",): o[plain(past + y)] = inf + "भयो"
         for a, b in (("छ", "हुन्छ"), ("छन्", "हुन्छ"), ("छिन्", "हुन्छ"), ("थ्यो", "हुन्थ्यो"), ("थे", "हुन्थ्यो"), ("थिन्", "हुन्थ्यो")): o[plain(now + a)] = inf + b
         for a, b in (("दैन", "हुन्न"), ("दैनन्", "हुन्न"), ("दिनन्", "हुन्न")): o[plain(dai + a)] = inf + b
         for a in ("दैछ", "दैछन्", "दैछिन्"): o[plain(dai + a)] = plain(dai + "दै") and dai + "दै हुनुहुन्छ"
@@ -52,7 +52,7 @@ def respect():
     return o
 
 
-RESPECT = respect(); AFTER = {**dict.fromkeys(map(plain, ("थियो", "थिए", "थिइन्")), "थियो"), **dict.fromkeys(map(plain, ("छ", "छन्", "छिन्")), "छ"), **dict.fromkeys(map(plain, ("हो", "हुन्")), "हो"), **dict.fromkeys(map(plain, ("होला",)), "होला")}
+RESPECT = respect(); AFTER = {**dict.fromkeys(map(plain, ("थियो", "थिए", "थिइन्")), "थियो"), **dict.fromkeys(map(plain, ("छ", "छन्", "छिन्")), "छ"), **dict.fromkeys(map(plain, ("छैन", "छैनन्")), "छैन"), **dict.fromkeys(map(plain, ("हो", "हुन्")), "हो"), **dict.fromkeys(map(plain, ("होला",)), "होला")}
 WHO = {plain(x) for x in ("आन्टी", "आन्टीले", "आन्टि", "अंकल", "अङ्कल", "अंकलले", "अङ्कलले", "काका", "काकाले", "आमा", "आमाले", "बुवा", "बुवाले", "बुबा", "बुबाले", *(x + y for x in ("मामु", "ममी", "मम्मी", "ड्याडी", "बाबा", "सासू", "ससुरा", "हजुरआमा", "हजुरबुवा", "हजुरबा") for y in ("", "ले")))}
 IS = {plain("हो"), plain("हुन्")}
 SMALL = {plain(x) for x in ("न", "नि", "त", "है", "क्या", "रे", "अरे", "होला")}
@@ -62,37 +62,46 @@ OTHER = tuple(plain(x) for x in ("दा", "पछि", "भने", "मन", "
 HAS = re.compile("%s|%s" % (plain("नुभ"), plain("नुह")))    # it's there already: जानुभएको छ
 
 
-def with_respect(sentence):
-    """One sentence, without what ends it."""
-    w = sentence.split(" "); p = [plain(re.sub(r"[।?!,]", "", x)) for x in w]
-    who = [i for i, x in enumerate(p) if x in WHO]
+THEY = {plain(a): b for a, b in (("उनी", "उहाँ"), ("ऊ", "उहाँ"), ("उनले", "उहाँले"), ("उसले", "उहाँले"), ("उनको", "उहाँको"), ("उनलाई", "उहाँलाई"))}
+ALONE = {plain(x) for x in "आज हिजो भोलि अझै अहिले भर्खर बिहान बेलुका ठिकै ठीकै सन्चै राम्रै घर घरमा घरमै बजार होइन हैन अँ".split()}    # with only these beside it the verb is still about whom they asked for
+
+
+def with_respect(sentence, asked=False):
+    """One sentence, without what ends it. asked: the learner's line was about an elder."""
+    w = sentence.split(" ")
+    if asked: w = [THEY.get(plain(x), x) for x in w]; sentence = " ".join(w)
+    p = [plain(re.sub(r"[।?!,]", "", x)) for x in w]
+    who = [i for i, x in enumerate(p) if x in WHO or asked and x in (plain("उहाँ"), plain("उहाँले"))]
+    if asked and not who and all(x in ALONE | SMALL or x in RESPECT or x in AFTER for x in p): who = [-1]
     if len(who) != 1 or "," in sentence or HAS.search(" ".join(p)) or any(x in OTHER or len(x) > 3 and x.endswith(OTHER[:2]) for x in p): return sentence
     i = len(p) - 1
     while i > who[0] and p[i] in SMALL and not (p[i] == plain("होला") and RESPECT.get(p[i - 1], "").endswith("भएको")): i -= 1
     if i <= who[0] or p[i] in IS and i == who[0] + 1 or p[i] == plain("भयो") and plain("के") in p: return sentence    # त्यो हरि अंकल हो
-    if RESPECT.get(p[i - 1], "").endswith("भएको") and p[i] in AFTER and i - 1 > who[0]: w[i - 1] = RESPECT[p[i - 1]]; w[i] = AFTER[p[i]]
-    elif p[i] in RESPECT and not (p[i - 1].endswith((plain("रहेको"), plain("रहेका"), plain("रहेकी")))): w[i] = RESPECT[p[i]]
+    if i > 0 and RESPECT.get(p[i - 1], "").endswith("भएको") and p[i] in AFTER and i - 1 > who[0] and i > 0: w[i - 1] = RESPECT[p[i - 1]]; w[i] = AFTER[p[i]]
+    elif p[i] in RESPECT and not (i > 0 and p[i - 1].endswith((plain("रहेको"), plain("रहेका"), plain("रहेकी")))): w[i] = RESPECT[p[i]]
     return " ".join(w)
 
 
 UNCLE = re.compile(r"(?<= )काका(?=ले|को|लाई|सँग| |$|[।?!])")
 
 
-def said(text, line=""):
+def said(text, line="", asked=False):
     """मिना आन्टी, हरि अंकल: a neighbour is अंकल, काका is the father's brother. The learner's own काका stays."""
     if "काका" not in line: text = UNCLE.sub("अंकल", text)
-    return re.sub(r"[^।?!]+", lambda m: (lambda s: m[0][:len(m[0]) - len(m[0].lstrip())] + with_respect(s) + m[0][len(m[0].rstrip()):])(m[0].strip()), text)
+    return re.sub(r"[^।?!]+", lambda m: (lambda s: m[0][:len(m[0]) - len(m[0].lstrip())] + with_respect(s, asked) + m[0][len(m[0].rstrip()):])(m[0].strip()), text)
 
 
 # What the owner heard in build 27, and what comes near it. The app's own tests have the same.
 SPOKEN = ("I saw Mrs. Sharma's red kite.", "Mr. Gurung fixed the gate. Aunt Mina came.", "My nephew Rohan ate the sweets.", "Is your nephew coming?", "Tell your niece that. Your nephew's bike is new.", "Uncle Hari won again.", "Miss Rai called Aunty Kamala.")
 FAULTS = (("श्रीमती शर्माको रातो चङ्गा देखेँ।", "I saw Mrs. Sharma's red kite."), ("आज भतिजालाई मिठाई खाएको देखेँ।", "I saw my nephew eat sweets today."), ("भतिजी कस्ती छे?", "How is she?"), ("मेरो श्रीमानको चस्मा हरायो।", "My husband lost his glasses."), ("तिम्री श्रीमती कहिले आउँछिन्?", "When is your wife coming?"), ("शर्मा आन्टीको चाबी हरायो।", "Sharma aunty lost her key."), ("रोहनले सबै मिठाई खायो।", "Rohan ate all the sweets."))
-TRIED = ("मिना आन्टी चिया खान आएकी थिइन्।", "शर्मा आन्टीको चाबी हरायो।", "हरि काका फेरि चेसमा जिते।", "कमला सानिमाले आज बिहान फोन गरिन्।", "मिना आन्टी आज आइनन् नि।", "हरि अंकलले भर्‍याङ लगे।", "मिना आन्टी घरमा छैनन्।", "म आन्टीकहाँ गएँ।", "बुवा क्रिकेट हेर्दैछन्।", "मिना आन्टीले अचार ल्याइन्। मैले खाएँ।", "मिना आन्टी आउँदा पानी पर्यो।", "हरि अंकल कहाँ गए?", "शर्मा आन्टी चिया पिउँदै छिन्।", "हरि अंकल आए होला।", "त्यो हरि अंकल हो।", "आमा के भयो?", "रोहनले सबै मिठाई खायो।", "आमा भान्सामा छिन्।", "मिना आन्टी आएको छ?", "हरि अंकल बिरामी भयो।", "बुवा छिमेकीकहाँ जानुभएको छ।", "आमाले मान्दिनन्।")
+ASKED = (("मिना आन्टी कस्तो हुनुहुन्छ?", "उनी ठिकै छिन्।"), ("हरि अंकल आउनुभयो?", "आएको छैन।"), ("हरि अंकल आउनुभयो?", "अझै आएनन्।"), ("बुवा कहाँ हुनुहुन्छ?", "घरमै छन्।"), ("आमा के गर्दै हुनुहुन्छ?", "बत्ती गयो।"), ("आमा, आज के गर्नुभयो?", "म घरमै बसेँ।"), ("तिम्रो घर कस्तो छ?", "ठिकै छ।"), ("हरि अंकल आउनुभयो?", "होइन, आएको छैन।"), ("तिमी को हौ?", "मैले चिन्दिनँ।"), ("आज के गर्यौ?", "मैले काम गरेको छु।"), ("x", "मैले भात खान्छु।"))
+TRIED = ("मिना आन्टी आयो।", "मिना आन्टी चिया खान आएकी थिइन्।", "शर्मा आन्टीको चाबी हरायो।", "हरि काका फेरि चेसमा जिते।", "कमला सानिमाले आज बिहान फोन गरिन्।", "मिना आन्टी आज आइनन् नि।", "हरि अंकलले भर्‍याङ लगे।", "मिना आन्टी घरमा छैनन्।", "म आन्टीकहाँ गएँ।", "बुवा क्रिकेट हेर्दैछन्।", "मिना आन्टीले अचार ल्याइन्। मैले खाएँ।", "मिना आन्टी आउँदा पानी पर्यो।", "हरि अंकल कहाँ गए?", "शर्मा आन्टी चिया पिउँदै छिन्।", "हरि अंकल आए होला।", "त्यो हरि अंकल हो।", "आमा के भयो?", "रोहनले सबै मिठाई खायो।", "आमा भान्सामा छिन्।", "मिना आन्टी आएको छ?", "हरि अंकल बिरामी भयो।", "बुवा छिमेकीकहाँ जानुभएको छ।", "आमाले मान्दिनन्।")
 DAYS = ("Here is what I'd tell:\nI saw Mrs. Sharma's red kite at the market.\nThe gas ran low, so I called the delivery boy.\nMy nephew ate all the sweets this afternoon.\nRohan spilled his juice all over the floor.", "Well, it was a quiet Sunday, you know.\nA few small things happened around here.\nSita lost her key at the shop again.\nHari uncle won at chess three times.", "Didi, today was quite the day.\nHari uncle, let me tell you about my day.\nToday, the *sel roti* batter got too runny.\nHari uncle dug up his own garden path.", "Puja preparations started for Tihar today.\nSuresh spilled water on the roof.\nKamala called about the festival.\nI burned the rice again.", "I saw a dog near the gate today.\nI heard the bells ring very loud.", "1. My nephew Rohan locked himself out again.\n2. Mr. Gurung took my umbrella by mistake.\n3. I paid for four onions and got three.\n4. I noticed the plants look dry now.")
 
 
 if __name__ == "__main__":
     for t in TRIED: print(t, "→", said(t))
+    for a, b in ASKED: print(a, b, "→", __import__("one").straight(b, a))
     for a, b in FAULTS: print(a, "|", fault(a, b))
     for t in SPOKEN: print(t, "→", __import__("one").spoken(t))
     for t in DAYS: print(__import__("agent").day_lines(t))
