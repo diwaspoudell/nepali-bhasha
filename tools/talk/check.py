@@ -98,6 +98,25 @@ YES_NE = {plain(x) for x in ("तीन", "किन", "दिन", "एकछ�
 OWNER = re.compile(r"\b(?!(?:[Ii]t|[Tt]hat|[Tt]his|[Ww]hat|[Ww]ho|[Ll]et|[Tt]here|[Hh]ere|[Ww]here|[Hh]ow|[Hh]e|[Ss]he|[Ee]verything|[Nn]obody|[Ee]verybody)')[A-Za-z]+'s (?!(?:not|a|an|the|been|very|so|too|just|still|already|here|there|out|in|on|at|gone|good|fine|okay|coming|[a-z]+ing)\b)[a-z]")
 WHOSE, OURS = tuple(plain(x) for x in ("को", "का", "की", "कै", "कोमा")), tuple(plain(x) for x in ("मेर", "हाम्र", "तिम्र", "आफ्न"))
 def lost_owner(a, b): return bool(OWNER.search(a)) and not any(p.endswith(WHOSE) or p.startswith(OURS) for p in (plain(w) for w in WORD.findall(b)))
+# A name is said the way the learner said it: their dog टाइगर became बाघ, a tiger. A name is what stands with a capital inside the English of their line; which of their words it was, its consonants tell.
+NE_SOUND = {**dict.fromkeys("कखक़", "k"), **dict.fromkeys("गघ", "g"), **dict.fromkeys("चछ", "c"), **dict.fromkeys("जझ", "j"), **dict.fromkeys("टठतथ", "t"), **dict.fromkeys("डढदध", "d"), **dict.fromkeys("णनञङं", "n"), **dict.fromkeys("पफ", "p"), **dict.fromkeys("बभव", "b"), "म": "m", "र": "r", "ल": "l", **dict.fromkeys("शषस", "s")}
+EN_SOUND = {**dict.fromkeys("kq", "k"), "g": "g", **dict.fromkeys("jz", "j"), "t": "t", "d": "d", "n": "n", **dict.fromkeys("pf", "p"), **dict.fromkeys("bvw", "b"), "m": "m", "r": "r", "l": "l", "s": "s"}
+def bones(w):
+    out = ""; w = w.lower().replace("ph", "f").replace("ch", "1").replace("c", "k").replace("1", "c")
+    for c in w:
+        x = "c" if c == "c" else EN_SOUND.get(c) or NE_SOUND.get(c)
+        if x and out[-1:] != x: out += x
+    return out
+CAPITAL = re.compile(r"(?<=[a-z,] )(?:[A-Z][a-z]{3,})\b"); NO_NAME = {"Nepal", "Nepali", "Aama", "Buwa", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday", "English", "Dashain", "Tihar"}
+def names(talk):
+    """The names in the learner's lines, as the English has them and as they said them."""
+    out = {}
+    for a, b in zip(talk, talk[1:]):
+        if a["role"] == "user" and b["role"] == "assistant":
+            for n in CAPITAL.findall(b.get("means") or ""):
+                w = [x for x in WORD.findall(a["content"]) if len(bones(n)) > 1 and bones(x) == bones(n)]
+                if n not in NO_NAME and w: out[n] = w[0]
+    return out
 def opposite(a, b):
     """Whether one of the two sentences says no and the other doesn't. With कि it's both at once: छ कि छैन."""
     ps = [plain(w) for w in WORD.findall(b)]
@@ -149,6 +168,9 @@ def check(reply, talk, says, lex, en=""):
         if len(q) > 1 and q[0] in (plain("तिमी"), plain("तिमीले")) and "," not in s:
             v = next((x for x in reversed(q) if tags(x) and x not in ("न", "नि", "त")), None); t = tags(v) if v else set()
             if t and not t & {"2m", "x", "imp"} and v != plain("होला"): out.append((3, "तिमी with " + v))
+    if en and talk:
+        for n, w in names(talk).items():
+            if re.search(r"\b" + n + r"\b", en) and not any(x.startswith(w) for x in WORD.findall(reply)): out.append((3, "another name: " + w))
     for a, b in zip(re.split(r"(?<=[.?!])\s+", en), [x for x in re.split(r"[।?!]", reply) if x.strip()]):
         if lost_owner(a, b): out.append((3, "whose is it?"))
         if opposite(a, b): out.append((3, "says the opposite"))

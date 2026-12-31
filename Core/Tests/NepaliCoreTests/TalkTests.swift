@@ -143,6 +143,10 @@ struct TalkTests {
     /// Asked to close the window, they don't tell the learner to close it.
     @Test func whatALineAsksOfThem() {
         #expect(["झ्याल बन्द गरिदिनुस् न।", "ढोका लगाउनुहोस्", "चिया बनाइदिऊँ?", "पानी खानुहुन्छ?", "के गरूँ?", "के खानुहुन्छ?", "अलि बिस्तारै भन्नुस् न", "म आउँछु।", "ल, अब जानुपर्छ।", "पछि भेटौँला", "भोलि डाक्टरकहाँ जानुपर्छ", "म बजार जान्छु", "खाना पाक्यो?"].map { l in rules.file.acts.firstIndex { $0[1] == rules.act(l) } } == [0, 0, 1, 2, nil, nil, nil, nil, 3, 3, nil, nil, 4])
+        // Their dog's name stays a name.
+        let dog = [TalkTurn(learner: "हाम्रो घरमा कुकुर छ, नाम टाइगर"), TalkTurn(reply: "ठुलो छ?", means: "Your house has a dog, named Tiger.", english: "Is it big?")]
+        #expect(TalkRules.names(dog) == ["Tiger": "टाइगर"]); #expect(["बाघ ठुलो छ?", "टाइगर ठुलो छ?", "टाइगरलाई के मन पर्छ?"].map { n in rules.faults(n, after: dog, english: "Tiger is big?").contains { $0.what.hasPrefix("another name") } } == [true, false, false])
+        #expect(TalkRules.names([TalkTurn(learner: "काठमाडौँ गएँ"), TalkTurn(reply: "", means: "I went to Nepal.", english: "")]).isEmpty)
         // Hari isn't a cat, but "it's good" and "Tiger's sleeping" belong to nobody.
         let whose = { [rules] (n: String, e: String) in rules.faults(n, after: [], english: e).contains { $0.what == "whose is it?" } }
         #expect(whose("हरि बिरालो हो।", "It's Hari's cat.") && !whose("हरिको बिरालो हो।", "It's Hari's cat.") && !whose("राम्रो छ।", "It's good.") && !whose("टाइगर सुतिरहेको छ।", "Tiger's sleeping.") && !whose("मेरो घर।", "Your son's house."))

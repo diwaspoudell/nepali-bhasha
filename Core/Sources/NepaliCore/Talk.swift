@@ -277,6 +277,23 @@ public final class TalkRules: @unchecked Sendable { // nothing here changes once
     private static func isYou(_ word: String, _ p: String) -> Bool { word.hasPrefix(scalars: "तँ") || you.contains { p.hasPrefix(scalars: $0) } }
     /// Said to an elder it would be too familiar: तिमी, or a verb that goes with it.
     func isTooFamiliar(_ s: String) -> Bool { Self.nepali(s).contains { w in let p = Self.plain(w), t = tags(p); return Self.isYou(w, p) || w.unicodeScalars.count > 1 && ["यौ", "छौ", "ऊ"].contains { w.hasSuffix(scalars: $0) } || !t.isEmpty && t.isSubset(of: [.timi, .order]) } }
+    private static let sound: [UnicodeScalar: Character] = {
+        var m: [UnicodeScalar: Character] = [:]
+        for (s, c) in [("कखkq", "k"), ("गघg", "g"), ("चछ", "c"), ("जझjz", "j"), ("टठतथt", "t"), ("डढदधd", "d"), ("णनञङ\u{902}n", "n"), ("पफpf", "p"), ("बभवbvw", "b"), ("मm", "m"), ("रr", "r"), ("लl", "l"), ("शषसs", "s")] as [(String, Character)] { for u in s.unicodeScalars { m[u] = c } }; return m
+    }()
+    /// The consonants of a word, the same for टाइगर and Tiger.
+    static func bones(_ w: String) -> String {
+        var out = ""; for u in w.lowercased().replacing("ph", with: "f").replacing("ch", with: "\u{1}").replacing("c", with: "k").unicodeScalars { if let c = u.value == 1 ? "c" : sound[u], out.last != c { out.append(c) } }; return out
+    }
+    private static let noName: Set<String> = ["Nepal", "Nepali", "Aama", "Buwa", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday", "English", "Dashain", "Tihar"], capital = try! NSRegularExpression(pattern: "(?<=[a-z,] )[A-Z][a-z]{3,}\\b")
+    /// The names in the learner's lines, as the English has them and as they said them. A name is said the way they said it: their dog टाइगर became बाघ, a tiger.
+    static func names(_ talk: [TalkTurn]) -> [String: String] {
+        var out: [String: String] = [:]
+        for (a, b) in zip(talk, talk.dropFirst()) where a.isLearner && !b.isLearner {
+            let m = b.means ?? ""; for r in capital.matches(in: m, range: NSRange(m.startIndex..., in: m)) { let n = String(m[Range(r.range, in: m)!]), k = bones(n); if !noName.contains(n), k.count > 1, let w = nepali(a.text).first(where: { bones($0) == k }) { out[n] = w } }
+        }
+        return out
+    }
     /// Somebody's something, and not "it's" or "Tiger's sleeping".
     private static let owner = "\\b(?!(?:[Ii]t|[Tt]hat|[Tt]his|[Ww]hat|[Ww]ho|[Ll]et|[Tt]here|[Hh]ere|[Ww]here|[Hh]ow|[Hh]e|[Ss]he|[Ee]verything|[Nn]obody|[Ee]verybody)')[A-Za-z]+'s (?!(?:not|a|an|the|been|very|so|too|just|still|already|here|there|out|in|on|at|gone|good|fine|okay|coming|[a-z]+ing)\\b)[a-z]", whose = ["को", "का", "की", "कै", "कोमा"].map(plain), ours = ["मेर", "हाम्र", "तिम्र", "आफ्न"].map(plain)
     /// Nothing found isn't the same as good Nepali.
@@ -330,6 +347,7 @@ public final class TalkRules: @unchecked Sendable { // nothing here changes once
             guard let v = Self.nepali(String(b)).reversed().first(where: { let p = Self.plain($0); return !["न", "नि", "त"].contains(p) && !self.tags(p).isEmpty }) else { continue }
             let t = tags(Self.plain(v)), l = Self.plain(String(b)); if t.isDisjoint(with: [.i, .we, .order, .nobody]), !happens.contains(Self.plain(v)), !["मलाई", "मेर", "हाम"].contains(where: { l.contains(Self.plain($0)) }) { add(3, "not about me: " + v) }
         }
+        if !english.isEmpty { for (n, w) in Self.names(talk) where english.range(of: "\\b\(n)\\b", options: .regularExpression) != nil && !Self.nepali(reply).contains(where: { $0.unicodeScalars.starts(with: w.unicodeScalars) }) { add(3, "another name: " + w) } }
         // "It's Hari's cat" came out as हरि बिरालो हो।: Hari is a cat.
         for (a, b) in zip(Self.sentences(english), reply.split(whereSeparator: { "।?!".contains($0) }).filter({ !$0.allSatisfy(\.isWhitespace) })) where a.range(of: Self.owner, options: .regularExpression) != nil && !Self.nepali(String(b)).map(Self.plain).contains(where: { p in Self.whose.contains { p.hasSuffix(scalars: $0) } || Self.ours.contains { p.hasPrefix(scalars: $0) } }) { add(3, "whose is it?") }
         // "Make sure you take medicine" came out as औषधि खानु हुँदैन, which forbids it.
