@@ -6,6 +6,8 @@ Last updated: 30 December 2026. Rules and plan: `AGENTS.md`.
 
 **People are named the way a family does it (31 December 2026).** Nobody is "Mrs. Sharma" or "my nephew": she's शर्मा आन्टी, he's Rohan. Both came from the model, in the small news it makes up for each day and in answers. `tools/talk/called.py` holds the whole rule: what the model is told, what's changed in its English, what's a fault in the Nepali, and respect for an uncle or aunty. A day's news has to have a point (`agent.FLAT` throws out "I saw ..."). `design/talk/life.txt` is now written by hand. Mirrored in `Talk.swift`; the examples are tests on both sides.
 
+**What was behind the misses.** Somebody else read our played talks: 16 of 42 answers, then 11 of 24, didn't answer what was just said. A good part of it was read wrong before it was answered. So the note beside a line now tells the model what the Nepali verb says and English doesn't show: the past said of oneself (`one.PAST`: खाएँ is "I ate", never "I will eat"), and a question about somebody else (`one.about`: लगाउँछ? is he). A question put into English without a question mark is thought up again. `one.FIX` holds what the small model writes and nobody says (हेरचाह गर, व्यस्त, a hanging कि). In a Swift template never write `$1` right before a vowel sign: it takes both for one letter.
+
 Keep this true at every push. Who, what, which branch, the very next step.
 
 | Who | What | Branch | Next step |
