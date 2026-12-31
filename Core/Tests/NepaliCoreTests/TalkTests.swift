@@ -35,7 +35,7 @@ struct TalkTests {
     /// The owner heard "मैले देखेँ श्रीमती शर्माको रातो चङ्गा" and "भतिजालाई आज मिठाई खाएको देखेँ" in build 27: nobody is called that at home, and nobody tells it.
     @Test func peopleAreCalledAsAtHome() {
         for x in f.said { #expect(rules.called(x[0], after: "") == x[1], "\(x[0])") }
-        for x in f.asked { #expect(rules.straight(x[1], after: x[0]) == x[2], "\(x[1])") }
+        for x in f.asked { #expect(rules.straight(x[1], after: x[0], english: x[2]) == x[3], "\(x[1])") }
         for x in f.fault { #expect(rules.calledWrong(x[0], x[1]).map { "not by name: " + $0 } ?? "" == x[2], "\(x[0])") }
         for x in f.days { #expect(rules.dayLines(x.text) == x.kept, "\(x.text)") }
         #expect(rules.faults("श्रीमती शर्माको रातो चङ्गा देखेँ।", after: [], english: "I saw Mrs. Sharma's red kite.").contains { $0.weight == 3 && $0.what.hasPrefix("not by name") })

@@ -63,7 +63,9 @@ HAS = re.compile("%s|%s" % (plain("नुभ"), plain("नुह")))    # it's t
 
 
 THEY = {plain(a): b for a, b in (("उनी", "उहाँ"), ("ऊ", "उहाँ"), ("उनले", "उहाँले"), ("उसले", "उहाँले"), ("उनको", "उहाँको"), ("उनलाई", "उहाँलाई"))}
-ALONE = {plain(x) for x in "आज हिजो भोलि अझै अहिले भर्खर बिहान बेलुका ठिकै ठीकै सन्चै राम्रै घर घरमा घरमै बजार होइन हैन अँ".split()}    # with only these beside it the verb is still about whom they asked for
+# शर्मा आन्टी भेटेँ, and "How was she?" is about her: कस्तो हुनुहुन्थ्यो?
+ELDER_NAMED = re.compile(r"(?<![\u0900-\u0963])(?:आन्टी|अंकल|अङ्कल|दाइ|दिदी|आमा|बुवा|हाकिम|सर|म्याम)(?:ले|लाई|को|सँग)?(?![\u0900-\u0963])"); HE = re.compile(r"\b(?:he|she)\b", re.I)
+ALONE = {plain(x) for x in "कस्तो कहाँ कहिले कसरी के किन आज हिजो भोलि अझै अहिले भर्खर बिहान बेलुका ठिकै ठीकै सन्चै राम्रै घर घरमा घरमै बजार होइन हैन अँ".split()}    # with only these beside it the verb is still about whom they asked for
 
 
 def with_respect(sentence, asked=False):
@@ -94,6 +96,7 @@ def said(text, line="", asked=False):
 # What the owner heard in build 27, and what comes near it. The app's own tests have the same.
 SPOKEN = ("I saw Mrs. Sharma's red kite.", "Mr. Gurung fixed the gate. Aunt Mina came.", "My nephew Rohan ate the sweets.", "Is your nephew coming?", "Tell your niece that. Your nephew's bike is new.", "Uncle Hari won again.", "Miss Rai called Aunty Kamala.")
 FAULTS = (("श्रीमती शर्माको रातो चङ्गा देखेँ।", "I saw Mrs. Sharma's red kite."), ("आज भतिजालाई मिठाई खाएको देखेँ।", "I saw my nephew eat sweets today."), ("भतिजी कस्ती छे?", "How is she?"), ("मेरो श्रीमानको चस्मा हरायो।", "My husband lost his glasses."), ("तिम्री श्रीमती कहिले आउँछिन्?", "When is your wife coming?"), ("शर्मा आन्टीको चाबी हरायो।", "Sharma aunty lost her key."), ("रोहनले सबै मिठाई खायो।", "Rohan ate all the sweets."))
+ASKED_EN = (("हिजो शर्मा आन्टी भेटेँ", "कस्तो थियो?", "How was she?"), ("हिजो शर्मा आन्टी भेटेँ", "कस्तो थियो?", "How was it?"), ("सुरेश दाइ पनि खेल्छ", "कहाँ छ?", "Where is he?"), ("रोहन आयो", "कहाँ छ?", "Where is he?"), ("आमासँग गएँ", "के भयो?", "What did she say?"))
 ASKED = (("मिना आन्टी कस्तो हुनुहुन्छ?", "उनी ठिकै छिन्।"), ("हरि अंकल आउनुभयो?", "आएको छैन।"), ("हरि अंकल आउनुभयो?", "अझै आएनन्।"), ("बुवा कहाँ हुनुहुन्छ?", "घरमै छन्।"), ("आमा के गर्दै हुनुहुन्छ?", "बत्ती गयो।"), ("आमा, आज के गर्नुभयो?", "म घरमै बसेँ।"), ("तिम्रो घर कस्तो छ?", "ठिकै छ।"), ("हरि अंकल आउनुभयो?", "होइन, आएको छैन।"), ("तिमी को हौ?", "मैले चिन्दिनँ।"), ("आज के गर्यौ?", "मैले काम गरेको छु।"), ("x", "मैले भात खान्छु।"))
 TRIED = ("मिना आन्टी आयो।", "मिना आन्टी चिया खान आएकी थिइन्।", "शर्मा आन्टीको चाबी हरायो।", "हरि काका फेरि चेसमा जिते।", "कमला सानिमाले आज बिहान फोन गरिन्।", "मिना आन्टी आज आइनन् नि।", "हरि अंकलले भर्‍याङ लगे।", "मिना आन्टी घरमा छैनन्।", "म आन्टीकहाँ गएँ।", "बुवा क्रिकेट हेर्दैछन्।", "मिना आन्टीले अचार ल्याइन्। मैले खाएँ।", "मिना आन्टी आउँदा पानी पर्यो।", "हरि अंकल कहाँ गए?", "शर्मा आन्टी चिया पिउँदै छिन्।", "हरि अंकल आए होला।", "त्यो हरि अंकल हो।", "आमा के भयो?", "रोहनले सबै मिठाई खायो।", "आमा भान्सामा छिन्।", "मिना आन्टी आएको छ?", "हरि अंकल बिरामी भयो।", "बुवा छिमेकीकहाँ जानुभएको छ।", "आमाले मान्दिनन्।")
 DAYS = ("Here is what I'd tell:\nI saw Mrs. Sharma's red kite at the market.\nThe gas ran low, so I called the delivery boy.\nMy nephew ate all the sweets this afternoon.\nRohan spilled his juice all over the floor.", "Well, it was a quiet Sunday, you know.\nA few small things happened around here.\nSita lost her key at the shop again.\nHari uncle won at chess three times.", "Didi, today was quite the day.\nHari uncle, let me tell you about my day.\nToday, the *sel roti* batter got too runny.\nHari uncle dug up his own garden path.", "Puja preparations started for Tihar today.\nSuresh spilled water on the roof.\nKamala called about the festival.\nI burned the rice again.", "I saw a dog near the gate today.\nI heard the bells ring very loud.", "1. My nephew Rohan locked himself out again.\n2. Mr. Gurung took my umbrella by mistake.\n3. I paid for four onions and got three.\n4. I noticed the plants look dry now.")
@@ -102,6 +105,7 @@ DAYS = ("Here is what I'd tell:\nI saw Mrs. Sharma's red kite at the market.\nTh
 if __name__ == "__main__":
     for t in TRIED: print(t, "→", said(t))
     for a, b in ASKED: print(a, b, "→", __import__("one").straight(b, a))
+    for a, b, e in ASKED_EN: print(a, b, e, "→", __import__("one").straight(b, a, e))
     for a, b in FAULTS: print(a, "|", fault(a, b))
     for t in SPOKEN: print(t, "→", __import__("one").spoken(t))
     for t in DAYS: print(__import__("agent").day_lines(t))

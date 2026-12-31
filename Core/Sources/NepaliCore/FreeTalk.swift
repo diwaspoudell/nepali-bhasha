@@ -215,7 +215,7 @@ public struct Record: Codable, Sendable, Equatable {
             var best: (means: String, english: String, nepali: String, faults: [Fault])?, spoken: (en: String, ne: String)?, at: Int?, tries = 0
             for i in 0..<2 where spoken == nil && (best.map { weight($0.faults) >= 3 } ?? true) {
                 var text = "", said: [String: String] = [:], isOff: String?; tries += 1; let again = isLoose; isLoose = true
-                let nepali = { (s: String) async throws -> String in if let n = said[s] { return n }; let n = await self.picked(try await self.mind.nepali(s).map { self.rules.straight($0, after: heard) }, s, old); said[s] = n; return n }
+                let nepali = { (s: String) async throws -> String in if let n = said[s] { return n }; let n = await self.picked(try await self.mind.nepali(s).map { self.rules.straight($0, after: heard, english: s) }, s, old); said[s] = n; return n }
                 for try await t in mind.say(heard + (asked.note ?? "") + (i > 0 ? hint(best?.faults ?? []) : ""), most: 100, again: again) {
                     text = t; let r = rules.read(t); guard spoken == nil, let s = r.said.first, said[s] == nil, !rules.needsAll(r.means, s) else { continue }
                     let n = try await nepali(s), f = rules.faults(n, after: old, says: says, english: s) + echo(s, r.means); if weight(f) >= 3 { isOff = s; break }

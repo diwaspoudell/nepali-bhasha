@@ -82,6 +82,8 @@ ACTS = [[r"(?<!भन्)(?<!हेर्)(?<!सुन्)(?:नुहोस्
         [r"(?:इ|ि)दिन्छु(?: है| नि| त| ल)*[ ।.!]*$", "They offer to do that for you. Say yes, thank you, or that you'll do it yourself."],
         [r"(?:पछि|भोलि|फेरि|अर्को) ?(?:भेटौँ|कुरा गरौँ)[^ ]*(?: है| ल)*[ ।.!]*$|^(?:ल|ए|अब|म|त|अहिले|आमा|बुवा|घर|फोन|मलाई|मैले|,| )*(?<![\u0900-\u097f])(?:जान्छु|जानुपर्छ|जानुपर्यो|जानुपर्‍यो|हिँडेँ|निस्किएँ|निस्कन्छु|राख्छु|राखेँ|लागेँ)(?: है| नि| त| अब| ल|,)*[ ।.!]*$", "They are leaving now. Say goodbye the way one does at home, and ask nothing."],
         [r"^(?!.*(?<![\u0900-\u097f])(?:के|कति|कतिवटा|कहिले|कहाँ|कता|को|कसको|कसले|कसलाई|कसरी|किन|कस्तो|कत्रो|कुन)(?![\u0900-\u097f])).* .*\?$", "They ask whether that's so. Begin with yes or no and their own verb: \"Yes, I went\", never \"Yes, I did\"."]]
+# म खाना खाएँ was read as "I will eat food" three times out of three, and the answer was "what food do you want?". The ending says it: done, and by themselves.
+PAST = r"(?:[\u0915-\u0939]ेँ|[\u0915-\u0939]ें|एँ|एं)(?: नि| त| है| क्या)*[ ।.!]*$"
 def act(l): return "" if two.LOST.search(l) else next((t for p, t in ACTS if re.search(p, l)), "")
 
 
@@ -92,6 +94,7 @@ def note(talk, mind=None, recall=()):
     elif last and two.LOST.search(l): out.append(f'They didn\'t understand your last line, "{last}". Say it again, shorter and easier, nothing new.')
     if l == two.ENTER: out.append("They said nothing yet, so your first line is only: nothing yet. Your second line opens the talk: tell one thing of your day, or ask about what they told you last time. At most seven words, and they weren't there, so say what it's about. Not \"come in\", not \"sit\".")
     if act(l): out.append(act(l))
+    if re.search(PAST, l): out.append("Their last verb is past: they did that already, themselves.")
     if w: out.append("; ".join(f"{a} = {b}" for a, b in w))
     b = bank.near(l) if BANK and l != two.ENTER and not two.LOST.search(l) else []
     if b: out.append(NEAR + " / ".join(f"{x} = {y}" for x, y in b))
@@ -190,10 +193,10 @@ FIX = [[r"(?<= )(छ|छौ|छन्) कि(?=\s*[?।]|\s*$)", "$1"], [r"च�
        *[[r"(?<![\u0900-\u0963])" + w + r"िरहे(?:को|की) (छु|थिएँ)(?![\u0900-\u0963])", w + "्दै $1"] for w in "गर हेर सोच पढ लेख खोज सुन बोल किन कुर काट सिक खेल".split()]]    # तरकारी हेर्दै थिएँ, shorter than हेरिरहेको थिएँ, and right for a woman too. No $1 in front of a vowel sign: Swift takes the two for one letter
 
 
-def straight(text, line):
+def straight(text, line, en=""):
     """गाडी चलाउनुभएको छ? is answered with छैन, not होइन. The word goes when nobody asked हो?; what follows it says it all."""
     text = FEEL.sub(lambda m: m[1] + ("मलाई" if m[2] == "म" else m[2] + "लाई"), text); text = FINE.sub(r"\1 हुनुहुन्छ", BUSY.sub(r"\1रहनुभएको छ", text)) if ELDER.search(line) else text; text = text.replace("मालिक", "हाकिम") if "हाकिम" in line else text; text = DOER.sub(r"\1ले", GOES.sub(r"\1न", GUESS.sub(r"\1 होला", text))).replace("ें", "ेँ")    # किनें is written किनेँ, and sounds the same
-    text = text if set(re.findall(r"[\u0900-\u0963]+", line)) & {"हो", "होइन", "हैन", "होला"} else YES.sub("", text); text = called.said(text, line, bool(ELDER.search(line)))
+    text = text if set(re.findall(r"[\u0900-\u0963]+", line)) & {"हो", "होइन", "हैन", "होला"} else YES.sub("", text); text = called.said(text, line, bool(ELDER.search(line)) or bool(called.ELDER_NAMED.search(line) and called.HE.search(en)))
     for p, to in FIX: text = re.sub(p, to.replace("$", "\\"), text)
     return text
 
@@ -219,12 +222,12 @@ GUARD = os.environ.get("GUARD", "1") == "1"    # answers.py: does the answer ans
 def reply(who, talk, lex, level="", tries=2, port=0, mind=None):
     """Written once. Only a heavy fault (3 or more) has it written again."""
     import answers, check, memory
-    global JUDGE; line = talk[-1]["content"]; old = [] if two.LOST.search(line) else talk[:-1]; JUDGE = lambda ne, en: sum(w for w, _ in check.check(straight(ne, line), old, free.PEOPLE[who]["says"], lex, en) if w > 1)
+    global JUDGE; line = talk[-1]["content"]; old = [] if two.LOST.search(line) else talk[:-1]; JUDGE = lambda ne, en: sum(w for w, _ in check.check(straight(ne, line, en), old, free.PEOPLE[who]["says"], lex, en) if w > 1)
     ms, all_ = 0, []
     for i in range(tries):
         q = reading(who, talk, level, mind)
         if i: a = next((y[13:] for y in all_[-1]["faults"] if y.startswith("again about: ")), ""); q[-1]["content"] += f" (Not about {a} again, answer what they said.)" if a else " (Their line is a question to you. Put the question into English first, then answer it.)" if "took a question for an answer" in all_[-1]["faults"] else " (They didn't understand that. Use other words.)" if "the same words again" in all_[-1]["faults"] else " (That's only what they said. What do you say to it?)" if "their own line" in all_[-1]["faults"] else next((f" ({answers.HINTS[y[9:]]})" for y in all_[-1]["faults"] if y.startswith("missing: ")), " (Call them by name, the way your family does.)" if any(y.startswith("not by name") for y in all_[-1]["faults"]) else " (Say it another way.)")
-        r = free.ask(q, port, temperature=.4 if i == 0 else .8, seed=5 + i + len(talk) + 100 * int(os.environ.get("SEED", "0")), max_tokens=130); ms += r["ms"]; p = parse(r["text"]); p["text"] = straight(p["text"], talk[-1]["content"])
+        r = free.ask(q, port, temperature=.4 if i == 0 else .8, seed=5 + i + len(talk) + 100 * int(os.environ.get("SEED", "0")), max_tokens=130); ms += r["ms"]; p = parse(r["text"]); p["text"] = straight(p["text"], talk[-1]["content"], p["en"])
         f = check.check(p["text"], [] if two.LOST.search(talk[-1]["content"]) else talk[:-1], free.PEOPLE[who]["says"], lex, p["en"]); all_.append({**p, "faults": [y for _, y in f], "w": sum(x for x, _ in f), "out": r.get("out"), "in": r.get("in")})
         # "Whom did you lose to?" was put into English as "Yes, I lost", and then anything comes back. Of 45 questions in our played talks 3 went that way, and nothing else was taken for one.
         if ORDER == "e" and GUARD and " " in p["means"] and "?" not in p["means"] and memory.ASKS.search(line) and not two.LOST.search(line) and line != two.ENTER: all_[-1]["w"] += 3; all_[-1]["faults"].append("took a question for an answer")

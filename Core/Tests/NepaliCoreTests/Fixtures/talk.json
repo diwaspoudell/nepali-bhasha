@@ -4312,57 +4312,98 @@
   [
    "मिना आन्टी कस्तो हुनुहुन्छ?",
    "उनी ठिकै छिन्।",
+   "",
    "उहाँ ठिकै हुनुहुन्छ।"
   ],
   [
    "हरि अंकल आउनुभयो?",
    "आएको छैन।",
+   "",
    "आउनुभएको छैन।"
   ],
   [
    "हरि अंकल आउनुभयो?",
    "अझै आएनन्।",
+   "",
    "अझै आउनुभएन।"
   ],
   [
    "बुवा कहाँ हुनुहुन्छ?",
    "घरमै छन्।",
+   "",
    "घरमै हुनुहुन्छ।"
   ],
   [
    "आमा के गर्दै हुनुहुन्छ?",
    "बत्ती गयो।",
+   "",
    "बत्ती गयो।"
   ],
   [
    "आमा, आज के गर्नुभयो?",
    "म घरमै बसेँ।",
+   "",
    "म घरमै बसेँ।"
   ],
   [
    "तिम्रो घर कस्तो छ?",
    "ठिकै छ।",
+   "",
    "ठिकै छ।"
   ],
   [
    "हरि अंकल आउनुभयो?",
    "होइन, आएको छैन।",
+   "",
    "आउनुभएको छैन।"
   ],
   [
    "तिमी को हौ?",
    "मैले चिन्दिनँ।",
+   "",
    "म चिन्दिनँ।"
   ],
   [
    "आज के गर्यौ?",
    "मैले काम गरेको छु।",
+   "",
    "मैले काम गरेको छु।"
   ],
   [
    "x",
    "मैले भात खान्छु।",
+   "",
    "म भात खान्छु।"
+  ],
+  [
+   "हिजो शर्मा आन्टी भेटेँ",
+   "कस्तो थियो?",
+   "How was she?",
+   "कस्तो हुनुहुन्थ्यो?"
+  ],
+  [
+   "हिजो शर्मा आन्टी भेटेँ",
+   "कस्तो थियो?",
+   "How was it?",
+   "कस्तो थियो?"
+  ],
+  [
+   "सुरेश दाइ पनि खेल्छ",
+   "कहाँ छ?",
+   "Where is he?",
+   "कहाँ हुनुहुन्छ?"
+  ],
+  [
+   "रोहन आयो",
+   "कहाँ छ?",
+   "Where is he?",
+   "कहाँ छ?"
+  ],
+  [
+   "आमासँग गएँ",
+   "के भयो?",
+   "What did she say?",
+   "के भयो?"
   ]
  ],
  "fault": [
@@ -5284,7 +5325,7 @@
     "\n(बिहे = wedding, marriage; कुरा = thing, matter, talk)",
     "\n(बिहे = wedding, marriage; वर्ष = year, years)",
     "\n(They ask whether that's so. Begin with yes or no and their own verb: \"Yes, I went\", never \"Yes, I did\". डर = fear)",
-    "\n(बिहे = wedding, marriage)",
+    "\n(Their last verb is past: they did that already, themselves. बिहे = wedding, marriage)",
     "\n(हात = hand, arm)"
    ]
   },
@@ -5979,7 +6020,7 @@
     "\n(बिहे = wedding, marriage; कुरा = thing, matter, talk)",
     "\n(बिहे = wedding, marriage; वर्ष = year, years)",
     "\n(They ask whether that's so. Begin with yes or no and their own verb: \"Yes, I went\", never \"Yes, I did\". डर = fear)",
-    "\n(बिहे = wedding, marriage)",
+    "\n(Their last verb is past: they did that already, themselves. बिहे = wedding, marriage)",
     "\n(हात = hand, arm)"
    ]
   },
@@ -6207,7 +6248,7 @@
     "\n(बिहे = wedding, marriage; कुरा = thing, matter, talk)",
     "\n(बिहे = wedding, marriage; वर्ष = year, years)",
     "\n(They ask whether that's so. Begin with yes or no and their own verb: \"Yes, I went\", never \"Yes, I did\". डर = fear)",
-    "\n(बिहे = wedding, marriage)",
+    "\n(Their last verb is past: they did that already, themselves. बिहे = wedding, marriage)",
     "\n(हात = hand, arm)"
    ]
   },
