@@ -161,6 +161,9 @@ struct TalkTests {
             ("कति बज्यो?", ["what time is it?"]), ("टाउको दुख्यो।", ["my head hurts"]), ("मलाई सन्चो छैन।", ["I'm sick"]), ("आज जाडो छ।", ["it's cold today"]), ("बाटोमा छु।", ["I'm on my way"]), ("घर आउँदै छु।", ["I'm coming home"]), ("खाना मिठो छ।", ["the food is delicious", "the food is good"]), ("अलि थप्नुस् न।", ["a little more, please"]), ("भो, पुग्यो।", ["no thank you"]), ("बाथरुम कता छ?", ["where is the bathroom?"]), ("कहाँ हुनुहुन्छ?", ["where are you?"]), ("ल, पछि भेटौँला।", ["goodbye", "see you later"]), ("म सघाऊँ?", ["can I help?"]), ("बस्नुस् न।", ["sit down", "have a seat"]), ("जाऊँ।", ["let's go"]), ("भेटेर खुसी लाग्यो।", ["nice to meet you"])] {
             for w in ways { #expect(c.line(for: w, nil, rules)?.ne == ne, "\(w)"); #expect(rules.howTo("How do I say \(w)").flatMap { c.line(for: $0, nil, rules)?.ne } == ne, "how do I say \(w)") }
         }
+        // What it teaches, it also has to follow: "what does that mean?" asks about her last line, and not for the word "that".
+        #expect(["त्यो भनेको के हो?", "त्यो भनेको के हो", "त्यसको मतलब के हो?", "के रे?", "आमा, के रे?", "हजुर?", "what does this mean?"].allSatisfy { rules.isLost($0) && rules.asksMeaning($0) == nil && rules.howTo($0) == nil })
+        #expect(["हजुर", "हजुर, खाएँ", "हरि आयो के रे", "त्यो के हो?", "महँगो भनेको के हो?"].allSatisfy { !rules.isLost($0) }); #expect(rules.howTo("यसलाई नेपालीमा के भन्छ?") == nil && rules.asksMeaning("यसलाई नेपालीमा के भन्छ?") == nil)
         #expect(c.meaning(of: "के रे?") == nil) // to an elder "what was that?" is हजुर?; के रे? is only understood
         let help = try #require(c.all.first { $0.ne == "म सघाऊँ?" }), near = FamilyMemory.numbers(Data(base64Encoded: help.v)!) // as near as can be, and still not the same question
         #expect(c.line(for: "could I help out?", near, rules)?.ne == "म सघाऊँ?"); #expect(c.line(for: "can you help me?", near, rules)?.ne != "म सघाऊँ?")
