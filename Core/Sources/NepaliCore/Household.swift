@@ -87,7 +87,7 @@ public struct Household: Codable, Sendable, Equatable {
     func dayRequest(_ who: String, _ now: Date, _ r: TalkRules, _ c: Calendar) -> Request? {
         let m = members[who] ?? Member(); guard m.days[Self.key(now, c)] == nil else { return nil }
         let (a, b) = Self.drawn(who, now, r, c)
-        return Request(system: r.whoIs(who, me(who)) + r.file.day.replacing("{when}", with: Self.when(now, c)).replacing("{a}", with: a).replacing("{b}", with: b), messages: [Part("Your day.")], warmth: 0.9, most: 90)
+        return Request(system: r.whoIs(who, me(who)) + r.file.day.replacing("{when}", with: Self.when(now, c)).replacing("{a}", with: a).replacing("{b}", with: b), messages: [Part("Your day.")], warmth: 0.7, most: 130)
     }
     /// What this day is about: two things out of all that a day can be about, worked out from the date alone. What happened, the model makes up.
     static func drawn(_ who: String, _ now: Date, _ r: TalkRules, _ c: Calendar) -> (String, String) {
@@ -95,9 +95,8 @@ public struct Household: Codable, Sendable, Equatable {
         let days = 730_486 + g.dateComponents([.day], from: Date(timeIntervalSinceReferenceDate: 0), to: g.date(from: DateComponents(year: p.year, month: p.month, day: p.day))!).day! // counted from the year 1, as Python does
         let a = r.file.areas, n = days * 2 + (who == "buwa" ? 7 : 0); return (a[n * 5 % a.count], a[(n + 1) * 5 % a.count])
     }
-    mutating func keepDay(_ who: String, _ text: String, _ now: Date, _ c: Calendar) {
-        let all = text.split(separator: "\n").map { String($0.drop { $0.isWhitespace || $0.isNumber || "-*•.)".contains($0) }).trimmingCharacters(in: .whitespaces) }.filter { (3...18).contains($0.split(separator: " ").count) }.prefix(2).filter { $0.hasPrefix("I ") }
-        var m = members[who] ?? Member(); m.days[Self.key(now, c)] = Array(all); while m.days.count > 14 { m.days[m.days.keys.min()!] = nil }; members[who] = m
+    mutating func keepDay(_ who: String, _ text: String, _ now: Date, _ r: TalkRules, _ c: Calendar) {
+        var m = members[who] ?? Member(); m.days[Self.key(now, c)] = r.dayLines(text); while m.days.count > 14 { m.days[m.days.keys.min()!] = nil }; members[who] = m
     }
 
     // MARK: what they know
@@ -108,7 +107,7 @@ public struct Household: Codable, Sendable, Equatable {
     /// One memory as the model gets it: the learner's own words, never a retelling.
     static func told(_ k: FamilyMemory.Kept, _ who: String, _ now: Date, _ r: TalkRules, _ c: Calendar) -> String {
         let day = k.day.isEmpty ? "" : " (\(ago(k.day, now, c)))", line = k.ne.isEmpty ? k.en : k.ne
-        if k.by == who { return "You told them\(day): \"\(k.en.isEmpty ? line : k.en)\"" }
+        if k.by == who { return "You told them\(day): \"\(k.en.isEmpty ? line : r.named(k.en))\"" }
         if let v = k.via, v != who { return "\(r.file.names[v] ?? v) told you\(day) what they had said: \"\(line)\"" }
         return "They told you\(day): \"\(line)\"" + (k.secret ? " It's a secret between you two: the others at home don't know, and you told nobody." : "")
     }

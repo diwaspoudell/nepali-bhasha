@@ -24,8 +24,10 @@ public struct Fault: Codable, Sendable, Equatable { public var weight: Int, what
 
 public final class TalkRules: @unchecked Sendable { // nothing here changes once it's read
     public struct Person: Decodable, Sendable { public var says, who, how, others: String; public var always, wants: [String] }
+    /// How people are named at home: tools/talk/called.py says what each part is for.
+    struct Called: Decodable { var nobody, spouse, wife, own, uncle: String, respect, after: [String: String], who, small, not, ends, `is`: [String] }
     struct No: Decodable { var en: String, ends, but: [String] }
-    struct File: Decodable { var version: String, people: [String: Person], places: [Place], says, length, names, calls: [String: String], bonds: [String: [String]], rules, one, enter, day, remember, pass, lost, howto, howtoNe, means: String, loose: [[String]], misses, missHints: [String: String], noPeople: [String], past, hush, back, odd, yes, feel, slip, goes, doer, guess, elder, busy, should: String, toYou: [String], no: No, spoken: [String], plain: [String], areas: [String], aims: [String: String], levels: [String: String], dull: [String], glossary, acts: [[String]], hindi, book, stems, helps, tails, ends: [String], third, later: String, small, happens, besides: [String], sounds: Sounding }
+    struct File: Decodable { var version: String, people: [String: Person], places: [Place], says, length, names, calls: [String: String], bonds: [String: [String]], rules, one, enter, day, remember, pass, lost, howto, howtoNe, means: String, loose, named: [[String]], flat: String, called: Called, misses, missHints: [String: String], noPeople: [String], past, hush, back, odd, yes, feel, slip, goes, doer, guess, elder, busy, should: String, toYou: [String], no: No, spoken: [String], plain: [String], areas: [String], aims: [String: String], levels: [String: String], dull: [String], glossary, acts: [[String]], hindi, book, stems, helps, tails, ends: [String], third, later: String, small, happens, besides: [String], sounds: Sounding }
     /// What the reading aloud goes by: tools/talk/sounds.py says what each list is for.
     struct Sounding: Decodable { var keep, not, both, after, maybe, give, endings: [String] }
     /// Whom a verb form speaks of.
@@ -211,7 +213,7 @@ public final class TalkRules: @unchecked Sendable { // nothing here changes once
     func read(_ text: String) -> (said: [String], isWhole: Bool, means: String) {
         let l = text.split(separator: "\n", omittingEmptySubsequences: true).map { $0.trimmingCharacters(in: .whitespaces) }.filter { !$0.isEmpty }
         guard l.count > 1 else { return ([], false, l.first ?? "") }
-        let isWhole = l.count > 2 || text.hasSuffix("\n"), all = Self.sentences(spoken(l[1])); return (isWhole ? all : Array(all.dropLast()), isWhole, l[0])
+        let isWhole = l.count > 2 || text.hasSuffix("\n"), all = Self.sentences(spoken(l[1])); return (isWhole ? all : Array(all.dropLast()), isWhole, named(l[0]))
     }
     /// "You forgot your umbrella?" after "I forgot my umbrella": they know what they said. "A bike?" is fine. The first sentence counts, when most of its words are theirs and it adds one at most.
     private func has(_ k: String, _ s: String) -> Bool { misses[k]!.firstMatch(in: s, range: NSRange(s.startIndex..., in: s)) != nil }
@@ -241,15 +243,51 @@ public final class TalkRules: @unchecked Sendable { // nothing here changes once
         }
         t = t.prefix(1).uppercased() + t.dropFirst() // "Oh, that is not good": the sigh is gone
         for (x, to) in loose { t = x.stringByReplacingMatches(in: t, range: NSRange(t.startIndex..., in: t), withTemplate: to) } // "That is good news. Tell me more about it." is English: कति राम्रो! भन न।
-        return t.prefix(1).uppercased() + t.dropFirst()
+        for m in Self.begins.matches(in: t, range: NSRange(t.startIndex..., in: t)).reversed() { if let r = Range(m.range(at: 1), in: t) { t.replaceSubrange(r, with: t[r].uppercased()) } }
+        return t
+    }
+    private static let begins = try! NSRegularExpression(pattern: "(?:^|[.?!] )([a-z])")
+    private func swap(_ t: String, _ p: String, _ by: String) -> String { try! NSRegularExpression(pattern: p).stringByReplacingMatches(in: t, range: NSRange(t.startIndex..., in: t), withTemplate: by) }
+    /// Mrs. Sharma is Sharma aunty, and my nephew Rohan is Rohan.
+    func named(_ en: String) -> String { file.named.reduce(en) { swap($0, $1[0], $1[1]) } }
+    /// Nobody says श्रीमती शर्मा or calls a nephew nephew. The owner heard both in build 27.
+    func calledWrong(_ reply: String, _ english: String) -> String? {
+        let ws = Self.nepali(reply), find = { (p: String) in ws.first { Self.plain($0).range(of: "^(?:\(p))", options: .regularExpression) != nil } }
+        if let w = find(file.called.nobody) { return w }
+        if !english.isEmpty, let w = find(file.called.spouse), english.range(of: file.called.wife, options: [.regularExpression, .caseInsensitive]) == nil { return w }
+        return english.range(of: file.called.own, options: [.regularExpression, .caseInsensitive]).map { english[$0].lowercased() }
+    }
+    /// मिना आन्टी आउनुभएको थियो, never आएकी थिइन्: an uncle and an aunty are spoken of with respect. Only the last verb, and only when nobody else can be meant by it.
+    func withRespect(_ sentence: String) -> String {
+        let c = file.called; var w = sentence.components(separatedBy: " "); let p = w.map { Self.plain($0.filter { !"।?!,".contains($0) }) }, who = p.indices.filter { c.who.contains(p[$0]) }
+        guard who.count == 1, let at = who.first, !sentence.contains(","), !p.contains(where: { $0.contains(Self.plain("नुभ")) || $0.contains(Self.plain("नुह")) }), !p.contains(where: { x in c.not.contains(x) || c.ends.contains(x) || x.unicodeScalars.count > 3 && c.ends.contains { x.hasSuffix(scalars: $0) } }) else { return sentence }
+        let done = Self.plain("भएको"), had = { (i: Int) in c.respect[p[i]].map { Self.plain($0).hasSuffix(scalars: done) } ?? false }
+        var i = p.count - 1; while i > at, c.small.contains(p[i]), !(p[i] == Self.plain("होला") && had(i - 1)) { i -= 1 }
+        guard i > at, !(c.is.contains(p[i]) && i == at + 1), !(p[i] == Self.plain("भयो") && p.contains(Self.plain("के"))) else { return sentence }
+        if i - 1 > at, had(i - 1), let a = c.after[p[i]] { w[i - 1] = c.respect[p[i - 1]]!; w[i] = a }
+        else if let r = c.respect[p[i]], !["रहेको", "रहेका", "रहेकी"].map(Self.plain).contains(where: { p[i - 1].hasSuffix(scalars: $0) }) { w[i] = r }
+        return w.joined(separator: " ")
+    }
+    /// A neighbour is अंकल, काका is the father's brother. The learner's own काका stays.
+    func called(_ text: String, after line: String) -> String {
+        let t = line.contains("काका") ? text : swap(text, file.called.uncle, "अंकल"); var out = "", s = ""
+        let close = { let body = s.trimmingCharacters(in: .whitespaces); out += s.isEmpty || body.isEmpty ? s : s.replacingOccurrences(of: body, with: self.withRespect(body)); s = "" }
+        for u in t.unicodeScalars { if "।?!".unicodeScalars.contains(u) { close(); out.unicodeScalars.append(u) } else { s.unicodeScalars.append(u) } }
+        close(); return out
+    }
+    /// Of the four things thought up for a day, two with a point: "I saw a red kite" is true, and nobody tells it. The same as day_lines() in tools/talk/agent.py.
+    func dayLines(_ text: String) -> [String] {
+        let all = text.split(separator: "\n").filter { !$0.trimmingCharacters(in: .whitespaces).hasSuffix(":") }.map { String($0.drop { $0.isWhitespace || $0.isNumber || "-*•.)".contains($0) }).trimmingCharacters(in: .whitespaces) }.filter { (3...18).contains($0.split(separator: " ").count) }.prefix(4).map { named($0.trimmingCharacters(in: CharacterSet(charactersIn: "\"\u{201C}\u{201D} "))) }
+        let isGood = all.map { $0.range(of: file.flat, options: [.regularExpression, .caseInsensitive]) == nil }, good = { (r: Range<Int>) in r.filter { isGood[$0] }.map { all[$0] } }
+        guard all.count == 4 else { return Array(good(0..<all.count).prefix(2)) }; let a = good(0..<2), b = good(2..<4); return Array((a.prefix(1) + b.prefix(1) + a.dropFirst() + b.dropFirst()).prefix(2))
     }
     /// गाडी चलाउनुभएको छ? is answered with छैन, not होइन. The word goes when nobody asked हो?; what follows it says it all.
     func straight(_ said: String, after line: String) -> String {
         let felt = said.replacing(try! Regex(file.feel, as: (Substring, Substring, Substring).self)) { $0.output.1 + ($0.output.2 == "म" ? "मलाई" : $0.output.2 + "लाई") } // hunger and cold come to somebody: मलाई भोक लाग्यो
         let sub = { (t: String, p: String, by: String) in try! NSRegularExpression(pattern: p).stringByReplacingMatches(in: t, range: NSRange(t.startIndex..., in: t), withTemplate: by) }
-        let reply = sub(sub(sub(line.range(of: file.elder, options: .regularExpression) == nil ? felt : sub(felt, file.busy, "$1रहनुभएको छ"), file.guess, "$1 होला"), file.goes, "$1न"), file.doer, "$1ले") // घुम्न जाऊ, never घुम्नु जाऊ; हरिले जित्यो, never हरि जित्यो
+        let reply = called(sub(sub(sub(line.range(of: file.elder, options: .regularExpression) == nil ? felt : sub(felt, file.busy, "$1रहनुभएको छ"), file.guess, "$1 होला"), file.goes, "$1न"), file.doer, "$1ले") // घुम्न जाऊ, never घुम्नु जाऊ; हरिले जित्यो, never हरि जित्यो
             .replacingOccurrences(of: line.contains("हाकिम") ? "मालिक" : "\u{0}", with: "हाकिम") // their own word for the boss
-            .replacingOccurrences(of: "\u{0947}\u{0902}", with: "\u{0947}\u{0901}", options: .literal)     // किनें is written किनेँ, and sounds the same
+            .replacingOccurrences(of: "\u{0947}\u{0902}", with: "\u{0947}\u{0901}", options: .literal), after: line)     // किनें is written किनेँ, and sounds the same
         guard Set(Self.nepali(line)).isDisjoint(with: ["हो", "होइन", "हैन", "होला"]) else { return reply }
         return reply.replacing(try! Regex(file.yes), maxReplacements: 1) { _ in "" }
     }
@@ -347,6 +385,7 @@ public final class TalkRules: @unchecked Sendable { // nothing here changes once
             guard let v = Self.nepali(String(b)).reversed().first(where: { let p = Self.plain($0); return !["न", "नि", "त"].contains(p) && !self.tags(p).isEmpty }) else { continue }
             let t = tags(Self.plain(v)), l = Self.plain(String(b)); if t.isDisjoint(with: [.i, .we, .order, .nobody]), !happens.contains(Self.plain(v)), !["मलाई", "मेर", "हाम"].contains(where: { l.contains(Self.plain($0)) }) { add(3, "not about me: " + v) }
         }
+        if let w = calledWrong(reply, english) { add(3, "not by name: " + w) }
         if !english.isEmpty { for (n, w) in Self.names(talk) where english.range(of: "\\b\(n)\\b", options: .regularExpression) != nil && !Self.nepali(reply).contains(where: { $0.unicodeScalars.starts(with: w.unicodeScalars) }) { add(3, "another name: " + w) } }
         // "It's Hari's cat" came out as हरि बिरालो हो।: Hari is a cat.
         for (a, b) in zip(Self.sentences(english), reply.split(whereSeparator: { "।?!".contains($0) }).filter({ !$0.allSatisfy(\.isWhitespace) })) where a.range(of: Self.owner, options: .regularExpression) != nil && !Self.nepali(String(b)).map(Self.plain).contains(where: { p in Self.whose.contains { p.hasSuffix(scalars: $0) } || Self.ours.contains { p.hasPrefix(scalars: $0) } }) { add(3, "whose is it?") }

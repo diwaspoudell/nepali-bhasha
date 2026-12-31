@@ -100,7 +100,7 @@ public struct Record: Codable, Sendable, Equatable {
     public func begin() async throws -> Line {
         let who = place.person; if turns.contains(where: \.isLearner), let l = turns.last(where: { !$0.isLearner }) { try await load(); return Line(ne: l.text, ro: Sounds.latin(l.text), en: l.english ?? "") } // it broke off: go on where it was
         turns = []
-        if let r = home.dayRequest(who, now(), rules, calendar) { let t = try await mind.write(r, seed: Int(now().timeIntervalSince1970 / 86400) + who.count); home.keepDay(who, t, now(), calendar); known = nil }
+        if let r = home.dayRequest(who, now(), rules, calendar) { let t = try await mind.write(r, seed: Int(now().timeIntervalSince1970 / 86400) + who.count); home.keepDay(who, t, now(), rules, calendar); known = nil }
         try await load(); if let l = try await opener() { return l }; let l = place.opens.randomElement()!; open(l); try await load(); return l
     }
     /// The first line has time: nobody waits for an answer yet. Each try is read back into English, and what comes back differently, or odd, isn't said.
@@ -262,6 +262,7 @@ public struct Record: Codable, Sendable, Equatable {
     private func hint(_ f: [Fault]) -> String {
         if f.contains(where: { $0.what == "their own line" }) { return " (That's only what they said. What do you say to it?)" }
         if let m = f.first(where: { $0.what.hasPrefix("missing: ") }), let h = rules.file.missHints[String(m.what.dropFirst(9))] { return " (\(h))" }
+        if f.contains(where: { $0.what.hasPrefix("not by name") }) { return " (Call them by name, the way your family does.)" }
         guard let a = f.first(where: { $0.what.hasPrefix("again about: ") }) else { return " (Say it another way.)" }
         return " (Not about \(a.what.dropFirst(13)) again, answer what they said.)"
     }

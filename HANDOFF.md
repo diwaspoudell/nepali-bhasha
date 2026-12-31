@@ -4,6 +4,8 @@ Last updated: 30 December 2026. Rules and plan: `AGENTS.md`.
 
 ## Working on now
 
+**People are named the way a family does it (31 December 2026).** Nobody is "Mrs. Sharma" or "my nephew": she's शर्मा आन्टी, he's Rohan. Both came from the model, in the small news it makes up for each day and in answers. `tools/talk/called.py` holds the whole rule: what the model is told, what's changed in its English, what's a fault in the Nepali, and respect for an uncle or aunty. A day's news has to have a point (`agent.FLAT` throws out "I saw ..."). `design/talk/life.txt` is now written by hand. Mirrored in `Talk.swift`; the examples are tests on both sides.
+
 Keep this true at every push. Who, what, which branch, the very next step.
 
 | Who | What | Branch | Next step |

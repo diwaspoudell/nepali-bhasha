@@ -9,7 +9,8 @@ struct TalkTests {
     struct Wrong: Decodable { var at, weight: Int; var what: [String] }
     struct Talk: Decodable { var who, level: String; var turns: [Row], faults: [Wrong], notes: [String] }
     struct Slip: Decodable { let line: String, isSlip: Bool; init(from d: any Decoder) throws { var c = try d.unkeyedContainer(); line = try c.decode(String.self); isSlip = try c.decode(Bool.self) } }
-    struct File: Decodable { var sounds, plain, english: [[String]]; var reading: [Msg], slips: [Slip], drawn: [[String]]; var talks: [Talk]; var close: [Close], again: [Again], spoken, misses: [[String]] }
+    struct File: Decodable { var sounds, plain, english: [[String]]; var reading: [Msg], slips: [Slip], drawn: [[String]]; var talks: [Talk]; var close: [Close], again: [Again], spoken, misses, said, fault: [[String]]; var days: [Day] }
+    struct Day: Decodable { var text: String, kept: [String]; init(from d: Decoder) throws { var c = try d.unkeyedContainer(); text = try c.decode(String.self); kept = try c.decode([String].self) } }
     struct Close: Decodable { var a, b: String, score: Double; init(from d: Decoder) throws { var c = try d.unkeyedContainer(); a = try c.decode(String.self); b = try c.decode(String.self); score = try c.decode(Double.self) } }
     struct Again: Decodable { var talk: [[String]], english, found: String; init(from d: Decoder) throws { var c = try d.unkeyedContainer(); talk = try c.decode([[String]].self); english = try c.decode(String.self); found = try c.decode(String.self) } }
     let f = try! JSONDecoder().decode(File.self, from: Data(contentsOf: Bundle.module.url(forResource: "talk", withExtension: "json", subdirectory: "Fixtures")!)), rules = TalkRules.shared
@@ -30,6 +31,18 @@ struct TalkTests {
     @Test func whatComesBackIsWeighedTheSame() {
         for x in f.close { #expect(abs(rules.closeness(x.a, x.b) - x.score) < 0.001, "\(x.a) and \(x.b)") }
         for x in f.again { #expect(rules.again(x.english, after: x.talk.map { TalkTurn(reply: "x", means: $0[1], english: $0[0]) }) ?? "" == x.found, "\(x.english)") }
+    }
+    /// The owner heard "मैले देखेँ श्रीमती शर्माको रातो चङ्गा" and "भतिजालाई आज मिठाई खाएको देखेँ" in build 27: nobody is called that at home, and nobody tells it.
+    @Test func peopleAreCalledAsAtHome() {
+        for x in f.said { #expect(rules.called(x[0], after: "") == x[1], "\(x[0])") }
+        for x in f.fault { #expect(rules.calledWrong(x[0], x[1]).map { "not by name: " + $0 } ?? "" == x[2], "\(x[0])") }
+        for x in f.days { #expect(rules.dayLines(x.text) == x.kept, "\(x.text)") }
+        #expect(rules.faults("श्रीमती शर्माको रातो चङ्गा देखेँ।", after: [], english: "I saw Mrs. Sharma's red kite.").contains { $0.weight == 3 && $0.what.hasPrefix("not by name") })
+        #expect(rules.faults("आज भतिजालाई मिठाई खाएको देखेँ।", after: [], english: "I saw my nephew eat sweets today.").contains { $0.weight == 3 && $0.what.hasPrefix("not by name") })
+        #expect(rules.dayLines("I saw Mrs. Sharma's red kite today.\nI saw my nephew eat sweets today.").isEmpty); #expect(rules.spoken("I saw Mrs. Sharma's red kite.") == "I saw Sharma aunty's red kite."); #expect(rules.read("Mrs. Sharma is my aunt.\nI know.\n").means == "Sharma aunty is my aunt.")
+        #expect(rules.called("काका आए।", after: "मेरो काका आउनुभयो") == "काका आउनुभयो।"); #expect(rules.file.one.contains("Mina aunty") && !rules.file.one.contains("{called}"))
+        for w in ["aama", "buwa"] { #expect(!(rules.people[w]!.always + rules.people[w]!.wants).contains { $0.contains("Mrs") || $0.contains("nephew") }) }
+        for l in TalkCourse.shared.lessons.flatMap(\.abilities).flatMap(\.topics) { #expect(!["Mrs", "Mr.", "nephew", "niece", "cousin"].contains(where: l.contains), "\(l)") }
     }
     @Test func aDayIsAboutTheSame() { for x in f.drawn { let p = x[1].split(separator: "-").map { Int($0)! }, d = Household.drawn(x[0], cal.date(from: DateComponents(year: p[0], month: p[1], day: p[2], hour: 20))!, rules, cal); #expect([d.0, d.1] == [x[2], x[3]], "\(x)") } }
     /// What a model that thinks in English lets slip.

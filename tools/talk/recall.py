@@ -6,6 +6,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).parent))
 import free, memory, one, two
 
 R = pathlib.Path(__file__).resolve().parents[2]
+LIFE = dict(l.split(" | ") for l in (R / "design/talk/life.txt").read_text(encoding="utf-8").splitlines() if l and l[0] != "#")
 def small(v):
     """A number between -1 and 1 in one byte. The length is made one again after reading."""
     import numpy as np; return base64.b64encode(np.clip(np.round(v / np.abs(v).max() * 127), -127, 127).astype(np.int8).tobytes()).decode()
@@ -15,7 +16,7 @@ def big(t):
 
 if __name__ == "__main__":
     m = memory.Meaning(); m.any = [big(small(v)) for v in m.any]; of = m.of; m.of = lambda t: big(small(of(t)))
-    life = {w: [{"en": e, "ne": n, "v": small(m.keep(n, e))} for e in free.PEOPLE[w]["life"] + free.PEOPLE[w]["wants"] for n in [one.SAYER(e)]] for w in ("aama", "buwa")}
+    life = {w: [{"en": e, "ne": n, "v": small(m.keep(n, e))} for e in free.PEOPLE[w]["life"] + free.PEOPLE[w]["wants"] for n in [LIFE[e]]] for w in ("aama", "buwa")}
     out = {"model": "embeddinggemma-2-text-270m", "ask": "task: search result | query: ", "keep": "title: none | text: ", "floor": memory.FLOOR, "words": memory.WORDS, "hub": memory.HUB, "spread": memory.SPREAD, "plain": sorted(memory.PLAIN), "ends": memory.END.pattern[1:-2].split("|"), "asks": memory.ASKS.pattern, "thinks": memory.THINKS.pattern, "own": memory.OWN.pattern, "today": memory.TODAY.pattern, "mine": memory.MINE.pattern, "old": memory.OLD.pattern, "lifeFloor": memory.LIFE, "heard": memory.HEARD.pattern, "others": memory.OTHERS, "nothing": memory.NOTHING, "any": [small(v) for v in m.any], "life": life}
     (R / "Core/Sources/NepaliCore/Resources/recall.json").write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     d = json.loads((R / "tools/talk/memories.json").read_text(encoding="utf-8")); s = memory.Memory(m); kept, asked = [], []
