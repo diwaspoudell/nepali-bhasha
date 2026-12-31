@@ -648,7 +648,7 @@
    "$1"
   ]
  ],
- "flat": "^I (?:\\w+ly |just |also )?(?:think|thought|wonder|wondered|hope|saw|see|watched|noticed|heard|looked|observed|enjoyed|felt|smelled|admired|passed|greeted|counted|inspected)\\b|\\b(?:Mrs?|Ms|nephew|niece|relative|husband|wife|chill|breeze|fog|cold (?:air|wind|weather|morning|evening|afternoon))\\b",
+ "flat": "^I (?:\\w+ly |just |also )?(?:think|thought|wonder|wondered|hope|saw|see|watched|noticed|heard|looked|observed|enjoyed|felt|smelled|admired|passed|greeted|counted|inspected)\\b|^(?:Well|Here|So|Okay|Today was|It was an? (?:quiet|busy|normal|good|long))\\b|\\bthings happened\\b|\\b(?:Mrs?|Ms|nephew|niece|relative|husband|wife|chill|breeze|fog|cold (?:air|wind|weather|morning|evening|afternoon))\\b",
  "called": {
   "nobody": "भतिज|भदै|भदा|भान्ज|भान्जि",
   "spouse": "स्रिमति|स्रिमान|मिसेज|मिस्टर",

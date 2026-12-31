@@ -36,7 +36,7 @@ def who_is(who, home=None):
 
 # "I saw Mrs. Sharma's red kite" was true, and nobody tells it. What's told at home has a point. Four are asked for and two kept, because some still only say what they saw.
 DAY = "\n\nIt's {when}. What of today would you tell at home tonight? Write four small things in simple, everyday English, one a line, six to twelve words each. The first two are about {a}, the other two about {b}. Say who did what: you (\"I\") or somebody by name. Something went wrong, was funny, cost too much or was a surprise, like \"The boy gave me three onions and took money for four\" or \"Rohan locked himself out on the roof again\", but not these two. Each is whole by itself, for somebody who wasn't there. Nothing you only saw, heard or noticed, and nothing about the weather. No big news, nobody ill, nothing about the person you talk to. " + called.TELL
-FLAT = re.compile(r"^I (?:\w+ly |just |also )?(?:think|thought|wonder|wondered|hope|saw|see|watched|noticed|heard|looked|observed|enjoyed|felt|smelled|admired|passed|greeted|counted|inspected)\b|\b(?:Mrs?|Ms|nephew|niece|relative|husband|wife|chill|breeze|fog|cold (?:air|wind|weather|morning|evening|afternoon))\b", re.I)
+FLAT = re.compile(r"^I (?:\w+ly |just |also )?(?:think|thought|wonder|wondered|hope|saw|see|watched|noticed|heard|looked|observed|enjoyed|felt|smelled|admired|passed|greeted|counted|inspected)\b|^(?:Well|Here|So|Okay|Today was|It was an? (?:quiet|busy|normal|good|long))\b|\bthings happened\b|\b(?:Mrs?|Ms|nephew|niece|relative|husband|wife|chill|breeze|fog|cold (?:air|wind|weather|morning|evening|afternoon))\b", re.I)
 
 
 def day_lines(text):
