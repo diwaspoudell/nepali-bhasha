@@ -11,12 +11,19 @@ ORDER = re.compile(r"^(?:please|can you|could you|will you|i want the)\b", I); W
 PLACES = {"Gorkha", "Pokhara", "Kathmandu", "Nepal", "That", "This", "The", "It", "In", "There"}
 STORY = re.compile(r"^(?:In Gorkha|When I was|My (?:feet|foot|leg|radio|sister|friend|brother)|Hari and I|I (?:walked|played|used to|taught|married|grew))\b")
 
-HINTS = {"yes or no": "They asked whether it's so: begin with yes or no.", "a question back": "They asked you something. Answer it, don't ask it back.", "who": "They asked who: name the person.", "an order back": "They asked you to do it. Say that you will.", "another story": "That's a story of your own. Say something to what they just told you."}
+EMPTY = re.compile(r"\b(?:what else|anything else|now what|and then what|so what)\?", I)
+
+# "Does he play chess too?" isn't answered with "no, not yet", and an offer to wash the pot not with "What are you doing today?". Both from the talks of 31 December, read by Amuse.
+HABIT, YET = re.compile(r"^(?:(?:and|so|but|aama|buwa),? )*(?:do|does|will|would|can)\b.*\?", I), re.compile(r"^(?:no,? )?not yet\b[.!]?$", I); STOCK = re.compile(r"^(?:so,? )?what (?:are|were) you (?:doing|up to)(?: now| today)?\?$", I)
+
+HINTS = {"not yet": "Not \"not yet\": say yes or no with their own verb, \"No, he doesn't play\".", "what else": "Not \"what else?\": ask about the very thing they told you.", "yes or no": "They asked whether it's so: begin with yes or no.", "a question back": "They asked you something. Answer it, don't ask it back.", "who": "They asked who: name the person.", "an order back": "They asked you to do it. Say that you will.", "another story": "That's a story of your own. Say something to what they just told you."}
 
 
 def miss(means, english):
     """What's missing in the answer, or nothing."""
     first = re.split(r"(?<=[.?!])\s", english.strip())[0]
+    if EMPTY.search(english) or STOCK.search(english.strip()) and "?" not in means and len(means.split()) > 2: return "what else"
+    if HABIT.search(means) and YET.search(english.strip()): return "not yet"
     if ORDER.search(means) and BACK.search(english) and not english.split(".")[0].endswith("?"): return "an order back"
     if ASKS.search(means) and not SAYS.search(first): return "yes or no"
     if "?" in means and re.fullmatch(r"[^.?!]+\?", english.strip()) and not WANTS.search(means): return "a question back"
@@ -25,7 +32,7 @@ def miss(means, english):
     return ""
 
 # For the app: the same rules, and what each finds in a few pairs.
-RULES = {k: v.pattern for k, v in (("asks", ASKS), ("says", SAYS), ("who", WHO), ("person", PERSON), ("order", ORDER), ("back", BACK), ("wants", WANTS), ("told", TOLD), ("story", STORY))}
+RULES = {k: v.pattern for k, v in (("asks", ASKS), ("says", SAYS), ("who", WHO), ("person", PERSON), ("order", ORDER), ("back", BACK), ("wants", WANTS), ("told", TOLD), ("story", STORY), ("empty", EMPTY), ("habit", HABIT), ("yet", YET), ("stock", STOCK))}
 
 
 if __name__ == "__main__":

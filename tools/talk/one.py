@@ -3,7 +3,7 @@ The person's instructions, the examples and the phrases stay the same for a whol
 Order "men": meant, English, Nepali. Order "enm": English, Nepali, and what was meant last, while the person already speaks."""
 import os, pathlib, re, sys
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
-import bank, free, two
+import bank, called, free, two
 
 BANK = int(os.environ.get("BANK", "0")); NEAR = "How people talk about such things, for the words and the sound, not to repeat: "
 ORDER = os.environ.get("ORDER", "e"); STYLE = int(os.environ.get("STYLE", "0")); SHOWS = int(os.environ.get("SHOWS", "0"))
@@ -46,8 +46,8 @@ THINK = """
 
 They speak Nepali to you. You answer in English, and somebody else says it in Nepali for you, so use plain words that mean just what they say. Write two short lines and nothing else.
 First line: what they said, in English. Nepali leaves out who does it: without a person it's usually about themselves; -ऊँ न and -औँ न mean let's.
-Second line: what you say back, the way a {role} talks at home: two to four words, like people who know each other well and leave out all that goes without saying. One such line, no second one, and a question whenever you'd want to know more. Never their own line again, not as a question either: they know what they said.
-Every line of theirs tells you something of their own life or asks you something. News: react to it and want to know more. A question: answer it. How something looks, or what to do: say what you think. Something hurts or went wrong: look after them, or tease them a little. They ask about you: tell one thing that happened, in up to eight words. A secret: promise to tell nobody. What you weren't told, you don't know, and you say so. Asked whether something is so, begin with it: yes, I did; no, not yet. Never "he" or "she": call people what they are, "your son", "the neighbour", "your boss". Tell them to do a thing only when they ask what to do. Otherwise ask one small thing about it, or tease them. Say it straight: no "that sounds like", no "I imagine", no "you say". No advice like a counsellor, no "dear", no "Oh". Don't send them to eat, rest or sleep, and don't call them tired, unless they said so themselves."""
+Second line: what you say back, the way a {role} talks at home: {length} Never their own line again, not as a question either: they know what they said.
+Every line of theirs tells you something of their own life or asks you something. News: react to it and want to know more. A question: answer it. How something looks, or what to do: say what you think. Something hurts or went wrong: look after them, or tease them a little. They ask about you: tell one thing that happened, in up to eight words. A secret: you won't tell. What you weren't told, you don't know, and you say so. Asked whether something is so, begin with it, and with their own verb: "yes, he plays", "no, I didn't go". Never "he" or "she": "your son", "your boss", or the name. {called} Tell them to do a thing only when they ask what to do. Otherwise ask one small thing about it, or tease them. Say it straight: no "that sounds like", no "I imagine", no "you say". No advice like a counsellor, no "dear", no "Oh". Don't send them to eat, rest or sleep, and don't call them tired, unless they said so themselves.""".replace("{called}", called.TELL)
 
 
 # No word on how to answer which kind of line. Shorter still (without "react", "opinion", "their own line") she only said their line back: "You went to the temple."
@@ -56,6 +56,11 @@ BARE = """
 They speak Nepali to you. You answer in English, and somebody else says it in Nepali for you, so use plain words that mean just what they say. Answer with two short lines and nothing else.
 Second line: what you really say back to them as this {role}, one or two short sentences, at most eight words each. React to the very thing they said, with your own opinion or because you want to know more. Don't tell them their own line again. What stands nowhere here, you don't know. Not like a counsellor.
 First line, before that: what they said, in English. Nepali leaves out who does it: without a person it's usually about themselves; -ऊँ न and -औँ न mean let's."""
+
+
+# How long an answer is. Told two to four words and "very short", she gave a beginner scraps: "Tap fixed." "Tap good." Somebody who begins needs whole sentences more than anybody.
+LENGTH = {"": "two to four words, like people who know each other well and leave out all that goes without saying. One such line, no second one, and a question whenever you'd want to know more.",
+          "beginner": "one easy sentence of two to four everyday words, whole and with a verb, the way you'd say it to somebody who is learning. One such line, no second one, and mostly a small question about what they just said."}
 
 
 def rule():
@@ -67,23 +72,38 @@ def rule():
 
 def system(who, mind=None, level=""):
     k = free.kin(who, mind)[0]; m = {x: y for x, y in (mind or {}).items() if x != "aim"}
-    return free.brief(who, m) + two.LEVELS[level] + rule().format(role=k[1], to=k[3], says=free.SAYS[free.PEOPLE[who]["says"]], phrases="\n".join(f"{a} = {b}" for a, b in style()))
+    return free.brief(who, m) + two.LEVELS[level] + rule().format(role=k[1], to=k[3], says=free.SAYS[free.PEOPLE[who]["says"]], length=LENGTH.get(level, LENGTH[""]), phrases="\n".join(f"{a} = {b}" for a, b in style()))
 
 
 # What a line does, read off its verb: बन्द गरिदिनुस् न asks them to do it, बनाइदिऊँ? offers it. Without this they give the order back.
 ACTS = [[r"(?<!भन्)(?<!हेर्)(?<!सुन्)(?:नुहोस्|नुस्|नुहोला)(?: न| है| ल)*[ ।.!]*$", "They ask you to do that. Say you'll do it, or why you can't just now."],
         [r"^(?!.*(?<![\u0900-\u097f])(?:के|कसरी|कहाँ|कहिले|कुन|कति|किन)(?![\u0900-\u097f])).*(?:ऊँ|उँ|ूँ)(?: त| कि| है)*[ ]*\?$", "They ask if they should do that. Say yes please, or better not."],
         [r"^(?!.*(?<![\u0900-\u097f])(?:के|कति|कहिले|कहाँ|कुन|को)(?![\u0900-\u097f])).*(?:खानुहुन्छ|पिउनुहुन्छ|खाने|पिउने)(?: त| कि| हो)*[ ]*\?$", "They offer it to you. Take it, or say no thanks."],
-        [r"^(?!.*(?<![\u0900-\u097f])(?:के|कति|कतिवटा|कहिले|कहाँ|कता|को|कसको|कसले|कसलाई|कसरी|किन|कस्तो|कत्रो|कुन)(?![\u0900-\u097f])).* .*\?$", "They ask whether that's so. Begin with yes or no and their own verb: \"Yes, I went\", never \"Yes, I did\"."]]
+        [r"(?:इ|ि)दिन्छु(?: है| नि| त| ल)*[ ।.!]*$", "They offer to do that for you. Say yes, thank you, or that you'll do it yourself."],
+        [r"(?:पछि|भोलि|फेरि|अर्को) ?(?:भेटौँ|कुरा गरौँ)[^ ]*(?: है| ल)*[ ।.!]*$|^(?:ल|ए|अब|म|त|अहिले|आमा|बुवा|घर|फोन|मलाई|मैले|,| )*(?<![\u0900-\u097f])(?:जान्छु|जानुपर्छ|जानुपर्यो|जानुपर्‍यो|हिँडेँ|निस्किएँ|निस्कन्छु|राख्छु|राखेँ|लागेँ)(?: है| नि| त| अब| ल|,)*[ ।.!]*$", "They are leaving now. Say goodbye the way one does at home, and ask nothing."],
+        [r"^(?!.*(?<![\u0900-\u097f])(?:के|कति|कतिवटा|कहिले|कहाँ|कता|को|केको|कहिलेको|कसको|कसले|कसलाई|कसरी|किन|कस्तो|कत्रो|कुन)(?![\u0900-\u097f])).* .*\?$", "They ask whether that's so. Begin with yes or no and their own verb: \"Yes, I went\", never \"Yes, I did\"."]]
+# म खाना खाएँ was read as "I will eat food" three times out of three, and the answer was "what food do you want?". The ending says it: done, and by themselves.
+PAST = r"(?:[\u0915-\u0939]ेँ|[\u0915-\u0939]ें|एँ|एं)(?: नि| त| है| क्या)*[ ।.!]*$"
+QUESTION = r"\?\s*$|(?<![\u0900-\u097f])(?:के|कि|को|कहाँ|कहिले|किन|कस्तो|कति)(?![\u0900-\u097f])"
+NOT_THEIRS = ("हो", "होइन", "होला", "हुन्छ")
+def about(l):
+    """Whom a question is about, read off its last verb: लगाउँछ? is he, लगाउनुहुन्छ? is you. "हेलमेट लगाउँछ?" about Suresh was read as "do you wear a helmet?"."""
+    import check
+    if not re.search(QUESTION, l) or two.LOST.search(l): return False
+    w = [check.plain(x) for x in check.WORD.findall(l)]; v = next((x for x in reversed(w) if check.tags(x) and x not in ("न", "नि", "त")), None); t = check.tags(v) if v else set()
+    return bool(t) and t <= {"3l", "3m"} and v not in check.HAPPENS and v not in map(check.plain, NOT_THEIRS)
 def act(l): return "" if two.LOST.search(l) else next((t for p, t in ACTS if re.search(p, l)), "")
 
 
 def note(talk, mind=None, recall=()):
     """What only this turn needs. It goes with the learner's line, after everything that stays."""
     l = talk[-1]["content"]; w = two.words_in(l) + two.words_for(l); out = []; last = next((m["en"] for m in reversed(talk) if m.get("en")), "")
-    if last and two.LOST.search(l): out.append(f'They didn\'t understand your last line, "{last}". Say it again, shorter and easier, nothing new.')
+    if last and two.UNCLEAR.search(l): out.append(f'They don\'t understand your last line, "{last}". Say what you meant with other, easier words, nothing new, and not that line again.')
+    elif last and two.LOST.search(l): out.append(f'They didn\'t understand your last line, "{last}". Say it again, shorter and easier, nothing new.')
     if l == two.ENTER: out.append("They said nothing yet, so your first line is only: nothing yet. Your second line opens the talk: tell one thing of your day, or ask about what they told you last time. At most seven words, and they weren't there, so say what it's about. Not \"come in\", not \"sit\".")
     if act(l): out.append(act(l))
+    if re.search(PAST, l): out.append("Their last verb is past: they did that already, themselves.")
+    if about(l): out.append("Their question isn't about you: it asks about somebody or something else that was just spoken of.")
     if w: out.append("; ".join(f"{a} = {b}" for a, b in w))
     b = bank.near(l) if BANK and l != two.ENTER and not two.LOST.search(l) else []
     if b: out.append(NEAR + " / ".join(f"{x} = {y}" for x, y in b))
@@ -111,12 +131,12 @@ SHOULD = r"(^|[.?!,] )(?:(?:[Mm]ake|[Bb]e) sure (?:that )?(?:you |to )?|(?:Maybe
 
 
 # What English says about news and nobody at home does. "That is good news. Tell me more about it." came out as त्यो त राम्रो खबर हो। यसबारे थप भन न।, now कति राम्रो! भन न।
-LOOSE = [[r"(^|[.?!] )That(?: is|'s) (?:very |so |really |quite )?(?:a )?(?:good|great|nice|lovely|wonderful|fantastic)(?: news| thing)?(?: for you)?[.!](?= |$)", "$1How nice!"],
+LOOSE = [*called.ENGLISH, [r"(^|[.?!] )That(?: is|'s) (?:very |so |really |quite )?(?:a )?(?:good|great|nice|lovely|wonderful|fantastic)(?: news| thing)?(?: for you)?[.!](?= |$)", "$1How nice!"],
          [r"(^|[.?!] )That sounds (?:very |so |really |quite )?(?:good|great|nice|lovely|wonderful|fantastic)[.!](?= |$)", "$1How nice!"],
          [r"(^|[.?!] )That(?: is|'s) (?:very |so |really |quite |too )?(?:bad|terrible|awful|not good)(?: news)?[.!](?= |$)", "$1How bad!"],
          [r"(^|[.?!] )That(?: is|'s) (?:very |so |really |quite )?(?:strange|odd|weird)[.!](?= |$)", "$1How strange!"],
          [r"(^|[.?!] )That(?: is|'s) (?:very |so |really |quite )?(scary|hard|difficult|expensive|beautiful)[.!](?= |$)", "$1How $2!"],
-         [r"(^|[.?!] )(?:You (?:must|can) t|T|Now t|Please t|Come, t|Come t)ell me (?:some |all |a bit |a little )?(?:more|about it|about that)(?: about (?:it|that|this))?[.!](?= |$)", "$1Tell me."], [r"(^|[.?!] )Good for you[.!](?= |$)", "$1Very good."], [r"(^|[.?!] )Good (?:job|work|choice)[.!?](?= |$)", "$1Very good."], [r"(^|[.?!] )Good (?:job|work|choice), ", "$1Good, "], [r"\bWhat kind of ", "Which "], [r"\bKeep it up\b", "Keep going"], [r"(^|[.?!] )(?:How unfortunate|(?:That(?: is|'s) |What )?bad luck)[.!](?= |$)", "$1How bad!"], [r"\bStop (cry|worry|shout|laugh|think|talk|complain|fight|push|hurry)ing\b", "Don't $1"], [r"(^|[.?!] )(?:I )?[Hh]ope it (?:gets|will get) ", "$1It gets "], [r"(^|[.?!] )That(?: is|'s) too much (noise|work|trouble)[.!]", "$1So much $2!"], [r"\bWhere did you (?:last )?see it\?", "Where did you put it?"], [r"(^|[.?!] )That(?: is|'s) (?:very |so |really )?(?:good|great|nice), ", "$1Good, "], [r"(?<=ell me )(?:some |a bit |a little )?more (?=about )", ""],    # बिहेको कुरा भन न।, never बिहेको बारेमा थप
+         [r"(^|[.?!] )(?:You (?:must|can) t|T|Now t|Please t|Come, t|Come t)ell me (?:some |all |a bit |a little )?(?:more|about it|about that)(?: about (?:it|that|this))?[.!](?= |$)", "$1Tell me."], [r"(^|[.?!] )Good for you[.!](?= |$)", "$1Very good."], [r"(^|[.?!] )I promise[.!](?= |$)", "$1Don't worry."], [r"(^|[.?!] )Busy day\?(?= |$)", "$1Were you busy today?"], [r"(^|[.?!] )Good (?:job|work|choice)[.!?](?= |$)", "$1Very good."], [r"(^|[.?!] )Good (?:job|work|choice), ", "$1Good, "], [r"\bWhat kind of ", "Which "], [r"\bKeep it up\b", "Keep going"], [r"(^|[.?!] )(?:How unfortunate|(?:That(?: is|'s) |What )?bad luck)[.!](?= |$)", "$1How bad!"], [r"\bStop (cry|worry|shout|laugh|think|talk|complain|fight|push|hurry)ing\b", "Don't $1"], [r"(^|[.?!] )(?:I )?[Hh]ope it (?:gets|will get) ", "$1It gets "], [r"(^|[.?!] )That(?: is|'s) too much (noise|work|trouble)[.!]", "$1So much $2!"], [r"\bWhere did you (?:last )?see it\?", "Where did you put it?"], [r"(^|[.?!] )That(?: is|'s) (?:very |so |really )?(?:good|great|nice), ", "$1Good, "], [r"(?<=ell me )(?:some |a bit |a little )?more (?=about )", ""],    # बिहेको कुरा भन न।, never बिहेको बारेमा थप
          [r"(^|[.?!] )You must be ([^.?!,]+)[.!](?= |$)", "$1Are you $2?"], [r"(^|[.?!] )You must have been ([^.?!,]+)[.!](?= |$)", "$1Were you $2?"],
          *[[r"(^|[.?!] )You should have " + a + r"([^.?!]*)[.!](?= |$)", "$1Did you not " + b + "?"] for a, b in ((r"(ask|call|check|clean|cook|help|look|open|pack|turn|wait|wash|watch)ed\b", "$2$3"), (r"(clos|us|sav)ed\b", "$2e$3"), (r"told\b", "tell$2"), (r"(gone)\b", "go$3"), (r"(take|see)n\b", "$2$3"), (r"come\b", "come$2"))]]    # खुसी भएको हुन्छ। is no way to say it
 
@@ -128,7 +148,7 @@ def spoken(en):
     en = re.sub(r"\s+", " ", en).strip(" ,"); en = re.sub(SHOULD, lambda m: (m[1] or "") + (m[2] if m[1][:1] == "," else m[2][:1].upper() + m[2][1:]), en)
     en = en[:1].upper() + en[1:]    # "Oh, that is not good": the sigh is gone
     for p, to in LOOSE: en = re.sub(p, to.replace("$", "\\"), en)
-    return en[:1].upper() + en[1:]
+    return re.sub(r"(^|[.?!] )([a-z])", lambda m: m[1] + m[2].upper(), en)
 
 
 def SAYER(en):
@@ -172,17 +192,26 @@ DOER = re.compile(r"(?<![\u0900-\u0963])(हरि|कमला)(?= (?![^।?!]*
 # A guess ends in होला: छिटो दौडिएको होला, never दौडिएको हुन्छ.
 GUESS = re.compile(r"((?:ए|े)को) हुन्छ(?=$|[।!])")
 # बुवा कहाँ हुनुहुन्छ? was answered with क्रिकेट हेरिरहेको छ, as if he were a child. What nobody does (rain, a pain) stays.
-ELDER = re.compile(r"(?<![\u0900-\u0963])(?:बुवा|बुबा|आमा)(?![\u0900-\u0963]).*नु(?:हु|भ)"); BUSY = re.compile(r"(?<!पर)(?<!भ)(?<!चल)(?<!लाग)(?<!दुख)(?<!बल)(ि|इ)रहे(?:को छ|का छन्|छ)(?![\u0900-\u0963])")
+ELDER = re.compile(r"(?<![\u0900-\u0963])(?:बुवा|बुबा|आमा|आन्टी|अंकल|अङ्कल)(?![\u0900-\u0963]).*नु(?:हु|भ)"); FINE = re.compile(r"^((?:ठिकै|ठीकै|सन्चै|राम्रै)) छ(?=[ ।]|$)")    # मिना आन्टी कस्तो हुनुहुन्छ? ठिकै हुनुहुन्छ।
+BUSY = re.compile(r"(?<!पर)(?<!भ)(?<!चल)(?<!लाग)(?<!दुख)(?<!बल)(ि|इ)रहे(?:को छ|का छन्|छ)(?![\u0900-\u0963])")
 
 
-def straight(text, line):
+# भात राम्रो छ कि? hangs in the air when no "or not" follows, and चाहिएको छ is written: at home it's चाहियो. Both from Amuse's reading of our played talks.
+FIX = [[r"(?<= )(छ|छौ|छन्) कि(?=\s*[?।]|\s*$)", "$1"], [r"(?<![\u0900-\u0963])व्यस्त(?![\u0900-\u0963])", "बिजी"], [r"(^|[।?!,] )(?:सावधानी अपनाऊ(?: बाटोमा)?|हेरचाह गर(?:्नु है| त| न)?|सावधानीपूर्वक (?:जाऊ|जानु है)|बाटोमा (?:सतर्क रह|ध्यान दिनु है))(?=[।!?]|$)", "$1राम्ररी जाऊ है"], [r"(?<![\u0900-\u0963])(?:के|कुन) कस्तो(?=[।?])", "कस्तो"], [r"पर्याप्त खायौ", "पेटभरि खायौ"], [r"चाहिएको छ(?![\u0900-\u0963])", "चाहियो"], [r"(?<![\u0900-\u0963])थकित छौ(?![\u0900-\u0963])", "थाक्यौ"], [r"(?<![\u0900-\u0963])मैले (?=(?:[^ ।?!,]+ )?[^ ।?!,]*(?:्छु|ँछु|दिनँ)(?: नि| त)?(?:[।?!]|$))", "म "], [r"नु (भयो|भएको|भएन|भएछ)(?![\u0900-\u0963])", "नु$1"],
+       *[[r"(हरू(?: [^ ।?!,]+){0,2} )" + w + r"ो छ(?=[ ।?!,]|$)", "$1" + w + "ा छन्"] for w in ("सान", "ठुल", "ठूल", "राम्र", "काल", "मिठ")],    # कुकुरहरू साना छन्, never सानो छ
+       *[[r"(?<![\u0900-\u0963])" + w + r"िरहे(?:को|की) (छु|थिएँ)(?![\u0900-\u0963])", w + "्दै $1"] for w in "गर हेर सोच पढ लेख खोज सुन बोल किन कुर काट सिक खेल".split()]]    # तरकारी हेर्दै थिएँ, shorter than हेरिरहेको थिएँ, and right for a woman too. No $1 in front of a vowel sign: Swift takes the two for one letter
+
+
+def straight(text, line, en=""):
     """गाडी चलाउनुभएको छ? is answered with छैन, not होइन. The word goes when nobody asked हो?; what follows it says it all."""
-    text = FEEL.sub(lambda m: m[1] + ("मलाई" if m[2] == "म" else m[2] + "लाई"), text); text = BUSY.sub(r"\1रहनुभएको छ", text) if ELDER.search(line) else text; text = text.replace("मालिक", "हाकिम") if "हाकिम" in line else text; text = DOER.sub(r"\1ले", GOES.sub(r"\1न", GUESS.sub(r"\1 होला", text))).replace("ें", "ेँ")    # किनें is written किनेँ, and sounds the same
-    return text if set(re.findall(r"[\u0900-\u0963]+", line)) & {"हो", "होइन", "हैन", "होला"} else YES.sub("", text)
+    text = FEEL.sub(lambda m: m[1] + ("मलाई" if m[2] == "म" else m[2] + "लाई"), text); text = FINE.sub(r"\1 हुनुहुन्छ", BUSY.sub(r"\1रहनुभएको छ", text)) if ELDER.search(line) else text; text = text.replace("मालिक", "हाकिम") if "हाकिम" in line else text; text = DOER.sub(r"\1ले", GOES.sub(r"\1न", GUESS.sub(r"\1 होला", text))).replace("ें", "ेँ")    # किनें is written किनेँ, and sounds the same
+    text = text if set(re.findall(r"[\u0900-\u0963]+", line)) & {"हो", "होइन", "हैन", "होला"} else YES.sub("", text); text = called.said(text, line, bool(ELDER.search(line)) or bool(called.ELDER_NAMED.search(line) and called.HE.search(en)))
+    for p, to in FIX: text = re.sub(p, to.replace("$", "\\"), text)
+    return text
 
 
 def parse(t):
-    if ORDER == "e": l = [x.strip() for x in t.split("\n") if x.strip()] + ["", ""]; en = spoken(l[1]); return {"means": l[0], "en": en, "text": SAYER(en) if en else ""}
+    if ORDER == "e": l = [x.strip() for x in t.split("\n") if x.strip()] + ["", ""]; en = spoken(l[1]); return {"means": called.named(l[0]), "en": en, "text": SAYER(en) if en else ""}
     if ORDER == "nem":
         l = [re.sub(r'^\s*(?:(?:first|second|third) line|in nepali|i answer|they mean|[1-3][.)])\s*:?\s*|^["“”\s]+|["“”\s]+$', "", x, flags=re.I) for x in t.split("\n") if x.strip()] + ["", "", ""]; ok = bool(re.search(r"[\u0900-\u097f]", l[0]))
         return {"means": l[2] if ok else "", "en": l[1] if ok else "", "text": l[0] if ok else ""}
@@ -201,15 +230,18 @@ GUARD = os.environ.get("GUARD", "1") == "1"    # answers.py: does the answer ans
 
 def reply(who, talk, lex, level="", tries=2, port=0, mind=None):
     """Written once. Only a heavy fault (3 or more) has it written again."""
-    import answers, check
-    global JUDGE; line = talk[-1]["content"]; old = [] if two.LOST.search(line) else talk[:-1]; JUDGE = lambda ne, en: sum(w for w, _ in check.check(straight(ne, line), old, free.PEOPLE[who]["says"], lex, en) if w > 1)
+    import answers, check, memory
+    global JUDGE; line = talk[-1]["content"]; old = [] if two.LOST.search(line) else talk[:-1]; JUDGE = lambda ne, en: sum(w for w, _ in check.check(straight(ne, line, en), old, free.PEOPLE[who]["says"], lex, en) if w > 1)
     ms, all_ = 0, []
     for i in range(tries):
         q = reading(who, talk, level, mind)
-        if i: a = next((y[13:] for y in all_[-1]["faults"] if y.startswith("again about: ")), ""); q[-1]["content"] += f" (Not about {a} again, answer what they said.)" if a else " (That's only what they said. What do you say to it?)" if "their own line" in all_[-1]["faults"] else next((f" ({answers.HINTS[y[9:]]})" for y in all_[-1]["faults"] if y.startswith("missing: ")), " (Say it another way.)")
-        r = free.ask(q, port, temperature=.4 if i == 0 else .8, seed=5 + i + len(talk) + 100 * int(os.environ.get("SEED", "0")), max_tokens=130); ms += r["ms"]; p = parse(r["text"]); p["text"] = straight(p["text"], talk[-1]["content"])
+        if i: a = next((y[13:] for y in all_[-1]["faults"] if y.startswith("again about: ")), ""); q[-1]["content"] += f" (Not about {a} again, answer what they said.)" if a else " (Their line is a question to you. Put the question into English first, then answer it.)" if "took a question for an answer" in all_[-1]["faults"] else " (They didn't understand that. Use other words.)" if "the same words again" in all_[-1]["faults"] else " (That's only what they said. What do you say to it?)" if "their own line" in all_[-1]["faults"] else next((f" ({answers.HINTS[y[9:]]})" for y in all_[-1]["faults"] if y.startswith("missing: ")), " (Call them by name, the way your family does.)" if any(y.startswith("not by name") for y in all_[-1]["faults"]) else " (Say it another way.)")
+        r = free.ask(q, port, temperature=.4 if i == 0 else .8, seed=5 + i + len(talk) + 100 * int(os.environ.get("SEED", "0")), max_tokens=130); ms += r["ms"]; p = parse(r["text"]); p["text"] = straight(p["text"], talk[-1]["content"], p["en"])
         f = check.check(p["text"], [] if two.LOST.search(talk[-1]["content"]) else talk[:-1], free.PEOPLE[who]["says"], lex, p["en"]); all_.append({**p, "faults": [y for _, y in f], "w": sum(x for x, _ in f), "out": r.get("out"), "in": r.get("in")})
-        if ORDER == "e" and echo(p["en"], p["means"]): all_[-1]["w"] += 3; all_[-1]["faults"].append("their own line")
+        # "Whom did you lose to?" was put into English as "Yes, I lost", and then anything comes back. Of 45 questions in our played talks 3 went that way, and nothing else was taken for one.
+        if ORDER == "e" and GUARD and " " in p["means"] and "?" not in p["means"] and memory.ASKS.search(line) and not two.LOST.search(line) and line != two.ENTER: all_[-1]["w"] += 3; all_[-1]["faults"].append("took a question for an answer")
+        elif ORDER == "e" and echo(p["en"], p["means"]): all_[-1]["w"] += 3; all_[-1]["faults"].append("their own line")
         elif ORDER == "e" and GUARD and p["en"] and (x := answers.miss(p["means"], p["en"])): all_[-1]["w"] += 3; all_[-1]["faults"].append("missing: " + x)
+        if two.UNCLEAR.search(line) and any(m.get("en") and two.bag(m["en"]) == two.bag(p["en"]) for m in talk[-3:]): all_[-1]["w"] += 3; all_[-1]["faults"].append("the same words again")
         if all_[-1]["w"] < 3 and p["en"]: break
     b = min(all_, key=lambda x: x["w"]); return {**b, "ms": ms, "tries": all_}

@@ -6,7 +6,7 @@ A home is a dictionary, kept as a file: {"aama": {"kept": [{"by": "you"|"them", 
 python3 tools/talk/agent.py <home.json> <person> <2026-12-26T19:10> "line" ...    one visit: they speak first, then answer each line, then remember"""
 import datetime, json, os, pathlib, re, sys
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
-import check, free, one, teacher, two
+import called, check, free, one, teacher, two
 
 REPLY = one.reply if os.environ.get("ONE") else free.reply
 
@@ -34,7 +34,16 @@ def who_is(who, home=None):
     p = free.PEOPLE[who]; return f'{free.filled(who, p["who"], (home or {}).get("kin", {}).get(who))} You are {p["how"]}. {" ".join(p["always"])} These days: {" ".join(p["wants"])}'
 
 
-DAY = "\n\nIt's {when}. What happened to you today? Write two small, ordinary things, in simple English, one a line, eight to twelve words each, each starting with \"I\", as you would tell it. The first is about {a}, the second about {b}. Say exactly what happened, with who or what, so that somebody could ask about it. They have to fit who you are and the season in Kathmandu. No big news, nobody ill, nothing about the person you talk to."
+# "I saw Mrs. Sharma's red kite" was true, and nobody tells it. What's told at home has a point. Four are asked for and two kept, because some still only say what they saw.
+DAY = "\n\nIt's {when}. What of today would you tell at home tonight? Write four small things in simple, everyday English, one a line, six to twelve words each, and nothing else: no greeting, no word before them. The first two are about {a}, the other two about {b}. Say who did what: you (\"I\") or somebody by name. Something went wrong, was funny, cost too much or was a surprise, like \"The boy gave me three onions and took money for four\" or \"Rohan locked himself out on the roof again\", but not these two. Each is whole by itself, for somebody who wasn't there. Nothing you only saw, heard or noticed, and nothing about the weather. No big news, nobody ill, nothing about the person you talk to. " + called.TELL
+FLAT = re.compile(r"^I (?:\w+ly |just |also )?(?:think|thought|wonder|wondered|hope|saw|see|watched|noticed|heard|looked|observed|enjoyed|felt|smelled|admired|passed|greeted|counted|inspected)\b|^[A-Z]\w+(?: uncle| aunty)?, (?!the\b|I\b|my\b|our\b)|\blet me tell\b|^(?:Well|Here|So|Okay|Today was|It was an? (?:quiet|busy|normal|good|long))\b|\bthings happened\b|\b(?:Tihar|Dashain|Teej|Holi|festival)\b|\b(?:Mrs?|Ms|nephew|niece|relative|husband|wife|chill|breeze|fog|cold (?:air|wind|weather|morning|evening|afternoon))\b", re.I)
+
+
+def day_lines(text):
+    """The first good one of each pair. A flat one is better than none only when all four are."""
+    all_ = [called.named(l.replace("*", "").strip('"\u201c\u201d ')) for l in lines("\n".join(x for x in text.split("\n") if not x.rstrip().endswith(":")), 4, 18)]; good = [l for l in all_ if not FLAT.search(l)]
+    if len(all_) == 4 and len(good) > 1: a, b = [l for l in all_[:2] if l in good], [l for l in all_[2:] if l in good]; good = a[:1] + b[:1] + a[1:] + b[1:]
+    return good[:2]
 
 
 def drawn(who, now):
@@ -47,8 +56,8 @@ def day(home, who, now, port=0):
     me = home.setdefault(who, {"kept": [], "days": {}, "talks": 0}); k = now.date().isoformat()
     if k not in me["days"]:
         a, b = drawn(who, now)
-        r = free.ask([{"role": "system", "content": who_is(who, home) + DAY.format(when=when(now), a=a, b=b)}, {"role": "user", "content": "Your day."}], port, temperature=.9, seed=now.toordinal() + len(who), max_tokens=90)
-        me["days"][k] = [l for l in lines(r["text"], 2, 18) if l.startswith("I ")]
+        r = free.ask([{"role": "system", "content": who_is(who, home) + DAY.format(when=when(now), a=a, b=b)}, {"role": "user", "content": "Your day."}], port, temperature=.7, seed=now.toordinal() + len(who), max_tokens=130)
+        me["days"][k] = day_lines(r["text"])
     return me["days"][k]
 
 

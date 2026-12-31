@@ -9,7 +9,8 @@ struct TalkTests {
     struct Wrong: Decodable { var at, weight: Int; var what: [String] }
     struct Talk: Decodable { var who, level: String; var turns: [Row], faults: [Wrong], notes: [String] }
     struct Slip: Decodable { let line: String, isSlip: Bool; init(from d: any Decoder) throws { var c = try d.unkeyedContainer(); line = try c.decode(String.self); isSlip = try c.decode(Bool.self) } }
-    struct File: Decodable { var sounds, plain, english: [[String]]; var reading: [Msg], slips: [Slip], drawn: [[String]]; var talks: [Talk]; var close: [Close], again: [Again], spoken, misses: [[String]] }
+    struct File: Decodable { var sounds, plain, english: [[String]]; var reading: [Msg], slips: [Slip], drawn: [[String]]; var talks: [Talk]; var close: [Close], again: [Again], spoken, misses, said, asked, fault: [[String]]; var days: [Day] }
+    struct Day: Decodable { var text: String, kept: [String]; init(from d: Decoder) throws { var c = try d.unkeyedContainer(); text = try c.decode(String.self); kept = try c.decode([String].self) } }
     struct Close: Decodable { var a, b: String, score: Double; init(from d: Decoder) throws { var c = try d.unkeyedContainer(); a = try c.decode(String.self); b = try c.decode(String.self); score = try c.decode(Double.self) } }
     struct Again: Decodable { var talk: [[String]], english, found: String; init(from d: Decoder) throws { var c = try d.unkeyedContainer(); talk = try c.decode([[String]].self); english = try c.decode(String.self); found = try c.decode(String.self) } }
     let f = try! JSONDecoder().decode(File.self, from: Data(contentsOf: Bundle.module.url(forResource: "talk", withExtension: "json", subdirectory: "Fixtures")!)), rules = TalkRules.shared
@@ -30,6 +31,24 @@ struct TalkTests {
     @Test func whatComesBackIsWeighedTheSame() {
         for x in f.close { #expect(abs(rules.closeness(x.a, x.b) - x.score) < 0.001, "\(x.a) and \(x.b)") }
         for x in f.again { #expect(rules.again(x.english, after: x.talk.map { TalkTurn(reply: "x", means: $0[1], english: $0[0]) }) ?? "" == x.found, "\(x.english)") }
+    }
+    /// The owner heard "मैले देखेँ श्रीमती शर्माको रातो चङ्गा" and "भतिजालाई आज मिठाई खाएको देखेँ" in build 27: nobody is called that at home, and nobody tells it.
+    @Test func peopleAreCalledAsAtHome() {
+        for x in f.said { #expect(rules.called(x[0], after: "") == x[1], "\(x[0])") }
+        for x in f.asked { #expect(rules.straight(x[1], after: x[0], english: x[2]) == x[3], "\(x[1])") }
+        for x in f.fault { #expect(rules.calledWrong(x[0], x[1]).map { "not by name: " + $0 } ?? "" == x[2], "\(x[0])") }
+        for x in f.days { #expect(rules.dayLines(x.text) == x.kept, "\(x.text)") }
+        #expect(rules.faults("श्रीमती शर्माको रातो चङ्गा देखेँ।", after: [], english: "I saw Mrs. Sharma's red kite.").contains { $0.weight == 3 && $0.what.hasPrefix("not by name") })
+        #expect(rules.faults("आज भतिजालाई मिठाई खाएको देखेँ।", after: [], english: "I saw my nephew eat sweets today.").contains { $0.weight == 3 && $0.what.hasPrefix("not by name") })
+        #expect(rules.dayLines("I saw Mrs. Sharma's red kite today.\nI saw my nephew eat sweets today.").isEmpty); #expect(rules.spoken("I saw Mrs. Sharma's red kite.") == "I saw Sharma aunty's red kite."); #expect(rules.read("Mrs. Sharma is my aunt.\nI know.\n").means == "Sharma aunty is my aunt.")
+        #expect(rules.called("काका आए।", after: "मेरो काका आउनुभयो") == "काका आउनुभयो।"); #expect(rules.file.one.contains("Mina aunty") && !rules.file.one.contains("{called}"))
+        #expect(["भात राम्रो छ कि?", "ठिकै छौ कि?", "घरमा छ कि छैन?", "चिया चाहिएको छ?", "थकित छौ?", "कुकुरहरू एकदमै सानो छ।", "तरकारी हेरिरहेको थिएँ।", "म बसिरहेको छु।", "सीता आउनु भयो।", "हेरचाह गर त।", "के कस्तो?", "बाटोमा सतर्क रह।", "आज व्यस्त थियौ?", "बच्चाको हेरचाह गर न।"].map { rules.straight($0, after: "x") } == ["भात राम्रो छ?", "ठिकै छौ?", "घरमा छ कि छैन?", "चिया चाहियो?", "थाक्यौ?", "कुकुरहरू एकदमै साना छन्।", "तरकारी हेर्दै थिएँ।", "म बसिरहेको छु।", "सीता आउनुभयो।", "राम्ररी जाऊ है।", "कस्तो?", "राम्ररी जाऊ है।", "आज बिजी थियौ?", "बच्चाको हेरचाह गर न।"])
+        #expect(rules.straight("ठिकै छ त।", after: "मिना आन्टी कस्तो हुनुहुन्छ?") == "ठिकै हुनुहुन्छ त।" && rules.straight("ठिकै छ।", after: "तिम्रो घर कस्तो छ?") == "ठिकै छ।")
+        #expect(rules.isUnclear("बुझिनँ") && rules.isUnclear("त्यो भनेको के हो?") && !rules.isUnclear("हजुर?") && !rules.isUnclear("फेरि भन्नुस् न")); #expect(rules.act("म भाँडा माझिदिन्छु।")?.contains("offer to do that") == true)
+        #expect(["हेलमेट लगाउँछ कि नाइँ?", "सुक्यो त?", "के खायो उसले", "खाना खानुभयो?", "भोक लाग्यो?", "तिमी जान्छौ?", "यो के हो?", "रोहन आयो"].map(rules.isAboutSomeoneElse) == [true, true, true, false, false, false, false, false])
+        #expect(["म खाना खाएँ", "चिया खाएँ नि।", "भात खान्छु", "को आयो?"].map { rules.note([TalkTurn(learner: $0)]).contains("Their last verb is past") } == [true, true, false, false])
+        for w in ["aama", "buwa"] { #expect(!(rules.people[w]!.always + rules.people[w]!.wants).contains { $0.contains("Mrs") || $0.contains("nephew") }) }
+        for l in TalkCourse.shared.lessons.flatMap(\.abilities).flatMap(\.topics) { #expect(!["Mrs", "Mr.", "nephew", "niece", "cousin"].contains(where: l.contains), "\(l)") }
     }
     @Test func aDayIsAboutTheSame() { for x in f.drawn { let p = x[1].split(separator: "-").map { Int($0)! }, d = Household.drawn(x[0], cal.date(from: DateComponents(year: p[0], month: p[1], day: p[2], hour: 20))!, rules, cal); #expect([d.0, d.1] == [x[2], x[3]], "\(x)") } }
     /// What a model that thinks in English lets slip.
@@ -140,9 +159,21 @@ struct TalkTests {
     }
     /// Said in a few ways, the one without a fault is taken: she doesn't call her own child तपाईं.
     @MainActor @Test func theWayWithoutAFaultIsSaid() async throws { #expect(try await talk(Told([said("Sit down.", "बस्नुहोस्।/बस न।")])).answer("म आएँ").line.ne == "बस न।") }
+    /// "Whom did you lose to?" isn't "Yes, I lost": then it's read again.
+    @MainActor @Test func aQuestionIsNoAnswer() async throws {
+        let m = Told([said("Who played?", "कसले खेल्यो?", means: "Yes, I lost."), said("Hari uncle won.", "हरि अंकलले जित्यो।", means: "Whom did you lose to?")]), r = try await talk(m).answer("कोसँग हार्नुभयो?")
+        #expect(r.line.en == "Hari uncle won." && r.line.ne == "हरि अंकलले जित्नुभयो।"); #expect(await m.asked.last!.contains("Their line is a question"))
+    }
     /// Asked to close the window, they don't tell the learner to close it.
     @Test func whatALineAsksOfThem() {
-        #expect(["झ्याल बन्द गरिदिनुस् न।", "ढोका लगाउनुहोस्", "चिया बनाइदिऊँ?", "पानी खानुहुन्छ?", "के गरूँ?", "के खानुहुन्छ?", "अलि बिस्तारै भन्नुस् न", "म आउँछु।", "खाना पाक्यो?"].map { l in rules.file.acts.firstIndex { $0[1] == rules.act(l) } } == [0, 0, 1, 2, nil, nil, nil, nil, 3])
+        #expect(["झ्याल बन्द गरिदिनुस् न।", "ढोका लगाउनुहोस्", "चिया बनाइदिऊँ?", "पानी खानुहुन्छ?", "के गरूँ?", "के खानुहुन्छ?", "अलि बिस्तारै भन्नुस् न", "म आउँछु।", "ल, अब जानुपर्छ।", "पछि भेटौँला", "भोलि डाक्टरकहाँ जानुपर्छ", "म बजार जान्छु", "खाना पाक्यो?"].map { l in rules.file.acts.firstIndex { $0[1] == rules.act(l) } } == [0, 0, 1, 2, nil, nil, nil, nil, 4, 4, nil, nil, 5])
+        // Their dog's name stays a name.
+        let dog = [TalkTurn(learner: "हाम्रो घरमा कुकुर छ, नाम टाइगर"), TalkTurn(reply: "ठुलो छ?", means: "Your house has a dog, named Tiger.", english: "Is it big?")]
+        #expect(TalkRules.names(dog) == ["Tiger": "टाइगर"]); #expect(["बाघ ठुलो छ?", "टाइगर ठुलो छ?", "टाइगरलाई के मन पर्छ?"].map { n in rules.faults(n, after: dog, english: "Tiger is big?").contains { $0.what.hasPrefix("another name") } } == [true, false, false])
+        #expect(TalkRules.names([TalkTurn(learner: "काठमाडौँ गएँ"), TalkTurn(reply: "", means: "I went to Nepal.", english: "")]).isEmpty)
+        // Hari isn't a cat, but "it's good" and "Tiger's sleeping" belong to nobody.
+        let whose = { [rules] (n: String, e: String) in rules.faults(n, after: [], english: e).contains { $0.what == "whose is it?" } }
+        #expect(whose("हरि बिरालो हो।", "It's Hari's cat.") && !whose("हरिको बिरालो हो।", "It's Hari's cat.") && !whose("राम्रो छ।", "It's good.") && !whose("टाइगर सुतिरहेको छ।", "Tiger's sleeping.") && !whose("मेरो घर।", "Your son's house."))
     }
     /// The button "How do I say…": the word itself, and never "ask your father". To an elder nobody says तिमी.
     @MainActor @Test func howDoISay() async throws {
@@ -155,13 +186,19 @@ struct TalkTests {
         let c = Checked.shared; #expect(c.all.count > 300)
         #expect(["are you well?", "I'm tired", "window", "honey bee keeper", ""].map { c.line(for: $0, nil, rules)?.ne } == ["सन्चै हुनुहुन्छ?", "थकाइ लाग्यो।", "झ्याल", nil, nil]); #expect(c.meaning(of: "महँगो")?.en == "expensive")
         #expect(["what does महँगो mean?", "महँगो भनेको के हो?", "window लाई नेपालीमा के भन्छन्?"].map { rules.asksMeaning($0) ?? rules.howTo($0) } == ["महँगो", "महँगो", "window"]); #expect(rules.asksMeaning("आमाले भनेको कुरा के हो?") == nil)
-        // The 28 lines the owner passed on 29 December, each for every way it's asked, and never for the near miss.
-        for (ne, ways) in [("धन्यवाद।", ["thank you", "thanks"]), ("भोक लाग्यो।", ["I'm hungry"]), ("तिर्खा लाग्यो।", ["I'm thirsty"]), ("निद्रा लाग्यो।", ["I'm sleepy"]), ("अलि बिस्तारै भन्नुस् न।", ["please speak slowly", "slowly, please"]), ("फेरि भन्नुस् न।", ["say that again", "can you repeat that?"]), ("कति हो?", ["how much is it?", "how much is this?"]), ("एकछिन है।", ["wait a moment", "one moment"]), ("ढिलो भयो, सरी है।", ["sorry I'm late"]), ("भोलि भेटौँला।", ["see you tomorrow"]), ("आफ्नो ख्याल राख्नुस् है।", ["take care"]), ("तपाईंको याद आयो।", ["I missed you"]),
+        // The 69 lines the owner passed on 29 and 31 December, each for every way it's asked, and never for the near miss.
+        let asked: [(String, [String])] = [("को आएको?", ["who came?"]), ("सबै ठिक छ?", ["is everyone all right?"]), ("हामी चार जना छौँ।", ["there are four of us"]), ("ल्याइदिनुस् न।", ["could you bring it, please"]), ("शनिबार जाऊँ न।", ["let's go on Saturday"]), ("पछि फोन गर्छु भनिदिनुस् है।", ["tell them I'll call later, okay?"]), ("बिहान छ बजे उठ्छु।", ["I get up at six"]), ("त्यसपछि घर आयौँ।", ["then we came home"]), ("केही चाहिँदैन।", ["I don't need anything"]), ("बिग्रियो।", ["it's broken"]), ("पानी परेन भने जाऊँ।", ["let's go if it doesn't rain"]), ("कहिल्यै गएको छैन।", ["I've never been there"]), ("तपाईंलाई के लाग्छ?", ["what do you think?"]), ("दुवै राम्रो छ।", ["both are good"]), ("सिधै जानुस्।", ["go straight on"]), ("फोटो खिचौँ।", ["let's take a photo"]), ("सानोमा धेरै खेल्थेँ।", ["I played a lot when I was small"]), ("हजुर?", ["what was that?", "what did you say?"]), ("त्यो भनेको के हो?", ["what does that mean?"]), ("यसलाई नेपालीमा के भन्छ?", ["what do you call this?"]), ("बुझेँ।", ["I understand", "got it"]), ("बिर्सेँ।", ["I forgot"]), ("हो र?", ["really?"]), ("किन?", ["why?"]), ("कस्तो लाग्यो?", ["how did you like it?", "how was it?"]), ("उहाँ को हुनुहुन्छ?", ["who is that?", "who are they?"]), ("कहाँ बस्नुहुन्छ?", ["where do you live?"]), ("के काम गर्नुहुन्छ?", ["what do you do?", "what work do you do?"]), ("म गर्छु।", ["I'll do it"]), ("म ल्याइदिन्छु।", ["I'll bring it", "I'll get it for you"]), ("सक्दिनँ।", ["I can't"]), ("मलाई जान मन छ।", ["I want to go", "I'd like to go"]), ("म गइनँ।", ["I didn't go"]), ("खाइसकेँ।", ["I've already eaten"]), ("चिन्ता नगर्नुस्।", ["don't worry"]), ("टेन्सन नलिनुस्।", ["don't stress"]), ("बिस्तारै ठीक हुन्छ।", ["it'll get better", "it'll be fine"]), ("भोलि मिल्दैन।", ["tomorrow doesn't work"]), ("आउँछु होला।", ["I'll probably come"]), ("अब जानुपर्छ।", ["I have to go now", "I have to go"]), ("उहाँले आउँछु भन्नुभयो।", ["they said they're coming"])]
+        for (ne, ways) in asked + [("धन्यवाद।", ["thank you", "thanks"]), ("भोक लाग्यो।", ["I'm hungry"]), ("तिर्खा लाग्यो।", ["I'm thirsty"]), ("निद्रा लाग्यो।", ["I'm sleepy"]), ("अलि बिस्तारै भन्नुस् न।", ["please speak slowly", "slowly, please"]), ("फेरि भन्नुस् न।", ["say that again", "can you repeat that?"]), ("कति हो?", ["how much is it?", "how much is this?"]), ("एकछिन है।", ["wait a moment", "one moment"]), ("ढिलो भयो, सरी है।", ["sorry I'm late"]), ("भोलि भेटौँला।", ["see you tomorrow"]), ("आफ्नो ख्याल राख्नुस् है।", ["take care"]), ("तपाईंको याद आयो।", ["I missed you"]),
             ("कति बज्यो?", ["what time is it?"]), ("टाउको दुख्यो।", ["my head hurts"]), ("मलाई सन्चो छैन।", ["I'm sick"]), ("आज जाडो छ।", ["it's cold today"]), ("बाटोमा छु।", ["I'm on my way"]), ("घर आउँदै छु।", ["I'm coming home"]), ("खाना मिठो छ।", ["the food is delicious", "the food is good"]), ("अलि थप्नुस् न।", ["a little more, please"]), ("भो, पुग्यो।", ["no thank you"]), ("बाथरुम कता छ?", ["where is the bathroom?"]), ("कहाँ हुनुहुन्छ?", ["where are you?"]), ("ल, पछि भेटौँला।", ["goodbye", "see you later"]), ("म सघाऊँ?", ["can I help?"]), ("बस्नुस् न।", ["sit down", "have a seat"]), ("जाऊँ।", ["let's go"]), ("भेटेर खुसी लाग्यो।", ["nice to meet you"])] {
             for w in ways { #expect(c.line(for: w, nil, rules)?.ne == ne, "\(w)"); #expect(rules.howTo("How do I say \(w)").flatMap { c.line(for: $0, nil, rules)?.ne } == ne, "how do I say \(w)") }
         }
+        // What it teaches, it also has to follow: "what does that mean?" asks about her last line, and not for the word "that".
+        #expect(["त्यो भनेको के हो?", "त्यो भनेको के हो", "त्यसको मतलब के हो?", "के रे?", "आमा, के रे?", "हजुर?", "what does this mean?"].allSatisfy { rules.isLost($0) && rules.asksMeaning($0) == nil && rules.howTo($0) == nil })
+        #expect(["हजुर", "हजुर, खाएँ", "हरि आयो के रे", "त्यो के हो?", "महँगो भनेको के हो?"].allSatisfy { !rules.isLost($0) }); #expect(rules.howTo("यसलाई नेपालीमा के भन्छ?") == nil && rules.asksMeaning("यसलाई नेपालीमा के भन्छ?") == nil)
+        #expect(c.meaning(of: "के रे?") == nil) // to an elder "what was that?" is हजुर?; के रे? is only understood
         let help = try #require(c.all.first { $0.ne == "म सघाऊँ?" }), near = FamilyMemory.numbers(Data(base64Encoded: help.v)!) // as near as can be, and still not the same question
         #expect(c.line(for: "could I help out?", near, rules)?.ne == "म सघाऊँ?"); #expect(c.line(for: "can you help me?", near, rules)?.ne != "म सघाऊँ?")
+        let up = try #require(c.all.first { $0.ne == "बिहान छ बजे उठ्छु।" }), then = FamilyMemory.numbers(Data(base64Encoded: up.v)!); #expect(c.line(for: "I wake up at six", then, rules)?.ne == up.ne); #expect(c.line(for: "I get up at seven", then, rules) == nil && c.line(for: "I get up at 7", then, rules) == nil)
         // तपाईं, त्यो and तरकारी begin like तँ in the plain spelling and were held back for it; what's only said to someone younger still is.
         #expect(["what's your name?", "What's that?", "vegetables", "flower", "Have you eaten?", "did you go to school?", "where you are"].map { c.line(for: $0, nil, rules)?.ne } == ["तपाईंको नाम के हो?", "त्यो के हो?", "तरकारी", "फूल", "खाना खानुभयो?", nil, nil])
         #expect(["तपाईंलाई", "तिर्खा", "तँलाई", "तिम्रो"].map { rules.faults($0, after: [], says: "2h").contains { $0.what == "says तिमी" } } == [false, false, true, true])

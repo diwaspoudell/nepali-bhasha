@@ -2,7 +2,7 @@
 check(reply, talk, says) -> [(weight, what)]. talk: the messages so far. says: how the speaker addresses the learner, "2m" (तिमी) or "2h" (तपाईं)."""
 import json, pathlib, re, sys
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
-import words
+import called, words
 from english import key
 from words import plain
 
@@ -32,7 +32,7 @@ def tags(w):
 
 
 HINDI = {plain(w) for w in "जलाउँछु जलाऊ जलाउँछ जलाएँ जलाइदिन्छु जलाउनु जलाउनुहोस् हाँ चाय हम हमे हमें अच्छा बहुत नहीं मुझे तुम तुम्हारा आप आपको क्यों और लेकिन बेटा पैसे अभी थोड़ा थोडा ठीकहै सब्जी रोटीयाँ मेरेको कैसे जाओ करो खाओ पीयो पिओ आओ बैठो सुनो मत जल्दी सिर्फ वो ये उनको कल परसो बोलो देखो रहा रही रहे था थी है। की में से का".split()} - {plain("से"), plain("का"), plain("कि")}
-BOOK = {plain(w) for w in "प्यारी प्रिय अहम अत्यन्त अवश्य कृपया धन्यवाद स्वागत प्रसन्न यद्यपि तथापि आवश्यकता उपलब्ध सम्पूर्ण विश्राम भोजन निवास प्रिय पुत्र पुत्री स्वादिष्ट सहायता पश्चात् थकित अस्तव्यस्त भावुक महसुस प्रयोग अवस्था समस्या व्यस्त चिन्तित हेरचाह सुनिश्चित अनुभव प्रशंसा उत्तम सुन्दर शुभ रात्री साहस प्रयास सुरक्षित चाहन्छ व्यवस्थित प्रतीक्षा ध्वनि".split()}
+BOOK = {plain(w) for w in "पर्याप्त सतर्क कोलाहल चञ्चल वाचा सावधान प्यारी प्रिय अहम अत्यन्त अवश्य कृपया धन्यवाद स्वागत प्रसन्न यद्यपि तथापि आवश्यकता उपलब्ध सम्पूर्ण विश्राम भोजन निवास प्रिय पुत्र पुत्री स्वादिष्ट सहायता पश्चात् थकित अस्तव्यस्त भावुक महसुस प्रयोग अवस्था समस्या व्यस्त चिन्तित हेरचाह सुनिश्चित अनुभव प्रशंसा उत्तम सुन्दर शुभ रात्री साहस प्रयास सुरक्षित चाहन्छ व्यवस्थित प्रतीक्षा ध्वनि".split()}
 WORD = re.compile(r"[\u0900-\u0963\u0970-\u097f\u200d\u200c'’]+")
 
 
@@ -94,6 +94,29 @@ def again(en, talk):
 NOT_EN = re.compile(r"\b(?:not|no|never|nothing|nobody|none|cannot|without|nowhere)\b|n't\b(?! (?:you|it|we|they)\?)", re.I)
 NOT_NE = tuple(plain(x) for x in ("छैन", "दैन", "होइन", "हैन", "एन", "ेन", "यन", "इनँ", "िनँ", "इन", "दैनन्", "छैनन्", "एनन्", "ेनन्", "दैनौ", "छैनौ", "एनौ", "ेनौ", "दिनँ", "न्नँ", "न्न", "छैनँ"))
 YES_NE = {plain(x) for x in ("तीन", "किन", "दिन", "एकछिन", "अफिस", "अफिन", "मेसिन", "लाइन", "अनि", "नयाँ")}
+# "It's Hari's cat" came out as हरि बिरालो हो।: Hari is a cat. Somebody's something, and not "it's" or "Tiger's sleeping".
+OWNER = re.compile(r"\b(?!(?:[Ii]t|[Tt]hat|[Tt]his|[Ww]hat|[Ww]ho|[Ll]et|[Tt]here|[Hh]ere|[Ww]here|[Hh]ow|[Hh]e|[Ss]he|[Ee]verything|[Nn]obody|[Ee]verybody)')[A-Za-z]+'s (?!(?:not|a|an|the|been|very|so|too|just|still|already|here|there|out|in|on|at|gone|good|fine|okay|coming|[a-z]+ing)\b)[a-z]")
+WHOSE, OURS = tuple(plain(x) for x in ("को", "का", "की", "कै", "कोमा")), tuple(plain(x) for x in ("मेर", "हाम्र", "तिम्र", "आफ्न"))
+def lost_owner(a, b): return bool(OWNER.search(a)) and not any(p.endswith(WHOSE) or p.startswith(OURS) for p in (plain(w) for w in WORD.findall(b)))
+# A name is said the way the learner said it: their dog टाइगर became बाघ, a tiger. A name is what stands with a capital inside the English of their line; which of their words it was, its consonants tell.
+NE_SOUND = {**dict.fromkeys("कखक़", "k"), **dict.fromkeys("गघ", "g"), **dict.fromkeys("चछ", "c"), **dict.fromkeys("जझ", "j"), **dict.fromkeys("टठतथ", "t"), **dict.fromkeys("डढदध", "d"), **dict.fromkeys("णनञङं", "n"), **dict.fromkeys("पफ", "p"), **dict.fromkeys("बभव", "b"), "म": "m", "र": "r", "ल": "l", **dict.fromkeys("शषस", "s")}
+EN_SOUND = {**dict.fromkeys("kq", "k"), "g": "g", **dict.fromkeys("jz", "j"), "t": "t", "d": "d", "n": "n", **dict.fromkeys("pf", "p"), **dict.fromkeys("bvw", "b"), "m": "m", "r": "r", "l": "l", "s": "s"}
+def bones(w):
+    out = ""; w = w.lower().replace("ph", "f").replace("ch", "1").replace("c", "k").replace("1", "c")
+    for c in w:
+        x = "c" if c == "c" else EN_SOUND.get(c) or NE_SOUND.get(c)
+        if x and out[-1:] != x: out += x
+    return out
+CAPITAL = re.compile(r"(?<=[a-z,] )(?:[A-Z][a-z]{3,})\b"); NO_NAME = {"Nepal", "Nepali", "Aama", "Buwa", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday", "English", "Dashain", "Tihar"}
+def names(talk):
+    """The names in the learner's lines, as the English has them and as they said them."""
+    out = {}
+    for a, b in zip(talk, talk[1:]):
+        if a["role"] == "user" and b["role"] == "assistant":
+            for n in CAPITAL.findall(b.get("means") or ""):
+                w = [x for x in WORD.findall(a["content"]) if len(bones(n)) > 1 and bones(x) == bones(n)]
+                if n not in NO_NAME and w: out[n] = w[0]
+    return out
 def opposite(a, b):
     """Whether one of the two sentences says no and the other doesn't. With कि it's both at once: छ कि छैन."""
     ps = [plain(w) for w in WORD.findall(b)]
@@ -145,7 +168,12 @@ def check(reply, talk, says, lex, en=""):
         if len(q) > 1 and q[0] in (plain("तिमी"), plain("तिमीले")) and "," not in s:
             v = next((x for x in reversed(q) if tags(x) and x not in ("न", "नि", "त")), None); t = tags(v) if v else set()
             if t and not t & {"2m", "x", "imp"} and v != plain("होला"): out.append((3, "तिमी with " + v))
+    if x := called.fault(reply, en): out.append((3, x))
+    if en and talk:
+        for n, w in names(talk).items():
+            if re.search(r"\b" + n + r"\b", en) and not any(x.startswith(w) for x in WORD.findall(reply)): out.append((3, "another name: " + w))
     for a, b in zip(re.split(r"(?<=[.?!])\s+", en), [x for x in re.split(r"[।?!]", reply) if x.strip()]):
+        if lost_owner(a, b): out.append((3, "whose is it?"))
         if opposite(a, b): out.append((3, "says the opposite"))
         q = [w for w in WORD.findall(b) if tags(w) and plain(w) not in ("न", "नि", "त")]; t = tags(q[-1]) if q else set()
         if re.match(r"I('ll|'m|'d|'ve)? ", a) and t and t <= {"3l", "3m", "2m", "2l", "3h", "2h"} and not plain(q[-1]) in HAPPENS and not re.search("|".join(plain(x) for x in ("मलाई", "मेर", "हाम")), plain(b)): out.append((3, "not about me: " + q[-1]))
