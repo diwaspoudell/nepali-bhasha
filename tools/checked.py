@@ -12,6 +12,9 @@ LEAST = 3
 NOTES = {"okay", "with respect", "politely", "on the phone", "where you are", "when you say what you did", "i have", "hot"}
 # Parts that only mean this after the line before them: "Is it hot?" was about the chilli.
 AFTER = {"पिरो छ", "यहीँ हुनुहुन्छ", "छिट्टै आउँछु", "फोन राखेँ है", "खाना हो", "मैले पनि खाएँ"}
+# Right, and still nobody says it: gone through line by line on 31 December, after the owner asked whether anybody would say this, to this person, now.
+# नमस्ते with तिमी, "I'm well, bye", hello and at once what's your name, or when are you coming.
+POINTLESS = {"सन्चै छु ल फोन राखेँ है", "हेलो कहिले आउँछौ", "खाएँ बाइ", "ए राम्रो खाना खाँदै हुनुहुन्छ", "नमस्ते सन्चै छु तिमी नि", "हेलो तिम्रो नाम के हो", "खाएँ ल फोन गर है"}
 key = lambda s: " ".join(re.findall(r"[\u0900-\u0963\u200d]+", s))
 
 
@@ -46,6 +49,7 @@ if __name__ == "__main__":
     L = lines(); W = [{"ne": w, "asks": asks(re.sub(r"\s*\(.*?\)", "", e)), "word": True} for w, e in json.loads((R / "design/talk/words-checked.json").read_text(encoding="utf-8")).items()]
     P = R / "design/talk/read-by-owner.json"; L += [{"ne": x["ne"], "asks": x["asks"], "read": True} for x in (json.loads(P.read_text(encoding="utf-8")) if P.exists() else []) if x.get("ok")]    # read by the owner, who grew up with Nepali
     have = {key(x["ne"]) for x in L}; L += [w for w in W if key(w["ne"]) not in have]; m = memory.Meaning()
+    L = [x for x in L if key(x["ne"]) not in POINTLESS]
     for x in L: x["asks"] = [a for a in x["asks"] if a.lower().strip(" ?") not in NOTES] or x["asks"]
     for x in L: x["v"] = small(m.keep("", x["asks"][0]))
     (R / "Core/Sources/NepaliCore/Resources/checked.json").write_text("[\n" + ",\n".join(" " + json.dumps(x, ensure_ascii=False) for x in L) + "\n]\n", encoding="utf-8"); print(len(L), "of them words:", len(L) - len(have))
