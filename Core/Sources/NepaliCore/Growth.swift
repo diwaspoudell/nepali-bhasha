@@ -63,8 +63,8 @@ public struct Growth: Codable, Sendable, Equatable {
     /// 1: said with help. 2: alone. 3: alone in two places, so with another person or about something else.
     public struct Mark: Codable, Sendable, Equatable { public var state = 0, places: [String] = [], last = 0, gap = 0 }
     public private(set) var n = 0, marks: [String: Mark] = [:], tried: [String: Int] = [:]
-    /// How many talks an aim had, and how many in a row it didn't come off. Not there in what older versions kept.
-    private var times: [String: Int]?, missed: [String: Int]?
+    /// What each of them had on their mind in the talks before: a week later the neighbour's cat is still there. And how many talks an aim had, and how many in a row it didn't come off. Not there in what older versions kept.
+    private var told: [String: [String]]?, times: [String: Int]?, missed: [String: Int]?
     /// What the last talk was to make room for.
     public private(set) var last: String?
     /// What they managed alone for the first time in the last talk, and who it was with.
@@ -80,7 +80,7 @@ public struct Growth: Codable, Sendable, Equatable {
 
     /// After a talk. `place` is who it was with and what about.
     public mutating func note(_ who: String, _ place: String, alone: Set<String>, helped: Set<String> = [], aim: String? = nil, heard: [String] = [], _ c: TalkCourse = .shared) {
-        if let aim { tried[aim] = n; last = aim; times = (times ?? [:]).merging([aim: 1], uniquingKeysWith: +); let m = missed?[aim] ?? 0; missed = (missed ?? [:]).merging([aim: alone.union(helped).contains(aim) ? 0 : m + 1]) { $1 } }
+        if let aim { if let t = topic(aim, c), let x = Self.fact(t) { told = (told ?? [:]).merging([who: [x]]) { Array(($0 + $1).suffix(12)) } }; tried[aim] = n; last = aim; times = (times ?? [:]).merging([aim: 1], uniquingKeysWith: +); let m = missed?[aim] ?? 0; missed = (missed ?? [:]).merging([aim: alone.union(helped).contains(aim) ? 0 : m + 1]) { $1 } }
         self.who = who; new = c.order.filter { alone.contains($0) && at($0) < 2 }
         word = new.isEmpty ? c.smallWord(in: heard, but: words ?? []) : nil; if let word { words = (words ?? []) + [word] }
         for k in alone.union(helped) {
@@ -103,6 +103,9 @@ public struct Growth: Codable, Sendable, Equatable {
         let (a, b) = n % 3 == 2 ? (again, ready) : (ready, again) // every third talk belongs to something they've said before
         return a.first(where: rested) ?? b.first(where: rested) ?? a.first ?? b.first ?? may.first
     }
+    /// Of what was on their mind only what happened stays: not what they wondered, and not how to begin.
+    static func fact(_ t: String) -> String? { t.range(of: "\\b(wonder|don't know|didn't know|aren't sure|isn't sure|can't decide|would like|You'd|you'd|You want|your mind)\\b", options: .regularExpression) != nil ? nil : t.components(separatedBy: " Begin ")[0] }
+    func told(_ who: String) -> [String] { told?[who] ?? [] }
     /// What the person has on their mind when a talk makes room for this. Another time it's mostly something else, and it stays the same until such a talk was held.
     func topic(_ k: String, _ c: TalkCourse = .shared) -> String? { c[k].map { $0.topics[(times?[k] ?? 0) % $0.topics.count] } }
     /// The little word to explain after the last talk, with a checked line that has it.

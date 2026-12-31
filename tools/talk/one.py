@@ -46,7 +46,7 @@ THINK = """
 
 They speak Nepali to you. You answer in English, and somebody else says it in Nepali for you, so use plain words that mean just what they say. Write two short lines and nothing else.
 First line: what they said, in English. Nepali leaves out who does it: without a person it's usually about themselves; -ऊँ न and -औँ न mean let's.
-Second line: what you say back, the way a {role} talks at home: two to four words, like people who know each other well and leave out all that goes without saying. One such line, no second one, and a question whenever you'd want to know more. Never their own line again, not as a question either: they know what they said.
+Second line: what you say back, the way a {role} talks at home: {length} Never their own line again, not as a question either: they know what they said.
 Every line of theirs tells you something of their own life or asks you something. News: react to it and want to know more. A question: answer it. How something looks, or what to do: say what you think. Something hurts or went wrong: look after them, or tease them a little. They ask about you: tell one thing that happened, in up to eight words. A secret: promise to tell nobody. What you weren't told, you don't know, and you say so. Asked whether something is so, begin with it: yes, I did; no, not yet. Never "he" or "she": call people what they are, "your son", "the neighbour", "your boss". Tell them to do a thing only when they ask what to do. Otherwise ask one small thing about it, or tease them. Say it straight: no "that sounds like", no "I imagine", no "you say". No advice like a counsellor, no "dear", no "Oh". Don't send them to eat, rest or sleep, and don't call them tired, unless they said so themselves."""
 
 
@@ -58,6 +58,11 @@ Second line: what you really say back to them as this {role}, one or two short s
 First line, before that: what they said, in English. Nepali leaves out who does it: without a person it's usually about themselves; -ऊँ न and -औँ न mean let's."""
 
 
+# How long an answer is. Told two to four words and "very short", she gave a beginner scraps: "Tap fixed." "Tap good." Somebody who begins needs whole sentences more than anybody.
+LENGTH = {"": "two to four words, like people who know each other well and leave out all that goes without saying. One such line, no second one, and a question whenever you'd want to know more.",
+          "beginner": "one easy sentence of three to six everyday words, whole and with a verb, the way you'd say it to somebody who is learning. One such line, no second one, and mostly a small question about what they just said."}
+
+
 def rule():
     if ORDER == "e": return BARE if os.environ.get("BARE") else THINK
     if ORDER == "nem": out = FIRST + "\n\nHow things are said at home:\n{phrases}"
@@ -67,13 +72,14 @@ def rule():
 
 def system(who, mind=None, level=""):
     k = free.kin(who, mind)[0]; m = {x: y for x, y in (mind or {}).items() if x != "aim"}
-    return free.brief(who, m) + two.LEVELS[level] + rule().format(role=k[1], to=k[3], says=free.SAYS[free.PEOPLE[who]["says"]], phrases="\n".join(f"{a} = {b}" for a, b in style()))
+    return free.brief(who, m) + two.LEVELS[level] + rule().format(role=k[1], to=k[3], says=free.SAYS[free.PEOPLE[who]["says"]], length=LENGTH.get(level, LENGTH[""]), phrases="\n".join(f"{a} = {b}" for a, b in style()))
 
 
 # What a line does, read off its verb: बन्द गरिदिनुस् न asks them to do it, बनाइदिऊँ? offers it. Without this they give the order back.
 ACTS = [[r"(?<!भन्)(?<!हेर्)(?<!सुन्)(?:नुहोस्|नुस्|नुहोला)(?: न| है| ल)*[ ।.!]*$", "They ask you to do that. Say you'll do it, or why you can't just now."],
         [r"^(?!.*(?<![\u0900-\u097f])(?:के|कसरी|कहाँ|कहिले|कुन|कति|किन)(?![\u0900-\u097f])).*(?:ऊँ|उँ|ूँ)(?: त| कि| है)*[ ]*\?$", "They ask if they should do that. Say yes please, or better not."],
         [r"^(?!.*(?<![\u0900-\u097f])(?:के|कति|कहिले|कहाँ|कुन|को)(?![\u0900-\u097f])).*(?:खानुहुन्छ|पिउनुहुन्छ|खाने|पिउने)(?: त| कि| हो)*[ ]*\?$", "They offer it to you. Take it, or say no thanks."],
+        [r"(?:पछि|भोलि|फेरि|अर्को) ?(?:भेटौँ|कुरा गरौँ)[^ ]*(?: है| ल)*[ ।.!]*$|^(?:ल|ए|अब|म|त|अहिले|आमा|बुवा|घर|फोन|मलाई|मैले|,| )*(?<![\u0900-\u097f])(?:जान्छु|जानुपर्छ|जानुपर्यो|जानुपर्‍यो|हिँडेँ|निस्किएँ|निस्कन्छु|राख्छु|राखेँ|लागेँ)(?: है| नि| त| अब| ल|,)*[ ।.!]*$", "They are leaving now. Say goodbye the way one does at home, and ask nothing."],
         [r"^(?!.*(?<![\u0900-\u097f])(?:के|कति|कतिवटा|कहिले|कहाँ|कता|को|कसको|कसले|कसलाई|कसरी|किन|कस्तो|कत्रो|कुन)(?![\u0900-\u097f])).* .*\?$", "They ask whether that's so. Begin with yes or no and their own verb: \"Yes, I went\", never \"Yes, I did\"."]]
 def act(l): return "" if two.LOST.search(l) else next((t for p, t in ACTS if re.search(p, l)), "")
 

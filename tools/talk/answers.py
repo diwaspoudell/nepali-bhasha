@@ -11,12 +11,15 @@ ORDER = re.compile(r"^(?:please|can you|could you|will you|i want the)\b", I); W
 PLACES = {"Gorkha", "Pokhara", "Kathmandu", "Nepal", "That", "This", "The", "It", "In", "There"}
 STORY = re.compile(r"^(?:In Gorkha|When I was|My (?:feet|foot|leg|radio|sister|friend|brother)|Hari and I|I (?:walked|played|used to|taught|married|grew))\b")
 
-HINTS = {"yes or no": "They asked whether it's so: begin with yes or no.", "a question back": "They asked you something. Answer it, don't ask it back.", "who": "They asked who: name the person.", "an order back": "They asked you to do it. Say that you will.", "another story": "That's a story of your own. Say something to what they just told you."}
+EMPTY = re.compile(r"\b(?:what else|anything else|now what|and then what|so what)\?", I)
+
+HINTS = {"what else": "Not \"what else?\": ask about the very thing they told you.", "yes or no": "They asked whether it's so: begin with yes or no.", "a question back": "They asked you something. Answer it, don't ask it back.", "who": "They asked who: name the person.", "an order back": "They asked you to do it. Say that you will.", "another story": "That's a story of your own. Say something to what they just told you."}
 
 
 def miss(means, english):
     """What's missing in the answer, or nothing."""
     first = re.split(r"(?<=[.?!])\s", english.strip())[0]
+    if EMPTY.search(english): return "what else"
     if ORDER.search(means) and BACK.search(english) and not english.split(".")[0].endswith("?"): return "an order back"
     if ASKS.search(means) and not SAYS.search(first): return "yes or no"
     if "?" in means and re.fullmatch(r"[^.?!]+\?", english.strip()) and not WANTS.search(means): return "a question back"
@@ -25,7 +28,7 @@ def miss(means, english):
     return ""
 
 # For the app: the same rules, and what each finds in a few pairs.
-RULES = {k: v.pattern for k, v in (("asks", ASKS), ("says", SAYS), ("who", WHO), ("person", PERSON), ("order", ORDER), ("back", BACK), ("wants", WANTS), ("told", TOLD), ("story", STORY))}
+RULES = {k: v.pattern for k, v in (("asks", ASKS), ("says", SAYS), ("who", WHO), ("person", PERSON), ("order", ORDER), ("back", BACK), ("wants", WANTS), ("told", TOLD), ("story", STORY), ("empty", EMPTY))}
 
 
 if __name__ == "__main__":

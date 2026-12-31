@@ -132,7 +132,8 @@ public struct Record: Codable, Sendable, Equatable {
     }
     private func everything() async -> [Recall.Entry] {
         if let known { return known }; let who = place.person; var k = look.life(of: who)
-        for d in home.members[who]?.days[Household.key(now(), calendar)] ?? [] { let x = FamilyMemory.Kept(ne: "", en: d, by: "", knows: [who], day: "", talk: 0, v: await mind.sense(look.keeping(FamilyMemory.Kept(ne: "", en: d, by: "", knows: [who], day: "", talk: 0))).map(FamilyMemory.packed)); var e = look.entry(x); e.kept = nil; e.isDay = true; k.append(e) } // their day is simply so, like the rest of their life
+        let day = home.members[who]?.days[Household.key(now(), calendar)] ?? [], before = home.growth.told(who) // their day, and what was on their mind in earlier talks, is simply so, like the rest of their life
+        for (i, d) in (day + before).enumerated() { let x = FamilyMemory.Kept(ne: "", en: d, by: "", knows: [who], day: "", talk: 0, v: await mind.sense(look.keeping(FamilyMemory.Kept(ne: "", en: d, by: "", knows: [who], day: "", talk: 0))).map(FamilyMemory.packed)); var e = look.entry(x); e.kept = nil; e.isDay = i < day.count; k.append(e) }
         k += home.memory.all.filter { $0.knows.contains(who) }.map(look.entry); known = k; return k
     }
     /// What goes beside a line, and nothing else does: what this line brings up. A question that nothing answers gets that said, or the model makes something up. Asked what was said before, only what was said is looked through, and less is enough. The same as recall() in tools/talk/memory.py.
@@ -147,6 +148,7 @@ public struct Record: Codable, Sendable, Equatable {
         var got = look.find(line, await mind.sense(look.asking(line)), in: k, floor: back ? look.file.floor - 1.5 : nil, words: mine ? 1.5 : 1, life: look.isAboutOldDays(line) ? nil : look.file.lifeFloor).map { $0.at }
         if got.isEmpty, mine { got = Array(k.indices.suffix(2).reversed()) } // nothing stands out: the newest two things they told
         let told = got.map { i in k[i].kept.map { Household.told($0, who, now(), rules, calendar) } ?? k[i].en }
+        if told.isEmpty, turns.count < 9, topic.flatMap(Growth.fact) != nil { return [] } // "and what did he do?" is about what they've just begun to tell, and that stands at the top
         return told.isEmpty && asked && (back || look.couldBeTold(line, who)) && !own && !look.isAboutAView(line) && [nil, rules.file.acts.last?[1]].contains(rules.act(line)) ? [look.file.nothing] : told
     }
     /// The memory grows with the talk: both lines go in as they were said.

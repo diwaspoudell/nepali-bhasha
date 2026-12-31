@@ -45,7 +45,7 @@ LOST = re.compile(r"^\W*(?:(?:आमा|बुवा|ए|अँ|हँ)\W+)*(?:�
 # What does a word mean, or what is something in Nepali, asked in Nepali. That too is answered from the checked lines.
 MEANS = re.compile(r"""^\W*(?!what does (?:that|this|it) mean|(?:त्यो|यो|त्यस|यस|त्यसको|यसको|के)\s)(?:what does\W+(.+?)\W+mean\W*|(.+?)\s+(?:भनेको|को अर्थ|को मतलब)\s+के(?:\s+(?:हो|नि|हो नि))?\W*)$""", re.I)
 HOWTO_NE = re.compile(r"""^\W*(?!(?:यस|त्यस|यो|त्यो)(?:लाई)?\s)(.+?)\s*(?:लाई)?\s+नेपालीमा\s+(?:के|कसरी)\s+भन्(?:छ|छन्|ने|नु|छौँ)[^ ]*\W*$""")
-LEVELS = {"": "", "beginner": "\nThey are learning Nepali and know only a few words. Use very short, easy sentences. When they get stuck, say the same thing shorter."}
+LEVELS = {"": "", "beginner": "\nThey are only beginning with Nepali, so a word or two from them is a whole answer."}
 
 
 EASY = " They're a beginner: very short, easy words."

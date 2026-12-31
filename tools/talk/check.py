@@ -94,6 +94,10 @@ def again(en, talk):
 NOT_EN = re.compile(r"\b(?:not|no|never|nothing|nobody|none|cannot|without|nowhere)\b|n't\b(?! (?:you|it|we|they)\?)", re.I)
 NOT_NE = tuple(plain(x) for x in ("छैन", "दैन", "होइन", "हैन", "एन", "ेन", "यन", "इनँ", "िनँ", "इन", "दैनन्", "छैनन्", "एनन्", "ेनन्", "दैनौ", "छैनौ", "एनौ", "ेनौ", "दिनँ", "न्नँ", "न्न", "छैनँ"))
 YES_NE = {plain(x) for x in ("तीन", "किन", "दिन", "एकछिन", "अफिस", "अफिन", "मेसिन", "लाइन", "अनि", "नयाँ")}
+# "It's Hari's cat" came out as हरि बिरालो हो।: Hari is a cat. Somebody's something, and not "it's" or "Tiger's sleeping".
+OWNER = re.compile(r"\b(?!(?:[Ii]t|[Tt]hat|[Tt]his|[Ww]hat|[Ww]ho|[Ll]et|[Tt]here|[Hh]ere|[Ww]here|[Hh]ow|[Hh]e|[Ss]he|[Ee]verything|[Nn]obody|[Ee]verybody)')[A-Za-z]+'s (?!(?:not|a|an|the|been|very|so|too|just|still|already|here|there|out|in|on|at|gone|good|fine|okay|coming|[a-z]+ing)\b)[a-z]")
+WHOSE, OURS = tuple(plain(x) for x in ("को", "का", "की", "कै", "कोमा")), tuple(plain(x) for x in ("मेर", "हाम्र", "तिम्र", "आफ्न"))
+def lost_owner(a, b): return bool(OWNER.search(a)) and not any(p.endswith(WHOSE) or p.startswith(OURS) for p in (plain(w) for w in WORD.findall(b)))
 def opposite(a, b):
     """Whether one of the two sentences says no and the other doesn't. With कि it's both at once: छ कि छैन."""
     ps = [plain(w) for w in WORD.findall(b)]
@@ -146,6 +150,7 @@ def check(reply, talk, says, lex, en=""):
             v = next((x for x in reversed(q) if tags(x) and x not in ("न", "नि", "त")), None); t = tags(v) if v else set()
             if t and not t & {"2m", "x", "imp"} and v != plain("होला"): out.append((3, "तिमी with " + v))
     for a, b in zip(re.split(r"(?<=[.?!])\s+", en), [x for x in re.split(r"[।?!]", reply) if x.strip()]):
+        if lost_owner(a, b): out.append((3, "whose is it?"))
         if opposite(a, b): out.append((3, "says the opposite"))
         q = [w for w in WORD.findall(b) if tags(w) and plain(w) not in ("न", "नि", "त")]; t = tags(q[-1]) if q else set()
         if re.match(r"I('ll|'m|'d|'ve)? ", a) and t and t <= {"3l", "3m", "2m", "2l", "3h", "2h"} and not plain(q[-1]) in HAPPENS and not re.search("|".join(plain(x) for x in ("मलाई", "मेर", "हाम")), plain(b)): out.append((3, "not about me: " + q[-1]))

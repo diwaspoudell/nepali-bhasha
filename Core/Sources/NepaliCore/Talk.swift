@@ -25,7 +25,7 @@ public struct Fault: Codable, Sendable, Equatable { public var weight: Int, what
 public final class TalkRules: @unchecked Sendable { // nothing here changes once it's read
     public struct Person: Decodable, Sendable { public var says, who, how, others: String; public var always, wants: [String] }
     struct No: Decodable { var en: String, ends, but: [String] }
-    struct File: Decodable { var version: String, people: [String: Person], places: [Place], says, names, calls: [String: String], bonds: [String: [String]], rules, one, enter, day, remember, pass, lost, howto, howtoNe, means: String, loose: [[String]], misses, missHints: [String: String], noPeople: [String], past, hush, back, odd, yes, feel, slip, goes, doer, guess, elder, busy, should: String, toYou: [String], no: No, spoken: [String], plain: [String], areas: [String], aims: [String: String], levels: [String: String], dull: [String], glossary, acts: [[String]], hindi, book, stems, helps, tails, ends: [String], third, later: String, small, happens, besides: [String], sounds: Sounding }
+    struct File: Decodable { var version: String, people: [String: Person], places: [Place], says, length, names, calls: [String: String], bonds: [String: [String]], rules, one, enter, day, remember, pass, lost, howto, howtoNe, means: String, loose: [[String]], misses, missHints: [String: String], noPeople: [String], past, hush, back, odd, yes, feel, slip, goes, doer, guess, elder, busy, should: String, toYou: [String], no: No, spoken: [String], plain: [String], areas: [String], aims: [String: String], levels: [String: String], dull: [String], glossary, acts: [[String]], hindi, book, stems, helps, tails, ends: [String], third, later: String, small, happens, besides: [String], sounds: Sounding }
     /// What the reading aloud goes by: tools/talk/sounds.py says what each list is for.
     struct Sounding: Decodable { var keep, not, both, after, maybe, give, endings: [String] }
     /// Whom a verb form speaks of.
@@ -191,7 +191,7 @@ public final class TalkRules: @unchecked Sendable { // nothing here changes once
     /// Everything the model reads before the learner's next line: the person, how to answer and the talk so far. It stays the same for the whole talk, so it's read once. No examples and no phrases: it thinks in English, and `Mind.nepali` says it the way people talk at home.
     public func loaded(_ who: String, _ talk: [TalkTurn], level: String = "", head: Head = Head()) -> Request {
         let p = file.people[who]!, b = bond(who, head); var m = head; m.aim = ""
-        let rule = file.one.replacing("{role}", with: b[1]).replacing("{to}", with: b[3]).replacing("{says}", with: file.says[p.says]!)
+        let rule = file.one.replacing("{role}", with: b[1]).replacing("{to}", with: b[3]).replacing("{says}", with: file.says[p.says]!).replacing("{length}", with: file.length[level] ?? file.length[""]!)
         let said = talk.map { t in t.isLearner ? Part(t.text + (t.note ?? "")) : Part(((t.means ?? "").isEmpty ? "nothing yet" : t.means!) + "\n" + (t.english ?? ""), fromModel: true) }
         return Request(system: brief(who, m) + file.levels[level]! + rule, messages: (talk.first?.isLearner == false ? [Part(file.enter)] : []) + said, warmth: 0.4, most: 90)
     }
@@ -218,6 +218,7 @@ public final class TalkRules: @unchecked Sendable { // nothing here changes once
     /// What's missing in an answer, or nothing: a yes or no, a name, or it gives the order back. The same as miss() in tools/talk/answers.py, where it stands how often it's right.
     func miss(_ means: String, _ english: String) -> String? {
         let all = english.trimmingCharacters(in: .whitespacesAndNewlines), said = Self.sentences(all), first = said.first ?? "", asks = means.contains("?")
+        if has("empty", all) { return "what else" }
         if has("order", means), has("back", all), !all.prefix(while: { $0 != "." }).hasSuffix("?") { return "an order back" }
         if has("asks", means), !has("says", first) { return "yes or no" }
         if asks, said.count == 1, all.hasSuffix("?"), !has("wants", means) { return "a question back" }
@@ -276,6 +277,8 @@ public final class TalkRules: @unchecked Sendable { // nothing here changes once
     private static func isYou(_ word: String, _ p: String) -> Bool { word.hasPrefix(scalars: "तँ") || you.contains { p.hasPrefix(scalars: $0) } }
     /// Said to an elder it would be too familiar: तिमी, or a verb that goes with it.
     func isTooFamiliar(_ s: String) -> Bool { Self.nepali(s).contains { w in let p = Self.plain(w), t = tags(p); return Self.isYou(w, p) || w.unicodeScalars.count > 1 && ["यौ", "छौ", "ऊ"].contains { w.hasSuffix(scalars: $0) } || !t.isEmpty && t.isSubset(of: [.timi, .order]) } }
+    /// Somebody's something, and not "it's" or "Tiger's sleeping".
+    private static let owner = "\\b(?!(?:[Ii]t|[Tt]hat|[Tt]his|[Ww]hat|[Ww]ho|[Ll]et|[Tt]here|[Hh]ere|[Ww]here|[Hh]ow|[Hh]e|[Ss]he|[Ee]verything|[Nn]obody|[Ee]verybody)')[A-Za-z]+'s (?!(?:not|a|an|the|been|very|so|too|just|still|already|here|there|out|in|on|at|gone|good|fine|okay|coming|[a-z]+ing)\\b)[a-z]", whose = ["को", "का", "की", "कै", "कोमा"].map(plain), ours = ["मेर", "हाम्र", "तिम्र", "आफ्न"].map(plain)
     /// Nothing found isn't the same as good Nepali.
     /// Whether one of the two sentences says no and the other doesn't. With कि it's both at once: छ कि छैन.
     func isOpposite(_ english: String, _ nepali: String) -> Bool {
@@ -327,6 +330,8 @@ public final class TalkRules: @unchecked Sendable { // nothing here changes once
             guard let v = Self.nepali(String(b)).reversed().first(where: { let p = Self.plain($0); return !["न", "नि", "त"].contains(p) && !self.tags(p).isEmpty }) else { continue }
             let t = tags(Self.plain(v)), l = Self.plain(String(b)); if t.isDisjoint(with: [.i, .we, .order, .nobody]), !happens.contains(Self.plain(v)), !["मलाई", "मेर", "हाम"].contains(where: { l.contains(Self.plain($0)) }) { add(3, "not about me: " + v) }
         }
+        // "It's Hari's cat" came out as हरि बिरालो हो।: Hari is a cat.
+        for (a, b) in zip(Self.sentences(english), reply.split(whereSeparator: { "।?!".contains($0) }).filter({ !$0.allSatisfy(\.isWhitespace) })) where a.range(of: Self.owner, options: .regularExpression) != nil && !Self.nepali(String(b)).map(Self.plain).contains(where: { p in Self.whose.contains { p.hasSuffix(scalars: $0) } || Self.ours.contains { p.hasPrefix(scalars: $0) } }) { add(3, "whose is it?") }
         // "Make sure you take medicine" came out as औषधि खानु हुँदैन, which forbids it.
         for (a, b) in zip(Self.sentences(english), reply.split(whereSeparator: { "।?!".contains($0) }).filter({ !$0.allSatisfy(\.isWhitespace) })) where isOpposite(a, String(b)) { add(3, "says the opposite") }
         // And when it's about the learner: गयौ, not गयो. "How far did you go?"

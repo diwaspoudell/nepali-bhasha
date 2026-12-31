@@ -53,7 +53,9 @@ struct GrowthTests {
     @Test func startsChangeAndMissesRest() {
         let all = course["why"]!.topics.count; var g = Growth(), seen: Set<String> = []; for _ in 0..<all { seen.insert(g.topic("why")!); g.note("aama", "a", alone: [], aim: "why"); g.note("aama", "a", alone: []) }; #expect(seen.count == all)
         var h = Growth(), held: [Int] = [], aims: Set<String> = []; for i in 0..<60 { let k = h.next([], but: Set([h.last].compactMap { $0 })); if k == "ate" { held.append(i) }; aims.insert(k ?? ""); h.note("aama", "a", alone: [], aim: k) }
-        #expect(zip(held, held.dropFirst()).map { $1 - $0 }.min() ?? 99 > 4, "\(held)"); #expect(aims.count > 15, "\(aims)")
+        #expect(zip(held.dropFirst(), held.dropFirst(2)).map { $1 - $0 }.min() ?? 99 > 4, "\(held)") // at the very start only two aims are open, so the first one comes back soon
+        #expect(aims.count > 15, "\(aims)")
+        var t = Growth(); t.note("aama", "a", alone: [], aim: "react"); t.note("aama", "a", alone: [], aim: "who"); t.note("aama", "a", alone: [], aim: "day"); #expect(t.told("aama").count == 2 && t.told("buwa").isEmpty && !t.told("aama").joined().contains("Begin")) // what they wondered is no news a week later
         let old = #"{"n": 7, "marks": {}, "tried": {"why": 3}, "new": [], "who": "aama"}"#; #expect((try? JSONDecoder().decode(Growth.self, from: Data(old.utf8)))?.topic("why") != nil) // what build 26 kept still opens
     }
     /// A little word they heard, once each and only when they managed nothing new. A name with the same letters is no little word.

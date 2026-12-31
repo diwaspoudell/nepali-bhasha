@@ -29,7 +29,7 @@
  {"ne": "भेटेर खुसी लाग्यो।", "asks": ["nice to meet you"], "ok": true},
  {"ne": "हजुर?", "asks": ["what was that?", "what did you say?"], "ok": true},
  {"ne": "त्यो भनेको के हो?", "asks": ["what does that mean?"], "ok": true},
- {"ne": "यसलाई नेपालीमा के भन्छ?", "asks": ["what do you call this in Nepali?", "what is this in Nepali?"], "ok": true},
+ {"ne": "यसलाई नेपालीमा के भन्छ?", "asks": ["what do you call this in Nepali?", "what is this in Nepali?", "what do you call this?"], "ok": true},
  {"ne": "बुझेँ।", "asks": ["I understand", "got it"], "ok": true},
  {"ne": "बिर्सेँ।", "asks": ["I forgot"], "ok": true},
  {"ne": "हो र?", "asks": ["really?"], "ok": true},

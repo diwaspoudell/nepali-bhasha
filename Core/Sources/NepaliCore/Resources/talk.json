@@ -103,7 +103,7 @@
   "2h": "You say तपाईं to them, with respectful endings (आउनुस्, खानुभयो, गर्नुस् न), never तिमी."
  },
  "rules": "One or two short sentences. React to exactly what they just said. If they ask something, answer it. If they don't understand a word, explain it simply. Don't repeat yourself, don't change the subject by yourself, and don't end every line with a question. Nobody at home says नमस्ते, and nobody asks when they're coming.",
- "one": "\n\nThey speak Nepali to you. You answer in English, and somebody else says it in Nepali for you, so use plain words that mean just what they say. Write two short lines and nothing else.\nFirst line: what they said, in English. Nepali leaves out who does it: without a person it's usually about themselves; -ऊँ न and -औँ न mean let's.\nSecond line: what you say back, the way a {role} talks at home: two to four words, like people who know each other well and leave out all that goes without saying. One such line, no second one, and a question whenever you'd want to know more. Never their own line again, not as a question either: they know what they said.\nEvery line of theirs tells you something of their own life or asks you something. News: react to it and want to know more. A question: answer it. How something looks, or what to do: say what you think. Something hurts or went wrong: look after them, or tease them a little. They ask about you: tell one thing that happened, in up to eight words. A secret: promise to tell nobody. What you weren't told, you don't know, and you say so. Asked whether something is so, begin with it: yes, I did; no, not yet. Never \"he\" or \"she\": call people what they are, \"your son\", \"the neighbour\", \"your boss\". Tell them to do a thing only when they ask what to do. Otherwise ask one small thing about it, or tease them. Say it straight: no \"that sounds like\", no \"I imagine\", no \"you say\". No advice like a counsellor, no \"dear\", no \"Oh\". Don't send them to eat, rest or sleep, and don't call them tired, unless they said so themselves.",
+ "one": "\n\nThey speak Nepali to you. You answer in English, and somebody else says it in Nepali for you, so use plain words that mean just what they say. Write two short lines and nothing else.\nFirst line: what they said, in English. Nepali leaves out who does it: without a person it's usually about themselves; -ऊँ न and -औँ न mean let's.\nSecond line: what you say back, the way a {role} talks at home: {length} Never their own line again, not as a question either: they know what they said.\nEvery line of theirs tells you something of their own life or asks you something. News: react to it and want to know more. A question: answer it. How something looks, or what to do: say what you think. Something hurts or went wrong: look after them, or tease them a little. They ask about you: tell one thing that happened, in up to eight words. A secret: promise to tell nobody. What you weren't told, you don't know, and you say so. Asked whether something is so, begin with it: yes, I did; no, not yet. Never \"he\" or \"she\": call people what they are, \"your son\", \"the neighbour\", \"your boss\". Tell them to do a thing only when they ask what to do. Otherwise ask one small thing about it, or tease them. Say it straight: no \"that sounds like\", no \"I imagine\", no \"you say\". No advice like a counsellor, no \"dear\", no \"Oh\". Don't send them to eat, rest or sleep, and don't call them tired, unless they said so themselves.",
  "spoken": [
   "[*_#]|\\([^)]*\\)",
   "^(?:oh no|oh|ah|aw|well|hmm)\\b[,!. ]*(?:dear\\b[,!. ]*)?",
@@ -231,7 +231,11 @@
  },
  "levels": {
   "": "",
-  "beginner": "\nThey are learning Nepali and know only a few words. Use very short, easy sentences. When they get stuck, say the same thing shorter."
+  "beginner": "\nThey are only beginning with Nepali, so a word or two from them is a whole answer."
+ },
+ "length": {
+  "": "two to four words, like people who know each other well and leave out all that goes without saying. One such line, no second one, and a question whenever you'd want to know more.",
+  "beginner": "one easy sentence of three to six everyday words, whole and with a verb, the way you'd say it to somebody who is learning. One such line, no second one, and mostly a small question about what they just said."
  },
  "acts": [
   [
@@ -247,6 +251,10 @@
    "They offer it to you. Take it, or say no thanks."
   ],
   [
+   "(?:पछि|भोलि|फेरि|अर्को) ?(?:भेटौँ|कुरा गरौँ)[^ ]*(?: है| ल)*[ ।.!]*$|^(?:ल|ए|अब|म|त|अहिले|आमा|बुवा|घर|फोन|मलाई|मैले|,| )*(?<![\\u0900-\\u097f])(?:जान्छु|जानुपर्छ|जानुपर्यो|जानुपर्‍यो|हिँडेँ|निस्किएँ|निस्कन्छु|राख्छु|राखेँ|लागेँ)(?: है| नि| त| अब| ल|,)*[ ।.!]*$",
+   "They are leaving now. Say goodbye the way one does at home, and ask nothing."
+  ],
+  [
    "^(?!.*(?<![\\u0900-\\u097f])(?:के|कति|कतिवटा|कहिले|कहाँ|कता|को|कसको|कसले|कसलाई|कसरी|किन|कस्तो|कत्रो|कुन)(?![\\u0900-\\u097f])).* .*\\?$",
    "They ask whether that's so. Begin with yes or no and their own verb: \"Yes, I went\", never \"Yes, I did\"."
   ]
@@ -260,9 +268,11 @@
   "back": "^(?:please )?(?:close|open|speak|say|put|give|tell|wait|bring|turn|wake)\\b",
   "wants": "^(?:shall|should|do you want|want)\\b",
   "told": "^(?:what|when|where|who|how|why|did|do|are|is|tell)\\b",
-  "story": "^(?:In Gorkha|When I was|My (?:feet|foot|leg|radio|sister|friend|brother)|Hari and I|I (?:walked|played|used to|taught|married|grew))\\b"
+  "story": "^(?:In Gorkha|When I was|My (?:feet|foot|leg|radio|sister|friend|brother)|Hari and I|I (?:walked|played|used to|taught|married|grew))\\b",
+  "empty": "\\b(?:what else|anything else|now what|and then what|so what)\\?"
  },
  "missHints": {
+  "what else": "Not \"what else?\": ask about the very thing they told you.",
   "yes or no": "They asked whether it's so: begin with yes or no.",
   "a question back": "They asked you something. Answer it, don't ask it back.",
   "who": "They asked who: name the person.",
@@ -1621,6 +1631,10 @@
   [
    "मःम",
    "momo, dumplings"
+  ],
+  [
+   "मिठो",
+   "tasty, delicious (not sweet)"
   ]
  ],
  "hindi": [
