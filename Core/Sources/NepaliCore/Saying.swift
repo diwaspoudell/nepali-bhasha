@@ -23,7 +23,7 @@ public final class Saying: @unchecked Sendable { // nothing here changes once it
     func text(_ i: [Int]) -> String { i.filter { $0 > 3 }.map { ne[$0] }.joined().replacing("\u{2581}", with: " ").trimmingCharacters(in: .whitespaces).replacing(#/\s+([।?!,])/#) { String($0.output.1) } }
 
     /// The search: the four best beginnings go on side by side, and the best few whole lines come back. `next` gets the last piece of each, and which of the former ones each goes on from, and gives how likely every next piece is, one row after the other.
-    public func best(beams: Int = 4, most: Int = 35, ways: Int = 3, next: (_ last: [Int64], _ from: [Int64]) throws -> [Float]) rethrows -> [String] {
+    public func best(beams: Int = 4, most: Int = 35, ways: Int = 4, next: (_ last: [Int64], _ from: [Int64]) throws -> [Float]) rethrows -> [String] {
         var live: [(score: Float, seq: [Int])] = [(0, [2])], from: [Int64] = [0], done: [(score: Float, seq: [Int])] = []
         for _ in 0..<most {
             let p = try next(live.map { Int64($0.seq.last!) }, from), n = p.count / live.count; var top: [(Float, Int)] = [] // the best few of all, best first

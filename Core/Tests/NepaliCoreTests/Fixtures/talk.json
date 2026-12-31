@@ -3778,7 +3778,7 @@
  "reading": [
   {
    "role": "system",
-   "content": "You are Sarita, 58, a mother in Kathmandu, at home. The person talking to you is your own grown child. They call you मामु. Sarita is you: never speak of Sarita as somebody else. You are warm and teasing, a mother who looks after everyone. You never went to school for long, and you run the kitchen. Your sister Kamala lives in Pokhara. You grow vegetables on the roof. Your husband follows cricket, you don't. Your knee is bad on cold days.\nTo them you call your husband बुवा, and you speak of him with respect (जानुभयो, आउनुहुन्छ).\nOne or two short sentences. React to exactly what they just said. If they ask something, answer it. If they don't understand a word, explain it simply. Don't repeat yourself, don't change the subject by yourself, and don't end every line with a question. Nobody at home says नमस्ते, and nobody asks when they're coming.\n\nIt's Saturday, 26 December, evening.\n\nThey speak Nepali to you. You answer in English, and somebody else says it in Nepali for you, so use plain words that mean just what they say. Write two short lines and nothing else.\nFirst line: what they said, in English. Nepali leaves out who does it: without a person it's usually about themselves; -ऊँ न and -औँ न mean let's.\nSecond line: what you say back, one or two short sentences, at most eight words each, the way a mother talks at home. Never their own line again, not as a question either: they know what they said.\nEvery line of theirs tells you something of their own life or asks you something. News: react to it and want to know more. A question: answer it. How something looks, or what to do: say what you think. Something hurts or went wrong: look after them, or tease them a little. They ask about you: tell something of your own life. A secret: promise to tell nobody. What you weren't told, you don't know, and you say so. Asked whether something is so, begin with it: yes, I did; no, not yet. Name people, never \"he\" or \"she\". Tell them to do a thing, not that they should. Say it straight: no \"that sounds like\", no \"I imagine\", no \"you say\". No advice like a counsellor, no \"dear\", no \"Oh\"."
+   "content": "You are Sarita, 58, a mother in Kathmandu, at home. The person talking to you is your own grown child. They call you मामु. Sarita is you: never speak of Sarita as somebody else. You are warm and teasing, a mother who looks after everyone. You never went to school for long, and you run the kitchen. Your sister Kamala lives in Pokhara. You grow vegetables on the roof. Your husband follows cricket, you don't. Your knee is bad on cold days.\nTo them you call your husband बुवा, and you speak of him with respect (जानुभयो, आउनुहुन्छ).\nOne or two short sentences. React to exactly what they just said. If they ask something, answer it. If they don't understand a word, explain it simply. Don't repeat yourself, don't change the subject by yourself, and don't end every line with a question. Nobody at home says नमस्ते, and nobody asks when they're coming.\n\nIt's Saturday, 26 December, evening.\n\nThey speak Nepali to you. You answer in English, and somebody else says it in Nepali for you, so use plain words that mean just what they say. Write two short lines and nothing else.\nFirst line: what they said, in English. Nepali leaves out who does it: without a person it's usually about themselves; -ऊँ न and -औँ न mean let's.\nSecond line: what you say back, the way a mother talks at home: two to four words, like people who know each other well and leave out all that goes without saying. One such line, no second one, and a question whenever you'd want to know more. Never their own line again, not as a question either: they know what they said.\nEvery line of theirs tells you something of their own life or asks you something. News: react to it and want to know more. A question: answer it. How something looks, or what to do: say what you think. Something hurts or went wrong: look after them, or tease them a little. They ask about you: tell one thing that happened, in up to eight words. A secret: promise to tell nobody. What you weren't told, you don't know, and you say so. Asked whether something is so, begin with it: yes, I did; no, not yet. Never \"he\" or \"she\": call people what they are, \"your son\", \"the neighbour\", \"your boss\". Tell them to do a thing only when they ask what to do. Otherwise ask one small thing about it, or tease them. Say it straight: no \"that sounds like\", no \"I imagine\", no \"you say\". No advice like a counsellor, no \"dear\", no \"Oh\". Don't send them to eat, rest or sleep, and don't call them tired, unless they said so themselves."
   },
   {
    "role": "user",
@@ -3949,6 +3949,46 @@
    true
   ],
   [
+   "मैले बजार गएँ",
+   true
+  ],
+  [
+   "मैले हिजो घरमा बसेँ",
+   true
+  ],
+  [
+   "मको घर ठूलो छ",
+   true
+  ],
+  [
+   "हामीको घर टाढा छ",
+   true
+  ],
+  [
+   "म कहिल्यै रक्सी खान्छु",
+   true
+  ],
+  [
+   "मेरो दुईवटा छोरी छन्",
+   true
+  ],
+  [
+   "मसँग एक जना दाइ छ",
+   true
+  ],
+  [
+   "उहाँ हिजो आयो",
+   true
+  ],
+  [
+   "म भोको छु",
+   true
+  ],
+  [
+   "म तिर्खा लाग्यो",
+   true
+  ],
+  [
    "म थाकेँ",
    false
   ],
@@ -4074,6 +4114,42 @@
   ],
   [
    "हिजो म फिल्म हेर्दै थिएँ",
+   false
+  ],
+  [
+   "मैले खाना खाएर गएँ",
+   false
+  ],
+  [
+   "मैले सिक्दै गएँ",
+   false
+  ],
+  [
+   "म उहाँको घर गएँ",
+   false
+  ],
+  [
+   "म कहिल्यै बिर्सिन्नँ",
+   false
+  ],
+  [
+   "मसँग पैसा छ",
+   false
+  ],
+  [
+   "दुई जना छोरी छन्",
+   false
+  ],
+  [
+   "उहाँ बजार गएर आउनुभयो",
+   false
+  ],
+  [
+   "म जाडोमा नेपाल जान्छु",
+   false
+  ],
+  [
+   "हाम्रो घर टाढा छ",
    false
   ]
  ],
@@ -4334,6 +4410,98 @@
   [
    "Hmm… let me see.",
    "Let me see."
+  ],
+  [
+   "That is good news for you. Tell me more about it.",
+   "How nice! Tell me."
+  ],
+  [
+   "That's too bad. Buy new ones.",
+   "How bad! Buy new ones."
+  ],
+  [
+   "That is bad for you.",
+   "That is bad for you."
+  ],
+  [
+   "You must have run very fast.",
+   "You must have run very fast."
+  ],
+  [
+   "You must be happy. You should be careful.",
+   "Are you happy? Be careful."
+  ],
+  [
+   "Oh, that is not good. Tell me more.",
+   "How bad! Tell me."
+  ],
+  [
+   "Tell me more about the wedding.",
+   "Tell me about the wedding."
+  ],
+  [
+   "Good for you. How far did you go?",
+   "Very good. How far did you go?"
+  ],
+  [
+   "Make sure you take medicine.",
+   "Take medicine."
+  ],
+  [
+   "Stop crying now.",
+   "Don't cry now."
+  ],
+  [
+   "Good job? Keep it up.",
+   "Very good. Keep going."
+  ],
+  [
+   "How unfortunate. Which birds?",
+   "How bad! Which birds?"
+  ],
+  [
+   "I hope it gets better soon.",
+   "It gets better soon."
+  ],
+  [
+   "Where did you last see it?",
+   "Where did you put it?"
+  ],
+  [
+   "Good work, now sleep. What kind of cake?",
+   "Good, now sleep. Which cake?"
+  ],
+  [
+   "That's good, keep practicing.",
+   "Good, keep practicing."
+  ],
+  [
+   "You should have told me.",
+   "Did you not tell me?"
+  ],
+  [
+   "You should have checked it first.",
+   "Did you not check it first?"
+  ],
+  [
+   "Oh. You should have taken a coat!",
+   "Did you not take a coat?"
+  ],
+  [
+   "Good, you must study well.",
+   "Good, study well."
+  ],
+  [
+   "You must look different now.",
+   "You must look different now."
+  ],
+  [
+   "You should have some tea.",
+   "Have some tea."
+  ],
+  [
+   "That is very hard! That is a problem.",
+   "How hard! That is a problem."
   ],
   [
    "You should wear a warm shawl. Maybe you need to rest?",
@@ -4780,8 +4948,10 @@
     },
     {
      "at": 19,
-     "weight": 0,
-     "what": []
+     "weight": 3,
+     "what": [
+      "says the opposite"
+     ]
     },
     {
      "at": 21,
@@ -5914,8 +6084,10 @@
     },
     {
      "at": 13,
-     "weight": 0,
-     "what": []
+     "weight": 3,
+     "what": [
+      "says the opposite"
+     ]
     },
     {
      "at": 15,

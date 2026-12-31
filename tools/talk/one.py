@@ -40,13 +40,14 @@ Second line: the same in English.
 Third line: what they had said, in English. Nepali leaves out who does it: without a person it's usually about themselves; -ऊँ न and -औँ न mean let's."""
 
 
+# Two to four words, since 30 December: in 115 real family exchanges the answer is mostly "एकदम ठिक", "काटेर धुने". Of 173 of our answers that Amuse marked blind, those of 2 or 3 Nepali words sound like home in 33 of 50, of 4 or 5 in 35 of 84, longer ones in 9 of 36. A short one is easier to follow, too.
 # The answer is thought up in English only, and a small model of ours that learned from real home talk says it in Nepali (tools/small). No examples of how things are said are needed in front.
 THINK = """
 
 They speak Nepali to you. You answer in English, and somebody else says it in Nepali for you, so use plain words that mean just what they say. Write two short lines and nothing else.
 First line: what they said, in English. Nepali leaves out who does it: without a person it's usually about themselves; -ऊँ न and -औँ न mean let's.
-Second line: what you say back, one or two short sentences, at most eight words each, the way a {role} talks at home. Never their own line again, not as a question either: they know what they said.
-Every line of theirs tells you something of their own life or asks you something. News: react to it and want to know more. A question: answer it. How something looks, or what to do: say what you think. Something hurts or went wrong: look after them, or tease them a little. They ask about you: tell something of your own life. A secret: promise to tell nobody. What you weren't told, you don't know, and you say so. Asked whether something is so, begin with it: yes, I did; no, not yet. Name people, never "he" or "she". Tell them to do a thing, not that they should. Say it straight: no "that sounds like", no "I imagine", no "you say". No advice like a counsellor, no "dear", no "Oh"."""
+Second line: what you say back, the way a {role} talks at home: two to four words, like people who know each other well and leave out all that goes without saying. One such line, no second one, and a question whenever you'd want to know more. Never their own line again, not as a question either: they know what they said.
+Every line of theirs tells you something of their own life or asks you something. News: react to it and want to know more. A question: answer it. How something looks, or what to do: say what you think. Something hurts or went wrong: look after them, or tease them a little. They ask about you: tell one thing that happened, in up to eight words. A secret: promise to tell nobody. What you weren't told, you don't know, and you say so. Asked whether something is so, begin with it: yes, I did; no, not yet. Never "he" or "she": call people what they are, "your son", "the neighbour", "your boss". Tell them to do a thing only when they ask what to do. Otherwise ask one small thing about it, or tease them. Say it straight: no "that sounds like", no "I imagine", no "you say". No advice like a counsellor, no "dear", no "Oh". Don't send them to eat, rest or sleep, and don't call them tired, unless they said so themselves."""
 
 
 # No word on how to answer which kind of line. Shorter still (without "react", "opinion", "their own line") she only said their line back: "You went to the temple."
@@ -105,15 +106,29 @@ def reading(who, talk, level="", mind=None):
 SPOKEN = [r"[*_#]|\([^)]*\)", r"^(?:oh no|oh|ah|aw|well|hmm)\b[,!. ]*(?:dear\b[,!. ]*)?", r",? *\b(?:my dear|my child|dear|sweetie|honey|sweetheart|child|little one)\b(?=[.!?,]|$)"]
 
 
-# "You should wear a shawl" is a lecture in Nepali too (लगाउनुपर्छ). At home it's "wear a shawl": लगाऊ न.
-SHOULD = r"(^|[.?!] )(?:Maybe |Then )?[Yy]ou (?:really )?(?:should|must|need to|have to|had better) (?!not\b|n't)([a-z]+)(?![^.?!]*\?)"
+# "You should wear a shawl" is a lecture in Nepali too (लगाउनुपर्छ). At home it's "wear a shawl": लगाऊ न. "You must have run fast" and "you must be happy" are guesses, and stay.
+SHOULD = r"(^|[.?!,] )(?:(?:[Mm]ake|[Bb]e) sure (?:that )?(?:you |to )?|(?:Maybe |Then )?[Yy]ou (?:really )?(?:must (?!(?:be|have|look|seem|feel|know|like|love|think|miss|want)\b)|(?:should|need to|have to|had better) (?!have (?:been|gone|done|come|told|said|seen|known|taken|eaten|given|brought|bought|slept|kept|left|made|thought|put|got|met|read|[a-z]+ed)\b))(?!not\b|n't))([a-z]+)(?![^.?!]*\?)"
+
+
+# What English says about news and nobody at home does. "That is good news. Tell me more about it." came out as त्यो त राम्रो खबर हो। यसबारे थप भन न।, now कति राम्रो! भन न।
+LOOSE = [[r"(^|[.?!] )That(?: is|'s) (?:very |so |really |quite )?(?:a )?(?:good|great|nice|lovely|wonderful|fantastic)(?: news| thing)?(?: for you)?[.!](?= |$)", "$1How nice!"],
+         [r"(^|[.?!] )That sounds (?:very |so |really |quite )?(?:good|great|nice|lovely|wonderful|fantastic)[.!](?= |$)", "$1How nice!"],
+         [r"(^|[.?!] )That(?: is|'s) (?:very |so |really |quite |too )?(?:bad|terrible|awful|not good)(?: news)?[.!](?= |$)", "$1How bad!"],
+         [r"(^|[.?!] )That(?: is|'s) (?:very |so |really |quite )?(?:strange|odd|weird)[.!](?= |$)", "$1How strange!"],
+         [r"(^|[.?!] )That(?: is|'s) (?:very |so |really |quite )?(scary|hard|difficult|expensive|beautiful)[.!](?= |$)", "$1How $2!"],
+         [r"(^|[.?!] )(?:You (?:must|can) t|T|Now t|Please t|Come, t|Come t)ell me (?:some |all |a bit |a little )?(?:more|about it|about that)(?: about (?:it|that|this))?[.!](?= |$)", "$1Tell me."], [r"(^|[.?!] )Good for you[.!](?= |$)", "$1Very good."], [r"(^|[.?!] )Good (?:job|work|choice)[.!?](?= |$)", "$1Very good."], [r"(^|[.?!] )Good (?:job|work|choice), ", "$1Good, "], [r"\bWhat kind of ", "Which "], [r"\bKeep it up\b", "Keep going"], [r"(^|[.?!] )(?:How unfortunate|(?:That(?: is|'s) |What )?bad luck)[.!](?= |$)", "$1How bad!"], [r"\bStop (cry|worry|shout|laugh|think|talk|complain|fight|push|hurry)ing\b", "Don't $1"], [r"(^|[.?!] )(?:I )?[Hh]ope it (?:gets|will get) ", "$1It gets "], [r"(^|[.?!] )That(?: is|'s) too much (noise|work|trouble)[.!]", "$1So much $2!"], [r"\bWhere did you (?:last )?see it\?", "Where did you put it?"], [r"(^|[.?!] )That(?: is|'s) (?:very |so |really )?(?:good|great|nice), ", "$1Good, "], [r"(?<=ell me )(?:some |a bit |a little )?more (?=about )", ""],    # बिहेको कुरा भन न।, never बिहेको बारेमा थप
+         [r"(^|[.?!] )You must be ([^.?!,]+)[.!](?= |$)", "$1Are you $2?"], [r"(^|[.?!] )You must have been ([^.?!,]+)[.!](?= |$)", "$1Were you $2?"],
+         *[[r"(^|[.?!] )You should have " + a + r"([^.?!]*)[.!](?= |$)", "$1Did you not " + b + "?"] for a, b in ((r"(ask|call|check|clean|cook|help|look|open|pack|turn|wait|wash|watch)ed\b", "$2$3"), (r"(clos|us|sav)ed\b", "$2e$3"), (r"told\b", "tell$2"), (r"(gone)\b", "go$3"), (r"(take|see)n\b", "$2$3"), (r"come\b", "come$2"))]]    # खुसी भएको हुन्छ। is no way to say it
 
 
 def spoken(en):
     """What only a written English answer has: sighs, pet names, stars, a remark in brackets. It goes before the line is said in Nepali."""
     en = en.replace("’", "'").replace("‘", "'").replace("“", "").replace("”", "").replace('"', "").replace("…", ".")
     for x in SPOKEN: en = re.sub(x, "", en, flags=re.I)
-    en = re.sub(r"\s+", " ", en).strip(" ,"); en = re.sub(SHOULD, lambda m: (m[1] or "") + m[2][:1].upper() + m[2][1:], en); return en[:1].upper() + en[1:]
+    en = re.sub(r"\s+", " ", en).strip(" ,"); en = re.sub(SHOULD, lambda m: (m[1] or "") + (m[2] if m[1][:1] == "," else m[2][:1].upper() + m[2][1:]), en)
+    en = en[:1].upper() + en[1:]    # "Oh, that is not good": the sigh is gone
+    for p, to in LOOSE: en = re.sub(p, to.replace("$", "\\"), en)
+    return en[:1].upper() + en[1:]
 
 
 def SAYER(en):
@@ -122,15 +137,25 @@ def SAYER(en):
     if "_small" not in globals():
         sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / "small")); import mt, torch
         torch.set_num_threads(2); _small = mt.ne(); _small.load_state_dict(torch.load(os.environ.get("SAYS", mt.AT + "/home-real.pt"), weights_only=True))
-    return " ".join(pick([re.sub(r"\s+([।?!,])", r"\1", y) for y in _small.say(x, beams=4, n=3, most=35)], x) for x in re.split(r"(?<=[.?!])\s+", en) if x)
+    return " ".join(pick([re.sub(r"\s+([।?!,])", r"\1", y) for y in _small.say(x, beams=4, n=4, most=35)], x) for x in re.split(r"(?<=[.?!])\s+", en) if x)
 
 
 JUDGE = lambda ne, en: 0    # reply() puts check.py here: how much is wrong with a sentence, for this person and this talk
 
 
 def pick(ways, en):
-    """The small model says it three ways. The likeliest one with the fewest faults is said: तिमी and not तपाईं, a word that exists, an ending that fits."""
-    return min(ways, key=lambda w: JUDGE(w, en))
+    """The small model says it four ways. The likeliest one with the fewest faults is said: तिमी and not तपाईं, a word that exists, an ending that fits.
+    When that one is far from what the English means and another one with nothing worse than a bookish word clearly nearer, that one. "I think it's brave" came out as मलाई त साह्रै लाग्छ."""
+    n = [JUDGE(w, en) for w in ways]; i = n.index(min(n)); good = [ways[i]] + [w for j, w in enumerate(ways) if j != i and n[j] <= n[i] + 2]    # a bookish word is better than the wrong one
+    if NEAR_BY and len(good) > 1 and len(en.split()) > 2 and two.bag(en) - two.DULL:
+        near = [NEAR_BY(en, w) for w in good]
+        if near[0] < .82 and max(near) >= near[0] + .045: return good[near.index(max(near))]
+    return good[0]
+
+
+NEAR_BY = None    # how alike an English and a Nepali sentence are in meaning, 0 to 1; meaning() puts it here
+def meaning():
+    global NEAR_BY; import memory; m = memory.Meaning(); v = lambda t: m.of("task: sentence similarity | query: " + t); NEAR_BY = lambda a, b: float(v(a) @ v(b))
 
 
 YES = re.compile(r"^\s*(हो|होइन|हैन|अँ|अहँ)\s*[,।!]\s*(?=\S+\s+\S)")
@@ -140,9 +165,19 @@ YES = re.compile(r"^\s*(हो|होइन|हैन|अँ|अहँ)\s*[,।!
 FEEL = re.compile(r"(^|[ ,।?!])(म|तिमी|तपाईं)(?= (?:[^ ।?!,]+ )?(?:भोक|निद्रा|तिर्खा|प्यास|जाडो|गर्मी|थकाइ|थकाई|डर|रिस|दुःख|दुख|खुसी|खुशी|अल्छी|चिसो|लाज|नरमाइलो|रमाइलो) (?:[^ ।?!,]+ )?ला(?:ग्यो|ग्छ|ग्ला|गेको|गेन|गेछ|ग्दैन|ग्थ्यो))")
 
 
+# Before going, coming, being able or wanting it's -न: घुम्न जाऊ, never घुम्नु जाऊ. In Darjeeling people say -नु, and the small model has it from there. सानु is a name.
+GOES = re.compile(r"(?<![\u0900-\u0963])(?!सानु )([\u0900-\u0963]+)नु(?= (?:जाऊ|जाऔँ|जाउ|जाने|जानु|जान्छ|गए|गइ|गयो|आउ|आए|आयो|सक|पाउ|पाए|पाइ|थाल|मन|खोज|चाह|दिनु|दिन्छ|दिऊ|देऊ))")
+# Whoever did it to something gets a ले: हरिले जित्यो, never हरि जित्यो.
+DOER = re.compile(r"(?<![\u0900-\u0963])(हरि|कमला)(?= (?![^।?!]*ले )[^।?!,]*(?:जित्यो|भन्यो|दियो|गर्[\u200c\u200d]?यो|गऱ्यो|किन्यो|ल्यायो|खायो|बनायो|देख्यो|सोध्यो|माग्यो|लियो|पायो|बेच्यो)(?![\u0900-\u0963]))")
+# A guess ends in होला: छिटो दौडिएको होला, never दौडिएको हुन्छ.
+GUESS = re.compile(r"((?:ए|े)को) हुन्छ(?=$|[।!])")
+# बुवा कहाँ हुनुहुन्छ? was answered with क्रिकेट हेरिरहेको छ, as if he were a child. What nobody does (rain, a pain) stays.
+ELDER = re.compile(r"(?<![\u0900-\u0963])(?:बुवा|बुबा|आमा)(?![\u0900-\u0963]).*नु(?:हु|भ)"); BUSY = re.compile(r"(?<!पर)(?<!भ)(?<!चल)(?<!लाग)(?<!दुख)(?<!बल)(ि|इ)रहे(?:को छ|का छन्|छ)(?![\u0900-\u0963])")
+
+
 def straight(text, line):
     """गाडी चलाउनुभएको छ? is answered with छैन, not होइन. The word goes when nobody asked हो?; what follows it says it all."""
-    text = FEEL.sub(lambda m: m[1] + ("मलाई" if m[2] == "म" else m[2] + "लाई"), text).replace("ें", "ेँ")    # किनें is written किनेँ, and sounds the same
+    text = FEEL.sub(lambda m: m[1] + ("मलाई" if m[2] == "म" else m[2] + "लाई"), text); text = BUSY.sub(r"\1रहनुभएको छ", text) if ELDER.search(line) else text; text = text.replace("मालिक", "हाकिम") if "हाकिम" in line else text; text = DOER.sub(r"\1ले", GOES.sub(r"\1न", GUESS.sub(r"\1 होला", text))).replace("ें", "ेँ")    # किनें is written किनेँ, and sounds the same
     return text if set(re.findall(r"[\u0900-\u0963]+", line)) & {"हो", "होइन", "हैन", "होला"} else YES.sub("", text)
 
 

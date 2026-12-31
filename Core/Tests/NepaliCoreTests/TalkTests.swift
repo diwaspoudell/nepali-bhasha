@@ -63,10 +63,14 @@ struct TalkTests {
         #expect(rules.straight("तिमी भोक लाग्यो? केही खाऊ।", after: "x") == "तिमीलाई भोक लाग्यो? केही खाऊ।"); #expect(rules.straight("आज म धेरै जाडो लाग्यो।", after: "x") == "आज मलाई धेरै जाडो लाग्यो।"); #expect(rules.straight("मलाई भोक लाग्यो।", after: "x") == "मलाई भोक लाग्यो।"); #expect(rules.straight("म घर गएँ, भोक लाग्यो।", after: "x") == "म घर गएँ, भोक लाग्यो।")
         #expect(rules.straight("होइन, म गाडीमा मात्र चढेको छु।", after: "गाडी चलाउनुभएको छ?") == "म गाडीमा मात्र चढेको छु।" && rules.straight("हो, त्यही हो।", after: "यो तपाईंको हो?") == "हो, त्यही हो।" && rules.straight("हो।", after: "छ?") == "हो।" && rules.straight("अदुवा किनें।", after: "") == "अदुवा किनेँ।")
         #expect(!rules.faults("झगडा कोसँग?", after: []).contains { $0.what.hasPrefix("too low") })
+        #expect(["अँ घुम्नु गएको।", "भेट्नु जाऊ, काम गर्नु पर्छ।", "सानु जान्छ।", "हरि जित्यो, म हारेँ।", "हरि आयो।", "छिटो दौडिएको हुन्छ।", "खाएको हुन्छ र?"].map { rules.straight($0, after: "x") } == ["अँ घुम्न गएको।", "भेट्न जाऊ, काम गर्नु पर्छ।", "सानु जान्छ।", "हरिले जित्यो, म हारेँ।", "हरि आयो।", "छिटो दौडिएको होला।", "खाएको हुन्छ र?"])
+        #expect([("क्रिकेट हेरिरहेको छ।", "बुवा कहाँ हुनुहुन्छ?"), ("पानी परिरहेको छ।", "बुवा कहाँ हुनुहुन्छ?"), ("क्रिकेट हेरिरहेको छ।", "भाइ कहाँ छ?")].map { rules.straight($0.0, after: $0.1) } == ["क्रिकेट हेरिरहनुभएको छ।", "पानी परिरहेको छ।", "क्रिकेट हेरिरहेको छ।"])
+        #expect(["हाकिमलाई बिरामी छु भनेँ", "मालिक आउनुभयो"].map { rules.straight("मालिकले के भने?", after: $0) } == ["हाकिमले के भने?", "मालिकले के भने?"])
+        #expect(rules.faults("मैले। त्यहाँ डाक्टर भेटियो।", after: []).contains { $0.what == "who, and not what" } && !rules.faults("मैले गरेँ।", after: []).contains { $0.what == "who, and not what" })
     }
     /// A model that says what it's told to, one thing after the other, a few letters at a time. What `said` wrote behind a line is how the small model says it, sentence by sentence.
     actor Told: Mind {
-        var lines: [String], asked: [String] = [], loaded: [Request] = [], nepali: [String: String] = [:], isSensing: Bool
+        var lines: [String], asked: [String] = [], loaded: [Request] = [], nepali: [String: String] = [:], isSensing: Bool, meant: [String: [Float]] = [:]
         init(_ l: [String], isSensing: Bool = false) {
             self.isSensing = isSensing; lines = []; for x in l { let p = x.components(separatedBy: "\u{1}"); lines.append(p[0]); if p.count > 1 { let en = TalkRules.sentences(TalkRules.shared.spoken(p[0].components(separatedBy: "\n")[1])), ne = p[1].components(separatedBy: "|"); for (a, b) in zip(en, ne) { nepali[a] = b } } }
         }
@@ -74,7 +78,8 @@ struct TalkTests {
         func load(_ r: Request) async throws { loaded.append(r) }
         func nepali(_ english: String) async throws -> [String] { (nepali[english] ?? "छ।").components(separatedBy: "/") }
         /// Lines are alike when they share letters. That's enough to see that the numbers are asked for and kept.
-        func sense(_ t: String) async -> [Float]? { guard isSensing else { return nil }; var v = [Float](repeating: 0, count: 768); for c in t.unicodeScalars { v[Int(c.value) % 768] += 1 }; return v }
+        func means(_ m: [String: [Float]]) { meant = m }
+        func sense(_ t: String) async -> [Float]? { if !meant.isEmpty { return meant.first { t.hasSuffix(": " + $0.key) }?.value }; guard isSensing else { return nil }; var v = [Float](repeating: 0, count: 768); for c in t.unicodeScalars { v[Int(c.value) % 768] += 1 }; return v }
         private func next(_ t: String, _ again: Bool) -> String { asked.append((again ? "again: " : "") + t); return lines.isEmpty ? "" : lines.removeFirst() }
         nonisolated func say(_ text: String, most: Int, again: Bool) -> AsyncThrowingStream<String, any Error> {
             AsyncThrowingStream { c in Task { let t = await self.next(text, again); for i in 1...max(1, t.count) { c.yield(String(t.prefix(i))) }; c.finish() } }
@@ -122,6 +127,16 @@ struct TalkTests {
     @MainActor @Test func whenTheModelGivesNothingTheTalkIsAsItWas() async {
         let t = talk(Told([])); t.open(rules.places[0].opens[0])
         await #expect(throws: (any Error).self) { try await t.answer("के गर्दै हुनुहुन्छ?") }; #expect(t.turns.count == 1); #expect(t.records.isEmpty)
+    }
+    /// Of two ways without a fault the likelier one is said, unless it's far from what was meant and the other clearly nearer.
+    @MainActor @Test func theWayThatKeepsTheMeaning() async throws {
+        let en = "I think it's brave.", off = "मलाई त राम्रो लाग्छ।", on = "मलाई त साहसी लाग्छ।"
+        for (a, b, best) in [([0.7, 0.71414] as [Float], [0.8, 0.6] as [Float], on), ([0.7, 0.71414], [0.72, 0.69397], off), ([0.85, 0.52678], [0.95, 0.31225], off)] {
+            let m = Told([said(en, off + "/" + on)]); await m.means([en: [1, 0], off: a, on: b]); let t = FreeTalk(rules.places[0], mind: m); #expect(try await t.answer("साथीले जागिर छोडी").line.ne == best)
+        }
+        #expect([("कति टाढासम्म गयो?", "How far did you go?"), ("कति टाढासम्म गयौ?", "How far did you go?"), ("कुन कुकुर चाहिन्छ?", "Which dog do you want?"), ("छोरा कहाँ गयो?", "Where did your son go?")].map { rules.faults($0.0, after: [], english: $0.1).contains { $0.what.hasPrefix("not about them") } } == [true, false, false, false])
+        #expect([("Take medicine.", "औषधि खानु हुँदैन"), ("Don't listen.", "न सुन्नु न"), ("Don't hurry.", "हतार नगर"), ("Don't hurry.", "हतार गर"), ("See if it's there.", "हेर त छ कि छैन"), ("No, that's too much.", "त्यो त धेरै हुन्छ"), ("Come home.", "घर आऊ न"), ("Three days?", "तीन दिन")].map { rules.isOpposite($0.0, $0.1) } == [true, false, false, true, false, false, false, false])
+        let m = Told([said(en, off + "/" + on)]); #expect(try await FreeTalk(rules.places[0], mind: m).answer("साथीले जागिर छोडी").line.ne == off) // nothing to compare with
     }
     /// Said in a few ways, the one without a fault is taken: she doesn't call her own child तपाईं.
     @MainActor @Test func theWayWithoutAFaultIsSaid() async throws { #expect(try await talk(Told([said("Sit down.", "बस्नुहोस्।/बस न।")])).answer("म आएँ").line.ne == "बस न।") }
@@ -214,6 +229,30 @@ struct TalkTests {
         let his = Told([said("From Aama.", "आमाले।"), said("No.", "छैन।")]), b = FreeTalk(buwa, home: home, mind: his, calendar: c, now: { d2 }); _ = try await b.answer("गितार बजाऊँ?"); #expect(await his.asked.last!.contains("Aama told you (yesterday) what they had said: \"मैले गितार किनेँ\"")); _ = try await b.answer("हाकिम रिसाए"); #expect(await !his.asked.last!.contains("डर"))
         var h = home; h.forget("aama"); #expect(h.isEmpty); #expect(FreeTalk(buwa, home: h, mind: m).home == h)
         #expect(try JSONDecoder().decode(Household.self, from: JSONEncoder().encode(home)) == home)
+    }
+    /// A talk makes room for one thing. The person has only its English topic on their mind, what the learner manages alone is noticed, and one sentence says so afterwards.
+    @MainActor @Test func aTalkMakesRoomForOneThing() async throws {
+        let c = cal, d = c.date(from: DateComponents(year: 2026, month: 12, day: 26, hour: 19))!, aama = rules.places.first { $0.person == "aama" }!, buwa = rules.places.first { $0.person == "buwa" }!
+        let m = Told([said("Good.", "राम्रो।"), said("I did.", "मैले खाएँ।"), said("It is.", "हो।"), said("I'll say it slowly.", "बिस्तारै भन्छु।"), said("Sit.", "बस।")] + (0..<4).map { _ in said("Good.", "राम्रो।") }), t = FreeTalk(aama, mind: m, calendar: c, now: { d }); try await t.settle()
+        for l in ["मैले खाइसकेँ", "तपाईंले खाना खानुभयो?", "How do I say \"expensive\"?", "महँगो छ"] { _ = try await t.answer(l) }
+        _ = try await t.answer("बुझिनँ", isTapped: true); _ = try await t.answer("भोक लाग्यो"); t.takeBack() // a button said it, and what was taken back was never said
+        #expect(t.room == "ate"); let sent = await m.loaded.last!.system; #expect(sent.contains("You wonder whether they have eaten")); #expect(!sent.contains("खा")); #expect(await m.asked.allSatisfy { !$0.contains("wonder") })
+        let g = t.close().growth; #expect(["ate", "askate", "shop", "repair", "state"].map(g.at) == [2, 2, 1, 0, 0]); #expect(g.n == 1 && g.last == "ate" && g.who == "aama"); #expect(t.close().growth == g)
+        #expect(t.home.afterTalk() == "You managed to say you've eaten and ask if they've eaten, on your own for the first time. Next, try to say how you are.")
+        // the next talk is about something else, and one in which nothing was new gets no sentence
+        let u = FreeTalk(aama, home: t.home, mind: Told([said("Good.", "राम्रो।"), said("Sit.", "बस।"), said("Eat.", "खाऊ।")] + (0..<4).map { _ in said("Good.", "राम्रो।") }), calendar: c, now: { d }); try await u.settle(); for l in ["हजुर", "हो", "मैले खाइसकेँ"] { _ = try await u.answer(l) }
+        #expect(u.room == "well"); #expect(u.close().afterTalk() == nil); #expect(u.home.growth.at("ate") == 3); #expect(try JSONDecoder().decode(Household.self, from: JSONEncoder().encode(u.home)) == u.home)
+        // what the two of them get ready for isn't the same thing
+        let day = { ["I bought ginger.", self.said("I bought sweet ginger.", "मीठो अदुवा किनेँ।"), "I bought sweet ginger."] }, a = FreeTalk(aama, mind: Told(day()), calendar: c, now: { d }), h = try await a.thinkAhead(), b = FreeTalk(buwa, home: h, mind: Told(day()), calendar: c, now: { d }); _ = try await b.thinkAhead(); #expect(a.room == "ate" && b.room == "repair")
+        let again = FreeTalk(aama, home: h, mind: m, calendar: c, now: { d }); #expect(again.beginAtOnce() != nil); #expect(again.room == "ate")
+    }
+    /// Twice without a way on, and there's a line that would answer what was just said. A beginner gets it the first time. Said after that, it's with help.
+    @MainActor @Test func somebodyWhoIsStuckGetsALineToSay() async throws {
+        let more = (0..<4).map { _ in said("Good.", "राम्रो।") }, aama = rules.places.first { $0.person == "aama" }!
+        let t = FreeTalk(aama, mind: Told([said("Did you eat?", "खाना खायौ?"), said("Did you eat?", "खायौ त?")] + more)); try await t.settle(); #expect(t.offers().isEmpty)
+        _ = try await t.answer("बुझिनँ"); #expect(t.offers().isEmpty); t.mark(.silent); #expect(t.offers().map(\.ne) == ["खाएँ।", "खाएको छैन।"]); #expect(t.offers().first?.en == "I ate, yes")
+        _ = try await t.answer("खाएँ"); #expect(t.offers().isEmpty); #expect(t.close().growth.at("ate") == 1)
+        let b = FreeTalk(aama, level: "beginner", mind: Told([said("It's cold.", "जाडो छ।")] + more)); try await b.settle(); b.mark(.silent); #expect(b.offers().map(\.ne) == ["खाएँ।", "खाएको छैन।"]) // nothing was asked, so it's what the talk makes room for
     }
     /// What build 22 kept is still there: its notes, what was passed on, a secret, and a talk that nobody had gone through.
     @Test func whatAnEarlierBuildKeptIsStillThere() throws {

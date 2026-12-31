@@ -53,6 +53,7 @@ HOME = {plain(w) for f in ("bank", "phrases", "exchanges") for l in (pathlib.Pat
 TAILS = ("लाई", "ले", "को", "का", "की", "मा", "बाट", "सँग", "हरू", "हरूको", "पनि", "नै", "तिर", "भन्दा", "जस्तो", "सम्म", "मै", "कै", "लाइ", "जस्तै", "भरि", "भरी", "छेउ", "मुनि", "माथि", "अगाडि", "पछाडि", "पिच्छे", "चाहिँ", "वाला", "वालाले", "सँगै", "मात्र")
 THIRD = "|".join(plain(x) for x in "बुवा आमा दाइ दिदि काका काकि उहा हजुरवुवा हजुरआमा ससुर सासु गुरु डाक्टर मामा माइजु फुपु हरि वहा".split())
 HAPPENS = {plain(w) for w in "छ छैन थियो थिएन भयो भएन आयो आएन आउँछ आउँदैन आएको लाग्यो लागेन लाग्छ लाग्दैन हरायो रहेछ दुख्छ दुख्यो गयो गएन पर्छ पर्दैन पर्‍यो परेन".split()}      # said of oneself too: भोक लाग्यो, चस्मा हरायो
+TO_YOU = HAPPENS - {plain(w) for w in "आयो आएन आउँछ आउँदैन गयो गएन".split()} | {plain(w) for w in "चाहियो चाहिन्छ चाहिँदैन पुग्यो पुगेन दुखेन".split()}      # what comes to somebody and not what they do
 ELSE = ("हुँदा", "भएको", "बेला")
 SMALL = {plain(w) for w in "म त नि है न अनि तिमी तिम्रो मेरो छ हो के पनि यो त्यो अलि भयो गर ल मलाई तिमीलाई हुन्छ".split()}
 
@@ -89,6 +90,18 @@ def again(en, talk):
     x = sorted(w for w in two.bag(en) - two.DULL - {two.STEM(w) for w in PLAIN} - theirs if sum(w in m for m in mine) > 1); return x[0] if x else ""
 
 
+# "Make sure you take medicine" came out as औषधि खानु हुँदैन, which forbids it. A no in one language needs a no in the other.
+NOT_EN = re.compile(r"\b(?:not|no|never|nothing|nobody|none|cannot|without|nowhere)\b|n't\b(?! (?:you|it|we|they)\?)", re.I)
+NOT_NE = tuple(plain(x) for x in ("छैन", "दैन", "होइन", "हैन", "एन", "ेन", "यन", "इनँ", "िनँ", "इन", "दैनन्", "छैनन्", "एनन्", "ेनन्", "दैनौ", "छैनौ", "एनौ", "ेनौ", "दिनँ", "न्नँ", "न्न", "छैनँ"))
+YES_NE = {plain(x) for x in ("तीन", "किन", "दिन", "एकछिन", "अफिस", "अफिन", "मेसिन", "लाइन", "अनि", "नयाँ")}
+def opposite(a, b):
+    """Whether one of the two sentences says no and the other doesn't. With कि it's both at once: छ कि छैन."""
+    ps = [plain(w) for w in WORD.findall(b)]
+    if plain("कि") in ps or not ps or re.match("No\\b", a): return False    # "No, that's too much" needs none
+    no = any(p.endswith(NOT_NE) and p not in YES_NE or len(p) > 2 and p[0] == "न" and p not in YES_NE and bool(tags(p[1:])) for p in ps) or ps[0] == "न"
+    return bool(NOT_EN.search(a)) != no
+
+
 def check(reply, talk, says, lex, en=""):
     """en: what the reply should say, in English. When that's about the speaker, the Nepali has to be too: सुनिनँ, not सुनेन."""
     ws = WORD.findall(reply); ps = [plain(w) for w in ws]; out = []; mine = [m["content"] for m in talk if m["role"] == "assistant"]
@@ -116,6 +129,7 @@ def check(reply, talk, says, lex, en=""):
     # म with someone else's verb at the end
     for s in re.split(r"[।?!]", reply):
         q = [plain(w) for w in WORD.findall(s)]
+        if q[:1] == [plain("मैले")] and set(q[1:]) <= {"त"}: out.append((3, "who, and not what"))    # "I did." isn't मैले।
         if len(q) > 1 and q[0] in ("म", plain("मैले")) and not ("," in s or any(plain(x) in plain(s) for x in ELSE)):
             v = next((x for x in reversed(q) if tags(x) and x not in ("न", "नि")), None); t = tags(v) if v else set()
             if t and not t & {"1", "1p", "x", "imp"} : out.append((3, "म with " + v))
@@ -132,8 +146,10 @@ def check(reply, talk, says, lex, en=""):
             v = next((x for x in reversed(q) if tags(x) and x not in ("न", "नि", "त")), None); t = tags(v) if v else set()
             if t and not t & {"2m", "x", "imp"} and v != plain("होला"): out.append((3, "तिमी with " + v))
     for a, b in zip(re.split(r"(?<=[.?!])\s+", en), [x for x in re.split(r"[।?!]", reply) if x.strip()]):
+        if opposite(a, b): out.append((3, "says the opposite"))
         q = [w for w in WORD.findall(b) if tags(w) and plain(w) not in ("न", "नि", "त")]; t = tags(q[-1]) if q else set()
         if re.match(r"I('ll|'m|'d|'ve)? ", a) and t and t <= {"3l", "3m", "2m", "2l", "3h", "2h"} and not plain(q[-1]) in HAPPENS and not re.search("|".join(plain(x) for x in ("मलाई", "मेर", "हाम")), plain(b)): out.append((3, "not about me: " + q[-1]))
+        if says == "2m" and re.search(r"\b(?:did|do|have|are|were|will) you\b", a, re.I) and t and t <= {"1", "1p", "3l", "3m", "3h", "2h"} and not plain(q[-1]) in TO_YOU and not re.search("|".join(plain(x) for x in ("तिमीलाई", "तिम्रो")), plain(b)): out.append((2, "not about them: " + q[-1]))    # How far did you go?: गयौ, not गयो
     small = SMALL; me = set(ps) - small
     for old in mine[-6:]:
         o = {plain(w) for w in WORD.findall(old)} - small

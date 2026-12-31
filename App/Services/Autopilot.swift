@@ -26,10 +26,10 @@ import SwiftUI
     /// A free talk without the model, so that its screens can be looked at: what it would say is written here.
     private actor Written: Mind {
 
-        private let all = [("nothing yet", "The wind was cold on the roof today.", "आज छतमा चिसो हावा थियो।"), ("I'm home", "You look tired. Sit down for a bit.", "थाकेको देखिन्छौ। एकछिन बस न।"), ("what did you do today", "I watered the plants. The tomatoes are ripe already.", "बिरुवामा पानी हालेँ। गोलभेँडा पाकिसकेछ।"), ("I'm tired", "Rest a little.", "अलिक आराम गर।")]
+        private let all = [("nothing yet", "The wind was cold on the roof today.", "आज छतमा चिसो हावा थियो।"), ("I'm home", "You look tired. Sit down for a bit.", "थाकेको देखिन्छौ। एकछिन बस न।"), ("what did you do today", "I watered the plants. The tomatoes are ripe already.", "बिरुवामा पानी हालेँ। गोलभेँडा पाकिसकेछ।"), ("I'm tired", "Rest a little.", "अलिक आराम गर।"), ("I didn't understand", "Did you eat already?", "खाना खायौ?")]
         func write(_ r: Request, seed: Int) async throws -> String { r.most == 90 ? "You watered the plants." : "" }
         func load(_ r: Request) async throws {}
-        private func next(_ t: String) -> String { let a = all[t.contains("आइपुगेँ") ? 1 : t.contains("गर्नुभयो") ? 2 : t.contains("थाक्यो") ? 3 : 0]; return "\(a.0)\n\(a.1)" }
+        private func next(_ t: String) -> String { let a = all[t.contains("आइपुगेँ") ? 1 : t.contains("गर्नुभयो") ? 2 : t.contains("थाक्यो") ? 3 : t.contains("बुझिनँ") ? 4 : 0]; return "\(a.0)\n\(a.1)" }
         func nepali(_ english: String) async throws -> [String] { for a in all { if let i = Self.parts(a.1).firstIndex(of: english) { return [Self.parts(a.2)[i]] } }; return ["ल हुन्छ।"] }
         private static func parts(_ s: String) -> [String] { var out = [""]; for c in s { if c == " ", let l = out.last?.last, ".?!।".contains(l) { out.append("") } else { out[out.count - 1].append(c) } }; return out }
         nonisolated func say(_ text: String, most: Int, again: Bool) -> AsyncThrowingStream<String, any Error> {
@@ -38,10 +38,10 @@ import SwiftUI
     }
     static func talk() -> Talking? {
         guard kind != nil else { return nil }
-        let t = Talking(TalkRules.shared.places[0], speaks: kind == "fluent" ? .well : .new, mind: Written()); var lines = ["म आइपुगेँ", "आज के गर्नुभयो त?", "म आज थाक्यो", "How do I say expensive?", "How do I say \"my bees are angry\"?"]
+        let t = Talking(TalkRules.shared.places[0], speaks: kind == "fluent" ? .well : .new, mind: Written()); var lines = ["म आइपुगेँ", "आज के गर्नुभयो त?", "म आज थाक्यो", "How do I say expensive?", "How do I say \"my bees are angry\"?"]; if kind != "fluent" { lines.insert("बुझिनँ", at: 1) }
         let end: () -> Void = { times["finished"] = 1; try? Data().write(to: folder.appending(path: "finished")) }
         t.stand = {
-            await rest(0.6); await photo(lines.count > 3 ? "talk-listening" : ["talk-end", "talk-expensive", "talk-slip", "talk-day"][lines.count]); guard !lines.isEmpty else { await rest(0.5); end(); try? await Task.sleep(for: .seconds(600)); return nil }
+            await rest(0.6); await photo(!t.offers.isEmpty ? "talk-offer" : lines.count > 3 ? "talk-listening" : ["talk-end", "talk-expensive", "talk-slip", "talk-day"][lines.count]); guard !lines.isEmpty else { await rest(0.5); end(); try? await Task.sleep(for: .seconds(600)); return nil }
             if lines.count == 1 { Task { await rest(1.5); await photo("talk-no-line"); end() } } // there's no checked line for that, and the app says so and waits
             return lines.removeFirst()
         }
@@ -130,11 +130,12 @@ import SwiftUI
         store.family { $0.kin["mother"] = Relation(who: "my mother", word: "aama") }; go("start"); await rest(1.4); await photo("start"); go("speaks"); await rest(1.4); await photo("speaks"); go("arriving"); await rest(1.4); await photo("arriving"); go("people"); await rest(4); await photo("people"); go("you"); await rest(1.6); await photo("you"); go("understood"); await rest(1.6); await photo("understood"); go("heard"); await rest(1.6); await photo("heard")
         // Two free talks that were never held, so that there's something to show.
         let kept = { (ne: String, en: String, by: String, more: String) in #"{"ne":"\#(ne)","en":"\#(en)","by":"\#(by)","knows":["aama"\#(more)],"day":"2026-12-26","talk":1,"secret":false}"# }
-        let home = #"{"members":{},"family":[],"bonds":{},"calls":{},"owed":[],"kept":{"all":[\#(kept("भोलि म गितार किन्न जान्छु", "I'm going to buy a guitar tomorrow", "them", "")),\#(kept("मलाई बजाएर सुनाउनु है!", "Play for me!", "aama", ""))]}}"#
+        let home = #"{"members":{},"family":[],"bonds":{},"calls":{},"owed":[],"grown":{"n":1,"marks":{"ate":{"state":2,"places":["aama/ate/the kitchen"],"last":0,"gap":0},"askate":{"state":2,"places":["aama/ate/the kitchen"],"last":0,"gap":0}},"tried":{"ate":0},"last":"ate","new":["ate","askate"],"who":"aama"},"kept":{"all":[\#(kept("भोलि म गितार किन्न जान्छु", "I'm going to buy a guitar tomorrow", "them", "")),\#(kept("मलाई बजाएर सुनाउनु है!", "Play for me!", "aama", ""))]}}"#
         let turn = { (ms: Int) in #"{"heard":"भोलि म गितार किन्न जान्छु","means":"I'm going to buy a guitar","plan":"A guitar? Play for me!","reply":"गिटार? मलाई बजाएर सुनाउनु है!","ms":\#(ms + 900),"tries":1,"check":[],"signs":[],"first":\#(ms),"sound":\#(ms + 200),"pause":700}"# }
+        if let h = try? JSONDecoder().decode(Household.self, from: Data(home.replacing(#""new":["ate","askate"]"#, with: #""new":[],"word":"okay""#).utf8)) { Remembered.home = h }; go("people"); await rest(3.5); await photo("people")
         if let h = try? JSONDecoder().decode(Household.self, from: Data(home.utf8)) { Remembered.home = h }
         Kept.put(Data(#"[{"app":"0","model":"m","prompt":"p","person":"aama","goal":"g","level":"","turns":[\#(turn(1300)),\#(turn(2100))],"sent":false}]"#.utf8))
-        for x in ["who", "remembered", "quick"] { go(x); await rest(1.4); await photo(x) }
+        for x in ["people", "who", "remembered", "quick"] { go(x); await rest(1.4); await photo(x) }
         times["finished"] = 1; try? Data().write(to: folder.appending(path: "finished"))
     }
     /// The app's own drawing of its window, for a Mac whose simulator can't be photographed from outside.
