@@ -50,5 +50,22 @@
  {"ne": "भोलि मिल्दैन।", "asks": ["tomorrow doesn't work"], "ok": true},
  {"ne": "आउँछु होला।", "asks": ["I'll probably come"], "ok": true},
  {"ne": "अब जानुपर्छ।", "asks": ["I have to go now", "I have to go"], "ok": true},
- {"ne": "उहाँले आउँछु भन्नुभयो।", "asks": ["they said they're coming"], "ok": true}
+ {"ne": "उहाँले आउँछु भन्नुभयो।", "asks": ["they said they're coming"], "ok": true},
+ {"ne": "को आएको?", "asks": ["who came?"], "ok": true},
+ {"ne": "सबै ठिक छ?", "asks": ["is everyone all right?"], "ok": true},
+ {"ne": "हामी चार जना छौँ।", "asks": ["there are four of us"], "ok": true},
+ {"ne": "ल्याइदिनुस् न।", "asks": ["could you bring it, please"], "ok": true},
+ {"ne": "शनिबार जाऊँ न।", "asks": ["let's go on Saturday"], "ok": true},
+ {"ne": "पछि फोन गर्छु भनिदिनुस् है।", "asks": ["tell them I'll call later, okay?"], "ok": true},
+ {"ne": "बिहान छ बजे उठ्छु।", "asks": ["I get up at six"], "ok": true},
+ {"ne": "त्यसपछि घर आयौँ।", "asks": ["then we came home"], "ok": true},
+ {"ne": "केही चाहिँदैन।", "asks": ["I don't need anything"], "ok": true},
+ {"ne": "बिग्रियो।", "asks": ["it's broken"], "ok": true},
+ {"ne": "पानी परेन भने जाऊँ।", "asks": ["let's go if it doesn't rain"], "ok": true},
+ {"ne": "कहिल्यै गएको छैन।", "asks": ["I've never been there"], "ok": true},
+ {"ne": "तपाईंलाई के लाग्छ?", "asks": ["what do you think?"], "ok": true},
+ {"ne": "दुवै राम्रो छ।", "asks": ["both are good"], "ok": true},
+ {"ne": "सिधै जानुस्।", "asks": ["go straight on"], "ok": true},
+ {"ne": "फोटो खिचौँ।", "asks": ["let's take a photo"], "ok": true},
+ {"ne": "सानोमा धेरै खेल्थेँ।", "asks": ["I played a lot when I was small"], "ok": true}
 ]
