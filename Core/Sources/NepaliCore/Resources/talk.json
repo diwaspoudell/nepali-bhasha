@@ -143,7 +143,7 @@
   "the washing",
   "a recipe that went differently",
   "the road being dug up",
-  "a festival coming up",
+  "somebody's birthday",
   "a joke somebody told"
  ],
  "remember": "\n\nBelow is a talk you just had. Which few things would you still know next week? Write at most five lines in simple English, at most twelve words each, only what was really said, each starting with \"They:\" or \"I:\":\n\"They: ...\" for what they told you about their own life.\n\"I: ...\" for what you told them about yourself or promised.\nWrite \"they\" for the person, never he or she. Say when, if it was about a day. Not what they only asked. No greetings, no food offered, no feelings about the talk.",
@@ -652,7 +652,7 @@
    "$1"
   ]
  ],
- "flat": "^I (?:\\w+ly |just |also )?(?:think|thought|wonder|wondered|hope|saw|see|watched|noticed|heard|looked|observed|enjoyed|felt|smelled|admired|passed|greeted|counted|inspected)\\b|^[A-Z]\\w+(?: uncle| aunty)?, (?!the\\b|I\\b|my\\b|our\\b)|\\blet me tell\\b|^(?:Well|Here|So|Okay|Today was|It was an? (?:quiet|busy|normal|good|long))\\b|\\bthings happened\\b|\\b(?:Mrs?|Ms|nephew|niece|relative|husband|wife|chill|breeze|fog|cold (?:air|wind|weather|morning|evening|afternoon))\\b",
+ "flat": "^I (?:\\w+ly |just |also )?(?:think|thought|wonder|wondered|hope|saw|see|watched|noticed|heard|looked|observed|enjoyed|felt|smelled|admired|passed|greeted|counted|inspected)\\b|^[A-Z]\\w+(?: uncle| aunty)?, (?!the\\b|I\\b|my\\b|our\\b)|\\blet me tell\\b|^(?:Well|Here|So|Okay|Today was|It was an? (?:quiet|busy|normal|good|long))\\b|\\bthings happened\\b|\\b(?:Tihar|Dashain|Teej|Holi|festival)\\b|\\b(?:Mrs?|Ms|nephew|niece|relative|husband|wife|chill|breeze|fog|cold (?:air|wind|weather|morning|evening|afternoon))\\b",
  "called": {
   "nobody": "भतिज|भदै|भदा|भान्ज|भान्जि",
   "spouse": "स्रिमति|स्रिमान|मिसेज|मिस्टर",
