@@ -5,7 +5,7 @@ import Foundation
 public struct TalkCourse: Sendable {
     public struct Ability: Decodable, Sendable {
         /// `can` follows "You managed to". `with`: only where there are such people, so nobody at home is led to it.
-        public var id, can, shows: String, topics: [String], needs: [String], with: String?, to: String?, offer: [String]?
+        public var id, can, shows: String, topics: [String], needs: [String], with: String?, to: String?, offer: [String]?, short: String?
     }
     struct Lesson: Decodable, Sendable { var id: String, step: Int, title: String, abilities: [Ability] }
     /// A little word that holds a talk together, explained once after a talk in which the person said it. The line is a checked one, never the person's own.
@@ -17,13 +17,13 @@ public struct TalkCourse: Sendable {
     public let order: [String]
     public let small: [Small]
     let lessons: [Lesson], wants: [String: [String]], all: [String: (lesson: Int, ability: Ability)]
-    private let patterns: [String: NSRegularExpression], answers: [(String, NSRegularExpression)], little: [String: NSRegularExpression]
+    private let patterns: [String: NSRegularExpression], answers: [(String, NSRegularExpression)], shorts: [String: NSRegularExpression], little: [String: NSRegularExpression]
 
     init(_ d: Data) throws {
         let f = try JSONDecoder().decode(File.self, from: d); lessons = f.lessons; wants = f.wants; small = f.small; little = try Dictionary(uniqueKeysWithValues: f.small.map { ($0.id, try NSRegularExpression(pattern: Self.starts($0.shows))) })
-        var o: [String] = [], a: [String: (lesson: Int, ability: Ability)] = [:], p: [String: NSRegularExpression] = [:], t: [(String, NSRegularExpression)] = []
-        for (i, l) in f.lessons.enumerated() { for x in l.abilities { o.append(x.id); a[x.id] = (i, x); p[x.id] = try NSRegularExpression(pattern: Self.starts(x.shows)); if let to = x.to { t.append((x.id, try NSRegularExpression(pattern: to, options: [.caseInsensitive]))) } } } // a pattern begins where a word begins
-        order = o; all = a; patterns = p; answers = t
+        var o: [String] = [], a: [String: (lesson: Int, ability: Ability)] = [:], p: [String: NSRegularExpression] = [:], t: [(String, NSRegularExpression)] = [], h: [String: NSRegularExpression] = [:]
+        for (i, l) in f.lessons.enumerated() { for x in l.abilities { o.append(x.id); a[x.id] = (i, x); p[x.id] = try NSRegularExpression(pattern: Self.starts(x.shows)); if let to = x.to { t.append((x.id, try NSRegularExpression(pattern: to, options: [.caseInsensitive]))) }; if let y = x.short { h[x.id] = try NSRegularExpression(pattern: Self.starts(y)) } } } // a pattern begins where a word begins
+        order = o; all = a; patterns = p; answers = t; shorts = h
     }
     private static func starts(_ p: String) -> String { "(?:^|(?<= ))(?:" + plain(p) + ")" }
     /// The first little word in what the person said that hasn't been explained yet.
@@ -44,9 +44,10 @@ public struct TalkCourse: Sendable {
             var u = String.UnicodeScalarView(); for c in p { u.append((0x900...0x963).contains(c.value) ? c : " ") }; let s = plain(String(u)); return s.isEmpty ? nil : s
         }
     }
-    /// What the line shows, and the words that show it.
-    func matches(_ line: String) -> [String: String] {
+    /// What the line shows, and the words that show it. `asked`: what the person had just said, in English. "It's fine" says how you are only when that was the question.
+    func matches(_ line: String, asked: String = "") -> [String: String] {
         let p = Self.parts(line); var out: [String: String] = [:]
+        if let k = answering(asked), let x = shorts[k], let m = p.lazy.compactMap({ s in x.firstMatch(in: s, range: NSRange(s.startIndex..., in: s)).map { NSString(string: s).substring(with: $0.range) } }).first { out[k] = m.trimmingCharacters(in: .whitespaces) }
         for (k, x) in patterns { for s in p { if let m = x.firstMatch(in: s, range: NSRange(s.startIndex..., in: s)) { out[k] = NSString(string: s).substring(with: m.range).trimmingCharacters(in: .whitespaces); break } } }
         return out
     }
@@ -62,6 +63,8 @@ public struct Growth: Codable, Sendable, Equatable {
     /// 1: said with help. 2: alone. 3: alone in two places, so with another person or about something else.
     public struct Mark: Codable, Sendable, Equatable { public var state = 0, places: [String] = [], last = 0, gap = 0 }
     public private(set) var n = 0, marks: [String: Mark] = [:], tried: [String: Int] = [:]
+    /// How many talks an aim had, and how many in a row it didn't come off. Not there in what older versions kept.
+    private var times: [String: Int]?, missed: [String: Int]?
     /// What the last talk was to make room for.
     public private(set) var last: String?
     /// What they managed alone for the first time in the last talk, and who it was with.
@@ -71,13 +74,13 @@ public struct Growth: Codable, Sendable, Equatable {
     public init() {}
 
     private static let gaps = [2, 4, 8, 16]
-    /// An aim that didn't come off is left alone for so many talks, so nobody is led to the same thing over and over.
-    private static let rest = 4
+    /// An aim that didn't come off is left alone for so many talks, so nobody is led to the same thing over and over. Each time longer: somebody who struggles gets on to something else.
+    private static let rests = [4, 9, 19, 39]
     public func at(_ k: String) -> Int { marks[k]?.state ?? 0 }
 
     /// After a talk. `place` is who it was with and what about.
     public mutating func note(_ who: String, _ place: String, alone: Set<String>, helped: Set<String> = [], aim: String? = nil, heard: [String] = [], _ c: TalkCourse = .shared) {
-        if let aim { tried[aim] = n; last = aim }
+        if let aim { tried[aim] = n; last = aim; times = (times ?? [:]).merging([aim: 1], uniquingKeysWith: +); let m = missed?[aim] ?? 0; missed = (missed ?? [:]).merging([aim: alone.union(helped).contains(aim) ? 0 : m + 1]) { $1 } }
         self.who = who; new = c.order.filter { alone.contains($0) && at($0) < 2 }
         word = new.isEmpty ? c.smallWord(in: heard, but: words ?? []) : nil; if let word { words = (words ?? []) + [word] }
         for k in alone.union(helped) {
@@ -94,14 +97,14 @@ public struct Growth: Codable, Sendable, Equatable {
     public func next(_ wants: [String] = [], but: Set<String> = [], _ c: TalkCourse = .shared) -> String? {
         let want = wants.flatMap { c.wants[$0] ?? [] }, place = Dictionary(uniqueKeysWithValues: c.order.enumerated().map { ($1, $0) })
         let rank = { (k: String) -> (Int, Int, Int) in let l = c.lessons[c.all[k]!.lesson]; return (l.step == 1 ? 0 : 1, want.firstIndex(of: l.id) ?? 99, place[k]!) }
-        let may = c.order.filter { k in let a = c.all[k]!.ability; return a.with == nil && !but.contains(k) && a.needs.allSatisfy { at($0) > 0 } }
-        let fades = { (k: String) -> Bool in guard let x = marks[k], x.state > 1 else { return false }; return n - x.last > Self.gaps[x.gap] }, rested = { (k: String) in n - (tried[k] ?? -99) > Self.rest }
+        let may = c.order.filter { k in let a = c.all[k]!.ability; return a.with == nil && !but.contains(k) && a.needs.allSatisfy { at($0) > 0 || (missed?[$0] ?? 0) > 1 } } // two misses open what comes after it too, or somebody who struggles gets the same two aims for ever
+        let fades = { (k: String) -> Bool in guard let x = marks[k], x.state > 1 else { return false }; return n - x.last > Self.gaps[x.gap] }, rested = { (k: String) in n - (tried[k] ?? -99) > Self.rests[min(max(missed?[k] ?? 0, 1), Self.rests.count) - 1] }
         let ready = may.filter { at($0) < 2 }.sorted { rank($0) < rank($1) }, again = may.filter { at($0) == 2 || fades($0) }.sorted { (marks[$0]!.last, place[$0]!) < (marks[$1]!.last, place[$1]!) }
         let (a, b) = n % 3 == 2 ? (again, ready) : (ready, again) // every third talk belongs to something they've said before
         return a.first(where: rested) ?? b.first(where: rested) ?? a.first ?? b.first ?? may.first
     }
     /// What the person has on their mind when a talk makes room for this. Another time it's mostly something else, and it stays the same until such a talk was held.
-    func topic(_ k: String, _ c: TalkCourse = .shared) -> String? { c[k].map { $0.topics[((tried[k] ?? -1) + 1) % $0.topics.count] } }
+    func topic(_ k: String, _ c: TalkCourse = .shared) -> String? { c[k].map { $0.topics[(times?[k] ?? 0) % $0.topics.count] } }
     /// The little word to explain after the last talk, with a checked line that has it.
     public func explains(_ c: TalkCourse = .shared) -> String? {
         guard let x = c.small.first(where: { $0.id == word }), let l = Checked.shared.meaning(of: x.line) else { return nil }
@@ -121,9 +124,9 @@ struct Noticing: Equatable {
     /// Lines the app has shown: the answers to "How do I say …?", and how a line is usually said.
     private var shown: [String] = []
     /// The learner's own line. With help, when a line that shows the same was on the screen in this talk, or when the person had just these words before.
-    mutating func hear(_ line: String, after theirs: [String], isAsking: Bool, _ c: TalkCourse = .shared) {
+    mutating func hear(_ line: String, after theirs: [String], isAsking: Bool, asked: String = "", _ c: TalkCourse = .shared) {
         count += 1; let given = Set(shown.flatMap(c.shown))
-        for (k, words) in c.matches(line) where c[k]?.with != "child" && (!isAsking || k == "meaning") { // there's no child at home yet, so तिमी is no sign of anything
+        for (k, words) in c.matches(line, asked: asked) where c[k]?.with != "child" && (!isAsking || k == "meaning") { // there's no child at home yet, so तिमी is no sign of anything
             if given.contains(k) || theirs.contains(where: { TalkCourse.has(words, in: $0) }) { if !alone.contains(k) { helped.insert(k) } } else { alone.insert(k); helped.remove(k) }
         }
     }

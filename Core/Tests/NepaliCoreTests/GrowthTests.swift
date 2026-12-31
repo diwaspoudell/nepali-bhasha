@@ -43,6 +43,19 @@ struct GrowthTests {
         #expect(g.topic("why") != Growth().topic("why") && g.topic("ate") == Growth().topic("ate")) // the same thing isn't on their mind twice
         g.note("aama", "c", alone: ["day"]); #expect(g.says(next: "well") == "You managed to talk about your day, on your own for the first time. Next, try to say how you are.")
     }
+    /// "It's fine" says how somebody is only when that was the question, and "not yet" that they haven't eaten.
+    @Test func aShortAnswerCountsAfterTheQuestion() {
+        let ways = [("ठिकै छ", "How are you?", "well"), ("छैन", "Did you eat?", "ate"), ("आज छुट्टी छ।", "What are you doing today?", "day")]
+        for (l, q, k) in ways { #expect(course.matches(l, asked: q)[k] != nil, "\(l)"); #expect(course.matches(l)[k] == nil && course.matches(l, asked: "Hari called.")[k] == nil, "\(l)") }
+        var n = Noticing(); n.hear("ठिकै छ", after: ["सन्चै छौ?"], isAsking: false, asked: "Are you okay?"); #expect(n.alone.contains("well"))
+    }
+    /// Another start every time until all were there, and an aim that doesn't come off rests longer each time.
+    @Test func startsChangeAndMissesRest() {
+        let all = course["why"]!.topics.count; var g = Growth(), seen: Set<String> = []; for _ in 0..<all { seen.insert(g.topic("why")!); g.note("aama", "a", alone: [], aim: "why"); g.note("aama", "a", alone: []) }; #expect(seen.count == all)
+        var h = Growth(), held: [Int] = [], aims: Set<String> = []; for i in 0..<60 { let k = h.next([], but: Set([h.last].compactMap { $0 })); if k == "ate" { held.append(i) }; aims.insert(k ?? ""); h.note("aama", "a", alone: [], aim: k) }
+        #expect(zip(held, held.dropFirst()).map { $1 - $0 }.min() ?? 99 > 4, "\(held)"); #expect(aims.count > 15, "\(aims)")
+        let old = #"{"n": 7, "marks": {}, "tried": {"why": 3}, "new": [], "who": "aama"}"#; #expect((try? JSONDecoder().decode(Growth.self, from: Data(old.utf8)))?.topic("why") != nil) // what build 26 kept still opens
+    }
     /// A little word they heard, once each and only when they managed nothing new. A name with the same letters is no little word.
     @Test func aLittleWordIsExplained() {
         let c = TalkCourse.shared, all = c.small.map(\.id); for x in c.small { #expect(c.smallWord(in: [x.line], but: all.filter { $0 != x.id }) == x.id, "\(x.id)") }

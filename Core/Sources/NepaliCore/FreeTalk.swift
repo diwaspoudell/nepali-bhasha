@@ -183,8 +183,8 @@ public struct Record: Codable, Sendable, Equatable {
     /// What they say back. Written once, and `first` gets the first sentence as soon as it's there and nothing is wrong with it. Only a heavy fault has it written again.
     /// `isTapped`: a button said it for them, so it's nothing they managed.
     public func answer(_ heard: String, isTapped: Bool = false, first: (Line) -> Void = { _ in }) async throws -> Reply {
-        past = (turns, home.memory, records, known, noticed, stuck); let theirs = turns.filter { !$0.isLearner }.map(\.text), r = try await reply(to: heard, first: first)
-        if !isTapped { noticed.hear(heard, after: theirs, isAsking: rules.howTo(heard) != nil || rules.asksMeaning(heard) != nil) }
+        past = (turns, home.memory, records, known, noticed, stuck); let theirs = turns.filter { !$0.isLearner }.map(\.text), asked = turns.last { !$0.isLearner }?.english ?? "", r = try await reply(to: heard, first: first)
+        if !isTapped { noticed.hear(heard, after: theirs, isAsking: rules.howTo(heard) != nil || rules.asksMeaning(heard) != nil, asked: asked) }
         stuck = rules.isLost(heard) ? stuck + 1 : 0
         if r.isLesson { noticed.show(r.line.ne) }; if let b = r.better { noticed.show(b.ne) }; return r
     }

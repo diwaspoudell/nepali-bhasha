@@ -12,14 +12,18 @@ def norm(s): return re.sub(r"\s+", " ", re.sub(r"्र्?यौ", "र्य�
 AB = {a["id"]: dict(a, lesson=l["id"], step=l["step"]) for l in C["lessons"] for a in l["abilities"]}
 RX = {k: re.compile("(?:^|(?<= ))(?:" + norm(a["shows"]) + ")") for k, a in AB.items()}      # a pattern begins where a word begins
 def parts(line): return [p for p in (norm(re.sub("[^\u0900-\u0963 ]", " ", x)) for x in re.split(r"[।?!…]+", line)) if p]      # "$" in a pattern is the end of a sentence
-def shown(line): return [k for k, r in RX.items() if any(r.search(p) for p in parts(line))]
+SHORT = {k: re.compile("(?:^|(?<= ))(?:" + norm(a["short"]) + ")") for k, a in AB.items() if a.get("short")}
+def answering(en): return next((k for k, a in AB.items() if a.get("to") and re.search(a["to"], en, re.I)), "")
+def shown(line, asked=""):
+    """asked: what the person had just said, in English. "It's fine" says how you are only when that was the question."""
+    now = answering(asked); return [k for k, r in RX.items() if any(r.search(p) or k == now and k in SHORT and SHORT[k].search(p) for p in parts(line))]
 
 GAPS = [2, 4, 8, 16]      # talks, never days
-REST = 4                  # an aim that didn't come off is left alone for so many talks
-def blank(): return dict(n=0, a={}, tried={})
+REST = [4, 9, 19, 39]     # an aim that didn't come off is left alone for so many talks, each time longer: somebody who struggles gets on to something else
+def blank(): return dict(n=0, a={}, tried={}, times={}, missed={})
 def note(r, place, alone, helped=(), aim=None):
     """After a talk. place is who they talked to and what about: the second one has to differ."""
-    if aim: r["tried"][aim] = r["n"]
+    if aim: r["tried"][aim] = r["n"]; r["times"][aim] = r["times"].get(aim, 0) + 1; r["missed"][aim] = 0 if aim in {*alone, *helped} else r["missed"].get(aim, 0) + 1
     for k in {*alone, *helped}:
         x = r["a"].setdefault(k, dict(state=0, places=[], last=0, gap=0))
         if k in alone:
@@ -30,11 +34,12 @@ def note(r, place, alone, helped=(), aim=None):
     r["n"] += 1; return r
 at = lambda r, k: r["a"].get(k, {}).get("state", 0)      # 0 new, 1 with help, 2 alone, 3 alone in two places
 def fading(r): return [k for k, x in r["a"].items() if x["state"] > 1 and r["n"] - x["last"] > GAPS[x["gap"]]]
+def open_(r, k): return at(r, k) > 0 or r["missed"].get(k, 0) > 1      # two misses open what comes after it too, or somebody who struggles gets the same two aims for ever
 def next_aim(r, wants=(), but=()):
     """Step 1 first, then the lessons of what the learner wants, then the rest in the course's order. Never one of `but`, unless nothing else is open."""
     want = [l for w in wants for l in C["wants"][w]]; order = {l["id"]: i for i, l in enumerate(C["lessons"])}; at_home = [k for k in AB if "with" not in AB[k]]
     def rank(k): a = AB[k]; return (a["step"] != 1, want.index(a["lesson"]) if a["lesson"] in want else 99, order[a["lesson"]])
-    may = [k for k in at_home if k not in but and all(at(r, n) > 0 for n in AB[k]["needs"])]; old = set(fading(r)); rested = lambda k: r["n"] - r["tried"].get(k, -99) > REST
+    may = [k for k in at_home if k not in but and all(open_(r, n) for n in AB[k]["needs"])]; old = set(fading(r)); rested = lambda k: r["n"] - r["tried"].get(k, -99) > REST[min(max(r["missed"].get(k, 0), 1), len(REST)) - 1]
     ready = sorted([k for k in may if at(r, k) < 2], key=rank); again = sorted([k for k in may if at(r, k) == 2 or k in old], key=lambda k: r["a"][k]["last"])
     first, second = (again, ready) if r["n"] % 3 == 2 else (ready, again)       # every third talk belongs to something they've said before
     for pool in ([k for k in first if rested(k)], [k for k in second if rested(k)], first, second, may):
@@ -59,7 +64,7 @@ def check():
     for (kind, (yes, some)), w in itertools.product(kinds.items(), W):
         rnd = random.Random(f"{kind}{w}"); r = blank(); last = None; first = {}
         while r["n"] < 900 and any(at(r, k) < 3 for k in home):
-            k = next_aim(r, w, [last]); ok(k != last, "the same aim twice in a row", k); ok(all(at(r, n) > 0 for n in AB[k]["needs"]), k, "came too early"); first.setdefault(AB[k]["lesson"], r["n"])
+            k = next_aim(r, w, [last]); ok(k != last, "the same aim twice in a row", k); ok(all(open_(r, n) for n in AB[k]["needs"]), k, "came too early"); first.setdefault(AB[k]["lesson"], r["n"])
             x = rnd.random(); note(r, f"{k}{rnd.randrange(4)}", [k] if x < yes else [], [k] if yes <= x < yes + some else [], aim=k); last = k
         ok(all(k in r["tried"] for k in home), kind, w, "is never led to", [k for k in home if k not in r["tried"]])
         ok(sum(at(r, k) == 3 for k in home) >= (.8 if kind == "struggling" else .95) * len(home), kind, w, "is stuck on", [k for k in home if at(r, k) < 3]); talks[kind].append(max(first.values()))
