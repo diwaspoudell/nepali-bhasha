@@ -35,13 +35,13 @@ def who_is(who, home=None):
 
 
 # "I saw Mrs. Sharma's red kite" was true, and nobody tells it. What's told at home has a point. Four are asked for and two kept, because some still only say what they saw.
-DAY = "\n\nIt's {when}. What of today would you tell at home tonight? Write four small things in simple, everyday English, one a line, six to twelve words each. The first two are about {a}, the other two about {b}. Say who did what: you (\"I\") or somebody by name. Something went wrong, was funny, cost too much or was a surprise, like \"The boy gave me three onions and took money for four\" or \"Rohan locked himself out on the roof again\", but not these two. Each is whole by itself, for somebody who wasn't there. Nothing you only saw, heard or noticed, and nothing about the weather. No big news, nobody ill, nothing about the person you talk to. " + called.TELL
-FLAT = re.compile(r"^I (?:\w+ly |just |also )?(?:think|thought|wonder|wondered|hope|saw|see|watched|noticed|heard|looked|observed|enjoyed|felt|smelled|admired|passed|greeted|counted|inspected)\b|^(?:Well|Here|So|Okay|Today was|It was an? (?:quiet|busy|normal|good|long))\b|\bthings happened\b|\b(?:Mrs?|Ms|nephew|niece|relative|husband|wife|chill|breeze|fog|cold (?:air|wind|weather|morning|evening|afternoon))\b", re.I)
+DAY = "\n\nIt's {when}. What of today would you tell at home tonight? Write four small things in simple, everyday English, one a line, six to twelve words each, and nothing else: no greeting, no word before them. The first two are about {a}, the other two about {b}. Say who did what: you (\"I\") or somebody by name. Something went wrong, was funny, cost too much or was a surprise, like \"The boy gave me three onions and took money for four\" or \"Rohan locked himself out on the roof again\", but not these two. Each is whole by itself, for somebody who wasn't there. Nothing you only saw, heard or noticed, and nothing about the weather. No big news, nobody ill, nothing about the person you talk to. " + called.TELL
+FLAT = re.compile(r"^I (?:\w+ly |just |also )?(?:think|thought|wonder|wondered|hope|saw|see|watched|noticed|heard|looked|observed|enjoyed|felt|smelled|admired|passed|greeted|counted|inspected)\b|^[A-Z]\w+(?: uncle| aunty)?, (?!the\b|I\b|my\b|our\b)|\blet me tell\b|^(?:Well|Here|So|Okay|Today was|It was an? (?:quiet|busy|normal|good|long))\b|\bthings happened\b|\b(?:Mrs?|Ms|nephew|niece|relative|husband|wife|chill|breeze|fog|cold (?:air|wind|weather|morning|evening|afternoon))\b", re.I)
 
 
 def day_lines(text):
     """The first good one of each pair. A flat one is better than none only when all four are."""
-    all_ = [called.named(l.strip('"\u201c\u201d ')) for l in lines("\n".join(x for x in text.split("\n") if not x.rstrip().endswith(":")), 4, 18)]; good = [l for l in all_ if not FLAT.search(l)]
+    all_ = [called.named(l.replace("*", "").strip('"\u201c\u201d ')) for l in lines("\n".join(x for x in text.split("\n") if not x.rstrip().endswith(":")), 4, 18)]; good = [l for l in all_ if not FLAT.search(l)]
     if len(all_) == 4 and len(good) > 1: a, b = [l for l in all_[:2] if l in good], [l for l in all_[2:] if l in good]; good = a[:1] + b[:1] + a[1:] + b[1:]
     return good[:2]
 

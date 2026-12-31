@@ -279,7 +279,7 @@ public final class TalkRules: @unchecked Sendable { // nothing here changes once
     }
     /// Of the four things thought up for a day, two with a point: "I saw a red kite" is true, and nobody tells it. The same as day_lines() in tools/talk/agent.py.
     func dayLines(_ text: String) -> [String] {
-        let all = text.split(separator: "\n").filter { !$0.trimmingCharacters(in: .whitespaces).hasSuffix(":") }.map { String($0.drop { $0.isWhitespace || $0.isNumber || "-*•.)".contains($0) }).trimmingCharacters(in: .whitespaces) }.filter { (3...18).contains($0.split(separator: " ").count) }.prefix(4).map { named($0.trimmingCharacters(in: CharacterSet(charactersIn: "\"\u{201C}\u{201D} "))) }
+        let all = text.split(separator: "\n").filter { !$0.trimmingCharacters(in: .whitespaces).hasSuffix(":") }.map { String($0.drop { $0.isWhitespace || $0.isNumber || "-*•.)".contains($0) }).trimmingCharacters(in: .whitespaces) }.filter { (3...18).contains($0.split(separator: " ").count) }.prefix(4).map { named($0.replacing("*", with: "").trimmingCharacters(in: CharacterSet(charactersIn: "\"\u{201C}\u{201D} "))) }
         let isGood = all.map { $0.range(of: file.flat, options: [.regularExpression, .caseInsensitive]) == nil }, good = { (r: Range<Int>) in r.filter { isGood[$0] }.map { all[$0] } }
         guard all.count == 4 else { return Array(good(0..<all.count).prefix(2)) }; let a = good(0..<2), b = good(2..<4); return Array((a.prefix(1) + b.prefix(1) + a.dropFirst() + b.dropFirst()).prefix(2))
     }
