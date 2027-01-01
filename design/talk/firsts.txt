@@ -1,9 +1,9 @@
-# What Aama or Buwa opens a talk with, one line for each topic in abilities.json: ability, number of the topic, Nepali, English. Written by Claude, second look by Amuse.
+# What Aama or Buwa opens a talk with, one line for each topic in abilities.json: ability, number of the topic, Nepali, English. Written by Claude, each read by Amuse: 205 as they were, 18 put the way people say them, and one kept (men wear a सल too).
 # The person says it at once, while the model still gets ready. It teaches nothing by itself, and after it the talk is free. Nobody is called he or she, and the speaker may be either of the two.
-well 0|कस्तो छ तिमीलाई?|How are you?
+well 0|सन्चै छौ?|How are you?
 well 1|अलि सन्चो भयो?|Feeling a bit better?
 well 2|रुघा त लागेन नि तिमीलाई?|You haven't caught the cold, have you?
-well 3|किन चुप लागेको आज?|Why so quiet today?
+well 3|किन चुप लाग्यौ आज?|Why so quiet today?
 well 4|यो हप्ता कस्तो गयो?|How was this week?
 well 5|हिजो राति तिमीलाई सपनामा देखेँ।|I saw you in a dream last night.
 askwell 0|हिजो राति निद्रै लागेन।|I couldn't sleep at all last night.
@@ -17,10 +17,10 @@ ate 1|यति बेलासम्म केही खाएनौ?|You haven
 ate 2|बिहानदेखि बाहिर थियौ, केही खायौ?|You were out since morning, did you eat anything?
 ate 3|खाजा खाएनौ कि क्या हो?|Did you skip your snack?
 ate 4|दुईवटा रोटी बाँकी छ, खान्छौ?|Two rotis are left, will you have them?
-ate 5|के तारेको? मिठो बास्ना आयो।|What did you fry? It smells good.
-askate 0|म भर्खर खान बस्न लागेको।|I was just about to sit down to eat.
+ate 5|के तार्दै छौ? मिठो बास्ना आयो।|What are you frying? It smells good.
+askate 0|म भर्खर खान बस्दै थिएँ।|I was just sitting down to eat.
 askate 1|बिहानभरि छतमै थिएँ।|I was on the roof all morning.
-askate 2|आज चिया मात्रै खाको छु।|I've only had tea today.
+askate 2|आज चिया मात्रै खाएँ।|I've only had tea today.
 askate 3|खाना पाक्यो, कोही आएकै छैन।|The food is ready, and nobody has come.
 askate 4|भर्खर छिमेकीकहाँबाट आएँ।|I just came from the neighbours'.
 askate 5|दस मिनेटमा भात पाक्छ।|The rice will be done in ten minutes.
@@ -35,7 +35,7 @@ askday 1|पुराना फोटो मिलाउँदै छु।|I'm 
 askday 2|हातभरि पिठो छ।|My hands are covered in flour.
 askday 3|म छतमा छु, बाल्टी लिएर।|I'm on the roof, with a bucket.
 askday 4|खाटमुनि एउटा कुरा खोज्दै छु।|I'm looking for something under the bed.
-askday 5|प्लम्बर कुरेर बसेको छु।|I'm sitting here waiting for the plumber.
+askday 5|प्लम्बरलाई कुरिरहेछु।|I'm sitting here waiting for the plumber.
 repair 0|हरि अंकलले पुरानो गाडी बेच्नुभयो, किनेको भन्दा बढीमा।|Hari uncle sold his old car, for more than he had paid.
 repair 1|छिमेकको बिहे शुक्रबारबाट आइतबार सर्‍यो।|The wedding next door moved from Friday to Sunday.
 repair 2|भोलि दसदेखि दुई बजेसम्म पानी आउँदैन रे।|They say there'll be no water tomorrow from ten to two.
@@ -54,7 +54,7 @@ gotit 2|फोनको अक्षर ठूलो बनाउन सिक�
 gotit 3|गेट कराउन छोड्यो, तेल हालेँ।|The gate stopped squeaking, I oiled it.
 gotit 4|कागती र नुनले दाग गयो।|Lemon and salt took the stain out.
 gotit 5|अस्पताल जाने त निलो बस रहेछ।|It turns out the blue bus goes to the hospital.
-state 0|थाकेको हो कि भोक लागेको?|Are you tired or hungry?
+state 0|थाक्यौ कि भोक लाग्यो?|Are you tired or hungry?
 state 1|ज्याकेट खोइ? जाडो लागेन?|Where's your jacket? Aren't you cold?
 state 2|पङ्खा चल्दैन, गर्मी लागेन?|The fan isn't working, aren't you hot?
 state 3|निद्रा लाग्यो?|Are you sleepy?
@@ -64,7 +64,7 @@ why 0|आज दिनभरि सर्ट उल्टो लगाएछु�
 why 1|आज चियामा नुन हालेछु।|I put salt in the tea today.
 why 2|आज घुमाउरो बाटो आएँ।|I came by the long way today.
 why 3|आज छाता एउटी केटीलाई दिएँ।|I gave my umbrella to a girl today.
-why 4|म त अँध्यारोमा बसेको छु।|I'm sitting here in the dark.
+why 4|म त अँध्यारोमै छु।|I'm sitting here in the dark.
 why 5|आज बजार गइनँ।|I didn't go to the market today.
 who 0|बिहान एक जना आउनुभएको थियो।|Somebody came by this morning.
 who 1|खाना खाने बेला घण्टी बज्यो।|The bell rang at lunch.
@@ -91,7 +91,7 @@ home 3|मायाले स्कुल जान थाली।|Maya has sta
 home 4|आज छिमेकी हजुरआमासँग कुरा भयो।|I talked with the grandmother next door today.
 home 5|सीताहरू नयाँ घरमा सरे।|Sita's family has moved to a new house.
 whos 0|त्यो फोटोमा को हो?|Who is that in the photo?
-whos 1|अस्ति कसको कुरा गरेको तिमीले?|Who were you talking about the other day?
+whos 1|अस्ति कसको कुरा गर्‍यौ?|Who were you talking about the other day?
 whos 2|पाहुना आएका थिए रे?|I heard you had visitors?
 whos 3|त्यो हात हल्लाउने को थियो?|Who was that waving?
 live 0|त्यो साथी कहाँ बस्छ अचेल?|Where does that friend of yours live these days?
@@ -102,7 +102,7 @@ howmany 1|तिम्रो साथीको छोराछोरी कत�
 howmany 2|पार्टीमा कति जना आएका थिए?|How many people came to the party?
 name 0|हातमा के हो त्यो?|What's that in your hand?
 name 1|घर्रामा यो के भेटेँ मैले?|What's this I found in the drawer?
-name 2|तिम्रो पार्सल आयो, के मगाएको?|Your parcel came, what did you order?
+name 2|तिम्रो पार्सल आयो, के मगायौ?|Your parcel came, what did you order?
 name 3|कोठामा के के फेर्‍यौ?|What did you change in your room?
 learning 0|तिमी नेपाली बोल्दा मलाई रमाइलो लाग्छ।|I enjoy it when you speak Nepali.
 learning 1|छिमेकीलाई भनेँ, तिमीलाई नेपाली आउँछ।|I told the neighbour that you know Nepali.
@@ -110,13 +110,13 @@ learning 2|त्यो शब्द कहाँ सिक्यौ?|Where did 
 learning 3|आज अङ्ग्रेजी बोलेँ, सबै हाँसे।|I spoke English today, and everybody laughed.
 taste 0|आज फर्सीमा खुर्सानी धेरै भयो कि?|Is there too much chilli in the pumpkin today?
 taste 1|पहिलोपटक मुलाको अचार बनाएँ।|I made radish pickle for the first time.
-taste 2|आज दालमा नयाँ मसला हालेको छु।|I put a new spice in the lentils today.
-taste 3|आज नुन चर्को भयो कि?|Is it too salty today?
+taste 2|आज दालमा नयाँ मसला हालेँ।|I put a new spice in the lentils today.
+taste 3|आज नुन बढी भयो कि?|Is it too salty today?
 like 0|भोलि के पकाऊँ? के मन पर्छ?|What shall I cook tomorrow? What do you like?
 like 1|फर्सी कि साग, कुन खाने?|Pumpkin or greens, which will you have?
 like 2|बजारमा माछा थियो, मन पर्छ?|There was fish at the market, do you like it?
 like 3|यो पुरानो गीत कस्तो लाग्छ?|How do you like this old song?
-offer 0|अलिकति थप न।|Have a little more.
+offer 0|अलिकति थपिदिऊँ?|Shall I give you a little more?
 offer 1|खाजा तयार छ, खाऊ न।|The snacks are ready, have some.
 offer 2|धेरै पाकेछ, अझै खान्छौ?|I cooked too much, will you have more?
 offer 3|थाली खाली भयो, भात थपूँ?|Your plate is empty, shall I give you more rice?
@@ -137,7 +137,7 @@ want 1|फिल्म हेर्ने कि हिँड्न जाने
 want 2|शनिबार के गर्ने?|What shall we do on Saturday?
 want 3|कति राम्रो घाम! बाहिर जाने हो?|Such nice sun! Shall we go out?
 past 0|हिजो के गर्‍यौ?|What did you do yesterday?
-past 1|हिजो राति कहाँ गएको थियौ?|Where had you gone last night?
+past 1|हिजो राति कहाँ गयौ?|Where had you gone last night?
 past 2|हिजो छुट्टी थियो, कतै गयौ?|Yesterday was a holiday, did you go anywhere?
 past 3|शनिबार के के गर्‍यौ?|What did you do on Saturday?
 notpast 0|यो हप्ताको काम सकियो?|Is this week's work done?
@@ -147,7 +147,7 @@ notpast 3|मैले भनेको पसल गयौ?|Did you go to the sh
 ill 0|के भयो? कतै दुख्यो?|What happened? Does something hurt?
 ill 1|टाउको दुख्यो?|Does your head hurt?
 ill 2|खोकी लाग्यो?|Do you have a cough?
-ill 3|किन नखाएको? पेट दुख्यो?|Why didn't you eat? Does your stomach hurt?
+ill 3|किन खाएनौ? पेट दुख्यो?|Why didn't you eat? Does your stomach hurt?
 care 0|आज अलि सन्चो छैन मलाई।|I'm not feeling quite well today.
 care 1|बिहान औँला काटियो।|I cut my finger this morning.
 care 2|हिजो रातिदेखि ज्वरो आएको छ।|I've had a fever since last night.
@@ -174,7 +174,7 @@ maybe 2|आज बस आएन, भोलि बन्द हो कि?|The bu
 maybe 3|छतमा को हिँड्यो होला?|Who can that be walking on the roof?
 leave 0|ढिलो भयो, बस्न मिल्छ?|It's late, can you stay?
 leave 1|बाहिर त अँध्यारो भइसक्यो।|It's already dark outside.
-leave 2|कुरा गर्दागर्दै भात बसालेको बिर्सेँछु।|While talking I forgot that I'd put the rice on.
+leave 2|कुरा गर्दागर्दै भात बसालेको बिर्सेछु।|While talking I forgot that I'd put the rice on.
 leave 3|भोलि बिहानै उठ्नु छ होइन?|You have to get up early tomorrow, don't you?
 news 0|छिमेकीको छोरी जन्मी।|The neighbours had a baby girl.
 news 1|अर्को महिना अनिताको बिहे।|Anita is getting married next month.
@@ -203,12 +203,12 @@ broken 2|बत्ती गयो, तिम्रो कोठामा छ?|T
 must 0|बिजुलीको बिल शुक्रबारसम्म तिर्नुपर्छ।|The electricity bill has to be paid by Friday.
 must 1|वडाबाट चिठी आयो, घरको कागज चाहियो रे।|A letter came from the ward, they want the papers of the house.
 must 2|आइतबार बिहे छ, गिफ्ट किनेकै छैन।|There's a wedding on Sunday, and we haven't bought a gift.
-if 0|भोलि बाहिर जाने भनेको, पानी पर्ला जस्तो छ।|I meant to go out tomorrow, but it looks like rain.
+if 0|भोलि बाहिर जाने थियो, पानी पर्ला जस्तो छ।|I meant to go out tomorrow, but it looks like rain.
 if 1|धेरै जना आए भने पिकनिक जाऔँ।|If enough people come, let's go on a picnic.
 if 2|टिकट पाए पोखरा जान्थेँ।|I'd go to Pokhara if I got a ticket.
 ever 0|मैले रारा ताल देखेकै छैन।|I've never seen Rara lake.
 ever 1|मैले समुद्र देखेकै छैन।|I've never seen the sea.
-ever 2|काँचो माछा खाएका छौ?|Have you ever eaten raw fish?
+ever 2|कहिल्यै काँचो माछा खायौ?|Have you ever eaten raw fish?
 opinion 0|गाउँ राम्रो कि सहर?|Which is better, the village or the city?
 opinion 1|खाना खाँदा सबै फोन हेरेर बस्छन्।|Everybody looks at their phone while eating.
 opinion 2|राति दसपछि मोटरसाइकल चलाउन नदिने रे।|They say motorbikes won't be allowed after ten at night.

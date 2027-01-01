@@ -1,7 +1,7 @@
 {
  "well": [
   [
-   "कस्तो छ तिमीलाई?",
+   "सन्चै छौ?",
    "How are you?"
   ],
   [
@@ -13,7 +13,7 @@
    "You haven't caught the cold, have you?"
   ],
   [
-   "किन चुप लागेको आज?",
+   "किन चुप लाग्यौ आज?",
    "Why so quiet today?"
   ],
   [
@@ -73,21 +73,21 @@
    "Two rotis are left, will you have them?"
   ],
   [
-   "के तारेको? मिठो बास्ना आयो।",
-   "What did you fry? It smells good."
+   "के तार्दै छौ? मिठो बास्ना आयो।",
+   "What are you frying? It smells good."
   ]
  ],
  "askate": [
   [
-   "म भर्खर खान बस्न लागेको।",
-   "I was just about to sit down to eat."
+   "म भर्खर खान बस्दै थिएँ।",
+   "I was just sitting down to eat."
   ],
   [
    "बिहानभरि छतमै थिएँ।",
    "I was on the roof all morning."
   ],
   [
-   "आज चिया मात्रै खाको छु।",
+   "आज चिया मात्रै खाएँ।",
    "I've only had tea today."
   ],
   [
@@ -151,7 +151,7 @@
    "I'm looking for something under the bed."
   ],
   [
-   "प्लम्बर कुरेर बसेको छु।",
+   "प्लम्बरलाई कुरिरहेछु।",
    "I'm sitting here waiting for the plumber."
   ]
  ],
@@ -235,7 +235,7 @@
  ],
  "state": [
   [
-   "थाकेको हो कि भोक लागेको?",
+   "थाक्यौ कि भोक लाग्यो?",
    "Are you tired or hungry?"
   ],
   [
@@ -277,7 +277,7 @@
    "I gave my umbrella to a girl today."
   ],
   [
-   "म त अँध्यारोमा बसेको छु।",
+   "म त अँध्यारोमै छु।",
    "I'm sitting here in the dark."
   ],
   [
@@ -395,7 +395,7 @@
    "Who is that in the photo?"
   ],
   [
-   "अस्ति कसको कुरा गरेको तिमीले?",
+   "अस्ति कसको कुरा गर्‍यौ?",
    "Who were you talking about the other day?"
   ],
   [
@@ -445,7 +445,7 @@
    "What's this I found in the drawer?"
   ],
   [
-   "तिम्रो पार्सल आयो, के मगाएको?",
+   "तिम्रो पार्सल आयो, के मगायौ?",
    "Your parcel came, what did you order?"
   ],
   [
@@ -481,11 +481,11 @@
    "I made radish pickle for the first time."
   ],
   [
-   "आज दालमा नयाँ मसला हालेको छु।",
+   "आज दालमा नयाँ मसला हालेँ।",
    "I put a new spice in the lentils today."
   ],
   [
-   "आज नुन चर्को भयो कि?",
+   "आज नुन बढी भयो कि?",
    "Is it too salty today?"
   ]
  ],
@@ -509,8 +509,8 @@
  ],
  "offer": [
   [
-   "अलिकति थप न।",
-   "Have a little more."
+   "अलिकति थपिदिऊँ?",
+   "Shall I give you a little more?"
   ],
   [
    "खाजा तयार छ, खाऊ न।",
@@ -603,7 +603,7 @@
    "What did you do yesterday?"
   ],
   [
-   "हिजो राति कहाँ गएको थियौ?",
+   "हिजो राति कहाँ गयौ?",
    "Where had you gone last night?"
   ],
   [
@@ -647,7 +647,7 @@
    "Do you have a cough?"
   ],
   [
-   "किन नखाएको? पेट दुख्यो?",
+   "किन खाएनौ? पेट दुख्यो?",
    "Why didn't you eat? Does your stomach hurt?"
   ]
  ],
@@ -769,7 +769,7 @@
    "It's already dark outside."
   ],
   [
-   "कुरा गर्दागर्दै भात बसालेको बिर्सेँछु।",
+   "कुरा गर्दागर्दै भात बसालेको बिर्सेछु।",
    "While talking I forgot that I'd put the rice on."
   ],
   [
@@ -903,7 +903,7 @@
  ],
  "if": [
   [
-   "भोलि बाहिर जाने भनेको, पानी पर्ला जस्तो छ।",
+   "भोलि बाहिर जाने थियो, पानी पर्ला जस्तो छ।",
    "I meant to go out tomorrow, but it looks like rain."
   ],
   [
@@ -925,7 +925,7 @@
    "I've never seen the sea."
   ],
   [
-   "काँचो माछा खाएका छौ?",
+   "कहिल्यै काँचो माछा खायौ?",
    "Have you ever eaten raw fish?"
   ]
  ],

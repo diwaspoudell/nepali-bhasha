@@ -89,7 +89,8 @@ public struct Record: Codable, Sendable, Equatable {
     /// They speak at once: with what was thought of before, or with one of the lines that are there for what this talk makes room for. Nil when they've spoken already. The model still has to read the talk: `settle` before the first answer.
     public func beginAtOnce() -> Line? {
         guard turns.isEmpty else { return nil }; let who = place.person; room = home.aim(who, wants)
-        let l = home.opening(who, level, now(), calendar) ?? room.flatMap { home.growth.first($0) } ?? place.opens.randomElement()!; home.opened(who); open(l); return l
+        let ready = home.opening(who, level, now(), calendar); if ready == nil, let room { home.begins(room) }
+        let l = ready ?? room.flatMap { home.growth.first($0) } ?? place.opens.randomElement()!; home.opened(who); open(l); return l
     }
     /// What they said last, for going on after a break.
     public var lastLine: Line? { turns.last { !$0.isLearner }.map { Line(ne: $0.text, ro: Sounds.latin($0.text), en: $0.english ?? "") } }
