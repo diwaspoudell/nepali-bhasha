@@ -229,6 +229,11 @@ DOER = re.compile(r"(?<![\u0900-\u0963])(हरि|कमला)(?= (?![^।?!]*
 GUESS = re.compile(r"((?:ए|े)को) हुन्छ(?=$|[।!])")
 # बुवा कहाँ हुनुहुन्छ? was answered with क्रिकेट हेरिरहेको छ, as if he were a child. What nobody does (rain, a pain) stays.
 ELDER = re.compile(r"(?<![\u0900-\u0963])(?:बुवा|बुबा|आमा|आन्टी|अंकल|अङ्कल)(?![\u0900-\u0963]).*नु(?:हु|भ)"); FINE = re.compile(r"^((?:ठिकै|ठीकै|सन्चै|राम्रै)) छ(?=[ ।]|$)")    # मिना आन्टी कस्तो हुनुहुन्छ? ठिकै हुनुहुन्छ।
+# बुवा घरमै हुनुहुन्छ? is answered with हुनुहुन्छ, not with छ.
+HERE = [[r"(?:^|(?<=[।?!,] ))छ(?= त| नि| है|[,।]|$)", "हुनुहुन्छ"], [r"(?:^|(?<=[।?!,] ))छैन(?= त| नि| है|[,।]|$)", "हुनुहुन्न"]]
+def here(t):
+    for p, to in HERE: t = re.sub(p, to, t)
+    return t
 BUSY = re.compile(r"(?<!पर)(?<!भ)(?<!चल)(?<!लाग)(?<!दुख)(?<!बल)(ि|इ)रहे(?:को छ|का छन्|छ)(?![\u0900-\u0963])")
 
 
@@ -241,7 +246,7 @@ FIX = [[r"(?<= )(छ|छौ|छन्) कि(?=\s*[?।]|\s*$)", "$1"], [r"(?<!
 
 def straight(text, line, en=""):
     """गाडी चलाउनुभएको छ? is answered with छैन, not होइन. The word goes when nobody asked हो?; what follows it says it all."""
-    text = FEEL.sub(lambda m: m[1] + ("मलाई" if m[2] == "म" else m[2] + "लाई"), text); text = FINE.sub(r"\1 हुनुहुन्छ", BUSY.sub(r"\1रहनुभएको छ", text)) if ELDER.search(line) else text; text = text.replace("मालिक", "हाकिम") if "हाकिम" in line else text; text = DOER.sub(r"\1ले", GOES.sub(r"\1न", GUESS.sub(r"\1 होला", text))).replace("ें", "ेँ")    # किनें is written किनेँ, and sounds the same
+    text = FEEL.sub(lambda m: m[1] + ("मलाई" if m[2] == "म" else m[2] + "लाई"), text); text = FINE.sub(r"\1 हुनुहुन्छ", BUSY.sub(r"\1रहनुभएको छ", here(text))) if ELDER.search(line) else text; text = text.replace("मालिक", "हाकिम") if "हाकिम" in line else text; text = DOER.sub(r"\1ले", GOES.sub(r"\1न", GUESS.sub(r"\1 होला", text))).replace("ें", "ेँ")    # किनें is written किनेँ, and sounds the same
     text = text if set(re.findall(r"[\u0900-\u0963]+", line)) & {"हो", "होइन", "हैन", "होला"} else YES.sub("", text); text = called.said(text, line, bool(ELDER.search(line)) or bool(called.ELDER_NAMED.search(line) and called.HE.search(en)))
     for p, to in FIX: text = re.sub(p, to.replace("$", "\\"), text)
     return text
