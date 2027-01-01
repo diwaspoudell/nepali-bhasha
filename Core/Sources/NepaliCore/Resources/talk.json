@@ -235,8 +235,8 @@
   "beginner": "\nThey are only beginning with Nepali, so a word or two from them is a whole answer."
  },
  "length": {
-  "": "one short, whole thought.",
-  "beginner": "one short, easy thought, and mostly a small question about what they just said."
+  "": "one short, whole thought, at most seven words.",
+  "beginner": "one short, easy thought of at most five words, mostly a small question about what they just said."
  },
  "few": {
   "": "two to seven words",
@@ -593,6 +593,10 @@
   [
    "पर्याप्त खायौ",
    "पेटभरि खायौ"
+  ],
+  [
+   "(?:यो त )?लाजको कुरा(?: हो| भयो)?(?=[ ।?!,]|$)",
+   "नराम्रो भयो"
   ],
   [
    "चाहिएको छ(?![\\u0900-\\u0963])",

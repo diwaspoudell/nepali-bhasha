@@ -77,7 +77,7 @@ Write exactly three lines:
 2. In English, what you say back: {length}
 3. The same in Nepali, the way a {role} in Kathmandu really says it to {to}: {words}, no bookish word, no Hindi, no word-by-word translation, English words where everybody uses them, little words like नि, है, त, न only where they belong. {says}"""
 FEW = {"": "two to seven words", "beginner": "two to four easy words"}
-SAYS_BACK = {"": "one short, whole thought.", "beginner": "one short, easy thought, and mostly a small question about what they just said."}
+SAYS_BACK = {"": "one short, whole thought, at most seven words.", "beginner": "one short, easy thought of at most five words, mostly a small question about what they just said."}
 
 
 # How long an answer is. Told two to four words and "very short", she gave a beginner scraps: "Tap fixed." "Tap good." Somebody who begins needs whole sentences more than anybody.
@@ -233,7 +233,7 @@ BUSY = re.compile(r"(?<!पर)(?<!भ)(?<!चल)(?<!लाग)(?<!दुख)(?
 
 
 # भात राम्रो छ कि? hangs in the air when no "or not" follows, and चाहिएको छ is written: at home it's चाहियो. Both from Amuse's reading of our played talks.
-FIX = [[r"(?<= )(छ|छौ|छन्) कि(?=\s*[?।]|\s*$)", "$1"], [r"(?<![\u0900-\u0963])व्यस्त(?![\u0900-\u0963])", "बिजी"], [r"(^|[।?!,] )(?:सावधानी अपनाऊ(?: बाटोमा)?|हेरचाह गर(?:्नु है| त| न)?|सावधानीपूर्वक (?:जाऊ|जानु है)|बाटोमा (?:सतर्क रह|ध्यान दिनु है))(?=[।!?]|$)", "$1राम्ररी जाऊ है"], [r"(?<![\u0900-\u0963])(?:के|कुन) कस्तो(?=[।?])", "कस्तो"], [r"(^|[।?!] )मैले ((?:[^ ।?!,]+ )?[^ ।?!,]*(?:[\u0915-\u0939]े|ए)को)(?=[।!]|$)", "$1$2 छु"], [r"पर्याप्त खायौ", "पेटभरि खायौ"], [r"चाहिएको छ(?![\u0900-\u0963])", "चाहियो"], [r"(?<![\u0900-\u0963])थकित छौ(?![\u0900-\u0963])", "थाक्यौ"], [r"(?<![\u0900-\u0963])मैले (?=(?:[^ ।?!,]+ )?[^ ।?!,]*(?:्छु|ँछु|दिनँ)(?: नि| त)?(?:[।?!]|$))", "म "], [r"नु (भयो|भएको|भएन|भएछ)(?![\u0900-\u0963])", "नु$1"],
+FIX = [[r"(?<= )(छ|छौ|छन्) कि(?=\s*[?।]|\s*$)", "$1"], [r"(?<![\u0900-\u0963])व्यस्त(?![\u0900-\u0963])", "बिजी"], [r"(^|[।?!,] )(?:सावधानी अपनाऊ(?: बाटोमा)?|हेरचाह गर(?:्नु है| त| न)?|सावधानीपूर्वक (?:जाऊ|जानु है)|बाटोमा (?:सतर्क रह|ध्यान दिनु है))(?=[।!?]|$)", "$1राम्ररी जाऊ है"], [r"(?<![\u0900-\u0963])(?:के|कुन) कस्तो(?=[।?])", "कस्तो"], [r"(^|[।?!] )मैले ((?:[^ ।?!,]+ )?[^ ।?!,]*(?:[\u0915-\u0939]े|ए)को)(?=[।!]|$)", "$1$2 छु"], [r"पर्याप्त खायौ", "पेटभरि खायौ"], [r"(?:यो त )?लाजको कुरा(?: हो| भयो)?(?=[ ।?!,]|$)", "नराम्रो भयो"], [r"चाहिएको छ(?![\u0900-\u0963])", "चाहियो"], [r"(?<![\u0900-\u0963])थकित छौ(?![\u0900-\u0963])", "थाक्यौ"], [r"(?<![\u0900-\u0963])मैले (?=(?:[^ ।?!,]+ )?[^ ।?!,]*(?:्छु|ँछु|दिनँ)(?: नि| त)?(?:[।?!]|$))", "म "], [r"नु (भयो|भएको|भएन|भएछ)(?![\u0900-\u0963])", "नु$1"],
        [r"(?<![\u0900-\u0963])(हटा|बना|लगा|पठा|फर्का|मिला) दे(?![\u0900-\u0963])", "$1इदेऊ"], [r"([\u093fइ])दे(?![\u0900-\u0963])", "$1देऊ"], *[[r"(?<![\u0900-\u0963])" + a + r"(?![\u0900-\u0963])", b] for a, b in (("जा", "जाऊ"), ("दे", "देऊ"), ("खा", "खाऊ"), ("आइज", "आऊ"))],    # a grown child is told जाऊ, never जा
        *[[r"(हरू(?: [^ ।?!,]+){0,2} )" + w + r"ो छ(?=[ ।?!,]|$)", "$1" + w + "ा छन्"] for w in ("सान", "ठुल", "ठूल", "राम्र", "काल", "मिठ")],    # कुकुरहरू साना छन्, never सानो छ
        *[[r"(?<![\u0900-\u0963])" + w + r"िरहे(?:को|की) (छु|थिएँ)(?![\u0900-\u0963])", w + "्दै $1"] for w in "गर हेर सोच पढ लेख खोज सुन बोल किन कुर काट सिक खेल".split()]]    # तरकारी हेर्दै थिएँ, shorter than हेरिरहेको थिएँ, and right for a woman too. No $1 in front of a vowel sign: Swift takes the two for one letter
