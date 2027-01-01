@@ -45,7 +45,7 @@ Third line: what they had said, in English. Nepali leaves out who does it: witho
 THINK = """
 
 They speak Nepali to you. You answer in English, and somebody else says it in Nepali for you, so use plain words that mean just what they say. Write two short lines and nothing else.
-First line: what they said, in English. Nepali leaves out who does it: without a person it's usually about themselves; -ऊँ न and -औँ न mean let's.
+First line: their whole line in English, every part of it, and who does it. Nepali leaves out who does it: without a person it's usually about themselves; -ऊँ न and -औँ न mean let's.
 Second line: what you say back, the way a {role} talks at home: {length} Never their own line again, not as a question either: they know what they said.
 Every line of theirs tells you something of their own life or asks you something. News: react to it and want to know more. A question: answer it. How something looks, or what to do: say what you think. Something hurts or went wrong: look after them, or tease them a little. They ask about you: tell one thing that happened, in up to eight words. A secret: you won't tell. What you weren't told, you don't know, and you say so. Asked whether something is so, begin with it, and with their own verb: "yes, he plays", "no, I didn't go". Never "he" or "she": "your son", "your boss", or the name. {called} Tell them to do a thing only when they ask what to do. Otherwise ask one small thing about it, or tease them. Say it straight: no "that sounds like", no "I imagine", no "you say". No advice like a counsellor, no "dear", no "Oh". Don't send them to eat, rest or sleep, and don't call them tired, unless they said so themselves.""".replace("{called}", called.TELL)
 
@@ -104,6 +104,9 @@ def about(l):
 def act(l): return "" if two.LOST.search(l) else next((t for p, t in ACTS if re.search(p, l)), "")
 
 
+# Without the mark, as the listening writes it down. "थाहा छैन कहाँ गयो" and "भन्यो कि आउँदिन" ask nothing.
+ASKED = r"\?\s*$|^(?!.*(?<![\u0900-\u0963])(?:थाहा|(?<!के )(?:भन्यो|भन्नुभयो)|भनेको|भनेर|भने)(?![\u0900-\u0963])).*(?<![\u0900-\u0963])(?:के|को|कहाँ|कता|कहिले|किन|कस्तो|कति|कुन|कस(?:को|ले|लाई|सँग))(?![\u0900-\u0963])"
+ASKS = "Their line is a question, so your first line is one too."    # "कससँग गयो?" came out as "Yes, brother went"
 def note(talk, mind=None, recall=()):
     """What only this turn needs. It goes with the learner's line, after everything that stays."""
     l = talk[-1]["content"]; w = two.words_in(l) + two.words_for(l); out = []; last = next((m["en"] for m in reversed(talk) if m.get("en")), "")
@@ -112,6 +115,7 @@ def note(talk, mind=None, recall=()):
     if l == two.ENTER: out.append("They said nothing yet, so your first line is only: nothing yet. Your second line opens the talk: tell one thing of your day, or ask about what they told you last time. At most seven words, and they weren't there, so say what it's about. Not \"come in\", not \"sit\".")
     if act(l): out.append(act(l))
     if (m := mine(l)) and not two.LOST.search(l): out.append("They say it of themselves, by the endings: " + ", ".join(m) + ".")
+    if l != two.ENTER and re.search(ASKED, l) and not two.LOST.search(l): out.append(ASKS)
     if about(l): out.append("Their question isn't about you: it asks about somebody or something else that was just spoken of.")
     if w: out.append("; ".join(f"{a} = {b}" for a, b in w))
     b = bank.near(l) if BANK and l != two.ENTER and not two.LOST.search(l) else []
