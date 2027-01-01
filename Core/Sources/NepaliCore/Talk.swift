@@ -27,7 +27,7 @@ public final class TalkRules: @unchecked Sendable { // nothing here changes once
     /// How people are named at home: tools/talk/called.py says what each part is for.
     struct Called: Decodable { var nobody, spouse, wife, own, uncle: String, respect, after, they: [String: String], who, small, not, ends, `is`, alone: [String], elder, he: String }
     struct No: Decodable { var en: String, ends, but: [String] }
-    struct File: Decodable { var version: String, people: [String: Person], places: [Place], says, length, names, calls: [String: String], bonds: [String: [String]], rules, one, enter, day, remember, pass, lost, howto, howtoNe, means: String, loose, named, fix: [[String]], flat, unclear, question, asked, asks: String, mine: [[String]], called: Called, misses, missHints: [String: String], noPeople: [String], past, hush, back, odd, yes, feel, slip, goes, doer, guess, elder, busy, fine, should: String, toYou: [String], no: No, spoken: [String], plain: [String], areas: [String], aims: [String: String], levels: [String: String], dull: [String], glossary, acts: [[String]], hindi, book, stems, helps, tails, ends: [String], third, later: String, small, happens, besides: [String], sounds: Sounding }
+    struct File: Decodable { var version: String, people: [String: Person], places: [Place], says, length, few, names, calls: [String: String], bonds: [String: [String]], rules, one, enter, day, remember, pass, lost, howto, howtoNe, means: String, loose, named, fix: [[String]], flat, unclear, question, asked, asks: String, mine: [[String]], called: Called, misses, missHints: [String: String], noPeople: [String], past, hush, back, odd, yes, feel, slip, goes, doer, guess, elder, busy, fine, should: String, toYou: [String], no: No, spoken: [String], plain: [String], areas: [String], aims: [String: String], levels: [String: String], dull: [String], glossary, acts: [[String]], hindi, book, stems, helps, tails, ends: [String], third, later: String, small, happens, besides: [String], sounds: Sounding }
     /// What the reading aloud goes by: tools/talk/sounds.py says what each list is for.
     struct Sounding: Decodable { var keep, not, both, after, maybe, give, endings: [String] }
     /// Whom a verb form speaks of.
@@ -203,8 +203,8 @@ public final class TalkRules: @unchecked Sendable { // nothing here changes once
     /// Everything the model reads before the learner's next line: the person, how to answer and the talk so far. It stays the same for the whole talk, so it's read once. No examples and no phrases: it thinks in English, and `Mind.nepali` says it the way people talk at home.
     public func loaded(_ who: String, _ talk: [TalkTurn], level: String = "", head: Head = Head()) -> Request {
         let p = file.people[who]!, b = bond(who, head); var m = head; m.aim = ""
-        let rule = file.one.replacing("{role}", with: b[1]).replacing("{to}", with: b[3]).replacing("{says}", with: file.says[p.says]!).replacing("{length}", with: file.length[level] ?? file.length[""]!)
-        let said = talk.map { t in t.isLearner ? Part(t.text + (t.note ?? "")) : Part(((t.means ?? "").isEmpty ? "nothing yet" : t.means!) + "\n" + (t.english ?? ""), fromModel: true) }
+        let rule = file.one.replacing("{role}", with: b[1]).replacing("{to}", with: b[3]).replacing("{says}", with: file.says[p.says]!).replacing("{length}", with: file.length[level] ?? file.length[""]!).replacing("{words}", with: file.few[level] ?? file.few[""]!)
+        let said = talk.map { t in t.isLearner ? Part(t.text + (t.note ?? "")) : Part("1. \((t.means ?? "").isEmpty ? "nothing yet" : t.means!)\n2. \(t.text)\n3. \(t.english ?? "")", fromModel: true) }
         return Request(system: brief(who, m) + file.levels[level]! + rule, messages: (talk.first?.isLearner == false ? [Part(file.enter)] : []) + said, warmth: 0.4, most: 90)
     }
     /// Who and when, read off the ending of every verb that they say of themselves: "ल्याएँ, फ्रिजमा राखेको छु" isn't "you brought it".
@@ -232,11 +232,24 @@ public final class TalkRules: @unchecked Sendable { // nothing here changes once
         if !aim.isEmpty { out.append("Hint: " + aim) }
         return out.isEmpty ? "" : "\n(\(out.joined(separator: " ")))"
     }
-    /// What the model has written so far, also when it's still writing: what the learner meant, then the sentences of the answer that are finished, and whether that's all of them.
-    func read(_ text: String) -> (said: [String], isWhole: Bool, means: String) {
-        let l = text.split(separator: "\n", omittingEmptySubsequences: true).map { $0.trimmingCharacters(in: .whitespaces) }.filter { !$0.isEmpty }
-        guard l.count > 1 else { return ([], false, l.first ?? "") }
-        let isWhole = l.count > 2 || text.hasSuffix("\n"), all = Self.sentences(spoken(l[1])); return (isWhole ? all : Array(all.dropLast()), isWhole, named(l[0]))
+    /// What the model has written, also while it's still writing: 1. what the learner meant, 2. and 3. what's said back, in English and in Nepali, whichever comes first. `own` is its Nepali, and nothing counts before all of it is there.
+    /// Without numbers, or when it's over without Nepali, the English sentences that are finished count: then the small model says them.
+    func read(_ text: String, isOver: Bool = false) -> (said: [String], isWhole: Bool, means: String, own: String) {
+        let l = text.split(separator: "\n", omittingEmptySubsequences: true).map(Self.line).filter { !$0.isEmpty }, isNepali = { (s: String) in s.unicodeScalars.contains { (0x900...0x97F).contains($0.value) } }
+        guard l.count > 1 else { return ([], false, l.first ?? "", "") }; let isEnded = isOver || text.hasSuffix("\n"), two = l[1...].prefix(2)
+        if let ne = two.first(where: isNepali), let en = two.first(where: { !isNepali($0) }) { let isWhole = l.count > 3 || isEnded, e = spoken(en); return (isWhole && !e.isEmpty ? [e] : [], isWhole, named(l[0]), Self.ended(ne)) }
+        if isNepali(l[1]) || !isOver && text.drop(while: \.isWhitespace).hasPrefix("1") { return ([], false, named(l[0]), "") }
+        let isWhole = l.count > 2 || isEnded, all = Self.sentences(spoken(l[1])); return (isWhole ? all : Array(all.dropLast()), isWhole, named(l[0]), "")
+    }
+    /// Its Nepali without stars and remarks in brackets, and with a mark at the end.
+    private static func ended(_ s: String) -> String {
+        let t = s.replacing(#/\([^)]*\)|[*_#]/#, with: "").split(whereSeparator: \.isWhitespace).joined(separator: " ")
+        guard let last = t.unicodeScalars.last, !"।?!".unicodeScalars.contains(last) else { return t }; return (last == "." ? String(t.dropLast()) : t) + "।"
+    }
+    /// One of its lines without the number in front and the marks around it.
+    private static func line(_ s: Substring) -> String {
+        let t = s.drop { $0.isWhitespace }, body = t.first.map { "123".contains($0) } == true && t.dropFirst().first.map { ".)".contains($0) } == true ? t.dropFirst(2) : t
+        return body.trimmingCharacters(in: CharacterSet(charactersIn: " \t\r\"\u{201C}\u{201D}"))
     }
     /// "You forgot your umbrella?" after "I forgot my umbrella": they know what they said. "A bike?" is fine. The first sentence counts, when most of its words are theirs and it adds one at most.
     private func has(_ k: String, _ s: String) -> Bool { misses[k]!.firstMatch(in: s, range: NSRange(s.startIndex..., in: s)) != nil }

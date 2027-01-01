@@ -116,11 +116,11 @@ public struct Record: Codable, Sendable, Equatable {
         if let topic, told == nil || home.growth.n % 2 == 0 { asked.note = rules.note([asked], topic: topic) } else { asked.note = rules.note([asked], recall: today() + [told].compactMap { $0 }) } // every other time they go on from what they were told
         for i in 0..<3 where (best?.score ?? -1) < 0.4 {
             var text = ""; let again = isLoose; isLoose = true; last = i
-            for try await t in mind.say(asked.text + (asked.note ?? "") + (i > 0 ? " (Something else.)" : ""), most: 50, again: again) { text = t }
+            for try await t in mind.say(asked.text + (asked.note ?? "") + (i > 0 ? " (Something else.)" : ""), most: 90, again: again) { text = t }
             // now and then it writes both lines as one: "Nothing yet. Did you eat?"
             let start = "nothing yet", isOne = !text.contains("\n") && text.lowercased().hasPrefix(start); if isOne { text = start + "\n" + text.dropFirst(start.count).drop { !$0.isLetter } }
-            let r = rules.read(text + "\n"); guard !r.said.isEmpty else { continue }
-            let english = r.said.joined(separator: " "); var nepali: [String] = []; for s in r.said { nepali.append(await picked(try await mind.nepali(s).map { rules.straight($0, after: "") }, s, [])) }; let said = nepali.joined(separator: " ")
+            let r = rules.read(text, isOver: true); guard !r.said.isEmpty else { continue }
+            let english = r.said.joined(separator: " "), said = try await nepali(r.own, r.said, after: "", [])
             let bad = rules.faults(said, after: [], says: rules.people[place.person]!.says, english: english).map(\.weight).reduce(0, +), score = rules.closeness(english, try await mind.write(rules.backwards(said), seed: 1)) - 0.3 * Double(bad)
             if score > best?.score ?? -9 { best = (Line(ne: said, ro: Sounds.latin(said), en: english), r.means, score, isOne ? -1 : i) } // written as one it would go on like that, so the model reads it again in two
         }
@@ -223,14 +223,14 @@ public struct Record: Codable, Sendable, Equatable {
             var best: (means: String, english: String, nepali: String, faults: [Fault])?, spoken: (en: String, ne: String)?, at: Int?, tries = 0
             for i in 0..<2 where spoken == nil && (best.map { weight($0.faults) >= 3 } ?? true) {
                 var text = "", said: [String: String] = [:], isOff: String?; tries += 1; let again = isLoose; isLoose = true
-                let nepali = { (s: String) async throws -> String in if let n = said[s] { return n }; let n = await self.picked(try await self.mind.nepali(s).map { self.rules.straight($0, after: heard, english: s) }, s, old); said[s] = n; return n }
-                for try await t in mind.say(heard + (asked.note ?? "") + (i > 0 ? hint(best?.faults ?? []) : ""), most: 100, again: again) {
+                let nepali = { (s: String, own: String) async throws -> String in if let n = said[s] { return n }; let n = try await self.nepali(own, [s], after: heard, old); said[s] = n; return n }
+                for try await t in mind.say(heard + (asked.note ?? "") + (i > 0 ? hint(best?.faults ?? []) : ""), most: 130, again: again) {
                     text = t; let r = rules.read(t); guard spoken == nil, let s = r.said.first, said[s] == nil, !rules.needsAll(r.means, s) else { continue }
-                    let n = try await nepali(s), f = rules.faults(n, after: old, says: says, english: s) + echo(s, r.means); if weight(f) >= 3 { isOff = s; break }
+                    let n = try await nepali(s, r.own), f = rules.faults(n, after: old, says: says, english: s) + echo(s, r.means); if weight(f) >= 3 { isOff = s; break }
                     spoken = (s, n); at = passed(); first(Line(ne: n, ro: Sounds.latin(n), en: s))
                 }
-                try Task.checkCancellation(); let r = rules.read(text + "\n"); var en = r.said; if let x = isOff ?? (en.first != spoken?.en ? spoken?.en : nil) { en = [x] }; guard !en.isEmpty else { continue }
-                var ne: [String] = []; for s in en { ne.append(try await nepali(s)) }
+                try Task.checkCancellation(); let r = rules.read(text, isOver: true); var en = r.said; if let x = isOff ?? (en.first != spoken?.en ? spoken?.en : nil) { en = [x] }; guard !en.isEmpty else { continue }
+                var ne: [String] = []; for s in en { ne.append(try await nepali(s, r.own)) }
                 var f = rules.faults(ne.joined(separator: " "), after: old, says: says, english: en.joined(separator: " ")) + (spoken == nil ? echo(en.joined(separator: " "), r.means) : [])
                 if let spoken, weight(f) >= 3 { ne = [spoken.ne]; en = [spoken.en]; f = rules.faults(spoken.ne, after: old, says: says, english: spoken.en) } // what's wrong stands in the rest: that isn't said
                 if best == nil || weight(f) < weight(best!.faults) { best = (r.means, en.joined(separator: " "), ne.joined(separator: " "), f) }
@@ -252,6 +252,13 @@ public struct Record: Codable, Sendable, Equatable {
     /// The learner's line had a slip. What they meant, as it's usually said, when a checked line says just that.
     private func better(than heard: String, _ means: String) async -> Line? {
         guard rules.hasSlip(heard), let l = Checked.shared.line(for: means, await mind.sense(look.asking(means)), rules), Checked.key(l.ne) != Checked.key(heard) else { return nil }; return l
+    }
+    /// The model's own Nepali. Marked blind on 30 lines it fits and sounds like home twice as often as the small model's. With a heavy fault in it the small model says the same thing, if it does it better.
+    private func nepali(_ own: String, _ english: [String], after line: String, _ old: [TalkTurn]) async throws -> String {
+        let en = english.joined(separator: " "), heavy = { [rules, says = rules.people[place.person]!.says] (t: String) in rules.faults(t, after: old, says: says, english: en).map(\.weight).reduce(0, +) }
+        let mine = own.isEmpty ? "" : rules.straight(own, after: line, english: en), by = mine.isEmpty ? .max : heavy(mine); if by < 3 { return mine }
+        var all: [String] = []; for s in english.flatMap(TalkRules.sentences) { all.append(await picked(try await mind.nepali(s).map { rules.straight($0, after: line, english: s) }, s, old)) }
+        let small = all.joined(separator: " "); return mine.isEmpty || !small.isEmpty && heavy(small) < by ? small : mine
     }
     /// The likeliest way with the fewest faults: तिमी and not तपाईं, a word that exists, an ending that fits.
     private func picked(_ ways: [String], _ english: String, _ old: [TalkTurn]) async -> String {

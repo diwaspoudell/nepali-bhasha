@@ -93,7 +93,7 @@ struct TalkTests {
     actor Told: Mind {
         var lines: [String], asked: [String] = [], loaded: [Request] = [], nepali: [String: String] = [:], isSensing: Bool, meant: [String: [Float]] = [:]
         init(_ l: [String], isSensing: Bool = false) {
-            self.isSensing = isSensing; lines = []; for x in l { let p = x.components(separatedBy: "\u{1}"); lines.append(p[0]); if p.count > 1 { let en = TalkRules.sentences(TalkRules.shared.spoken(p[0].components(separatedBy: "\n")[1])), ne = p[1].components(separatedBy: "|"); for (a, b) in zip(en, ne) { nepali[a] = b } } }
+            self.isSensing = isSensing; lines = []; for x in l { let p = x.components(separatedBy: "\u{1}"); lines.append(p[0]); if p.count > 1 { let w = p[0].components(separatedBy: "\n"), en = TalkRules.sentences(TalkRules.shared.spoken(w.count > 2 ? String(w[2].dropFirst(3)) : w[1])), ne = p[1].components(separatedBy: "|"); for (a, b) in zip(en, ne) { nepali[a] = b } } }
         }
         func write(_ r: Request, seed: Int) async throws -> String { asked.append(r.messages.last!.text); return lines.isEmpty ? "" : lines.removeFirst() }
         func load(_ r: Request) async throws { loaded.append(r) }
@@ -149,6 +149,14 @@ struct TalkTests {
         let m = Told([said("Chew. Chew now.", "मिर्चौटी खुन्दाल।|खाऊ।"), said("Sit down. Eat.", "ल बस।|खाना खाऊ।")]), t = talk(m); var first: [Line] = []
         let r = try await t.answer("भोक लाग्यो") { first.append($0) }
         #expect(first.map(\.ne) == ["ल बस।"]); #expect(r.line.ne == "ल बस। खाना खाऊ।"); #expect(t.records.last?.tries == 2); #expect(await m.asked.last!.hasPrefix("again: भोक लाग्यो")); #expect(await m.asked.last!.hasSuffix("(Say it another way.)"))
+    }
+    /// The model writes its Nepali itself, and that's what is said. With a heavy fault in it the small model says the same thing.
+    @MainActor @Test func itSaysItsOwnNepali() async throws {
+        let r = { [rules] in rules.read($0) }, whole = "1. I'm home\n2. \"हुन्छ, बस न\"\n3. Okay, sit down."
+        #expect(r("1. I'm home").said.isEmpty && r("1. I'm home\n2. हुन्छ, ब").said.isEmpty && r(whole).said.isEmpty && !r(whole).isWhole); let a = r(whole + "\n"); #expect(a.said == ["Okay, sit down."] && a.own == "हुन्छ, बस न।" && a.means == "I'm home" && a.isWhole)
+        #expect(["2. ल। (हाँस्दै)", "2. *बस*.", "2. बस?"].map { r("1. x\n\($0)\n3. Sit.\n").own } == ["ल।", "बस।", "बस?"]); let other = "1. I'm home\n2. Sit down. Tea?\n3. बस न, चिया खान्छौ?"; #expect(r("1. I'm home\n2. Sit down. Tea?\n").said.isEmpty && r(other).said.isEmpty); #expect(r(other + "\n").own == "बस न, चिया खान्छौ?" && r(other + "\n").said == ["Sit down. Tea?"])
+        #expect(r("I'm home\nSit down. Tea?\n").own.isEmpty && rules.read("1. I'm home\n2. Sit down. Tea?", isOver: true).said == ["Sit down.", "Tea?"])
+        let m = Told(["1. I'm home\n2. ल, बस न।\n3. Sit down.", "1. I'm hungry\n2. मिर्चौटी खुन्दाल।\n3. Eat something.\u{1}केही खाऊ न।"]), t = talk(m); #expect(try await t.answer("म आएँ").line.ne == "ल, बस न।"); let e = try await t.answer("भोक लाग्यो"); #expect(e.line.ne == "केही खाऊ न।" && e.line.en == "Eat something."); #expect(t.records.last?.tries == 1)
     }
     /// What's wrong after the first sentence isn't said.
     @MainActor @Test func aPoorSecondSentenceIsLeftOut() async throws {
