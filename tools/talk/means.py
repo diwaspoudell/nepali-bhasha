@@ -1,6 +1,6 @@
 """Does the Nepali say what the English does? The model decides in English what to answer and then writes it in Nepali, and sometimes that's something else: "I'll clean it right away" came out as म सिकाउँछु, I'll teach.
 In twelve whole talks (1 January 2027, 72 answers, marked blind) the English fitted 70 times and the Nepali said the same only 53 times. How alike the two are as sentence vectors doesn't tell: right and wrong lines lie on top of each other.
-So these are few, plain rules, for what went wrong there more than once. [what the English has, what the Nepali then needs, what's wrong] and the other way round."""
+So these are few, plain rules, for what went wrong there more than once. On those 72 lines they made 47 good answers 57, on 72 fresh ones 43 became 45 with all checks together: they catch a slip, they don't teach the model Nepali. Don't grow this list. [what the English has, what the Nepali then needs, what's wrong] and the other way round."""
 import re
 
 NEEDS = [[r"^(?:(?:yes|no|okay|ok|sure|good|then|well|come),? )*let's\b", r"ौ[ँं]|औ[ँं]|ऊँ|उँ(?= |[।,?!]|$)", "let's"],
