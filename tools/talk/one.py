@@ -234,7 +234,7 @@ BUSY = re.compile(r"(?<!पर)(?<!भ)(?<!चल)(?<!लाग)(?<!दुख)(?
 
 # भात राम्रो छ कि? hangs in the air when no "or not" follows, and चाहिएको छ is written: at home it's चाहियो. Both from Amuse's reading of our played talks.
 FIX = [[r"(?<= )(छ|छौ|छन्) कि(?=\s*[?।]|\s*$)", "$1"], [r"(?<![\u0900-\u0963])व्यस्त(?![\u0900-\u0963])", "बिजी"], [r"(^|[।?!,] )(?:सावधानी अपनाऊ(?: बाटोमा)?|हेरचाह गर(?:्नु है| त| न)?|सावधानीपूर्वक (?:जाऊ|जानु है)|बाटोमा (?:सतर्क रह|ध्यान दिनु है))(?=[।!?]|$)", "$1राम्ररी जाऊ है"], [r"(?<![\u0900-\u0963])(?:के|कुन) कस्तो(?=[।?])", "कस्तो"], [r"(^|[।?!] )मैले ((?:[^ ।?!,]+ )?[^ ।?!,]*(?:[\u0915-\u0939]े|ए)को)(?=[।!]|$)", "$1$2 छु"], [r"पर्याप्त खायौ", "पेटभरि खायौ"], [r"(?:यो त )?लाजको कुरा(?: हो| भयो)?(?=[ ।?!,]|$)", "नराम्रो भयो"], [r"चाहिएको छ(?![\u0900-\u0963])", "चाहियो"], [r"(?<![\u0900-\u0963])थकित छौ(?![\u0900-\u0963])", "थाक्यौ"], [r"(?<![\u0900-\u0963])मैले (?=(?:[^ ।?!,]+ )?[^ ।?!,]*(?:्छु|ँछु|दिनँ)(?: नि| त)?(?:[।?!]|$))", "म "], [r"नु (भयो|भएको|भएन|भएछ)(?![\u0900-\u0963])", "नु$1"],
-       [r"(?<![\u0900-\u0963])(हटा|बना|लगा|पठा|फर्का|मिला) दे(?![\u0900-\u0963])", "$1इदेऊ"], [r"([\u093fइ])दे(?![\u0900-\u0963])", "$1देऊ"], *[[r"(?<![\u0900-\u0963])" + a + r"(?![\u0900-\u0963])", b] for a, b in (("जा", "जाऊ"), ("दे", "देऊ"), ("खा", "खाऊ"), ("आइज", "आऊ"))],    # a grown child is told जाऊ, never जा
+       [r"(?<![\u0900-\u0963])(हटा|बना|लगा|पठा|फर्का|मिला) दे(?![\u0900-\u0963])", "$1इदेऊ"], [r"([\u093fइ])(?:दे|दिऊ)(?![\u0900-\u0963])", "$1देऊ"], [r"थकित लाग्यो", "थकाइ लाग्यो"], [r"(?<=[ाआ]उ)(?=छ|दै)", "ँ"], [r"(?<=जा|खा|हु|हि)(?=दै)", "ँ"], *[[r"(?<![\u0900-\u0963])" + a + r"(?![\u0900-\u0963])", b] for a, b in (("जा", "जाऊ"), ("दे", "देऊ"), ("खा", "खाऊ"), ("आइज", "आऊ"))],    # a grown child is told जाऊ, never जा
        *[[r"(हरू(?: [^ ।?!,]+){0,2} )" + w + r"ो छ(?=[ ।?!,]|$)", "$1" + w + "ा छन्"] for w in ("सान", "ठुल", "ठूल", "राम्र", "काल", "मिठ")],    # कुकुरहरू साना छन्, never सानो छ
        *[[r"(?<![\u0900-\u0963])" + w + r"िरहे(?:को|की) (छु|थिएँ)(?![\u0900-\u0963])", w + "्दै $1"] for w in "गर हेर सोच पढ लेख खोज सुन बोल किन कुर काट सिक खेल".split()]]    # तरकारी हेर्दै थिएँ, shorter than हेरिरहेको थिएँ, and right for a woman too. No $1 in front of a vowel sign: Swift takes the two for one letter
 
@@ -247,6 +247,12 @@ def straight(text, line, en=""):
     return text
 
 
+TOLD = r"^(?:you|they|your child) (?:said|say|asked|ask|told me|tell me)\b(?: that)?[:,]? *"
+def meant(t):
+    """"You said "It's cold"" is "It's cold". Written once it would go on like that through the whole talk. The same in Talk.swift."""
+    return re.sub(r'["“”]', "", re.sub(r" *\((?:to|from) (?:me|you)\)", "", re.sub(TOLD, "", t, flags=re.I))).strip() or t
+
+
 def ended(t):
     """Its Nepali without stars and remarks in brackets, and with a mark at the end. The same as ended() in Talk.swift."""
     t = " ".join(re.sub(r"\([^)]*\)|[*_#]", "", t).split()); return t if not t or t[-1] in "।?!" else t[:-1] + "।" if t[-1] == "." else t + "।"
@@ -254,7 +260,7 @@ def ended(t):
 
 def parse(t):
     if ORDER in "dx":
-        l = [re.sub(r'^\s*[1-3][.)]\s*|^["“”\s]+|["“”\s]+$', "", re.sub(r"^\s*[1-3][.)]\s*", "", x)) for x in t.split("\n") if x.strip()] + ["", "", ""]; l = l if ORDER == "d" else [l[0], l[2], l[1]]; return {"means": called.named(l[0]), "en": spoken(l[1]), "text": ended(l[2]) if re.search("[ऀ-ॿ]", l[2]) else ""}
+        l = [re.sub(r'^\s*[1-3][.)]\s*|^["“”\s]+|["“”\s]+$', "", re.sub(r"^\s*[1-3][.)]\s*", "", x)) for x in t.split("\n") if x.strip()] + ["", "", ""]; l = l if ORDER == "d" else [l[0], l[2], l[1]]; return {"means": called.named(meant(l[0])), "en": spoken(l[1]), "text": ended(l[2]) if re.search("[ऀ-ॿ]", l[2]) else ""}
     if ORDER == "e": l = [x.strip() for x in t.split("\n") if x.strip()] + ["", ""]; en = spoken(l[1]); return {"means": called.named(l[0]), "en": en, "text": SAYER(en) if en else ""}
     if ORDER == "nem":
         l = [re.sub(r'^\s*(?:(?:first|second|third) line|in nepali|i answer|they mean|[1-3][.)])\s*:?\s*|^["“”\s]+|["“”\s]+$', "", x, flags=re.I) for x in t.split("\n") if x.strip()] + ["", "", ""]; ok = bool(re.search(r"[\u0900-\u097f]", l[0]))

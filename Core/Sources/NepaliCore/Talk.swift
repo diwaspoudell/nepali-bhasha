@@ -27,7 +27,7 @@ public final class TalkRules: @unchecked Sendable { // nothing here changes once
     /// How people are named at home: tools/talk/called.py says what each part is for.
     struct Called: Decodable { var nobody, spouse, wife, own, uncle: String, respect, after, they: [String: String], who, small, not, ends, `is`, alone: [String], elder, he: String }
     struct No: Decodable { var en: String, ends, but: [String] }
-    struct File: Decodable { var version: String, people: [String: Person], places: [Place], says, length, few, names, calls: [String: String], bonds: [String: [String]], rules, one, enter, day, remember, pass, lost, howto, howtoNe, means: String, loose, named, fix: [[String]], flat, unclear, question, asked, asks: String, mine: [[String]], called: Called, misses, missHints: [String: String], noPeople: [String], past, hush, back, odd, yes, feel, slip, goes, doer, guess, elder, busy, fine, should: String, toYou: [String], no: No, spoken: [String], plain: [String], areas: [String], aims: [String: String], levels: [String: String], dull: [String], glossary, acts: [[String]], hindi, book, stems, helps, tails, ends: [String], third, later: String, small, happens, besides: [String], sounds: Sounding }
+    struct File: Decodable { var version: String, people: [String: Person], places: [Place], says, length, few, names, calls: [String: String], bonds: [String: [String]], rules, one, enter, day, remember, pass, lost, howto, howtoNe, means: String, loose, named, fix: [[String]], flat, unclear, question, asked, asks: String, mine: [[String]], called: Called, misses, missHints: [String: String], noPeople: [String], told, past, hush, back, odd, yes, feel, slip, goes, doer, guess, elder, busy, fine, should: String, toYou: [String], no: No, spoken: [String], plain: [String], areas: [String], aims: [String: String], levels: [String: String], dull: [String], glossary, acts: [[String]], hindi, book, stems, helps, tails, ends: [String], third, later: String, small, happens, besides: [String], sounds: Sounding }
     /// What the reading aloud goes by: tools/talk/sounds.py says what each list is for.
     struct Sounding: Decodable { var keep, not, both, after, maybe, give, endings: [String] }
     /// Whom a verb form speaks of.
@@ -237,9 +237,13 @@ public final class TalkRules: @unchecked Sendable { // nothing here changes once
     func read(_ text: String, isOver: Bool = false) -> (said: [String], isWhole: Bool, means: String, own: String) {
         let l = text.split(separator: "\n", omittingEmptySubsequences: true).map(Self.line).filter { !$0.isEmpty }, isNepali = { (s: String) in s.unicodeScalars.contains { (0x900...0x97F).contains($0.value) } }
         guard l.count > 1 else { return ([], false, l.first ?? "", "") }; let isEnded = isOver || text.hasSuffix("\n"), two = l[1...].prefix(2)
-        if let ne = two.first(where: isNepali), let en = two.first(where: { !isNepali($0) }) { let isWhole = l.count > 3 || isEnded, e = spoken(en); return (isWhole && !e.isEmpty ? [e] : [], isWhole, named(l[0]), Self.ended(ne)) }
-        if isNepali(l[1]) || !isOver && text.drop(while: \.isWhitespace).hasPrefix("1") { return ([], false, named(l[0]), "") }
-        let isWhole = l.count > 2 || isEnded, all = Self.sentences(spoken(l[1])); return (isWhole ? all : Array(all.dropLast()), isWhole, named(l[0]), "")
+        if let ne = two.first(where: isNepali), let en = two.first(where: { !isNepali($0) }) { let isWhole = l.count > 3 || isEnded, e = spoken(en); return (isWhole && !e.isEmpty ? [e] : [], isWhole, named(meant(l[0])), Self.ended(ne)) }
+        if isNepali(l[1]) || !isOver && text.drop(while: \.isWhitespace).hasPrefix("1") { return ([], false, named(meant(l[0])), "") }
+        let isWhole = l.count > 2 || isEnded, all = Self.sentences(spoken(l[1])); return (isWhole ? all : Array(all.dropLast()), isWhole, named(meant(l[0])), "")
+    }
+    /// "You said "It's cold"" is "It's cold". Written once, it would go on like that through the whole talk.
+    private func meant(_ s: String) -> String {
+        let t = s.replacingOccurrences(of: file.told, with: "", options: [.regularExpression, .caseInsensitive]).replacing(#/ *\((?:to|from) (?:me|you)\)|["\u{201C}\u{201D}]/#, with: "").trimmingCharacters(in: .whitespaces); return t.isEmpty ? s : t
     }
     /// Its Nepali without stars and remarks in brackets, and with a mark at the end.
     private static func ended(_ s: String) -> String {

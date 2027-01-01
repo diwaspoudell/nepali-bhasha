@@ -156,6 +156,7 @@ struct TalkTests {
         #expect(r("1. I'm home").said.isEmpty && r("1. I'm home\n2. हुन्छ, ब").said.isEmpty && r(whole).said.isEmpty && !r(whole).isWhole); let a = r(whole + "\n"); #expect(a.said == ["Okay, sit down."] && a.own == "हुन्छ, बस न।" && a.means == "I'm home" && a.isWhole)
         #expect(["2. ल। (हाँस्दै)", "2. *बस*.", "2. बस?"].map { r("1. x\n\($0)\n3. Sit.\n").own } == ["ल।", "बस।", "बस?"]); let other = "1. I'm home\n2. Sit down. Tea?\n3. बस न, चिया खान्छौ?"; #expect(r("1. I'm home\n2. Sit down. Tea?\n").said.isEmpty && r(other).said.isEmpty); #expect(r(other + "\n").own == "बस न, चिया खान्छौ?" && r(other + "\n").said == ["Sit down. Tea?"])
         #expect(r("I'm home\nSit down. Tea?\n").own.isEmpty && rules.read("1. I'm home\n2. Sit down. Tea?", isOver: true).said == ["Sit down.", "Tea?"])
+        #expect(["You said \"It's cold\" (to me).", "You asked \"Is there tea?\"", "I said no.", "You bought it."].map { r("1. \($0)\n2. Ok.\n3. ल।\n").means } == ["It's cold.", "Is there tea?", "I said no.", "You bought it."])
         let m = Told(["1. I'm home\n2. ल, बस न।\n3. Sit down.", "1. I'm hungry\n2. मिर्चौटी खुन्दाल।\n3. Eat something.\u{1}केही खाऊ न।"]), t = talk(m); #expect(try await t.answer("म आएँ").line.ne == "ल, बस न।"); let e = try await t.answer("भोक लाग्यो"); #expect(e.line.ne == "केही खाऊ न।" && e.line.en == "Eat something."); #expect(t.records.last?.tries == 1)
     }
     /// What's wrong after the first sentence isn't said.
