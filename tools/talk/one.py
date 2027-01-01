@@ -82,8 +82,17 @@ ACTS = [[r"(?<!भन्)(?<!हेर्)(?<!सुन्)(?:नुहोस्
         [r"(?:इ|ि)दिन्छु(?: है| नि| त| ल)*[ ।.!]*$", "They offer to do that for you. Say yes, thank you, or that you'll do it yourself."],
         [r"(?:पछि|भोलि|फेरि|अर्को) ?(?:भेटौँ|कुरा गरौँ)[^ ]*(?: है| ल)*[ ।.!]*$|^(?:ल|ए|अब|म|त|अहिले|आमा|बुवा|घर|फोन|मलाई|मैले|,| )*(?<![\u0900-\u097f])(?:जान्छु|जानुपर्छ|जानुपर्यो|जानुपर्‍यो|हिँडेँ|निस्किएँ|निस्कन्छु|राख्छु|राखेँ|लागेँ)(?: है| नि| त| अब| ल|,)*[ ।.!]*$", "They are leaving now. Say goodbye the way one does at home, and ask nothing."],
         [r"^(?!.*(?<![\u0900-\u097f])(?:के|कति|कतिवटा|कहिले|कहाँ|कता|को|केको|कहिलेको|कसको|कसले|कसलाई|कसरी|किन|कस्तो|कत्रो|कुन)(?![\u0900-\u097f])).* .*\?$", "They ask whether that's so. Begin with yes or no and their own verb: \"Yes, I went\", never \"Yes, I did\"."]]
-# म खाना खाएँ was read as "I will eat food" three times out of three, and the answer was "what food do you want?". The ending says it: done, and by themselves.
-PAST = r"(?:[\u0915-\u0939]ेँ|[\u0915-\u0939]ें|एँ|एं)(?: नि| त| है| क्या)*[ ।.!]*$"
+# म खाना खाएँ was read as "I will eat food" three times out of three, and the answer was "what food do you want?". On lines from home it had never seen, "ल्याएँ, फ्रिजमा राखेको छु" became "you brought it" and "झोलामा हालेँ" "put it in the bag".
+# The ending says who and when, so it's read off for every verb they say of themselves.
+ENDS = [[r"(?:[\u0915-\u0939]ेँ|[\u0915-\u0939]ें|एँ|एं)$", "I did"], [r"नँ$", "I didn't"], [r"छु$", "I do, or I will"]]
+def mine(l):
+    import check
+    w = check.WORD.findall(l); out = []
+    for i, x in enumerate(w):
+        if "1" not in check.tags(x): continue
+        if re.search(r"^छु$", x) and i and re.search(r"(?:एको|ेको|एकी|ेकी)$", w[i - 1]): out.append(f"{w[i - 1]} {x} = I have done")
+        elif x not in ("छु", "हुँ") and (t := next((t for p, t in ENDS if re.search(p, x)), "")): out.append(f"{x} = {t}")
+    return out
 QUESTION = r"\?\s*$|(?<![\u0900-\u097f])(?:के|कि|को|कहाँ|कहिले|किन|कस्तो|कति)(?![\u0900-\u097f])"
 NOT_THEIRS = ("हो", "होइन", "होला", "हुन्छ")
 def about(l):
@@ -102,7 +111,7 @@ def note(talk, mind=None, recall=()):
     elif last and two.LOST.search(l): out.append(f'They didn\'t understand your last line, "{last}". Say it again, shorter and easier, nothing new.')
     if l == two.ENTER: out.append("They said nothing yet, so your first line is only: nothing yet. Your second line opens the talk: tell one thing of your day, or ask about what they told you last time. At most seven words, and they weren't there, so say what it's about. Not \"come in\", not \"sit\".")
     if act(l): out.append(act(l))
-    if re.search(PAST, l): out.append("Their last verb is past: they did that already, themselves.")
+    if (m := mine(l)) and not two.LOST.search(l): out.append("They say it of themselves, by the endings: " + ", ".join(m) + ".")
     if about(l): out.append("Their question isn't about you: it asks about somebody or something else that was just spoken of.")
     if w: out.append("; ".join(f"{a} = {b}" for a, b in w))
     b = bank.near(l) if BANK and l != two.ENTER and not two.LOST.search(l) else []
