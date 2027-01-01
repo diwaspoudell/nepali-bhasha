@@ -27,7 +27,7 @@ public final class TalkRules: @unchecked Sendable { // nothing here changes once
     /// How people are named at home: tools/talk/called.py says what each part is for.
     struct Called: Decodable { var nobody, spouse, wife, own, uncle: String, respect, after, they: [String: String], who, small, not, ends, `is`, alone: [String], elder, he: String }
     struct No: Decodable { var en: String, ends, but: [String] }
-    struct File: Decodable { var version: String, people: [String: Person], places: [Place], says, length, few, names, calls: [String: String], bonds: [String: [String]], rules, one, enter, day, remember, pass, lost, howto, howtoNe, means: String, loose, named, fix, here: [[String]], flat, unclear, question, asked, asks: String, mine: [[String]], called: Called, misses, missHints: [String: String], noPeople: [String], told, past, hush, back, odd, yes, feel, slip, goes, doer, guess, elder, busy, fine, should: String, toYou: [String], no: No, spoken: [String], plain: [String], areas: [String], aims: [String: String], levels: [String: String], dull: [String], glossary, acts: [[String]], hindi, book, stems, helps, tails, ends: [String], third, later: String, small, happens, besides: [String], sounds: Sounding }
+    struct File: Decodable { var version: String, people: [String: Person], places: [Place], says, length, few, names, calls: [String: String], bonds: [String: [String]], rules, one, enter, day, remember, pass, lost, howto, howtoNe, means: String, loose, named, fix, here: [[String]], flat, unclear, question, asked, asks: String, mine: [[String]], called: Called, misses, missHints: [String: String], noPeople: [String], told, me, past, hush, back, odd, yes, feel, slip, goes, doer, guess, elder, busy, fine, should: String, toYou: [String], no: No, spoken: [String], plain: [String], areas: [String], aims: [String: String], levels: [String: String], dull: [String], glossary, acts: [[String]], hindi, book, stems, helps, tails, ends: [String], third, later: String, small, happens, besides: [String], sounds: Sounding }
     /// What the reading aloud goes by: tools/talk/sounds.py says what each list is for.
     struct Sounding: Decodable { var keep, not, both, after, maybe, give, endings: [String] }
     /// Whom a verb form speaks of.
@@ -312,8 +312,9 @@ public final class TalkRules: @unchecked Sendable { // nothing here changes once
         return w.joined(separator: " ")
     }
     /// A neighbour is अंकल, काका is the father's brother. The learner's own काका stays.
+    /// "आमा खाना खानुभयो?" is said to her, so खाएँ is her own (`file.me`).
     func called(_ text: String, after line: String, english: String = "", fix: Bool = false) -> String {
-        let c = file.called, asked = line.range(of: file.elder, options: .regularExpression) != nil || line.range(of: c.elder, options: .regularExpression) != nil && english.range(of: c.he, options: [.regularExpression, .caseInsensitive]) != nil, t = line.contains("काका") ? text : swap(text, file.called.uncle, "अंकल"); var out = "", s = ""
+        let c = file.called, isOwn = text.range(of: file.me, options: .regularExpression) != nil, asked = !isOwn && (line.range(of: file.elder, options: .regularExpression) != nil || line.range(of: c.elder, options: .regularExpression) != nil && english.range(of: c.he, options: [.regularExpression, .caseInsensitive]) != nil), t = line.contains("काका") ? text : swap(text, file.called.uncle, "अंकल"); var out = "", s = ""
         let close = { let body = s.trimmingCharacters(in: .whitespaces); out += s.isEmpty || body.isEmpty ? s : s.replacingOccurrences(of: body, with: self.withRespect(body, asked: asked)); s = "" }
         for u in t.unicodeScalars { if "।?!".unicodeScalars.contains(u) { close(); out.unicodeScalars.append(u) } else { s.unicodeScalars.append(u) } }
         close(); return fix ? file.fix.reduce(out) { swap($0, $1[0], $1[1]) } : out // भात राम्रो छ कि? hangs in the air
