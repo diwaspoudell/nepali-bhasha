@@ -96,7 +96,7 @@ public struct Record: Codable, Sendable, Equatable {
     }
     /// What they said last, for going on after a break.
     public var lastLine: Line? { turns.last { !$0.isLearner }.map { Line(ne: $0.text, ro: Sounds.latin($0.text), en: $0.english ?? "") } }
-    public func settle() async throws { try await load() }
+    public func settle() async throws { try await load(); _ = await everything() } // what they know is worked out here too, or the first answer waits for it
     /// A talk as it stands, for when the app is closed in the middle of it. What was said is in the memory already.
     public struct Open: Codable, Sendable { var turns: [TalkTurn], records: [Record], began: Int, from: Int, room: String?, noticed: Noticing }
     public var asItStands: Open { Open(turns: turns, records: records, began: began, from: from, room: room, noticed: noticed) }

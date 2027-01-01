@@ -14,6 +14,14 @@ Last updated: 1 January 2027. Rules and plan: `AGENTS.md`.
 
 **Teaching the phone's model on a G4 (1 January 2027, on `talk-course`, ready to start, not run yet).** The owner asked for it, in their own Colab. Six whole talks the new way, marked blind (job 052): 11 of 30 answers fit and sound like home, only 8 leave something to say back; they stay vague. `tools/train/README.md` says how it works: Gemma 4 31B writes and judges talks, the phone's own Gemma learns from them in its own whole numbers, and what it learned is written into the very same file at the same size (tried here: Google's runtime gives the taught answers after it). The owner opens `tools/train/g4.ipynb` in Colab on a G4 and presses Run all: that does the small trial only. Next: read the trial's log and answers, then the full run, then the blind marking of `sheet.json`; only if the new one is better does the app get the patch (`Supplies` in `Talker.swift` can't put one on yet), and an upload needs a new yes.
 
+**Build 29 on the owner's iPhone, and what came of it (1 January 2027, on `train-next`, not in `talk-course` yet because the Colab notebook clones that one).** Two things went wrong there that no Mac had shown.
+
+- *A talk that's left didn't go on.* Left while it listened, it stood at a button; left while they spoke, it opened the microphone in the background, which iOS refuses, and said it was busy. Our tests had no microphone and only pretended to leave. Now `Talking` stands still while the app is away (`away`, `here`, `back`), says the line again that was cut off, tries the microphone up to six times, and has the model read the talk again while the learner speaks. `Unfinished` keeps the open talk in a file, so that one the iPhone closed goes on at the next start, within a quarter of an hour. `ci/pictures.sh` really opens another app in between (scene `left`).
+- *"My roof greens are good" for an answer to what somebody ate.* `teacher.AIMS["short"]` told them to bring up something of their own after three short lines. It now says to stay with just that. And the phone's own file is weaker than the copy we tested with (53: 25 of 60 against 35, marked blind), so test with the phone's file only. For it `one.DIRECT` asks for the learner's line in the learner's own voice, and a short answer stands beside the question it answers (`one.answers_it`, `TalkRules.answersIt`). Job 054 marks that blind.
+- The note from "Send what happened" now has each step of leaving and coming back, and how long each answer, the voice, looking back and keeping the talk took.
+
+Next: the marks of 054, the app's tests, pictures; then it can go to the owner for an upload yes. Once their trial in Colab is over, merge `train-next` into `talk-course`.
+
 Keep this true at every push. Who, what, which branch, the very next step.
 
 | Who | What | Branch | Next step |
