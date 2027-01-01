@@ -41,7 +41,7 @@ struct TalkTests {
         #expect(rules.faults("श्रीमती शर्माको रातो चङ्गा देखेँ।", after: [], english: "I saw Mrs. Sharma's red kite.").contains { $0.weight == 3 && $0.what.hasPrefix("not by name") })
         #expect(rules.faults("आज भतिजालाई मिठाई खाएको देखेँ।", after: [], english: "I saw my nephew eat sweets today.").contains { $0.weight == 3 && $0.what.hasPrefix("not by name") })
         #expect(rules.dayLines("I saw Mrs. Sharma's red kite today.\nI saw my nephew eat sweets today.").isEmpty); #expect(rules.spoken("I saw Mrs. Sharma's red kite.") == "I saw Sharma aunty's red kite."); #expect(rules.read("Mrs. Sharma is my aunt.\nI know.\n").means == "Sharma aunty is my aunt.")
-        #expect(rules.called("काका आए।", after: "मेरो काका आउनुभयो") == "काका आउनुभयो।"); #expect(rules.file.one.contains("Mina aunty") && !rules.file.one.contains("{called}"))
+        #expect(rules.called("काका आए।", after: "मेरो काका आउनुभयो") == "काका आउनुभयो।"); #expect(rules.file.one.contains("uncle or aunty after it") && !rules.file.one.contains("{called}"))
         #expect(["भात राम्रो छ कि?", "ठिकै छौ कि?", "घरमा छ कि छैन?", "चिया चाहिएको छ?", "थकित छौ?", "कुकुरहरू एकदमै सानो छ।", "तरकारी हेरिरहेको थिएँ।", "म बसिरहेको छु।", "सीता आउनु भयो।", "हेरचाह गर त।", "के कस्तो?", "बाटोमा सतर्क रह।", "आज व्यस्त थियौ?", "बच्चाको हेरचाह गर न।"].map { rules.straight($0, after: "x") } == ["भात राम्रो छ?", "ठिकै छौ?", "घरमा छ कि छैन?", "चिया चाहियो?", "थाक्यौ?", "कुकुरहरू एकदमै साना छन्।", "तरकारी हेर्दै थिएँ।", "म बसिरहेको छु।", "सीता आउनुभयो।", "राम्ररी जाऊ है।", "कस्तो?", "राम्ररी जाऊ है।", "आज बिजी थियौ?", "बच्चाको हेरचाह गर न।"])
         #expect(rules.straight("ठिकै छ त।", after: "मिना आन्टी कस्तो हुनुहुन्छ?") == "ठिकै हुनुहुन्छ त।" && rules.straight("ठिकै छ।", after: "तिम्रो घर कस्तो छ?") == "ठिकै छ।")
         #expect([("मैले लगाएको।", "स्वेटर लगाउनुभयो?"), ("होइन सुरेशले लगाउँदैन।", "हेलमेट लगाउँछ?"), ("होइन त, काटेको छैन।", "टोक्यो?"), ("मैले भनेको हो।", "x"), ("होइन।", "x")].map { rules.straight($0.0, after: $0.1) } == ["लगाएको छु।", "सुरेशले लगाउँदैन।", "काटेको छैन।", "मैले भनेको हो।", "होइन।"])
@@ -73,6 +73,10 @@ struct TalkTests {
     @Test func anAskForLaterIsNoOrder() {
         for (a, b) in [("भोलि पिरो बनाऊ है।", "भोलि पिरो बनाउनु है।"), ("पछि फोन गर है।", "पछि फोन गर्नु है।"), ("भोलि छाता लैजाऊ।", "भोलि छाता लैजानु है।")] { #expect(rules.faults(a, after: []).contains { $0.what.hasPrefix("an order") }, "\(a)"); #expect(!rules.faults(b, after: []).contains { $0.what.hasPrefix("an order") }, "\(b)") }
         #expect(!rules.faults("अब बस।", after: []).contains { $0.what.hasPrefix("an order") })
+    }
+    /// "Just around the block." isn't "you went around".
+    @Test func itIsAboutThemselves() {
+        #expect([("बस वरिपरि गयौ।", "Just around the block."), ("वरिपरि गएँ।", "Just around the block."), ("बिजी छौ?", "Busy today then?"), ("धेरै काम गर्‍यौ।", "You worked a lot."), ("राम्ररी जाऊ।", "Go well.")].map { rules.faults($0.0, after: [], english: $0.1).contains { $0.what.hasPrefix("not about you") } } == [true, false, false, false, false])
     }
     @Test func theSameRepliesAreThrownOut() {
         for t in f.talks { let all = turns(t); for w in t.faults { let got = rules.faults(all[w.at].text, after: Array(all[..<w.at]), english: all[w.at].english ?? ""); #expect(got.map(\.what) == w.what, "\(all[w.at].text)"); #expect(got.map(\.weight).reduce(0, +) == w.weight) } }

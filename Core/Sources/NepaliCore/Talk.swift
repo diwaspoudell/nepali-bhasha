@@ -439,6 +439,10 @@ public final class TalkRules: @unchecked Sendable { // nothing here changes once
             guard let v = Self.nepali(String(b)).reversed().first(where: { let p = Self.plain($0); return !["न", "नि", "त"].contains(p) && !self.tags(p).isEmpty }) else { continue }
             let l = Self.plain(String(b)); if tags(Self.plain(v)).isDisjoint(with: [.timi, .low, .order, .nobody]), !toYou.contains(Self.plain(v)), !["तिमीलाई", "तिम्रो"].contains(where: { l.contains(Self.plain($0)) }) { add(2, "not about them: " + v) }
         } }
+        // And when it isn't about the learner: "Just around the block." is गएँ, not गयौ.
+        if says == "2m", !reply.contains("?") { for (a, b) in zip(Self.sentences(english), reply.split(whereSeparator: { "।?!".contains($0) }).filter({ !$0.allSatisfy(\.isWhitespace) })) where a.range(of: "\\b(?:you|your|yourself|let's)\\b|\\?", options: [.regularExpression, .caseInsensitive]) == nil {
+            guard let v = Self.nepali(String(b)).reversed().first(where: { let p = Self.plain($0); return !["न", "नि", "त"].contains(p) && !self.tags(p).isEmpty }), tags(Self.plain(v)) == .timi, ["यौ", "छौ"].contains(where: { v.hasSuffix(scalars: $0) }) else { continue }; add(3, "not about you: " + v)
+        } }
         let me = Set(ps).subtracting(small)
         for old in mine.suffix(6) {
             let both = me.intersection(Set(Self.nepali(old).map(Self.plain)).subtracting(small)).count

@@ -178,6 +178,7 @@ def check(reply, talk, says, lex, en=""):
         q = [w for w in WORD.findall(b) if tags(w) and plain(w) not in ("न", "नि", "त")]; t = tags(q[-1]) if q else set()
         if re.match(r"I('ll|'m|'d|'ve)? ", a) and t and t <= {"3l", "3m", "2m", "2l", "3h", "2h"} and not plain(q[-1]) in HAPPENS and not re.search("|".join(plain(x) for x in ("मलाई", "मेर", "हाम")), plain(b)): out.append((3, "not about me: " + q[-1]))
         if says == "2m" and re.search(r"\b(?:did|do|have|are|were|will) you\b", a, re.I) and t and t <= {"1", "1p", "3l", "3m", "3h", "2h"} and not plain(q[-1]) in TO_YOU and not re.search("|".join(plain(x) for x in ("तिमीलाई", "तिम्रो")), plain(b)): out.append((2, "not about them: " + q[-1]))    # How far did you go?: गयौ, not गयो
+        if says == "2m" and not re.search(r"\b(?:you|your|yourself|let's)\b|\?", a, re.I) and "?" not in reply and t and t <= {"2m"} and q[-1].endswith(("यौ", "छौ")): out.append((3, "not about you: " + q[-1]))    # Just around the block: गएँ, not गयौ
     small = SMALL; me = set(ps) - small
     for old in mine[-6:]:
         o = {plain(w) for w in WORD.findall(old)} - small
