@@ -27,7 +27,7 @@ public final class TalkRules: @unchecked Sendable { // nothing here changes once
     /// How people are named at home: tools/talk/called.py says what each part is for.
     struct Called: Decodable { var nobody, spouse, wife, own, uncle: String, respect, after, they: [String: String], who, small, not, ends, `is`, alone: [String], elder, he: String }
     struct No: Decodable { var en: String, ends, but: [String] }
-    struct File: Decodable { var version: String, people: [String: Person], places: [Place], says, length, names, calls: [String: String], bonds: [String: [String]], rules, one, enter, day, remember, pass, lost, howto, howtoNe, means: String, loose, named, fix: [[String]], flat, unclear, question: String, ends: [[String]], called: Called, misses, missHints: [String: String], noPeople: [String], past, hush, back, odd, yes, feel, slip, goes, doer, guess, elder, busy, fine, should: String, toYou: [String], no: No, spoken: [String], plain: [String], areas: [String], aims: [String: String], levels: [String: String], dull: [String], glossary, acts: [[String]], hindi, book, stems, helps, tails, ends: [String], third, later: String, small, happens, besides: [String], sounds: Sounding }
+    struct File: Decodable { var version: String, people: [String: Person], places: [Place], says, length, names, calls: [String: String], bonds: [String: [String]], rules, one, enter, day, remember, pass, lost, howto, howtoNe, means: String, loose, named, fix: [[String]], flat, unclear, question: String, mine: [[String]], called: Called, misses, missHints: [String: String], noPeople: [String], past, hush, back, odd, yes, feel, slip, goes, doer, guess, elder, busy, fine, should: String, toYou: [String], no: No, spoken: [String], plain: [String], areas: [String], aims: [String: String], levels: [String: String], dull: [String], glossary, acts: [[String]], hindi, book, stems, helps, tails, ends: [String], third, later: String, small, happens, besides: [String], sounds: Sounding }
     /// What the reading aloud goes by: tools/talk/sounds.py says what each list is for.
     struct Sounding: Decodable { var keep, not, both, after, maybe, give, endings: [String] }
     /// Whom a verb form speaks of.
@@ -211,7 +211,7 @@ public final class TalkRules: @unchecked Sendable { // nothing here changes once
         let ends = { (x: String, p: String) in (try? NSRegularExpression(pattern: p))?.firstMatch(in: x, range: NSRange(location: 0, length: x.utf16.count)) != nil }
         for (i, x) in w.enumerated() where tags(Self.plain(x)).contains(.i) {
             if x == "छु", i > 0, ends(w[i - 1], "(?:एको|ेको|एकी|ेकी)$") { out.append("\(w[i - 1]) \(x) = I have done") }
-            else if x != "छु", x != "हुँ", let e = file.ends.first(where: { ends(x, $0[0]) }) { out.append("\(x) = \(e[1])") }
+            else if x != "छु", x != "हुँ", let e = file.mine.first(where: { ends(x, $0[0]) }) { out.append("\(x) = \(e[1])") }
         }
         return out
     }
