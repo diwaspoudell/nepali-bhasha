@@ -221,10 +221,12 @@ public struct Record: Codable, Sendable, Equatable {
         /// Their own line said back, or something that doesn't answer it.
         let echo = { [rules, look] (s: String, m: String) -> [Fault] in
             if m.contains(" "), !m.contains("?"), heard != rules.file.enter, !rules.isLost(heard), look.isQuestion(heard) { return [Fault(weight: 3, what: "took a question for an answer")] } // कोसँग हार्नुभयो? isn't "Yes, I lost."
-            if rules.isUnclear(heard), before.suffix(2).contains(where: { ($0.english).map(TalkRules.bag) == TalkRules.bag(s) }) { return [Fault(weight: 3, what: "the same words again")] }
+            if rules.isUnclear(heard) || !rules.isLost(heard), before.suffix(2).contains(where: { ($0.english).map(TalkRules.bag) == TalkRules.bag(s) }) { return [Fault(weight: 3, what: rules.isUnclear(heard) ? "the same words again" : "said before")] }
             if rules.isEcho(s, of: m) { return [Fault(weight: 3, what: "their own line")] }
             guard !rules.isLost(heard), heard != rules.file.enter, let x = rules.miss(m, s) else { return [] }; return [Fault(weight: 3, what: "missing: " + x)]
         }
+        /// The very line they said before, in Nepali.
+        let same = { [rules] (n: String) -> [Fault] in !rules.isLost(heard) && before.suffix(2).contains { !$0.isLearner && TalkRules.nepali($0.text) == TalkRules.nepali(n) } ? [Fault(weight: 3, what: "said before")] : [] }
         let weight = { (f: [Fault]) in f.map(\.weight).reduce(0, +) }, passed = { Int((clock.now - start) / .milliseconds(1)) }, old = rules.isLost(heard) ? [] : before
         do {
             var best: (means: String, english: String, nepali: String, faults: [Fault])?, spoken: (en: String, ne: String)?, at: Int?, tries = 0
@@ -233,12 +235,12 @@ public struct Record: Codable, Sendable, Equatable {
                 let nepali = { (s: String, own: String) async throws -> String in if let n = said[s] { return n }; let n = try await self.nepali(own, [s], after: heard, old); said[s] = n; return n }
                 for try await t in mind.say(heard + (asked.note ?? "") + (i > 0 ? hint(best?.faults ?? []) : ""), most: 130, again: again) {
                     text = t; let r = rules.read(t); guard spoken == nil, let s = r.said.first, said[s] == nil, !rules.needsAll(r.means, s) else { continue }
-                    let n = try await nepali(s, r.own), f = rules.faults(n, after: old, says: says, english: s) + echo(s, r.means); if weight(f) >= 3 { isOff = s; break }
+                    let n = try await nepali(s, r.own), f = rules.faults(n, after: old, says: says, english: s) + echo(s, r.means) + same(n); if weight(f) >= 3 { isOff = s; break }
                     spoken = (s, n); at = passed(); first(Line(ne: n, ro: Sounds.latin(n), en: s))
                 }
                 try Task.checkCancellation(); let r = rules.read(text, isOver: true); var en = r.said; if let x = isOff ?? (en.first != spoken?.en ? spoken?.en : nil) { en = [x] }; guard !en.isEmpty else { continue }
                 var ne: [String] = []; for s in en { ne.append(try await nepali(s, r.own)) }
-                var f = rules.faults(ne.joined(separator: " "), after: old, says: says, english: en.joined(separator: " ")) + (spoken == nil ? echo(en.joined(separator: " "), r.means) : [])
+                var f = rules.faults(ne.joined(separator: " "), after: old, says: says, english: en.joined(separator: " ")) + (spoken == nil ? echo(en.joined(separator: " "), r.means) + same(ne.joined(separator: " ")) : [])
                 if let spoken, weight(f) >= 3 { ne = [spoken.ne]; en = [spoken.en]; f = rules.faults(spoken.ne, after: old, says: says, english: spoken.en) } // what's wrong stands in the rest: that isn't said
                 if best == nil || weight(f) < weight(best!.faults) { best = (r.means, en.joined(separator: " "), ne.joined(separator: " "), f) }
             }
@@ -286,6 +288,7 @@ public struct Record: Codable, Sendable, Equatable {
     private func hint(_ f: [Fault]) -> String {
         if f.contains(where: { $0.what == "took a question for an answer" }) { return " (Their line is a question to you. Put the question into English first, then answer it.)" }
         if f.contains(where: { $0.what == "the same words again" }) { return " (They didn't understand that. Use other words.)" }
+        if f.contains(where: { $0.what == "said before" }) { return " (You said that already. Answer what they said now.)" }
         if f.contains(where: { $0.what == "their own line" }) { return " (That's only what they said. What do you say to it?)" }
         if let m = f.first(where: { $0.what.hasPrefix("missing: ") }), let h = rules.file.missHints[String(m.what.dropFirst(9))] { return " (\(h))" }
         if f.contains(where: { $0.what.hasPrefix("not by name") }) { return " (Call them by name, the way your family does.)" }
