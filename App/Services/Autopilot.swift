@@ -50,7 +50,7 @@ import SwiftUI
     }
     /// The whole thing with the real model: fetch it, talk, remember, talk again. Only for a Mac with Apple's own chip. No microphone: what the learner says is written here.
     private static func real() async {
-        func note(_ s: String) { number += 1; tell(s) }
+        func note(_ s: String) { number += 1; tell(s) }; if env["PART"] == "after" { number = 100 } // beside what was written before it was closed
         let s = Supplies.shared, a = Date.now; s.fetch(); while s.state != .ready || !Supplies.isAll { if case .stopped(let w) = s.state { note("fetching stopped: \(w)"); try? Data().write(to: folder.appending(path: "finished")); return }; await rest(1) }
         note("fetched in \(Int(Date.now.timeIntervalSince(a))) s. \(Talker.room)")
         for role in [Voices.Role.mother, .father] {
@@ -62,14 +62,36 @@ import SwiftUI
             let b = Date.now, t: String; do { t = try await Sayer.shared.say(e).joined(separator: " / ") } catch { t = "NOTHING SAID, \(error)" }; note("\(e) | \(t) | \(Int(Date.now.timeIntervalSince(b) * 1000)) ms")
         }
         do { let b = Date.now, a = await Senses.shared.of(Recall.shared.asking("नयाँ जुत्ता")), c = await Senses.shared.of(Recall.shared.asking("नयाँ जुत्ता")); note(a == nil || a != c ? "the meaning: NOTHING SAID" : "the meaning: \(a!.count) numbers, twice in \(Int(Date.now.timeIntervalSince(b) * 1000)) ms") }
-        if env["PART"] != "openings", env["PART"] != "voices" { for lines in [["आमा, म आइपुगेँ। आज अफिसमा धेरै बिजी थिएँ", "भोलि म एउटा गितार किन्न जाँदै छु", "तपाईंले आज के गर्नुभयो?", "बुझिनँ", "How do I say \"expensive\"?", "ल म सुत्न गएँ"], ["हिजो मैले के किन्ने भनेको थिएँ, सम्झना छ?", "हो, अलि महँगो पर्‍यो"]] {
+        if ["", "talks"].contains(env["PART"] ?? "") { for lines in [["आमा, म आइपुगेँ। आज अफिसमा धेरै बिजी थिएँ", "भोलि म एउटा गितार किन्न जाँदै छु", "तपाईंले आज के गर्नुभयो?", "बुझिनँ", "How do I say \"expensive\"?", "ल म सुत्न गएँ"], ["हिजो मैले के किन्ने भनेको थिएँ, सम्झना छ?", "हो, अलि महँगो पर्‍यो"]] {
             var left = lines, isOver = false; let t = Talking(TalkRules.shared.places[0], speaks: .well, kin: ["mother": Relation(who: "my mother", word: "aama")])
             t.stand = { if left.isEmpty { isOver = true; try? await Task.sleep(for: .seconds(3600)); return nil }; return left.removeFirst() }
             let b = Date.now; t.start(); while !isOver, Date.now.timeIntervalSince(b) < 1500 { if case .stuck(let w) = t.state { note("stuck: \(w)"); break }; await rest(0.5) }
             note("began with \(t.first ?? "nothing"), over after \(Int(Date.now.timeIntervalSince(b))) s, \(Talker.room)"); t.leave(); while Remembered.work != nil { await rest(0.5) }
         } }
+        // What people do with a talk: tap while the next one is still being thought of, go on after a pause, leave in the middle of an answer and tap again, look at something else, and close the app in the middle.
+        if env["PART"] == "rough" || env["PART"] == "after" {
+            let people = ["mother": Relation(who: "my mother", word: "aama"), "father": Relation(who: "my father", word: "buwa")]
+            func away(_ s: Double) async { NotificationCenter.default.post(name: UIApplication.didEnterBackgroundNotification, object: nil); await rest(s); NotificationCenter.default.post(name: UIApplication.willEnterForegroundNotification, object: nil) }
+            /// Talks until every line is answered, or for so many seconds.
+            func held(_ what: String, _ lines: [String], for long: Double = 900, meanwhile: @escaping @MainActor (Talking, Int) async -> Void = { _, _ in }) async -> Talking {
+                var left = lines, isOver = false; let t = Talking(TalkRules.shared.places[0], speaks: .well, kin: people), b = Date.now
+                t.stand = { if left.isEmpty { isOver = true; try? await Task.sleep(for: .seconds(3600)); return nil }; let l = left.removeFirst(), n = lines.count - left.count; Task { await meanwhile(t, n) }; if n == 1, what == "a pause" { t.think("आज के"); await rest(3) }; return l }
+                t.start(); Remembered.thinkAhead(speaks: ""); var line: Double?
+                while !isOver, Date.now.timeIntervalSince(b) < long { if line == nil, t.line != nil { line = Date.now.timeIntervalSince(b); Remembered.thinkAhead(speaks: "") }; if case .stuck(let w) = t.state { note("\(what) stuck: \(w)"); break }; await rest(0.2) }
+                note("\(what): first line after \(line ?? -1) s, \(isOver ? "answered" : long < 900 ? "left" : "NOT ANSWERED"), \(t.records.map { "\($0.heard) > \($0.reply)" }), \(Talker.room)"); return t
+            }
+            if env["PART"] == "after" { (await held("after closing the app", ["आज के गर्नुभयो?"])).leave() } else {
+                Remembered.home.bonds = ["aama": "my mother", "buwa": "my father"]; Remembered.thinkAhead(speaks: ""); await rest(4) // it's in the middle of it
+                (await held("a tap in between", ["आज के गर्नुभयो?"])).leave()
+                (await held("a pause", ["आज के गर्नुभयो?"])).leave()
+                (await held("left in the middle", ["भोलि म बजार जान्छु"], for: 12)).leave()
+                (await held("tapped again", ["भोलि म बजार जान्छु"])).leave()
+                (await held("a look at something else", ["म थाकेँ", "चिया खानुभयो?"]) { _, n in await rest(5); await away(n == 1 ? 3 : 25) }).leave()
+                _ = await held("the app closes", ["भोलि म बजार जान्छु"]) { _, _ in await rest(5); note("openings so far:\n" + Openings.all.joined(separator: "\n")); try? Data().write(to: folder.appending(path: "kill")); try? await Task.sleep(for: .seconds(600)) }
+            }
+        }
         // Open, talk, leave and open again, many times: straight away while the last talk is still being remembered, after a short look at something else, and after a long one.
-        if env["PART"] != "talks", env["PART"] != "voices" { for i in 0..<4 { // a line takes two minutes on GitHub's Mac, so once each way
+        if ["", "openings"].contains(env["PART"] ?? "") { for i in 0..<4 { // a line takes two minutes on GitHub's Mac, so once each way
             var isOver = false, n = 0; let t = Talking(TalkRules.shared.places[i % 2], speaks: .well, kin: ["mother": Relation(who: "my mother", word: "aama"), "father": Relation(who: "my father", word: "buwa")])
             t.stand = { n += 1; if n > 1 { isOver = true; try? await Task.sleep(for: .seconds(3600)); return nil }; return "आज के गर्नुभयो?" }
             if i > 0 { Remembered.thinkAhead(speaks: ""); while Remembered.work != nil { await rest(0.5) } } // after the first one each has something ready

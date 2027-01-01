@@ -130,16 +130,19 @@ private final class Courier: NSObject, URLSessionDownloadDelegate, @unchecked Se
 /// Google's Gemma 4 E4B on this iPhone. It makes up what the people in a free talk say. No network, no account.
 actor Talker: Mind {
     static let shared = Talker()
-    enum Trouble: Error { case noModel, letGo }
+    enum Trouble: Error { case noModel, letGo, didntOpen(String) }
     private var engine: Engine?, watch: Task<Void, Never>?
     /// Only one opening and one letting go at a time, and never both. How many answers are being written with the engine right now.
     private var opening: Task<Void, any Error>?, leaving: Task<Void, Never>?, uses = 0
 
     /// Opening takes several seconds, and longer the first time. Whoever asks while it opens waits for the same opening.
     func wake() async throws {
+        look()
         while true {
             if let leaving { await leaving.value; continue }
             if engine != nil { return }
+            if opening == nil { await front() } // the graphics chip isn't for apps in the background, so nothing opens there
+            if leaving != nil || engine != nil { continue }
             if opening == nil { opening = Task { defer { opening = nil }; try await openUp() } }
             try await opening?.value
         }
@@ -153,19 +156,21 @@ actor Talker: Mind {
         ways = [("graphics chip", .gpu, true), ("graphics chip, one word at a time", .gpu, false), ("processor", .cpu(), false)]
         #endif
         var why: any Error = Trouble.noModel
+        var wentAway = 0
         for round in 0..<2 { // the second time without what the first openings left on the disk, in case that's broken
             if round == 1 { try? FileManager.default.removeItem(at: cache) }
             try? FileManager.default.createDirectory(at: cache, withIntermediateDirectories: true)
-            for (name, on, ahead) in ways {
+            var i = 0; while i < ways.count {
+                let (name, on, ahead) = ways[i]; i += 1; aways = 0
                 let had = Self.left, at = ContinuousClock.now, took = { Int((ContinuousClock.now - at) / .milliseconds(1)) }
                 do {
                     let e = Engine(engineConfig: ahead ? try EngineConfig(modelPath: file, backend: on, maxNumTokens: 4096, cacheDir: cache.path, speculativeDecodingConfig: SpeculativeDecodingConfig(mode: .adaptive)) : try EngineConfig(modelPath: file, backend: on, maxNumTokens: 4096, cacheDir: cache.path))
-                    try await e.initialize(); engine = e; UserDefaults.standard.set(name, forKey: "talker"); Openings.note("opened on the \(name) in \(took()) ms, \(had) MB left before, \(Self.left) after, \(heldMegabytes()) MB held"); look(); return
+                    try await e.initialize(); engine = e; UserDefaults.standard.set(name, forKey: "talker"); Openings.note("opened on the \(name) in \(took()) ms, \(had) MB left before, \(Self.left) after, \(heldMegabytes()) MB held"); return
                 } catch { why = error; Openings.note("didn't open on the \(name) after \(took()) ms, \(had) MB left before, \(Self.left) after: \(error)") }
-                await settle()
+                await settle(); if aways > 0, wentAway < 3 { wentAway += 1; i -= 1; await front() } // that was us looking at something else, and no fault of this way
             }
         }
-        throw why
+        throw Trouble.didntOpen("\(why)")
     }
     /// iOS closes an app that holds this much in the background. A look at something else for half a minute keeps it, a longer one doesn't.
     private func look() {
@@ -178,16 +183,23 @@ actor Talker: Mind {
         }
     }
     private var grace: Task<Void, Never>?
+    /// The app isn't in front. `aways` counts how often that happened, for whoever was in the middle of something.
+    private var isAway = false, aways = 0
+    /// An answer was broken off in the middle. Google's runtime can then sit on that conversation for minutes, so the model is opened afresh before the next one.
+    private var isSpent = false
+    private func front() async { while isAway { try? await Task.sleep(for: .milliseconds(150)) } }
     private func away() {
-        for c in running { try? c.cancel() } // the graphics chip isn't for apps in the background
+        isAway = true; aways += 1
+        isSpent = isSpent || !running.isEmpty; for c in running { try? c.cancel() } // the graphics chip isn't for apps in the background
         grace?.cancel(); grace = Task {
             let id = await UIApplication.shared.beginBackgroundTask(withName: "talk"); defer { Task { await UIApplication.shared.endBackgroundTask(id) } }
             // As long as iOS lets the app work on, about half a minute: then it has to be gone, or iOS closes the whole app.
             for _ in 0..<120 where !Task.isCancelled { if await UIApplication.shared.backgroundTimeRemaining < 9 { break }; try? await Task.sleep(for: .milliseconds(500)) }
-            if !Task.isCancelled { await rest("in the background") }
+            if !Task.isCancelled { await rest(Self.behind) }
         }
     }
-    private func back() { grace?.cancel(); grace = nil }
+    private static let behind = "in the background"
+    private func back() { isAway = false; grace?.cancel(); grace = nil }
 
     /// The talk that's going on, and how it was before the last line, in case the answer to that doesn't count.
     private var now: Conversation?, before: Conversation?
@@ -198,15 +210,23 @@ actor Talker: Mind {
         await leaving?.value
     }
     private func letGo(_ why: String) async {
-        _ = try? await opening?.value; guard engine != nil else { return }
+        _ = try? await opening?.value; guard engine != nil, why != Self.behind || isAway else { return } // they may be back by now
         let had = Self.left; for c in running { try? c.cancel() }
         while uses > 0 { try? await Task.sleep(for: .milliseconds(20)) }
-        end(); await Sayer.shared.rest(); await Senses.shared.rest(); weak var old = engine; engine = nil; var n = 0
+        drop(); await Sayer.shared.rest(); await Senses.shared.rest(); weak var old = engine; engine = nil; var n = 0
         while old != nil, n < 200 { n += 1; try? await Task.sleep(for: .milliseconds(25)) }
         await settle(); Openings.note("let go, \(why): \(had) MB left before, \(Self.left) after\(old == nil ? "" : ", and something still held it")")
     }
     /// The talk is over: what was read for it needn't stay beside what's worked out afterwards.
-    func end() { now?.close(); before?.close(); now = nil; before = nil }
+    func end() async { await alone { drop() } }
+    private func drop() { now?.close(); before?.close(); now = nil; before = nil }
+    /// One thing after the other: a line that's still being written has to be finished before anybody touches its conversation.
+    private var isBusy = false, line: [CheckedContinuation<Void, Never>] = []
+    private func alone<T>(_ work: () async throws -> T) async rethrows -> T {
+        if isBusy { await withCheckedContinuation { line.append($0) } } else { isBusy = true }
+        defer { if line.isEmpty { isBusy = false } else { line.removeFirst().resume() } }
+        return try await work()
+    }
     /// The phone gives memory back a little later than the app does.
     private func settle() async { var last = -1, n = 0; while abs(Self.left - last) > 20, n < 20 { last = Self.left; n += 1; try? await Task.sleep(for: .milliseconds(150)) } }
     private nonisolated static var left: Int { os_proc_available_memory() / 1_048_576 }
@@ -214,7 +234,7 @@ actor Talker: Mind {
     /// Everything that writes goes through here, so that nobody lets go of the engine under it.
     private func using<T>(_ work: (Engine) async throws -> T) async throws -> T {
         while true {
-            try await wake(); guard leaving == nil, let engine else { continue }
+            try await wake(); await front(); if isSpent { isSpent = false; await rest("after breaking off"); continue }; guard leaving == nil, let engine else { continue }
             uses += 1; defer { uses -= 1 }
             let r = try await work(engine); try Task.checkCancellation(); if leaving != nil { throw Trouble.letGo }; return r
         }
@@ -225,13 +245,17 @@ actor Talker: Mind {
         return try await e.createConversation(with: ConversationConfig(systemMessage: Message(r.system, role: .system), initialMessages: all, samplerConfig: how))
     }
     /// One line out of a conversation. Broken off in the middle is an error, never a shorter line.
-    private func hear(_ c: Conversation, _ text: String, _ most: Int, _ tell: (String) -> Void = { _ in }) async throws -> String {
-        running.append(c); defer { running.removeAll { $0 === c } }; var out = "", isWhole = false
-        for try await m in c.sendMessageStream(Message(text), maxOutputTokens: most) { try Task.checkCancellation(); if m.finishReason != nil { isWhole = true }; let t = m.toString; if !t.isEmpty { out += t; tell(out) } }
-        try Task.checkCancellation(); if !isWhole { throw Trouble.letGo }; return out
+    /// What nobody wants any more is still written to its end, a line or two, and then thrown away: after a cancel the conversation is dead, and the next answer would have to read the whole talk again. Only leaving the app breaks it off.
+    private func hear(_ c: Conversation, _ text: String, _ most: Int, _ tell: @escaping @Sendable (String) -> Void = { _ in }) async throws -> String {
+        running.append(c); defer { running.removeAll { $0 === c } }; try Task.checkCancellation()
+        let all = Task { var out = "", isWhole = false
+            for try await m in c.sendMessageStream(Message(text), maxOutputTokens: most) { if m.finishReason != nil { isWhole = true }; let t = m.toString; if !t.isEmpty { out += t; tell(out) } }
+            if !isWhole { throw Trouble.letGo }; return out
+        }
+        let out = try await all.value; try Task.checkCancellation(); return out
     }
 
-    func load(_ r: Request) async throws { end(); try await using { e in now = try await open(e, r, r.messages, seed: 5) } }
+    func load(_ r: Request) async throws { try await alone { try Task.checkCancellation(); drop(); try await using { e in now = try await open(e, r, r.messages, seed: 5) } } }
     func isLoaded() -> Bool { leaving == nil && now?.isAlive == true }
     nonisolated func say(_ text: String, most: Int, again: Bool) -> AsyncThrowingStream<String, any Error> {
         AsyncThrowingStream { c in
@@ -239,11 +263,13 @@ actor Talker: Mind {
             c.onTermination = { _ in t.cancel() }
         }
     }
-    private func answer(_ text: String, _ most: Int, _ again: Bool, _ tell: (String) -> Void) async throws {
-        if again, let b = before { now?.close(); now = b; before = nil }
-        try await using { _ in
-            guard let c = now, c.isAlive else { throw Trouble.letGo }
-            before?.close(); before = try c.clone(); _ = try await hear(c, text, most, tell)
+    private func answer(_ text: String, _ most: Int, _ again: Bool, _ tell: @escaping @Sendable (String) -> Void) async throws {
+        try await alone {
+            try Task.checkCancellation(); if again, let b = before { now?.close(); now = b; before = nil }
+            try await using { _ in
+                guard let c = now, c.isAlive else { throw Trouble.letGo }
+                before?.close(); before = try c.clone(); _ = try await hear(c, text, most, tell)
+            }
         }
     }
 
@@ -252,10 +278,10 @@ actor Talker: Mind {
     nonisolated func sense(_ text: String) async -> [Float]? { await Senses.shared.of(text) }
 
     func write(_ r: Request, seed: Int) async throws -> String {
-        try await using { e in
+        try await alone { try Task.checkCancellation(); return try await using { e in
             let c = try await open(e, r, Array(r.messages.dropLast()), seed: seed); defer { c.close() }
             return try await hear(c, r.messages.last!.text, r.most)
-        }
+        } }
     }
 }
 /// Google's EmbeddingGemma 2, 270 million numbers: says in numbers what a line is about. For finding what a line brings up in the family's memory.
@@ -274,7 +300,7 @@ actor Senses {
 }
 #else
 /// Google's runtime doesn't run on the simulator of an Intel Mac, so a build for that one goes without it.
-actor Talker: Mind { static let shared = Talker(); enum Trouble: Error { case noModel }; func wake() async throws { throw Trouble.noModel }; func rest(_ why: String = "") {}; func end() {}; func isLoaded() -> Bool { false }; func write(_: Request, seed: Int) async throws -> String { throw Trouble.noModel }; func load(_: Request) async throws { throw Trouble.noModel }; func nepali(_: String) async throws -> [String] { throw Trouble.noModel }; nonisolated func say(_: String, most: Int, again: Bool) -> AsyncThrowingStream<String, any Error> { .init { $0.finish(throwing: Trouble.noModel) } } }
+actor Talker: Mind { static let shared = Talker(); enum Trouble: Error { case noModel, didntOpen(String) }; func wake() async throws { throw Trouble.noModel }; func rest(_ why: String = "") {}; func end() async {}; func isLoaded() -> Bool { false }; func write(_: Request, seed: Int) async throws -> String { throw Trouble.noModel }; func load(_: Request) async throws { throw Trouble.noModel }; func nepali(_: String) async throws -> [String] { throw Trouble.noModel }; nonisolated func say(_: String, most: Int, again: Bool) -> AsyncThrowingStream<String, any Error> { .init { $0.finish(throwing: Trouble.noModel) } } }
 actor Senses { static let shared = Senses(); func wake() async {}; func of(_: String) async -> [Float]? { nil }; func rest() {} }
 #endif
 
@@ -283,10 +309,15 @@ extension Talker {
     nonisolated static var room: String { "Memory left: \(os_proc_available_memory() / 1_048_576) MB, held: \(heldMegabytes()) MB. " + (UserDefaults.standard.string(forKey: "talker").map { "Runs on the \($0)." } ?? "") }
 }
 
-/// What happened each time the model was opened or let go, the newest sixty lines. It stays on this iPhone and goes along when the learner sends their talks.
+/// What happened each time the model was opened or let go, the newest eighty lines. It stays on this iPhone and goes along when the learner sends their talks.
 enum Openings {
     static var all: [String] { UserDefaults.standard.stringArray(forKey: "openings") ?? [] }
-    static func note(_ s: String) { print(s); UserDefaults.standard.set(Array((all + ["\(Date.now.formatted(.iso8601)) \(s)"]).suffix(60)), forKey: "openings") }
+    static func note(_ s: String) { print(s); UserDefaults.standard.set(Array((all + ["\(Date.now.formatted(.iso8601)) \(s)"]).suffix(80)), forKey: "openings") }
+    /// For whoever should find out why it went wrong: what was opened and when, and no word of a talk.
+    @MainActor static var written: String {
+        var u = utsname(); uname(&u); let phone = withUnsafeBytes(of: &u.machine) { String(decoding: $0.prefix { $0 != 0 }, as: UTF8.self) }
+        return "Nepali Teacher, build \(Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String ?? "?"), \(phone), iOS \(UIDevice.current.systemVersion). \(Talker.room)\n" + all.reversed().joined(separator: "\n")
+    }
 }
 
 /// Our own small model on this iPhone: an English line in, the same in Nepali out, the way people talk at home. It's part of the app, 165 MB. tools/small taught it.

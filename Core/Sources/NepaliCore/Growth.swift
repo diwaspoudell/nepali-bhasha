@@ -5,7 +5,7 @@ import Foundation
 public struct TalkCourse: Sendable {
     public struct Ability: Decodable, Sendable {
         /// `can` follows "You managed to". `with`: only where there are such people, so nobody at home is led to it.
-        public var id, can, shows: String, topics: [String], needs: [String], with: String?, to: String?, offer: [String]?, short: String?
+        public var id, can, shows: String, topics: [String], needs: [String], with: String?, to: String?, offer: [String]?, short: String?, firsts: [String: [String]]?
     }
     struct Lesson: Decodable, Sendable { var id: String, step: Int, title: String, abilities: [Ability] }
     /// A little word that holds a talk together, explained once after a talk in which the person said it. The line is a checked one, never the person's own.
@@ -108,6 +108,10 @@ public struct Growth: Codable, Sendable, Equatable {
     func told(_ who: String) -> [String] { told?[who] ?? [] }
     /// What the person has on their mind when a talk makes room for this. Another time it's mostly something else, and it stays the same until such a talk was held.
     func topic(_ k: String, _ c: TalkCourse = .shared) -> String? { c[k].map { $0.topics[(times?[k] ?? 0) % $0.topics.count] } }
+    /// A line for that, in case nobody had time to think of one: made beforehand by the same two models, and read through.
+    func first(_ k: String, _ c: TalkCourse = .shared) -> Line? {
+        guard let a = c[k], !a.topics.isEmpty, let x = a.firsts?[String((times?[k] ?? 0) % a.topics.count)] else { return nil }; return Line(ne: x[0], ro: Sounds.latin(x[0]), en: x[1])
+    }
     /// The little word to explain after the last talk, with a checked line that has it.
     public func explains(_ c: TalkCourse = .shared) -> String? {
         guard let x = c.small.first(where: { $0.id == word }), let l = Checked.shared.meaning(of: x.line) else { return nil }

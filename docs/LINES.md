@@ -14,13 +14,13 @@ Nor is what a free talk is made from (`talk.json`, `words.txt`): it stands in `d
 | --- | ---: |
 | course list (`course.json`) | 5662 |
 | earlier lessons (`content.json`, `things.json`, `answers.json`) | 3494 |
-| neither | 44769 |
+| neither | 44778 |
 
 Course and earlier include a line with the learner's own word for a
 relative in the place the list gives for it. Spaces, commas and the full stop
 don't make a line different; everything else does.
 
-## Neither list: 37019 lines
+## Neither list: 37023 lines
 
 Every line that stands in neither list, once, with everywhere it stands.
 "Seen or heard" is by where it stands: a screen, the app or the course code
@@ -1740,8 +1740,9 @@ word) can stand here and still be the one people hear.
 | आछ | seen | `Core/Sources/NepaliCore/Resources/saying.json:1` |
 | आछाम | seen | `Core/Sources/NepaliCore/Resources/saying.json:1` |
 | आज कता जानुभयो? | neither | `Core/Tests/NepaliCoreTests/Fixtures/abilities-lines.json:62` |
+| आज के | seen | `App/Services/Autopilot.swift:78` |
 | आज के गर्नुभयो त? | seen | `App/Services/Autopilot.swift:41` |
-| आज के गर्नुभयो? | seen | `App/Services/Autopilot.swift:74`<br>`Core/Tests/NepaliCoreTests/Fixtures/abilities-lines.json:10` |
+| आज के गर्नुभयो? | seen | `App/Services/Autopilot.swift:83`<br>`App/Services/Autopilot.swift:85`<br>`App/Services/Autopilot.swift:86`<br>`App/Services/Autopilot.swift:96`<br>`Core/Tests/NepaliCoreTests/Fixtures/abilities-lines.json:10` |
 | आज छतमा चिसो हावा थियो। | seen | `App/Services/Autopilot.swift:29` |
 | आज छुट्टी छ। | neither | `Core/Tests/NepaliCoreTests/GrowthTests.swift:48` |
 | आज जाडो छ। | seen | `Core/Sources/NepaliCore/Resources/checked.json:202` |
@@ -6068,7 +6069,7 @@ word) can stand here and still be the one people hear.
 | कोष्ठ | seen | `Core/Sources/NepaliCore/Resources/saying.json:1` |
 | कोस | seen | `Core/Sources/NepaliCore/Resources/saying.json:1` |
 | कोसँग | seen | `Core/Sources/NepaliCore/Resources/abilities.json:36` |
-| कोसँग हार्नुभयो? | seen | `Core/Sources/NepaliCore/FreeTalk.swift:208` |
+| कोसँग हार्नुभयो? | seen | `Core/Sources/NepaliCore/FreeTalk.swift:215` |
 | कोसिस | seen | `Core/Sources/NepaliCore/Resources/saying.json:1` |
 | कोसी | seen | `Core/Sources/NepaliCore/Resources/saying.json:1` |
 | कोस्ट | seen | `Core/Sources/NepaliCore/Resources/saying.json:1` |
@@ -7409,7 +7410,7 @@ word) can stand here and still be the one people hear.
 | गिज | seen | `Core/Sources/NepaliCore/Resources/saying.json:1` |
 | गिट | seen | `Core/Sources/NepaliCore/Resources/saying.json:1` |
 | गिटार | seen | `Core/Sources/NepaliCore/Resources/saying.json:1` |
-| गिटार? मलाई बजाएर सुनाउनु है! | seen | `App/Services/Autopilot.swift:134` |
+| गिटार? मलाई बजाएर सुनाउनु है! | seen | `App/Services/Autopilot.swift:156` |
 | गिड | seen | `Core/Sources/NepaliCore/Resources/saying.json:1` |
 | गित | seen | `Core/Sources/NepaliCore/Resources/saying.json:1`<br>`Core/Sources/NepaliCore/Resources/saying.json:1` |
 | गितार सिक्दैछु, औँला दुख्छ | neither | `Core/Tests/NepaliCoreTests/Fixtures/memory.json:149` |
@@ -8747,6 +8748,7 @@ word) can stand here and still be the one people hear.
 | चिम्लिन | seen | `Core/Sources/NepaliCore/Resources/said.json:1` |
 | चिय | seen | `Core/Sources/NepaliCore/Resources/saying.json:1` |
 | चिया खाँदै पत्रिका पढ्छु। | seen | `Core/Sources/NepaliCore/Resources/recall.json:312` |
+| चिया खानुभयो? | seen | `App/Services/Autopilot.swift:89` |
 | चिर | seen | `Core/Sources/NepaliCore/Resources/saying.json:1`<br>`Core/Sources/NepaliCore/Resources/saying.json:1` |
 | चिरकालिज | seen | `Core/Sources/NepaliCore/Resources/said.json:1` |
 | चिरपरिचित | seen | `Core/Sources/NepaliCore/Resources/said.json:1` |
@@ -21825,7 +21827,8 @@ word) can stand here and still be the one people hear.
 | भोलि भेटौँला। | seen | `Core/Sources/NepaliCore/Resources/checked.json:196` |
 | भोलि म आउँछु। | neither | `Core/Tests/NepaliCoreTests/Fixtures/abilities-lines.json:39` |
 | भोलि म एउटा गितार किन्न जाँदै छु | seen | `App/Services/Autopilot.swift:65` |
-| भोलि म गितार किन्न जान्छु | seen | `App/Services/Autopilot.swift:133`<br>`App/Services/Autopilot.swift:134` |
+| भोलि म गितार किन्न जान्छु | seen | `App/Services/Autopilot.swift:155`<br>`App/Services/Autopilot.swift:156` |
+| भोलि म बजार जान्छु | seen | `App/Services/Autopilot.swift:87`<br>`App/Services/Autopilot.swift:88`<br>`App/Services/Autopilot.swift:90` |
 | भोलि मिल्दैन। | seen | `Core/Sources/NepaliCore/Resources/abilities.json:80`<br>`Core/Sources/NepaliCore/Resources/checked.json:235` |
 | भोले | seen | `Core/Sources/NepaliCore/Resources/saying.json:1` |
 | भोसले | seen | `Core/Sources/NepaliCore/Resources/saying.json:1` |
@@ -21897,6 +21900,7 @@ word) can stand here and still be the one people hear.
 | म ठिकै छु, हजुरलाई नि | neither | `Core/Tests/NepaliCoreTests/PlaythroughTests.swift:73` |
 | म ठीकै छु। | neither | `Core/Tests/NepaliCoreTests/Fixtures/abilities-lines.json:5` |
 | म त आज बसमा छाता बिर्सेर आएछु | neither | `Core/Tests/NepaliCoreTests/Fixtures/memory.json:6` |
+| म थाकेँ | seen | `App/Services/Autopilot.swift:89` |
 | म देखाऊँ? | neither | `Core/Tests/NepaliCoreTests/Fixtures/abilities-lines.json:97` |
 | म नेपाल गएको छु। | neither | `Core/Tests/NepaliCoreTests/Fixtures/abilities-lines.json:52` |
 | म पनि ठीकै छु। | seen | `Core/Sources/NepaliCore/Resources/checked.json:73` |
@@ -22416,11 +22420,11 @@ word) can stand here and still be the one people hear.
 | मलाई करेला मन पर्दैन | neither | `Core/Tests/NepaliCoreTests/Fixtures/memory.json:160` |
 | मलाई जान मन छ। | seen | `Core/Sources/NepaliCore/Resources/abilities.json:61`<br>`Core/Sources/NepaliCore/Resources/checked.json:229` |
 | मलाई डर लाग्यो। | neither | `Core/Tests/NepaliCoreTests/Fixtures/abilities-lines.json:36` |
-| मलाई त साह्रै लाग्छ | seen | `Core/Sources/NepaliCore/FreeTalk.swift:256` |
+| मलाई त साह्रै लाग्छ | seen | `Core/Sources/NepaliCore/FreeTalk.swift:263` |
 | मलाई थाहा | seen | `Core/Sources/NepaliCore/Resources/abilities.json:29` |
 | मलाई नेपाली राम्ररी आउँछ। | heard | `Core/Sources/NepaliCore/Resources/voices.json:1`<br>`Core/Sources/NepaliCore/Resources/voices.json:1`<br>`design/mockup/voice.js:1`<br>`design/mockup/voice.js:1` |
 | मलाई पनि। | seen | `Core/Sources/NepaliCore/Resources/abilities.json:7`<br>`Core/Sources/NepaliCore/Resources/checked.json:100` |
-| मलाई बजाएर सुनाउनु है! | seen | `App/Services/Autopilot.swift:133` |
+| मलाई बजाएर सुनाउनु है! | seen | `App/Services/Autopilot.swift:155` |
 | मलाई भन्दिनुस् न। | neither | `Core/Tests/NepaliCoreTests/Fixtures/abilities-lines.json:86` |
 | मलाई मासु मन पर्दैन। | neither | `Core/Tests/NepaliCoreTests/Fixtures/abilities-lines.json:26` |
 | मलाई सन्चो छैन। | seen | `Core/Sources/NepaliCore/Resources/checked.json:201`<br>`Core/Tests/NepaliCoreTests/Fixtures/abilities-lines.json:34` |

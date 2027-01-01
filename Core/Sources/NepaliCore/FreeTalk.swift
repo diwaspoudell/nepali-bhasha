@@ -86,11 +86,18 @@ public struct Record: Codable, Sendable, Equatable {
     public func remind(_ h: Household) { if turns.isEmpty { home = h.movedIn(rules, calendar); known = nil } }
     /// They speak first, with a line that's already there.
     public func open(_ line: Line) { turns.append(TalkTurn(reply: line.ne, means: "", english: line.en)) }
-    /// They speak at once, with what was thought of before. Nil when there is nothing. The model still has to read the talk: `settle` before the first answer.
+    /// They speak at once: with what was thought of before, or with one of the lines that are there for what this talk makes room for. Nil when they've spoken already. The model still has to read the talk: `settle` before the first answer.
     public func beginAtOnce() -> Line? {
-        guard turns.isEmpty, let l = home.opening(place.person, level, now(), calendar) else { return nil }; room = home.aim(place.person, wants); home.opened(place.person); open(l); return l
+        guard turns.isEmpty else { return nil }; let who = place.person; room = home.aim(who, wants)
+        let l = home.opening(who, level, now(), calendar) ?? room.flatMap { home.growth.first($0) } ?? place.opens.randomElement()!; home.opened(who); open(l); return l
     }
+    /// What they said last, for going on after a break.
+    public var lastLine: Line? { turns.last { !$0.isLearner }.map { Line(ne: $0.text, ro: Sounds.latin($0.text), en: $0.english ?? "") } }
     public func settle() async throws { try await load() }
+    /// What happened to them today. Thought up once a day, and then it stays so.
+    public func thinkOfTheDay() async throws -> Household {
+        let who = place.person; if let r = home.dayRequest(who, now(), rules, calendar) { let t = try await mind.write(r, seed: Int(now().timeIntervalSince1970 / 86400) + who.count); home.keepDay(who, t, now(), rules, calendar); known = nil }; return home
+    }
     /// Thinks of what they'll open with next time, and changes nothing else. For when nobody is waiting.
     public func thinkAhead() async throws -> Household {
         guard turns.isEmpty, home.opening(place.person, level, now(), calendar) == nil else { return home }
@@ -98,10 +105,9 @@ public struct Record: Codable, Sendable, Equatable {
     }
     /// They speak first, with something of their day or of the last talk. Falls back on a line of the place.
     public func begin() async throws -> Line {
-        let who = place.person; if turns.contains(where: \.isLearner), let l = turns.last(where: { !$0.isLearner }) { try await load(); return Line(ne: l.text, ro: Sounds.latin(l.text), en: l.english ?? "") } // it broke off: go on where it was
+        if turns.contains(where: \.isLearner), let l = lastLine { try await load(); return l } // it broke off: go on where it was
         turns = []
-        if let r = home.dayRequest(who, now(), rules, calendar) { let t = try await mind.write(r, seed: Int(now().timeIntervalSince1970 / 86400) + who.count); home.keepDay(who, t, now(), rules, calendar); known = nil }
-        try await load(); if let l = try await opener() { return l }; let l = place.opens.randomElement()!; open(l); try await load(); return l
+        _ = try await thinkOfTheDay(); try await load(); if let l = try await opener() { return l }; let l = place.opens.randomElement()!; open(l); try await load(); return l
     }
     /// The first line has time: nobody waits for an answer yet. Each try is read back into English, and what comes back differently, or odd, isn't said.
     private func opener() async throws -> Line? {
@@ -140,6 +146,7 @@ public struct Record: Codable, Sendable, Equatable {
     private func recalled(_ line: String) async -> [String] {
         guard !rules.isLost(line) else { return [] }
         let who = place.person, back = rules.looksBack(line), here = turns.count - from, asked = look.isQuestion(line), own = look.isAboutThem(line, who)
+        if asked, own, look.isAboutToday(line) { _ = try? await thinkOfTheDay() } // nobody had time for that before the talk
         if asked, own, look.isAboutToday(line), let day = home.members[who]?.days[Household.key(now(), calendar)], !day.isEmpty { return day.map { "today: " + $0 } }
         var k = await everything(); let mine = back && asked && look.isTheirs(line) // what did I say?
         let these = k.indices.filter { k[$0].kept?.talk == began }; for i in these.suffix(here).reversed() { k.remove(at: i) } // what the model still has in front of it isn't looked for
