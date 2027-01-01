@@ -6130,7 +6130,7 @@ word) can stand here and still be the one people hear.
 | कोष्ठ | seen | `Core/Sources/NepaliCore/Resources/saying.json:1` |
 | कोस | seen | `Core/Sources/NepaliCore/Resources/saying.json:1` |
 | कोसँग | seen | `Core/Sources/NepaliCore/Resources/abilities.json:36` |
-| कोसँग हार्नुभयो? | seen | `Core/Sources/NepaliCore/FreeTalk.swift:221` |
+| कोसँग हार्नुभयो? | seen | `Core/Sources/NepaliCore/FreeTalk.swift:223` |
 | कोसिस | seen | `Core/Sources/NepaliCore/Resources/saying.json:1` |
 | कोसी | seen | `Core/Sources/NepaliCore/Resources/saying.json:1` |
 | कोस्ट | seen | `Core/Sources/NepaliCore/Resources/saying.json:1` |
@@ -22592,7 +22592,7 @@ word) can stand here and still be the one people hear.
 | मलाई करेला मन पर्दैन | neither | `Core/Tests/NepaliCoreTests/Fixtures/memory.json:160` |
 | मलाई जान मन छ। | seen | `Core/Sources/NepaliCore/Resources/abilities.json:61`<br>`Core/Sources/NepaliCore/Resources/checked.json:229` |
 | मलाई डर लाग्यो। | neither | `Core/Tests/NepaliCoreTests/Fixtures/abilities-lines.json:36` |
-| मलाई त साह्रै लाग्छ | seen | `Core/Sources/NepaliCore/FreeTalk.swift:276` |
+| मलाई त साह्रै लाग्छ | seen | `Core/Sources/NepaliCore/FreeTalk.swift:278` |
 | मलाई थाहा | seen | `Core/Sources/NepaliCore/Resources/abilities.json:29` |
 | मलाई नेपाली राम्ररी आउँछ। | heard | `Core/Sources/NepaliCore/Resources/voices.json:1`<br>`Core/Sources/NepaliCore/Resources/voices.json:1`<br>`design/mockup/voice.js:1`<br>`design/mockup/voice.js:1` |
 | मलाई पनि। | seen | `Core/Sources/NepaliCore/Resources/abilities.json:7`<br>`Core/Sources/NepaliCore/Resources/checked.json:100` |

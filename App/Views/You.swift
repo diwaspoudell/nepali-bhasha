@@ -164,7 +164,7 @@ struct Quick: View {
     private func middle(_ x: [Int]) -> Int? { x.isEmpty ? nil : x.sorted()[x.count / 2] }
     /// Everything as text, for the learner to send to whoever should look at it. Nothing goes anywhere by itself.
     private var written: String {
-        Kept.all.map { t in "\(t.person), build \(t.app), \(t.prompt)\n" + t.turns.map { r in "You: \(r.heard)\nThey: \(r.reply)\n   meant: \(r.means); answered: \(r.plan); heard after \(s(gap(r))), written in \(s(r.ms))\(r.check.isEmpty ? "" : "; " + r.check.joined(separator: ", "))\(r.signs.isEmpty ? "" : "; " + r.signs.map(\.rawValue).joined(separator: ", "))" }.joined(separator: "\n") }.joined(separator: "\n\n") + "\n\nOpening and letting go of the model:\n" + Openings.all.reversed().joined(separator: "\n")
+        Kept.all.map { t in "\(t.person), build \(t.app), \(t.prompt)\n" + t.turns.map { r in "You: \(r.heard)\nThey: \(r.reply)\n   meant: \(r.means); answered: \(r.plan); heard after \(s(gap(r))), written in \(s(r.ms))\(r.tries > 1 ? ", second try" : "")\(r.looked.map { ", \(s($0)) of it looking back" } ?? "")\(r.check.isEmpty ? "" : "; " + r.check.joined(separator: ", "))\(r.signs.isEmpty ? "" : "; " + r.signs.map(\.rawValue).joined(separator: ", "))" }.joined(separator: "\n") }.joined(separator: "\n\n") + "\n\nOpening and letting go of the model:\n" + Openings.all.reversed().joined(separator: "\n")
     }
     private func gap(_ r: Record) -> Int? { r.sound.map { $0 + (r.pause ?? 0) } }
     var body: some View {

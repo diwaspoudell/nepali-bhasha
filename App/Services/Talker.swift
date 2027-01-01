@@ -269,9 +269,9 @@ actor Talker: Mind {
             try Task.checkCancellation(); if again, let b = before { now?.close(); now = b; before = nil }
             try await using { _ in
                 guard let c = now, c.isAlive else { throw Trouble.letGo }
-                before?.close(); before = try c.clone(); let at = ContinuousClock.now, began = Once()
+                let from = ContinuousClock.now; before?.close(); before = try c.clone(); let at = ContinuousClock.now, began = Once()
                 let out = try await hear(c, text, most) { began.mark(); tell($0) }
-                Openings.note("an answer: first word after \(Self.ms(at, began.at)) ms, done after \(Self.ms(at, .now)) ms, \(out.count) letters for \(text.count)") // how quick this iPhone is, and no word of the talk
+                Openings.note("an answer: first word after \(Self.ms(at, began.at)) ms, done after \(Self.ms(at, .now)) ms, \(out.count) letters for \(text.count); \(Self.ms(from, at)) ms to keep the talk as it was") // how quick this iPhone is, and no word of the talk
             }
         }
     }

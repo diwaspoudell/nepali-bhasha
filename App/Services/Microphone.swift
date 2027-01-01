@@ -29,7 +29,7 @@ final class Microphone {
     /// How long ago the learner's voice stopped, when the last words were there.
     @ObservationIgnored private(set) var pause: Double?
 
-    init(silence: Duration = .seconds(3), longest: Duration = .seconds(23), may: @escaping @Sendable () async -> Bool = { await AVAudioApplication.requestRecordPermission() }, writes: @escaping @Sendable ([Float]) async -> String? = { await Listener.shared.trace(of: $0)?.said }, open: @escaping Opener = Microphone.iPhone) { self.silence = silence; self.longest = longest; self.may = may; self.writes = writes; opener = open }
+    init(silence: Duration = .seconds(3), longest: Duration = .seconds(23), open: @escaping Opener = Microphone.iPhone, may: @escaping @Sendable () async -> Bool = { await AVAudioApplication.requestRecordPermission() }, writes: @escaping @Sendable ([Float]) async -> String? = { await Listener.shared.trace(of: $0)?.said }) { self.silence = silence; self.longest = longest; self.may = may; self.writes = writes; opener = open }
 
     /// What did they mean, in whatever words? Nil when there is no microphone to use, or no listening model, so the line is put together instead.
     func hear(_ m: Moment) async -> Caught? {

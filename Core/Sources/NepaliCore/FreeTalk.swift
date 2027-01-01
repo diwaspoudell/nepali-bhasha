@@ -36,6 +36,8 @@ public struct Record: Codable, Sendable, Equatable {
     public var aim: String?
     /// How long after the learner's words were there the first sentence was written, and after how long it could be heard, both in thousandths of a second. And how long the pause was before that, in which nothing could begin.
     public var first: Int?, sound: Int?, pause: Int?
+    /// How long it took to look through the memory before the model was asked.
+    public var looked: Int?
 }
 
 /// A talk that nobody wrote beforehand. The person answers what was just said, remembers the talk and follows it anywhere.
@@ -215,7 +217,7 @@ public struct Record: Codable, Sendable, Equatable {
     public func takeBack() { guard let p = past, turns.count > p.turns.count else { return }; turns = p.turns; home.memory = p.memory; records = p.records; known = p.known; noticed = p.noticed; stuck = p.stuck; past = nil; isLoose = true }
     private func once(_ heard: String, first: (Line) -> Void) async throws -> Reply {
         let clock = ContinuousClock(), start = clock.now, before = turns, who = place.person, says = rules.people[who]!.says; var asked = TalkTurn(learner: heard)
-        aim = rules.hint(before + [asked]); asked.note = rules.note(before + [asked], aim: aim, recall: await recalled(heard)); turns.append(asked)
+        aim = rules.hint(before + [asked]); asked.note = rules.note(before + [asked], aim: aim, recall: await recalled(heard)); turns.append(asked); let looked = Int((clock.now - start) / .milliseconds(1))
         /// Their own line said back, or something that doesn't answer it.
         let echo = { [rules, look] (s: String, m: String) -> [Fault] in
             if m.contains(" "), !m.contains("?"), heard != rules.file.enter, !rules.isLost(heard), look.isQuestion(heard) { return [Fault(weight: 3, what: "took a question for an answer")] } // कोसँग हार्नुभयो? isn't "Yes, I lost."
@@ -241,7 +243,7 @@ public struct Record: Codable, Sendable, Equatable {
                 if best == nil || weight(f) < weight(best!.faults) { best = (r.means, en.joined(separator: " "), ne.joined(separator: " "), f) }
             }
             guard let b = best else { throw Trouble.nothingToSay }
-            isLoose = false; let reply = TalkTurn(reply: b.nepali, means: b.means, english: b.english); turns.append(reply); keep(asked, reply); note(heard, b.means, b.english, b.nepali, passed(), tries, b.faults, before); records[records.count - 1].first = at ?? passed()
+            isLoose = false; let reply = TalkTurn(reply: b.nepali, means: b.means, english: b.english); turns.append(reply); keep(asked, reply); note(heard, b.means, b.english, b.nepali, passed(), tries, b.faults, before); records[records.count - 1].first = at ?? passed(); records[records.count - 1].looked = looked
             return Reply(line: Line(ne: b.nepali, ro: Sounds.latin(b.nepali), en: b.english), faults: b.faults, better: rules.isLost(heard) ? nil : await better(than: heard, b.means))
         } catch { turns = before; throw error }
     }

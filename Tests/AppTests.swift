@@ -66,9 +66,9 @@ import UIKit
     /// Build 29 on a real iPhone: whoever left in the middle of a talk came back to a button, or to a microphone that was "busy". Now the talk goes on by itself, wherever it was left.
     @Test func aTalkThatIsLeftGoesOnByItself() async throws {
         let front = Flag(true), c = NotificationCenter.default, lines = Lines(["आज के गर्नुभयो?", "आज के किन्नुभयो?", "आज के पकाउनुभयो?"])
-        let ears = Microphone(silence: .seconds(5), longest: .seconds(10), may: { true }, writes: { _ in lines.next() }) { tell in
+        let ears = Microphone(silence: .seconds(5), longest: .seconds(10), open: { tell in
             guard front.isUp else { return nil }; let t = Task { try? await Task.sleep(for: .milliseconds(400)); if !Task.isCancelled { tell(0.1, .all([0.1])) } }; return { t.cancel() }
-        }
+        }, may: { true }, writes: { _ in lines.next() })
         Player.shared.isSilent = true; let t = Talking(TalkRules.shared.places[0], speaks: .well, kin: ["mother": Relation(who: "my mother", word: "aama")], mind: One(), ears: ears); t.start()
         func until(_ s: Talking.State) async { let b = Date.now; while t.state != s, Date.now.timeIntervalSince(b) < 10 { try? await Task.sleep(for: .milliseconds(10)) } }
         for s in [Talking.State.listening, .speaking, .thinking] {

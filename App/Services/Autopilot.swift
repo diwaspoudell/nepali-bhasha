@@ -51,10 +51,10 @@ import SwiftUI
     /// The learner looks at something else in the middle of a talk, for real: the script outside opens another app, and then this one again. Nothing is tapped. The microphone is made up, and like an iPhone's it opens only for an app that's in front.
     static func left() -> Talking {
         var lines = ["म आइपुगेँ", "आज के गर्नुभयो त?", "म आज थाक्यो"]; let next = { @MainActor @Sendable () -> String in lines.isEmpty ? "" : lines.removeFirst() }
-        let ears = Microphone(silence: .seconds(30), longest: .seconds(60), may: { true }, writes: { _ in await next() }) { tell in
+        let ears = Microphone(silence: .seconds(30), longest: .seconds(60), open: { tell in
             guard await MainActor.run(body: { UIApplication.shared.applicationState == .active }) else { return nil }
             let speaks = Task { try? await Task.sleep(for: .seconds(4)); if !Task.isCancelled { tell(0.1, .all([0.1, 0.1])) } }; return { speaks.cancel() }
-        }
+        }, may: { true }, writes: { _ in await next() })
         let t = Talking(TalkRules.shared.places[0], speaks: .well, mind: Written(), ears: ears)
         Task {
             @MainActor func wait(_ s: Talking.State, _ long: Double = 40) async { let b = Date.now; while t.state != s, Date.now.timeIntervalSince(b) < long { await rest(0.05) } }
