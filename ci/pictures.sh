@@ -36,7 +36,7 @@ sim 20 status_bar "$UDID" override --time 21:41
 case ${PLAY:-scenes} in
   talk) LONG=120 play "$UDID" talk BOT=quick SCENE=talk; LONG=120 play "$UDID" talk-fluent BOT=fluent SCENE=talk;;
   left) LONG=200 play "$UDID" left BOT=quick SCENE=left;;
-  scenes) LONG=100 play "$UDID" talk BOT=quick SCENE=talk; LONG=200 play "$UDID" left BOT=quick SCENE=left; LONG=420 play "$UDID" quick BOT=quick SCENE=visit SCENES=3; LONG=300 play "$UDID" fluent BOT=fluent SCENE=visit SCENES=2 MOST=24;;
+  scenes) LONG=100 play "$UDID" talk BOT=quick SCENE=talk; LONG=420 play "$UDID" quick BOT=quick SCENE=visit SCENES=3; LONG=300 play "$UDID" fluent BOT=fluent SCENE=visit SCENES=2 MOST=24; LONG=200 play "$UDID" left BOT=quick SCENE=left;; # last, because the other app stays open behind it
   scenes-small) xcrun simctl shutdown "$UDID"; S=$(phone small "iPhone SE (3rd generation)") && { LONG=100 play "$S" small-talk BOT=quick SCENE=talk; LONG=420 play "$S" small-slow BOT=slow SCENE=visit SCENES=2; LONG=300 play "$S" small-muted BOT=muted SCENE=visit SCENES=2 MOST=16; xcrun simctl shutdown "$S"; };;
   scenes-large) xcrun simctl shutdown "$UDID"; L=$(phone large "iPhone 17 Pro Max") && { for T in 1 2 3; do sim 60 ui "$L" content_size accessibility-large; [ "$(sim 60 ui "$L" content_size)" = accessibility-large ] && break; sleep 5; done; echo "text size: $(sim 60 ui "$L" content_size)"; LONG=100 play "$L" large-talk BOT=quick SCENE=talk; LONG=420 play "$L" large-text BOT=some SCENE=visit SCENES=2 MOST=26; sim 60 ui "$L" content_size large; LONG=200 play "$L" large-child BOT=some SCENE=child SCENES=1 MOST=14; LONG=120 play "$L" large-pages BOT=quick SCENE=pages; xcrun simctl shutdown "$L"; };;
   pages) LONG=120 play "$UDID" pages BOT=quick SCENE=pages;;
