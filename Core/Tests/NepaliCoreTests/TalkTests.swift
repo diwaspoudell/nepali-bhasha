@@ -242,7 +242,7 @@ struct TalkTests {
         #expect(try await t.answer("खाना खानुभयो?") { first.append($0.en) }.line.ne == "अँ खाएँ।"); #expect(!first.contains("Aama made good food.")); #expect(await m.asked.last!.hasSuffix("(They asked whether it's so: begin with yes or no.)"))
     }
     /// The same as in Python, and when the big model's Nepali says something else, the small model's line is heard.
-    @Test func theNepaliSaysWhatWasMeant() { for x in f.saysIt { #expect(rules.saysElse(x[0], x[1]) ?? "" == x[2], "\(x)") }; #expect(rules.straight("राम्रो भयो नि, आमा।", after: "मैले गरेँ।", english: "Good.") == "राम्रो भयो नि।") }
+    @Test func theNepaliSaysWhatWasMeant() { for x in f.saysIt { #expect(rules.saysElse(x[0], x[1]) ?? "" == x[2], "\(x)") }; #expect(rules.straight("राम्रो भयो नि, आमा।", after: "मैले गरेँ।", english: "Good.") == "राम्रो भयो नि।"); #expect(rules.straight("सार्ेर हेरेँ नि।", after: "के भयो?", english: "I moved it and looked.") == "सारेर हेरेँ नि।") }
     /// "You bought a guitar?" isn't an answer.
     @MainActor @Test func theirOwnLineIsNoAnswer() async throws {
         let m = Told([said("You bought a guitar?", "गितार किन्यौ?", means: "I bought a guitar"), said("Play me an old song.", "पुरानो गीत बजाऊ न।", means: "I bought a guitar")]), t = talk(m); var first: [Line] = []
