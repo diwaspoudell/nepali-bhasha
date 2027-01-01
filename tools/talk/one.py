@@ -159,7 +159,7 @@ def reading(who, talk, level="", mind=None):
 
 
 # Stars and remarks in brackets go, then a sigh at the beginning, then a pet name.
-SPOKEN = [r"[*_#]|\([^)]*\)", r"^(?:oh no|oh|ah|aw|well|hmm)\b[,!. ]*(?:dear\b[,!. ]*)?", r",? *\b(?:my dear|my child|dear|sweetie|honey|sweetheart|child|little one)\b(?=[.!?,]|$)"]
+SPOKEN = [r"^[\"'“ ]*(?:my reply|i (?:say(?: back)?|said|answer)) *: *", r"[*_#]|\([^)]*\)", r"^(?:oh no|oh|ah|aw|well|hmm)\b[,!. ]*(?:dear\b[,!. ]*)?", r",? *\b(?:my dear|my child|dear|sweetie|honey|sweetheart|child|little one)\b(?=[.!?,]|$)"]
 
 
 # "You should wear a shawl" is a lecture in Nepali too (लगाउनुपर्छ). At home it's "wear a shawl": लगाऊ न. "You must have run fast" and "you must be happy" are guesses, and stay.
@@ -253,7 +253,7 @@ def ended(t):
 
 def parse(t):
     if ORDER in "dx":
-        l = [re.sub(r'^\s*[1-3][.)]\s*|^["“”\s]+|["“”\s]+$', "", re.sub(r"^\s*[1-3][.)]\s*", "", x)) for x in t.split("\n") if x.strip()] + ["", "", ""]; l = l if ORDER == "d" else [l[0], l[2], l[1]]; l[1] = re.sub(r"^(?:(?:my reply|i (?:say(?: back)?|said|answer))\s*:\s*)[\"“]?", "", l[1], flags=re.I); return {"means": called.named(l[0]), "en": spoken(l[1]), "text": ended(l[2]) if re.search("[ऀ-ॿ]", l[2]) else ""}
+        l = [re.sub(r'^\s*[1-3][.)]\s*|^["“”\s]+|["“”\s]+$', "", re.sub(r"^\s*[1-3][.)]\s*", "", x)) for x in t.split("\n") if x.strip()] + ["", "", ""]; l = l if ORDER == "d" else [l[0], l[2], l[1]]; return {"means": called.named(l[0]), "en": spoken(l[1]), "text": ended(l[2]) if re.search("[ऀ-ॿ]", l[2]) else ""}
     if ORDER == "e": l = [x.strip() for x in t.split("\n") if x.strip()] + ["", ""]; en = spoken(l[1]); return {"means": called.named(l[0]), "en": en, "text": SAYER(en) if en else ""}
     if ORDER == "nem":
         l = [re.sub(r'^\s*(?:(?:first|second|third) line|in nepali|i answer|they mean|[1-3][.)])\s*:?\s*|^["“”\s]+|["“”\s]+$', "", x, flags=re.I) for x in t.split("\n") if x.strip()] + ["", "", ""]; ok = bool(re.search(r"[\u0900-\u097f]", l[0]))
