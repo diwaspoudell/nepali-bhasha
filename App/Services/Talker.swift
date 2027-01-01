@@ -300,7 +300,7 @@ actor Senses {
 }
 #else
 /// Google's runtime doesn't run on the simulator of an Intel Mac, so a build for that one goes without it.
-actor Talker: Mind { static let shared = Talker(); enum Trouble: Error { case noModel, didntOpen(String) }; func wake() async throws { throw Trouble.noModel }; func rest(_ why: String = "") {}; func end() async {}; func isLoaded() -> Bool { false }; func write(_: Request, seed: Int) async throws -> String { throw Trouble.noModel }; func load(_: Request) async throws { throw Trouble.noModel }; func nepali(_: String) async throws -> [String] { throw Trouble.noModel }; nonisolated func say(_: String, most: Int, again: Bool) -> AsyncThrowingStream<String, any Error> { .init { $0.finish(throwing: Trouble.noModel) } } }
+actor Talker: Mind { static let shared = Talker(); enum Trouble: Error { case noModel, letGo, didntOpen(String) }; func wake() async throws { throw Trouble.noModel }; func rest(_ why: String = "") {}; func end() async {}; func isLoaded() -> Bool { false }; func write(_: Request, seed: Int) async throws -> String { throw Trouble.noModel }; func load(_: Request) async throws { throw Trouble.noModel }; func nepali(_: String) async throws -> [String] { throw Trouble.noModel }; nonisolated func say(_: String, most: Int, again: Bool) -> AsyncThrowingStream<String, any Error> { .init { $0.finish(throwing: Trouble.noModel) } } }
 actor Senses { static let shared = Senses(); func wake() async {}; func of(_: String) async -> [Float]? { nil }; func rest() {} }
 #endif
 
