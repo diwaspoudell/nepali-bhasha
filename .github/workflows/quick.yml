@@ -49,6 +49,11 @@ jobs:
     steps:
       - uses: actions/download-artifact@v4
         with: { name: app }
+      - id: whole # now and then it comes in cut short: then once more
+        run: tar -tf app.tar > /dev/null && echo "yes=1" >> "$GITHUB_OUTPUT" || rm -f app.tar
+      - if: steps.whole.outputs.yes != '1'
+        uses: actions/download-artifact@v4
+        with: { name: app }
       - name: Tests
         run: |
           sudo xcode-select -s "$(ls -d /Applications/Xcode_26*.app | sort -V | tail -1)"; tar -xf app.tar
@@ -69,6 +74,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
+        with: { name: app }
+      - id: whole # now and then it comes in cut short: then once more
+        run: tar -tf app.tar > /dev/null && echo "yes=1" >> "$GITHUB_OUTPUT" || rm -f app.tar
+      - if: steps.whole.outputs.yes != '1'
+        uses: actions/download-artifact@v4
         with: { name: app }
       - name: Pictures
         run: |
