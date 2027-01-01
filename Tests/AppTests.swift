@@ -38,7 +38,7 @@ import UIKit
     }
     /// A talk that answers by itself. Gives back how it ended: over, or stuck and why.
     private func hold(_ m: One, _ lines: [String] = ["आज के गर्नुभयो?", "आज के किन्नुभयो?"], for long: Double = 30, when: @escaping @MainActor (Talking) async -> Void = { _ in }) async -> (Talking, String) {
-        var left = lines, isOver = false; let t = Talking(TalkRules.shared.places[0], speaks: .well, mind: m)
+        var left = lines, isOver = false; let t = Talking(TalkRules.shared.places[0], speaks: .well, kin: ["mother": Relation(who: "my mother", word: "aama"), "father": Relation(who: "my father", word: "buwa")], mind: m)
         t.stand = { if left.isEmpty { isOver = true; try? await Task.sleep(for: .seconds(600)); return nil }; Task { await when(t) }; return left.removeFirst() }
         t.start(); let b = Date.now; while Date.now.timeIntervalSince(b) < long { if isOver { return (t, "over") }; if case .stuck(let w) = t.state { return (t, w) }; try? await Task.sleep(for: .milliseconds(20)) }
         return (t, "left")
@@ -49,7 +49,7 @@ import UIKit
         Remembered.home = Household(); Remembered.home.bonds = ["aama": "my mother", "buwa": "my father"]; let m = One()
         Remembered.thinkAhead(speaks: "", mind: m); try? await Task.sleep(for: .milliseconds(70)) // it's in the middle of that when they tap
         let (t, end) = await hold(m) { _ in Remembered.thinkAhead(speaks: "", mind: m) }
-        #expect(end == "over"); #expect(t.records.count == 2); let n = await m.log; #expect((n.lastIndex(of: "reads").map { Array(n[$0...]) } ?? []).filter { $0 == "answers" }.count == 2, "\(n)") // read once, then both answers, and nobody in between
+        #expect(end == "over"); #expect(t.records.count == 2); let n = await m.log, talk = n.drop { $0 != "answers" }; #expect(!talk.isEmpty && talk.allSatisfy { $0 == "answers" }, "\(n)") // from the first answer to the last nobody else gets a word in
         t.leave(); await quiet(); #expect(Remembered.home.opening("buwa", "") != nil); #expect(Remembered.talks == 0)
     }
     @Test func aTalkThatBreaksOffGoesOn() async {
