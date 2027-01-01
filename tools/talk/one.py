@@ -73,8 +73,8 @@ DIRECT = """
 
 They speak Nepali to you. Answer the very thing they just said: if they ask, answer; if they ask you to do something, say you'll do it; if they offer, let them; if they tell you news, react to it or ask one small thing about it. What you weren't told, you don't know. Whoever they name keeps that name, with uncle or aunty after it for those of your own age, never "Mr.", "Mrs." or "my nephew". Whom they don't name, you don't name.
 Write exactly three lines:
-1. In English, what they said, with who does it.
-2. In English, what you say back: {length}
+1. In English, what they said, the way they'd say it themselves: "I ...", when it's about them. Nepali leaves out who does it, and mostly it's they themselves.
+2. In English, what you say back to just that: {length}
 3. The same in Nepali, the way a {role} in Kathmandu really says it to {to}: {words}, no bookish word, no Hindi, no word-by-word translation, English words where everybody uses them, little words like नि, है, त, न only where they belong. {says}"""
 FEW = {"": "two to seven words", "beginner": "two to four easy words"}
 SAYS_BACK = {"": "one short, whole thought, at most seven words.", "beginner": "one short, easy thought of at most five words, mostly a small question about what they just said."}
@@ -130,6 +130,14 @@ def act(l): return "" if two.LOST.search(l) else next((t for p, t in ACTS if re.
 # Without the mark, as the listening writes it down. "थाहा छैन कहाँ गयो" and "भन्यो कि आउँदिन" ask nothing.
 ASKED = r"\?\s*$|^(?!.*(?<![\u0900-\u0963])(?:थाहा|(?<!के )(?:भन्यो|भन्नुभयो)|भनेको|भनेर|भने)(?![\u0900-\u0963])).*(?<![\u0900-\u0963])(?:के|को|कहाँ|कता|कहिले|किन|कस्तो|कति|कुन|कस(?:को|ले|लाई|सँग))(?![\u0900-\u0963])"
 ASKS = "Their line is a question, so your first line is one too."    # "कससँग गयो?" came out as "Yes, brother went"
+def answers_it(talk):
+    """A word or three after a question: खाए, मोमो खाएको. Without the question beside it the phone's file took it for somebody else's doing and went on with something of its own."""
+    l = talk[-1]["content"]; last = next((m["content"] for m in reversed(talk[:-1]) if m["role"] == "assistant"), "")
+    return last.strip().endswith("?") and l != two.ENTER and not two.LOST.search(l) and not re.search(ASKED, l) and len(re.findall(r"[^\s।?!,.]+", l)) < 4
+def of_them(talk):
+    """The question before was about the learner: खायौ?, जान्छौ?"""
+    import check
+    w = check.WORD.findall(next((m["content"] for m in reversed(talk[:-1]) if m["role"] == "assistant"), "")); return bool(w) and any("2m" in check.tags(x) for x in w[-2:])
 def note(talk, mind=None, recall=()):
     """What only this turn needs. It goes with the learner's line, after everything that stays."""
     l = talk[-1]["content"]; w = two.words_in(l) + two.words_for(l); out = []; last = next((m["en"] for m in reversed(talk) if m.get("en")), "")
@@ -139,6 +147,7 @@ def note(talk, mind=None, recall=()):
     if act(l): out.append(act(l))
     if (m := mine(l)) and not two.LOST.search(l): out.append("By the endings they are the one who does it: " + ", ".join(m) + ".")
     if l != two.ENTER and re.search(ASKED, l) and not two.LOST.search(l): out.append(ASKS)
+    if answers_it(talk): out.append(f'You had asked: "{last}" This is their answer' + (", and it's about themselves." if of_them(talk) else "."))
     if about(l): out.append("Their question isn't about you: it asks about somebody or something else that was just spoken of.")
     if w: out.append("; ".join(f"{a} = {b}" for a, b in w))
     b = bank.near(l) if BANK and l != two.ENTER and not two.LOST.search(l) else []

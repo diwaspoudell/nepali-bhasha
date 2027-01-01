@@ -57,7 +57,7 @@ import SwiftUI
         }
         let t = Talking(TalkRules.shared.places[0], speaks: .well, mind: Written(), ears: ears)
         Task {
-            func wait(_ s: Talking.State, _ long: Double = 40) async { let b = Date.now; while t.state != s, Date.now.timeIntervalSince(b) < long { await rest(0.05) } }
+            @MainActor func wait(_ s: Talking.State, _ long: Double = 40) async { let b = Date.now; while t.state != s, Date.now.timeIntervalSince(b) < long { await rest(0.05) } }
             for s in [Talking.State.listening, .speaking] { // both while they listen and while they speak
                 await wait(s); let had = t.records.count; try? Data().write(to: folder.appending(path: "away")); while UIApplication.shared.applicationState != .background { await rest(0.05) }; while UIApplication.shared.applicationState != .active { await rest(0.05) }
                 let b = Date.now; while t.records.count <= had, Date.now.timeIntervalSince(b) < 40 { await rest(0.1) }

@@ -217,6 +217,12 @@ public final class TalkRules: @unchecked Sendable { // nothing here changes once
         }
         return out
     }
+    /// A word or three after a question: खाए, मोमो खाएको. Without the question beside it the model on the phone took it for somebody else's doing and went on with something of its own. Nil when it's no answer; otherwise whether the question was about the learner.
+    private func answersIt(_ talk: [TalkTurn]) -> Bool? {
+        let line = talk.last?.text ?? "", last = talk.dropLast().last { !$0.isLearner }?.text ?? ""
+        guard last.trimmingCharacters(in: .whitespacesAndNewlines).hasSuffix("?"), line != file.enter, !isLost(line), !isAsked(line), line.split(whereSeparator: { $0.isWhitespace || "।?!,.".contains($0) }).count < 4 else { return nil }
+        return Self.nepali(last).suffix(2).contains { tags(Self.plain($0)).contains(.timi) }
+    }
     /// What only this turn needs. It goes with the learner's line, after everything that stays.
     func note(_ talk: [TalkTurn], aim: String = "", recall: [String] = [], topic: String? = nil) -> String {
         let line = talk.last?.text ?? ""; var out: [String] = []; let hard = words(in: line) + words(for: line)
@@ -226,6 +232,7 @@ public final class TalkRules: @unchecked Sendable { // nothing here changes once
         if let a = act(line) { out.append(a) }
         let m = mine(line); if !m.isEmpty, !isLost(line) { out.append("By the endings they are the one who does it: " + m.joined(separator: ", ") + ".") }
         if line != file.enter, !isLost(line), isAsked(line) { out.append(file.asks) }
+        if let a = answersIt(talk), let last = talk.last(where: { !($0.english ?? "").isEmpty })?.english { out.append("You had asked: \"\(last)\" This is their answer" + (a ? ", and it's about themselves." : ".")) }
         if isAboutSomeoneElse(line) { out.append("Their question isn't about you: it asks about somebody or something else that was just spoken of.") }
         if !hard.isEmpty { out.append(hard.map { "\($0[0]) = \($0[1])" }.joined(separator: "; ")) }
         if !recall.isEmpty { out.append("What you remember, use only what this line is about: " + recall.joined(separator: " / ")) }
