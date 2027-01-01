@@ -118,6 +118,15 @@ struct TalkTests {
         #expect(try JSONDecoder().decode(Household.self, from: JSONEncoder().encode(made)) == made)
         #expect(try JSONDecoder().decode(Household.self, from: Data(#"{"bonds":{},"calls":{},"members":{},"family":[],"owed":[]}"#.utf8)) == Household()) // as build 22 kept it
     }
+    /// Nobody had time to think of a line: then one is there for whatever the talk makes room for, another one each time, and the model goes on from it.
+    @MainActor @Test func thereIsAlwaysALineToBeginWith() async throws {
+        let c = TalkCourse.shared; for k in c.order where c[k]!.with == nil { #expect(c.firsts[k]?.count == c[k]!.topics.count, "\(k)") }
+        let p = rules.places[0], m = Told([said("I slept well.", "राम्रो सुतेँ।", means: "how are you")]), t = FreeTalk(p, mind: m); #expect(t.lastLine == nil)
+        let l = try #require(t.beginAtOnce()); #expect(l.ne == c.firsts[t.room!]![0][0]); #expect(!l.ro.isEmpty); #expect(t.lastLine == l); #expect(await m.loaded.isEmpty && m.asked.isEmpty); #expect(t.beginAtOnce() == nil)
+        try await t.settle(); #expect(await m.loaded.last!.messages.last!.text.contains(l.en)); #expect(try await t.answer("कस्तो हुनुहुन्छ?").line.ne == "राम्रो सुतेँ।")
+        var h = t.close(); #expect(FreeTalk(p, home: h, mind: m).beginAtOnce()?.ne != l.ne); h.bonds[p.person] = "my mother"
+        let day = try await FreeTalk(p, home: h, mind: Told(["I bought ginger.\nI paid the milk bill."])).thinkOfTheDay(); #expect(day.members[p.person]?.days.values.first?.count == 2)
+    }
     /// A first line that doesn't come back as what it was meant to be isn't said.
     @MainActor @Test func anOddFirstLineIsNeverHeard() async throws {
         let odd = "How much sweet turmeric did I buy? (It's slightly odd.)", m = Told(["I bought ginger."] + (0..<3).flatMap { _ in [said("I bought sweet ginger.", "मीठो बेसार कति किनेँ।"), odd] }), t = talk(m), l = try await t.begin()

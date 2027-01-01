@@ -5,21 +5,25 @@ import Foundation
 public struct TalkCourse: Sendable {
     public struct Ability: Decodable, Sendable {
         /// `can` follows "You managed to". `with`: only where there are such people, so nobody at home is led to it.
-        public var id, can, shows: String, topics: [String], needs: [String], with: String?, to: String?, offer: [String]?, short: String?, firsts: [String: [String]]?
+        public var id, can, shows: String, topics: [String], needs: [String], with: String?, to: String?, offer: [String]?, short: String?
     }
     struct Lesson: Decodable, Sendable { var id: String, step: Int, title: String, abilities: [Ability] }
     /// A little word that holds a talk together, explained once after a talk in which the person said it. The line is a checked one, never the person's own.
     public struct Small: Decodable, Sendable { public var id, word, shows, says, line: String }
     private struct File: Decodable { var wants: [String: [String]], lessons: [Lesson], small: [Small] }
 
-    public static let shared: TalkCourse = { do { return try TalkCourse(Data(contentsOf: Bundle.module(named: "abilities"))) } catch { fatalError("abilities.json can't be read: \(error)") } }()
+    public static let shared: TalkCourse = { do { return try TalkCourse(Data(contentsOf: Bundle.module(named: "abilities")), firsts: Data(contentsOf: Bundle.module(named: "firsts"))) } catch { fatalError("abilities.json can't be read: \(error)") } }()
     /// In the course's order.
     public let order: [String]
     public let small: [Small]
     let lessons: [Lesson], wants: [String: [String]], all: [String: (lesson: Int, ability: Ability)]
     private let patterns: [String: NSRegularExpression], answers: [(String, NSRegularExpression)], shorts: [String: NSRegularExpression], little: [String: NSRegularExpression]
 
-    init(_ d: Data) throws {
+    /// For every topic of an ability, in the same order, what the person opens with: Nepali and English. From design/talk/firsts.txt.
+    let firsts: [String: [[String]]]
+
+    init(_ d: Data, firsts x: Data) throws {
+        firsts = try JSONDecoder().decode([String: [[String]]].self, from: x)
         let f = try JSONDecoder().decode(File.self, from: d); lessons = f.lessons; wants = f.wants; small = f.small; little = try Dictionary(uniqueKeysWithValues: f.small.map { ($0.id, try NSRegularExpression(pattern: Self.starts($0.shows))) })
         var o: [String] = [], a: [String: (lesson: Int, ability: Ability)] = [:], p: [String: NSRegularExpression] = [:], t: [(String, NSRegularExpression)] = [], h: [String: NSRegularExpression] = [:]
         for (i, l) in f.lessons.enumerated() { for x in l.abilities { o.append(x.id); a[x.id] = (i, x); p[x.id] = try NSRegularExpression(pattern: Self.starts(x.shows)); if let to = x.to { t.append((x.id, try NSRegularExpression(pattern: to, options: [.caseInsensitive]))) }; if let y = x.short { h[x.id] = try NSRegularExpression(pattern: Self.starts(y)) } } } // a pattern begins where a word begins
@@ -108,9 +112,9 @@ public struct Growth: Codable, Sendable, Equatable {
     func told(_ who: String) -> [String] { told?[who] ?? [] }
     /// What the person has on their mind when a talk makes room for this. Another time it's mostly something else, and it stays the same until such a talk was held.
     func topic(_ k: String, _ c: TalkCourse = .shared) -> String? { c[k].map { $0.topics[(times?[k] ?? 0) % $0.topics.count] } }
-    /// A line for that, in case nobody had time to think of one: made beforehand by the same two models, and read through.
+    /// A line for that, in case nobody had time to think of one: written beforehand, and read by two of us.
     func first(_ k: String, _ c: TalkCourse = .shared) -> Line? {
-        guard let a = c[k], !a.topics.isEmpty, let x = a.firsts?[String((times?[k] ?? 0) % a.topics.count)] else { return nil }; return Line(ne: x[0], ro: Sounds.latin(x[0]), en: x[1])
+        guard let x = c.firsts[k], !x.isEmpty else { return nil }; let l = x[(times?[k] ?? 0) % x.count]; return Line(ne: l[0], ro: Sounds.latin(l[0]), en: l[1])
     }
     /// The little word to explain after the last talk, with a checked line that has it.
     public func explains(_ c: TalkCourse = .shared) -> String? {

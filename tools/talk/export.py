@@ -33,3 +33,16 @@ W(R / "Core/Tests/NepaliCoreTests/Fixtures/talk.json", {
     "talks": [{"who": d["who"], "level": d["level"], "turns": [{k: m.get(k) for k in ("role", "content", "means", "en")} for m in d["talk"]], "faults": [{"at": i, "weight": sum(w for w, _ in f), "what": [y for _, y in f]} for f, i in faults(d)],
                "notes": [one.note(d["talk"][:i + 1], None, ["You told them (yesterday): x"] if i == 2 else ()) for i, m in enumerate(d["talk"]) if m["role"] == "user"]} for d in talks]})
 print("words.txt", len(lex), "words;", len(lines), "lines compared")
+
+# What they open a talk with, one for each topic (design/talk/firsts.txt), so that they speak the moment somebody taps.
+import ability
+F = {}
+for x in (R / "design/talk/firsts.txt").read_text(encoding="utf-8").splitlines():
+    if x and x[0] != "#": k, ne, en = x.split("|"); a, i = k.split(); F.setdefault(a, []).append([ne, en]); assert len(F[a]) == int(i) + 1, x
+bad = [a for a, x in ability.AB.items() if not x.get("with") and len(F.get(a, [])) != len(x["topics"])]; assert not bad, f"a line for every topic: {bad}"
+if "--firsts" in sys.argv: # what the checks say about them; they're rules for a model's lines, so most of it is nothing
+    LEX = check.load(C / "words.txt")
+    for x in F.values():
+        for ne, en in x:
+            f = [y for w, y in check.check(ne, [], "2m", LEX, en) if w > 1]; print(*([ne, en, f] if f else []), sep=" | ", end="\n" if f else "")
+W(C / "firsts.json", F)
