@@ -15,7 +15,7 @@ play() { # phone, name, then settings for the app
       [ -z "$BLIND" ] && sim 15 io "$U" screenshot --type=jpeg ${SCREEN:-} "$D/$P.jpg" > shot.log 2>&1 || { [ -n "$BLIND" ] || { BLIND=1; say "no pictures from outside, so the app draws its own: $(tail -3 shot.log)"; }; mv "$D/mine-$P.jpg" "$D/$P.jpg" || say "$N: no picture of $P"; }
       rm -f "$D/mine-$P.jpg" "$W"; done
     [ -e "$D/kill" ] && { rm "$D/kill"; say "$N: closed in the middle, and opened again"; sim 20 terminate "$U" $ID; sleep 2; env $(printf 'SIMCTL_CHILD_%s ' "$@" PART=after) SIMCTL_CHILD_SHOTS="$D" perl -e 'alarm 120; exec @ARGV' xcrun simctl launch "$U" $ID; }
-    [ -e "$D/away" ] && { rm "$D/away"; say "$N: another app in front for a while"; sim 30 launch "$U" com.apple.Preferences > /dev/null; sleep ${AWAY:-6}; sim 30 launch "$U" $ID > /dev/null; say "$N: back"; } # as somebody does in the middle of a talk
+    [ -s "$D/away" ] && { local AWAY; AWAY=$(cat "$D/away"); rm "$D/away"; say "$N: another app in front for a while"; sim 30 launch "$U" com.apple.Preferences > /dev/null; sleep $AWAY; sim 30 launch "$U" $ID > /dev/null; say "$N: back"; } # as somebody does in the middle of a talk
     [ "$N" = real ] && { local M; M=$(ls "$D"/note-* 2> /dev/null | wc -l); [ "$M" -gt "$SEEN" ] && { ls -tr "$D"/note-* | tail -$((M - SEEN)) | while read -r F; do say "$(head -c 700 "$F")"; done; SEEN=$M; }; } # a long run tells as it goes
     sleep 0.1
   done

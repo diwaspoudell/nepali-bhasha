@@ -1,2 +1,2 @@
 Change this file and push it to have the app talk with its real model (.github/workflows/talk.yml). The last line says what: voices, openings, talks, rough, or several.
-talks
+rough
