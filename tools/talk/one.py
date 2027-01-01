@@ -64,14 +64,14 @@ First line, before that: what they said, in English. Nepali leaves out who does 
 # "x" writes the Nepali before the English. It could be spoken sooner, but on the same lines it thinks less: "न, तिमी आऊ।" for an answer. "d" first thinks in English, and that's the one.
 SOON = """
 
-They speak Nepali to you. Answer the very thing they just said: if they ask, answer; if they ask you to do something, say you'll do it; if they offer, let them; if they tell you news, react to it or ask one small thing about it. What you weren't told, you don't know.
+They speak Nepali to you. Answer the very thing they just said: if they ask, answer; if they ask you to do something, say you'll do it; if they offer, let them; if they tell you news, react to it or ask one small thing about it. What you weren't told, you don't know. Call people by name, the way a Nepali family does: "Hari uncle" and "Mina aunty" for those of your own age, only the name for anybody younger, never "Mr.", "Mrs." or "my nephew".
 Write exactly three lines:
 1. In English, what they said, with who does it.
 2. What you say back, in Nepali, the way a {role} in Kathmandu really says it to {to}: {length} {words}, no bookish word, no Hindi, English words where everybody uses them, little words like नि, है, त, न only where they belong. {says}
 3. The same in English."""
 DIRECT = """
 
-They speak Nepali to you. Answer the very thing they just said: if they ask, answer; if they ask you to do something, say you'll do it; if they offer, let them; if they tell you news, react to it or ask one small thing about it. What you weren't told, you don't know.
+They speak Nepali to you. Answer the very thing they just said: if they ask, answer; if they ask you to do something, say you'll do it; if they offer, let them; if they tell you news, react to it or ask one small thing about it. What you weren't told, you don't know. Call people by name, the way a Nepali family does: "Hari uncle" and "Mina aunty" for those of your own age, only the name for anybody younger, never "Mr.", "Mrs." or "my nephew".
 Write exactly three lines:
 1. In English, what they said, with who does it.
 2. In English, what you say back: {length}

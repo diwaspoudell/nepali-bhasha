@@ -1,5 +1,5 @@
 {
- "version": "talk-4",
+ "version": "talk-5",
  "people": {
   "aama": {
    "says": "2m",
@@ -99,11 +99,11 @@
   }
  ],
  "says": {
-  "2m": "You say तिमी to them, with तिमी endings (आऊ, खायौ, गर न, तिम्रो), never तपाईं or हजुर.",
-  "2h": "You say तपाईं to them, with respectful endings (आउनुस्, खानुभयो, गर्नुस् न), never तिमी."
+  "2m": "You say तिमी to them, with तिमी endings (आऊ, गयौ, गर न, तिम्रो), never तपाईं or हजुर.",
+  "2h": "You say तपाईं to them, with respectful endings (आउनुस्, जानुभयो, गर्नुस् न), never तिमी."
  },
  "rules": "If they don't understand a word, explain it simply. Nobody at home says नमस्ते, and nobody asks when they're coming.",
- "one": "\n\nThey speak Nepali to you. Answer the very thing they just said: if they ask, answer; if they ask you to do something, say you'll do it; if they offer, let them; if they tell you news, react to it or ask one small thing about it. What you weren't told, you don't know.\nWrite exactly three lines:\n1. In English, what they said, with who does it.\n2. In English, what you say back: {length}\n3. The same in Nepali, the way a {role} in Kathmandu really says it to {to}: {words}, no bookish word, no Hindi, no word-by-word translation, English words where everybody uses them, little words like नि, है, त, न only where they belong. {says}",
+ "one": "\n\nThey speak Nepali to you. Answer the very thing they just said: if they ask, answer; if they ask you to do something, say you'll do it; if they offer, let them; if they tell you news, react to it or ask one small thing about it. What you weren't told, you don't know. Call people by name, the way a Nepali family does: \"Hari uncle\" and \"Mina aunty\" for those of your own age, only the name for anybody younger, never \"Mr.\", \"Mrs.\" or \"my nephew\".\nWrite exactly three lines:\n1. In English, what they said, with who does it.\n2. In English, what you say back: {length}\n3. The same in Nepali, the way a {role} in Kathmandu really says it to {to}: {words}, no bookish word, no Hindi, no word-by-word translation, English words where everybody uses them, little words like नि, है, त, न only where they belong. {says}",
  "spoken": [
   "[*_#]|\\([^)]*\\)",
   "^(?:oh no|oh|ah|aw|well|hmm)\\b[,!. ]*(?:dear\\b[,!. ]*)?",

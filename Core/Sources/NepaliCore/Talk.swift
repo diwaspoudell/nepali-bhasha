@@ -204,7 +204,7 @@ public final class TalkRules: @unchecked Sendable { // nothing here changes once
     public func loaded(_ who: String, _ talk: [TalkTurn], level: String = "", head: Head = Head()) -> Request {
         let p = file.people[who]!, b = bond(who, head); var m = head; m.aim = ""
         let rule = file.one.replacing("{role}", with: b[1]).replacing("{to}", with: b[3]).replacing("{says}", with: file.says[p.says]!).replacing("{length}", with: file.length[level] ?? file.length[""]!).replacing("{words}", with: file.few[level] ?? file.few[""]!)
-        let said = talk.map { t in t.isLearner ? Part(t.text + (t.note ?? "")) : Part("1. \((t.means ?? "").isEmpty ? "nothing yet" : t.means!)\n2. \(t.text)\n3. \(t.english ?? "")", fromModel: true) }
+        let said = talk.map { t in t.isLearner ? Part(t.text + (t.note ?? "")) : Part("1. \((t.means ?? "").isEmpty ? "nothing yet" : t.means!)\n2. \(t.english ?? "")\n3. \(t.text)", fromModel: true) }
         return Request(system: brief(who, m) + file.levels[level]! + rule, messages: (talk.first?.isLearner == false ? [Part(file.enter)] : []) + said, warmth: 0.4, most: 90)
     }
     /// Who and when, read off the ending of every verb that they say of themselves: "ल्याएँ, फ्रिजमा राखेको छु" isn't "you brought it".
