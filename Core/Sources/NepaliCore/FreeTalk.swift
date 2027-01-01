@@ -61,7 +61,7 @@ public struct Record: Codable, Sendable, Equatable {
     private var from = 0; static let most = 24, stays = 9
     private let now: @Sendable () -> Date, calendar: Calendar, look = Recall.shared
     /// Which talk this is, in the memory.
-    private let began: Int
+    private var began: Int
     /// What the learner wants to talk about, from the questions at the start.
     private let wants: [String]
     /// What this talk makes room for. The person has only its topic on their mind, and the learner hears nothing of it.
@@ -95,6 +95,11 @@ public struct Record: Codable, Sendable, Equatable {
     /// What they said last, for going on after a break.
     public var lastLine: Line? { turns.last { !$0.isLearner }.map { Line(ne: $0.text, ro: Sounds.latin($0.text), en: $0.english ?? "") } }
     public func settle() async throws { try await load() }
+    /// A talk as it stands, for when the app is closed in the middle of it. What was said is in the memory already.
+    public struct Open: Codable, Sendable { var turns: [TalkTurn], records: [Record], began: Int, from: Int, room: String?, noticed: Noticing }
+    public var asItStands: Open { Open(turns: turns, records: records, began: began, from: from, room: room, noticed: noticed) }
+    /// Goes on with it, as if nothing had been in between.
+    public func goOn(_ o: Open) { guard turns.isEmpty else { return }; (turns, records, began, from, room, noticed) = (o.turns, o.records, o.began, o.from, o.room, o.noticed) }
     /// What happened to them today. Thought up once a day, and then it stays so.
     public func thinkOfTheDay() async throws -> Household {
         let who = place.person; if let r = home.dayRequest(who, now(), rules, calendar) { let t = try await mind.write(r, seed: Int(now().timeIntervalSince1970 / 86400) + who.count); home.keepDay(who, t, now(), rules, calendar); known = nil }; return home

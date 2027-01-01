@@ -48,6 +48,25 @@ import SwiftUI
         Task { await rest(0.4); await photo("talk-start") }
         return t
     }
+    /// The learner looks at something else in the middle of a talk, for real: the script outside opens another app, and then this one again. Nothing is tapped. The microphone is made up, and like an iPhone's it opens only for an app that's in front.
+    static func left() -> Talking {
+        var lines = ["म आइपुगेँ", "आज के गर्नुभयो त?", "म आज थाक्यो"]; let next = { @MainActor @Sendable () -> String in lines.isEmpty ? "" : lines.removeFirst() }
+        let ears = Microphone(silence: .seconds(30), longest: .seconds(60), may: { true }, writes: { _ in await next() }) { tell in
+            guard await MainActor.run(body: { UIApplication.shared.applicationState == .active }) else { return nil }
+            let speaks = Task { try? await Task.sleep(for: .seconds(4)); if !Task.isCancelled { tell(0.1, .all([0.1, 0.1])) } }; return { speaks.cancel() }
+        }
+        let t = Talking(TalkRules.shared.places[0], speaks: .well, mind: Written(), ears: ears)
+        Task {
+            func wait(_ s: Talking.State, _ long: Double = 40) async { let b = Date.now; while t.state != s, Date.now.timeIntervalSince(b) < long { await rest(0.05) } }
+            for s in [Talking.State.listening, .speaking] { // both while they listen and while they speak
+                await wait(s); let had = t.records.count; try? Data().write(to: folder.appending(path: "away")); while UIApplication.shared.applicationState != .background { await rest(0.05) }; while UIApplication.shared.applicationState != .active { await rest(0.05) }
+                let b = Date.now; while t.records.count <= had, Date.now.timeIntervalSince(b) < 40 { await rest(0.1) }
+                number += 1; tell("left while it was \(s.name): \(t.records.count > had ? "went on by itself after \(String(format: "%.1f", Date.now.timeIntervalSince(b))) s" : "NOT ANSWERED, \(t.state.name)")"); guard t.records.count > had else { number += 1; return tell(Openings.all.suffix(30).joined(separator: "\n")) }
+            }
+            number += 1; tell(Openings.all.suffix(30).joined(separator: "\n")); await photo("left"); try? Data().write(to: folder.appending(path: "finished"))
+        }
+        return t
+    }
     /// The whole thing with the real model: fetch it, talk, remember, talk again. Only for a Mac with Apple's own chip. No microphone: what the learner says is written here.
     private static func real() async {
         func note(_ s: String) { number += 1; tell(s) }; if env["PART"] == "after" { number = 100 } // beside what was written before it was closed
@@ -71,7 +90,7 @@ import SwiftUI
         // What people do with a talk: tap while the next one is still being thought of, go on after a pause, leave in the middle of an answer and tap again, look at something else, and close the app in the middle.
         if env["PART"] == "rough" || env["PART"] == "after" {
             let people = ["mother": Relation(who: "my mother", word: "aama"), "father": Relation(who: "my father", word: "buwa")]
-            func away(_ s: Double) async { NotificationCenter.default.post(name: UIApplication.didEnterBackgroundNotification, object: nil); await rest(s); NotificationCenter.default.post(name: UIApplication.willEnterForegroundNotification, object: nil) }
+            func away(_ s: Double) async { NotificationCenter.default.post(name: UIApplication.didEnterBackgroundNotification, object: nil); await rest(s); NotificationCenter.default.post(name: UIApplication.willEnterForegroundNotification, object: nil); NotificationCenter.default.post(name: UIApplication.didBecomeActiveNotification, object: nil) }
             /// Talks until every line is answered, or for so many seconds.
             func held(_ what: String, _ lines: [String], for long: Double = 900, meanwhile: @escaping @MainActor (Talking, Int) async -> Void = { _, _ in }) async -> Talking {
                 var left = lines, isOver = false; let t = Talking(TalkRules.shared.places[0], speaks: .well, kin: people), b = Date.now

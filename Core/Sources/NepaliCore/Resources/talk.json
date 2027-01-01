@@ -151,7 +151,7 @@
  "pass": "You are {me} in a Nepali family. Which of these things, that {them} told you, would you naturally mention to {other} at home? Not what they asked you to keep to yourself, and not what's private or embarrassing. Answer with the numbers only, or \"none\".",
  "aims": {
   "lost": "They don't follow well. Speak shorter and simpler.",
-  "short": "They only say a word or two. Tell something small of your own that's easy to react to.",
+  "short": "They only say a word or two. Stay with just that, and ask one easy thing about it.",
   "asks": "Don't end with a question this time."
  },
  "names": {

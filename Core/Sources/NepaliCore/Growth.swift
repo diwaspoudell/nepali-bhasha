@@ -136,7 +136,7 @@ public struct Growth: Codable, Sendable, Equatable {
 }
 
 /// What the app noticed in the talk that's going on.
-struct Noticing: Equatable {
+struct Noticing: Codable, Equatable {
     private(set) var alone: Set<String> = [], helped: Set<String> = [], count = 0
     /// Lines the app has shown: the answers to "How do I say …?", and how a line is usually said.
     private var shown: [String] = []

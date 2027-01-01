@@ -15,6 +15,7 @@ play() { # phone, name, then settings for the app
       [ -z "$BLIND" ] && sim 15 io "$U" screenshot --type=jpeg ${SCREEN:-} "$D/$P.jpg" > shot.log 2>&1 || { [ -n "$BLIND" ] || { BLIND=1; say "no pictures from outside, so the app draws its own: $(tail -3 shot.log)"; }; mv "$D/mine-$P.jpg" "$D/$P.jpg" || say "$N: no picture of $P"; }
       rm -f "$D/mine-$P.jpg" "$W"; done
     [ -e "$D/kill" ] && { rm "$D/kill"; say "$N: closed in the middle, and opened again"; sim 20 terminate "$U" $ID; sleep 2; env $(printf 'SIMCTL_CHILD_%s ' "$@" PART=after) SIMCTL_CHILD_SHOTS="$D" perl -e 'alarm 120; exec @ARGV' xcrun simctl launch "$U" $ID; }
+    [ -e "$D/away" ] && { rm "$D/away"; say "$N: another app in front for a while"; sim 30 launch "$U" com.apple.Preferences > /dev/null; sleep ${AWAY:-6}; sim 30 launch "$U" $ID > /dev/null; say "$N: back"; } # as somebody does in the middle of a talk
     [ "$N" = real ] && { local M; M=$(ls "$D"/note-* 2> /dev/null | wc -l); [ "$M" -gt "$SEEN" ] && { ls -tr "$D"/note-* | tail -$((M - SEEN)) | while read -r F; do say "$(head -c 700 "$F")"; done; SEEN=$M; }; } # a long run tells as it goes
     sleep 0.1
   done
@@ -34,7 +35,8 @@ moving() { local U=$1 N=$2 D=$PWD/pictures/$2; mkdir -p "$D"; sim 40 uninstall "
 sim 20 status_bar "$UDID" override --time 21:41
 case ${PLAY:-scenes} in
   talk) LONG=120 play "$UDID" talk BOT=quick SCENE=talk; LONG=120 play "$UDID" talk-fluent BOT=fluent SCENE=talk;;
-  scenes) LONG=100 play "$UDID" talk BOT=quick SCENE=talk; LONG=420 play "$UDID" quick BOT=quick SCENE=visit SCENES=3; LONG=300 play "$UDID" fluent BOT=fluent SCENE=visit SCENES=2 MOST=24;;
+  left) LONG=200 play "$UDID" left BOT=quick SCENE=left;;
+  scenes) LONG=100 play "$UDID" talk BOT=quick SCENE=talk; LONG=200 play "$UDID" left BOT=quick SCENE=left; LONG=420 play "$UDID" quick BOT=quick SCENE=visit SCENES=3; LONG=300 play "$UDID" fluent BOT=fluent SCENE=visit SCENES=2 MOST=24;;
   scenes-small) xcrun simctl shutdown "$UDID"; S=$(phone small "iPhone SE (3rd generation)") && { LONG=100 play "$S" small-talk BOT=quick SCENE=talk; LONG=420 play "$S" small-slow BOT=slow SCENE=visit SCENES=2; LONG=300 play "$S" small-muted BOT=muted SCENE=visit SCENES=2 MOST=16; xcrun simctl shutdown "$S"; };;
   scenes-large) xcrun simctl shutdown "$UDID"; L=$(phone large "iPhone 17 Pro Max") && { for T in 1 2 3; do sim 60 ui "$L" content_size accessibility-large; [ "$(sim 60 ui "$L" content_size)" = accessibility-large ] && break; sleep 5; done; echo "text size: $(sim 60 ui "$L" content_size)"; LONG=100 play "$L" large-talk BOT=quick SCENE=talk; LONG=420 play "$L" large-text BOT=some SCENE=visit SCENES=2 MOST=26; sim 60 ui "$L" content_size large; LONG=200 play "$L" large-child BOT=some SCENE=child SCENES=1 MOST=14; LONG=120 play "$L" large-pages BOT=quick SCENE=pages; xcrun simctl shutdown "$L"; };;
   pages) LONG=120 play "$UDID" pages BOT=quick SCENE=pages;;

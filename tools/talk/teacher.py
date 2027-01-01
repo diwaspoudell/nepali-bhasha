@@ -7,7 +7,7 @@ import check, two
 from words import plain
 
 AIMS = {"lost": "They don't follow well. Speak shorter and simpler.",
-        "short": "They only say a word or two. Tell something small of your own that's easy to react to.", "asks": "Don't end with a question this time."}
+        "short": "They only say a word or two. Stay with just that, and ask one easy thing about it.", "asks": "Don't end with a question this time."}
 WHO = {**{plain(w): {"1"} for w in ("म", "मैले")}, **{plain(w): {"2m"} for w in ("तिमी", "तिमीले")}, **{plain(w): {"2h"} for w in ("तपाईं", "तपाईंले", "तपाई", "तपाइँ")}}
 TODAY = re.compile("(छु|छौ|न्छ|न्छन्|छौं)$".replace("ं", "[ंँ]?")); DONE = re.compile("(को|का|की|दै)$")
 
