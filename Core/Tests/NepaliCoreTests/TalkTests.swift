@@ -9,7 +9,7 @@ struct TalkTests {
     struct Wrong: Decodable { var at, weight: Int; var what: [String] }
     struct Talk: Decodable { var who, level: String; var turns: [Row], faults: [Wrong], notes: [String] }
     struct Slip: Decodable { let line: String, isSlip: Bool; init(from d: any Decoder) throws { var c = try d.unkeyedContainer(); line = try c.decode(String.self); isSlip = try c.decode(Bool.self) } }
-    struct File: Decodable { var sounds, plain, english: [[String]]; var reading: [Msg], slips: [Slip], drawn: [[String]]; var talks: [Talk]; var close: [Close], again: [Again], spoken, misses, said, asked, fault: [[String]]; var days: [Day] }
+    struct File: Decodable { var sounds, plain, english: [[String]]; var reading: [Msg], slips: [Slip], drawn: [[String]]; var talks: [Talk]; var close: [Close], again: [Again], spoken, saysIt, misses, said, asked, fault: [[String]]; var days: [Day] }
     struct Day: Decodable { var text: String, kept: [String]; init(from d: Decoder) throws { var c = try d.unkeyedContainer(); text = try c.decode(String.self); kept = try c.decode([String].self) } }
     struct Close: Decodable { var a, b: String, score: Double; init(from d: Decoder) throws { var c = try d.unkeyedContainer(); a = try c.decode(String.self); b = try c.decode(String.self); score = try c.decode(Double.self) } }
     struct Again: Decodable { var talk: [[String]], english, found: String; init(from d: Decoder) throws { var c = try d.unkeyedContainer(); talk = try c.decode([[String]].self); english = try c.decode(String.self); found = try c.decode(String.self) } }
@@ -241,6 +241,8 @@ struct TalkTests {
         let m = Told([said("Aama made good food.", "आमाले मिठो बनायो।", means: "Did you eat?"), said("Yes, I ate.", "अँ खाएँ।", means: "Did you eat?")]), t = talk(m); var first: [String] = []
         #expect(try await t.answer("खाना खानुभयो?") { first.append($0.en) }.line.ne == "अँ खाएँ।"); #expect(!first.contains("Aama made good food.")); #expect(await m.asked.last!.hasSuffix("(They asked whether it's so: begin with yes or no.)"))
     }
+    /// The same as in Python, and when the big model's Nepali says something else, the small model's line is heard.
+    @Test func theNepaliSaysWhatWasMeant() { for x in f.saysIt { #expect(rules.saysElse(x[0], x[1]) ?? "" == x[2], "\(x)") }; #expect(rules.straight("राम्रो भयो नि, आमा।", after: "मैले गरेँ।", english: "Good.") == "राम्रो भयो नि।") }
     /// "You bought a guitar?" isn't an answer.
     @MainActor @Test func theirOwnLineIsNoAnswer() async throws {
         let m = Told([said("You bought a guitar?", "गितार किन्यौ?", means: "I bought a guitar"), said("Play me an old song.", "पुरानो गीत बजाऊ न।", means: "I bought a guitar")]), t = talk(m); var first: [Line] = []

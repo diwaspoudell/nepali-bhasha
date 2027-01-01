@@ -234,6 +234,62 @@
   "": "",
   "beginner": "\nThey are only beginning with Nepali, so a word or two from them is a whole answer."
  },
+ "saysIt": {
+  "needs": [
+   [
+    "^(?:(?:yes|no|okay|ok|sure|good|then|well|come),? )*let's\\b",
+    "ौ[ँं]|औ[ँं]|ऊँ|उँ(?= |[।,?!]|$)",
+    "let's"
+   ],
+   [
+    "^(?:(?:yes|no|okay|ok|sure|good|then|well|wait),? )*let me\\b",
+    "ौ[ँं]|औ[ँं]|छु|ँ(?= |[।,?!]|$)|दे|दिऊ",
+    "let me"
+   ],
+   [
+    "\\b(?:maybe|perhaps|probably|might)\\b",
+    "होला|होलान्|सा?श?ायद|(?:्ला|उला|ौला|ेला|इला|िएला)(?= |[।,!?]|$)|सक्छ|कि[।?]?$",
+    "maybe"
+   ]
+  ],
+  "only": [
+   [
+    "सिक(?:ाउ|ाइ)",
+    "\\b(?:teach|taught|show|learn|train)",
+    "teaches"
+   ],
+   [
+    "सानो सानो",
+    "\\b(?:small|little|tiny|slow|bit)",
+    "small small"
+   ],
+   [
+    "सधैं|सधैँ",
+    "\\b(?:always|every|all|never|forever|usual|often|still|common|each|daily|same|again)",
+    "always"
+   ],
+   [
+    "पक्कै",
+    "\\b(?:sure|surely|definitely|of course|certainly|must|yes|really|promise|bet|will|absolutely)",
+    "surely"
+   ],
+   [
+    "(?:^|[ ,])कहाँ(?= |[?।]|$)",
+    "\\b(?:where|how can|how could|how come|anywhere|no way|what place)\\b",
+    "where"
+   ],
+   [
+    "(?:^|[ ,])(?:कहिले)(?= |[?।]|$)",
+    "\\b(?:when|ever|never|what time|sometimes|how long)\\b",
+    "when"
+   ],
+   [
+    "(?:^|[ ,])(?:कसले|कसलाई|कसको)(?= |[?।]|$)",
+    "\\b(?:who|whom|whose|anyone|nobody|no one)\\b",
+    "who"
+   ]
+  ]
+ },
  "length": {
   "": "one short, whole thought, at most seven words.",
   "beginner": "one short, easy thought of at most five words, mostly a small question about what they just said."
@@ -582,6 +638,14 @@
   ]
  ],
  "fix": [
+  [
+   "\\s*,\\s*(?:आमा|बुवा|बुबा)(?=\\s*[।!?]|\\s*$)",
+   ""
+  ],
+  [
+   "^(?:आमा|बुवा|बुबा),\\s*",
+   ""
+  ],
   [
    "(?<![\\u0900-\\u0963])खाने(?:ँ|ं)(?![\\u0900-\\u0963])",
    "खाएँ"

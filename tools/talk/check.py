@@ -2,7 +2,7 @@
 check(reply, talk, says) -> [(weight, what)]. talk: the messages so far. says: how the speaker addresses the learner, "2m" (तिमी) or "2h" (तपाईं)."""
 import json, pathlib, re, sys
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
-import called, words
+import called, means, words
 from english import key
 from words import plain
 
@@ -169,6 +169,7 @@ def check(reply, talk, says, lex, en=""):
             v = next((x for x in reversed(q) if tags(x) and x not in ("न", "नि", "त")), None); t = tags(v) if v else set()
             if t and not t & {"2m", "x", "imp"} and v != plain("होला"): out.append((3, "तिमी with " + v))
     if x := called.fault(reply, en): out.append((3, x))
+    if x := means.other(reply, en): out.append((3, "says something else: " + x))    # then the small model says it, when it says the same thing
     if en and talk:
         for n, w in names(talk).items():
             if re.search(r"\b" + n + r"\b", en) and not any(x.startswith(w) for x in WORD.findall(reply)): out.append((3, "another name: " + w))

@@ -26,8 +26,10 @@ public final class TalkRules: @unchecked Sendable { // nothing here changes once
     public struct Person: Decodable, Sendable { public var says, who, how, others: String; public var always, wants: [String] }
     /// How people are named at home: tools/talk/called.py says what each part is for.
     struct Called: Decodable { var nobody, spouse, wife, own, uncle: String, respect, after, they: [String: String], who, small, not, ends, `is`, alone: [String], elder, he: String }
+    /// Whether the Nepali says what the English does: what an English line needs, and what only some English lines may have. tools/talk/means.py
+    struct SaysIt: Decodable { var needs, only: [[String]] }
     struct No: Decodable { var en: String, ends, but: [String] }
-    struct File: Decodable { var version: String, people: [String: Person], places: [Place], says, length, few, names, calls: [String: String], bonds: [String: [String]], rules, one, enter, day, remember, pass, lost, howto, howtoNe, means: String, loose, named, fix, here: [[String]], flat, unclear, question, asked, asks: String, mine: [[String]], called: Called, misses, missHints: [String: String], noPeople: [String], told, me, past, hush, back, odd, yes, feel, slip, goes, doer, guess, elder, busy, fine, should: String, toYou: [String], no: No, spoken: [String], plain: [String], areas: [String], aims: [String: String], levels: [String: String], dull: [String], glossary, acts: [[String]], hindi, book, stems, helps, tails, ends: [String], third, later: String, small, happens, besides: [String], sounds: Sounding }
+    struct File: Decodable { var version: String, people: [String: Person], places: [Place], says, length, few, names, calls: [String: String], bonds: [String: [String]], rules, one, enter, day, remember, pass, lost, howto, howtoNe, means: String, loose, named, fix, here: [[String]], flat, unclear, question, asked, asks: String, mine: [[String]], called: Called, misses, missHints: [String: String], saysIt: SaysIt, noPeople: [String], told, me, past, hush, back, odd, yes, feel, slip, goes, doer, guess, elder, busy, fine, should: String, toYou: [String], no: No, spoken: [String], plain: [String], areas: [String], aims: [String: String], levels: [String: String], dull: [String], glossary, acts: [[String]], hindi, book, stems, helps, tails, ends: [String], third, later: String, small, happens, besides: [String], sounds: Sounding }
     /// What the reading aloud goes by: tools/talk/sounds.py says what each list is for.
     struct Sounding: Decodable { var keep, not, both, after, maybe, give, endings: [String] }
     /// Whom a verb form speaks of.
@@ -39,7 +41,7 @@ public final class TalkRules: @unchecked Sendable { // nothing here changes once
     }()
     let file: File, forms: [String: Tags], words: Set<String>, english: Set<String>
     let slip: NSRegularExpression, no: NSRegularExpression, loose: [(NSRegularExpression, String)]
-    private let spokenOut: [NSRegularExpression], should: NSRegularExpression, happens: Set<String>, toYou: Set<String>, stems: Set<String>, hindi: Set<String>, small: Set<String>, dull: Set<String>, common: Set<String>, acts: [(NSRegularExpression, String)], odd: NSRegularExpression, howto: NSRegularExpression, howtoNe: NSRegularExpression, means: NSRegularExpression, misses: [String: NSRegularExpression], lost: NSRegularExpression, past: NSRegularExpression, hushed: NSRegularExpression, third: NSRegularExpression, later: NSRegularExpression
+    private let spokenOut: [NSRegularExpression], should: NSRegularExpression, happens: Set<String>, toYou: Set<String>, stems: Set<String>, hindi: Set<String>, small: Set<String>, dull: Set<String>, common: Set<String>, acts: [(NSRegularExpression, String)], odd: NSRegularExpression, howto: NSRegularExpression, howtoNe: NSRegularExpression, means: NSRegularExpression, misses: [String: NSRegularExpression], needs: [(NSRegularExpression, NSRegularExpression, String)], only: [(NSRegularExpression, NSRegularExpression, String)], lost: NSRegularExpression, past: NSRegularExpression, hushed: NSRegularExpression, third: NSRegularExpression, later: NSRegularExpression
     public var version: String { file.version }
     public var people: [String: Person] { file.people }
     public var places: [Place] { file.places }
@@ -55,6 +57,7 @@ public final class TalkRules: @unchecked Sendable { // nothing here changes once
         forms = f; words = all
         should = try NSRegularExpression(pattern: file.should); slip = try NSRegularExpression(pattern: file.slip); no = try NSRegularExpression(pattern: file.no.en, options: [.caseInsensitive]); loose = try file.loose.map { (try NSRegularExpression(pattern: $0[0]), $0[1]) }; spokenOut = try file.spoken.map { try NSRegularExpression(pattern: $0, options: [.caseInsensitive]) }
         stems = Set(file.stems); hindi = Set(file.hindi); small = Set(file.small); dull = Set(file.dull); happens = Set(file.happens); toYou = Set(file.toYou); common = Set(file.plain); odd = try NSRegularExpression(pattern: file.odd, options: [.caseInsensitive])
+        needs = try file.saysIt.needs.map { (try NSRegularExpression(pattern: $0[0]), try NSRegularExpression(pattern: $0[1]), $0[2]) }; only = try file.saysIt.only.map { (try NSRegularExpression(pattern: $0[0]), try NSRegularExpression(pattern: $0[1]), $0[2]) }
         acts = try file.acts.map { (try NSRegularExpression(pattern: $0[0]), $0[1]) }; howto = try NSRegularExpression(pattern: file.howto, options: [.caseInsensitive]); howtoNe = try NSRegularExpression(pattern: file.howtoNe); means = try NSRegularExpression(pattern: file.means, options: [.caseInsensitive]); misses = try file.misses.reduce(into: [:]) { $0[$1.key] = try NSRegularExpression(pattern: $1.value, options: ["person", "story"].contains($1.key) ? [] : [.caseInsensitive]) }; lost = try NSRegularExpression(pattern: file.lost, options: [.caseInsensitive]); past = try NSRegularExpression(pattern: file.past, options: [.caseInsensitive]); hushed = try NSRegularExpression(pattern: file.hush, options: [.caseInsensitive]); third = try NSRegularExpression(pattern: file.third); later = try NSRegularExpression(pattern: file.later)
     }
 
@@ -264,6 +267,13 @@ public final class TalkRules: @unchecked Sendable { // nothing here changes once
     }
     /// "You forgot your umbrella?" after "I forgot my umbrella": they know what they said. "A bike?" is fine. The first sentence counts, when most of its words are theirs and it adds one at most.
     private func has(_ k: String, _ s: String) -> Bool { misses[k]!.firstMatch(in: s, range: NSRange(s.startIndex..., in: s)) != nil }
+    /// "I'll clean it right away" came out as म सिकाउँछु, I'll teach. What the Nepali says that the English doesn't, or the other way round. The same as other() in tools/talk/means.py.
+    func saysElse(_ nepali: String, _ english: String) -> String? {
+        if nepali.isEmpty || english.isEmpty { return nil }
+        let e = english.replacingOccurrences(of: "’", with: "'").lowercased(), finds = { (r: NSRegularExpression, s: String) in r.firstMatch(in: s, range: NSRange(s.startIndex..., in: s)) != nil }
+        if let n = needs.first(where: { finds($0.0, e) && !finds($0.1, nepali) }) { return "no " + n.2 }
+        return only.first { finds($0.0, nepali) && !finds($0.1, e) }?.2
+    }
     /// What's missing in an answer, or nothing: a yes or no, a name, or it gives the order back. The same as miss() in tools/talk/answers.py, where it stands how often it's right.
     func miss(_ means: String, _ english: String) -> String? {
         let all = english.trimmingCharacters(in: .whitespacesAndNewlines), said = Self.sentences(all), first = said.first ?? "", asks = means.contains("?")
@@ -437,6 +447,7 @@ public final class TalkRules: @unchecked Sendable { // nothing here changes once
             let t = tags(Self.plain(v)), l = Self.plain(String(b)); if t.isDisjoint(with: [.i, .we, .order, .nobody]), !happens.contains(Self.plain(v)), !["मलाई", "मेर", "हाम"].contains(where: { l.contains(Self.plain($0)) }) { add(3, "not about me: " + v) }
         }
         if let w = calledWrong(reply, english) { add(3, "not by name: " + w) }
+        if let w = saysElse(reply, english) { add(3, "says something else: " + w) } // then the small model says it, when it says the same thing
         if !english.isEmpty { for (n, w) in Self.names(talk) where english.range(of: "\\b\(n)\\b", options: .regularExpression) != nil && !Self.nepali(reply).contains(where: { $0.unicodeScalars.starts(with: w.unicodeScalars) }) { add(3, "another name: " + w) } }
         // "It's Hari's cat" came out as हरि बिरालो हो।: Hari is a cat.
         for (a, b) in zip(Self.sentences(english), reply.split(whereSeparator: { "।?!".contains($0) }).filter({ !$0.allSatisfy(\.isWhitespace) })) where a.range(of: Self.owner, options: .regularExpression) != nil && !Self.nepali(String(b)).map(Self.plain).contains(where: { p in Self.whose.contains { p.hasSuffix(scalars: $0) } || Self.ours.contains { p.hasPrefix(scalars: $0) } }) { add(3, "whose is it?") }
