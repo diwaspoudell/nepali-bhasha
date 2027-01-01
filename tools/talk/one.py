@@ -76,10 +76,10 @@ def system(who, mind=None, level=""):
 
 
 # What a line does, read off its verb: बन्द गरिदिनुस् न asks them to do it, बनाइदिऊँ? offers it. Without this they give the order back.
-ACTS = [[r"(?<!भन्)(?<!हेर्)(?<!सुन्)(?:नुहोस्|नुस्|नुहोला)(?: न| है| ल)*[ ।.!]*$", "They ask you to do that. Say you'll do it, or why you can't just now."],
-        [r"^(?!.*(?<![\u0900-\u097f])(?:के|कसरी|कहाँ|कहिले|कुन|कति|किन)(?![\u0900-\u097f])).*(?:ऊँ|उँ|ूँ)(?: त| कि| है)*[ ]*\?$", "They ask if they should do that. Say yes please, or better not."],
+ACTS = [[r"(?<!भन्)(?<!हेर्)(?<!सुन्)(?:नुहोस्|नुस्|नुहोला)(?: न| है| ल)*[ ।.!]*$", "They ask you to do that. Say you'll do it, and something about that very thing."],
+        [r"^(?!.*(?<![\u0900-\u097f])(?:के|कसरी|कहाँ|कहिले|कुन|कति|किन)(?![\u0900-\u097f])).*(?:ऊँ|उँ|ूँ)(?: त| कि| है)*(?:,? (?:उसलाई|उनलाई|तपाईंलाई|आमा|बुवा))?[ ]*\?$", "They ask if they should do that. Say yes please, or better not."],
         [r"^(?!.*(?<![\u0900-\u097f])(?:के|कति|कहिले|कहाँ|कुन|को)(?![\u0900-\u097f])).*(?:खानुहुन्छ|पिउनुहुन्छ|खाने|पिउने)(?: त| कि| हो)*[ ]*\?$", "They offer it to you. Take it, or say no thanks."],
-        [r"(?:इ|ि)दिन्छु(?: है| नि| त| ल)*[ ।.!]*$", "They offer to do that for you. Say yes, thank you, or that you'll do it yourself."],
+        [r"(?:इ|ि)दिन्छु(?: है| नि| त| ल)*[ ।.!]*$", "They offer to do that for you. Let them: say yes, and how or what you'd like."],
         [r"(?:पछि|भोलि|फेरि|अर्को) ?(?:भेटौँ|कुरा गरौँ)[^ ]*(?: है| ल)*[ ।.!]*$|^(?:ल|ए|अब|म|त|अहिले|आमा|बुवा|घर|फोन|मलाई|मैले|,| )*(?<![\u0900-\u097f])(?:जान्छु|जानुपर्छ|जानुपर्यो|जानुपर्‍यो|हिँडेँ|निस्किएँ|निस्कन्छु|राख्छु|राखेँ|लागेँ)(?: है| नि| त| अब| ल|,)*[ ।.!]*$", "They are leaving now. Say goodbye the way one does at home, and ask nothing."],
         [r"^(?!.*(?<![\u0900-\u097f])(?:के|कति|कतिवटा|कहिले|कहाँ|कता|को|केको|कहिलेको|कसको|कसले|कसलाई|कसरी|किन|कस्तो|कत्रो|कुन)(?![\u0900-\u097f])).* .*\?$", "They ask whether that's so. Begin with yes or no and their own verb: \"Yes, I went\", never \"Yes, I did\"."]]
 # म खाना खाएँ was read as "I will eat food" three times out of three, and the answer was "what food do you want?". On lines from home it had never seen, "ल्याएँ, फ्रिजमा राखेको छु" became "you brought it" and "झोलामा हालेँ" "put it in the bag".
@@ -114,7 +114,7 @@ def note(talk, mind=None, recall=()):
     elif last and two.LOST.search(l): out.append(f'They didn\'t understand your last line, "{last}". Say it again, shorter and easier, nothing new.')
     if l == two.ENTER: out.append("They said nothing yet, so your first line is only: nothing yet. Your second line opens the talk: tell one thing of your day, or ask about what they told you last time. At most seven words, and they weren't there, so say what it's about. Not \"come in\", not \"sit\".")
     if act(l): out.append(act(l))
-    if (m := mine(l)) and not two.LOST.search(l): out.append("They say it of themselves, by the endings: " + ", ".join(m) + ".")
+    if (m := mine(l)) and not two.LOST.search(l): out.append("By the endings they are the one who does it: " + ", ".join(m) + ".")
     if l != two.ENTER and re.search(ASKED, l) and not two.LOST.search(l): out.append(ASKS)
     if about(l): out.append("Their question isn't about you: it asks about somebody or something else that was just spoken of.")
     if w: out.append("; ".join(f"{a} = {b}" for a, b in w))

@@ -224,7 +224,7 @@ public final class TalkRules: @unchecked Sendable { // nothing here changes once
         if line == file.enter, let topic { out.append("They said nothing yet, so your first line is only: nothing yet. Your second line opens the talk and comes out of this: \(topic). Say one plain thing, at most eight words. What you wonder about, you ask. Of yourself you say I. They weren't there, so say what it's about. Not \"come in\", not \"sit\".") }
         else if line == file.enter { out.append("They said nothing yet, so your first line is only: nothing yet. Your second line opens the talk: tell one thing of your day, or ask about what they told you last time. At most seven words, and they weren't there, so say what it's about. Not \"come in\", not \"sit\".") }
         if let a = act(line) { out.append(a) }
-        let m = mine(line); if !m.isEmpty, !isLost(line) { out.append("They say it of themselves, by the endings: " + m.joined(separator: ", ") + ".") }
+        let m = mine(line); if !m.isEmpty, !isLost(line) { out.append("By the endings they are the one who does it: " + m.joined(separator: ", ") + ".") }
         if line != file.enter, !isLost(line), isAsked(line) { out.append(file.asks) }
         if isAboutSomeoneElse(line) { out.append("Their question isn't about you: it asks about somebody or something else that was just spoken of.") }
         if !hard.isEmpty { out.append(hard.map { "\($0[0]) = \($0[1])" }.joined(separator: "; ")) }
