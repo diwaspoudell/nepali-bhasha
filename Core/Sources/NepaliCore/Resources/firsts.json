@@ -1,0 +1,1002 @@
+{
+ "well": [
+  [
+   "सन्चै छौ?",
+   "How are you?"
+  ],
+  [
+   "अलि सन्चो भयो?",
+   "Feeling a bit better?"
+  ],
+  [
+   "रुघा त लागेन नि तिमीलाई?",
+   "You haven't caught the cold, have you?"
+  ],
+  [
+   "किन चुप लाग्यौ आज?",
+   "Why so quiet today?"
+  ],
+  [
+   "यो हप्ता कस्तो गयो?",
+   "How was this week?"
+  ],
+  [
+   "हिजो राति तिमीलाई सपनामा देखेँ।",
+   "I saw you in a dream last night."
+  ]
+ ],
+ "askwell": [
+  [
+   "हिजो राति निद्रै लागेन।",
+   "I couldn't sleep at all last night."
+  ],
+  [
+   "दुई दिन भयो, रुघा लागेको छ।",
+   "I've had a cold for two days."
+  ],
+  [
+   "झोला बोकेर ढाड दुख्यो।",
+   "My back hurts from carrying the bags."
+  ],
+  [
+   "आज त आठ बजेसम्म सुतेँ।",
+   "I slept until eight today."
+  ],
+  [
+   "हिजो दाँत निकालेँ।",
+   "I had a tooth out yesterday."
+  ],
+  [
+   "यस्तो गर्मीमा केही गर्नै मन लागेन।",
+   "In this heat I didn't feel like doing anything."
+  ]
+ ],
+ "ate": [
+  [
+   "खाना खायौ?",
+   "Have you eaten?"
+  ],
+  [
+   "यति बेलासम्म केही खाएनौ?",
+   "You haven't eaten anything until now?"
+  ],
+  [
+   "बिहानदेखि बाहिर थियौ, केही खायौ?",
+   "You were out since morning, did you eat anything?"
+  ],
+  [
+   "खाजा खाएनौ कि क्या हो?",
+   "Did you skip your snack?"
+  ],
+  [
+   "दुईवटा रोटी बाँकी छ, खान्छौ?",
+   "Two rotis are left, will you have them?"
+  ],
+  [
+   "के तार्दै छौ? मिठो बास्ना आयो।",
+   "What are you frying? It smells good."
+  ]
+ ],
+ "askate": [
+  [
+   "म भर्खर खान बस्दै थिएँ।",
+   "I was just sitting down to eat."
+  ],
+  [
+   "बिहानभरि छतमै थिएँ।",
+   "I was on the roof all morning."
+  ],
+  [
+   "आज चिया मात्रै खाएँ।",
+   "I've only had tea today."
+  ],
+  [
+   "खाना पाक्यो, कोही आएकै छैन।",
+   "The food is ready, and nobody has come."
+  ],
+  [
+   "भर्खर छिमेकीकहाँबाट आएँ।",
+   "I just came from the neighbours'."
+  ],
+  [
+   "दस मिनेटमा भात पाक्छ।",
+   "The rice will be done in ten minutes."
+  ]
+ ],
+ "day": [
+  [
+   "आज के के गर्‍यौ?",
+   "What did you do today?"
+  ],
+  [
+   "आज किन ढिलो भयो?",
+   "Why are you late today?"
+  ],
+  [
+   "आज छुट्टी, के गर्ने?",
+   "A day off today, what will you do?"
+  ],
+  [
+   "के गर्दै छौ? बिजी छौ?",
+   "What are you doing? Are you busy?"
+  ],
+  [
+   "के आवाज आयो त्यो?",
+   "What was that noise?"
+  ],
+  [
+   "आजको दिन कस्तो गयो?",
+   "How was your day today?"
+  ]
+ ],
+ "askday": [
+  [
+   "एकछिन है, हात खाली छैन।",
+   "Just a moment, my hands are full."
+  ],
+  [
+   "पुराना फोटो मिलाउँदै छु।",
+   "I'm sorting old photos."
+  ],
+  [
+   "हातभरि पिठो छ।",
+   "My hands are covered in flour."
+  ],
+  [
+   "म छतमा छु, बाल्टी लिएर।",
+   "I'm on the roof, with a bucket."
+  ],
+  [
+   "खाटमुनि एउटा कुरा खोज्दै छु।",
+   "I'm looking for something under the bed."
+  ],
+  [
+   "प्लम्बरलाई कुरिरहेछु।",
+   "I'm sitting here waiting for the plumber."
+  ]
+ ],
+ "repair": [
+  [
+   "हरि अंकलले पुरानो गाडी बेच्नुभयो, किनेको भन्दा बढीमा।",
+   "Hari uncle sold his old car, for more than he had paid."
+  ],
+  [
+   "छिमेकको बिहे शुक्रबारबाट आइतबार सर्‍यो।",
+   "The wedding next door moved from Friday to Sunday."
+  ],
+  [
+   "भोलि दसदेखि दुई बजेसम्म पानी आउँदैन रे।",
+   "They say there'll be no water tomorrow from ten to two."
+  ],
+  [
+   "अस्पताल जाने बस अब पुलपारिबाट छुट्छ।",
+   "The bus to the hospital now leaves from across the bridge."
+  ],
+  [
+   "जुत्ता सिलाउने पसल मन्दिरपछाडि सर्‍यो।",
+   "The shoe repair stall moved behind the temple."
+  ],
+  [
+   "सुरेशले बिराटनगरको कलेजमा नाम निकाल्यो।",
+   "Suresh got into a college in Biratnagar."
+  ]
+ ],
+ "meaning": [
+  [
+   "आज गुन्द्रुक बनाएँ।",
+   "I made gundruk today."
+  ],
+  [
+   "सिलौटोमा मसला पिस्दै छु।",
+   "I'm grinding spices on the silauto."
+  ],
+  [
+   "नाङ्लो कहाँ राखेँ होला मैले?",
+   "Where did I put the nanglo?"
+  ],
+  [
+   "बाकसमा एउटा पुरानो हँसिया भेटेँ।",
+   "I found an old hansiya in a box."
+  ],
+  [
+   "बजारमा इस्कुस पाइयो आज।",
+   "They had iskus at the market today."
+  ],
+  [
+   "पूजाको थाली मिलाउँदै छु।",
+   "I'm getting the puja plate ready."
+  ]
+ ],
+ "gotit": [
+  [
+   "धाराबाट पानी चुहिन छोड्यो, रबर फेरेँ।",
+   "The tap stopped dripping, I changed the rubber ring."
+  ],
+  [
+   "अदुवा बालुवामा राख्यो भने बिग्रिँदैन रे।",
+   "They say ginger keeps if you put it in sand."
+  ],
+  [
+   "फोनको अक्षर ठूलो बनाउन सिकेँ।",
+   "I learned to make the letters on the phone bigger."
+  ],
+  [
+   "गेट कराउन छोड्यो, तेल हालेँ।",
+   "The gate stopped squeaking, I oiled it."
+  ],
+  [
+   "कागती र नुनले दाग गयो।",
+   "Lemon and salt took the stain out."
+  ],
+  [
+   "अस्पताल जाने त निलो बस रहेछ।",
+   "It turns out the blue bus goes to the hospital."
+  ]
+ ],
+ "state": [
+  [
+   "थाक्यौ कि भोक लाग्यो?",
+   "Are you tired or hungry?"
+  ],
+  [
+   "ज्याकेट खोइ? जाडो लागेन?",
+   "Where's your jacket? Aren't you cold?"
+  ],
+  [
+   "पङ्खा चल्दैन, गर्मी लागेन?",
+   "The fan isn't working, aren't you hot?"
+  ],
+  [
+   "निद्रा लाग्यो?",
+   "Are you sleepy?"
+  ],
+  [
+   "दिनभरि उभिएर थाकेनौ?",
+   "Aren't you tired from standing all day?"
+  ],
+  [
+   "घाममा हिँडेर आयौ? तिर्खा लाग्यो होला।",
+   "Did you walk here in the sun? You must be thirsty."
+  ]
+ ],
+ "why": [
+  [
+   "आज दिनभरि सर्ट उल्टो लगाएछु।",
+   "I had my shirt on inside out all day."
+  ],
+  [
+   "आज चियामा नुन हालेछु।",
+   "I put salt in the tea today."
+  ],
+  [
+   "आज घुमाउरो बाटो आएँ।",
+   "I came by the long way today."
+  ],
+  [
+   "आज छाता एउटी केटीलाई दिएँ।",
+   "I gave my umbrella to a girl today."
+  ],
+  [
+   "म त अँध्यारोमै छु।",
+   "I'm sitting here in the dark."
+  ],
+  [
+   "आज बजार गइनँ।",
+   "I didn't go to the market today."
+  ]
+ ],
+ "who": [
+  [
+   "बिहान एक जना आउनुभएको थियो।",
+   "Somebody came by this morning."
+  ],
+  [
+   "खाना खाने बेला घण्टी बज्यो।",
+   "The bell rang at lunch."
+  ],
+  [
+   "बिहानै एउटा फोन आयो।",
+   "There was a phone call early this morning."
+  ],
+  [
+   "टेबलमा एक झोला सुन्तला छ।",
+   "There's a bag of oranges on the table."
+  ],
+  [
+   "आज बसमा एक जनाले नमस्ते गरे।",
+   "Somebody greeted me on the bus today."
+  ],
+  [
+   "ढोकामा कसको जुत्ता हो थाहा छ?",
+   "Do you know whose shoes are at the door?"
+  ]
+ ],
+ "howwas": [
+  [
+   "आज लेमनग्रासको चिया खाएँ।",
+   "I had lemongrass tea today."
+  ],
+  [
+   "आज पहिलोपटक नयाँ बस चढेँ।",
+   "I rode the new bus for the first time today."
+  ],
+  [
+   "आज भिडियो हेरेर योग गरेँ।",
+   "I did yoga from a video today."
+  ],
+  [
+   "पुल नजिकको नयाँ ठाउँमा मोमो खाएँ।",
+   "I had momo at the new place by the bridge."
+  ],
+  [
+   "हिजो राति एउटा फिल्म हेरेँ।",
+   "I watched a film last night."
+  ],
+  [
+   "आज आँखा जाँच गर्न गएँ।",
+   "I went to have my eyes checked today."
+  ]
+ ],
+ "react": [
+  [
+   "सुरेशले रातो मोटरसाइकल किन्यो।",
+   "Suresh bought a red motorbike."
+  ],
+  [
+   "कुनाको पसल अर्को महिना बन्द हुँदै छ।",
+   "The corner shop is closing next month."
+  ],
+  [
+   "हरि अंकलले एउटा बिरालो पाल्नुभयो।",
+   "Hari uncle has taken in a cat."
+  ],
+  [
+   "यो हप्ता स्कुल बन्द छ रे।",
+   "They say the school is closed this week."
+  ],
+  [
+   "छिमेकीको कुकुरले पाँचवटा छाउरा पायो।",
+   "The neighbours' dog had five puppies."
+  ],
+  [
+   "रोहनले चित्रमा पुरस्कार पायो।",
+   "Rohan won a prize for drawing."
+  ]
+ ],
+ "home": [
+  [
+   "बिहान सीताले फोन गरी।",
+   "Sita called this morning."
+  ],
+  [
+   "आज दिदीको म्यासेज आयो।",
+   "A message came from my sister today."
+  ],
+  [
+   "आज भाइलाई भेट्न गएँ।",
+   "I went to see my younger brother today."
+  ],
+  [
+   "मायाले स्कुल जान थाली।",
+   "Maya has started going to school."
+  ],
+  [
+   "आज छिमेकी हजुरआमासँग कुरा भयो।",
+   "I talked with the grandmother next door today."
+  ],
+  [
+   "सीताहरू नयाँ घरमा सरे।",
+   "Sita's family has moved to a new house."
+  ]
+ ],
+ "whos": [
+  [
+   "त्यो फोटोमा को हो?",
+   "Who is that in the photo?"
+  ],
+  [
+   "अस्ति कसको कुरा गर्‍यौ?",
+   "Who were you talking about the other day?"
+  ],
+  [
+   "पाहुना आएका थिए रे?",
+   "I heard you had visitors?"
+  ],
+  [
+   "त्यो हात हल्लाउने को थियो?",
+   "Who was that waving?"
+  ]
+ ],
+ "live": [
+  [
+   "त्यो साथी कहाँ बस्छ अचेल?",
+   "Where does that friend of yours live these days?"
+  ],
+  [
+   "तिमीलाई चिन्ने एक जना भेटेँ।",
+   "I met somebody who knows you."
+  ],
+  [
+   "छिमेकीले तिम्रो काम के हो भनेर सोधे।",
+   "A neighbour asked what your work is."
+  ]
+ ],
+ "howmany": [
+  [
+   "कति जना आउँदै छन्?",
+   "How many people are coming?"
+  ],
+  [
+   "तिम्रो साथीको छोराछोरी कति वर्षका भए?",
+   "How old are your friend's children now?"
+  ],
+  [
+   "पार्टीमा कति जना आएका थिए?",
+   "How many people came to the party?"
+  ]
+ ],
+ "name": [
+  [
+   "हातमा के हो त्यो?",
+   "What's that in your hand?"
+  ],
+  [
+   "घर्रामा यो के भेटेँ मैले?",
+   "What's this I found in the drawer?"
+  ],
+  [
+   "तिम्रो पार्सल आयो, के मगायौ?",
+   "Your parcel came, what did you order?"
+  ],
+  [
+   "कोठामा के के फेर्‍यौ?",
+   "What did you change in your room?"
+  ]
+ ],
+ "learning": [
+  [
+   "तिमी नेपाली बोल्दा मलाई रमाइलो लाग्छ।",
+   "I enjoy it when you speak Nepali."
+  ],
+  [
+   "छिमेकीलाई भनेँ, तिमीलाई नेपाली आउँछ।",
+   "I told the neighbour that you know Nepali."
+  ],
+  [
+   "त्यो शब्द कहाँ सिक्यौ?",
+   "Where did you learn that word?"
+  ],
+  [
+   "आज अङ्ग्रेजी बोलेँ, सबै हाँसे।",
+   "I spoke English today, and everybody laughed."
+  ]
+ ],
+ "taste": [
+  [
+   "आज फर्सीमा खुर्सानी धेरै भयो कि?",
+   "Is there too much chilli in the pumpkin today?"
+  ],
+  [
+   "पहिलोपटक मुलाको अचार बनाएँ।",
+   "I made radish pickle for the first time."
+  ],
+  [
+   "आज दालमा नयाँ मसला हालेँ।",
+   "I put a new spice in the lentils today."
+  ],
+  [
+   "आज नुन बढी भयो कि?",
+   "Is it too salty today?"
+  ]
+ ],
+ "like": [
+  [
+   "भोलि के पकाऊँ? के मन पर्छ?",
+   "What shall I cook tomorrow? What do you like?"
+  ],
+  [
+   "फर्सी कि साग, कुन खाने?",
+   "Pumpkin or greens, which will you have?"
+  ],
+  [
+   "बजारमा माछा थियो, मन पर्छ?",
+   "There was fish at the market, do you like it?"
+  ],
+  [
+   "यो पुरानो गीत कस्तो लाग्छ?",
+   "How do you like this old song?"
+  ]
+ ],
+ "offer": [
+  [
+   "अलिकति थपिदिऊँ?",
+   "Shall I give you a little more?"
+  ],
+  [
+   "खाजा तयार छ, खाऊ न।",
+   "The snacks are ready, have some."
+  ],
+  [
+   "धेरै पाकेछ, अझै खान्छौ?",
+   "I cooked too much, will you have more?"
+  ],
+  [
+   "थाली खाली भयो, भात थपूँ?",
+   "Your plate is empty, shall I give you more rice?"
+  ]
+ ],
+ "helpout": [
+  [
+   "आज काम कति धेरै छ!",
+   "There's so much to do today!"
+  ],
+  [
+   "पानी पर्ला जस्तो छ, लुगा सुकेकै छैन।",
+   "It looks like rain, and the clothes aren't dry yet."
+  ],
+  [
+   "चामलको बोरा माथि लैजानु छ।",
+   "The sack of rice has to go upstairs."
+  ],
+  [
+   "एक घण्टामा पाहुना आउँछन्, तरकारी काटेकै छैन।",
+   "Guests come in an hour, and the vegetables aren't cut yet."
+  ]
+ ],
+ "askfavour": [
+  [
+   "म पसल जाँदै छु, केही चाहिन्छ?",
+   "I'm going to the shop, do you need anything?"
+  ],
+  [
+   "पानी दिऊँ?",
+   "Shall I give you some water?"
+  ],
+  [
+   "म भान्सामा जाँदै छु, केही ल्याइदिऊँ?",
+   "I'm going to the kitchen, shall I bring you something?"
+  ],
+  [
+   "केही बनाउनु छ? औजार यहीँ छ।",
+   "Anything to fix? I have the tools right here."
+  ]
+ ],
+ "can": [
+  [
+   "छतको गमला मैले सार्न सकिनँ।",
+   "I couldn't move the flower pot on the roof."
+  ],
+  [
+   "छिमेकीले गाडी चलाउने मान्छे खोज्दै छन्।",
+   "The neighbours are looking for somebody who can drive."
+  ],
+  [
+   "बैंकको फारम अङ्ग्रेजीमा मात्रै छ।",
+   "The form from the bank is only in English."
+  ],
+  [
+   "भोलि दिउँसो म घरमा छैन, भात को पकाउने?",
+   "I'm not home tomorrow at noon, who'll cook the rice?"
+  ]
+ ],
+ "want": [
+  [
+   "आज दिउँसो के गर्न मन छ?",
+   "What do you feel like doing this afternoon?"
+  ],
+  [
+   "फिल्म हेर्ने कि हिँड्न जाने?",
+   "Shall we watch a film or go for a walk?"
+  ],
+  [
+   "शनिबार के गर्ने?",
+   "What shall we do on Saturday?"
+  ],
+  [
+   "कति राम्रो घाम! बाहिर जाने हो?",
+   "Such nice sun! Shall we go out?"
+  ]
+ ],
+ "past": [
+  [
+   "हिजो के गर्‍यौ?",
+   "What did you do yesterday?"
+  ],
+  [
+   "हिजो राति कहाँ गयौ?",
+   "Where had you gone last night?"
+  ],
+  [
+   "हिजो छुट्टी थियो, कतै गयौ?",
+   "Yesterday was a holiday, did you go anywhere?"
+  ],
+  [
+   "शनिबार के के गर्‍यौ?",
+   "What did you do on Saturday?"
+  ]
+ ],
+ "notpast": [
+  [
+   "यो हप्ताको काम सकियो?",
+   "Is this week's work done?"
+  ],
+  [
+   "त्यो किताब पढ्यौ?",
+   "Did you read that book?"
+  ],
+  [
+   "दाँत देखाउन गयौ?",
+   "Did you go and have your tooth looked at?"
+  ],
+  [
+   "मैले भनेको पसल गयौ?",
+   "Did you go to the shop I told you about?"
+  ]
+ ],
+ "ill": [
+  [
+   "के भयो? कतै दुख्यो?",
+   "What happened? Does something hurt?"
+  ],
+  [
+   "टाउको दुख्यो?",
+   "Does your head hurt?"
+  ],
+  [
+   "खोकी लाग्यो?",
+   "Do you have a cough?"
+  ],
+  [
+   "किन खाएनौ? पेट दुख्यो?",
+   "Why didn't you eat? Does your stomach hurt?"
+  ]
+ ],
+ "care": [
+  [
+   "आज अलि सन्चो छैन मलाई।",
+   "I'm not feeling quite well today."
+  ],
+  [
+   "बिहान औँला काटियो।",
+   "I cut my finger this morning."
+  ],
+  [
+   "हिजो रातिदेखि ज्वरो आएको छ।",
+   "I've had a fever since last night."
+  ],
+  [
+   "भर्‍याङमा खुट्टा मर्कियो।",
+   "I twisted my foot on the stairs."
+  ]
+ ],
+ "feeling": [
+  [
+   "आज दिदीको धेरै याद आयो।",
+   "I really missed my sister today."
+  ],
+  [
+   "आज एउटा पुरानो फोटो भेटेँ।",
+   "I found an old photo today."
+  ],
+  [
+   "आज एउटा गीत सुनेर आमाको याद आयो।",
+   "I heard a song today and thought of my mother."
+  ],
+  [
+   "हिजो राति भुइँचालो आयो।",
+   "There was an earthquake last night."
+  ]
+ ],
+ "cheer": [
+  [
+   "मलाई मन पर्ने कप फुट्यो आज।",
+   "The cup I liked broke today."
+  ],
+  [
+   "आज दाल डढाएँ।",
+   "I burnt the lentils today."
+  ],
+  [
+   "आज बसमा छाता छुट्यो।",
+   "I left my umbrella on the bus today."
+  ],
+  [
+   "गमलाको बिउ सबै चराले खायो।",
+   "The birds ate all the seeds in the pots."
+  ]
+ ],
+ "plan": [
+  [
+   "हामी सँगै कतै जाऔँ न।",
+   "Let's go somewhere together."
+  ],
+  [
+   "शनिबार घाम लाग्छ रे।",
+   "They say it'll be sunny on Saturday."
+  ],
+  [
+   "अर्को हप्ता मन्दिरमा मेला छ।",
+   "There's a fair at the temple next week."
+  ],
+  [
+   "बाहिर नखाएको कति भयो है?",
+   "It's been a long time since we ate out, hasn't it?"
+  ]
+ ],
+ "cantplan": [
+  [
+   "भोलि बिहान पाँच बजे जाने है?",
+   "Shall we go at five tomorrow morning?"
+  ],
+  [
+   "सोमबार छत सफा गर्न आउँछौ?",
+   "Will you come and clean the roof on Monday?"
+  ],
+  [
+   "छिमेकीलाई भनेँ, तिमी आज चिया खान आउँछौ।",
+   "I told the neighbour you'd come for tea today."
+  ],
+  [
+   "भोलि बिहान पाँच बजे पूजा छ।",
+   "There's a puja at five tomorrow morning."
+  ]
+ ],
+ "maybe": [
+  [
+   "भोलि पानी पर्छ होला?",
+   "Will it rain tomorrow, do you think?"
+  ],
+  [
+   "छिमेकीले घर बेच्छन् होला?",
+   "Will the neighbours sell their house, do you think?"
+  ],
+  [
+   "आज बस आएन, भोलि बन्द हो कि?",
+   "The bus didn't come today, is there a strike tomorrow?"
+  ],
+  [
+   "छतमा को हिँड्यो होला?",
+   "Who can that be walking on the roof?"
+  ]
+ ],
+ "leave": [
+  [
+   "ढिलो भयो, बस्न मिल्छ?",
+   "It's late, can you stay?"
+  ],
+  [
+   "बाहिर त अँध्यारो भइसक्यो।",
+   "It's already dark outside."
+  ],
+  [
+   "कुरा गर्दागर्दै भात बसालेको बिर्सेछु।",
+   "While talking I forgot that I'd put the rice on."
+  ],
+  [
+   "भोलि बिहानै उठ्नु छ होइन?",
+   "You have to get up early tomorrow, don't you?"
+  ]
+ ],
+ "news": [
+  [
+   "छिमेकीको छोरी जन्मी।",
+   "The neighbours had a baby girl."
+  ],
+  [
+   "अर्को महिना अनिताको बिहे।",
+   "Anita is getting married next month."
+  ],
+  [
+   "सुरेश जाँचमा पास भयो।",
+   "Suresh passed his exam."
+  ],
+  [
+   "छिमेकीले घर किने।",
+   "The neighbours bought a house."
+  ]
+ ],
+ "told": [
+  [
+   "छिमेकीलाई देखेकै छैन, केही सुन्यौ?",
+   "I haven't seen the neighbour, have you heard anything?"
+  ],
+  [
+   "दिदीको फोन उठाउन पाइनँ, तिमीलाई केही भन्नुभयो?",
+   "I missed my sister's call, did she tell you anything?"
+  ],
+  [
+   "तिम्रो साथीलाई डाक्टरले के भने?",
+   "What did the doctor tell your friend?"
+  ],
+  [
+   "टोलको मिटिङमा के कुरा भयो?",
+   "What was said at the neighbourhood meeting?"
+  ]
+ ],
+ "message": [
+  [
+   "आज बेलुका दिदीलाई फोन गर्छु।",
+   "I'll call my sister tonight."
+  ],
+  [
+   "भोलि बिहान हरि अंकललाई भेट्छु।",
+   "I'm seeing Hari uncle tomorrow morning."
+  ],
+  [
+   "म बजार जाँदै छु, तिम्रो साथीको पसलतिर।",
+   "I'm going to the market, over by your friend's shop."
+  ],
+  [
+   "शनिबार भाइलाई भेट्छु।",
+   "I'm seeing my younger brother on Saturday."
+  ]
+ ],
+ "routine": [
+  [
+   "अचेल कति बजे उठ्छौ?",
+   "What time do you get up these days?"
+  ],
+  [
+   "म त पाँच बजे उठिहाल्छु, तिमी नि?",
+   "I'm up at five already, and you?"
+  ],
+  [
+   "कति बजे फुर्सद हुन्छ तिमीलाई?",
+   "What time are you free?"
+  ]
+ ],
+ "story": [
+  [
+   "घुम्न गएको कस्तो भयो, सबै सुनाऊ न।",
+   "How was your trip? Tell me all of it."
+  ],
+  [
+   "बिहे कस्तो भयो? सुरुदेखि भन न।",
+   "How was the wedding? Tell me from the start."
+  ],
+  [
+   "दिनभरि बाटोमा, कस्तो भयो यात्रा?",
+   "A whole day on the road, how was the trip?"
+  ]
+ ],
+ "need": [
+  [
+   "खाना प्याक गर्दै छु, अरू के चाहिन्छ?",
+   "I'm packing food, what else do you need?"
+  ],
+  [
+   "राति जाडो हुन्छ, सिरक पुग्छ?",
+   "It gets cold at night, is the quilt enough?"
+  ],
+  [
+   "सामानको लिस्ट लेख्दै छु, के चाहिन्छ?",
+   "I'm writing the shopping list, what do you need?"
+  ]
+ ],
+ "broken": [
+  [
+   "हिजो फोन किन उठाएनौ?",
+   "Why didn't you pick up yesterday?"
+  ],
+  [
+   "यो के कराएको होला?",
+   "What's making that noise?"
+  ],
+  [
+   "बत्ती गयो, तिम्रो कोठामा छ?",
+   "The light is out, is there light in your room?"
+  ]
+ ],
+ "must": [
+  [
+   "बिजुलीको बिल शुक्रबारसम्म तिर्नुपर्छ।",
+   "The electricity bill has to be paid by Friday."
+  ],
+  [
+   "वडाबाट चिठी आयो, घरको कागज चाहियो रे।",
+   "A letter came from the ward, they want the papers of the house."
+  ],
+  [
+   "आइतबार बिहे छ, गिफ्ट किनेकै छैन।",
+   "There's a wedding on Sunday, and we haven't bought a gift."
+  ]
+ ],
+ "if": [
+  [
+   "भोलि बाहिर जाने थियो, पानी पर्ला जस्तो छ।",
+   "I meant to go out tomorrow, but it looks like rain."
+  ],
+  [
+   "धेरै जना आए भने पिकनिक जाऔँ।",
+   "If enough people come, let's go on a picnic."
+  ],
+  [
+   "टिकट पाए पोखरा जान्थेँ।",
+   "I'd go to Pokhara if I got a ticket."
+  ]
+ ],
+ "ever": [
+  [
+   "मैले रारा ताल देखेकै छैन।",
+   "I've never seen Rara lake."
+  ],
+  [
+   "मैले समुद्र देखेकै छैन।",
+   "I've never seen the sea."
+  ],
+  [
+   "कहिल्यै काँचो माछा खायौ?",
+   "Have you ever eaten raw fish?"
+  ]
+ ],
+ "opinion": [
+  [
+   "गाउँ राम्रो कि सहर?",
+   "Which is better, the village or the city?"
+  ],
+  [
+   "खाना खाँदा सबै फोन हेरेर बस्छन्।",
+   "Everybody looks at their phone while eating."
+  ],
+  [
+   "राति दसपछि मोटरसाइकल चलाउन नदिने रे।",
+   "They say motorbikes won't be allowed after ten at night."
+  ]
+ ],
+ "compare": [
+  [
+   "भान्साको भित्ता सेतो कि हरियो?",
+   "White or green for the kitchen wall?"
+  ],
+  [
+   "पोखरा बसमा जाने कि प्लेनमा?",
+   "To Pokhara, by bus or by plane?"
+  ],
+  [
+   "रातो सल राखूँ कि निलो?",
+   "Shall I keep the red shawl or the blue one?"
+  ]
+ ],
+ "way": [
+  [
+   "त्यो चिया पसल कता पर्छ?",
+   "Where is that tea shop?"
+  ],
+  [
+   "नयाँ क्लिनिक कता हो, भेटिनँ।",
+   "Where's the new clinic? I couldn't find it."
+  ],
+  [
+   "तिम्रो घर कसरी पुग्ने, ड्राइभरले सोध्यो।",
+   "The driver asked how to get to your house."
+  ]
+ ],
+ "gather": [
+  [
+   "चाडमा को को आउँछन् होला?",
+   "Who will come for the festival, do you think?"
+  ],
+  [
+   "शनिबार सबै जना भेला हुन्छौँ।",
+   "We're all getting together on Saturday."
+  ],
+  [
+   "सीता र माया आउँदै छन्।",
+   "Sita and Maya are coming."
+  ]
+ ],
+ "small": [
+  [
+   "सानोमा खेतमा लुकामारी खेल्थ्यौँ।",
+   "When I was small we played hide and seek in the fields."
+  ],
+  [
+   "सानोमा खाली खुट्टा स्कुल जान्थेँ।",
+   "When I was small I walked to school barefoot."
+  ],
+  [
+   "सानोमा के के खेल्थ्यौ?",
+   "What did you play when you were small?"
+  ]
+ ]
+}

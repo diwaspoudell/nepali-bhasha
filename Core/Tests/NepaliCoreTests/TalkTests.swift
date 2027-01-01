@@ -44,9 +44,10 @@ struct TalkTests {
         #expect(rules.called("काका आए।", after: "मेरो काका आउनुभयो") == "काका आउनुभयो।"); #expect(rules.file.one.contains("Mina aunty") && !rules.file.one.contains("{called}"))
         #expect(["भात राम्रो छ कि?", "ठिकै छौ कि?", "घरमा छ कि छैन?", "चिया चाहिएको छ?", "थकित छौ?", "कुकुरहरू एकदमै सानो छ।", "तरकारी हेरिरहेको थिएँ।", "म बसिरहेको छु।", "सीता आउनु भयो।", "हेरचाह गर त।", "के कस्तो?", "बाटोमा सतर्क रह।", "आज व्यस्त थियौ?", "बच्चाको हेरचाह गर न।"].map { rules.straight($0, after: "x") } == ["भात राम्रो छ?", "ठिकै छौ?", "घरमा छ कि छैन?", "चिया चाहियो?", "थाक्यौ?", "कुकुरहरू एकदमै साना छन्।", "तरकारी हेर्दै थिएँ।", "म बसिरहेको छु।", "सीता आउनुभयो।", "राम्ररी जाऊ है।", "कस्तो?", "राम्ररी जाऊ है।", "आज बिजी थियौ?", "बच्चाको हेरचाह गर न।"])
         #expect(rules.straight("ठिकै छ त।", after: "मिना आन्टी कस्तो हुनुहुन्छ?") == "ठिकै हुनुहुन्छ त।" && rules.straight("ठिकै छ।", after: "तिम्रो घर कस्तो छ?") == "ठिकै छ।")
+        #expect([("मैले लगाएको।", "स्वेटर लगाउनुभयो?"), ("होइन सुरेशले लगाउँदैन।", "हेलमेट लगाउँछ?"), ("होइन त, काटेको छैन।", "टोक्यो?"), ("मैले भनेको हो।", "x"), ("होइन।", "x")].map { rules.straight($0.0, after: $0.1) } == ["लगाएको छु।", "सुरेशले लगाउँदैन।", "काटेको छैन।", "मैले भनेको हो।", "होइन।"])
         #expect(rules.isUnclear("बुझिनँ") && rules.isUnclear("त्यो भनेको के हो?") && !rules.isUnclear("हजुर?") && !rules.isUnclear("फेरि भन्नुस् न")); #expect(rules.act("म भाँडा माझिदिन्छु।")?.contains("offer to do that") == true)
         #expect(["हेलमेट लगाउँछ कि नाइँ?", "सुक्यो त?", "के खायो उसले", "खाना खानुभयो?", "भोक लाग्यो?", "तिमी जान्छौ?", "यो के हो?", "रोहन आयो"].map(rules.isAboutSomeoneElse) == [true, true, true, false, false, false, false, false])
-        #expect(["म खाना खाएँ", "चिया खाएँ नि।", "भात खान्छु", "को आयो?"].map { rules.note([TalkTurn(learner: $0)]).contains("Their last verb is past") } == [true, true, false, false])
+        #expect(["म खाना खाएँ", "ल्याएँ, फ्रिजमा राखेको छु।", "को आयो?", "म घरमा छु", "खाइनँ नि"].map(rules.mine) == [["खाएँ = I did"], ["ल्याएँ = I did", "राखेको छु = I have done"], [], [], ["खाइनँ = I didn't"]])
         for w in ["aama", "buwa"] { #expect(!(rules.people[w]!.always + rules.people[w]!.wants).contains { $0.contains("Mrs") || $0.contains("nephew") }) }
         for l in TalkCourse.shared.lessons.flatMap(\.abilities).flatMap(\.topics) { #expect(!["Mrs", "Mr.", "nephew", "niece", "cousin"].contains(where: l.contains), "\(l)") }
     }
@@ -116,6 +117,15 @@ struct TalkTests {
         var other = made; other.bonds[p.person] = "my partner's mother"; #expect(other.opening(p.person, "", noon) == nil); other = made; other.forget(p.person); #expect(other.opening(p.person, "", noon) == nil)
         #expect(try JSONDecoder().decode(Household.self, from: JSONEncoder().encode(made)) == made)
         #expect(try JSONDecoder().decode(Household.self, from: Data(#"{"bonds":{},"calls":{},"members":{},"family":[],"owed":[]}"#.utf8)) == Household()) // as build 22 kept it
+    }
+    /// Nobody had time to think of a line: then one is there for whatever the talk makes room for, another one each time, and the model goes on from it.
+    @MainActor @Test func thereIsAlwaysALineToBeginWith() async throws {
+        let c = TalkCourse.shared; for k in c.order where c[k]!.with == nil { #expect(c.firsts[k]?.count == c[k]!.topics.count, "\(k)") }
+        let p = rules.places[0], m = Told([said("I slept well.", "राम्रो सुतेँ।", means: "how are you")]), t = FreeTalk(p, mind: m); #expect(t.lastLine == nil)
+        let l = try #require(t.beginAtOnce()); #expect(l.ne == c.firsts[t.room!]![0][0]); #expect(!l.ro.isEmpty); #expect(t.lastLine == l); #expect(await m.loaded.isEmpty); #expect(await m.asked.isEmpty); #expect(t.beginAtOnce() == nil)
+        try await t.settle(); #expect(await m.loaded.last!.messages.last!.text.contains(l.en)); #expect(try await t.answer("कस्तो हुनुहुन्छ?").line.ne == "राम्रो सुतेँ।")
+        var h = t.close(); #expect(FreeTalk(p, home: h, mind: m).beginAtOnce()?.ne != l.ne); h.bonds[p.person] = "my mother"
+        let day = try await FreeTalk(p, home: h, mind: Told(["I bought ginger.\nI paid the milk bill."])).thinkOfTheDay(); #expect(day.members[p.person]?.days.values.first?.count == 2)
     }
     /// A first line that doesn't come back as what it was meant to be isn't said.
     @MainActor @Test func anOddFirstLineIsNeverHeard() async throws {

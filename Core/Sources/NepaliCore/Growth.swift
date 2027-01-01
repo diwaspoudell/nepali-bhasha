@@ -12,14 +12,18 @@ public struct TalkCourse: Sendable {
     public struct Small: Decodable, Sendable { public var id, word, shows, says, line: String }
     private struct File: Decodable { var wants: [String: [String]], lessons: [Lesson], small: [Small] }
 
-    public static let shared: TalkCourse = { do { return try TalkCourse(Data(contentsOf: Bundle.module(named: "abilities"))) } catch { fatalError("abilities.json can't be read: \(error)") } }()
+    public static let shared: TalkCourse = { do { return try TalkCourse(Data(contentsOf: Bundle.module(named: "abilities")), firsts: Data(contentsOf: Bundle.module(named: "firsts"))) } catch { fatalError("abilities.json can't be read: \(error)") } }()
     /// In the course's order.
     public let order: [String]
     public let small: [Small]
     let lessons: [Lesson], wants: [String: [String]], all: [String: (lesson: Int, ability: Ability)]
     private let patterns: [String: NSRegularExpression], answers: [(String, NSRegularExpression)], shorts: [String: NSRegularExpression], little: [String: NSRegularExpression]
 
-    init(_ d: Data) throws {
+    /// For every topic of an ability, in the same order, what the person opens with: Nepali and English. From design/talk/firsts.txt.
+    let firsts: [String: [[String]]]
+
+    init(_ d: Data, firsts x: Data) throws {
+        firsts = try JSONDecoder().decode([String: [[String]]].self, from: x)
         let f = try JSONDecoder().decode(File.self, from: d); lessons = f.lessons; wants = f.wants; small = f.small; little = try Dictionary(uniqueKeysWithValues: f.small.map { ($0.id, try NSRegularExpression(pattern: Self.starts($0.shows))) })
         var o: [String] = [], a: [String: (lesson: Int, ability: Ability)] = [:], p: [String: NSRegularExpression] = [:], t: [(String, NSRegularExpression)] = [], h: [String: NSRegularExpression] = [:]
         for (i, l) in f.lessons.enumerated() { for x in l.abilities { o.append(x.id); a[x.id] = (i, x); p[x.id] = try NSRegularExpression(pattern: Self.starts(x.shows)); if let to = x.to { t.append((x.id, try NSRegularExpression(pattern: to, options: [.caseInsensitive]))) }; if let y = x.short { h[x.id] = try NSRegularExpression(pattern: Self.starts(y)) } } } // a pattern begins where a word begins
@@ -65,6 +69,8 @@ public struct Growth: Codable, Sendable, Equatable {
     public private(set) var n = 0, marks: [String: Mark] = [:], tried: [String: Int] = [:]
     /// What each of them had on their mind in the talks before: a week later the neighbour's cat is still there. And how many talks an aim had, and how many in a row it didn't come off. Not there in what older versions kept.
     private var told: [String: [String]]?, times: [String: Int]?, missed: [String: Int]?
+    /// A talk that was left after a line or two counts for nothing, but it began, and the next one shouldn't begin with the same words. What the last talk began for, and how many beginnings were used up that way.
+    private var begun: String?, turns: [String: Int]?
     /// What the last talk was to make room for.
     public private(set) var last: String?
     /// What they managed alone for the first time in the last talk, and who it was with.
@@ -107,7 +113,15 @@ public struct Growth: Codable, Sendable, Equatable {
     static func fact(_ t: String) -> String? { t.range(of: "\\b(wonder|don't know|didn't know|aren't sure|isn't sure|can't decide|would like|You'd|you'd|You want|your mind)\\b", options: .regularExpression) != nil ? nil : t.components(separatedBy: " Begin ")[0] }
     func told(_ who: String) -> [String] { told?[who] ?? [] }
     /// What the person has on their mind when a talk makes room for this. Another time it's mostly something else, and it stays the same until such a talk was held.
-    func topic(_ k: String, _ c: TalkCourse = .shared) -> String? { c[k].map { $0.topics[(times?[k] ?? 0) % $0.topics.count] } }
+    func topic(_ k: String, _ c: TalkCourse = .shared) -> String? { c[k].map { $0.topics[place(k) % $0.topics.count] } }
+    private func place(_ k: String) -> Int { (times?[k] ?? 0) + (turns?[k] ?? 0) }
+    mutating func begins(_ k: String) {
+        let now = { (g: Growth) in "\(k) \(g.times?[k] ?? 0)" }; if begun == now(self) { turns = (turns ?? [:]).merging([k: 1], uniquingKeysWith: +) }; begun = now(self)
+    }
+    /// A line for that, in case nobody had time to think of one: written beforehand, and read by two of us.
+    func first(_ k: String, _ c: TalkCourse = .shared) -> Line? {
+        guard let x = c.firsts[k], !x.isEmpty else { return nil }; let l = x[place(k) % x.count]; return Line(ne: l[0], ro: Sounds.latin(l[0]), en: l[1])
+    }
     /// The little word to explain after the last talk, with a checked line that has it.
     public func explains(_ c: TalkCourse = .shared) -> String? {
         guard let x = c.small.first(where: { $0.id == word }), let l = Checked.shared.meaning(of: x.line) else { return nil }

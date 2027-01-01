@@ -66,6 +66,7 @@ public struct Household: Codable, Sendable, Equatable {
     mutating func grow(_ who: String, _ x: Noticing, aim: String?, about: String, heard: [String] = []) {
         var g = growth; g.note(who, [who, aim ?? "", about].joined(separator: "/"), alone: x.alone, helped: x.helped, aim: x.count > 2 || aim.map(x.alone.contains) == true ? aim : nil, heard: heard); growth = g // two lines were no chance to get there
     }
+    mutating func begins(_ aim: String) { var g = growth; g.begins(aim); growth = g }
     /// One sentence after a talk, or nothing when there was nothing new in it.
     public func afterTalk(_ wants: [String] = []) -> String? { growth.says(next: aim(growth.who, wants)) ?? growth.explains() }
 

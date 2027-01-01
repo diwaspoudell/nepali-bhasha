@@ -19,6 +19,55 @@ import UIKit
         #expect(Store(file: f).learner.isNew)
         #expect(FileManager.default.fileExists(atPath: f.appendingPathExtension("unreadable").path))
     }
+    /// A model as it is on an iPhone: one conversation at a time, and whoever opens another takes it away from the one before. It's slow on purpose.
+    private actor One: Mind {
+        var whose = 0, opened = 0, trouble = 0, slowly = 0.05, log: [String] = []
+        init(trouble: Int = 0, slowly: Double = 0.05) { self.trouble = trouble; self.slowly = slowly }
+        private func rest() async { try? await Task.sleep(for: .seconds(slowly)) }
+        func write(_ r: Request, seed: Int) async throws -> String { log.append("writes"); await rest(); try Task.checkCancellation(); return "I washed the blanket." }
+        func load(_ r: Request) async throws { log.append("reads"); await rest(); try Task.checkCancellation(); opened += 1; whose = opened }
+        func isLoaded() -> Bool { whose > 0 }
+        func nepali(_ english: String) -> [String] { ["कम्बल धोएँ।"] }
+        private func next(_ t: String) async throws -> String {
+            guard whose > 0 else { throw Talker.Trouble.letGo }; let mine = whose; log.append(t.hasPrefix("आज") ? "answers" : "thinks"); await rest(); await rest()
+            if trouble > 0 { trouble -= 1; whose = 0; throw Talker.Trouble.letGo }; guard mine == whose else { throw Talker.Trouble.letGo }; return "what did you do today\nI washed the blanket."
+        }
+        nonisolated func say(_ text: String, most: Int, again: Bool) -> AsyncThrowingStream<String, any Error> {
+            AsyncThrowingStream { c in let t = Task { do { c.yield(try await self.next(text)); c.finish() } catch { c.finish(throwing: error) } }; c.onTermination = { _ in t.cancel() } }
+        }
+    }
+    /// A talk that answers by itself. Gives back how it ended: over, or stuck and why.
+    private func hold(_ m: One, _ lines: [String] = ["आज के गर्नुभयो?", "आज के किन्नुभयो?"], for long: Double = 30, when: @escaping @MainActor (Talking) async -> Void = { _ in }) async -> (Talking, String) {
+        var left = lines, isOver = false; let t = Talking(TalkRules.shared.places[0], speaks: .well, kin: ["mother": Relation(who: "my mother", word: "aama"), "father": Relation(who: "my father", word: "buwa")], mind: m)
+        t.stand = { if left.isEmpty { isOver = true; try? await Task.sleep(for: .seconds(600)); return nil }; Task { await when(t) }; return left.removeFirst() }
+        t.start(); let b = Date.now; while Date.now.timeIntervalSince(b) < long { if isOver { return (t, "over") }; if case .stuck(let w) = t.state { return (t, w) }; try? await Task.sleep(for: .milliseconds(20)) }
+        return (t, "left")
+    }
+    private func quiet() async { while let w = Remembered.work { await w.value } }
+    /// Build 28 on a real iPhone: the people page went on getting the next talk ready while one had begun, took the model away from it, and the talk said "The model didn't open".
+    @Test func gettingReadyNeverTakesTheModelFromATalk() async {
+        Remembered.home = Household(); Remembered.home.bonds = ["aama": "my mother", "buwa": "my father"]; let m = One()
+        Remembered.thinkAhead(speaks: "", mind: m); try? await Task.sleep(for: .milliseconds(70)) // it's in the middle of that when they tap
+        let (t, end) = await hold(m) { _ in Remembered.thinkAhead(speaks: "", mind: m) }
+        #expect(end == "over"); #expect(t.records.count == 2); let n = await m.log, talk = n.drop { $0 != "answers" }; #expect(!talk.isEmpty && talk.allSatisfy { $0 == "answers" }, "\(n)") // from the first answer to the last nobody else gets a word in
+        t.leave(); await quiet(); #expect(Remembered.home.opening("buwa", "") != nil); #expect(Remembered.talks == 0)
+    }
+    @Test func aTalkThatBreaksOffGoesOn() async {
+        let (t, end) = await hold(One(trouble: 2)); #expect(end == "over"); #expect(t.records.count == 2); t.leave(); await quiet()
+        let (u, why) = await hold(One(trouble: 99)); #expect(why.hasPrefix("The talk broke off")); u.leave(); await quiet()
+        #expect(Talking.why(Talker.Trouble.didntOpen("x"), needsModel: false).hasPrefix("The model didn't open"))
+    }
+    @Test func leavingAndTappingAgainAtAnyPoint() async {
+        for s in [0.0, 0.1, 0.3, 0.6, 1.0] {
+            let m = One(slowly: 0.25), (t, _) = await hold(m, for: s); t.leave(); let (u, end) = await hold(m); #expect(end == "over", "left after \(s) s"); #expect(u.records.count == 2); u.leave()
+        }
+        await quiet(); #expect(Remembered.talks == 0)
+    }
+    /// The first line is there before the model has read anything.
+    @Test func theyBeginAtOnce() async {
+        Remembered.home = Household(); let m = One(slowly: 1), t = Talking(TalkRules.shared.places[0], speaks: .well, mind: m); t.stand = { try? await Task.sleep(for: .seconds(600)); return nil }; t.start()
+        let b = Date.now; while t.line == nil, Date.now.timeIntervalSince(b) < 5 { try? await Task.sleep(for: .milliseconds(10)) }; #expect(Date.now.timeIntervalSince(b) < 1); #expect(await m.opened == 0); t.leave(); await quiet()
+    }
     @Test func everyVoiceFileOpens() throws {
         for i in Content.shared.items where !i.isListening { let p = try AVAudioPlayer(contentsOf: #require(Voices.shared.clip(i.ne))); #expect(p.duration > 0.2 && p.duration < 6, "\(i.id)") }
     }
