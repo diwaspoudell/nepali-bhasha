@@ -242,7 +242,7 @@
   "": "two to seven words",
   "beginner": "two to four easy words"
  },
- "told": "^(?:you|they|your child) (?:said|say|asked|ask|told me|tell me)\\b(?: that)?[:,]? *",
+ "told": "^(?:you|they|your child) (?:said|say|asked|ask|told me|tell me)[:,]? *[\\\"\\u201c]|^(?:are you asking|do you mean|did you mean)(?: me)?\\b[:,]? *(?:if|whether)?[:,]? *",
  "here": [
   [
    "(?:^|(?<=[।?!,] ))छ(?= त| नि| है|[,।]|$)",

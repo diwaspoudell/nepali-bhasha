@@ -243,7 +243,7 @@ public final class TalkRules: @unchecked Sendable { // nothing here changes once
     }
     /// "You said "It's cold"" is "It's cold". Written once, it would go on like that through the whole talk.
     private func meant(_ s: String) -> String {
-        let t = s.replacingOccurrences(of: file.told, with: "", options: [.regularExpression, .caseInsensitive]).replacing(#/ *\([^)]*\)|["\u{201C}\u{201D}]/#, with: "").trimmingCharacters(in: .whitespaces); return t.isEmpty ? s : t
+        let t = s.replacingOccurrences(of: file.told, with: "", options: [.regularExpression, .caseInsensitive]).replacing(#/ *\([^)]*\)|["\u{201C}\u{201D}]/#, with: "").trimmingCharacters(in: .whitespaces); return t.isEmpty ? s : t.prefix(1).uppercased() + t.dropFirst()
     }
     /// Its Nepali without stars and remarks in brackets, and with a mark at the end.
     private static func ended(_ s: String) -> String {

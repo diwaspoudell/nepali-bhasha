@@ -253,10 +253,10 @@ def straight(text, line, en=""):
     return text
 
 
-TOLD = r"^(?:you|they|your child) (?:said|say|asked|ask|told me|tell me)\b(?: that)?[:,]? *"
+TOLD = r"^(?:you|they|your child) (?:said|say|asked|ask|told me|tell me)[:,]? *[\"\u201c]|^(?:are you asking|do you mean|did you mean)(?: me)?\b[:,]? *(?:if|whether)?[:,]? *"
 def meant(t):
     """"You said "It's cold"" is "It's cold". Written once it would go on like that through the whole talk. The same in Talk.swift."""
-    return re.sub(r'["“”]', "", re.sub(r" *\([^)]*\)", "", re.sub(TOLD, "", t, flags=re.I))).strip() or t
+    b = re.sub(r'["“”]', "", re.sub(r" *\([^)]*\)", "", re.sub(TOLD, "", t, flags=re.I))).strip(); t = b[:1].upper() + b[1:] if b else t; return t
 
 
 def ended(t):
