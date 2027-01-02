@@ -4,7 +4,9 @@ import SwiftUI
 
 /// A talk that nobody wrote beforehand, on the screen.
 @MainActor @Observable final class Talking: Identifiable {
-    enum State: Equatable { case waking, speaking, listening, thinking, waiting(String), stuck(String) }
+    enum State: Equatable { case waking, speaking, listening, thinking, waiting(String), stuck(String)
+        var name: String { switch self { case .waking: "opening"; case .speaking: "speaking"; case .listening: "listening"; case .thinking: "thinking"; case .waiting: "waiting for a tap"; case .stuck: "broken off" } }
+    }
     let place: Place
     private(set) var state = State.waking
     /// What they said last. Its meaning stands there once it's asked for, or always for a beginner.
@@ -21,8 +23,8 @@ import SwiftUI
     private(set) var isOff = false
     /// The answer takes longer than usual.
     private(set) var isSlow = false
-    let reel = Reel(), ears = Microphone()
-    private let talk: FreeTalk, mind: any Mind, kin: [String: Relation], wants: [String]
+    let reel = Reel(), ears: Microphone
+    let talk: FreeTalk; private let mind: any Mind, kin: [String: Relation], wants: [String]
     @ObservationIgnored private var work: Task<Void, Never>?
     @ObservationIgnored private var typed: String?
     @ObservationIgnored private var isTalking = false
@@ -35,14 +37,14 @@ import SwiftUI
     /// What they began with.
     var first: String? { talk.turns.first?.text }
 
-    init(_ p: Place, speaks: Speaks, kin: [String: Relation] = [:], wants: [String] = [], mind: any Mind = Talker.shared) {
-        self.kin = kin; self.wants = wants
-        place = p; self.mind = mind; isMeant = speaks != .well; talk = FreeTalk(p, level: speaks == .new ? "beginner" : "", home: Remembered.home, wants: wants, mind: mind)
+    init(_ p: Place, speaks: Speaks, kin: [String: Relation] = [:], wants: [String] = [], mind: any Mind = Talker.shared, ears: Microphone = Microphone(), goesOn: FreeTalk.Open? = nil) {
+        self.kin = kin; self.wants = wants; self.ears = ears
+        place = p; self.mind = mind; isMeant = speaks != .well; talk = FreeTalk(p, level: speaks == .new ? "beginner" : "", home: Remembered.home, wants: wants, mind: mind); if let goesOn { talk.goOn(goesOn) }
         reel.speaking = { [weak self] in self?.isTalking == true ? Player.shared.mouth : 0 }
     }
     func start() {
         guard work == nil else { return }; if !isOpen { isOpen = true; Remembered.talks += 1 }
-        FilmStock.shared?.prepare([place.picture]); reel.look(place.picture, zoom: 1.02); work = Task { await run() }
+        FilmStock.shared?.prepare([place.picture]); reel.look(place.picture, zoom: 1.02); watching(); work = Task { await run() }
     }
     private func run() async {
         // Whatever is still being worked out from before gets to its next stop, and then the model belongs to this talk alone, until it's left.
@@ -92,8 +94,8 @@ import SwiftUI
     private func begin(_ l: Line) { guard saying == nil else { return }; saying = Task { try await say(l) } }
 
     private func turn() async throws {
-        isSure = false; guess = nil; saying = nil; sounded = nil
-        guard let said = try await listen(), !said.isEmpty else { guess?.work?.cancel(); if (try? await guess?.work?.value) != nil { talk.takeBack() }; return }
+        Unfinished.keep(talk); isSure = false; guess = nil; saying = nil; sounded = nil
+        guard let said = try await listen(), !said.isEmpty else { await forget(); return }
         heard = said; offers = []; state = .thinking; isOff = false; isLesson = false; better = nil; Player.shared.resume(); heardAt = .now; think(said); if said == byButton { byButton = nil }; isSure = true
         guard var a = guess else { return }; if let l = a.first { begin(l) }
         do {
@@ -127,23 +129,75 @@ import SwiftUI
     private func listen() async throws -> String? {
         if let t = typed { typed = nil; return t }
         if case .waiting = state { while case .waiting = state { try await Task.sleep(for: .milliseconds(120)) }; if let t = typed { typed = nil; return t } }
-        if let stand { state = .listening; return await stand() }
-        state = .listening; Player.shared.pauseForListening(); let w = await ears.words { [weak self] t in self?.think(t) }; Player.shared.resume(); try Task.checkCancellation()
-        if let t = typed { typed = nil; return t }
-        if isHeld { isHeld = false; state = .waiting(""); return nil }
+        var w: String?, tries = 0
+        while true {
+            try await here(); await reread(); if gone > 20, let line { gone = 0; try await say(line, shows: false) } // where were we?
+            if let stand { state = .listening; return await stand() }
+            let n = aways; state = .listening; Player.shared.pauseForListening(); w = await ears.words { [weak self] t in self?.think(t) }; Player.shared.resume(); try Task.checkCancellation()
+            if let t = typed { typed = nil; return t }
+            if n != aways, w?.isEmpty != false { await forget(); continue } // they looked at something else, so it listens afresh
+            if isHeld { isHeld = false; state = .waiting(""); return nil }
+            // Right after coming back, after a call or after the camera the iPhone may not give the microphone at once.
+            guard w == nil, tries < 6, AVAudioApplication.shared.recordPermission != .denied else { break }
+            tries += 1; Openings.note("the microphone didn't open, try \(tries)"); try await Task.sleep(for: .milliseconds(500))
+        }
+        isRefused = w == nil
         guard let w else { state = .waiting(AVAudioApplication.shared.recordPermission == .denied ? "The microphone is off for this app. You can type, or turn it on in Settings." : "The microphone was busy for a moment."); return nil }
         if w.isEmpty { talk.mark(.silent); offers = talk.offers(); state = .waiting("Take your time.") }
         return w
     }
     private func say(_ l: Line, slowly: Bool = false, shows: Bool = true) async throws {
-        if shows { line = l }; state = .speaking; isTalking = true; defer { isTalking = false }
+        if shows { line = l }; defer { isTalking = false }
         let role: Voices.Role = place.person == "buwa" ? .father : .mother
-        if !slowly, Player.shared.has(l.ne, as: role) { begun(); await Player.shared.say(l.ne, as: role) }
-        else if let v = await Speaker.shared.say(l.ne, as: role, slowly: slowly) { begun(); await Player.shared.say(v.sound, rate: v.rate) }
-        try Task.checkCancellation(); try await Task.sleep(for: .milliseconds(150))
+        while true {
+            try await here(); let n = aways; state = .speaking; isTalking = true; gone = 0
+            if !slowly, Player.shared.has(l.ne, as: role) { begun(); await Player.shared.say(l.ne, as: role) }
+            else if let v = await Speaker.shared.say(l.ne, as: role, slowly: slowly) { begun(); await Player.shared.say(v.sound, rate: v.rate) }
+            try Task.checkCancellation(); if n == aways { break }; isTalking = false // cut off in the middle, so it's said again
+        }
+        try await Task.sleep(for: .milliseconds(150))
     }
 
     private func begun() { if sounded == nil { sounded = Int((ContinuousClock.now - heardAt) / .milliseconds(1)) } }
+
+    // MARK: while the app is behind something else
+
+    /// Since when they've been looking at something else, how often they did, and for how long the last time. A talk stands still meanwhile and goes on by itself.
+    @ObservationIgnored private var left: Date?
+    @ObservationIgnored private var aways = 0
+    @ObservationIgnored private var gone = 0.0
+    /// How often the model was asked whether it still has the talk before it.
+    @ObservationIgnored private var asked = 0
+    /// The iPhone didn't give the microphone, and the learner is asked to tap.
+    @ObservationIgnored private var isRefused = false
+    @ObservationIgnored private var watch: Task<Void, Never>?
+    private func watching() {
+        let c = NotificationCenter.default
+        func on(_ n: Notification.Name, _ f: @escaping @MainActor (Int) -> Void) -> Task<Void, Never> { Task { for await x in c.notifications(named: n).map({ ($0.userInfo?[AVAudioSessionInterruptionTypeKey] as? Int) ?? -1 }) { f(x) } } }
+        let all = [on(UIApplication.didEnterBackgroundNotification) { [weak self] _ in self?.away() }, on(UIApplication.didBecomeActiveNotification) { [weak self] _ in self?.back() },
+                   on(UIApplication.didReceiveMemoryWarningNotification) { _ in Openings.note("iOS wants memory back. \(Talker.room)") }, on(AVAudioSession.interruptionNotification) { [weak self] x in self?.taken(x == Int(AVAudioSession.InterruptionType.began.rawValue)) }]
+        watch = Task { await withTaskCancellationHandler { try? await Task.sleep(for: .seconds(864_000)) } onCancel: { for t in all { t.cancel() } } }
+    }
+    private func away() {
+        guard isOpen, left == nil else { return }; left = .now; aways += 1; Openings.note("you left the app while it was \(state.name)")
+        if state == .listening { ears.stop() }; Player.shared.rest(); Unfinished.keep(talk)
+    }
+    private func back() {
+        guard let l = left else { return }; left = nil; gone = Date.now.timeIntervalSince(l); Openings.note("you came back after \(Int(gone)) s, it was \(state.name)"); if isRefused, isWaiting { goOn() }
+    }
+    /// A call, Siri or an alarm takes the sound, also when the app stays where it is.
+    private func taken(_ isNow: Bool) {
+        Openings.note(isNow ? "something else took the sound while it was \(state.name)" : "the sound is free again, it was \(state.name)"); guard left == nil else { return }
+        if isNow { aways += 1; if state == .listening { ears.stop() } } else if isRefused, isWaiting { goOn() }
+    }
+    private func here() async throws { while left != nil { try await Task.sleep(for: .milliseconds(100)) } }
+    /// What was thought up for half a line doesn't count.
+    private func forget() async { let g = guess; guess = nil; g?.work?.cancel(); if (try? await g?.work?.value) != nil { talk.takeBack() } }
+    /// Back again: when the model was let go meanwhile, it opens and reads the talk while the learner is still speaking.
+    private func reread() async {
+        guard asked != aways else { return }; asked = aways; let was = settling; guard await !mind.isLoaded() else { return Openings.note("the talk goes on") }
+        settling = Task { _ = try? await was?.value; try await talk.settle(); Openings.note("the talk is read again and goes on") }
+    }
 
     // MARK: what the learner does
 
@@ -159,7 +213,7 @@ import SwiftUI
     /// This reply wasn't something a person would say.
     func off() { isOff = true; talk.mark(.thatsOff) }
     func leave() {
-        guard isOpen else { return }; isOpen = false; Remembered.talks -= 1
+        guard isOpen else { return }; isOpen = false; Remembered.talks -= 1; watch?.cancel(); Unfinished.forget(); Openings.note("you left the talk while it was \(state.name)")
         work?.cancel(); settling?.cancel(); guess?.work?.cancel(); saying?.cancel(); ears.stop(); Player.shared.stop(); Player.shared.resume()
         // What stays with them is worked out once the learner is out of the talk. Until then nobody else opens one. If the app is closed before, it's done at the start of the next talk.
         let talk = talk, was = (work, settling, guess?.work), mind = mind, wants = wants, hasWords = !talk.records.isEmpty; if hasWords { Kept.add(talk); Remembered.home = talk.close() }
@@ -170,13 +224,28 @@ import SwiftUI
         }
     }
 }
+/// The talk that's open right now. iOS closes an app that holds this much as soon as it needs the room, and then the next start goes on with it.
+@MainActor enum Unfinished {
+    private struct Saved: Codable { var place: String, level: String, at: Date, talk: FreeTalk.Open }
+    private static let file = URL.applicationSupportDirectory.appending(path: "open.json")
+    static func keep(_ t: FreeTalk) {
+        guard t.turns.contains(where: \.isLearner) else { return }; Remembered.home = t.home
+        try? JSONEncoder().encode(Saved(place: t.place.id, level: t.level, at: .now, talk: t.asItStands)).write(to: file, options: .atomic)
+    }
+    static func forget() { try? FileManager.default.removeItem(at: file) }
+    /// Only once, and only when it wasn't long ago. An older one is put with the others.
+    static func take(_ kin: [String: Relation], _ wants: [String], speaks: Speaks) -> Talking? {
+        guard let s = (try? Data(contentsOf: file)).flatMap({ try? JSONDecoder().decode(Saved.self, from: $0) }), let p = TalkRules.shared.places.first(where: { $0.id == s.place }) else { return nil }; forget()
+        if Date.now.timeIntervalSince(s.at) < 900 { return Talking(p, speaks: speaks, kin: kin, wants: wants, goesOn: s.talk) }
+        let t = FreeTalk(p, level: s.level, home: Remembered.home, wants: wants, mind: Talker.shared); t.goOn(s.talk); Kept.add(t); Remembered.home = t.close(); return nil
+    }
+}
 
 struct TalkingView: View {
     let talking: Talking, leave: () -> Void
     @State private var isTyping = false
     @State private var text = ""
     @FocusState private var isWriting: Bool
-    @Environment(\.scenePhase) private var phase
 
     var body: some View {
         GeometryReader { g in
@@ -195,7 +264,6 @@ struct TalkingView: View {
             }
         }
         .foregroundStyle(Color.cream).tint(Color.cream).preferredColorScheme(.dark).statusBarHidden().background(Color("Night"))
-        .onChange(of: phase) { _, p in if p == .background { talking.hold() } }
     }
 
     @ViewBuilder private func low(_ short: Bool) -> some View {

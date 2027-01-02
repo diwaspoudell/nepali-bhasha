@@ -1,0 +1,422 @@
+[
+{
+"n": 1,
+"who": "aama",
+"said_before": "रिमोट कता गयो?",
+"line": "सोफामुनि होला, हेर्छु।",
+"en_before": "Where did the remote go?"
+},
+{
+"n": 2,
+"who": "aama",
+"said_before": "आज मासु निकै महँगो रहेछ।",
+"line": "कति पर्‍यो त?",
+"en_before": "Meat is very expensive today."
+},
+{
+"n": 3,
+"who": "buwa",
+"said_before": "मेरो पासवर्ड बिर्सेँ।",
+"line": "मोबाइल दिनुस् त, म मिलाइदिन्छु।",
+"en_before": "I forgot my password."
+},
+{
+"n": 4,
+"who": "aama",
+"said_before": "छिमेकमा बिहे छ पर्सि।",
+"line": "हामीलाई पनि बोलाएको छ र?",
+"en_before": "There is a wedding next door the day after tomorrow."
+},
+{
+"n": 5,
+"who": "buwa",
+"said_before": "घडी बन्द भएछ।",
+"line": "ब्याट्री सकिएको होला, ल्याइदिऊँ?",
+"en_before": "The clock has stopped."
+},
+{
+"n": 6,
+"who": "aama",
+"said_before": "तिम्रो कपाल लामो भयो।",
+"line": "शनिबार काट्न जान्छु।",
+"en_before": "Your hair has grown long."
+},
+{
+"n": 7,
+"who": "buwa",
+"said_before": "मैले एउटा पुरानो साथी भेटेँ।",
+"line": "स्कुलको साथी हो?",
+"en_before": "I met an old friend."
+},
+{
+"n": 8,
+"who": "aama",
+"said_before": "फ्रिजले आवाज गर्न थाल्यो।",
+"line": "मिस्त्री बोलाइदिनुहोस् न।",
+"en_before": "The fridge started making noise."
+},
+{
+"n": 9,
+"who": "aama",
+"said_before": "आज के गर्‍यौ दिनभरि?",
+"line": "घरबाटै काम गरेँ, टाउको दुख्यो।",
+"en_before": "What did you do all day today?"
+},
+{
+"n": 10,
+"who": "buwa",
+"said_before": "टिकट काट्यौ?",
+"line": "काटेँ, बिहान सात बजेको बस छ।",
+"en_before": "Did you buy the ticket?"
+},
+{
+"n": 11,
+"who": "aama",
+"said_before": "म कम्बल घाममा सुकाउँछु।",
+"line": "म सघाऊँ?",
+"en_before": "I will dry the blanket in the sun."
+},
+{
+"n": 12,
+"who": "buwa",
+"said_before": "यो कुर्सी हल्लिन्छ।",
+"line": "नयाँ किन्ने होइन र?",
+"en_before": "This chair wobbles."
+},
+{
+"n": 13,
+"who": "aama",
+"said_before": "राति कुकुर खुब भुक्यो।",
+"line": "मैले त सुन्दै सुनिनँ।",
+"en_before": "The dog barked a lot last night."
+},
+{
+"n": 14,
+"who": "buwa",
+"said_before": "तिम्रो बोसले के भन्यो?",
+"line": "बिदा दिन्न भन्यो।",
+"en_before": "What did your boss say?"
+},
+{
+"n": 15,
+"who": "aama",
+"said_before": "यो सारी कस्तो छ?",
+"line": "रातो रङ तपाईंलाई सुहाउँछ।",
+"en_before": "How is this saree?"
+},
+{
+"n": 16,
+"who": "buwa",
+"said_before": "आज म हिँड्न गइनँ।",
+"line": "किन, घुँडा दुख्यो?",
+"en_before": "I didn't go for my walk today."
+},
+{
+"n": 17,
+"who": "aama",
+"said_before": "पसलमा केही चाहिएको छ?",
+"line": "नुन र साबुन ल्याइदिनुहोस् न।",
+"en_before": "Do you need anything from the shop?"
+},
+{
+"n": 18,
+"who": "aama",
+"said_before": "तिमीले खाजा खायौ?",
+"line": "खाएको छैन, भोक लागेको छ।",
+"en_before": "Did you eat a snack?"
+},
+{
+"n": 19,
+"who": "buwa",
+"said_before": "टिभीमा के हेर्छौ?",
+"line": "समाचार होइन, फिल्म हेरौँ न।",
+"en_before": "What are you watching on TV?"
+},
+{
+"n": 20,
+"who": "aama",
+"said_before": "तिम्रो साथी फेरि आएन नि।",
+"line": "ऊ त जापान गयो नि।",
+"en_before": "Your friend didn't come again."
+},
+{
+"n": 21,
+"who": "buwa",
+"said_before": "पानी ट्याङ्की चुहियो।",
+"line": "कहिलेदेखि चुहिएको?",
+"en_before": "The water tank is leaking."
+},
+{
+"n": 22,
+"who": "aama",
+"said_before": "मलाई यो एप चलाउनै आउँदैन।",
+"line": "म सिकाइदिऊँ?",
+"en_before": "I don't know how to use this app."
+},
+{
+"n": 23,
+"who": "buwa",
+"said_before": "गाडी कहाँ पार्क गर्‍यौ?",
+"line": "गेट बाहिरै छ, हटाउनुपर्छ?",
+"en_before": "Where did you park the car?"
+},
+{
+"n": 24,
+"who": "aama",
+"said_before": "आज तिम्रो जन्मदिन हो नि!",
+"line": "हो त, केक बनाइदिनुहुन्छ?",
+"en_before": "Today is your birthday!"
+},
+{
+"n": 25,
+"who": "buwa",
+"said_before": "म त सुत्न लागेँ।",
+"line": "औषधि खानुभयो?",
+"en_before": "I am going to sleep."
+},
+{
+"n": 26,
+"who": "aama",
+"said_before": "भाउजूले फोन गरेकी थिइन्।",
+"line": "के भन्नुभयो?",
+"en_before": "Your brother's wife called."
+},
+{
+"n": 27,
+"who": "buwa",
+"said_before": "तिम्रो ल्यापटप बिग्रियो रे?",
+"line": "हो, काम सबै हरायो।",
+"en_before": "Your laptop broke?"
+},
+{
+"n": 28,
+"who": "aama",
+"said_before": "मैले ढोकामा ताला लगाइनँ कि!",
+"line": "म फर्केर हेरिदिन्छु।",
+"en_before": "Did I forget to lock the door?"
+},
+{
+"n": 29,
+"who": "buwa",
+"said_before": "यो चिया त चिसो भइसक्यो।",
+"line": "फेरि तताइदिऊँ?",
+"en_before": "This tea has gone cold."
+},
+{
+"n": 30,
+"who": "aama",
+"said_before": "छोरी कति कक्षामा पुगी?",
+"line": "पाँचमा पुगी, अंग्रेजी राम्रो छ।",
+"en_before": "What grade is your daughter in now?"
+},
+{
+"n": 31,
+"who": "aama",
+"said_before": "कुखुराले अन्डा दियो।",
+"line": "कति वटा दियो?",
+"en_before": "The hen laid eggs."
+},
+{
+"n": 32,
+"who": "buwa",
+"said_before": "मेरो चप्पल कसले लग्यो?",
+"line": "भाइले लगाएको देखेँ।",
+"en_before": "Who took my slippers?"
+},
+{
+"n": 33,
+"who": "aama",
+"said_before": "भोलि एकादशी हो।",
+"line": "तपाईं बर्त बस्नुहुन्छ?",
+"en_before": "Tomorrow is Ekadashi."
+},
+{
+"n": 34,
+"who": "buwa",
+"said_before": "ढोका कराउँछ आजकल।",
+"line": "तेल हालिदिऊँ?",
+"en_before": "The door creaks these days."
+},
+{
+"n": 35,
+"who": "aama",
+"said_before": "तिम्रो कोठा कस्तो छ?",
+"line": "सानो छ तर घाम आउँछ।",
+"en_before": "What is your room like?"
+},
+{
+"n": 36,
+"who": "buwa",
+"said_before": "मैले सुडोकु सकेँ।",
+"line": "गाह्रो थियो?",
+"en_before": "I finished the sudoku."
+},
+{
+"n": 37,
+"who": "aama",
+"said_before": "पानी उमालेको छैन।",
+"line": "म उमालिदिन्छु, तपाईं बस्नुस्।",
+"en_before": "The water isn't boiled."
+},
+{
+"n": 38,
+"who": "buwa",
+"said_before": "मेरो जन्मकुण्डली कता गयो?",
+"line": "त्यो त आमाले राख्नुभएको होइन र?",
+"en_before": "Where did my birth chart go?"
+},
+{
+"n": 39,
+"who": "aama",
+"said_before": "आज मुख धुँदा बत्ती गयो।",
+"line": "हाम्रोमा त दिनदिनै जान्छ।",
+"en_before": "The power went out while I was washing my face today."
+},
+{
+"n": 40,
+"who": "buwa",
+"said_before": "बाटो बनाउन थालेछन्।",
+"line": "कहिले सकिन्छ रे?",
+"en_before": "They've started building the road."
+},
+{
+"n": 41,
+"who": "aama",
+"said_before": "तिमीले मासु खान छोड्यौ रे?",
+"line": "हो, दुई महिना भयो।",
+"en_before": "I hear you've given up meat?"
+},
+{
+"n": 42,
+"who": "buwa",
+"said_before": "यो फारम भर्न आएन।",
+"line": "फोटो खिचेर पठाउनुस् न।",
+"en_before": "I can't fill in this form."
+},
+{
+"n": 43,
+"who": "aama",
+"said_before": "जाडोको लुगा झिकेँ।",
+"line": "मेरो पुरानो ज्याकेट पनि छ?",
+"en_before": "I took out the winter clothes."
+},
+{
+"n": 44,
+"who": "buwa",
+"said_before": "रेडियोमा पुरानो गीत आयो।",
+"line": "कसको गीत?",
+"en_before": "An old song came on the radio."
+},
+{
+"n": 45,
+"who": "aama",
+"said_before": "छाता भाँचियो हावाले।",
+"line": "नयाँ किनिदिन्छु, रङ कुन चाहियो?",
+"en_before": "The wind broke the umbrella."
+},
+{
+"n": 46,
+"who": "buwa",
+"said_before": "नाति कहिले हिँड्न थाल्छ?",
+"line": "हिजो दुई पाइला हिँड्यो।",
+"en_before": "When does my grandson start walking?"
+},
+{
+"n": 47,
+"who": "aama",
+"said_before": "तिम्रो हातमा के भयो?",
+"line": "भान्सामा काट्यो, सानो घाउ हो।",
+"en_before": "What happened to your hand?"
+},
+{
+"n": 48,
+"who": "buwa",
+"said_before": "बैंकको लाइन लामो थियो।",
+"line": "मोबाइलबाटै तिर्न मिल्छ नि।",
+"en_before": "The queue at the bank was long."
+},
+{
+"n": 49,
+"who": "aama",
+"said_before": "गुन्द्रुक सुकाएँ।",
+"line": "मलाई अलिकति राखिदिनुहोस् है।",
+"en_before": "I dried gundruk."
+},
+{
+"n": 50,
+"who": "buwa",
+"said_before": "तिम्रो हाकिम फेरियो रे?",
+"line": "नयाँ हाकिम त झन् कडा छ।",
+"en_before": "I hear your boss changed?"
+},
+{
+"n": 51,
+"who": "aama",
+"said_before": "भाडा माझ्दै छु।",
+"line": "छोड्नुस्, म माझ्छु।",
+"en_before": "I'm washing the dishes."
+},
+{
+"n": 52,
+"who": "buwa",
+"said_before": "कपाल सेतै भयो मेरो।",
+"line": "त्यसरी नै राम्रो देखिन्छ।",
+"en_before": "My hair has gone all white."
+},
+{
+"n": 53,
+"who": "aama",
+"said_before": "मैले तिमीलाई सपनामा देखेँ।",
+"line": "के गर्दै थिएँ म?",
+"en_before": "I saw you in a dream."
+},
+{
+"n": 54,
+"who": "buwa",
+"said_before": "भर्‍याङको बत्ती बिग्रियो।",
+"line": "बल्ब मात्र फेरे हुन्छ?",
+"en_before": "The light on the stairs is broken."
+},
+{
+"n": 55,
+"who": "aama",
+"said_before": "सुन्तला निकै गुलियो रहेछ।",
+"line": "कहाँबाट ल्याउनुभयो?",
+"en_before": "The oranges are really sweet."
+},
+{
+"n": 56,
+"who": "buwa",
+"said_before": "मलाई त्यो ठाउँको नाम सम्झना भएन।",
+"line": "कुन, हामी पोहोर गएको?",
+"en_before": "I couldn't remember the name of that place."
+},
+{
+"n": 57,
+"who": "aama",
+"said_before": "तिम्रो छिमेकी कस्तो छ?",
+"line": "राम्रो छ, हिजो केक ल्याइदियो।",
+"en_before": "What's your neighbour like?"
+},
+{
+"n": 58,
+"who": "buwa",
+"said_before": "चोकमा नयाँ होटल खुल्यो।",
+"line": "आइतबार सबै जना जाऊँ?",
+"en_before": "A new hotel opened at the crossroads."
+},
+{
+"n": 59,
+"who": "aama",
+"said_before": "मेरो सियो हरायो।",
+"line": "दराजको माथि खोज्नुभयो?",
+"en_before": "I lost my needle."
+},
+{
+"n": 60,
+"who": "buwa",
+"said_before": "आज छुट्टी हो तिम्रो?",
+"line": "होइन, घरबाट काम गर्दै छु।",
+"en_before": "Is today your day off?"
+}
+]

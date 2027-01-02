@@ -29,7 +29,7 @@ import SwiftUI
         private let all = [("nothing yet", "The wind was cold on the roof today.", "आज छतमा चिसो हावा थियो।"), ("I'm home", "You look tired. Sit down for a bit.", "थाकेको देखिन्छौ। एकछिन बस न।"), ("what did you do today", "I watered the plants. The tomatoes are ripe already.", "बिरुवामा पानी हालेँ। गोलभेँडा पाकिसकेछ।"), ("I'm tired", "Rest a little.", "अलिक आराम गर।"), ("I didn't understand", "Did you eat already?", "खाना खायौ?")]
         func write(_ r: Request, seed: Int) async throws -> String { r.most == 90 ? "You watered the plants." : "" }
         func load(_ r: Request) async throws {}
-        private func next(_ t: String) -> String { let a = all[t.contains("आइपुगेँ") ? 1 : t.contains("गर्नुभयो") ? 2 : t.contains("थाक्यो") ? 3 : t.contains("बुझिनँ") ? 4 : 0]; return "\(a.0)\n\(a.1)" }
+        private func next(_ t: String) -> String { let a = all[t.contains("आइपुगेँ") ? 1 : t.contains("गर्नुभयो") ? 2 : t.contains("थाक्यो") ? 3 : t.contains("बुझिनँ") ? 4 : 0]; return "1. \(a.0)\n2. \(a.2)\n3. \(a.1)" }
         func nepali(_ english: String) async throws -> [String] { for a in all { if let i = Self.parts(a.1).firstIndex(of: english) { return [Self.parts(a.2)[i]] } }; return ["ल हुन्छ।"] }
         private static func parts(_ s: String) -> [String] { var out = [""]; for c in s { if c == " ", let l = out.last?.last, ".?!।".contains(l) { out.append("") } else { out[out.count - 1].append(c) } }; return out }
         nonisolated func say(_ text: String, most: Int, again: Bool) -> AsyncThrowingStream<String, any Error> {
@@ -46,6 +46,25 @@ import SwiftUI
             return lines.removeFirst()
         }
         Task { await rest(0.4); await photo("talk-start") }
+        return t
+    }
+    /// The learner looks at something else in the middle of a talk, for real: the script outside opens another app, and then this one again. Nothing is tapped. The microphone is made up, and like an iPhone's it opens only for an app that's in front.
+    static func left() -> Talking {
+        let next = { @MainActor @Sendable () -> String in plays += 1; return ["म आइपुगेँ", "आज के गर्नुभयो त?", "म आज थाक्यो"][plays % 3] }
+        let ears = Microphone(silence: .seconds(30), longest: .seconds(60), open: { tell in
+            guard await MainActor.run(body: { UIApplication.shared.applicationState == .active }) else { return nil }
+            let speaks = Task { try? await Task.sleep(for: .seconds(4)); if !Task.isCancelled { tell(0.1, .all([0.1, 0.1])) } }; return { speaks.cancel() }
+        }, may: { true }, writes: { _ in await next() })
+        let t = Talking(TalkRules.shared.places[0], speaks: .well, mind: Written(), ears: ears)
+        Task {
+            @MainActor func wait(_ s: Talking.State, _ long: Double = 40) async { let b = Date.now; while t.state != s, Date.now.timeIntervalSince(b) < long { await rest(0.05) } }
+            while UIApplication.shared.applicationState != .active { await rest(0.05) }
+            for s in [Talking.State.listening, .speaking] { // both while they listen and while they speak
+                await wait(s); let was = t.state.name; await aside(); let had = t.records.count, b = Date.now; while t.records.count <= had, Date.now.timeIntervalSince(b) < 40 { await rest(0.1) }
+                number += 1; tell("left while it was \(was): \(t.records.count > had ? "went on by itself after \(String(format: "%.1f", Date.now.timeIntervalSince(b))) s" : "NOT ANSWERED, \(t.state.name)")"); guard t.records.count > had else { number += 1; return tell(Openings.all.suffix(30).joined(separator: "\n")) }
+            }
+            number += 1; tell(Openings.all.suffix(30).joined(separator: "\n")); await photo("left"); try? Data().write(to: folder.appending(path: "finished"))
+        }
         return t
     }
     /// The whole thing with the real model: fetch it, talk, remember, talk again. Only for a Mac with Apple's own chip. No microphone: what the learner says is written here.
@@ -71,7 +90,7 @@ import SwiftUI
         // What people do with a talk: tap while the next one is still being thought of, go on after a pause, leave in the middle of an answer and tap again, look at something else, and close the app in the middle.
         if env["PART"] == "rough" || env["PART"] == "after" {
             let people = ["mother": Relation(who: "my mother", word: "aama"), "father": Relation(who: "my father", word: "buwa")]
-            func away(_ s: Double) async { NotificationCenter.default.post(name: UIApplication.didEnterBackgroundNotification, object: nil); await rest(s); NotificationCenter.default.post(name: UIApplication.willEnterForegroundNotification, object: nil) }
+            func away(_ s: Double) async { await aside(s) }
             /// Talks until every line is answered, or for so many seconds.
             func held(_ what: String, _ lines: [String], for long: Double = 900, meanwhile: @escaping @MainActor (Talking, Int) async -> Void = { _, _ in }) async -> Talking {
                 var left = lines, isOver = false; let t = Talking(TalkRules.shared.places[0], speaks: .well, kin: people), b = Date.now
@@ -175,6 +194,11 @@ import SwiftUI
     }
     /// A line for whoever reads the log.
     private static func tell(_ s: String) { try? Data(s.utf8).write(to: folder.appending(path: "note-\(number)")) }
+    /// Another app in front for so many seconds, for real: the script outside does it.
+    private static func aside(_ s: Double = 6) async {
+        try? Data("\(Int(s))".utf8).write(to: folder.appending(path: "away")); let b = Date.now
+        while UIApplication.shared.applicationState != .background, Date.now.timeIntervalSince(b) < 60 { await rest(0.05) }; while UIApplication.shared.applicationState != .active, Date.now.timeIntervalSince(b) < 180 { await rest(0.05) }
+    }
     private static func rest(_ s: Double) async { try? await Task.sleep(for: .seconds(s)) }
 }
 #else

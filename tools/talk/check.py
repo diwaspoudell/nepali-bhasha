@@ -2,7 +2,7 @@
 check(reply, talk, says) -> [(weight, what)]. talk: the messages so far. says: how the speaker addresses the learner, "2m" (तिमी) or "2h" (तपाईं)."""
 import json, pathlib, re, sys
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
-import called, words
+import called, means, words
 from english import key
 from words import plain
 
@@ -169,6 +169,7 @@ def check(reply, talk, says, lex, en=""):
             v = next((x for x in reversed(q) if tags(x) and x not in ("न", "नि", "त")), None); t = tags(v) if v else set()
             if t and not t & {"2m", "x", "imp"} and v != plain("होला"): out.append((3, "तिमी with " + v))
     if x := called.fault(reply, en): out.append((3, x))
+    if x := means.other(reply, en): out.append((3, "says something else: " + x))    # then the small model says it, when it says the same thing
     if en and talk:
         for n, w in names(talk).items():
             if re.search(r"\b" + n + r"\b", en) and not any(x.startswith(w) for x in WORD.findall(reply)): out.append((3, "another name: " + w))
@@ -178,6 +179,7 @@ def check(reply, talk, says, lex, en=""):
         q = [w for w in WORD.findall(b) if tags(w) and plain(w) not in ("न", "नि", "त")]; t = tags(q[-1]) if q else set()
         if re.match(r"I('ll|'m|'d|'ve)? ", a) and t and t <= {"3l", "3m", "2m", "2l", "3h", "2h"} and not plain(q[-1]) in HAPPENS and not re.search("|".join(plain(x) for x in ("मलाई", "मेर", "हाम")), plain(b)): out.append((3, "not about me: " + q[-1]))
         if says == "2m" and re.search(r"\b(?:did|do|have|are|were|will) you\b", a, re.I) and t and t <= {"1", "1p", "3l", "3m", "3h", "2h"} and not plain(q[-1]) in TO_YOU and not re.search("|".join(plain(x) for x in ("तिमीलाई", "तिम्रो")), plain(b)): out.append((2, "not about them: " + q[-1]))    # How far did you go?: गयौ, not गयो
+        if says == "2m" and not re.search(r"\b(?:you|your|yourself|let's)\b|\?", a, re.I) and "?" not in reply and t and t <= {"2m"} and q[-1].endswith(("यौ", "छौ")): out.append((3, "not about you: " + q[-1]))    # Just around the block: गएँ, not गयौ
     small = SMALL; me = set(ps) - small
     for old in mine[-6:]:
         o = {plain(w) for w in WORD.findall(old)} - small

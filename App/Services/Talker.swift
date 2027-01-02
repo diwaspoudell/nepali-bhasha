@@ -141,7 +141,7 @@ actor Talker: Mind {
         while true {
             if let leaving { await leaving.value; continue }
             if engine != nil { return }
-            if opening == nil { await front() } // the graphics chip isn't for apps in the background, so nothing opens there
+            if opening == nil { try await front() } // the graphics chip isn't for apps in the background, so nothing opens there
             if leaving != nil || engine != nil { continue }
             if opening == nil { opening = Task { defer { opening = nil }; try await openUp() } }
             try await opening?.value
@@ -167,7 +167,7 @@ actor Talker: Mind {
                     let e = Engine(engineConfig: ahead ? try EngineConfig(modelPath: file, backend: on, maxNumTokens: 4096, cacheDir: cache.path, speculativeDecodingConfig: SpeculativeDecodingConfig(mode: .adaptive)) : try EngineConfig(modelPath: file, backend: on, maxNumTokens: 4096, cacheDir: cache.path))
                     try await e.initialize(); engine = e; UserDefaults.standard.set(name, forKey: "talker"); Openings.note("opened on the \(name) in \(took()) ms, \(had) MB left before, \(Self.left) after, \(heldMegabytes()) MB held"); return
                 } catch { why = error; Openings.note("didn't open on the \(name) after \(took()) ms, \(had) MB left before, \(Self.left) after: \(error)") }
-                await settle(); if aways > 0, wentAway < 3 { wentAway += 1; i -= 1; await front() } // that was us looking at something else, and no fault of this way
+                await settle(); if aways > 0, wentAway < 3 { wentAway += 1; i -= 1; try await front() } // that was us looking at something else, and no fault of this way
             }
         }
         throw Trouble.didntOpen("\(why)")
@@ -187,10 +187,10 @@ actor Talker: Mind {
     private var isAway = false, aways = 0
     /// An answer was broken off in the middle. Google's runtime can then sit on that conversation for minutes, so the model is opened afresh before the next one.
     private var isSpent = false
-    private func front() async { while isAway { try? await Task.sleep(for: .milliseconds(150)) } }
+    private func front() async throws { while isAway { try await Task.sleep(for: .milliseconds(150)) } } // whoever is called off while it waits stops waiting
     private func away() {
         isAway = true; aways += 1
-        isSpent = isSpent || !running.isEmpty; for c in running { try? c.cancel() } // the graphics chip isn't for apps in the background
+        isSpent = isSpent || uses > 0; for c in running { try? c.cancel() } // the graphics chip isn't for apps in the background
         grace?.cancel(); grace = Task {
             let id = await UIApplication.shared.beginBackgroundTask(withName: "talk"); defer { Task { await UIApplication.shared.endBackgroundTask(id) } }
             // As long as iOS lets the app work on, about half a minute: then it has to be gone, or iOS closes the whole app.
@@ -211,11 +211,11 @@ actor Talker: Mind {
     }
     private func letGo(_ why: String) async {
         _ = try? await opening?.value; guard engine != nil, why != Self.behind || isAway else { return } // they may be back by now
-        let had = Self.left; for c in running { try? c.cancel() }
+        let had = Self.left, at = ContinuousClock.now; for c in running { try? c.cancel() }
         while uses > 0 { try? await Task.sleep(for: .milliseconds(20)) }
         drop(); await Sayer.shared.rest(); await Senses.shared.rest(); weak var old = engine; engine = nil; var n = 0
         while old != nil, n < 200 { n += 1; try? await Task.sleep(for: .milliseconds(25)) }
-        await settle(); Openings.note("let go, \(why): \(had) MB left before, \(Self.left) after\(old == nil ? "" : ", and something still held it")")
+        await settle(); Openings.note("let go, \(why): \(had) MB left before, \(Self.left) after\(old == nil ? "" : ", and something still held it"), \(Int((ContinuousClock.now - at) / .milliseconds(1))) ms")
     }
     /// The talk is over: what was read for it needn't stay beside what's worked out afterwards.
     func end() async { await alone { drop() } }
@@ -229,12 +229,13 @@ actor Talker: Mind {
     }
     /// The phone gives memory back a little later than the app does.
     private func settle() async { var last = -1, n = 0; while abs(Self.left - last) > 20, n < 20 { last = Self.left; n += 1; try? await Task.sleep(for: .milliseconds(150)) } }
+    private nonisolated static func ms(_ a: ContinuousClock.Instant, _ b: ContinuousClock.Instant?) -> Int { b.map { Int(($0 - a) / .milliseconds(1)) } ?? -1 }
     private nonisolated static var left: Int { os_proc_available_memory() / 1_048_576 }
 
     /// Everything that writes goes through here, so that nobody lets go of the engine under it.
     private func using<T>(_ work: (Engine) async throws -> T) async throws -> T {
         while true {
-            try await wake(); await front(); if isSpent { isSpent = false; await rest("after breaking off"); continue }; guard leaving == nil, let engine else { continue }
+            try await wake(); try await front(); if isSpent { isSpent = false; await rest("after breaking off"); continue }; guard leaving == nil, let engine else { continue }
             uses += 1; defer { uses -= 1 }
             let r = try await work(engine); try Task.checkCancellation(); if leaving != nil { throw Trouble.letGo }; return r
         }
@@ -256,7 +257,7 @@ actor Talker: Mind {
     }
 
     func load(_ r: Request) async throws { try await alone { try Task.checkCancellation(); drop(); try await using { e in now = try await open(e, r, r.messages, seed: 5) } } }
-    func isLoaded() -> Bool { leaving == nil && now?.isAlive == true }
+    func isLoaded() -> Bool { leaving == nil && !isSpent && now?.isAlive == true }
     nonisolated func say(_ text: String, most: Int, again: Bool) -> AsyncThrowingStream<String, any Error> {
         AsyncThrowingStream { c in
             let t = Task { do { try await self.answer(text, most, again) { c.yield($0) }; c.finish() } catch { c.finish(throwing: error) } }
@@ -268,7 +269,9 @@ actor Talker: Mind {
             try Task.checkCancellation(); if again, let b = before { now?.close(); now = b; before = nil }
             try await using { _ in
                 guard let c = now, c.isAlive else { throw Trouble.letGo }
-                before?.close(); before = try c.clone(); _ = try await hear(c, text, most, tell)
+                let from = ContinuousClock.now; before?.close(); before = try c.clone(); let at = ContinuousClock.now, began = Once()
+                let out = try await hear(c, text, most) { began.mark(); tell($0) }
+                Openings.note("an answer: first word after \(Self.ms(at, began.at)) ms, done after \(Self.ms(at, .now)) ms, \(out.count) letters for \(text.count); \(Self.ms(from, at)) ms to keep the talk as it was") // how quick this iPhone is, and no word of the talk
             }
         }
     }
@@ -284,6 +287,8 @@ actor Talker: Mind {
         } }
     }
 }
+/// When something happened the first time.
+private final class Once: @unchecked Sendable { private let l = NSLock(); private var t: ContinuousClock.Instant?; func mark() { l.withLock { if t == nil { t = .now } } }; var at: ContinuousClock.Instant? { l.withLock { t } } }
 /// Google's EmbeddingGemma 2, 270 million numbers: says in numbers what a line is about. For finding what a line brings up in the family's memory.
 actor Senses {
     static let shared = Senses()
@@ -309,10 +314,10 @@ extension Talker {
     nonisolated static var room: String { "Memory left: \(os_proc_available_memory() / 1_048_576) MB, held: \(heldMegabytes()) MB. " + (UserDefaults.standard.string(forKey: "talker").map { "Runs on the \($0)." } ?? "") }
 }
 
-/// What happened each time the model was opened or let go, the newest eighty lines. It stays on this iPhone and goes along when the learner sends their talks.
+/// What happened each time the model was opened or let go, and when the learner left a talk or came back, the newest 240 lines. It stays on this iPhone and goes along when the learner sends their talks.
 enum Openings {
     static var all: [String] { UserDefaults.standard.stringArray(forKey: "openings") ?? [] }
-    static func note(_ s: String) { print(s); UserDefaults.standard.set(Array((all + ["\(Date.now.formatted(.iso8601)) \(s)"]).suffix(80)), forKey: "openings") }
+    static func note(_ s: String) { print(s); UserDefaults.standard.set(Array((all + ["\(Date.now.formatted(.iso8601)) \(s)"]).suffix(240)), forKey: "openings") }
     /// For whoever should find out why it went wrong: what was opened and when, and no word of a talk.
     @MainActor static var written: String {
         var u = utsname(); uname(&u); let phone = withUnsafeBytes(of: &u.machine) { String(decoding: $0.prefix { $0 != 0 }, as: UTF8.self) }

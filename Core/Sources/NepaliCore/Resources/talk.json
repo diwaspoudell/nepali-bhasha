@@ -1,5 +1,5 @@
 {
- "version": "talk-4",
+ "version": "talk-5",
  "people": {
   "aama": {
    "says": "2m",
@@ -99,12 +99,13 @@
   }
  ],
  "says": {
-  "2m": "You say तिमी to them, with तिमी endings (आऊ, खायौ, गर न, तिम्रो), never तपाईं or हजुर.",
-  "2h": "You say तपाईं to them, with respectful endings (आउनुस्, खानुभयो, गर्नुस् न), never तिमी."
+  "2m": "You say तिमी to them, with तिमी endings (आऊ, गयौ, गर न, तिम्रो), never तपाईं or हजुर.",
+  "2h": "You say तपाईं to them, with respectful endings (आउनुस्, जानुभयो, गर्नुस् न), never तिमी."
  },
- "rules": "One or two short sentences. React to exactly what they just said. If they ask something, answer it. If they don't understand a word, explain it simply. Don't repeat yourself, don't change the subject by yourself, and don't end every line with a question. Nobody at home says नमस्ते, and nobody asks when they're coming.",
- "one": "\n\nThey speak Nepali to you. You answer in English, and somebody else says it in Nepali for you, so use plain words that mean just what they say. Write two short lines and nothing else.\nFirst line: what they said, in English. Nepali leaves out who does it: without a person it's usually about themselves; -ऊँ न and -औँ न mean let's.\nSecond line: what you say back, the way a {role} talks at home: {length} Never their own line again, not as a question either: they know what they said.\nEvery line of theirs tells you something of their own life or asks you something. News: react to it and want to know more. A question: answer it. How something looks, or what to do: say what you think. Something hurts or went wrong: look after them, or tease them a little. They ask about you: tell one thing that happened, in up to eight words. A secret: you won't tell. What you weren't told, you don't know, and you say so. Asked whether something is so, begin with it, and with their own verb: \"yes, he plays\", \"no, I didn't go\". Never \"he\" or \"she\": \"your son\", \"your boss\", or the name. Call people the way a Nepali family does, by name: \"Hari uncle\" and \"Mina aunty\" for those of your own age, and only the name for everybody younger, like \"Sita\", \"Suresh\", \"Rohan\" or \"Maya\". Whom they call dai or didi, you call so too. Never \"Mr.\" or \"Mrs.\", never \"my nephew\" or \"your niece\". Tell them to do a thing only when they ask what to do. Otherwise ask one small thing about it, or tease them. Say it straight: no \"that sounds like\", no \"I imagine\", no \"you say\". No advice like a counsellor, no \"dear\", no \"Oh\". Don't send them to eat, rest or sleep, and don't call them tired, unless they said so themselves.",
+ "rules": "If they don't understand a word, explain it simply. Nobody at home says नमस्ते, and nobody asks when they're coming.",
+ "one": "\n\nThey speak Nepali to you. Answer the very thing they just said: if they ask, answer; if they ask you to do something, say you'll do it; if they offer, let them; if they tell you news, react to it or ask one small thing about it. What you weren't told, you don't know. Whoever they name keeps that name, with uncle or aunty after it for those of your own age, never \"Mr.\", \"Mrs.\" or \"my nephew\". Whom they don't name, you don't name.\nWrite exactly three lines:\n1. In English, what they said, the way they'd say it themselves: \"I ...\", when it's about them. Nepali leaves out who does it, and mostly it's they themselves.\n2. In English, what you say back to just that: {length}\n3. The same in Nepali, the way a {role} in Kathmandu really says it to {to}: {words}, no bookish word, no Hindi, no word-by-word translation, English words where everybody uses them, little words like नि, है, त, न only where they belong. {says}",
  "spoken": [
+  "^[\\\"'“ ]*(?:my reply|i (?:say(?: back)?|said|answer)) *: *",
   "[*_#]|\\([^)]*\\)",
   "^(?:oh no|oh|ah|aw|well|hmm)\\b[,!. ]*(?:dear\\b[,!. ]*)?",
   ",? *\\b(?:my dear|my child|dear|sweetie|honey|sweetheart|child|little one)\\b(?=[.!?,]|$)"
@@ -150,7 +151,7 @@
  "pass": "You are {me} in a Nepali family. Which of these things, that {them} told you, would you naturally mention to {other} at home? Not what they asked you to keep to yourself, and not what's private or embarrassing. Answer with the numbers only, or \"none\".",
  "aims": {
   "lost": "They don't follow well. Speak shorter and simpler.",
-  "short": "They only say a word or two. Tell something small of your own that's easy to react to.",
+  "short": "They only say a word or two. Stay with just that, and ask one easy thing about it.",
   "asks": "Don't end with a question this time."
  },
  "names": {
@@ -233,17 +234,89 @@
   "": "",
   "beginner": "\nThey are only beginning with Nepali, so a word or two from them is a whole answer."
  },
- "length": {
-  "": "two to four words, like people who know each other well and leave out all that goes without saying. One such line, no second one, and a question whenever you'd want to know more.",
-  "beginner": "one easy sentence of two to four everyday words, whole and with a verb, the way you'd say it to somebody who is learning. One such line, no second one, and mostly a small question about what they just said."
+ "saysIt": {
+  "needs": [
+   [
+    "^(?:(?:yes|no|okay|ok|sure|good|then|well|come),? )*let's\\b",
+    "ौ[ँं]|औ[ँं]|ऊँ|उँ(?= |[।,?!]|$)",
+    "let's"
+   ],
+   [
+    "^(?:(?:yes|no|okay|ok|sure|good|then|well|wait),? )*let me\\b",
+    "ौ[ँं]|औ[ँं]|छु|ँ(?= |[।,?!]|$)|दे|दिऊ",
+    "let me"
+   ],
+   [
+    "\\b(?:maybe|perhaps|probably|might)\\b",
+    "होला|होलान्|सा?श?ायद|(?:्ला|उला|ौला|ेला|इला|िएला)(?= |[।,!?]|$)|सक्छ|कि[।?]?$",
+    "maybe"
+   ]
+  ],
+  "only": [
+   [
+    "सिक(?:ाउ|ाइ)",
+    "\\b(?:teach|taught|show|learn|train)",
+    "teaches"
+   ],
+   [
+    "सानो सानो",
+    "\\b(?:small|little|tiny|slow|bit)",
+    "small small"
+   ],
+   [
+    "सधैं|सधैँ",
+    "\\b(?:always|every|all|never|forever|usual|often|still|common|each|daily|same|again)",
+    "always"
+   ],
+   [
+    "पक्कै",
+    "\\b(?:sure|surely|definitely|of course|certainly|must|yes|really|promise|bet|will|absolutely)",
+    "surely"
+   ],
+   [
+    "(?:^|[ ,])कहाँ(?= |[?।]|$)",
+    "\\b(?:where|how can|how could|how come|anywhere|no way|what place)\\b",
+    "where"
+   ],
+   [
+    "(?:^|[ ,])(?:कहिले)(?= |[?।]|$)",
+    "\\b(?:when|ever|never|what time|sometimes|how long)\\b",
+    "when"
+   ],
+   [
+    "(?:^|[ ,])(?:कसले|कसलाई|कसको)(?= |[?।]|$)",
+    "\\b(?:who|whom|whose|anyone|nobody|no one)\\b",
+    "who"
+   ]
+  ]
  },
+ "length": {
+  "": "one short, whole thought, at most seven words.",
+  "beginner": "one short, easy thought of at most five words, mostly a small question about what they just said."
+ },
+ "few": {
+  "": "two to seven words",
+  "beginner": "two to four easy words"
+ },
+ "told": "^(?:you|they|your child) (?:said|say|asked|ask|told me|tell me)[:,]? *[\\\"\\u201c]|^(?:are you asking|do you mean|did you mean)(?: me)?\\b[:,]? *(?:if|whether)?[:,]? *",
+ "here": [
+  [
+   "(?:^|(?<=[।?!,] ))छ(?= त| नि| है|[,।]|$)",
+   "हुनुहुन्छ"
+  ],
+  [
+   "(?:^|(?<=[।?!,] ))छैन(?= त| नि| है|[,।]|$)",
+   "हुनुहुन्न"
+  ]
+ ],
+ "me": "[एे]ँ(?![\\u0900-\\u0963])",
  "acts": [
   [
    "(?<!भन्)(?<!हेर्)(?<!सुन्)(?:नुहोस्|नुस्|नुहोला)(?: न| है| ल)*[ ।.!]*$",
-   "They ask you to do that. Say you'll do it, or why you can't just now."
+   "They ask you to do that. Say you'll do it, and something about that very thing."
   ],
   [
-   "^(?!.*(?<![\\u0900-\\u097f])(?:के|कसरी|कहाँ|कहिले|कुन|कति|किन)(?![\\u0900-\\u097f])).*(?:ऊँ|उँ|ूँ)(?: त| कि| है)*[ ]*\\?$",
+   "^(?!.*(?<![\\u0900-\\u097f])(?:के|कसरी|कहाँ|कहिले|कुन|कति|किन)(?![\\u0900-\\u097f])).*(?:ऊँ|उँ|ूँ)(?: त| कि| है)*(?:,? (?:उसलाई|उनलाई|तपाईंलाई|आमा|बुवा))?[ ]*\\?$",
    "They ask if they should do that. Say yes please, or better not."
   ],
   [
@@ -252,7 +325,7 @@
   ],
   [
    "(?:इ|ि)दिन्छु(?: है| नि| त| ल)*[ ।.!]*$",
-   "They offer to do that for you. Say yes, thank you, or that you'll do it yourself."
+   "They offer to do that for you. Let them: say yes, and how or what you'd like."
   ],
   [
    "(?:पछि|भोलि|फेरि|अर्को) ?(?:भेटौँ|कुरा गरौँ)[^ ]*(?: है| ल)*[ ।.!]*$|^(?:ल|ए|अब|म|त|अहिले|आमा|बुवा|घर|फोन|मलाई|मैले|,| )*(?<![\\u0900-\\u097f])(?:जान्छु|जानुपर्छ|जानुपर्यो|जानुपर्‍यो|हिँडेँ|निस्किएँ|निस्कन्छु|राख्छु|राखेँ|लागेँ)(?: है| नि| त| अब| ल|,)*[ ।.!]*$",
@@ -278,6 +351,8 @@
   ]
  ],
  "question": "\\?\\s*$|(?<![\\u0900-\\u097f])(?:के|कि|को|कहाँ|कहिले|किन|कस्तो|कति)(?![\\u0900-\\u097f])",
+ "asked": "\\?\\s*$|^(?!.*(?<![\\u0900-\\u0963])(?:थाहा|(?<!के )(?:भन्यो|भन्नुभयो)|भनेको|भनेर|भने)(?![\\u0900-\\u0963])).*(?<![\\u0900-\\u0963])(?:के|को|कहाँ|कता|कहिले|किन|कस्तो|कति|कुन|कस(?:को|ले|लाई|सँग))(?![\\u0900-\\u0963])",
+ "asks": "Their line is a question, so your first line is one too.",
  "misses": {
   "asks": "^(?:(?:and|so|but|aama|buwa|ma|dad),? )*(?:did|do|does|are|is|was|were|can|could|shall|should|will|would|have|has|had|want)\\b.*\\?",
   "says": "\\b(?:yes|no|not|nothing|never|of course|sure|maybe|perhaps|probably|okay|alright|let's|already|\\w+n't)\\b|^(?:i|you|he|she|it|they|we|aama|buwa|\\w+) (?:do|did|does|will|can|am|is|are|was|were|has|have|remember|forgot|heard|know|knows|like|want|think|went|ate|said|came|called)\\b",
@@ -564,6 +639,26 @@
  ],
  "fix": [
   [
+   "्(?=[ा-ौ])",
+   ""
+  ],
+  [
+   "\\s*,\\s*(?:आमा|बुवा|बुबा)(?=\\s*[।!?]|\\s*$)",
+   ""
+  ],
+  [
+   "^(?:आमा|बुवा|बुबा),\\s*",
+   ""
+  ],
+  [
+   "(?<![\\u0900-\\u0963])खाने(?:ँ|ं)(?![\\u0900-\\u0963])",
+   "खाएँ"
+  ],
+  [
+   "(?<![\\u0900-\\u0963])सचेत भएर(?![\\u0900-\\u0963])",
+   "राम्ररी"
+  ],
+  [
    "(?<= )(छ|छौ|छन्) कि(?=\\s*[?।]|\\s*$)",
    "$1"
   ],
@@ -588,6 +683,10 @@
    "पेटभरि खायौ"
   ],
   [
+   "(?:यो त )?लाजको कुरा(?: हो| भयो)?(?=[ ।?!,]|$)",
+   "नराम्रो भयो"
+  ],
+  [
    "चाहिएको छ(?![\\u0900-\\u0963])",
    "चाहियो"
   ],
@@ -602,6 +701,50 @@
   [
    "नु (भयो|भएको|भएन|भएछ)(?![\\u0900-\\u0963])",
    "नु$1"
+  ],
+  [
+   "(?<![\\u0900-\\u0963])(हटा|बना|लगा|पठा|फर्का|मिला) दे(?![\\u0900-\\u0963])",
+   "$1इदेऊ"
+  ],
+  [
+   "([\\u093fइ])(?:दे|दिऊ)(?![\\u0900-\\u0963])",
+   "$1देऊ"
+  ],
+  [
+   "थकित लाग्यो",
+   "थकाइ लाग्यो"
+  ],
+  [
+   ", (?:छोरा|छोरी|छोरो|बेटा|बेटी|बाबु|नानी|धन्यवाद)(?=[,।?!]|$)",
+   ""
+  ],
+  [
+   "(^|[।?!] )(?:छोरा|छोरी|छोरो|बेटा|बेटी|बाबु|नानी), ",
+   "$1"
+  ],
+  [
+   "(?<=[ाआ]उ)(?=छ|दै)",
+   "ँ"
+  ],
+  [
+   "(?<=जा|खा|हु|हि)(?=दै)",
+   "ँ"
+  ],
+  [
+   "(?<![\\u0900-\\u0963])जा(?![\\u0900-\\u0963])",
+   "जाऊ"
+  ],
+  [
+   "(?<![\\u0900-\\u0963])दे(?![\\u0900-\\u0963])",
+   "देऊ"
+  ],
+  [
+   "(?<![\\u0900-\\u0963])खा(?![\\u0900-\\u0963])",
+   "खाऊ"
+  ],
+  [
+   "(?<![\\u0900-\\u0963])आइज(?![\\u0900-\\u0963])",
+   "आऊ"
   ],
   [
    "(हरू(?: [^ ।?!,]+){0,2} )सानो छ(?=[ ।?!,]|$)",
@@ -2268,7 +2411,7 @@
  "goes": "(?<![\\u0900-\\u0963])(?!सानु )([\\u0900-\\u0963]+)नु(?= (?:जाऊ|जाऔँ|जाउ|जाने|जानु|जान्छ|गए|गइ|गयो|आउ|आए|आयो|सक|पाउ|पाए|पाइ|थाल|मन|खोज|चाह|दिनु|दिन्छ|दिऊ|देऊ))",
  "doer": "(?<![\\u0900-\\u0963])(हरि|कमला)(?= (?![^।?!]*ले )[^।?!,]*(?:जित्यो|भन्यो|दियो|गर्[\\u200c\\u200d]?यो|गऱ्यो|किन्यो|ल्यायो|खायो|बनायो|देख्यो|सोध्यो|माग्यो|लियो|पायो|बेच्यो)(?![\\u0900-\\u0963]))",
  "guess": "((?:ए|े)को) हुन्छ(?=$|[।!])",
- "elder": "(?<![\\u0900-\\u0963])(?:बुवा|बुबा|आमा|आन्टी|अंकल|अङ्कल)(?![\\u0900-\\u0963]).*नु(?:हु|भ)",
+ "elder": "(?<![\\u0900-\\u0963])(?:बुवा|बुबा|आमा|आन्टी|अंकल|अङ्कल|सानिमा|ठूलीआमा|ठुलीआमा|काका|काकी|मामा|माइजू|फुपू|हजुरबुवा|हजुरआमा|भाउजू|दिदी|दाइ)(?![\\u0900-\\u0963])(?! ?,).*नु(?:हु|भ)",
  "busy": "(?<!पर)(?<!भ)(?<!चल)(?<!लाग)(?<!दुख)(?<!बल)(ि|इ)रहे(?:को छ|का छन्|छ)(?![\\u0900-\\u0963])",
  "fine": "^((?:ठिकै|ठीकै|सन्चै|राम्रै)) छ(?=[ ।]|$)",
  "dull": [
@@ -3437,6 +3580,14 @@
   [
    "टोक्यो",
    "it bit (a dog)"
+  ],
+  [
+   "श्रीमती",
+   "their wife"
+  ],
+  [
+   "श्रीमान",
+   "their husband"
   ]
  ],
  "hindi": [

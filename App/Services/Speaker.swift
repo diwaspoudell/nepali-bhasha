@@ -21,9 +21,11 @@ actor Speaker {
     /// The line as sound, with how often a second it was measured. Nil when the voice isn't there.
     func say(_ line: String, as role: Voices.Role, slowly: Bool = false) -> (sound: [Float], rate: Double)? {
         let isHis = role == .father, slower: Float = slowly ? 1.3 : 1
+        let at = ContinuousClock.now
         do {
-            let v = try open[isHis ? .father : .mother] ?? Runtime(model: isHis ? Self.steps().path : Supplies.file("mother.onnx").path, threads: 2); open[isHis ? .father : .mother] = v
+            let v = try open[isHis ? .father : .mother] ?? Runtime(model: isHis ? Self.steps().path : Supplies.file("mother.onnx").path, threads: 3); open[isHis ? .father : .mother] = v
             let x = try isHis ? v.speak(Self.numbers(line, his: true), speaker: nil, scales: [0.667, slower, 0.8]) : v.speak(Self.numbers(line), speaker: 15, scales: [0.5, slower, 0.333]), top = x.map(abs).max() ?? 0
+            Openings.note("the voice: \(String(format: "%.1f", Double(x.count) / (isHis ? 24000 : 22050))) s of sound in \(Int((ContinuousClock.now - at) / .milliseconds(1))) ms")
             return top > 0 ? (x.map { $0 / top * 0.8 }, isHis ? 24000 : 22050) : nil
         } catch { trouble = "\(error)"; print("the voice didn't speak: \(error)"); return nil }
     }

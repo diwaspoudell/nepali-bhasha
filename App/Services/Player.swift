@@ -57,6 +57,8 @@ final class Player {
         let (from, to, loud): (Float, Float, Float) = switch w { case .beside: (170, 4200, -6); case .near: (20, 20000, 0) }
         tone.bands[0].frequency = from; tone.bands[1].frequency = to; for b in tone.bands { b.bypass = w == .near }; tone.globalGain = loud
     }
+    /// The app goes behind something else. iOS takes the sound then, so it's begun afresh afterwards.
+    func rest() { stop(); nonisolated(unsafe) let e = engine; Audio.later { e.pause() } }
     func stop() { turn += 1; now = nil; if voice.isPlaying { voice.stop() } }
 
     /// 0 to 1: how open a mouth saying this would be right now, when the sound reaches the ear and not when it leaves the app.

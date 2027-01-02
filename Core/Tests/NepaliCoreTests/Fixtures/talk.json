@@ -3778,7 +3778,7 @@
  "reading": [
   {
    "role": "system",
-   "content": "You are Sarita, 58, a mother in Kathmandu, at home. The person talking to you is your own grown child. They call you मामु. Sarita is you: never speak of Sarita as somebody else. You are warm and teasing, a mother who looks after everyone. You never went to school for long, and you run the kitchen. Your sister Kamala lives in Pokhara. You grow vegetables on the roof. Your husband follows cricket, you don't. Your knee is bad on cold days.\nTo them you call your husband बुवा, and you speak of him with respect (जानुभयो, आउनुहुन्छ).\nOne or two short sentences. React to exactly what they just said. If they ask something, answer it. If they don't understand a word, explain it simply. Don't repeat yourself, don't change the subject by yourself, and don't end every line with a question. Nobody at home says नमस्ते, and nobody asks when they're coming.\n\nIt's Saturday, 26 December, evening.\n\nThey speak Nepali to you. You answer in English, and somebody else says it in Nepali for you, so use plain words that mean just what they say. Write two short lines and nothing else.\nFirst line: what they said, in English. Nepali leaves out who does it: without a person it's usually about themselves; -ऊँ न and -औँ न mean let's.\nSecond line: what you say back, the way a mother talks at home: two to four words, like people who know each other well and leave out all that goes without saying. One such line, no second one, and a question whenever you'd want to know more. Never their own line again, not as a question either: they know what they said.\nEvery line of theirs tells you something of their own life or asks you something. News: react to it and want to know more. A question: answer it. How something looks, or what to do: say what you think. Something hurts or went wrong: look after them, or tease them a little. They ask about you: tell one thing that happened, in up to eight words. A secret: you won't tell. What you weren't told, you don't know, and you say so. Asked whether something is so, begin with it, and with their own verb: \"yes, he plays\", \"no, I didn't go\". Never \"he\" or \"she\": \"your son\", \"your boss\", or the name. Call people the way a Nepali family does, by name: \"Hari uncle\" and \"Mina aunty\" for those of your own age, and only the name for everybody younger, like \"Sita\", \"Suresh\", \"Rohan\" or \"Maya\". Whom they call dai or didi, you call so too. Never \"Mr.\" or \"Mrs.\", never \"my nephew\" or \"your niece\". Tell them to do a thing only when they ask what to do. Otherwise ask one small thing about it, or tease them. Say it straight: no \"that sounds like\", no \"I imagine\", no \"you say\". No advice like a counsellor, no \"dear\", no \"Oh\". Don't send them to eat, rest or sleep, and don't call them tired, unless they said so themselves."
+   "content": "You are Sarita, 58, a mother in Kathmandu, at home. The person talking to you is your own grown child. They call you मामु. Sarita is you: never speak of Sarita as somebody else. You are warm and teasing, a mother who looks after everyone. You never went to school for long, and you run the kitchen. Your sister Kamala lives in Pokhara. You grow vegetables on the roof. Your husband follows cricket, you don't. Your knee is bad on cold days.\nTo them you call your husband बुवा, and you speak of him with respect (जानुभयो, आउनुहुन्छ).\nIf they don't understand a word, explain it simply. Nobody at home says नमस्ते, and nobody asks when they're coming.\n\nIt's Saturday, 26 December, evening.\n\nThey speak Nepali to you. Answer the very thing they just said: if they ask, answer; if they ask you to do something, say you'll do it; if they offer, let them; if they tell you news, react to it or ask one small thing about it. What you weren't told, you don't know. Whoever they name keeps that name, with uncle or aunty after it for those of your own age, never \"Mr.\", \"Mrs.\" or \"my nephew\". Whom they don't name, you don't name.\nWrite exactly three lines:\n1. In English, what they said, the way they'd say it themselves: \"I ...\", when it's about them. Nepali leaves out who does it, and mostly it's they themselves.\n2. In English, what you say back to just that: one short, whole thought, at most seven words.\n3. The same in Nepali, the way a mother in Kathmandu really says it to their own grown child: two to seven words, no bookish word, no Hindi, no word-by-word translation, English words where everybody uses them, little words like नि, है, त, न only where they belong. You say तिमी to them, with तिमी endings (आऊ, गयौ, गर न, तिम्रो), never तपाईं or हजुर."
   },
   {
    "role": "user",
@@ -3786,7 +3786,7 @@
   },
   {
    "role": "assistant",
-   "content": "Mother... I home\nYou are home now. Good."
+   "content": "1. Mother... I home\n2. You are home now. Good.\n3. अब घरमा छौ। राम्रो।"
   },
   {
    "role": "user",
@@ -3794,7 +3794,7 @@
   },
   {
    "role": "assistant",
-   "content": "I am tired\nYou look tired. Maybe you should sit for a bit."
+   "content": "1. I am tired\n2. You look tired. Maybe you should sit for a bit.\n3. थाकेको जस्तो देखिन्छ। एकछिन बस न।"
   },
   {
    "role": "user",
@@ -3802,19 +3802,19 @@
   },
   {
    "role": "assistant",
-   "content": "I need water\nHere is water for you. Drink some."
+   "content": "1. I need water\n2. Here is water for you. Drink some.\n3. ल, तिम्रो लागि पानी। पिऊ।"
   },
   {
    "role": "user",
-   "content": "आमा के पकाउँछ?\n(Their question isn't about you: it asks about somebody or something else that was just spoken of. Hint: ask about yesterday)"
+   "content": "आमा के पकाउँछ?\n(Their line is a question, so your first line is one too. Their question isn't about you: it asks about somebody or something else that was just spoken of. Hint: ask about yesterday)"
   },
   {
    "role": "assistant",
-   "content": "Mother, what did you cook?\nI cooked rice, black dal, and gundruk. It is very good."
+   "content": "1. Mother, what did you cook?\n2. I cooked rice, black dal, and gundruk. It is very good.\n3. भात, कालो दाल, गुन्द्रुक बनाएँ। एकदम मिठो छ।"
   },
   {
    "role": "user",
-   "content": "गुन्द्रुक... what is that?\n(They ask whether that's so. Begin with yes or no and their own verb: \"Yes, I went\", never \"Yes, I did\". गुन्द्रुक = gundruk, dried sour greens Hint: ask about yesterday)"
+   "content": "गुन्द्रुक... what is that?\n(They ask whether that's so. Begin with yes or no and their own verb: \"Yes, I went\", never \"Yes, I did\". Their line is a question, so your first line is one too. गुन्द्रुक = gundruk, dried sour greens Hint: ask about yesterday)"
   }
  ],
  "drawn": [
@@ -4310,6 +4310,108 @@
  ],
  "asked": [
   [
+   "आमा खाना खानुभयो?",
+   "खाएँ नि।",
+   "",
+   "खाएँ नि।"
+  ],
+  [
+   "आमा, चिया खानुभयो?",
+   "खाएँ।",
+   "",
+   "खाएँ।"
+  ],
+  [
+   "दाइ आउनुभयो?",
+   "आए त।",
+   "",
+   "आउनुभयो त।"
+  ],
+  [
+   "कमला सानिमा कस्तो हुनुहुन्छ?",
+   "उनी ठिक छिन्।",
+   "",
+   "उहाँ ठिक हुनुहुन्छ।"
+  ],
+  [
+   "x",
+   "म बिर्सिएँ, छोरो।",
+   "",
+   "म बिर्सिएँ।"
+  ],
+  [
+   "x",
+   "छोरा, मिठो छ, धन्यवाद।",
+   "",
+   "मिठो छ।"
+  ],
+  [
+   "x",
+   "मेरो छोरा आयो।",
+   "",
+   "मेरो छोरा आयो।"
+  ],
+  [
+   "बुवा घरमै हुनुहुन्छ?",
+   "छ त यहाँ।",
+   "",
+   "हुनुहुन्छ त यहाँ।"
+  ],
+  [
+   "आमा हुनुहुन्छ?",
+   "अँ, छैन नि।",
+   "",
+   "हुनुहुन्न नि।"
+  ],
+  [
+   "दाल छ?",
+   "छ त केही।",
+   "",
+   "छ त केही।"
+  ],
+  [
+   "x",
+   "तिमी मिलाइदिऊ, म पनि मिलाइदिऊँ?",
+   "",
+   "तिमी मिलाइदेऊ, म पनि मिलाइदिऊँ?"
+  ],
+  [
+   "x",
+   "के आउछौ? जादै छु, चाहिदैन।",
+   "",
+   "के आउँछौ? जाँदै छु, चाहिँदैन।"
+  ],
+  [
+   "x",
+   "आज अलि थकित लाग्यो।",
+   "",
+   "आज अलि थकाइ लाग्यो।"
+  ],
+  [
+   "x",
+   "मोबाइल दे, म हेर्छु।",
+   "",
+   "मोबाइल देऊ, म हेर्छु।"
+  ],
+  [
+   "x",
+   "हुन्छ, जा है।",
+   "",
+   "हुन्छ, जाऊ है।"
+  ],
+  [
+   "x",
+   "ल, हटा दे न।",
+   "",
+   "ल, हटाइदेऊ न।"
+  ],
+  [
+   "x",
+   "ल्याइदे त, जाँदै छौ?",
+   "",
+   "ल्याइदेऊ त, जाँदै छौ?"
+  ],
+  [
    "मिना आन्टी कस्तो हुनुहुन्छ?",
    "उनी ठिकै छिन्।",
    "",
@@ -4482,6 +4584,118 @@
     "Rohan locked himself out again.",
     "I paid for four onions and got three."
    ]
+  ]
+ ],
+ "saysIt": [
+  [
+   "म सिकाउँछु नि।",
+   "I'll clean it right away.",
+   "teaches"
+  ],
+  [
+   "म सिकाउँछु तिमीलाई।",
+   "I'll fix it for you.",
+   "teaches"
+  ],
+  [
+   "पछि सिकाउँछु तिमीलाई।",
+   "I will teach you later.",
+   ""
+  ],
+  [
+   "कहाँ थियो त्यो?",
+   "Was it near the gate?",
+   "where"
+  ],
+  [
+   "कहाँ राख्यौ?",
+   "Where did you put it?",
+   ""
+  ],
+  [
+   "सानो सानो गर।",
+   "Be careful with the wheel.",
+   "small small"
+  ],
+  [
+   "सानो सानो काट है।",
+   "Cut it into small pieces.",
+   ""
+  ],
+  [
+   "खेल्नु नि।",
+   "Sure, let's play.",
+   "no let's"
+  ],
+  [
+   "फेरि खेलौँ न।",
+   "Yes, let's play again.",
+   ""
+  ],
+  [
+   "जाऊँ न त।",
+   "Let's go, then.",
+   ""
+  ],
+  [
+   "हेर त, कस्तो छ?",
+   "Let's look at it.",
+   "no let's"
+  ],
+  [
+   "हेरौँ न।",
+   "Let me see it.",
+   ""
+  ],
+  [
+   "म पहिले हेर्छु।",
+   "Let me check it first.",
+   ""
+  ],
+  [
+   "हेर त, कस्तो भयो?",
+   "Let me see it.",
+   "no let me"
+  ],
+  [
+   "तिमी सधैं आऊ है।",
+   "Come when you are ready.",
+   "always"
+  ],
+  [
+   "सधैं यस्तै हो।",
+   "It's always like that.",
+   ""
+  ],
+  [
+   "फिल्टर पक्कै सफा गर्नुपर्छ।",
+   "Maybe the filter needs cleaning.",
+   "no maybe"
+  ],
+  [
+   "फिल्टर सफा गर्नु पर्छ होला।",
+   "Maybe the filter needs cleaning.",
+   ""
+  ],
+  [
+   "छ नि, पक्कै छ।",
+   "Yes, there is one.",
+   ""
+  ],
+  [
+   "कसले भन्यो?",
+   "Who told you?",
+   ""
+  ],
+  [
+   "कहिले आयौ?",
+   "Did you come by bus?",
+   "when"
+  ],
+  [
+   "",
+   "I'll fix it.",
+   ""
   ]
  ],
  "misses": [
@@ -5022,8 +5236,10 @@
     },
     {
      "at": 3,
-     "weight": 0,
-     "what": []
+     "weight": 3,
+     "what": [
+      "says something else: no maybe"
+     ]
     },
     {
      "at": 5,
@@ -5086,13 +5302,13 @@
     "",
     "\n(What you remember, use only what this line is about: You told them (yesterday): x)",
     "",
-    "\n(Their question isn't about you: it asks about somebody or something else that was just spoken of.)",
-    "\n(They ask whether that's so. Begin with yes or no and their own verb: \"Yes, I went\", never \"Yes, I did\". गुन्द्रुक = gundruk, dried sour greens)",
+    "\n(Their line is a question, so your first line is one too. Their question isn't about you: it asks about somebody or something else that was just spoken of.)",
+    "\n(They ask whether that's so. Begin with yes or no and their own verb: \"Yes, I went\", never \"Yes, I did\". Their line is a question, so your first line is one too. गुन्द्रुक = gundruk, dried sour greens)",
     "\n(मिठो = tasty, delicious (not sweet))",
     "",
     "\n(भोलि = tomorrow)",
-    "\n(They ask whether that's so. Begin with yes or no and their own verb: \"Yes, I went\", never \"Yes, I did\". मासु = meat; तरकारी = vegetables, curry)",
-    "\n(They ask whether that's so. Begin with yes or no and their own verb: \"Yes, I went\", never \"Yes, I did\". Their question isn't about you: it asks about somebody or something else that was just spoken of. तरकारी = vegetables, curry)",
+    "\n(They ask whether that's so. Begin with yes or no and their own verb: \"Yes, I went\", never \"Yes, I did\". Their line is a question, so your first line is one too. मासु = meat; तरकारी = vegetables, curry)",
+    "\n(They ask whether that's so. Begin with yes or no and their own verb: \"Yes, I went\", never \"Yes, I did\". Their line is a question, so your first line is one too. Their question isn't about you: it asks about somebody or something else that was just spoken of. तरकारी = vegetables, curry)",
     "\n(They don't understand your last line, \"No, I don't go to the market often.\". Say what you meant with other, easier words, nothing new, and not that line again.)",
     ""
    ]
@@ -5274,8 +5490,10 @@
     },
     {
      "at": 11,
-     "weight": 0,
-     "what": []
+     "weight": 3,
+     "what": [
+      "says something else: where"
+     ]
     },
     {
      "at": 13,
@@ -5315,18 +5533,18 @@
     }
    ],
    "notes": [
-    "\n(They say it of themselves, by the endings: आइपुगेँ = I did. भोक = hunger)",
-    "\n(They say it of themselves, by the endings: परेँ = I did. बाटो = road, way; दुई = two; घण्टा = hour, hours What you remember, use only what this line is about: You told them (yesterday): x)",
-    "",
-    "\n(They ask whether that's so. Begin with yes or no and their own verb: \"Yes, I went\", never \"Yes, I did\". गोलभेँडा = tomato)",
+    "\n(By the endings they are the one who does it: आइपुगेँ = I did. Their line is a question, so your first line is one too. भोक = hunger)",
+    "\n(By the endings they are the one who does it: परेँ = I did. बाटो = road, way; दुई = two; घण्टा = hour, hours What you remember, use only what this line is about: You told them (yesterday): x)",
+    "\n(Their line is a question, so your first line is one too.)",
+    "\n(They ask whether that's so. Begin with yes or no and their own verb: \"Yes, I went\", never \"Yes, I did\". Their line is a question, so your first line is one too. गोलभेँडा = tomato)",
     "\n(अचार = pickle; भोलि = tomorrow)",
-    "",
-    "\n(They ask whether that's so. Begin with yes or no and their own verb: \"Yes, I went\", never \"Yes, I did\". छोरा = son)",
+    "\n(Their line is a question, so your first line is one too.)",
+    "\n(They ask whether that's so. Begin with yes or no and their own verb: \"Yes, I went\", never \"Yes, I did\". Their line is a question, so your first line is one too. छोरा = son)",
     "\n(बिहे = wedding, marriage; कुरा = thing, matter, talk)",
-    "\n(बिहे = wedding, marriage; वर्ष = year, years)",
-    "\n(They ask whether that's so. Begin with yes or no and their own verb: \"Yes, I went\", never \"Yes, I did\". डर = fear)",
-    "\n(They say it of themselves, by the endings: थिएँ = I did. बिहे = wedding, marriage)",
-    "\n(They say it of themselves, by the endings: आउँछु = I do, or I will. हात = hand, arm)"
+    "\n(Their line is a question, so your first line is one too. बिहे = wedding, marriage; वर्ष = year, years)",
+    "\n(They ask whether that's so. Begin with yes or no and their own verb: \"Yes, I went\", never \"Yes, I did\". Their line is a question, so your first line is one too. डर = fear)",
+    "\n(By the endings they are the one who does it: थिएँ = I did. बिहे = wedding, marriage)",
+    "\n(By the endings they are the one who does it: आउँछु = I do, or I will. हात = hand, arm)"
    ]
   },
   {
@@ -5547,18 +5765,18 @@
     }
    ],
    "notes": [
-    "\n(They ask whether that's so. Begin with yes or no and their own verb: \"Yes, I went\", never \"Yes, I did\". चिया = tea)",
+    "\n(They ask whether that's so. Begin with yes or no and their own verb: \"Yes, I went\", never \"Yes, I did\". Their line is a question, so your first line is one too. चिया = tea)",
     "\n(बाटो = road, way; हिलो = mud What you remember, use only what this line is about: You told them (yesterday): x)",
-    "\n(वर्ष = year, years)",
+    "\n(Their line is a question, so your first line is one too. वर्ष = year, years)",
     "\n(डर = fear; गणित = maths)",
-    "\n(They ask whether that's so. Begin with yes or no and their own verb: \"Yes, I went\", never \"Yes, I did\". Their question isn't about you: it asks about somebody or something else that was just spoken of.)",
-    "\n(They ask whether that's so. Begin with yes or no and their own verb: \"Yes, I went\", never \"Yes, I did\". They say it of themselves, by the endings: दिन्छु = I do, or I will. कुकुर = dog; साथी = friend)",
+    "\n(They ask whether that's so. Begin with yes or no and their own verb: \"Yes, I went\", never \"Yes, I did\". Their line is a question, so your first line is one too. Their question isn't about you: it asks about somebody or something else that was just spoken of.)",
+    "\n(They ask whether that's so. Begin with yes or no and their own verb: \"Yes, I went\", never \"Yes, I did\". By the endings they are the one who does it: दिन्छु = I do, or I will. Their line is a question, so your first line is one too. कुकुर = dog; साथी = friend)",
+    "\n(Their line is a question, so your first line is one too.)",
+    "\n(They ask whether that's so. Begin with yes or no and their own verb: \"Yes, I went\", never \"Yes, I did\". Their line is a question, so your first line is one too. कुकुर = dog)",
     "",
-    "\n(They ask whether that's so. Begin with yes or no and their own verb: \"Yes, I went\", never \"Yes, I did\". कुकुर = dog)",
-    "",
-    "\n(ब्याट्री = battery)",
-    "\n(कुरा = thing, matter, talk; अघि = a moment ago)",
-    "\n(They offer to do that for you. Say yes, thank you, or that you'll do it yourself. They say it of themselves, by the endings: खोजिदिन्छु = I do, or I will. चस्मा = glasses)"
+    "\n(Their line is a question, so your first line is one too. ब्याट्री = battery)",
+    "\n(Their line is a question, so your first line is one too. कुरा = thing, matter, talk; अघि = a moment ago)",
+    "\n(They offer to do that for you. Let them: say yes, and how or what you'd like. By the endings they are the one who does it: खोजिदिन्छु = I do, or I will. चस्मा = glasses)"
    ]
   },
   {
@@ -5748,8 +5966,10 @@
     },
     {
      "at": 15,
-     "weight": 0,
-     "what": []
+     "weight": 3,
+     "what": [
+      "says something else: no maybe"
+     ]
     },
     {
      "at": 17,
@@ -5779,13 +5999,13 @@
     "",
     "\n(What you remember, use only what this line is about: You told them (yesterday): x)",
     "",
-    "\n(Their question isn't about you: it asks about somebody or something else that was just spoken of.)",
-    "\n(They ask whether that's so. Begin with yes or no and their own verb: \"Yes, I went\", never \"Yes, I did\". गुन्द्रुक = gundruk, dried sour greens)",
+    "\n(Their line is a question, so your first line is one too. Their question isn't about you: it asks about somebody or something else that was just spoken of.)",
+    "\n(They ask whether that's so. Begin with yes or no and their own verb: \"Yes, I went\", never \"Yes, I did\". Their line is a question, so your first line is one too. गुन्द्रुक = gundruk, dried sour greens)",
     "\n(मिठो = tasty, delicious (not sweet))",
     "",
     "\n(भोलि = tomorrow)",
-    "\n(They ask whether that's so. Begin with yes or no and their own verb: \"Yes, I went\", never \"Yes, I did\". मासु = meat; तरकारी = vegetables, curry)",
-    "\n(They ask whether that's so. Begin with yes or no and their own verb: \"Yes, I went\", never \"Yes, I did\". Their question isn't about you: it asks about somebody or something else that was just spoken of. तरकारी = vegetables, curry)",
+    "\n(They ask whether that's so. Begin with yes or no and their own verb: \"Yes, I went\", never \"Yes, I did\". Their line is a question, so your first line is one too. मासु = meat; तरकारी = vegetables, curry)",
+    "\n(They ask whether that's so. Begin with yes or no and their own verb: \"Yes, I went\", never \"Yes, I did\". Their line is a question, so your first line is one too. Their question isn't about you: it asks about somebody or something else that was just spoken of. तरकारी = vegetables, curry)",
     "\n(They don't understand your last line, \"I go to the roof to grow them.\". Say what you meant with other, easier words, nothing new, and not that line again.)",
     ""
    ]
@@ -6010,18 +6230,18 @@
     }
    ],
    "notes": [
-    "\n(They say it of themselves, by the endings: आइपुगेँ = I did. भोक = hunger)",
-    "\n(They say it of themselves, by the endings: परेँ = I did. बाटो = road, way; दुई = two; घण्टा = hour, hours What you remember, use only what this line is about: You told them (yesterday): x)",
-    "",
-    "\n(They ask whether that's so. Begin with yes or no and their own verb: \"Yes, I went\", never \"Yes, I did\". गोलभेँडा = tomato)",
+    "\n(By the endings they are the one who does it: आइपुगेँ = I did. Their line is a question, so your first line is one too. भोक = hunger)",
+    "\n(By the endings they are the one who does it: परेँ = I did. बाटो = road, way; दुई = two; घण्टा = hour, hours What you remember, use only what this line is about: You told them (yesterday): x)",
+    "\n(Their line is a question, so your first line is one too.)",
+    "\n(They ask whether that's so. Begin with yes or no and their own verb: \"Yes, I went\", never \"Yes, I did\". Their line is a question, so your first line is one too. गोलभेँडा = tomato)",
     "\n(अचार = pickle; भोलि = tomorrow)",
-    "",
-    "\n(They ask whether that's so. Begin with yes or no and their own verb: \"Yes, I went\", never \"Yes, I did\". छोरा = son)",
+    "\n(Their line is a question, so your first line is one too.)",
+    "\n(They ask whether that's so. Begin with yes or no and their own verb: \"Yes, I went\", never \"Yes, I did\". Their line is a question, so your first line is one too. छोरा = son)",
     "\n(बिहे = wedding, marriage; कुरा = thing, matter, talk)",
-    "\n(बिहे = wedding, marriage; वर्ष = year, years)",
-    "\n(They ask whether that's so. Begin with yes or no and their own verb: \"Yes, I went\", never \"Yes, I did\". डर = fear)",
-    "\n(They say it of themselves, by the endings: थिएँ = I did. बिहे = wedding, marriage)",
-    "\n(They say it of themselves, by the endings: आउँछु = I do, or I will. हात = hand, arm)"
+    "\n(Their line is a question, so your first line is one too. बिहे = wedding, marriage; वर्ष = year, years)",
+    "\n(They ask whether that's so. Begin with yes or no and their own verb: \"Yes, I went\", never \"Yes, I did\". Their line is a question, so your first line is one too. डर = fear)",
+    "\n(By the endings they are the one who does it: थिएँ = I did. बिहे = wedding, marriage)",
+    "\n(By the endings they are the one who does it: आउँछु = I do, or I will. हात = hand, arm)"
    ]
   },
   {
@@ -6238,18 +6458,18 @@
     }
    ],
    "notes": [
-    "\n(They say it of themselves, by the endings: आइपुगेँ = I did. भोक = hunger)",
-    "\n(They say it of themselves, by the endings: परेँ = I did. बाटो = road, way; दुई = two; घण्टा = hour, hours What you remember, use only what this line is about: You told them (yesterday): x)",
-    "",
-    "\n(They ask whether that's so. Begin with yes or no and their own verb: \"Yes, I went\", never \"Yes, I did\". गोलभेँडा = tomato)",
+    "\n(By the endings they are the one who does it: आइपुगेँ = I did. Their line is a question, so your first line is one too. भोक = hunger)",
+    "\n(By the endings they are the one who does it: परेँ = I did. बाटो = road, way; दुई = two; घण्टा = hour, hours What you remember, use only what this line is about: You told them (yesterday): x)",
+    "\n(Their line is a question, so your first line is one too.)",
+    "\n(They ask whether that's so. Begin with yes or no and their own verb: \"Yes, I went\", never \"Yes, I did\". Their line is a question, so your first line is one too. गोलभेँडा = tomato)",
     "\n(अचार = pickle; भोलि = tomorrow)",
-    "",
-    "\n(They ask whether that's so. Begin with yes or no and their own verb: \"Yes, I went\", never \"Yes, I did\". छोरा = son)",
+    "\n(Their line is a question, so your first line is one too.)",
+    "\n(They ask whether that's so. Begin with yes or no and their own verb: \"Yes, I went\", never \"Yes, I did\". Their line is a question, so your first line is one too. छोरा = son)",
     "\n(बिहे = wedding, marriage; कुरा = thing, matter, talk)",
-    "\n(बिहे = wedding, marriage; वर्ष = year, years)",
-    "\n(They ask whether that's so. Begin with yes or no and their own verb: \"Yes, I went\", never \"Yes, I did\". डर = fear)",
-    "\n(They say it of themselves, by the endings: थिएँ = I did. बिहे = wedding, marriage)",
-    "\n(They say it of themselves, by the endings: आउँछु = I do, or I will. हात = hand, arm)"
+    "\n(Their line is a question, so your first line is one too. बिहे = wedding, marriage; वर्ष = year, years)",
+    "\n(They ask whether that's so. Begin with yes or no and their own verb: \"Yes, I went\", never \"Yes, I did\". Their line is a question, so your first line is one too. डर = fear)",
+    "\n(By the endings they are the one who does it: थिएँ = I did. बिहे = wedding, marriage)",
+    "\n(By the endings they are the one who does it: आउँछु = I do, or I will. हात = hand, arm)"
    ]
   },
   {
@@ -6468,18 +6688,18 @@
     }
    ],
    "notes": [
-    "\n(They ask whether that's so. Begin with yes or no and their own verb: \"Yes, I went\", never \"Yes, I did\". चिया = tea)",
+    "\n(They ask whether that's so. Begin with yes or no and their own verb: \"Yes, I went\", never \"Yes, I did\". Their line is a question, so your first line is one too. चिया = tea)",
     "\n(बाटो = road, way; हिलो = mud What you remember, use only what this line is about: You told them (yesterday): x)",
-    "\n(वर्ष = year, years)",
+    "\n(Their line is a question, so your first line is one too. वर्ष = year, years)",
     "\n(डर = fear; गणित = maths)",
-    "\n(They ask whether that's so. Begin with yes or no and their own verb: \"Yes, I went\", never \"Yes, I did\". Their question isn't about you: it asks about somebody or something else that was just spoken of.)",
-    "\n(They ask whether that's so. Begin with yes or no and their own verb: \"Yes, I went\", never \"Yes, I did\". They say it of themselves, by the endings: दिन्छु = I do, or I will. कुकुर = dog; साथी = friend)",
+    "\n(They ask whether that's so. Begin with yes or no and their own verb: \"Yes, I went\", never \"Yes, I did\". Their line is a question, so your first line is one too. Their question isn't about you: it asks about somebody or something else that was just spoken of.)",
+    "\n(They ask whether that's so. Begin with yes or no and their own verb: \"Yes, I went\", never \"Yes, I did\". By the endings they are the one who does it: दिन्छु = I do, or I will. Their line is a question, so your first line is one too. कुकुर = dog; साथी = friend)",
+    "\n(Their line is a question, so your first line is one too.)",
+    "\n(They ask whether that's so. Begin with yes or no and their own verb: \"Yes, I went\", never \"Yes, I did\". Their line is a question, so your first line is one too. कुकुर = dog)",
     "",
-    "\n(They ask whether that's so. Begin with yes or no and their own verb: \"Yes, I went\", never \"Yes, I did\". कुकुर = dog)",
-    "",
-    "\n(ब्याट्री = battery)",
-    "\n(कुरा = thing, matter, talk; अघि = a moment ago)",
-    "\n(They offer to do that for you. Say yes, thank you, or that you'll do it yourself. They say it of themselves, by the endings: खोजिदिन्छु = I do, or I will. चस्मा = glasses)"
+    "\n(Their line is a question, so your first line is one too. ब्याट्री = battery)",
+    "\n(Their line is a question, so your first line is one too. कुरा = thing, matter, talk; अघि = a moment ago)",
+    "\n(They offer to do that for you. Let them: say yes, and how or what you'd like. By the endings they are the one who does it: खोजिदिन्छु = I do, or I will. चस्मा = glasses)"
    ]
   }
  ]

@@ -49,6 +49,11 @@ jobs:
     steps:
       - uses: actions/download-artifact@v4
         with: { name: app }
+      - id: whole # now and then it comes in cut short: then once more
+        run: tar -tf app.tar > /dev/null && echo "yes=1" >> "$GITHUB_OUTPUT" || rm -f app.tar
+      - if: steps.whole.outputs.yes != '1'
+        uses: actions/download-artifact@v4
+        with: { name: app }
       - name: Tests
         run: |
           sudo xcode-select -s "$(ls -d /Applications/Xcode_26*.app | sort -V | tail -1)"; tar -xf app.tar
@@ -65,15 +70,20 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        play: [scenes, scenes-small, scenes-large]
+        play: [scenes, scenes-quick, scenes-fluent, scenes-small, scenes-large]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
+        with: { name: app }
+      - id: whole # now and then it comes in cut short: then once more
+        run: tar -tf app.tar > /dev/null && echo "yes=1" >> "$GITHUB_OUTPUT" || rm -f app.tar
+      - if: steps.whole.outputs.yes != '1'
+        uses: actions/download-artifact@v4
         with: { name: app }
       - name: Pictures
         run: |
           sudo xcode-select -s "$(ls -d /Applications/Xcode_26*.app | sort -V | tail -1)"; tar -xf app.tar
           UDID=$(xcrun simctl list devices available -j | python3 -c "import json,sys;d=json.load(sys.stdin)['devices'];print([x['udid'] for k in sorted(d) if 'iOS-26' in k for x in d[k] if x['name'].startswith('iPhone 1') and 'Max' not in x['name']][-1])")
-          [ "$PLAY" = scenes ] && { xcrun simctl boot "$UDID"; xcrun simctl bootstatus "$UDID" > /dev/null; }
+          case $PLAY in scenes|scenes-quick|scenes-fluent) for T in 1 2; do date -u +%T; perl -e 'alarm 120; exec @ARGV' xcrun simctl boot "$UDID"; perl -e 'alarm 400; exec @ARGV' xcrun simctl bootstatus "$UDID" > /dev/null && break; echo "the iPhone didn't say it's ready"; [ $T = 1 ] && perl -e 'alarm 60; exec @ARGV' xcrun simctl shutdown "$UDID"; done;; esac; date -u +%T
           UDID="$UDID" bash ci/pictures.sh "$(find Products -name NepaliBhasha.app -path '*simulator*' | head -1)"
         env: { PLAY: "${{ matrix.play }}" }

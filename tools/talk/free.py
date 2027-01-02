@@ -8,8 +8,8 @@ HERE = pathlib.Path(__file__).resolve().parent; sys.path.insert(0, str(HERE))
 import check  # noqa: E402
 
 PEOPLE = json.loads((HERE.parent.parent / "design/talk/people.json").read_text(encoding="utf-8"))
-SAYS = {"2m": "You say तिमी to them, with तिमी endings (आऊ, खायौ, गर न, तिम्रो), never तपाईं or हजुर.", "2h": "You say तपाईं to them, with respectful endings (आउनुस्, खानुभयो, गर्नुस् न), never तिमी."}
-VERSION = "talk-4"
+SAYS = {"2m": "You say तिमी to them, with तिमी endings (आऊ, गयौ, गर न, तिम्रो), never तपाईं or हजुर.", "2h": "You say तपाईं to them, with respectful endings (आउनुस्, जानुभयो, गर्नुस् न), never तिमी."}
+VERSION = "talk-5"
 
 
 def ask(messages, port=0, **k):

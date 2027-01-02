@@ -63,6 +63,25 @@ import UIKit
         }
         await quiet(); #expect(Remembered.talks == 0)
     }
+    /// Build 29 on a real iPhone: whoever left in the middle of a talk came back to a button, or to a microphone that was "busy". Now the talk goes on by itself, wherever it was left.
+    @Test func aTalkThatIsLeftGoesOnByItself() async throws {
+        let front = Flag(true), c = NotificationCenter.default, lines = Lines(["आज के गर्नुभयो?", "आज के किन्नुभयो?", "आज के पकाउनुभयो?"])
+        let ears = Microphone(silence: .seconds(5), longest: .seconds(10), open: { tell in
+            guard front.isUp else { return nil }; let t = Task { try? await Task.sleep(for: .milliseconds(400)); if !Task.isCancelled { tell(0.1, .all([0.1])) } }; return { t.cancel() }
+        }, may: { true }, writes: { _ in lines.next() })
+        Player.shared.isSilent = true; let t = Talking(TalkRules.shared.places[0], speaks: .well, kin: ["mother": Relation(who: "my mother", word: "aama")], mind: One(), ears: ears); t.start()
+        func until(_ s: Talking.State) async { let b = Date.now; while t.state != s, Date.now.timeIntervalSince(b) < 10 { try? await Task.sleep(for: .milliseconds(10)) } }
+        for s in [Talking.State.listening, .speaking, .thinking] {
+            await until(s); let had = t.records.count; front.set(false); c.post(name: UIApplication.didEnterBackgroundNotification, object: nil); try await Task.sleep(for: .milliseconds(700)); #expect(t.records.count <= had + 1)
+            c.post(name: UIApplication.didBecomeActiveNotification, object: nil); try await Task.sleep(for: .milliseconds(900)); front.set(true) // the iPhone gives the microphone back a little later
+            let b = Date.now; while t.records.count < min(3, had + 1), Date.now.timeIntervalSince(b) < 15 { try? await Task.sleep(for: .milliseconds(20)) }; #expect(t.records.count > had, "left while it was \(s.name), now \(t.state.name)")
+        }
+        t.leave(); await quiet(); #expect(Unfinished.take([:], [], speaks: .well) == nil) // left on purpose: nothing to go on with
+    }
+    @Test func aTalkGoesOnAfterTheAppWasClosed() async {
+        Remembered.home = Household(); let (t, _) = await hold(One()); #expect(t.records.count == 2); Unfinished.keep(t.talk)
+        let u = Unfinished.take([:], [], speaks: .well); #expect(u?.talk.turns == t.talk.turns && u?.records.count == 2); #expect(Unfinished.take([:], [], speaks: .well) == nil); t.leave(); await quiet()
+    }
     /// The first line is there before the model has read anything.
     @Test func theyBeginAtOnce() async {
         Remembered.home = Household(); let m = One(slowly: 1), t = Talking(TalkRules.shared.places[0], speaks: .well, mind: m); t.stand = { try? await Task.sleep(for: .seconds(600)); return nil }; t.start()
@@ -283,4 +302,5 @@ private final class SlowCamera: CameraWork {
         c.withLock { $0.busy += 1; $0.worst = max($0.worst, $0.busy) }; try? await Task.sleep(for: d); c.withLock { end(&$0); $0.busy -= 1 }
     }
 }
-private final class Flag: Sendable { private let up = OSAllocatedUnfairLock(initialState: false); func raise() { up.withLock { $0 = true } }; var isUp: Bool { up.withLock { $0 } } }
+private final class Flag: Sendable { private let up: OSAllocatedUnfairLock<Bool>; init(_ b: Bool = false) { up = .init(initialState: b) }; func raise() { set(true) }; func set(_ b: Bool) { up.withLock { $0 = b } }; var isUp: Bool { up.withLock { $0 } } }
+private final class Lines: Sendable { private let all: OSAllocatedUnfairLock<[String]>; init(_ l: [String]) { all = .init(initialState: l) }; func next() -> String { all.withLock { $0.isEmpty ? "" : $0.removeFirst() } } }

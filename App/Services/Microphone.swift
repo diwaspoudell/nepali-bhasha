@@ -14,6 +14,8 @@ final class Microphone {
     /// Opens the microphone and tells how loud it is, and what it heard when somebody stops. Gives back how to close it, or nil.
     typealias Opener = @Sendable (@escaping @Sendable (Double, Heard?) -> Void) async -> (@Sendable () -> Void)?
     private let opener: Opener
+    /// May the app listen, and what was said? A test answers both itself.
+    private let may: @Sendable () async -> Bool, writes: @Sendable ([Float]) async -> String?
     private let silence: Duration
     private let longest: Duration
     @ObservationIgnored private var close: (@Sendable () -> Void)?
@@ -27,7 +29,7 @@ final class Microphone {
     /// How long ago the learner's voice stopped, when the last words were there.
     @ObservationIgnored private(set) var pause: Double?
 
-    init(silence: Duration = .seconds(3), longest: Duration = .seconds(23), open: @escaping Opener = Microphone.iPhone) { self.silence = silence; self.longest = longest; opener = open }
+    init(silence: Duration = .seconds(3), longest: Duration = .seconds(23), open: @escaping Opener = Microphone.iPhone, may: @escaping @Sendable () async -> Bool = { await AVAudioApplication.requestRecordPermission() }, writes: @escaping @Sendable ([Float]) async -> String? = { await Listener.shared.trace(of: $0)?.said }) { self.silence = silence; self.longest = longest; self.may = may; self.writes = writes; opener = open }
 
     /// What did they mean, in whatever words? Nil when there is no microphone to use, or no listening model, so the line is put together instead.
     func hear(_ m: Moment) async -> Caught? {
@@ -49,12 +51,12 @@ final class Microphone {
     /// `early` gets the words already in a short pause, so that an answer can be thought about while it's still open whether they go on.
     func words(early tell: ((String) -> Void)? = nil) async -> String? {
         guard state == .idle || state == .off else { return nil }
-        guard await AVAudioApplication.requestRecordPermission() else { state = .off; return nil }
-        if let tell { early = { x in Task { if let w = await Task.detached(priority: .userInitiated, operation: { await Listener.shared.trace(of: x)?.said }).value, !w.isEmpty { tell(w) } } } }
+        guard await may() else { state = .off; return nil }; let writes = writes
+        if let tell { early = { x in Task { if let w = await Task.detached(priority: .userInitiated, operation: { await writes(x) }).value, !w.isEmpty { tell(w) } } } }
         defer { early = nil; pause = Date.now.timeIntervalSince(lastVoice) }
         guard await Listener.shared.wake(), let sound = await listen() else { state = .idle; return nil }
         state = .thinking; defer { state = .idle }; if sound.isEmpty { return "" }
-        return await Task.detached(priority: .userInitiated) { await Listener.shared.trace(of: sound)?.said ?? "" }.value
+        return await Task.detached(priority: .userInitiated) { await writes(sound) ?? "" }.value
     }
     /// One line's worth of sound. It always comes back: empty when stopped, nil when the microphone gives nothing at all,
     /// which happens when the camera or a call has just had it.
